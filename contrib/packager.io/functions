@@ -65,26 +65,30 @@ function detect_webserver () {
   if command -v nginx > /dev/null 2>&1; then
     WEBSERVER="nginx"
     WEBSERVER_CMD="nginx"
-    if [ "${OS}" == "DEBIAN" ]; then
-      WEBSERVER_CONF="/etc/nginx/sites-available/zammad.conf"
-    elif [ "${OS}" == "REDHAT" ]; then
-      WEBSERVER_CONF="/etc/nginx/conf.d/zammad.conf"
-    elif [ "${OS}" == "SUSE" ]; then
-      WEBSERVER_CONF="/etc/nginx/vhosts.d/zammad.conf"
+    if [ -z "${WEBSERVER_CONF}" ]; then
+      if [ "${OS}" == "DEBIAN" ]; then
+        WEBSERVER_CONF="/etc/nginx/sites-available/zammad.conf"
+      elif [ "${OS}" == "REDHAT" ]; then
+        WEBSERVER_CONF="/etc/nginx/conf.d/zammad.conf"
+      elif [ "${OS}" == "SUSE" ]; then
+        WEBSERVER_CONF="/etc/nginx/vhosts.d/zammad.conf"
+      fi
     fi
   elif command -v apache2 > /dev/null 2>&1; then
     WEBSERVER="apache2"
     WEBSERVER_CMD="apache2"
-    if [ "${OS}" == "DEBIAN" ]; then
+    if [ -z "${WEBSERVER_CONF}" ] && [ "${OS}" == "DEBIAN" ]; then
       WEBSERVER_CONF="/etc/apache2/sites-available/zammad.conf"
     fi
   elif command -v httpd > /dev/null 2>&1; then
     WEBSERVER="apache2"
     WEBSERVER_CMD="httpd"
-    if [ "${OS}" == "REDHAT" ]; then
-      WEBSERVER_CONF="/etc/httpd/conf.d/zammad.conf"
-    elif [ "${OS}" == "SUSE" ]; then
-      WEBSERVER_CONF="/etc/apache2/vhosts.d/zammad.conf"
+    if [ -z "${WEBSERVER_CONF}" ]; then
+      if [ "${OS}" == "REDHAT" ]; then
+        WEBSERVER_CONF="/etc/httpd/conf.d/zammad.conf"
+      elif [ "${OS}" == "SUSE" ]; then
+        WEBSERVER_CONF="/etc/apache2/vhosts.d/zammad.conf"
+      fi
     fi
   fi
 
@@ -220,24 +224,46 @@ function update_translations () {
 }
 
 function create_webserver_config () {
+  if [ "${WEBSERVER_CONFIG_SKIP}" == "yes" ] || [ "${WEBSERVER_CONFIG_SKIP}" == "true" ]; then
+    echo "# Skipping webserver configuration as WEBSERVER_CONFIG_SKIP is set."
+    return 0
+  fi
+
   if [ "${OS}" == "DEBIAN" ]; then
+    WEBSERVER_SITES_ENABLED="${WEBSERVER_SITES_ENABLED:-/etc/${WEBSERVER}/sites-enabled}"
+    WEBSERVER_CONF_DIR="$(dirname "${WEBSERVER_CONF}")"
+
+    if [ ! -d "${WEBSERVER_CONF_DIR}" ]; then
+      mkdir -p "${WEBSERVER_CONF_DIR}" || echo "Warning: Unable to create ${WEBSERVER_CONF_DIR}"
+    fi
+
     if [ ! -f "${WEBSERVER_CONF}" ]; then
-      if [ -f "/etc/${WEBSERVER}/sites-enabled/zammad.conf" ]; then
-        mv /etc/${WEBSERVER}/sites-enabled/zammad.conf ${WEBSERVER_CONF}
-      else
-        cp ${ZAMMAD_DIR}/contrib/${WEBSERVER}/zammad.conf ${WEBSERVER_CONF}
+      if [ -f "${WEBSERVER_SITES_ENABLED}/zammad.conf" ]; then
+        mv "${WEBSERVER_SITES_ENABLED}/zammad.conf" "${WEBSERVER_CONF}"
+      elif [ -f "${ZAMMAD_DIR}/contrib/${WEBSERVER}/zammad.conf" ] && [ -d "${WEBSERVER_CONF_DIR}" ]; then
+        cp "${ZAMMAD_DIR}/contrib/${WEBSERVER}/zammad.conf" "${WEBSERVER_CONF}"
       fi
-      ln -s ${WEBSERVER_CONF} /etc/${WEBSERVER}/sites-enabled/zammad.conf
+
+      if [ ! -d "${WEBSERVER_SITES_ENABLED}" ]; then
+        mkdir -p "${WEBSERVER_SITES_ENABLED}" || echo "Warning: Unable to create ${WEBSERVER_SITES_ENABLED}"
+      fi
+
+      if [ -d "${WEBSERVER_SITES_ENABLED}" ] && [ -f "${WEBSERVER_CONF}" ]; then
+        ln -sf "${WEBSERVER_CONF}" "${WEBSERVER_SITES_ENABLED}/zammad.conf"
+      fi
     fi
     if [ "${WEBSERVER}" == "apache2" ]; then
-      a2enmod proxy
-      a2enmod proxy_http
-      a2enmod proxy_wstunnel
-      a2enmod headers
-      a2enmod rewrite
+      a2enmod proxy 2>/dev/null || true
+      a2enmod proxy_http 2>/dev/null || true
+      a2enmod proxy_wstunnel 2>/dev/null || true
+      a2enmod headers 2>/dev/null || true
     fi
   else
-    test -f ${WEBSERVER_CONF} || cp ${ZAMMAD_DIR}/contrib/${WEBSERVER}/zammad.conf ${WEBSERVER_CONF}
+    WEBSERVER_CONF_DIR="$(dirname "${WEBSERVER_CONF}")"
+    if [ ! -d "${WEBSERVER_CONF_DIR}" ]; then
+      mkdir -p "${WEBSERVER_CONF_DIR}" || echo "Warning: Unable to create ${WEBSERVER_CONF_DIR}"
+    fi
+    test -f "${WEBSERVER_CONF}" || ( [ -d "${WEBSERVER_CONF_DIR}" ] && cp "${ZAMMAD_DIR}/contrib/${WEBSERVER}/zammad.conf" "${WEBSERVER_CONF}" )
   fi
 
   echo "# Creating webserver bootstart"
@@ -275,39 +301,27 @@ function enforce_redis () {
   if [ "${OS}" == "DEBIAN" ]; then
       REDIS_SERVICE_NAME="redis-server"
   elif [ "${OS}" == "SUSE" ]; then
-      # SLES 16 replaced Redis with Valkey: its redis package only links the Redis binaries to Valkey,
-      #   which keeps its own configuration directory, systemd unit and group.
-      local redis_flavor='redis'
-      if command -v valkey-server > /dev/null 2>&1; then
-        redis_flavor='valkey'
-      fi
-      local redis_conf="/etc/${redis_flavor}/zammad.conf"
       REDIS_PID=$(fuser 6379/tcp 2> /dev/null)
       if [ -z "${REDIS_PID}" ]; then
-        echo -e "# No running instance of Redis detected.\n# Creating systemd-service: ${redis_flavor}@zammad.service."
-        if [[ ! -f "${redis_conf}" ]]; then
-          # redis7 (SLES 15) and valkey (SLES 16) ship default.conf.example; redis 8+ (openSUSE Leap 16) ships redis.default.conf.template.
+        echo -e "# No running instance of Redis detected.\n# Creating systemd-service: redis@zammad.service."
+        if [[ ! -f '/etc/redis/zammad.conf' ]]; then
+          # redis7 (SLES 15) ships default.conf.example; redis 8+ (SLES 16) ships redis.default.conf.template.
           local redis_conf_src
-          if [[ -f "/etc/${redis_flavor}/redis.default.conf.template" ]]; then
-            redis_conf_src="/etc/${redis_flavor}/redis.default.conf.template"
-          elif [[ -f "/etc/${redis_flavor}/default.conf.example" ]]; then
-            redis_conf_src="/etc/${redis_flavor}/default.conf.example"
+          if [[ -f '/etc/redis/redis.default.conf.template' ]]; then
+            redis_conf_src='/etc/redis/redis.default.conf.template'
+          elif [[ -f '/etc/redis/default.conf.example' ]]; then
+            redis_conf_src='/etc/redis/default.conf.example'
           else
-            echo "ERROR - No Redis configuration template found in /etc/${redis_flavor}/. Please create ${redis_conf} manually."
+            echo "ERROR - No Redis configuration template found in /etc/redis/. Please create /etc/redis/zammad.conf manually."
             echo "Alternatively, point Zammad to an existing Redis server with: zammad config:set REDIS_URL=redis://your.redis.server:6379"
             echo "Please fix these issues, then run the package installation again."
             exit 1
           fi
-          cp "${redis_conf_src}" "${redis_conf}"
+          cp "${redis_conf_src}" /etc/redis/zammad.conf
         fi
-        echo "# Ensuring correct file permissions for ${redis_conf}."
-        [[ $(stat -c "%U %G" "${redis_conf}") == "root ${redis_flavor}" ]] || chown "root:${redis_flavor}" "${redis_conf}"
-        # valkey creates the directories of its configuration template only through tmpfiles.d,
-        #   which the package installation does not apply in every environment.
-        if [[ -f "/usr/lib/tmpfiles.d/${redis_flavor}.conf" ]]; then
-          systemd-tmpfiles --create "${redis_flavor}.conf"
-        fi
-        REDIS_SERVICE_NAME="${redis_flavor}@zammad.service"
+        echo "# Ensuring correct file permissions for /etc/redis/zammad.conf."
+        [[ $(stat -c "%U %G" /etc/redis/zammad.conf) == "root redis" ]] || chown root:redis /etc/redis/zammad.conf
+        REDIS_SERVICE_NAME=redis@zammad.service
       else
         REDIS_SERVICE_NAME=$(ps -p $REDIS_PID -o unit=)
         echo "# Redis service ${REDIS_SERVICE_NAME} detected."
@@ -329,20 +343,6 @@ function enforce_redis () {
       echo "# Redis server is running."
       return 0
     else
-      if [ "${INIT_CMD}" == "systemctl" ]; then
-        systemctl status --no-pager --full "${REDIS_SERVICE_NAME}" || true
-        journalctl --no-pager --unit "${REDIS_SERVICE_NAME}" --lines 20 || true
-      fi
-      # The SUSE configuration templates send the server log to a file, so errors after loading the configuration are not in the journal.
-      if [[ -f "${redis_conf:-}" ]]; then
-        local redis_logfile='' key value
-        while read -r key value _; do
-          [[ "${key}" == 'logfile' ]] && redis_logfile="${value//\"/}"
-        done < "${redis_conf}"
-        if [[ -f "${redis_logfile}" ]]; then
-          tail -n 20 "${redis_logfile}"
-        fi
-      fi
       echo -e "\nSomething went wrong. Please check any error output above and fix the issues."
       echo "Then run the package installation again."
       exit 1
