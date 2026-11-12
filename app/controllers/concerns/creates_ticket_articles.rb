@@ -5,7 +5,7 @@ module CreatesTicketArticles # rubocop:disable Metrics/ModuleLength
 
   private
 
-  def article_create(ticket, params)
+  def article_create(ticket, params, agent_access: TicketPolicy.new(current_user, ticket).agent_update_access?)
 
     # create article if given
     form_id = params.delete(:form_id)
@@ -20,7 +20,7 @@ module CreatesTicketArticles # rubocop:disable Metrics/ModuleLength
     end
     if params[:sender_id].blank? && params[:sender].blank?
       sender = 'Customer'
-      if current_user.permissions?('ticket.agent')
+      if agent_access
         sender = 'Agent'
       end
       params[:sender_id] = Ticket::Article::Sender.lookup(name: sender).id
@@ -32,7 +32,7 @@ module CreatesTicketArticles # rubocop:disable Metrics/ModuleLength
     clean_params          = Ticket::Article.param_cleanup(clean_params, true)
 
     # overwrite params
-    if !current_user.permissions?('ticket.agent')
+    if !agent_access
       clean_params[:sender_id] = Ticket::Article::Sender.lookup(name: 'Customer').id
       clean_params.delete(:sender)
       clean_params.delete(:origin_by_id)
