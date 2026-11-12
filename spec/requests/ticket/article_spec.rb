@@ -819,4 +819,58 @@ AAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO
       expect(response.body).not_to include('SECRET_INTERNAL_CONTENT')
     end
   end
+
+  describe 'POST /api/v1/ticket_articles as an agent without access to the group of the ticket', authenticated_as: :agent_customer do
+    let(:organization) { create(:organization, shared: true) }
+    let(:ticket)       { create(:ticket, group: group, customer: create(:customer, organization: organization)) }
+
+    let(:agent_customer) do
+      create(:agent_and_customer, organization: organization).tap do |user|
+        user.group_names_access_map = { create(:group).name => 'full' }
+      end
+    end
+
+    let(:params) do
+      {
+        ticket_id:   ticket.id,
+        body:        'some body',
+        type:        'email',
+        sender:      'Agent',
+        internal:    true,
+        to:          'rs+recipient@zammad.com',
+        preferences: { some_key: 'some value' },
+      }
+    end
+
+    it 'creates a public customer note', :aggregate_failures do
+      post '/api/v1/ticket_articles', params:, as: :json
+
+      expect(response).to have_http_status(:created)
+      expect(Ticket::Article.find(json_response['id'])).to have_attributes(
+        type:        Ticket::Article::Type.lookup(name: 'note'),
+        sender:      Ticket::Article::Sender.lookup(name: 'Customer'),
+        internal:    false,
+        preferences: not_include('some_key'),
+      )
+    end
+
+    context 'with change access to the group of the ticket' do
+      let(:agent_customer) do
+        create(:agent_and_customer, organization: organization).tap do |user|
+          user.group_names_access_map = { group.name => 'change' }
+        end
+      end
+
+      it 'creates an internal agent note', :aggregate_failures do
+        post '/api/v1/ticket_articles', params: params.merge(type: 'note'), as: :json
+
+        expect(response).to have_http_status(:created)
+        expect(Ticket::Article.find(json_response['id'])).to have_attributes(
+          sender:      Ticket::Article::Sender.lookup(name: 'Agent'),
+          internal:    true,
+          preferences: include('some_key' => 'some value'),
+        )
+      end
+    end
+  end
 end
