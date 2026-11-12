@@ -259,10 +259,8 @@ class TicketsController < ApplicationController
     clean_params.delete('number')
 
     # overwrite params
-    if !current_user.permissions?('ticket.agent')
-      %i[group group_id owner owner_id customer customer_id organization organization_id preferences].each do |key|
-        clean_params.delete(key)
-      end
+    if !TicketPolicy.new(current_user, ticket).agent_update_access?
+      clean_params.slice!(:screen, *customer_editable_attribute_names)
     end
 
     Transaction.execute do
@@ -587,6 +585,10 @@ class TicketsController < ApplicationController
     authorize!(shared_draft, :destroy?)
 
     shared_draft.destroy
+  end
+
+  def customer_editable_attribute_names
+    %w[title state_id] + ObjectManager::Attribute.for_object('Ticket').active.where(internal: false).pluck(:name)
   end
 
   def handle_macro_perform_changes(id, perform_changes)
