@@ -3332,4 +3332,83 @@ RSpec.describe 'Ticket', type: :request do
       end
     end
   end
+
+  describe 'PUT /api/v1/tickets/:id as a customer', authenticated_as: :customer, db_strategy: :reset do
+    let(:custom_attribute) { create(:object_manager_attribute_text, name: 'customer_note') }
+    let(:state_open)       { Ticket::State.lookup(name: 'open') }
+    let(:priority_high)    { Ticket::Priority.lookup(name: '3 high') }
+
+    let(:ticket) do
+      create(:ticket, group: ticket_group, customer: customer, first_response_at: 1.day.ago, last_contact_at: 1.day.ago, article_count: 1)
+    end
+
+    let(:non_editable_params) do
+      {
+        priority_id:              priority_high.id,
+        pending_time:             1.day.from_now,
+        time_unit:                42,
+        ai_agent_running:         true,
+        first_response_at:        1.hour.ago,
+        close_at:                 1.hour.ago,
+        last_close_at:            1.hour.ago,
+        last_contact_at:          1.hour.ago,
+        last_contact_agent_at:    1.hour.ago,
+        last_contact_customer_at: 1.hour.ago,
+        article_count:            99,
+        note:                     'some note',
+        create_article_type_id:   Ticket::Article::Type.lookup(name: 'email').id,
+        create_article_sender_id: Ticket::Article::Sender.lookup(name: 'Agent').id,
+      }
+    end
+
+    before do
+      custom_attribute
+      ObjectManager::Attribute.migration_execute
+    end
+
+    it 'updates title, state and custom attributes', :aggregate_failures do
+      put "/api/v1/tickets/#{ticket.id}", params: { title: 'new title', state_id: state_open.id, customer_note: 'some note' }, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(ticket.reload).to have_attributes(title: 'new title', state: state_open, customer_note: 'some note')
+    end
+
+    it 'ignores attributes which are not editable for customers', :aggregate_failures do
+      expect { put "/api/v1/tickets/#{ticket.id}", params: non_editable_params, as: :json }
+        .not_to change { ticket.reload.attributes.except('updated_at', 'updated_by_id') }
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    context 'when an agent without access to the group is the customer of the ticket', authenticated_as: :agent_customer do
+      let(:agent_customer) { create(:agent_and_customer) }
+      let(:ticket)         { create(:ticket, group: ticket_group, customer: agent_customer, first_response_at: 1.day.ago, last_contact_at: 1.day.ago, article_count: 1) }
+
+      it 'ignores attributes which are not editable for customers', :aggregate_failures do
+        expect { put "/api/v1/tickets/#{ticket.id}", params: non_editable_params, as: :json }
+          .not_to change { ticket.reload.attributes.except('updated_at', 'updated_by_id') }
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
+
+    context 'when an agent without access to the group is a member of the shared organization of the ticket', authenticated_as: :agent_customer do
+      let(:organization) { create(:organization, shared: true) }
+      let(:agent_group)  { create(:group) }
+      let(:ticket)       { create(:ticket, group: ticket_group, customer: create(:customer, organization: organization)) }
+
+      let(:agent_customer) do
+        create(:agent_and_customer, organization: organization).tap do |user|
+          user.group_names_access_map = { agent_group.name => 'full' }
+        end
+      end
+
+      it 'ignores group, owner and customer', :aggregate_failures do
+        expect { put "/api/v1/tickets/#{ticket.id}", params: { group_id: agent_group.id, owner_id: agent_customer.id, customer_id: agent_customer.id }, as: :json }
+          .not_to change { ticket.reload.attributes.slice('group_id', 'owner_id', 'customer_id') }
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
+  end
 end
