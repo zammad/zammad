@@ -191,7 +191,7 @@ class TicketsController < ApplicationController
 
       # create article if given
       if params[:article]
-        article_create(ticket, params[:article])
+        article_create(ticket, params[:article], agent_access: TicketPolicy.new(current_user, ticket).agent_create_access?)
       end
 
       # create links (e. g. in case of ticket split)
@@ -258,8 +258,10 @@ class TicketsController < ApplicationController
     # disable changes on ticket number
     clean_params.delete('number')
 
+    agent_access = TicketPolicy.new(current_user, ticket).agent_update_access?
+
     # overwrite params
-    if !TicketPolicy.new(current_user, ticket).agent_update_access?
+    if !agent_access
       clean_params.slice!(:screen, *customer_editable_attribute_names)
     end
 
@@ -267,7 +269,7 @@ class TicketsController < ApplicationController
       ticket.with_lock do
         handle_shared_draft(ticket, params[:article])
 
-        macro = handle_macro_perform_changes(params['macro.id'], params['macro.perform_changes'])
+        macro = handle_macro_perform_changes(ticket, params['macro.id'], params['macro.perform_changes'])
 
         # NB: Perform optional macro actions, but only after the ticket changes were made.
         #   This is needed because macros in the legacy app are applied in the frontend, just before the submission.
@@ -276,11 +278,11 @@ class TicketsController < ApplicationController
           ticket.assign_attributes(clean_params)
           ticket.perform_changes(macro, 'macro', nil, current_user.id) do |object, _save_needed|
             object.save!
-            article_create(ticket, params[:article]) if params[:article].present?
+            article_create(ticket, params[:article], agent_access:) if params[:article].present?
           end
         else
           ticket.update!(clean_params)
-          article_create(ticket, params[:article]) if params[:article].present?
+          article_create(ticket, params[:article], agent_access:) if params[:article].present?
         end
       end
     end
@@ -591,8 +593,8 @@ class TicketsController < ApplicationController
     %w[title state_id] + ObjectManager::Attribute.for_object('Ticket').active.where(internal: false).pluck(:name)
   end
 
-  def handle_macro_perform_changes(id, perform_changes)
-    return if id.blank? || perform_changes.blank? || !current_user.permissions?('ticket.agent')
+  def handle_macro_perform_changes(ticket, id, perform_changes)
+    return if id.blank? || perform_changes.blank? || !TicketPolicy.new(current_user, ticket).agent_update_access?
 
     macro = Macro.lookup(id:)
     return if !macro

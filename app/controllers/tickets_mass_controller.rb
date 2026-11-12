@@ -32,7 +32,7 @@ class TicketsMassController < ApplicationController
     execute_transaction(@tickets) do |ticket|
       ticket.update!(clean_params) if clean_params
       if params[:article].present?
-        article_create(ticket, params[:article])
+        article_create(ticket, params[:article], agent_access: true)
       end
     end
   end
