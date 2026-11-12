@@ -8,6 +8,7 @@ class ExternalCredential::Facebook
   end
 
   def self.request_account_to_link(credentials = {}, app_required = true)
+    credentials = credentials.dup
     external_credential = ExternalCredential.find_by(name: 'facebook')
     raise Exceptions::UnprocessableContent, __('No Facebook app configured!') if !external_credential && app_required
 
