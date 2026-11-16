@@ -23,31 +23,46 @@ RSpec.describe Channel::Driver::BaseEmailInbound, :aggregate_failures do
       end
     end
 
-    let(:poison_mail) { "From: foo@example.com\nTo: support@example.com\nSubject: Poison\n\nLorem ipsum dolor" }
-    let(:good_mail)   { "From: foo@example.com\nTo: support@example.com\nSubject: Good\n\nLorem ipsum dolor" }
+    let(:good_mail) { "From: foo@example.com\nTo: support@example.com\nSubject: Good\n\nLorem ipsum dolor" }
 
-    before do
-      allow(driver).to receive(:_process).and_wrap_original do |original, channel, msg|
-        raise 'content parser gone' if msg.include?('Subject: Poison')
+    context 'when a message could become no ticket at all' do
+      let(:poison_mail) { "From: foo@example.com\nTo: support@example.com\nSubject: Poison\n\nLorem ipsum dolor" }
 
-        original.call(channel, msg)
+      before do
+        allow(driver).to receive(:_process).and_wrap_original do |original, channel, msg|
+          raise 'content parser gone' if msg.include?('Subject: Poison')
+
+          original.call(channel, msg)
+        end
+
+        allow_any_instance_of(Channel::EmailParser::ErrorTicket).to receive(:create!).and_raise('database gone')
       end
 
-      allow_any_instance_of(Channel::EmailParser::ErrorTicket).to receive(:create!).and_raise('database gone')
+      it 'fetches the remaining messages and reports it' do
+        result = nil
+
+        expect { result = driver.fetch({ messages: [poison_mail, good_mail] }, channel) }
+          .to change(Ticket, :count).by(1)
+
+        expect(Ticket.last.title).to eq('Good')
+        expect(result).to include(
+          result:  'error',
+          fetched: 1,
+          notice:  include('message 1/2 could not be processed and stays on the server', 'database gone'),
+        )
+      end
     end
 
-    it 'fetches the remaining messages after one that could become no ticket at all and reports it' do
-      result = nil
+    context 'when a message nests its parts deeper than a recursive walk can follow' do
+      it 'turns it into an error ticket and fetches the remaining messages' do
+        result = nil
 
-      expect { result = driver.fetch({ messages: [poison_mail, good_mail] }, channel) }
-        .to change(Ticket, :count).by(1)
+        expect { result = driver.fetch({ messages: [nested_multipart_mail(3_000, subject: 'Poison'), good_mail] }, channel) }
+          .to change(Ticket, :count).by(2)
 
-      expect(Ticket.last.title).to eq('Good')
-      expect(result).to include(
-        result:  'error',
-        fetched: 1,
-        notice:  include('message 1/2 could not be processed and stays on the server', 'database gone'),
-      )
+        expect(Ticket.last(2).map(&:title)).to eq(['Unprocessable email', 'Good'])
+        expect(result).to include(result: 'ok', fetched: 2)
+      end
     end
   end
 end

@@ -31,6 +31,7 @@ RSpec.describe Channel::Driver::Imap, :aggregate_failures do
       driver.instance_variable_set(:@imap, imap)
     end
     allow(imap).to receive(:capabilities).and_return(capabilities)
+    allow(imap).to receive(:capable?) { |capability| capabilities.include?(capability.to_s.upcase) }
     allow(Channel::Driver::BaseEmailInbound::MessageValidator).to receive(:new).and_return(validator)
 
     allow(imap).to receive(:uid_sort) { messages.pluck(:uid) }
@@ -273,7 +274,8 @@ RSpec.describe Channel::Driver::Imap, :aggregate_failures do
 
     %w[UIDPLUS IMAP4rev2].each do |capability|
       context "when the server announces #{capability}" do
-        let(:capabilities) { ['SORT', capability] }
+        # Net::IMAP reports every capability in upper case, whatever case the server used.
+        let(:capabilities) { ['SORT', capability.upcase] }
 
         before do
           allow(imap).to receive(:uid_expunge) { |uid| messages.reject! { |message| message[:uid] == uid } }
