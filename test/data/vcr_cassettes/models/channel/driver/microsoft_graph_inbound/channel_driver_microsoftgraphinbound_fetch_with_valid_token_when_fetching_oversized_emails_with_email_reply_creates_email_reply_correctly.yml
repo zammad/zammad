@@ -33,25 +33,23 @@ http_interactions:
       - application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false;
         charset=utf-8
       Location:
-      - https://graph.microsoft.com/v1.0/users('<MICROSOFT365_USER>')/messages('AAMkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMjFkOTAxNABGAAAAAABBJBhdnFEgRIS3TNP8V1P4BwD9zP6mjijdQ4b-kC0Ddny0AAAAAAEMAAD9zP6mjijdQ4b-kC0Ddny0AABeU4OaAAA=')
-      Vary:
-      - Accept-Encoding
+      - https://graph.microsoft.com/v1.0/users('<MICROSOFT365_USER>')/messages('AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwBGAAAAAABd4NbzwfnuTK9dVIq26pEeBwAoFLOPpw_DT6FzPiBEdLGRAAAAAAEMAAAoFLOPpw_DT6FzPiBEdLGRAAJ_QWmcAAA=')
       Strict-Transport-Security:
       - max-age=31536000
       Request-Id:
-      - 9c049543-ac59-477c-bfdd-9c462a9703b5
+      - bba303d6-ad73-4042-a97b-96acdaec7132
       Client-Request-Id:
-      - 9c049543-ac59-477c-bfdd-9c462a9703b5
+      - bba303d6-ad73-4042-a97b-96acdaec7132
       X-Ms-Ags-Diagnostic:
-      - '{"ServerInfo":{"DataCenter":"West Europe","Slice":"E","Ring":"5","ScaleUnit":"009","RoleInstance":"AM1PEPF00027E58"}}'
+      - '{"ServerInfo":{"DataCenter":"UK South","Slice":"E","Ring":"5","ScaleUnit":"004","RoleInstance":"LO1PEPF00004D21"}}'
       Date:
-      - Wed, 22 Jan 2025 21:36:40 GMT
+      - Fri, 13 Nov 2026 16:10:00 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users(''<MICROSOFT365_USER_ESCAPED>'')/mailFolders(''inbox'')/messages/$entity","@odata.etag":"W/\"CQAAABYAAAD9zP6mjijdQ4b/kC0Ddny0AABeOdLR\"","id":"AAMkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMjFkOTAxNABGAAAAAABBJBhdnFEgRIS3TNP8V1P4BwD9zP6mjijdQ4b-kC0Ddny0AAAAAAEMAAD9zP6mjijdQ4b-kC0Ddny0AABeU4OaAAA=","createdDateTime":"2025-01-22T21:36:41Z","lastModifiedDateTime":"2025-01-22T21:36:41Z","changeKey":"CQAAABYAAAD9zP6mjijdQ4b/kC0Ddny0AABeOdLR","categories":[],"receivedDateTime":"2025-01-22T21:36:41Z","sentDateTime":"2025-01-22T21:36:41Z","hasAttachments":false,"internetMessageId":"<BE1P281MB1633E06874C7BB984B45F90DBDE12@BE1P281MB1633.DEUP281.PROD.OUTLOOK.COM>","subject":"CI
-        test for Channel::Driver::MicrosoftGraphInbound","bodyPreview":"Test email","importance":"normal","parentFolderId":"AQMkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMgAxZDkwMTQALgAAA0EkGF2cUSBEhLdM0-xXU-gBAP3M-qaOKN1Dhv_QLQN2fLQAAAIBDAAAAA==","conversationId":"AAQkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMjFkOTAxNAAQAHQauoYP6NxKgx7fOBHVVUE=","conversationIndex":"AQHbbRW5dBq6hg/o3EqDHt84EdVVQQ==","isDeliveryReceiptRequested":false,"isReadReceiptRequested":false,"isRead":true,"isDraft":true,"webLink":"https://outlook.office365.com/owa/?ItemID=AAMkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMjFkOTAxNABGAAAAAABBJBhdnFEgRIS3TNP8V1P4BwD9zP6mjijdQ4b%2FkC0Ddny0AAAAAAEMAAD9zP6mjijdQ4b%2FkC0Ddny0AABeU4OaAAA%3D&exvsurl=1&viewmodel=ReadMessageItem","inferenceClassification":"focused","body":{"contentType":"text","content":"Test
+      string: '{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users(''<MICROSOFT365_USER_ESCAPED>'')/mailFolders(''inbox'')/messages/$entity","@odata.etag":"W/\"CQAAABYAAAAoFLOPpw+DT6FzPiBEdLGRAAJ8iEB2\"","id":"AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwBGAAAAAABd4NbzwfnuTK9dVIq26pEeBwAoFLOPpw_DT6FzPiBEdLGRAAAAAAEMAAAoFLOPpw_DT6FzPiBEdLGRAAJ_QWmcAAA=","createdDateTime":"2026-11-13T16:10:01Z","lastModifiedDateTime":"2026-11-13T16:10:01Z","changeKey":"CQAAABYAAAAoFLOPpw+DT6FzPiBEdLGRAAJ8iEB2","categories":[],"receivedDateTime":"2026-11-13T16:10:01Z","sentDateTime":"2026-11-13T16:10:01Z","hasAttachments":false,"internetMessageId":"<FR5P281MB5311264D12D264FAD6143DCFF57F2@FR5P281MB5311.DEUP281.PROD.OUTLOOK.COM>","subject":"CI
+        test for Channel::Driver::MicrosoftGraphInbound","bodyPreview":"Test email","importance":"normal","parentFolderId":"AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwAuAAAAAABd4NbzwfnuTK9dVIq26pEeAQAoFLOPpw_DT6FzPiBEdLGRAAAAAAEMAAA=","conversationId":"AAQkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwAQABT8x12eBddDuOh2iFwfLXM=","conversationIndex":"AQHdc4lvFPzHXZ4F10O46HaIXB8tcw==","isDeliveryReceiptRequested":false,"isReadReceiptRequested":false,"isRead":true,"isDraft":true,"webLink":"https://outlook.office365.com/owa/?ItemID=AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwBGAAAAAABd4NbzwfnuTK9dVIq26pEeBwAoFLOPpw%2BDT6FzPiBEdLGRAAAAAAEMAAAoFLOPpw%2BDT6FzPiBEdLGRAAJ%2BQWmcAAA%3D&exvsurl=1&viewmodel=ReadMessageItem","inferenceClassification":"focused","body":{"contentType":"text","content":"Test
         email"},"sender":{"emailAddress":{"name":"from@example.com","address":"from@example.com"}},"from":{"emailAddress":{"name":"from@example.com","address":"from@example.com"}},"toRecipients":[{"emailAddress":{"name":"test@example.com","address":"test@example.com"}}],"ccRecipients":[],"bccRecipients":[],"replyTo":[],"flag":{"flagStatus":"notFlagged"}}'
-  recorded_at: Wed, 22 Jan 2025 21:36:41 GMT
+  recorded_at: Fri, 13 Nov 2026 16:10:01 GMT
 - request:
     method: get
     uri: https://graph.microsoft.com/v1.0/users/<MICROSOFT365_USER>/messages/?$count=true&$filter=(parentFolderId%20eq%20%27inbox%27)&$orderby=receivedDateTime%20ASC&$select=id&top=1000
@@ -81,25 +79,23 @@ http_interactions:
       Content-Type:
       - application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false;
         charset=utf-8
-      Vary:
-      - Accept-Encoding
       Strict-Transport-Security:
       - max-age=31536000
       Request-Id:
-      - 9dc844c4-de6a-42fc-b8cc-662850d1c883
+      - a29402a8-4d30-4e64-bc7d-2bc7cb4758b1
       Client-Request-Id:
-      - 9dc844c4-de6a-42fc-b8cc-662850d1c883
+      - a29402a8-4d30-4e64-bc7d-2bc7cb4758b1
       X-Ms-Ags-Diagnostic:
-      - '{"ServerInfo":{"DataCenter":"West Europe","Slice":"E","Ring":"5","ScaleUnit":"005","RoleInstance":"AM4PEPF00015146"}}'
+      - '{"ServerInfo":{"DataCenter":"UK South","Slice":"E","Ring":"5","ScaleUnit":"004","RoleInstance":"LO1PEPF0000577F"}}'
       Date:
-      - Wed, 22 Jan 2025 21:36:41 GMT
+      - Fri, 13 Nov 2026 16:10:00 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users(''<MICROSOFT365_USER_ESCAPED>'')/messages(id)","@odata.count":1,"value":[{"@odata.etag":"W/\"CQAAABYAAAD9zP6mjijdQ4b/kC0Ddny0AABeOdLR\"","id":"AAMkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMjFkOTAxNABGAAAAAABBJBhdnFEgRIS3TNP8V1P4BwD9zP6mjijdQ4b-kC0Ddny0AAAAAAEMAAD9zP6mjijdQ4b-kC0Ddny0AABeU4OaAAA="}]}'
-  recorded_at: Wed, 22 Jan 2025 21:36:41 GMT
+      string: '{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users(''<MICROSOFT365_USER_ESCAPED>'')/messages(id)","@odata.count":1,"value":[{"@odata.etag":"W/\"CQAAABYAAAAoFLOPpw+DT6FzPiBEdLGRAAJ8iEB2\"","id":"AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwBGAAAAAABd4NbzwfnuTK9dVIq26pEeBwAoFLOPpw_DT6FzPiBEdLGRAAAAAAEMAAAoFLOPpw_DT6FzPiBEdLGRAAJ_QWmcAAA="}]}'
+  recorded_at: Fri, 13 Nov 2026 16:10:01 GMT
 - request:
     method: get
-    uri: https://graph.microsoft.com/v1.0/users/<MICROSOFT365_USER>/messages/AAMkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMjFkOTAxNABGAAAAAABBJBhdnFEgRIS3TNP8V1P4BwD9zP6mjijdQ4b-kC0Ddny0AAAAAAEMAAD9zP6mjijdQ4b-kC0Ddny0AABeU4OaAAA=/?$expand=singleValueExtendedProperties($filter=Id%20eq%20%27LONG%200x0E08%27)&$select=internetMessageHeaders
+    uri: https://graph.microsoft.com/v1.0/users/<MICROSOFT365_USER>/messages/AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwBGAAAAAABd4NbzwfnuTK9dVIq26pEeBwAoFLOPpw_DT6FzPiBEdLGRAAAAAAEMAAAoFLOPpw_DT6FzPiBEdLGRAAJ_QWmcAAA=/?$expand=singleValueExtendedProperties($filter=Id%20eq%20%27LONG%200x0E08%27)&$select=internetMessageHeaders
     body:
       encoding: US-ASCII
       string: ''
@@ -126,26 +122,24 @@ http_interactions:
       Content-Type:
       - application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false;
         charset=utf-8
-      Vary:
-      - Accept-Encoding
       Strict-Transport-Security:
       - max-age=31536000
       Request-Id:
-      - 381cc3c2-da83-4734-ba00-4974f44c2dd3
+      - b6fc69d1-7a32-4f5c-ab4a-ede32d8e1063
       Client-Request-Id:
-      - 381cc3c2-da83-4734-ba00-4974f44c2dd3
+      - b6fc69d1-7a32-4f5c-ab4a-ede32d8e1063
       X-Ms-Ags-Diagnostic:
-      - '{"ServerInfo":{"DataCenter":"West Europe","Slice":"E","Ring":"5","ScaleUnit":"005","RoleInstance":"AM4PEPF00015142"}}'
+      - '{"ServerInfo":{"DataCenter":"UK South","Slice":"E","Ring":"5","ScaleUnit":"004","RoleInstance":"LO1PEPF00004DEB"}}'
       Date:
-      - Wed, 22 Jan 2025 21:36:41 GMT
+      - Fri, 13 Nov 2026 16:10:01 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users(''<MICROSOFT365_USER_ESCAPED>'')/messages(internetMessageHeaders,singleValueExtendedProperties())/$entity","@odata.etag":"W/\"CQAAABYAAAD9zP6mjijdQ4b/kC0Ddny0AABeOdLR\"","id":"AAMkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMjFkOTAxNABGAAAAAABBJBhdnFEgRIS3TNP8V1P4BwD9zP6mjijdQ4b-kC0Ddny0AAAAAAEMAAD9zP6mjijdQ4b-kC0Ddny0AABeU4OaAAA=","singleValueExtendedProperties":[{"id":"Long
-        0xe08","value":"2630"}]}'
-  recorded_at: Wed, 22 Jan 2025 21:36:41 GMT
+      string: '{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users(''<MICROSOFT365_USER_ESCAPED>'')/messages(internetMessageHeaders,singleValueExtendedProperties())/$entity","@odata.etag":"W/\"CQAAABYAAAAoFLOPpw+DT6FzPiBEdLGRAAJ8iEB2\"","id":"AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwBGAAAAAABd4NbzwfnuTK9dVIq26pEeBwAoFLOPpw_DT6FzPiBEdLGRAAAAAAEMAAAoFLOPpw_DT6FzPiBEdLGRAAJ_QWmcAAA=","singleValueExtendedProperties":[{"id":"Long
+        0xe08","value":"3431"}]}'
+  recorded_at: Fri, 13 Nov 2026 16:10:01 GMT
 - request:
     method: get
-    uri: https://graph.microsoft.com/v1.0/users/<MICROSOFT365_USER>/messages/AAMkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMjFkOTAxNABGAAAAAABBJBhdnFEgRIS3TNP8V1P4BwD9zP6mjijdQ4b-kC0Ddny0AAAAAAEMAAD9zP6mjijdQ4b-kC0Ddny0AABeU4OaAAA=/$value
+    uri: https://graph.microsoft.com/v1.0/users/<MICROSOFT365_USER>/messages/AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwBGAAAAAABd4NbzwfnuTK9dVIq26pEeBwAoFLOPpw_DT6FzPiBEdLGRAAAAAAEMAAAoFLOPpw_DT6FzPiBEdLGRAAJ_QWmcAAA=?$select=from,subject,internetMessageId
     body:
       encoding: US-ASCII
       string: ''
@@ -170,32 +164,26 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Content-Type:
-      - text/plain
-      Vary:
-      - Accept-Encoding
+      - application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false;
+        charset=utf-8
       Strict-Transport-Security:
       - max-age=31536000
       Request-Id:
-      - bc089e0c-9fb4-4634-a9c2-f8d1c83b0d2a
+      - 8c2977e1-beae-4509-8b3f-c67440690293
       Client-Request-Id:
-      - bc089e0c-9fb4-4634-a9c2-f8d1c83b0d2a
+      - 8c2977e1-beae-4509-8b3f-c67440690293
       X-Ms-Ags-Diagnostic:
-      - '{"ServerInfo":{"DataCenter":"West Europe","Slice":"E","Ring":"5","ScaleUnit":"005","RoleInstance":"AM4PEPF0001513C"}}'
+      - '{"ServerInfo":{"DataCenter":"UK South","Slice":"E","Ring":"5","ScaleUnit":"004","RoleInstance":"LO1PEPF00005FCA"}}'
       Date:
-      - Wed, 22 Jan 2025 21:36:41 GMT
+      - Fri, 13 Nov 2026 16:10:01 GMT
     body:
       encoding: ASCII-8BIT
-      string: "From: \"from@example.com\" <from@example.com>\r\nTo: \"test@example.com\"
-        <test@example.com>\r\nSubject: CI test for Channel::Driver::MicrosoftGraphInbound\r\nThread-Topic:
-        CI test for Channel::Driver::MicrosoftGraphInbound\r\nThread-Index: AQHbbRW5dBq6hg/o3EqDHt84EdVVQQ==\r\nX-MS-Exchange-MessageSentRepresentingType:
-        1\r\nDate: Wed, 22 Jan 2025 21:36:41 +0000\r\nMessage-ID:\r\n\t<BE1P281MB1633E06874C7BB984B45F90DBDE12@BE1P281MB1633.DEUP281.PROD.OUTLOOK.COM>\r\nContent-Language:
-        en-US\r\nX-MS-Has-Attach:\r\nX-MS-TNEF-Correlator:\r\nX-MS-Exchange-Organization-RecordReviewCfmType:
-        0\r\nContent-Type: text/plain; charset=\"us-ascii\"\r\nMIME-Version: 1.0\r\n\r\nTest
-        email\r\n"
-  recorded_at: Wed, 22 Jan 2025 21:36:41 GMT
+      string: '{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users(''<MICROSOFT365_USER_ESCAPED>'')/messages(from,subject,internetMessageId)/$entity","@odata.etag":"W/\"CQAAABYAAAAoFLOPpw+DT6FzPiBEdLGRAAJ8iEB2\"","id":"AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwBGAAAAAABd4NbzwfnuTK9dVIq26pEeBwAoFLOPpw_DT6FzPiBEdLGRAAAAAAEMAAAoFLOPpw_DT6FzPiBEdLGRAAJ_QWmcAAA=","internetMessageId":"<FR5P281MB5311264D12D264FAD6143DCFF57F2@FR5P281MB5311.DEUP281.PROD.OUTLOOK.COM>","subject":"CI
+        test for Channel::Driver::MicrosoftGraphInbound","from":{"emailAddress":{"name":"from@example.com","address":"from@example.com"}}}'
+  recorded_at: Fri, 13 Nov 2026 16:10:01 GMT
 - request:
     method: delete
-    uri: https://graph.microsoft.com/v1.0/users/<MICROSOFT365_USER>/messages/AAMkAGQ5NTM0M2I0LWMxMjUtNGFlZi04ZmRiLTU4MWIyMjFkOTAxNABGAAAAAABBJBhdnFEgRIS3TNP8V1P4BwD9zP6mjijdQ4b-kC0Ddny0AAAAAAEMAAD9zP6mjijdQ4b-kC0Ddny0AABeU4OaAAA=
+    uri: https://graph.microsoft.com/v1.0/users/<MICROSOFT365_USER>/messages/AAMkADUyYzNhMTE0LTc3ODYtNGZhNi05OWQ4LTQ0MDBkMzlmOGMxYwBGAAAAAABd4NbzwfnuTK9dVIq26pEeBwAoFLOPpw_DT6FzPiBEdLGRAAAAAAEMAAAoFLOPpw_DT6FzPiBEdLGRAAJ_QWmcAAA=
     body:
       encoding: US-ASCII
       string: ''
@@ -222,15 +210,15 @@ http_interactions:
       Strict-Transport-Security:
       - max-age=31536000
       Request-Id:
-      - 313dc1c4-7c4b-4110-ac58-6e69c1aa4bf5
+      - 79c5ae09-6c51-4bfa-ba98-82d18a4b9299
       Client-Request-Id:
-      - 313dc1c4-7c4b-4110-ac58-6e69c1aa4bf5
+      - 79c5ae09-6c51-4bfa-ba98-82d18a4b9299
       X-Ms-Ags-Diagnostic:
-      - '{"ServerInfo":{"DataCenter":"West Europe","Slice":"E","Ring":"5","ScaleUnit":"005","RoleInstance":"AM4PEPF00015137"}}'
+      - '{"ServerInfo":{"DataCenter":"UK South","Slice":"E","Ring":"5","ScaleUnit":"004","RoleInstance":"LO1PEPF000061FC"}}'
       Date:
-      - Wed, 22 Jan 2025 21:36:41 GMT
+      - Fri, 13 Nov 2026 16:10:02 GMT
     body:
       encoding: UTF-8
       string: ''
-  recorded_at: Wed, 22 Jan 2025 21:36:42 GMT
-recorded_with: VCR 6.3.1
+  recorded_at: Fri, 13 Nov 2026 16:10:02 GMT
+recorded_with: VCR 6.4.1

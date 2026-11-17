@@ -97,6 +97,7 @@ RSpec.describe Channel::Driver::MicrosoftGraphInbound, :aggregate_failures, inte
 
           it 'does not create email reply' do
             expect_any_instance_of(described_class).not_to receive(:process_oversized_mail)
+            expect_any_instance_of(MicrosoftGraph).not_to receive(:get_raw_message)
 
             channel.fetch
 
