@@ -320,6 +320,7 @@ RSpec.describe Channel::Driver::Imap, integration: true, required_envs: %w[MAIL_
       let(:oversized_email_size) { format('%<MB>.2f', MB: oversized_email.size.to_f / 1024 / 1024) }
 
       def fetch_oversized_email
+        allow_any_instance_of(described_class).to receive(:fetch_message_body).and_raise('The body of an oversized email must not be downloaded.')
         imap.append(folder, oversized_email, [], Time.zone.now)
         channel.fetch(true)
       end

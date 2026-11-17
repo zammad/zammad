@@ -1447,5 +1447,17 @@ RSpec.describe SecureMailing::SMIME do
         end
       end
     end
+
+    context 'when the raw email exceeds the structure limits' do
+      before do
+        allow_any_instance_of(Channel::EmailParser::StructureCheck).to receive(:verify!).and_raise(Channel::EmailParser::StructureCheck::LimitExceeded, 'The email has more than 500 parts.')
+      end
+
+      it 'fails with the limit as the reason' do
+        failure = { 'success' => false, 'comment' => 'The email has more than 500 parts.' }
+
+        expect(SecureMailing.retry(article)).to include({ 'type' => 'S/MIME', 'sign' => failure, 'encryption' => failure })
+      end
+    end
   end
 end

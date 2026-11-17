@@ -113,7 +113,7 @@ class Channel::EmailParser::AttachmentParser
   end
 
   def filename_from_file_body
-    mail_local = Channel::EmailParser.new.parse(file_body)
+    mail_local = Channel::EmailParser.new.parse(Channel::EmailParser.header_section(file_body))
 
     if mail_local[:subject].present?
       "#{mail_local[:subject]}.eml"

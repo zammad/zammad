@@ -93,4 +93,49 @@ RSpec.describe Channel::Filter::BounceDeliveryPermanentFailed, type: :channel_fi
       end
     end
   end
+
+  describe 'bounce of an article whose body cannot be parsed' do
+    let(:agent)         { create(:agent, email: 'gone@example.com') }
+    let(:original_mail) { nested_multipart_mail(Channel::EmailParser::StructureCheck::MAX_DEPTH + 1, subject: 'Original').sub('Subject:', "Message-ID: <original@example.com>\r\nSubject:") }
+
+    let(:bounce_mail) do
+      [
+        'From: MAILER-DAEMON@example.com',
+        'To: support@example.com',
+        'Subject: Undelivered Mail Returned to Sender',
+        'Content-Type: multipart/report; report-type=delivery-status; boundary="report"',
+        '',
+        '--report',
+        'Content-Type: text/plain',
+        '',
+        'The mail could not be delivered.',
+        '--report',
+        'Content-Type: message/delivery-status',
+        '',
+        'Reporting-MTA: dns; mail.example.com',
+        '',
+        'Final-Recipient: rfc822; gone@example.com',
+        'Action: failed',
+        'Status: 5.1.1',
+        '',
+        '--report',
+        'Content-Type: message/rfc822',
+        '',
+        original_mail,
+        '--report--',
+        '',
+      ].join("\r\n")
+    end
+
+    before do
+      agent
+      create(:ticket_article, :outbound_email, message_id: '<original@example.com>', to: 'gone@example.com')
+    end
+
+    it 'disables mail delivery to the recipient, read from the headers of the bounced mail only' do
+      filter_parsed(bounce_mail)
+
+      expect(agent.reload.preferences[:mail_delivery_failed]).to be(true)
+    end
+  end
 end

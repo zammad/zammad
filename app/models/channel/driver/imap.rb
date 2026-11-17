@@ -232,7 +232,7 @@ returns
     end
   end
 
-  def fetch_single_message(message_id, count, count_all) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+  def fetch_single_message(message_id, count, count_all) # rubocop:disable Metrics/AbcSize, Metrics/PerceivedComplexity
     message_meta = Timeout.timeout(FETCH_METADATA_TIMEOUT) do
       @imap.fetch(message_id, ['RFC822.SIZE', 'FLAGS', 'INTERNALDATE', 'RFC822.HEADER'])[0]
     rescue Net::IMAP::ResponseParseError => e
@@ -274,28 +274,13 @@ returns
       return MessageResult.new(success: false)
     end
 
-    # fetch message body
-    msg = begin
-      Timeout.timeout(FETCH_MSG_TIMEOUT) do
-        key = fetch_message_body_key(@options)
-        @imap.fetch(message_id, key)[0].attr[key]
-      end
-    rescue Timeout::Error => e
-      Rails.logger.error "Unable to fetch email from #{count}/#{count_all} from server (#{@options[:host]}/#{@options[:user]}): #{e.inspect}"
-      raise e
-    end
-
-    if !msg
-      return MessageResult.new(success: false)
-    end
-
-    # do not process too big messages, instead download & send postmaster reply
+    # do not process too big messages, instead send a postmaster reply composed from the headers fetched above
     if (too_large_info = message_validator.too_large?)
       if Setting.get('postmaster_send_reject_if_mail_too_large') == true
-        info = "  - download message #{count}/#{count_all} - ignore message because it's too large (is:#{too_large_info[0]} MB/max:#{too_large_info[1]} MB)"
+        info = "  - ignore message #{count}/#{count_all} - because message is too large, replying as postmaster (is:#{too_large_info[0]} MB/max:#{too_large_info[1]} MB)"
         Rails.logger.info info
         after_action = [:notice, "#{info}\n"]
-        process_oversized_mail(@channel, msg)
+        process_oversized_mail(@channel, message_meta.attr['RFC822.HEADER'].to_s, message_meta.attr['RFC822.SIZE'])
       else
         info = "  - ignore message #{count}/#{count_all} - because message is too large (is:#{too_large_info[0]} MB/max:#{too_large_info[1]} MB)"
         Rails.logger.info info
@@ -303,6 +288,9 @@ returns
         return MessageResult.new(success: false, after_action: [:too_large_ignored, "#{info}\n"])
       end
     else
+      msg = fetch_message_body(message_id, count, count_all)
+      return MessageResult.new(success: false) if !msg
+
       process(@channel, msg, false)
     end
 
@@ -321,6 +309,16 @@ returns
     end
 
     MessageResult.new(success: true, after_action: after_action)
+  end
+
+  def fetch_message_body(message_id, count, count_all)
+    Timeout.timeout(FETCH_MSG_TIMEOUT) do
+      key = fetch_message_body_key(@options)
+      @imap.fetch(message_id, key)[0].attr[key]
+    end
+  rescue Timeout::Error => e
+    Rails.logger.error "Unable to fetch email from #{count}/#{count_all} from server (#{@options[:host]}/#{@options[:user]}): #{e.inspect}"
+    raise e
   end
 
   def messages_iterator(keep_on_server, _options, reverse: false)

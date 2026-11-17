@@ -304,6 +304,32 @@ RSpec.describe Channel::EmailParser, type: :model do
         expect(calendar_attachment[:filename]).to eq('calendar.ics')
       end
     end
+
+    context 'when an attached email has no filename' do
+      let(:raw_mail) do
+        [
+          'From: foo@example.com',
+          'To: support@example.com',
+          'Subject: Forward',
+          'Content-Type: multipart/mixed; boundary="outer"',
+          '',
+          '--outer',
+          'Content-Type: text/plain',
+          '',
+          'See attached',
+          '--outer',
+          'Content-Type: message/rfc822',
+          '',
+          nested_multipart_mail(described_class::StructureCheck::MAX_DEPTH + 1, subject: 'Attached'),
+          '--outer--',
+          '',
+        ].join("\r\n")
+      end
+
+      it 'names it after its subject, read from its headers only' do
+        expect(described_class.new.parse(raw_mail)[:attachments]).to include(include(filename: 'Attached.eml'))
+      end
+    end
   end
 
   describe '#process' do
@@ -1956,6 +1982,29 @@ RSpec.describe Channel::EmailParser, type: :model do
         expect(FailedEmail).to be_exist
       end
     end
+
+    context 'when the mail nests its parts deeper than a recursive walk can follow' do
+      let(:mail) { nested_multipart_mail(3_000) }
+
+      it 'saves it as a failed email, with the exceeded limit as the parsing error', :aggregate_failures do
+        expect(described_class.new.process({}, mail, false)).to be(false)
+        expect(FailedEmail.last).to have_attributes(data: mail, parsing_error: include('Channel::EmailParser::StructureCheck::LimitExceeded'))
+      end
+    end
+
+    context 'when processing overflows the stack' do
+      let(:mail)   { "From: foo@example.com\nTo: support@example.com\nSubject: Foo\n\nLorem ipsum dolor" }
+      let(:parser) { described_class.new }
+
+      before do
+        allow(parser).to receive(:_process).and_raise(SystemStackError, 'stack level too deep')
+      end
+
+      it 'saves it as a failed email, with the overflow as the parsing error', :aggregate_failures do
+        expect(parser.process({}, mail, false)).to be(false)
+        expect(FailedEmail.last).to have_attributes(data: mail, parsing_error: include('stack level too deep'))
+      end
+    end
   end
 
   describe '#compose_postmaster_reply' do
@@ -2015,6 +2064,50 @@ RSpec.describe Channel::EmailParser, type: :model do
           body.gsub(%r{\n}, "\r\n")
         end
       end
+    end
+
+    context 'when the body of the mail cannot be parsed' do
+      let(:raw_incoming_mail) { nested_multipart_mail(3_000, subject: 'Too deep') }
+
+      it 'composes the reply from the headers' do
+        reply = described_class.new.send(:compose_postmaster_reply, raw_incoming_mail, 'en')
+
+        expect(reply[:to]).to eq('foo@example.com')
+        expect(reply[:body]).to include('"Too deep"')
+      end
+    end
+
+    context 'when given the headers and the size of the mail only' do
+      let(:raw_incoming_mail) { described_class.header_section(Rails.root.join('test/data/mail/mail010.box').read) }
+
+      it 'reports the given size' do
+        reply = described_class.new.send(:compose_postmaster_reply, raw_incoming_mail, 'en', size: 12 * 1024 * 1024)
+
+        expect(reply[:to]).to eq('smith@example.com')
+        expect(reply[:body]).to include('Your message was 12.00 MB')
+      end
+    end
+  end
+
+  describe '.header_section' do
+    it 'returns the headers up to the first empty line' do
+      expect(described_class.header_section("From: foo@example.com\r\nSubject: Foo\r\n\r\nBody\r\n\r\nMore")).to eq("From: foo@example.com\r\nSubject: Foo")
+    end
+
+    it 'accepts bare line feeds' do
+      expect(described_class.header_section("From: foo@example.com\nSubject: Foo\n\nBody")).to eq("From: foo@example.com\nSubject: Foo")
+    end
+
+    it 'returns the whole input when there is no body' do
+      expect(described_class.header_section('From: foo@example.com')).to eq('From: foo@example.com')
+    end
+
+    it 'ends at a line holding a lone carriage return' do
+      expect(described_class.header_section("From: foo@example.com\r\nSubject: Foo\r\n\r\r\nBody\r\n\r\nMore")).to eq("From: foo@example.com\r\nSubject: Foo")
+    end
+
+    it 'accepts bare carriage returns' do
+      expect(described_class.header_section("From: foo@example.com\rSubject: Foo\r\rBody")).to eq("From: foo@example.com\rSubject: Foo")
     end
   end
 
