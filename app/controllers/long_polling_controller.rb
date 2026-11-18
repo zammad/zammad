@@ -70,7 +70,13 @@ class LongPollingController < ApplicationController
       end
       loop do
         count -= 1
+
+        # The session may have been removed or bound to another user while this request was waiting.
+        client_id_verify!
+
         queue = Sessions.queue(client_id)
+        client_id_verify!
+
         if queue && queue[0]
           logger.debug { "send #{queue.inspect} to #{client_id}" }
           render json: queue
@@ -80,10 +86,12 @@ class LongPollingController < ApplicationController
           sleep 0.25
         end
         # sleep 2
-        if count.zero?
-          render json: { event: 'pong' }
-          return
-        end
+        next if !count.zero?
+
+        client_id_verify!
+
+        render json: { event: 'pong' }
+        return
       end
     rescue
       raise Exceptions::UnprocessableContent, __('Invalid client_id in receive loop!')
@@ -111,10 +119,17 @@ class LongPollingController < ApplicationController
     session_data = Sessions.get(cid)
     return if !session_data
 
+    # Sessions of websocket connections are served by the websocket server only.
+    return if session_data.dig(:meta, :type) == 'websocket'
+
     stored_user_id = session_data.dig(:user, 'id')
     return if stored_user_id && current_user&.id != stored_user_id.to_i
 
     cid
+  end
+
+  def client_id_verify!
+    raise Exceptions::UnprocessableContent, __('Invalid client_id in receive loop!') if !client_id_verify
   end
 
   def log(data, client_id = '-')
