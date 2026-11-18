@@ -75,6 +75,169 @@ RSpec.describe 'LongPolling', type: :request do
     end
   end
 
+  describe 'session ownership' do
+    let(:client_id) { SecureRandom.uuid }
+    let(:message)   { { 'event' => 'example', 'data' => { 'key' => 'value' } } }
+
+    context 'when the session belongs to a websocket connection' do
+      before do
+        Sessions.create(client_id, {}, { type: 'websocket' })
+        Sessions.send(client_id, message)
+      end
+
+      it 'rejects receiving and keeps the queue', :aggregate_failures do
+        post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(json_response['error']).to eq('Invalid client_id received!')
+        expect(Sessions.queue(client_id)).to eq([message])
+      end
+
+      it 'does not use the session for sending', :aggregate_failures do
+        post '/api/v1/message_send', params: { client_id: client_id, data: { event: 'login' } }, as: :json
+
+        expect(response).to have_http_status(:ok)
+        expect(json_response['client_id']).to be_a_uuid
+        expect(json_response['client_id']).not_to eq(client_id)
+        expect(Sessions.get(client_id)).to include(meta: include(type: 'websocket'))
+      end
+    end
+
+    context 'when the session gets bound to a user while a request is waiting' do
+      before do
+        Sessions.create(client_id, {}, { type: 'ajax' })
+
+        allow(Sessions).to receive(:touch).and_wrap_original do |original, *args|
+          original.call(*args).tap do
+            Sessions.create(client_id, { 'id' => agent.id }, { type: 'ajax' })
+            Sessions.send(client_id, message)
+          end
+        end
+      end
+
+      it 'ends the request and keeps the queue', :aggregate_failures do
+        post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(json_response['error']).to eq('Invalid client_id in receive loop!')
+        expect(Sessions.queue(client_id)).to include(message)
+      end
+    end
+
+    context 'when the session gets bound to a user right before the queue is read' do
+      before do
+        Sessions.create(client_id, {}, { type: 'ajax' })
+
+        allow(Sessions).to receive(:queue).and_wrap_original do |original, *args|
+          Sessions.create(client_id, { 'id' => agent.id }, { type: 'ajax' })
+          Sessions.send(client_id, message)
+          original.call(*args).tap { |queue| read_messages.concat(queue) }
+        end
+      end
+
+      let(:read_messages) { [] }
+
+      it 'does not return the queue', :aggregate_failures do
+        post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(json_response['error']).to eq('Invalid client_id in receive loop!')
+        expect(read_messages).to include(message)
+        expect(Sessions.get(client_id)).to include(user: { 'id' => agent.id })
+      end
+    end
+
+    context 'when the session gets removed after the last queue read' do
+      let(:queue_reads) { [] }
+
+      before do
+        Sessions.create(client_id, {}, { type: 'ajax' })
+
+        allow(Sessions).to receive(:queue).and_wrap_original do |original, *args|
+          original.call(*args).tap { queue_reads.push(true) }
+        end
+
+        allow_any_instance_of(LongPollingController).to receive(:sleep) do
+          Sessions.destroy(client_id) if queue_reads.size == 3
+        end
+      end
+
+      it 'ends the request', :aggregate_failures do
+        post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(json_response['error']).to eq('Invalid client_id in receive loop!')
+      end
+    end
+
+    context 'when the session gets removed while a request is waiting' do
+      before do
+        Sessions.create(client_id, {}, { type: 'ajax' })
+
+        allow(Sessions).to receive(:touch).and_wrap_original do |original, *args|
+          original.call(*args).tap { Sessions.destroy(client_id) }
+        end
+      end
+
+      it 'ends the request', :aggregate_failures do
+        post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(json_response['error']).to eq('Invalid client_id in receive loop!')
+      end
+    end
+
+    context 'when the session belongs to another user' do
+      let(:other_agent) { create(:agent) }
+
+      before do
+        Sessions.create(client_id, { 'id' => agent.id }, { type: 'ajax' })
+        Sessions.send(client_id, message)
+      end
+
+      it 'rejects receiving for another user and keeps the queue', :aggregate_failures do
+        authenticated_as(other_agent, via: :browser)
+        post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(Sessions.queue(client_id)).to include(message)
+      end
+
+      it 'rejects receiving without a user and keeps the queue', :aggregate_failures do
+        post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(Sessions.queue(client_id)).to include(message)
+      end
+
+      it 'does not use the session for sending', :aggregate_failures do
+        authenticated_as(other_agent, via: :browser)
+        post '/api/v1/message_send', params: { client_id: client_id, data: { event: 'login' } }, as: :json
+
+        expect(response).to have_http_status(:ok)
+        expect(json_response['client_id']).to be_a_uuid
+        expect(json_response['client_id']).not_to eq(client_id)
+        expect(Sessions.get(json_response['client_id'])).to include(user: { 'id' => other_agent.id })
+        expect(Sessions.get(client_id)).to include(user: { 'id' => agent.id })
+      end
+    end
+
+    context 'when the session belongs to the current user' do
+      before do
+        Sessions.create(client_id, { 'id' => agent.id }, { type: 'ajax' })
+        Sessions.send(client_id, message)
+      end
+
+      it 'returns the queue', :aggregate_failures do
+        authenticated_as(agent, via: :browser)
+        post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
+
+        expect(response).to have_http_status(:ok)
+        expect(json_response).to include(message)
+      end
+    end
+  end
+
   describe 'authentication types' do
     let(:token) { create(:token, user: agent, permissions: %w[user_preferences.calendar]) }
 
