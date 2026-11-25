@@ -94,18 +94,19 @@ RSpec.describe Service::Ticket::Article::Type::WhatsappMessage::Deliver do
         end
 
         context 'with text message' do
+          let(:messages_api) { instance_double(WhatsappSdk::Api::Messages, send_text: internal_response) }
+
           before do
-            allow_any_instance_of(WhatsappSdk::Api::Messages).to receive(:send_text).and_return(internal_response)
+            allow(WhatsappSdk::Api::Messages).to receive(:new).and_return(messages_api)
           end
 
           it_behaves_like 'successful delivery'
 
           it 'sends to the phone number' do
-            expect_any_instance_of(WhatsappSdk::Api::Messages).to receive(:send_text)
-              .with(hash_including(recipient_number: be_present, recipient: nil))
-              .and_return(internal_response)
-
             service_result
+
+            expect(messages_api).to have_received(:send_text)
+              .with(hash_including(recipient_number: be_present, recipient: nil))
           end
         end
 
@@ -113,18 +114,19 @@ RSpec.describe Service::Ticket::Article::Type::WhatsappMessage::Deliver do
           let(:bsuid)           { "MY.#{Faker::Number.unique.number(digits: 15)}" }
           let(:factory_options) { { from_phone_number: nil, from_user_id: bsuid } }
 
+          let(:messages_api)    { instance_double(WhatsappSdk::Api::Messages, send_text: internal_response) }
+
           before do
-            allow_any_instance_of(WhatsappSdk::Api::Messages).to receive(:send_text).and_return(internal_response)
+            allow(WhatsappSdk::Api::Messages).to receive(:new).and_return(messages_api)
           end
 
           it_behaves_like 'successful delivery'
 
           it 'sends to the BSUID' do
-            expect_any_instance_of(WhatsappSdk::Api::Messages).to receive(:send_text)
-              .with(hash_including(recipient_number: nil, recipient: bsuid))
-              .and_return(internal_response)
-
             service_result
+
+            expect(messages_api).to have_received(:send_text)
+              .with(hash_including(recipient_number: nil, recipient: bsuid))
           end
         end
 

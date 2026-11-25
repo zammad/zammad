@@ -261,12 +261,11 @@ class Whatsapp::Webhook::Message
 
   def ticket_preferences
     {
+      # The BSUID and the username are only stored if WhatsApp provided them.
       from:               {
         phone_number: phone,
-        user_id:      bsuid,
-        username:     username,
         display_name: profile_name,
-      },
+      }.merge({ user_id: bsuid, username: username }.compact),
       timestamp_incoming: @data[:entry].first[:changes].first[:value][:messages].first[:timestamp],
     }
   end

@@ -94,6 +94,7 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
         )
       end
     end
+
     context 'when only a BSUID is available' do
       let(:bsuid)    { "MY.#{Faker::Number.unique.number(digits: 15)}" }
       let(:username) { Faker::Internet.unique.username }
@@ -131,7 +132,8 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
 
         user = Authorization.find_by(provider: 'whatsapp', uid: bsuid).user
 
-        expect(user).to have_attributes(mobile: be_blank, login: bsuid)
+        # Zammad stores logins in lowercase, the original BSUID is kept on the authorization.
+        expect(user).to have_attributes(mobile: be_blank, login: bsuid.downcase)
         expect(user.fullname).to eq(from[:name])
       end
 
