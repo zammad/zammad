@@ -178,6 +178,51 @@ RSpec.describe Whatsapp::Webhook::Payload, :aggregate_failures, current_user_id:
       end
     end
 
+    context 'when the sender used an unsupported message type' do
+      let(:bsuid)    { 'MY.644848465702660' }
+      let(:outgoing) { instance_double(Whatsapp::Outgoing::Message::Text, deliver: nil) }
+
+      let(:sender_error_json) do
+        JSON.parse(json).tap do |payload|
+          message = payload['entry'][0]['changes'][0]['value']['messages'][0]
+
+          message['errors'] = [{ 'code' => 131_051, 'title' => 'Message type unknown' }]
+          message.merge!(message_sender)
+          message.delete('from') if message_sender.key?('from_user_id')
+        end.to_json
+      end
+
+      let(:sender_error_signature) { OpenSSL::HMAC.hexdigest(OpenSSL::Digest.new('sha256'), channel.options[:app_secret], sender_error_json) }
+
+      before do
+        allow(Whatsapp::Outgoing::Message::Text).to receive(:new).and_return(outgoing)
+
+        begin
+          described_class.new(json: sender_error_json, uuid:, signature: sender_error_signature).process
+        rescue described_class::ProcessableError
+          # noop
+        end
+      end
+
+      context 'with a phone number' do
+        let(:message_sender) { {} }
+
+        it 'notifies the sender via the phone number' do
+          expect(Whatsapp::Outgoing::Message::Text).to have_received(:new).with(hash_including(recipient_number: from[:phone], recipient: nil))
+          expect(outgoing).to have_received(:deliver)
+        end
+      end
+
+      context 'without a phone number' do
+        let(:message_sender) { { 'from_user_id' => bsuid } }
+
+        it 'notifies the sender via the BSUID' do
+          expect(Whatsapp::Outgoing::Message::Text).to have_received(:new).with(hash_including(recipient_number: nil, recipient: bsuid))
+          expect(outgoing).to have_received(:deliver)
+        end
+      end
+    end
+
     context 'when an unsupported type is used' do
       let(:type)  { 'foobar' }
 
