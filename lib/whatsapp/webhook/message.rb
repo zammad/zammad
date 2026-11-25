@@ -54,8 +54,24 @@ class Whatsapp::Webhook::Message
   def create_or_update_user
     user = user_by_bsuid || (phone.present? && User.by_mobile(number: "+#{phone}")) || create_user
     link_bsuid(user:)
+    add_phone(user:)
 
     user
+  end
+
+  # A customer first known by the BSUID only may share the phone number later on.
+  #   It is added if the customer has none yet and no other user owns it.
+  def add_phone(user:)
+    return if phone.blank? || user.mobile.present? || !user.persisted?
+
+    mobile = "+#{phone}"
+
+    if User.by_mobile(number: mobile).present?
+      Rails.logger.info { "WhatsApp: the phone number of user #{user.id} is not added, it already belongs to another user." }
+      return
+    end
+
+    user.update!(mobile:)
   end
 
   def user_by_bsuid

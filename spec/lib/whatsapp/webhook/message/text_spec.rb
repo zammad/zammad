@@ -186,6 +186,41 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
       end
     end
 
+    context 'when a customer known by the BSUID shares the phone number later on' do
+      let(:bsuid) { "MY.#{Faker::Number.unique.number(digits: 15)}" }
+
+      def payload(phone:)
+        JSON.parse(json).tap do |payload|
+          value   = payload['entry'][0]['changes'][0]['value']
+          message = value['messages'][0]
+
+          value['contacts'][0] = { 'profile' => { 'name' => from[:name] }, 'user_id' => bsuid }
+          message['from_user_id'] = bsuid
+          phone ? value['contacts'][0]['wa_id'] = from[:phone] : message.delete('from')
+        end.to_json.then { |j| JSON.parse(j).deep_symbolize_keys }
+      end
+
+      before do
+        described_class.new(data: payload(phone: false), channel:).process
+      end
+
+      it 'adds the phone number to the existing user' do
+        expect { described_class.new(data: payload(phone: true), channel:).process }.to not_change(User, :count)
+
+        expect(Authorization.find_by(provider: 'whatsapp', uid: bsuid).user).to have_attributes(mobile: "+#{from[:phone]}")
+      end
+
+      context 'when the phone number belongs to another user' do
+        before { create(:customer, mobile: "+#{from[:phone]}") }
+
+        it 'keeps the BSUID user without phone number' do
+          expect { described_class.new(data: payload(phone: true), channel:).process }.to not_change(User, :count)
+
+          expect(Authorization.find_by(provider: 'whatsapp', uid: bsuid).user).to have_attributes(mobile: be_blank)
+        end
+      end
+    end
+
     context 'when a phone number is available' do
       it 'does not create an authorization and keeps the phone as login' do
         expect { described_class.new(data:, channel:).process }.to not_change(Authorization, :count)
