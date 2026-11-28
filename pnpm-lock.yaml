@@ -197,35 +197,35 @@ importers:
         specifier: ^1.8.0
         version: 1.8.0
       '@formkit/core':
-        specifier: ^2.9.0
-        version: 2.9.0
+        specifier: ^2.10.0
+        version: 2.10.0
       '@formkit/dev':
-        specifier: ^2.9.0
-        version: 2.9.0
+        specifier: ^2.10.0
+        version: 2.10.0
       '@formkit/drag-and-drop':
         specifier: ^0.8.0
         version: 0.8.0
       '@formkit/i18n':
-        specifier: ^2.9.0
-        version: 2.9.0
+        specifier: ^2.10.0
+        version: 2.10.0
       '@formkit/inputs':
-        specifier: ^2.9.0
-        version: 2.9.0
+        specifier: ^2.10.0
+        version: 2.10.0
       '@formkit/rules':
-        specifier: ^2.9.0
-        version: 2.9.0
+        specifier: ^2.10.0
+        version: 2.10.0
       '@formkit/themes':
-        specifier: ^2.9.0
-        version: 2.9.0
+        specifier: ^2.10.0
+        version: 2.10.0
       '@formkit/utils':
-        specifier: ^2.9.0
-        version: 2.9.0
+        specifier: ^2.10.0
+        version: 2.10.0
       '@formkit/validation':
-        specifier: ^2.9.0
-        version: 2.9.0
+        specifier: ^2.10.0
+        version: 2.10.0
       '@formkit/vue':
-        specifier: ^2.9.0
-        version: 2.9.0(vue@3.5.46(typescript@6.0.3))
+        specifier: ^2.10.0
+        version: 2.10.0(vue@3.5.46(typescript@6.0.3))
       '@rails/actioncable':
         specifier: ~8.1.401
         version: 8.1.401
@@ -1416,11 +1416,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@formkit/core@2.9.0':
-    resolution: {integrity: sha512-KvK1w3B/zjxeYOmlibV4EGc2tn6IBASd+TBNQVoOt9XKMCEWx56aUoURHLxNh8Zg32Jw7vs/iFXCMINIvmVJdA==}
+  '@formkit/core@2.10.0':
+    resolution: {integrity: sha512-84/mhXdC/iSf4prRsTDfG/bMU7NOkEZdLX+HBliIDrTnNwMzh5ePMWxa/aL05VfSkCXN+2f9o6FkMja7c3vPzw==}
 
-  '@formkit/dev@2.9.0':
-    resolution: {integrity: sha512-wIUQRHAqDTehGOfno5OO1Z5gkno+/CgfbzcLQ5VEuuMItioZvdT4SveniX9U04Rrm5K7+iEvQv6yRk8y6JvINA==}
+  '@formkit/dev@2.10.0':
+    resolution: {integrity: sha512-JXxDtlDsXOvF55NGj4p3PMAFv7GqWxgMxOx55wivPS/UCb7c+r1z3DEoKu68+MRSd4jD47FTO86Vp/u5MA5GIA==}
 
   '@formkit/drag-and-drop@0.8.0':
     resolution: {integrity: sha512-up7c/QajtwlOCDmmCA112TY4imKjdJ8Gepv758eQUJq82sRMv+SoIF78juTSYVXFev3wXaSCnZyV/CKLIipRQw==}
@@ -1430,29 +1430,29 @@ packages:
       '@marko/runtime-tags':
         optional: true
 
-  '@formkit/i18n@2.9.0':
-    resolution: {integrity: sha512-p9LLkXvUtiZURE+cTsLbAPxiHoWhi3xmnzdkKxkXG5Bf/vdqrvLUvkZO+KytTDW3d0BKVfgl4DV6VsmowYCv2g==}
+  '@formkit/i18n@2.10.0':
+    resolution: {integrity: sha512-cR3lgCV4coh2XqHawZ2JJUod37NzWO8kQRu7V9wcqKKpWkqRlfqM3Olkvude/2n8Fmt7MloCkiU/YT2MNfT7QQ==}
 
-  '@formkit/inputs@2.9.0':
-    resolution: {integrity: sha512-06FKFe6csTGzcnaGgh3726gO0pSLTzjF+OvA9Q0lTCJhdHhqV0GaPtZRzIqZhyZuaYwjodkjY/jYdIyd/M6V2w==}
+  '@formkit/inputs@2.10.0':
+    resolution: {integrity: sha512-13vPsNd2RuLIBfN1+kZk+jGzaQeQQGU3rFjT6fuWDcH7gFtp8avmTtGcLkf8N91qvJcxjv8E8N5JljZlgu3VnQ==}
 
-  '@formkit/observer@2.9.0':
-    resolution: {integrity: sha512-Gu2DTvCgFaRCZIbh1xBbobDiofYi98bWl3WGXSoydyYKfPRWGpks+qESJq5snx0Tw+UrWYbwNgHYD+uIXT0sdg==}
+  '@formkit/observer@2.10.0':
+    resolution: {integrity: sha512-U4zREJ3VvodaqMrmfpBvCM92pYEb5JVeiOZtDtx+Iz+tBrWldOKuU7mS4wXFM1jvvpRawsRNEy0j131Apf0NZA==}
 
-  '@formkit/rules@2.9.0':
-    resolution: {integrity: sha512-fOCkkfSH+t8tkWqihgDl9OFMfqLmLa71n/LHExUtaWV+bk7LzUXieHM/fYMPUfa2cfP7cjC2rF6gLlhRYlui3A==}
+  '@formkit/rules@2.10.0':
+    resolution: {integrity: sha512-+n+ARmLN9YBpXHLzxS6hA9btc0BNHcOMwiISOmyDXKQCxUhWjM12bvLo6imN+feYFXNt9VGhR6Q9YDobevlj+w==}
 
-  '@formkit/themes@2.9.0':
-    resolution: {integrity: sha512-Q6ILfV9Os6mVkSucA6qkdKX4UftXr97VOTAJh+ux9EOzj7MUqvsMzH2vifjjViuuglI8KfHGrH1rwdk42Crn1w==}
+  '@formkit/themes@2.10.0':
+    resolution: {integrity: sha512-io3FIBJUDvo1IiVM7mfSq3DFZ/EU07Eng3lmNFkBBhVaiaoIv0i615JQrtAVH7x39LSzRl4a6zvZRDwyz9skzQ==}
 
-  '@formkit/utils@2.9.0':
-    resolution: {integrity: sha512-rmnj+BHiVkzxyDHq8LLfrpxjXx/fnkZBMbf/ykGbNedEpNaPrJbi6lF40XPUx2SxopP+RHFJqcPeYlmMeMVqGA==}
+  '@formkit/utils@2.10.0':
+    resolution: {integrity: sha512-F5jw8juwNZjk2UuHBJ0yn602jFwRFPqu1NyazITX674e64tPRQpsegsf5iT9qWV7wb/yzAJUdEm1Q2wn/08Xig==}
 
-  '@formkit/validation@2.9.0':
-    resolution: {integrity: sha512-DKkHuW325lF6gRgozjHOotQB/WRsmX4Y3eZ0J/eaoQ6QOTq/LdxBpCnTV/CAOmJG3SGHlU58lQHFxsbxFdobHg==}
+  '@formkit/validation@2.10.0':
+    resolution: {integrity: sha512-y2VLBIdI1zCjeW0KZxMHoAlwSd4OuVWEv5RbqQkE/Z2qu4t3P7Cq7ljxqNj578PAE9y08VALlhHP2MNtj5qTNw==}
 
-  '@formkit/vue@2.9.0':
-    resolution: {integrity: sha512-h5Zdo792rBOqxwa8KdH3ep5r50HzHtMzepTFwr/azLnFf+gEDsW/iA8HAoQBWl2uffEcB4OeDH5qzR/lee/F0g==}
+  '@formkit/vue@2.10.0':
+    resolution: {integrity: sha512-BIL6lCS1MfvQ5SmQUdQwcN1jV96iLVpkhbQ2bBG9NmrZUSTXo02fnvEqG4JKHIK7vcKQC2O82qjZT0hAddSf8g==}
     peerDependencies:
       vue: ^3.4.0
 
@@ -7638,62 +7638,62 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@formkit/core@2.9.0':
+  '@formkit/core@2.10.0':
     dependencies:
-      '@formkit/utils': 2.9.0
+      '@formkit/utils': 2.10.0
 
-  '@formkit/dev@2.9.0':
+  '@formkit/dev@2.10.0':
     dependencies:
-      '@formkit/core': 2.9.0
-      '@formkit/utils': 2.9.0
+      '@formkit/core': 2.10.0
+      '@formkit/utils': 2.10.0
 
   '@formkit/drag-and-drop@0.8.0': {}
 
-  '@formkit/i18n@2.9.0':
+  '@formkit/i18n@2.10.0':
     dependencies:
-      '@formkit/core': 2.9.0
-      '@formkit/utils': 2.9.0
-      '@formkit/validation': 2.9.0
+      '@formkit/core': 2.10.0
+      '@formkit/utils': 2.10.0
+      '@formkit/validation': 2.10.0
 
-  '@formkit/inputs@2.9.0':
+  '@formkit/inputs@2.10.0':
     dependencies:
-      '@formkit/core': 2.9.0
-      '@formkit/utils': 2.9.0
+      '@formkit/core': 2.10.0
+      '@formkit/utils': 2.10.0
 
-  '@formkit/observer@2.9.0':
+  '@formkit/observer@2.10.0':
     dependencies:
-      '@formkit/core': 2.9.0
-      '@formkit/utils': 2.9.0
+      '@formkit/core': 2.10.0
+      '@formkit/utils': 2.10.0
 
-  '@formkit/rules@2.9.0':
+  '@formkit/rules@2.10.0':
     dependencies:
-      '@formkit/core': 2.9.0
-      '@formkit/utils': 2.9.0
-      '@formkit/validation': 2.9.0
+      '@formkit/core': 2.10.0
+      '@formkit/utils': 2.10.0
+      '@formkit/validation': 2.10.0
 
-  '@formkit/themes@2.9.0':
+  '@formkit/themes@2.10.0':
     dependencies:
-      '@formkit/core': 2.9.0
+      '@formkit/core': 2.10.0
 
-  '@formkit/utils@2.9.0': {}
+  '@formkit/utils@2.10.0': {}
 
-  '@formkit/validation@2.9.0':
+  '@formkit/validation@2.10.0':
     dependencies:
-      '@formkit/core': 2.9.0
-      '@formkit/observer': 2.9.0
-      '@formkit/utils': 2.9.0
+      '@formkit/core': 2.10.0
+      '@formkit/observer': 2.10.0
+      '@formkit/utils': 2.10.0
 
-  '@formkit/vue@2.9.0(vue@3.5.46(typescript@6.0.3))':
+  '@formkit/vue@2.10.0(vue@3.5.46(typescript@6.0.3))':
     dependencies:
-      '@formkit/core': 2.9.0
-      '@formkit/dev': 2.9.0
-      '@formkit/i18n': 2.9.0
-      '@formkit/inputs': 2.9.0
-      '@formkit/observer': 2.9.0
-      '@formkit/rules': 2.9.0
-      '@formkit/themes': 2.9.0
-      '@formkit/utils': 2.9.0
-      '@formkit/validation': 2.9.0
+      '@formkit/core': 2.10.0
+      '@formkit/dev': 2.10.0
+      '@formkit/i18n': 2.10.0
+      '@formkit/inputs': 2.10.0
+      '@formkit/observer': 2.10.0
+      '@formkit/rules': 2.10.0
+      '@formkit/themes': 2.10.0
+      '@formkit/utils': 2.10.0
+      '@formkit/validation': 2.10.0
       vue: 3.5.46(typescript@6.0.3)
 
   '@graphql-codegen/add@8.0.0(graphql@17.1.0)':
