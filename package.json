@@ -74,7 +74,7 @@
     "@types/ua-parser-js": "^0.7.39",
     "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-vue": "^6.0.11",
-    "@vitest/browser-playwright": "^5.1.1",
+    "@vitest/browser-playwright": "^5.1.2",
     "@vue/compiler-dom": "^3.5.46",
     "@vue/devtools-api": "^8.2.1",
     "@vue/eslint-config-typescript": "^14.9.0",
@@ -113,7 +113,7 @@
     "vite": "^8.3.8",
     "vite-plugin-pwa": "^2.0.0",
     "vite-plugin-ruby": "^5.2.6",
-    "vitest": "^5.1.1",
+    "vitest": "^5.1.2",
     "vitest-browser-vue": "^3.1.0",
     "vue-tsc": "^3.3.14"
   },
