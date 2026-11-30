@@ -418,6 +418,23 @@ onMounted(() => {
   [data-theme='dark'] &:deep(*[style*='background']) {
     background: transparent !important;
   }
+
+  /*
+    Strip custom text colors in dark mode as well. The palette color rules in
+    main.css sit in `@layer components`, and a layered `!important` beats an
+    unlayered one, so colors from the editor palette keep their dark-mode variant.
+  */
+  [data-theme='dark'] &:deep(*[style*='color']) {
+    color: inherit !important;
+  }
+
+  [data-theme='dark'] &:deep(a[style*='color']) {
+    color: var(--color-blue-800) !important;
+  }
+
+  [data-theme='dark'] &:deep(a[style*='color']:hover) {
+    color: var(--color-blue-600) !important;
+  }
 }
 
 .BubbleGradient::before {
