@@ -364,6 +364,65 @@ RSpec.describe Ticket::Search do
     end
   end
 
+  describe 'Ticket Search: search by last_close_at does not work for customers and misses own customer tickets for dual-role (Agent+Customer) users #6620', searchindex: true do
+    let(:group)          { create(:group) }
+    let(:customer)       { create(:customer) }
+    let(:agent)          { create(:agent, groups: [group]) }
+    let(:agent_customer) { create(:agent_and_customer, groups: [create(:group)]) }
+    let(:title_term)     { "title#{SecureRandom.hex(8)}" }
+    let(:ticket)         { create(:ticket, group:, customer: ticket_customer, title: title_term) }
+    let(:other_ticket)   { create(:ticket, group:, customer: ticket_customer, title: title_term) }
+
+    before do
+      ticket.update!(state: Ticket::State.find_by(name: 'closed'))
+      other_ticket
+      searchindex_model_reload([Ticket])
+    end
+
+    def search(query)
+      Ticket.search(current_user: user, query: query)
+    end
+
+    shared_examples 'search for tickets by close time' do
+      it 'finds the ticket by its close time' do
+        expect(search('last_close_at:[now-1h TO now+1h]')).to eq([ticket])
+      end
+
+      it 'finds the ticket by its state and close time' do
+        expect(search('state.name:closed AND last_close_at:[now-1h TO now+1h]')).to eq([ticket])
+      end
+
+      it 'does not find the ticket by another close time' do
+        expect(search('last_close_at:[now-2d TO now-1d]')).to eq([])
+      end
+
+      it 'finds the tickets by their title without field syntax' do
+        expect(search(title_term)).to contain_exactly(ticket, other_ticket)
+      end
+    end
+
+    context 'when user is customer' do
+      let(:user)            { customer }
+      let(:ticket_customer) { customer }
+
+      include_examples 'search for tickets by close time'
+    end
+
+    context 'when user is agent' do
+      let(:user)            { agent }
+      let(:ticket_customer) { customer }
+
+      include_examples 'search for tickets by close time'
+    end
+
+    context 'when user is agent and customer' do
+      let(:user)            { agent_customer }
+      let(:ticket_customer) { agent_customer }
+
+      include_examples 'search for tickets by close time'
+    end
+  end
+
   describe 'internal article access' do
     let(:group)          { create(:group) }
     let(:other_group)    { create(:group) }
