@@ -16,6 +16,11 @@ RSpec.describe 'Desktop > Keyboard shortcuts', app: :desktop_view, type: :playwr
     expect(main_sidebar).to be_visible
   end
 
+  def reload_start_page
+    reload_page
+    expect(main_sidebar).to be_visible
+  end
+
   def press(keys)
     page.keyboard.press(keys)
   end
@@ -64,13 +69,13 @@ RSpec.describe 'Desktop > Keyboard shortcuts', app: :desktop_view, type: :playwr
 
       it 'does nothing while shortcuts are turned off, until they are turned on again' do
         turn_shortcuts_off
-        reload_page
+        reload_start_page
 
         press('o')
         expect(page).to have_url(%r{/desktop/personal-setting})
 
         turn_shortcuts_on
-        reload_page
+        reload_start_page
 
         press('o')
         expect(page).to have_url(%r{/desktop/tickets/view})
@@ -631,8 +636,8 @@ RSpec.describe 'Desktop > Keyboard shortcuts', app: :desktop_view, type: :playwr
         open_desktop('/personal-setting/token-access')
         main_sidebar.get_by_role('treeitem').filter(hasText: 'First ticket').wait_for(state: 'visible')
         main_content.get_by_role('button', name: 'New personal access token').click
-        flyout('New personal access token').wait_for(state: 'visible')
-
+        # The form focuses its first field once it has settled, which would swallow the shortcut.
+        flyout('New personal access token').locator('input[name="name"]:focus').wait_for(state: 'visible')
         page.evaluate('() => document.activeElement.blur()')
       end
 
