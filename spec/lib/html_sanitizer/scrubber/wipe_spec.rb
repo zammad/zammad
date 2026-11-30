@@ -638,6 +638,20 @@ RSpec.describe HtmlSanitizer::Scrubber::Wipe do
       it { is_expected.to eq target }
     end
 
+    context 'when href has a scheme whose URI class raises an error of its own' do
+      let(:input)  { '<a href="gid:1000">link</a>' }
+      let(:target) { '<a href="gid:1000">link</a>' }
+
+      it { is_expected.to eq target }
+    end
+
+    context 'when href of that scheme points to the own fqdn with a query' do
+      let(:input)  { "<a href=\"gid://#{Setting.get('fqdn')}/Ticket/1?disposition=inline\">link</a>" }
+      let(:target) { "<a href=\"gid://#{Setting.get('fqdn')}/Ticket/1?disposition=inline\">link</a>" }
+
+      it { is_expected.to eq target }
+    end
+
     context 'when srcset uses backslashes as protocol-relative prefix' do
       let(:input)  { '<img srcset="\\\\attacker.example/pixel.gif 1x">' }
       let(:target) { '' }

@@ -116,10 +116,6 @@ class HtmlSanitizer
         "#{prefix}.#{SecureRandom.uuid}@#{fqdn}"
       end
 
-      def fqdn
-        @fqdn ||= Setting.get('fqdn')
-      end
-
       def avatar_file(image_hash)
         Avatar.get_by_hash(image_hash)
       rescue
