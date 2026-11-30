@@ -426,6 +426,43 @@ RSpec.describe CoreWorkflow, type: :model do
     end
   end
 
+  describe 'Core Workflow - Action "Fill text if empty" will always be executed even if textarea field is not empty #5011' do
+    let(:workflow) do
+      create(:core_workflow,
+             object:  'Ticket',
+             perform: {
+               'ticket.title': {
+                 operator:      'fill_in_empty',
+                 fill_in_empty: 'test',
+               },
+             })
+    end
+
+    before do
+      workflow
+    end
+
+    context 'when the field is not part of the params of a saved ticket' do
+      let(:payload) do
+        base_payload.merge('screen' => 'edit', 'params' => { 'id' => ticket.id.to_s })
+      end
+
+      it 'does not prefill because the saved value is set' do
+        expect(result[:fill_in]['title']).to be_blank
+      end
+    end
+
+    context 'when the field is emptied in the params of a saved ticket' do
+      let(:payload) do
+        base_payload.merge('screen' => 'edit', 'params' => { 'id' => ticket.id.to_s, 'title' => '' })
+      end
+
+      it 'does prefill' do
+        expect(result[:fill_in]['title']).to eq('test')
+      end
+    end
+  end
+
   describe 'Core-Workflows: Removing groups with re-adding some discards all permissions the user has #5002' do
     let(:payload) do
       base_payload.merge('params' => { 'group_id' => Group.first.id })

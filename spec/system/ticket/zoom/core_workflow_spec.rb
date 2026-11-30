@@ -306,4 +306,39 @@ RSpec.describe 'Ticket zoom > Core Workflow', type: :system do
       expect(page).to have_no_css('.sidebar[data-tab="ticket"] .form-group.is-changed')
     end
   end
+
+  describe 'Core Workflow - Action "Fill text if empty" will always be executed even if textarea field is not empty #5011', authenticated_as: :authenticate, db_strategy: :reset do
+    let(:field_name) { 'issue_5011_comment' }
+    let(:ticket)     { create(:ticket, group: Group.find_by(name: 'Users'), field_name => 'saved comment') }
+
+    def authenticate
+      create(:object_manager_attribute_textarea, name: field_name, display: field_name, screens: {
+               'edit' => {
+                 'ticket.agent' => {
+                   'shown'    => false,
+                   'required' => false,
+                 }
+               }
+             })
+      ObjectManager::Attribute.migration_execute
+      create(:core_workflow,
+             object:             'Ticket',
+             condition_selected: { 'ticket.priority_id' => { 'operator' => 'is', 'value' => [Ticket::Priority.find_by(name: '3 high').id.to_s] } },
+             perform:            { "ticket.#{field_name}" => { 'operator' => %w[show fill_in_empty], 'show' => 'true', 'fill_in_empty' => 'default comment' } })
+      ticket
+      true
+    end
+
+    before do
+      visit "#ticket/zoom/#{ticket.id}"
+    end
+
+    it 'keeps the saved value when a removed field gets shown' do
+      expect(page).to have_css("div[data-attribute-name='#{field_name}'].is-hidden", visible: :hidden)
+
+      page.select '3 high', from: 'priority_id'
+
+      expect(page).to have_field(field_name, with: 'saved comment')
+    end
+  end
 end

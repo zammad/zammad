@@ -13,9 +13,17 @@ class CoreWorkflow::Result::FillInEmpty < CoreWorkflow::Result::Backend
   def skip?
     return true if fill_in_value.blank?
     return true if params_set?
+    return true if saved_set?
     return true if fill_in_set?
 
     false
+  end
+
+  # removed fields are not part of the form params, so the saved value counts (#5011)
+  def saved_set?
+    return false if @result_object.payload['params'].key?(field)
+
+    @result_object.attributes.saved_only&.try(field).present?
   end
 
   def fill_in_value
