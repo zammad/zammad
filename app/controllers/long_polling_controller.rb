@@ -16,7 +16,8 @@ class LongPollingController < ApplicationController
       client_id = client_id_gen
       log 'new client connection', client_id
     end
-    data = params['data'].permit!.to_h
+    # An empty hash is a valid value here, which expect would reject.
+    data = params['data'].permit!.to_h # rubocop:disable Rails/StrongParametersExpect
     session_data = {}
     if current_user&.id
       session_data = { 'id' => current_user.id }

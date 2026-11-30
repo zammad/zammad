@@ -26,6 +26,6 @@ class KnowledgeBase::Answer::AttachmentsController < ApplicationController
   private
 
   def answer
-    @answer ||= KnowledgeBase::Answer.find params[:answer_id]
+    @answer ||= KnowledgeBase::Answer.find params.expect(:answer_id)
   end
 end

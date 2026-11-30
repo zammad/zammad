@@ -55,6 +55,13 @@ RSpec.describe 'TicketsMass', authenticated_as: :user, type: :request do
       expect(ticket_a.reload.priority_id).not_to eq 3
     end
 
+    it 'returns error if macro_id is missing', :aggregate_failures do
+      post '/api/v1/tickets/mass_macro', params: { ticket_ids: [ticket_a.id] }, as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(json_response).to include('error' => 'param is missing or the value is empty or invalid: macro_id')
+    end
+
     context 'with a checklist template action', current_user_id: 1 do
       let(:template) { create(:checklist_template, items: ['Template item 1', 'Template item 2']) }
       let(:macro)    { create(:macro, perform: { 'checklist.add_from_template' => { 'checklist_template_id' => template.id.to_s } }) }

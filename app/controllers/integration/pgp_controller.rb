@@ -14,7 +14,7 @@ class Integration::PGPController < ApplicationController
   end
 
   def key_download
-    key = PGPKey.find(params[:id])
+    key = PGPKey.find(params.expect(:id))
 
     if %w[1 true].include?(params[:secret])
       raise Exceptions::UnprocessableContent, __('This is not a private PGP key.') if !key.secret

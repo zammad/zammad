@@ -36,7 +36,7 @@ class Ticket::RelatedKnowledgeBaseAnswersController < ApplicationController
   private
 
   def ticket
-    @ticket ||= Ticket.find(params[:id])
+    @ticket ||= Ticket.find(params.expect(:id))
   end
 
   # Drafts and archived answers are no suggestion for working on the ticket, but they do count when

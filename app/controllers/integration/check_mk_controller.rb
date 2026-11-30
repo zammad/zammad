@@ -69,7 +69,7 @@ UserAgent: #{request.env['HTTP_USER_AGENT'] || '-'}
           internal:  false,
         )
       end
-      if (!auto_close && params[:state].match(%r{#{state_recovery_match}}i)) || !params[:state].match(%r{#{state_recovery_match}}i)
+      if (!auto_close && params.expect(:state).match(%r{#{state_recovery_match}}i)) || !params.expect(:state).match(%r{#{state_recovery_match}}i)
         render json: {
           result:     'ticket already open, added note',
           ticket_ids: ticket_ids_found,
@@ -79,7 +79,7 @@ UserAgent: #{request.env['HTTP_USER_AGENT'] || '-'}
     end
 
     # check if service is recovered
-    if auto_close && params[:state].present? && params[:state].match(%r{#{state_recovery_match}}i)
+    if auto_close && params[:state].present? && params.expect(:state).match(%r{#{state_recovery_match}}i)
       if ticket_ids_found.blank?
         render json: {
           result: 'no open tickets found, ignore action',
@@ -105,7 +105,7 @@ UserAgent: #{request.env['HTTP_USER_AGENT'] || '-'}
     if params[:customer].present?
       customer = User.by_login(params[:customer]).take
       if !customer
-        customer = User.find_by(email: params[:customer].downcase)
+        customer = User.find_by(email: params.expect(:customer).downcase)
       end
     end
     if !customer

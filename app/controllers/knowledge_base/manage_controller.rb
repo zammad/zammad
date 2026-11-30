@@ -14,7 +14,7 @@ class KnowledgeBase::ManageController < KnowledgeBase::BaseController
   end
 
   def server_snippets
-    kb = KnowledgeBase.find params[:id]
+    kb = KnowledgeBase.find params.expect(:id)
 
     if kb.custom_address.blank?
       raise Exceptions::UnprocessableContent, __('Please submit custom address before generating the snippet')
@@ -31,7 +31,7 @@ class KnowledgeBase::ManageController < KnowledgeBase::BaseController
   end
 
   def update_menu_items
-    kb = KnowledgeBase.find params[:id]
+    kb = KnowledgeBase.find params.expect(:id)
 
     affected_items = KnowledgeBase::MenuItemUpdateAction.update_using_params! kb, params_for_permission[:menu_items_sets]
 
@@ -39,14 +39,14 @@ class KnowledgeBase::ManageController < KnowledgeBase::BaseController
   end
 
   def destroy
-    KnowledgeBase.find(params[:id]).full_destroy!
+    KnowledgeBase.find(params.expect(:id)).full_destroy!
     render json: { status: :ok }
   end
 
   private
 
   def update_activity(status)
-    kb = KnowledgeBase.find params[:id]
+    kb = KnowledgeBase.find params.expect(:id)
     kb.update! active: status
     render json: kb.assets({})
   end

@@ -66,7 +66,8 @@ class Integration::ExchangeController < ApplicationController
 
   def payload_dry_run
     {
-      ews_attributes: params[:attributes].permit!.to_h,
+      # An empty hash is a valid value here, which expect would reject.
+      ews_attributes: params[:attributes].permit!.to_h, # rubocop:disable Rails/StrongParametersExpect
       ews_folder_ids: params[:folders],
       ews_config:     ews_config,
     }

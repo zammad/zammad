@@ -162,7 +162,7 @@ class ChannelsEmailController < ApplicationController
     ::Service::Channel::Email::Create.execute(
       inbound_configuration:  unmasked_params_inbound,
       outbound_configuration: unmasked_params_outbound,
-      group:                  ::Group.find(params[:group_id]),
+      group:                  ::Group.find(params.expect(:group_id)),
       email_address:          email,
       email_realname:         params[:meta][:realname],
       group_email_address:    handle_group_email_address?,
@@ -207,7 +207,7 @@ class ChannelsEmailController < ApplicationController
 
     check_online_service
 
-    adapter = params[:adapter].downcase
+    adapter = params.expect(:adapter).downcase
 
     channel = Channel
       .where(area: 'Email::Notification')
@@ -270,11 +270,11 @@ class ChannelsEmailController < ApplicationController
     return if !handle_group_email_address?
 
     if params[:group_email_address_id]
-      email_address = EmailAddress.find(params[:group_email_address_id])
+      email_address = EmailAddress.find(params.expect(:group_email_address_id))
     end
 
     Service::Channel::Email::UpdateDestinationGroupEmail.execute(
-      group:         Group.find(params[:group_id]),
+      group:         Group.find(params.expect(:group_id)),
       channel:       channel,
       email_address:,
     )

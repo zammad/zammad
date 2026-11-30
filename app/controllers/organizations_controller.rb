@@ -85,7 +85,7 @@ curl http://localhost/api/v1/organizations/#{id} -v -u #{login}:#{password}
     end
 
     if response_expand?
-      organization = Organization.find(params[:id]).attributes_with_association_names
+      organization = Organization.find(params.expect(:id)).attributes_with_association_names
       render json: organization, status: :ok
       return
     end
@@ -184,7 +184,7 @@ curl http://localhost/api/v1/organization/{id} -v -u #{login}:#{password} -H "Co
   # GET /api/v1/organizations/history/1
   def history
     # get organization data
-    organization = Organization.find(params[:id])
+    organization = Organization.find(params.expect(:id))
 
     # get history of organization
     render json: organization.history_get(true)
@@ -219,7 +219,7 @@ curl http://localhost/api/v1/organization/{id} -v -u #{login}:#{password} -H "Co
   def import_start
     string = params[:data]
     if string.blank? && params[:file].present?
-      string = params[:file].read.force_encoding('utf-8')
+      string = params.expect(:file).read.force_encoding('utf-8')
     end
     raise Exceptions::UnprocessableContent, __('No source data submitted!') if string.blank?
 

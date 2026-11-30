@@ -78,7 +78,7 @@ class SearchController < ApplicationController
 
     return objects if params[:objects].blank?
 
-    given_objects = params[:objects].split('-').map(&:downcase)
+    given_objects = params.expect(:objects).split('-').map(&:downcase)
 
     objects.select { |elem| given_objects.include? elem.to_app_model.to_s.downcase }
   end

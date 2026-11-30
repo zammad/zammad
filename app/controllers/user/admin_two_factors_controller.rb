@@ -24,6 +24,6 @@ class User::AdminTwoFactorsController < ApplicationController
   private
 
   def params_user
-    User.find(params[:id])
+    User.find(params.expect(:id))
   end
 end

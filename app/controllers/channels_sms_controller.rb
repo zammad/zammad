@@ -86,7 +86,7 @@ class ChannelsSmsController < ApplicationController
   end
 
   def channel
-    @channel ||= channels.find(params[:id])
+    @channel ||= channels.find(params.expect(:id))
   end
 
   # The provider dialog pre-fills the token with the masked value it received via assets,

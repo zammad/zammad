@@ -151,7 +151,7 @@ class FormController < ApplicationController
   end
 
   def fingerprint_exists?
-    return true if params[:fingerprint].present? && params[:fingerprint].length > 30
+    return true if params[:fingerprint].present? && params.expect(:fingerprint).length > 30
 
     Rails.logger.info "The required parameter 'fingerprint' is missing or invalid."
     raise Exceptions::Forbidden
@@ -191,8 +191,8 @@ class FormController < ApplicationController
   end
 
   def fetch_customer
-    name  = params[:name].strip
-    email = params[:email].strip.downcase
+    name  = params.expect(:name).strip
+    email = params.expect(:email).strip.downcase
 
     User.create_with(
       firstname:     name,

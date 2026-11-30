@@ -34,7 +34,7 @@ class AI::ProviderConnectionsController < ApplicationController
     purpose = params.require(:default)
     raise Exceptions::UnprocessableContent, __('Unknown default purpose.') if AI::ProviderConnection::DEFAULT_PURPOSES.exclude?(purpose)
 
-    connection = AI::ProviderConnection.find(params[:id])
+    connection = AI::ProviderConnection.find(params.expect(:id))
     return render_provider_error(__('This provider does not support embeddings.')) if purpose == 'embedding' && !connection.embedding_capable
 
     enabled       = params.key?(:enabled) ? params[:enabled] : true
@@ -60,7 +60,7 @@ class AI::ProviderConnectionsController < ApplicationController
   # failed, which the wizard's credential step names as the reason it does not let the admin any
   # further.
   def models
-    connection = AI::ProviderConnection.find(params[:id]) if params.key?(:id)
+    connection = AI::ProviderConnection.find(params.expect(:id)) if params.key?(:id)
 
     result = Service::AI::ProviderConnection::ListModels.execute(
       provider:        params[:provider].to_s.presence || connection&.provider,
@@ -84,7 +84,7 @@ class AI::ProviderConnectionsController < ApplicationController
   # could not size the model itself - a value no source knows comes back as null, which the dialog
   # answers with a field the admin has to fill.
   def embedding_metadata
-    connection = AI::ProviderConnection.find(params[:id]) if params.key?(:id)
+    connection = AI::ProviderConnection.find(params.expect(:id)) if params.key?(:id)
 
     result = Service::AI::ProviderConnection::ResolveEmbeddingMetadata.execute(
       provider:        params[:provider].to_s.presence || connection&.provider,
@@ -110,7 +110,8 @@ class AI::ProviderConnectionsController < ApplicationController
     # otherwise raise on permit!.
     raise ActionController::ParameterMissing, :config if !params[:config].is_a?(ActionController::Parameters)
 
-    params[:config].permit!.to_h
+    # An empty hash is a valid value here, which expect would reject.
+    params[:config].permit!.to_h # rubocop:disable Rails/StrongParametersExpect
   end
 
   # Validates the provider endpoint is reachable before persisting, and records whether the

@@ -47,7 +47,7 @@ class ObjectManagerAttributesController < ApplicationController
 
   # DELETE /object_manager_attributes/1
   def destroy
-    object_manager_attribute = ObjectManager::Attribute.find(params[:id])
+    object_manager_attribute = ObjectManager::Attribute.find(params.expect(:id))
     ObjectManager::Attribute.remove(
       object_lookup_id: object_manager_attribute.object_lookup_id,
       name:             object_manager_attribute.name,

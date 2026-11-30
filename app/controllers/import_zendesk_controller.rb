@@ -6,7 +6,7 @@ class ImportZendeskController < ApplicationController
     return if setup_done_response
 
     # validate
-    if params[:url].blank? || params[:url] !~ %r{^(http|https)://.+?$}
+    if params[:url].blank? || params.expect(:url) !~ %r{^(http|https)://.+?$}
       render json: {
         result:  'invalid',
         message: __('The provided URL is invalid.'),

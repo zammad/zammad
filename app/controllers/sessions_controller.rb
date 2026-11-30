@@ -181,7 +181,7 @@ class SessionsController < ApplicationController
       return false
     end
 
-    user = User.find(params[:id])
+    user = User.find(params.expect(:id))
     if !user
       render(
         json:   {},

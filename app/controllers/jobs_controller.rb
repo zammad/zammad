@@ -24,7 +24,7 @@ class JobsController < ApplicationController
   end
 
   def run
-    job = Job.find(params[:id])
+    job = Job.find(params.expect(:id))
 
     raise Exceptions::UnprocessableContent, __('This scheduler is already running.') if !job.runnable_on_demand?
 

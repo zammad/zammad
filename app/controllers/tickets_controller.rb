@@ -43,7 +43,7 @@ class TicketsController < ApplicationController
 
   # GET /api/v1/tickets/1
   def show
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket)
 
     auto_assign_ticket(ticket)
@@ -171,7 +171,7 @@ class TicketsController < ApplicationController
 
       # create tags if given
       if params[:tags].present?
-        tags = params[:tags].split(',').map(&:strip)
+        tags = params.expect(:tags).split(',').map(&:strip)
         tags.each do |tag|
           next if !::Tag.tag_allowed?(name: tag, user_id: UserInfo.current_user_id)
 
@@ -205,7 +205,7 @@ class TicketsController < ApplicationController
       if params[:links].present?
         authorize!(ticket, :agent_create_access?)
 
-        links = params[:links].permit!.to_h
+        links = params.expect(links: {}).to_h
         raise Exceptions::UnprocessableContent, __('Invalid link structure') if !links.is_a? Hash
 
         links.each do |target_object, link_types_with_object_ids|
@@ -240,7 +240,7 @@ class TicketsController < ApplicationController
 
   # PUT /api/v1/tickets/1
   def update
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket, :follow_up?)
 
     # Prevent direct access to checklist via API
@@ -292,7 +292,7 @@ class TicketsController < ApplicationController
 
   # DELETE /api/v1/tickets/1
   def destroy
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket)
 
     ticket.destroy!
@@ -317,7 +317,7 @@ class TicketsController < ApplicationController
   def ticket_history
 
     # get ticket data
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket, :show?)
 
     # get history of ticket
@@ -327,7 +327,7 @@ class TicketsController < ApplicationController
   # GET /api/v1/ticket_related/1
   def ticket_related
 
-    ticket = Ticket.find(params[:ticket_id])
+    ticket = Ticket.find(params.expect(:ticket_id))
     authorize!(ticket, :show?)
 
     assets = ticket.assets({})
@@ -423,11 +423,11 @@ class TicketsController < ApplicationController
 
   # GET /api/v1/ticket_split
   def ticket_split
-    ticket = Ticket.find(params[:ticket_id])
+    ticket = Ticket.find(params.expect(:ticket_id))
     authorize!(ticket, :show?)
     assets = ticket.assets({})
 
-    article = Ticket::Article.find(params[:article_id])
+    article = Ticket::Article.find(params.expect(:article_id))
     authorize!(article.ticket, :show?)
     assets = article.assets(assets)
 
@@ -502,7 +502,7 @@ class TicketsController < ApplicationController
 
     string = params[:data]
     if string.blank? && params[:file].present?
-      string = params[:file].read.force_encoding('utf-8')
+      string = params.expect(:file).read.force_encoding('utf-8')
     end
     raise Exceptions::UnprocessableContent, __('No source data submitted!') if string.blank?
 
@@ -518,7 +518,7 @@ class TicketsController < ApplicationController
 
   # PUT /api/v1/tickets/1/update_title
   def update_title
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket, :update?)
 
     Service::Ticket::ForcedUpdate
@@ -530,7 +530,7 @@ class TicketsController < ApplicationController
 
   # PUT /api/v1/tickets/1/update_customer
   def update_customer
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket, :agent_update_access?)
 
     Service::Ticket::ForcedUpdate

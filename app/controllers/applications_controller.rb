@@ -33,7 +33,7 @@ class ApplicationsController < ApplicationController
   end
 
   def show
-    application = Doorkeeper::Application.find(params[:id])
+    application = Doorkeeper::Application.find(params.expect(:id))
     render json: application, status: :ok
   end
 
@@ -44,13 +44,13 @@ class ApplicationsController < ApplicationController
   end
 
   def update
-    application = Doorkeeper::Application.find(params[:id])
+    application = Doorkeeper::Application.find(params.expect(:id))
     application.update!(clean_params)
     render json: application, status: :ok
   end
 
   def destroy
-    application = Doorkeeper::Application.find(params[:id])
+    application = Doorkeeper::Application.find(params.expect(:id))
     application.destroy!
     render json: {}, status: :ok
   end

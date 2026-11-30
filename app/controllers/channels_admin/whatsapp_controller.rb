@@ -17,7 +17,7 @@ class ChannelsAdmin::WhatsappController < ChannelsAdmin::BaseController
   end
 
   def update
-    channel          = Channel.in_area(area).find(params[:id])
+    channel          = Channel.in_area(area).find(params.expect(:id))
     unmasked_params  = unmask_sensitive_params(params.permit!.to_h, channel.options)
 
     channel = Service::Channel::Whatsapp::Update
@@ -42,7 +42,7 @@ class ChannelsAdmin::WhatsappController < ChannelsAdmin::BaseController
   def unmask_preload_params
     return params if params[:channel_id].blank?
 
-    channel = Channel.in_area(area).find(params[:channel_id])
+    channel = Channel.in_area(area).find(params.expect(:channel_id))
     unmask_sensitive_params(params.permit!.to_h, channel.options)
   end
 

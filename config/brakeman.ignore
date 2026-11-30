@@ -116,20 +116,20 @@
     {
       "warning_type": "Redirect",
       "warning_code": 18,
-      "fingerprint": "2ebd9f5e35ae11122d5561fdbbef7432eeef6b34d7c61249365be7dc34cbfb82",
+      "fingerprint": "6216939d05868ade4fcfe94a5b4f44268d7f239fe4e1fcd830919fea2cdf5bbb",
       "check_name": "Redirect",
       "message": "Possible unprotected redirect",
       "file": "app/controllers/external_credentials_controller.rb",
       "line": 42,
       "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
-      "code": "redirect_to(ExternalCredential.request_account_to_link(params[:provider].downcase, params)[:authorize_url], :allow_other_host => true)",
+      "code": "redirect_to(ExternalCredential.request_account_to_link(params.expect(:provider).downcase, params)[:authorize_url], :allow_other_host => true)",
       "render_path": null,
       "location": {
         "type": "method",
         "class": "ExternalCredentialsController",
         "method": "link_account"
       },
-      "user_input": "ExternalCredential.request_account_to_link(params[:provider].downcase, params)[:authorize_url]",
+      "user_input": "ExternalCredential.request_account_to_link(params.expect(:provider).downcase, params)[:authorize_url]",
       "confidence": "Weak",
       "cwe_id": [
         601

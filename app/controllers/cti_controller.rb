@@ -32,7 +32,7 @@ class CtiController < ApplicationController
   # set caller log to done
   # POST /api/v1/cti/done/:id
   def done
-    log = Cti::Log.find(params['id'])
+    log = Cti::Log.find(params.expect('id'))
     log.done = params['done']
     log.save!
     render json: {}

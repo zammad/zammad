@@ -18,7 +18,7 @@ class Ticket::PopoverController < ApplicationController
   private
 
   def ticket
-    @ticket ||= Ticket.find(params[:id])
+    @ticket ||= Ticket.find(params.expect(:id))
   end
 
   # The same article set the summary reads: internal notes included, because

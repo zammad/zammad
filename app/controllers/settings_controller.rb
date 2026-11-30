@@ -72,7 +72,7 @@ class SettingsController < ApplicationController
 
   # POST /settings/reset/1
   def reset
-    setting = Setting.find(params[:id])
+    setting = Setting.find(params.expect(:id))
     Setting.reset(setting.name)
 
     setting.reload
