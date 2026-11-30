@@ -33,6 +33,25 @@ RSpec.describe 'Desktop > Login', app: :desktop_view, authenticated_as: false, t
     end
   end
 
+  context 'when the session ended on the server' do
+    before do
+      open_desktop('/login')
+      sign_in(username: 'admin@example.com', password: 'test')
+      wait_for_test_flag('useSessionUserStore.getCurrentUser.loaded', skip_clearing: true)
+
+      # Left first, so that the open app does not notice the ended session itself.
+      page.goto('about:blank')
+      Session.destroy_all
+    end
+
+    it 'shows the login page when the app is opened again' do
+      open_desktop('/')
+
+      expect(page).to have_url(%r{/desktop/login})
+      expect(page.get_by_role('button', name: 'Sign in', exact: true)).to be_visible
+    end
+  end
+
   context 'when logging in via external authentication provider', integration: true, integration_standalone: :saml, required_envs: %w[KEYCLOAK_BASE_URL KC_BOOTSTRAP_ADMIN_USERNAME KC_BOOTSTRAP_ADMIN_PASSWORD] do
     include_context 'when signing in via Keycloak SAML'
 

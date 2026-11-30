@@ -6,16 +6,13 @@ import '#desktop/styles/main.css'
 import '#desktop/styles/custom/index.ts'
 
 import { initializeAppName } from '#shared/composables/useAppName.ts'
-import { initializeDefaultEntityAttributes } from '#shared/entities/core/attributes/composables/useEntityAttributes.ts'
 import { initializeTwoFactorPlugins } from '#shared/entities/two-factor/composables/initializeTwoFactorPlugins.ts'
 import initializeGlobalComponents from '#shared/initializer/globalComponents.ts'
 import initializeGlobalProperties from '#shared/initializer/globalProperties.ts'
+import { startApplication } from '#shared/initializer/startApplication.ts'
 import initializeStoreSubscriptions from '#shared/initializer/storeSubscriptions.ts'
 import { setCurrentRouter } from '#shared/router/router.ts'
-import { useApplicationStore } from '#shared/stores/application.ts'
-import { useAuthenticationStore } from '#shared/stores/authentication.ts'
 import initializeStore from '#shared/stores/index.ts'
-import { useLocaleStore } from '#shared/stores/locale.ts'
 import { useSessionStore } from '#shared/stores/session.ts'
 
 import { twoFactorConfigurationPluginLookup } from '#desktop/entities/two-factor-configuration/plugins/index.ts'
@@ -64,37 +61,7 @@ export const mountApp = async () => {
   initializeDesktopVisuals()
   initializeTwoFactorPlugins(twoFactorConfigurationPluginLookup)
 
-  const session = useSessionStore()
-  const authentication = useAuthenticationStore()
-
-  // If the session is invalid, clear the already set authentication flag from storage.
-  if (!(await session.checkSession()) && authentication.authenticated) {
-    authentication.authenticated = false
-  }
-
-  const application = useApplicationStore()
-
-  const initalizeAfterSessionCheck: Array<Promise<unknown>> = [application.getConfig()]
-
-  if (session.id) {
-    authentication.authenticated = true
-    initalizeAfterSessionCheck.push(session.getCurrentUser())
-
-    // Pre-warm the default entity attribute queries in parallel with the
-    // current-user and config requests, so the cache is hot by the time the
-    // first form mounts and asks for them.
-    initializeDefaultEntityAttributes()
-  }
-
-  await Promise.all(initalizeAfterSessionCheck)
-
-  if (session.id) session.initialized = true
-
-  const locale = useLocaleStore()
-
-  if (!locale.localeData) {
-    await locale.setLocale()
-  }
+  await startApplication()
 
   // sync theme so the store is initialized, and user (if exists) and DOM have the same value
   useThemeStore().syncTheme()
@@ -105,7 +72,9 @@ export const mountApp = async () => {
 
   app.mount('#app')
 
-  if (session.afterAuth) {
-    await ensureAfterAuth(router, session.afterAuth)
+  const { afterAuth } = useSessionStore()
+
+  if (afterAuth) {
+    await ensureAfterAuth(router, afterAuth)
   }
 }

@@ -310,7 +310,13 @@ describe('Ticket detail view', () => {
 
       const view = await visitView('/tickets/1')
 
-      await view.events.click(await view.findByRole('button', { name: 'Add internal note' }))
+      // The floating toolbar offers the same action under the same name.
+      await view.events.click(
+        await within(await view.findByRole('toolbar', { name: 'Ticket actions' })).findByRole(
+          'button',
+          { name: 'Add internal note' },
+        ),
+      )
 
       const complementary = await view.findByRole('complementary', {
         name: 'Reply',

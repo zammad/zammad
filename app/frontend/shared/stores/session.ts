@@ -47,6 +47,9 @@ const getSessionQuery = () => {
           headers: {
             'X-Browser-Fingerprint': fingerprint.value,
           },
+          batch: {
+            active: false,
+          },
         },
       }),
       {
@@ -65,7 +68,12 @@ const getCurrentUserQuery = () => {
 
   const scope = effectScope()
   scope.run(() => {
-    currentUserQuery = new QueryHandler(useCurrentUserLazyQuery({ fetchPolicy: 'network-only' }))
+    currentUserQuery = new QueryHandler(
+      useCurrentUserLazyQuery({
+        fetchPolicy: 'network-only',
+        context: { batch: { active: false } },
+      }),
+    )
   })
 
   return currentUserQuery

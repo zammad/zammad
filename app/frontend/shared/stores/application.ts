@@ -25,7 +25,10 @@ const getApplicationConfigQuery = () => {
   const scope = effectScope()
   scope.run(() => {
     applicationConfigQuery = new QueryHandler(
-      useApplicationConfigQuery({ fetchPolicy: 'no-cache' }),
+      useApplicationConfigQuery({
+        fetchPolicy: 'no-cache',
+        context: { batch: { active: false } },
+      }),
     )
   })
 

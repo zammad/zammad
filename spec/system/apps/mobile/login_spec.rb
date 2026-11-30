@@ -10,6 +10,15 @@ RSpec.describe 'Mobile > Login', app: :mobile, authenticated_as: false, type: :p
     page.get_by_role('button', name: 'Sign out', exact: true).click
   end
 
+  def sign_in_and_leave
+    open_mobile('/login')
+    sign_in(username: 'admin@example.com', password: 'test')
+    wait_for_test_flag('useSessionUserStore.getCurrentUser.loaded', skip_clearing: true)
+
+    # Left, so that the open app does not notice the changed session itself.
+    page.goto('about:blank')
+  end
+
   context 'when logging in with two factor auth' do
     let(:user)             { User.find_by(login: 'admin@example.com') }
     let(:code)             { two_factor_pref.configuration[:code] }
@@ -33,6 +42,37 @@ RSpec.describe 'Mobile > Login', app: :mobile, authenticated_as: false, type: :p
 
       sign_out
       expect(page).to have_url(%r{/mobile/login$})
+    end
+  end
+
+  context 'when the session ended on the server' do
+    before do
+      sign_in_and_leave
+      Session.destroy_all
+    end
+
+    it 'shows the login page when the app is opened again' do
+      open_mobile('/')
+
+      expect(page).to have_url(%r{/mobile/login})
+      expect(page.get_by_role('button', name: 'Sign in', exact: true)).to be_visible
+    end
+  end
+
+  context 'when the session has no device data yet' do
+    before do
+      sign_in_and_leave
+
+      Session.find_each do |session|
+        session.data = session.data.except('user_device_updated_at', 'user_device_fingerprint', 'user_device_remote_ip')
+        session.save!
+      end
+    end
+
+    it 'starts the app' do
+      open_mobile('/')
+
+      expect(home).to be_visible
     end
   end
 
