@@ -8087,16 +8087,6 @@ msgstr "Bildirişləri deaktiv et"
 msgid "Disable the banner for the BETA switch"
 msgstr ""
 
-#: db/seeds/settings.rb:1402
-#, fuzzy
-#| msgid ""
-#| "Enables sending of an email notification to a user when they link their "
-#| "account with a third-party application."
-msgid "Disables user creation on logon with a third-party application."
-msgstr ""
-"Hesabını üçüncü tərəf tətbiqə bağladıqda istifadəçiyə e-poçt bildirişi "
-"göndərməyi aktiv edir."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9982,7 +9972,7 @@ msgstr "Ətraflı axtarış"
 msgid "External data source field"
 msgstr "Xarici mənbələrdən məlumat sahəsi"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 #, fuzzy
 msgid "Extract zammad-attachment information from arrays"
 msgstr "Zammad əlavələrindən məlumatların çıxarılması"
@@ -15881,10 +15871,6 @@ msgstr "Sizin üçün oxunmamış bildirişlər yoxdur. :)"
 msgid "No unread notifications."
 msgstr "Sizin üçün oxunmamış bildirişlər yoxdur. :)"
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr ""
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr ""
@@ -21159,6 +21145,20 @@ msgstr "Açarı daxil et"
 msgid "Skip"
 msgstr ""
 
+#: db/seeds/settings.rb:1399
+msgid "Skip user creation on logon"
+msgstr ""
+
+#: db/seeds/settings.rb:1402
+#, fuzzy
+#| msgid ""
+#| "Enables sending of an email notification to a user when they link their "
+#| "account with a third-party application."
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr ""
+"Hesabını üçüncü tərəf tətbiqə bağladıqda istifadəçiyə e-poçt bildirişi "
+"göndərməyi aktiv edir."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr ""
@@ -23429,7 +23429,7 @@ msgstr ""
 msgid "The required parameter 'id' is missing."
 msgstr ""
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr ""
 
@@ -23493,7 +23493,7 @@ msgstr ""
 msgid "The required parameter 'user_id' is missing."
 msgstr ""
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr ""
 

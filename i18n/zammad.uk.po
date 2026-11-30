@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-11 11:21+0000\n"
+"PO-Revision-Date: 2026-11-26 22:12+0000\n"
 "Last-Translator: Anntoo <jdoomm@gmail.com>\n"
 "Language-Team: Ukrainian <https://translations.zammad.org/projects/zammad/"
 "zammad-stable/uk/>\n"
@@ -7744,11 +7744,6 @@ msgstr "Вимкнути сповіщення"
 msgid "Disable the banner for the BETA switch"
 msgstr "Вимкнути банер для бета-версії"
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr ""
-"Вимикає створення користувача під час входу за допомогою сторонньої програми."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9497,7 +9492,7 @@ msgstr "Розширений пошук"
 msgid "External data source field"
 msgstr "Поле зовнішнього джерела даних"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "Вилучення інформації про вкладення zammad з масивів"
 
@@ -14824,10 +14819,6 @@ msgstr "Відсутні непрочитані сповіщення для Ва
 msgid "No unread notifications."
 msgstr "Немає непрочитаних сповіщень."
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "Не створювати користувача під час входу"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr "Не надано валідну категорію Бази знань."
@@ -19723,6 +19714,17 @@ msgstr "Ключ сайту"
 msgid "Skip"
 msgstr "Пропустити"
 
+#: db/seeds/settings.rb:1399
+msgid "Skip user creation on logon"
+msgstr ""
+"Пропустити створення облікового запису користувача під час входу в систему"
+
+#: db/seeds/settings.rb:1402
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr ""
+"Не створює облікових записів користувачів, коли вони входять у систему через "
+"сторонній додаток."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Повідомлення Slack"
@@ -22034,7 +22036,7 @@ msgstr "Немає обов'язкового параметра «Ідентиф
 msgid "The required parameter 'id' is missing."
 msgstr "Немає обов'язкового параметра «Ідентифікатор» (id)."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "Відсутній обов'язковий параметр \"Ключ\" (key)."
 
@@ -22099,7 +22101,7 @@ msgstr "Немає обов'язкового параметра «номер_з�
 msgid "The required parameter 'user_id' is missing."
 msgstr "Немає обов'язкового параметра «ідентифікатор_користувача» (user_id)."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "Відсутня обов'язковий параметр значення (value)."
 
@@ -26419,7 +26421,7 @@ msgstr "Ви бажаєте залишити відгук про BETA UI?"
 #: app/assets/javascripts/app/controllers/_ai/text_tool.coffee:30
 #: db/seeds/permissions.rb:251 db/seeds/settings.rb:6845
 msgid "Writing Assistant"
-msgstr "Асистент з написання текстів"
+msgstr "Помічник з написання текстів"
 
 #: db/seeds/settings.rb:6859
 msgid "Writing Assistant Fixed Instructions"

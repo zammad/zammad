@@ -7769,10 +7769,6 @@ msgstr "غیر فعال‌سازی اطلاع رسانی ها"
 msgid "Disable the banner for the BETA switch"
 msgstr "غیرفعال کردن بنر برای سوئیچ BETA"
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr "ایجاد کاربر در هنگام ورود با یک برنامه شخص ثالث را غیرفعال می‌کند."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9541,7 +9537,7 @@ msgstr "جستجوی پیشرفته"
 msgid "External data source field"
 msgstr "فیلد منبع داده خارجی"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "استخراج اطلاعات zammad-attachment از آرایه‌ها"
 
@@ -14933,10 +14929,6 @@ msgstr "اعلان خوانده نشده ای برای شما نیست. :)"
 msgid "No unread notifications."
 msgstr "هیچ اعلان خوانده نشده‌ای وجود ندارد."
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "بدون ایجاد کاربر در ورود"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr "هیچ دسته‌بندی معتبری برای پایگاه دانش ارائه نشده است."
@@ -19885,6 +19877,18 @@ msgstr "کلید سایت"
 msgid "Skip"
 msgstr "رد کردن"
 
+#: db/seeds/settings.rb:1399
+#, fuzzy
+#| msgid "No user creation on logon"
+msgid "Skip user creation on logon"
+msgstr "بدون ایجاد کاربر در ورود"
+
+#: db/seeds/settings.rb:1402
+#, fuzzy
+#| msgid "Disables user creation on logon with a third-party application."
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr "ایجاد کاربر در هنگام ورود با یک برنامه شخص ثالث را غیرفعال می‌کند."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "اعلان‌های اسلک"
@@ -22194,7 +22198,7 @@ msgstr "پارامتر مورد نیاز 'group_id' وجود ندارد."
 msgid "The required parameter 'id' is missing."
 msgstr "پارامتر مورد نیاز 'id' وجود ندارد."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "مولفه الزامی «کلید» وارد نشده است."
 
@@ -22256,7 +22260,7 @@ msgstr "مولفه الزامی «ticket_number» وارد نشده است."
 msgid "The required parameter 'user_id' is missing."
 msgstr "مولفه الزامی «user_id» وارد نشده است."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "مولفه الزامی «مقدار» وارد نشده است."
 

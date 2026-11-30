@@ -7922,10 +7922,6 @@ msgstr "알림 취소"
 msgid "Disable the banner for the BETA switch"
 msgstr "베타 전환 배너 숨기기"
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr "타사 애플리케이션으로 로그인할 때 사용자 생성을 비활성화합니다."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9695,7 +9691,7 @@ msgstr "확장 검색"
 msgid "External data source field"
 msgstr "외부 데이터 소스 필드"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "배열에서 zammad 첨부 정보를 추출"
 
@@ -15194,10 +15190,6 @@ msgstr "읽지 않은 알림이 없습니다. :)"
 msgid "No unread notifications."
 msgstr "읽지 않은 알림 없음."
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "로그인 시 사용자 생성 안 함"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr ""
@@ -20295,6 +20287,18 @@ msgstr "키 붙여넣기"
 msgid "Skip"
 msgstr "건너뛰기"
 
+#: db/seeds/settings.rb:1399
+#, fuzzy
+#| msgid "No user creation on logon"
+msgid "Skip user creation on logon"
+msgstr "로그인 시 사용자 생성 안 함"
+
+#: db/seeds/settings.rb:1402
+#, fuzzy
+#| msgid "Disables user creation on logon with a third-party application."
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr "타사 애플리케이션으로 로그인할 때 사용자 생성을 비활성화합니다."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Slack 알림"
@@ -22635,7 +22639,7 @@ msgstr "필수 매개변수 'group_id'이(가) 없습니다."
 msgid "The required parameter 'id' is missing."
 msgstr "필수 매개변수 'id'이(가) 없습니다."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "필수 매개변수 'key'이(가) 없습니다."
 
@@ -22697,7 +22701,7 @@ msgstr "필수 매개변수 'ticket_number'이(가) 없습니다."
 msgid "The required parameter 'user_id' is missing."
 msgstr "필수 매개변수 'user_id'이(가) 없습니다."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "필수 매개변수 'value'이(가) 없습니다."
 

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-18 09:49+0000\n"
-"Last-Translator: Martin Gruner <mg@zammad.com>\n"
+"PO-Revision-Date: 2026-11-30 22:12+0000\n"
+"Last-Translator: Murat Duman <mduman@metu.edu.tr>\n"
 "Language-Team: Turkish <https://translations.zammad.org/projects/zammad/"
 "zammad-stable/tr/>\n"
 "Language: tr\n"
@@ -7763,12 +7763,6 @@ msgstr "Disable Notifications"
 msgid "Disable the banner for the BETA switch"
 msgstr "BETA geçişi için afişi devre dışı bırakın"
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr ""
-"Üçüncü taraf bir uygulama ile oturum açıldığında kullanıcı oluşturmayı devre "
-"dışı bırakır."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -7913,8 +7907,7 @@ msgstr "%s için planlanan değişikliği gerçekten silmek istiyor musunuz?"
 msgid "Do you really want to set the visibility of this article to \"public\"?"
 msgstr ""
 "Bu yazının görünürlüğünü gerçekten \"herkese açık\" olarak ayarlamak istiyor "
-"musunuz (Herkese açık yaptığınızda sadece talebi oluşturan kullanıcı ve grup "
-"üyeleri yazdığınız cevabı görebilecektir.)?"
+"musunuz?"
 
 #: app/frontend/apps/desktop/components/CommonConfirmationDialog/CommonConfirmationDialog.vue:65
 msgid "Do you want to continue?"
@@ -9514,7 +9507,7 @@ msgstr "Genişletilmiş arama"
 msgid "External data source field"
 msgstr "Harici veri kaynağı alanı"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "Dizilerden zammad-eki bilgilerini ayıklayın"
 
@@ -14820,10 +14813,6 @@ msgstr "No unread notifications for you. :)"
 msgid "No unread notifications."
 msgstr "Okunmamış bildirim yok."
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "Oturum açma sırasında kullanıcı oluşturulmaz"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr "Geçerli Bilgi Tabanı kategorisi sağlanmadı."
@@ -19725,6 +19714,16 @@ msgstr "Site anahtarı"
 msgid "Skip"
 msgstr "Atla"
 
+#: db/seeds/settings.rb:1399
+msgid "Skip user creation on logon"
+msgstr "Oturum açarken kullanıcı oluşturma işlemini atla"
+
+#: db/seeds/settings.rb:1402
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr ""
+"Kullanıcılar üçüncü taraf bir uygulama aracılığıyla oturum açtıklarında, "
+"kullanıcı oluşturma işlemi atlanır."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Slack Bildirimleri"
@@ -22027,7 +22026,7 @@ msgstr "Gerekli parametre 'group_id' eksik."
 msgid "The required parameter 'id' is missing."
 msgstr "Gerekli parametre 'id' eksik."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "Gerekli 'key' parametresi eksik."
 
@@ -22087,7 +22086,7 @@ msgstr "Gerekli 'ticket_number' parametresi eksik."
 msgid "The required parameter 'user_id' is missing."
 msgstr "Gerekli parametre 'user_id' eksik."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "Gerekli parametre 'value' eksik."
 

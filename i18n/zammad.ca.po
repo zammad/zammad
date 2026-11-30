@@ -8499,11 +8499,6 @@ msgstr "Deshabilita les notificacions"
 msgid "Disable the banner for the BETA switch"
 msgstr ""
 
-#: db/seeds/settings.rb:1402
-#, fuzzy
-msgid "Disables user creation on logon with a third-party application."
-msgstr "Disables user creation on logon with a third-party application."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -10480,7 +10475,7 @@ msgstr "Cerca avançada"
 msgid "External data source field"
 msgstr "intern"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 #, fuzzy
 msgid "Extract zammad-attachment information from arrays"
 msgstr "Extract zammad-attachment information from arrays"
@@ -16708,11 +16703,6 @@ msgstr "No tens notificacions pendents de llegir. :)"
 msgid "No unread notifications."
 msgstr "Notificació"
 
-#: db/seeds/settings.rb:1399
-#, fuzzy
-msgid "No user creation on logon"
-msgstr "No user creation on logon"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr ""
@@ -22489,6 +22479,16 @@ msgstr "Paste key"
 msgid "Skip"
 msgstr "Saltar"
 
+#: db/seeds/settings.rb:1399
+#, fuzzy
+msgid "Skip user creation on logon"
+msgstr "No user creation on logon"
+
+#: db/seeds/settings.rb:1402
+#, fuzzy
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr "Disables user creation on logon with a third-party application."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 #, fuzzy
 #| msgid "Block Notifications"
@@ -25081,7 +25081,7 @@ msgstr "The required parameter 'group_id' is missing."
 msgid "The required parameter 'id' is missing."
 msgstr "The required parameter 'id' is missing."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 #, fuzzy
 msgid "The required parameter 'key' is missing."
 msgstr "The required parameter 'key' is missing."
@@ -25156,7 +25156,7 @@ msgstr "The required parameter 'ticket_number' is missing."
 msgid "The required parameter 'user_id' is missing."
 msgstr "The required parameter 'user_id' is missing."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 #, fuzzy
 msgid "The required parameter 'value' is missing."
 msgstr "The required parameter 'value' is missing."

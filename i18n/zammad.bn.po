@@ -7640,10 +7640,6 @@ msgstr "নোটিফিকেশন নিষ্ক্রিয় করু�
 msgid "Disable the banner for the BETA switch"
 msgstr "BETA সুইচের জন্য ব্যানার নিষ্ক্রিয় করুন"
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr "থার্ড-পার্টি অ্যাপ্লিকেশন দিয়ে লগঅনের সময় ব্যবহারকারী তৈরি নিষ্ক্রিয় করে।"
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9360,7 +9356,7 @@ msgstr "এক্সটেন্ডেড সার্চ"
 msgid "External data source field"
 msgstr "এক্সটার্নাল ডেটা সোর্স ফিল্ড"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "অ্যারে থেকে zammad-attachment তথ্য এক্সট্র্যাক্ট করুন"
 
@@ -14645,10 +14641,6 @@ msgstr "আপনার জন্য কোনো অপঠিত বিজ্�
 msgid "No unread notifications."
 msgstr "কোনো অপঠিত বিজ্ঞপ্তি নেই।"
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "লগইনের সময় কোনো ব্যবহারকারী তৈরি হবে না"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr "কোনো বৈধ নলেজ বেস ক্যাটাগরি প্রদান করা হয়নি।"
@@ -19521,6 +19513,18 @@ msgstr "সাইট কী"
 msgid "Skip"
 msgstr "এড়িয়ে যান"
 
+#: db/seeds/settings.rb:1399
+#, fuzzy
+#| msgid "No user creation on logon"
+msgid "Skip user creation on logon"
+msgstr "লগইনের সময় কোনো ব্যবহারকারী তৈরি হবে না"
+
+#: db/seeds/settings.rb:1402
+#, fuzzy
+#| msgid "Disables user creation on logon with a third-party application."
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr "থার্ড-পার্টি অ্যাপ্লিকেশন দিয়ে লগঅনের সময় ব্যবহারকারী তৈরি নিষ্ক্রিয় করে।"
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Slack বিজ্ঞপ্তি"
@@ -21828,7 +21832,7 @@ msgstr "প্রয়োজনীয় প্যারামিটার 'gro
 msgid "The required parameter 'id' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'id' অনুপস্থিত।"
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'key' অনুপস্থিত।"
 
@@ -21888,7 +21892,7 @@ msgstr "প্রয়োজনীয় প্যারামিটার 'tic
 msgid "The required parameter 'user_id' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'user_id' অনুপস্থিত।"
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'value' অনুপস্থিত।"
 

@@ -7670,11 +7670,6 @@ msgstr "通知を無効にする"
 msgid "Disable the banner for the BETA switch"
 msgstr "BETA切り替えのバナーを無効にする"
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr ""
-"サードパーティアプリケーションでのログオン時のユーザー作成を無効にします。"
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9400,7 +9395,7 @@ msgstr "拡張検索"
 msgid "External data source field"
 msgstr "外部データソースフィールド"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "配列からzammad添付情報を抽出"
 
@@ -14701,10 +14696,6 @@ msgstr "未読通知はありません。 :)"
 msgid "No unread notifications."
 msgstr "未読の通知はありません。"
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "ログイン時のユーザー作成はありません"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr "有効なナレッジベースのカテゴリが指定されていません。"
@@ -19583,6 +19574,19 @@ msgstr "サイトキー"
 msgid "Skip"
 msgstr "スキップ"
 
+#: db/seeds/settings.rb:1399
+#, fuzzy
+#| msgid "No user creation on logon"
+msgid "Skip user creation on logon"
+msgstr "ログイン時のユーザー作成はありません"
+
+#: db/seeds/settings.rb:1402
+#, fuzzy
+#| msgid "Disables user creation on logon with a third-party application."
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr ""
+"サードパーティアプリケーションでのログオン時のユーザー作成を無効にします。"
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Slack 通知"
@@ -21898,7 +21902,7 @@ msgstr "必須パラメータ 'group_id' が不足しています。"
 msgid "The required parameter 'id' is missing."
 msgstr "必須パラメータ 'id' が不足しています。"
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "必須パラメータ 'key' が不足しています。"
 
@@ -21958,7 +21962,7 @@ msgstr "必須パラメータ 'ticket_number' が不足しています。"
 msgid "The required parameter 'user_id' is missing."
 msgstr "必須パラメータ 'user_id' が不足しています。"
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "必須パラメータ 'value' が不足しています。"
 

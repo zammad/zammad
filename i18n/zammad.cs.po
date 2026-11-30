@@ -2,16 +2,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-04 09:12+0000\n"
+"PO-Revision-Date: 2026-11-26 22:12+0000\n"
 "Last-Translator: Mixer <mixer@mixercz.cz>\n"
 "Language-Team: Czech <https://translations.zammad.org/projects/zammad/zammad-"
-"development/cs/>\n"
+"stable/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.1\n"
 
 #. Default date format to use for the current locale.
 #. These placeholders are supported:
@@ -766,10 +766,8 @@ msgid "'%s' is not a valid IP address or CIDR range."
 msgstr "'%s' není platná IP adresa ani rozsah CIDR."
 
 #: app/models/setting/validation/backend_class.rb:19
-#, fuzzy
-#| msgid "'%s' is not a valid IP address or CIDR range."
 msgid "'%s' is not a valid backend for this setting."
-msgstr "'%s' není platná IP adresa ani rozsah CIDR."
+msgstr "'%s' není platný backend pro toto nastavení."
 
 #: app/frontend/apps/mobile/components/CommonTicketStateIndicator/CommonTicketStateIndicator.vue:63
 msgid "(state: %s)"
@@ -1232,7 +1230,7 @@ msgstr "Nástroje AI asistenta psaní"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
 msgid "AM/PM"
-msgstr ""
+msgstr "AM/PM"
 
 #: app/assets/javascripts/app/controllers/api.coffee:3
 #: db/seeds/permissions.rb:281
@@ -3364,13 +3362,11 @@ msgstr "Zpět k výsledkům vyhledávání"
 
 #: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:123
 msgid "Back to the calendar"
-msgstr ""
+msgstr "Zpět na kalendář"
 
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:94
-#, fuzzy
-#| msgid "Close the time picker"
 msgid "Back to the time picker"
-msgstr "Zavřít výběr času"
+msgstr "Zpět na výběr času"
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:99
 msgid "Background color"
@@ -3721,10 +3717,8 @@ msgstr "Kalendář"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
-#, fuzzy
-#| msgid "Calendar"
 msgid "Calendar week"
-msgstr "Kalendář"
+msgstr "Kalendářní týden"
 
 #: app/assets/javascripts/app/controllers/calendar.coffee:3
 #: db/seeds/permissions.rb:65
@@ -5026,10 +5020,8 @@ msgid "Content could not be loaded."
 msgstr "Obsah se nepodařilo načíst."
 
 #: app/models/store.rb:162
-#, fuzzy
-#| msgid "Content could not be loaded."
 msgid "Content is not a resizable image."
-msgstr "Obsah se nepodařilo načíst."
+msgstr "Obsah není obrázek, u kterého lze změnit velikost."
 
 #: app/frontend/apps/desktop/components/CommonSkeleton/CommonSkeleton.vue:13
 msgid "Content loader"
@@ -5774,10 +5766,8 @@ msgid "Custom instructions"
 msgstr "Vlastní instrukce"
 
 #: app/models/core_workflow.rb:91
-#, fuzzy
-#| msgid "The locale '%s' is not active."
 msgid "Custom module '%s' is not available."
-msgstr "Jazyk '%s' není aktivní."
+msgstr "Vlastní modul '%s' není k dispozici."
 
 #: app/assets/javascripts/app/controllers/_application_controller/form.coffee:208
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:523
@@ -7335,10 +7325,8 @@ msgid "Delete existing data of your system."
 msgstr "Mazat existující data ve vašem systému."
 
 #: db/seeds/schedulers.rb:97
-#, fuzzy
-#| msgid "Selected conditions"
 msgid "Delete expired MCP confirmations."
-msgstr "Vybrané podmínky"
+msgstr "Smazat prošlá potvrzení MCP."
 
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:118
 msgid "Delete immediately"
@@ -7664,10 +7652,6 @@ msgstr "Vypnout oznámení"
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:72
 msgid "Disable the banner for the BETA switch"
 msgstr "Vypnout banner přepínače BETA"
-
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr "Zakáže vytváření uživatelů při přihlášení přes aplikaci třetí strany."
 
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
@@ -8617,6 +8601,8 @@ msgid ""
 "Enable the MCP server, so that AI clients can use Zammad with personal "
 "access tokens."
 msgstr ""
+"Zapněte MCP server, aby AI klienti mohli používat Zammad s osobními "
+"přístupovými tokeny."
 
 #: db/seeds/settings.rb:6604
 msgid "Enable the activity stream on the dashboard."
@@ -9382,7 +9368,7 @@ msgstr "Rozšířené hledání"
 msgid "External data source field"
 msgstr "Pole externího zdroje dat"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "Extrahovat informace o přílohách Zammadu z polí"
 
@@ -10398,10 +10384,8 @@ msgid "Growth/Enterprise API (api.deepl.com)"
 msgstr "Growth/Enterprise API (api.deepl.com)"
 
 #: app/assets/javascripts/app/models/webhook.coffee:15
-#, fuzzy
-#| msgid "HMAC SHA1 Signature Token"
 msgid "HMAC signature token"
-msgstr "Podpisový token HMAC SHA1"
+msgstr "Podpisový token HMAC"
 
 #: db/seeds/settings.rb:5848
 msgid "HTML Email CSS Font"
@@ -11075,6 +11059,7 @@ msgstr "Akce s obrázkem"
 #: app/models/store.rb:169
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr ""
+"Obrázek překračuje maximální počet pixelů, u kterého lze změnit velikost."
 
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:61
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:29
@@ -12725,7 +12710,7 @@ msgstr "MAC adresa (jedinečný identifikátor zprávy)"
 #: app/assets/javascripts/app/views/api/access.jst.eco:42
 #: db/seeds/settings.rb:6929
 msgid "MCP server"
-msgstr ""
+msgstr "MCP server"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleBody.vue:113
 msgid "Machine-translated, some formatting may be lost."
@@ -14194,10 +14179,8 @@ msgid "Next answer: %s"
 msgstr "Další odpověď: %s"
 
 #: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:145
-#, fuzzy
-#| msgid "Next page"
 msgid "Next decade"
-msgstr "Další stránka"
+msgstr "Další desetiletí"
 
 #: app/frontend/apps/desktop/components/CommonImageViewer/CommonImageViewer.vue:76
 msgid "Next image"
@@ -14653,10 +14636,6 @@ msgstr "Nemáte žádná nepřečtená oznámení. :)"
 msgid "No unread notifications."
 msgstr "Žádná nepřečtená oznámení."
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "Nevytvářet uživatele při přihlášení"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr "Nebyla zadána platná kategorie znalostní báze."
@@ -14977,10 +14956,8 @@ msgid "OAuth2 token is expired!"
 msgstr "Platnost tokenu OAuth2 vypršela!"
 
 #: app/controllers/application_controller/authenticates.rb:77
-#, fuzzy
-#| msgid "OAuth2 token is expired!"
 msgid "OAuth2 token is revoked!"
-msgstr "Platnost tokenu OAuth2 vypršela!"
+msgstr "Token OAuth2 byl odvolán!"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:399
 msgid "OCR Model"
@@ -15201,10 +15178,8 @@ msgstr ""
 "zdrojů."
 
 #: app/controllers/long_polling_controller.rb:92
-#, fuzzy
-#| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
-msgstr "Zapne ověřování uživatelů pomocí %s."
+msgstr "Podporováno je jen ověřování na základě relace!"
 
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:37
 #: app/assets/javascripts/app/views/time_accounting/by_customer.jst.eco:23
@@ -15219,7 +15194,7 @@ msgstr ""
 
 #: app/controllers/settings_controller.rb:32
 msgid "Only the product logo can be updated with an image."
-msgstr ""
+msgstr "Obrázkem lze aktualizovat jen logo produktu."
 
 #: db/seeds/settings.rb:33
 msgid "Only used internally to propagate current web app version to clients."
@@ -16451,10 +16426,8 @@ msgid "Previous answer: %s"
 msgstr "Předchozí odpověď: %s"
 
 #: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:134
-#, fuzzy
-#| msgid "Previous page"
 msgid "Previous decade"
-msgstr "Předchozí stránka"
+msgstr "Předchozí desetiletí"
 
 #: app/frontend/apps/desktop/components/CommonImageViewer/CommonImageViewer.vue:64
 msgid "Previous image"
@@ -16545,10 +16518,8 @@ msgid "Process ticket escalations."
 msgstr "Zpracovat eskalace tiketů."
 
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/UnprocessableEmailWarning.vue:69
-#, fuzzy
-#| msgid "Download processing log"
 msgid "Processing log"
-msgstr "Stáhnout log zpracování"
+msgstr "Log zpracování"
 
 #: db/seeds/settings.rb:106
 msgid "Product Name"
@@ -16838,10 +16809,8 @@ msgid "Raw"
 msgstr "Nezpracované"
 
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/UnprocessableEmailWarning.vue:60
-#, fuzzy
-#| msgid "email"
 msgid "Raw email"
-msgstr "e-mail"
+msgstr "Nezpracovaný e-mail"
 
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryEventDetails/HistoryEventDetailsReaction.vue:19
 msgid "Reacted with %s to message %s from %s"
@@ -18443,10 +18412,8 @@ msgid "Secondary organizations cannot include the same organization twice."
 msgstr "Sekundární organizace nemohou obsahovat stejnou organizaci dvakrát."
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:91
-#, fuzzy
-#| msgid "Saved conditions"
 msgid "Seconds"
-msgstr "Uložené podmínky"
+msgstr "Sekundy"
 
 #: app/assets/javascripts/app/views/channel/form.jst.eco:67
 msgid "Secret"
@@ -19543,6 +19510,14 @@ msgstr "Klíč webu"
 msgid "Skip"
 msgstr "Přeskočit"
 
+#: db/seeds/settings.rb:1399
+msgid "Skip user creation on logon"
+msgstr "Přeskočit vytváření uživatele při přihlášení"
+
+#: db/seeds/settings.rb:1402
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr "Nevytváří uživatele, kteří se přihlásí přes aplikaci třetí strany."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Oznámení Slack"
@@ -20560,7 +20535,7 @@ msgstr "Znalostní bázi se nepodařilo vytvořit."
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:45
 msgid "The MCP server works only while token access is enabled."
-msgstr ""
+msgstr "MCP server funguje jen tehdy, když je zapnutý přístup přes token."
 
 #: app/services/service/avatar/image_validate.rb:20
 msgid "The MIME type of the image is invalid."
@@ -20630,6 +20605,8 @@ msgstr "Podpisový klíč PGP byl odvolán."
 msgid ""
 "The SSO environment variables and headers contain different user logins."
 msgstr ""
+"Proměnné prostředí a hlavičky SSO obsahují různá přihlašovací jména "
+"uživatelů."
 
 #: app/assets/javascripts/app/controllers/_channel/telegram.coffee:159
 msgid "The Telegram bot could not be saved."
@@ -20762,17 +20739,14 @@ msgstr ""
 "které už jsou v cílovém jazyce. %l"
 
 #: app/assets/javascripts/app/controllers/_integration/content_translation.coffee:292
-#, fuzzy
-#| msgid ""
-#| "The article language detection is disabled. Enable it to avoid "
-#| "translating articles that are already in the target language. %l"
 msgid ""
 "The article language detection is disabled. To avoid translating articles "
 "that are already in the target language, ask an administrator with access to "
 "the ticket settings to enable it."
 msgstr ""
-"Rozpoznání jazyka článku je vypnuté. Zapněte ho, aby se nepřekládaly články, "
-"které už jsou v cílovém jazyce. %l"
+"Rozpoznání jazyka článku je vypnuté. Aby se nepřekládaly články, které už "
+"jsou v cílovém jazyce, požádejte administrátora s přístupem k nastavení "
+"tiketů, aby ho zapnul."
 
 #: app/services/service/knowledge_base/answer/update/validator/concurrent_attachment_change.rb:33
 msgid ""
@@ -21243,10 +21217,8 @@ msgstr ""
 "Záznam byl vytvořen, ale je skrytý aktuálním vyhledáváním nebo filtrem."
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:81
-#, fuzzy
-#| msgid "The entry could not be created."
 msgid "The entry was not a valid date and has been cleared."
-msgstr "Záznam se nepodařilo vytvořit."
+msgstr "Zadaná hodnota nebyla platné datum, a proto byla vymazána."
 
 #: lib/sessions/event.rb:61
 msgid "The event could not be processed."
@@ -21835,7 +21807,7 @@ msgstr "Chybí požadovaný parametr 'group_id'."
 msgid "The required parameter 'id' is missing."
 msgstr "Chybí požadovaný parametr 'id'."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "Chybí požadovaný parametr 'key'."
 
@@ -21895,7 +21867,7 @@ msgstr "Chybí požadovaný parametr 'ticket_number'."
 msgid "The required parameter 'user_id' is missing."
 msgstr "Chybí požadovaný parametr 'user_id'."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "Chybí požadovaný parametr 'value'."
 
@@ -21910,13 +21882,15 @@ msgstr "Odpověď se nepodařilo zpracovat."
 
 #: lib/ai/provider/anthropic.rb:13
 msgid "The response was cut off because it reached the maximum output length."
-msgstr ""
+msgstr "Odpověď byla zkrácena, protože dosáhla maximální délky výstupu."
 
 #: lib/ai/provider/anthropic.rb:14
 msgid ""
 "The response was cut off because the request and the response together "
 "exceeded the context window of the model."
 msgstr ""
+"Odpověď byla zkrácena, protože požadavek a odpověď dohromady překročily "
+"kontextové okno modelu."
 
 #: app/controllers/ticket_articles_controller.rb:271
 msgid "The retried attachment download failed."
@@ -22319,7 +22293,7 @@ msgstr "Hodnota parametru 'payload->class_name' je neplatná."
 
 #: app/models/setting/validation/backend_class.rb:14
 msgid "The value of this setting has an invalid format."
-msgstr ""
+msgstr "Hodnota tohoto nastavení má neplatný formát."
 
 #: app/assets/javascripts/app/controllers/_ai/knowledge_base_features.coffee:137
 msgid "The vector index could not be updated."
@@ -25045,31 +25019,6 @@ msgstr ""
 #. This is the template file app/views/mailer/ticket_article_update_reaction/en.html.erb in ERB/HTML format.
 #. Please make sure to translate it to a valid corresponding output structure.
 #: app/views/mailer/ticket_article_update_reaction/en.html.erb
-#, fuzzy
-#| msgid ""
-#| "Updated ticket article (#{ticket.title})\n"
-#| "\n"
-#| "<div>Hi #{recipient.firstname},</div>\n"
-#| "<br>\n"
-#| "<div>\n"
-#| "<%= @objects[:article].preferences.dig('whatsapp', 'reaction', 'author') "
-#| "%> reacted with a <%= @objects[:article].preferences.dig('whatsapp', "
-#| "'reaction', 'emoji') %> to message from #{article.created_by.fullname}:\n"
-#| "</div>\n"
-#| "<br>\n"
-#| "<% if @objects[:article] %>\n"
-#| "  <div>\n"
-#| "    <blockquote type=\"cite\">\n"
-#| "    #{article.body_as_html}\n"
-#| "    </blockquote>\n"
-#| "  </div>\n"
-#| "<% end %>\n"
-#| "<br>\n"
-#| "<div>\n"
-#| "  <a href=\"#{config.http_type}://#{config.fqdn}/#ticket/zoom/"
-#| "#{ticket.id}/#{article.id}\" target=\"zammad_app\">View this in "
-#| "#{config.product_name}</a>\n"
-#| "</div>\n"
 msgid ""
 "Updated ticket article (#{ticket.title})\n"
 "\n"
@@ -25100,8 +25049,8 @@ msgstr ""
 "<div>Dobrý den, #{recipient.firstname},</div>\n"
 "<br>\n"
 "<div>\n"
-"<%= @objects[:article].preferences.dig('whatsapp', 'reaction', 'author') %> "
-"reagoval(a) pomocí <%= @objects[:article].preferences.dig('whatsapp', "
+"<%= h @objects[:article].preferences.dig('whatsapp', 'reaction', 'author') "
+"%> reagoval(a) pomocí <%= h @objects[:article].preferences.dig('whatsapp', "
 "'reaction', 'emoji') %> na zprávu od #{article.created_by.fullname}:\n"
 "</div>\n"
 "<br>\n"
@@ -25114,8 +25063,8 @@ msgstr ""
 "<% end %>\n"
 "<br>\n"
 "<div>\n"
-"  <a href=\"#{config.http_type}://#{config.fqdn}/#ticket/zoom/#{ticket.id}/"
-"#{article.id}\" target=\"zammad_app\">Zobrazit v #{config.product_name}</a>\n"
+"  <a href=\"#{config.http_type}://#{config.fqdn}/#ticket/zoom/#{ticket.id}/#"
+"{article.id}\" target=\"zammad_app\">Zobrazit v #{config.product_name}</a>\n"
 "</div>\n"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_generic_index.coffee:17
@@ -25300,6 +25249,8 @@ msgid ""
 "Used to sign each request with HMAC-SHA1 (X-Hub-Signature header) and HMAC-"
 "SHA256 (X-Hub-Signature-256 header)."
 msgstr ""
+"Slouží k podepsání každého požadavku pomocí HMAC-SHA1 (hlavička X-Hub-"
+"Signature) a HMAC-SHA256 (hlavička X-Hub-Signature-256)."
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:554
 msgid "Used when composing a Ticket article"

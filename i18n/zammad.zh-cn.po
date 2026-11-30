@@ -7933,14 +7933,6 @@ msgstr "关闭提醒"
 msgid "Disable the banner for the BETA switch"
 msgstr ""
 
-#: db/seeds/settings.rb:1402
-#, fuzzy
-#| msgid ""
-#| "Enables sending of an email notification to a user when they link their "
-#| "account with a third-party application."
-msgid "Disables user creation on logon with a third-party application."
-msgstr "当用户将其帐户与第三方应用程序链接时，可以向用户发送电子邮件通知。"
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9732,7 +9724,7 @@ msgstr "擴展搜尋"
 msgid "External data source field"
 msgstr "外部数据源字段"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "从阵列中提取Zammad-Attachment信息"
 
@@ -15562,10 +15554,6 @@ msgstr "你暂时没有未读通知. :)"
 msgid "No unread notifications."
 msgstr "通知"
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr ""
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr ""
@@ -20929,6 +20917,18 @@ msgstr "糊键"
 msgid "Skip"
 msgstr "跳过"
 
+#: db/seeds/settings.rb:1399
+msgid "Skip user creation on logon"
+msgstr ""
+
+#: db/seeds/settings.rb:1402
+#, fuzzy
+#| msgid ""
+#| "Enables sending of an email notification to a user when they link their "
+#| "account with a third-party application."
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr "当用户将其帐户与第三方应用程序链接时，可以向用户发送电子邮件通知。"
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Slack 通知"
@@ -23289,7 +23289,7 @@ msgstr "缺少所需的参数“ group_id”。"
 msgid "The required parameter 'id' is missing."
 msgstr "缺少所需的参数“ ID”。"
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "所需的参数“键”丢失。"
 
@@ -23353,7 +23353,7 @@ msgstr "缺少所需的参数“ ticket_number”。"
 msgid "The required parameter 'user_id' is missing."
 msgstr "缺少所需的参数“ user_id”。"
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "缺少所需的参数“值”。"
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-16 22:12+0000\n"
+"PO-Revision-Date: 2026-11-27 22:12+0000\n"
 "Last-Translator: Dusan Vuckovic <dv@zammad.com>\n"
 "Language-Team: Serbian (Cyrillic script) <https://translations.zammad.org/"
 "projects/zammad/zammad-stable/sr_Cyrl/>\n"
@@ -3773,7 +3773,7 @@ msgstr "Дневник позива"
 
 #: app/frontend/apps/desktop/pages/cti/views/CallerLog.vue:54
 msgid "Caller log unavailable"
-msgstr "Недоступна евиденција позива"
+msgstr "Недоступан дневник позива"
 
 #: app/frontend/apps/desktop/pages/cti/components/CallerLogNavigationItem.vue:119
 msgid "Caller notification"
@@ -7659,10 +7659,6 @@ msgstr "Искључи обавештења"
 msgid "Disable the banner for the BETA switch"
 msgstr "Искључи приказ дугмета за BETA интерфејс"
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr "Искључује отварање налога по пријави преко апликације трећег лица."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -8417,7 +8413,7 @@ msgstr "Празно"
 
 #: app/frontend/apps/desktop/pages/cti/views/CallerLog.vue:81
 msgid "Empty caller log"
-msgstr "Празна евиденција позива"
+msgstr "Празан дневник позива"
 
 #: app/assets/javascripts/app/views/dashboard.jst.eco:21
 msgid "Empty dashboard illustration"
@@ -9390,7 +9386,7 @@ msgstr "Проширена претрага"
 msgid "External data source field"
 msgstr "Поље удаљеног извора података"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "Издвоји информације о Zammad прилозима из низова"
 
@@ -10437,7 +10433,7 @@ msgstr "HTTP Basic Authentication корисник"
 
 #: app/assets/javascripts/app/controllers/widget/http_log.coffee:85
 msgid "HTTP Log"
-msgstr "HTTP евиденција приступа"
+msgstr "HTTP дневник приступа"
 
 #: db/seeds/settings.rb:399
 msgid "HTTP type"
@@ -14655,10 +14651,6 @@ msgstr "Немате непрочитаних обавештења. :)"
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover/NotificationList.vue:23
 msgid "No unread notifications."
 msgstr "Нема непрочитаних обавештења."
-
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "Без отварања налога по пријави"
 
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
@@ -19530,6 +19522,14 @@ msgstr "Веб кључ"
 msgid "Skip"
 msgstr "Прескочи"
 
+#: db/seeds/settings.rb:1399
+msgid "Skip user creation on logon"
+msgstr "Прескочи отварање налога по пријави"
+
+#: db/seeds/settings.rb:1402
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr "Искључује отварање налога по пријави преко апликације трећег лица."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Slack обавештења"
@@ -21817,7 +21817,7 @@ msgstr "Није пронађен обавезни параметар ’group_i
 msgid "The required parameter 'id' is missing."
 msgstr "Није пронађен обавезни параметар ’id’."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "Није пронађен обавезни параметар ’key’."
 
@@ -21877,7 +21877,7 @@ msgstr "Није пронађен обавезни параметар ’ticket_
 msgid "The required parameter 'user_id' is missing."
 msgstr "Није пронађен обавезни параметар ’user_id’."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "Није пронађен обавезни параметар ’value’."
 

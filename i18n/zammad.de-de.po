@@ -7810,12 +7810,6 @@ msgstr "Benachrichtigungen deaktivieren"
 msgid "Disable the banner for the BETA switch"
 msgstr "Deaktivieren Sie das Banner für den BETA-Schalter"
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr ""
-"Deaktiviert die Erstellung von Benutzern bei der Anmeldung über eine "
-"Drittanbieter-Anwendung."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9581,7 +9575,7 @@ msgstr "Erweiterte Suche"
 msgid "External data source field"
 msgstr "Feld für externe Datenquelle"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "Extrahieren von Zammad-Anhangsinformationen aus Arrays"
 
@@ -14916,10 +14910,6 @@ msgstr "Keine ungelesenen Benachrichtigungen. :)"
 msgid "No unread notifications."
 msgstr "Keine ungelesenen Benachrichtigungen."
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "Keine Erstellung von Benutzern bei der Anmeldung"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr "Keine gültige Kategorie für die Knowledge Base angegeben."
@@ -19869,6 +19859,20 @@ msgstr "Site Key"
 msgid "Skip"
 msgstr "Überspringen"
 
+#: db/seeds/settings.rb:1399
+#, fuzzy
+#| msgid "No user creation on logon"
+msgid "Skip user creation on logon"
+msgstr "Keine Erstellung von Benutzern bei der Anmeldung"
+
+#: db/seeds/settings.rb:1402
+#, fuzzy
+#| msgid "Disables user creation on logon with a third-party application."
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr ""
+"Deaktiviert die Erstellung von Benutzern bei der Anmeldung über eine "
+"Drittanbieter-Anwendung."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Benachrichtigungen für Slack"
@@ -22239,7 +22243,7 @@ msgstr "Der erforderliche Parameter 'group_id' fehlt."
 msgid "The required parameter 'id' is missing."
 msgstr "Der erforderliche Parameter 'id' fehlt."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "Der erforderliche Parameter 'key' fehlt."
 
@@ -22299,7 +22303,7 @@ msgstr "Der erforderliche Parameter 'ticket_number' fehlt."
 msgid "The required parameter 'user_id' is missing."
 msgstr "Der erforderliche Parameter 'user_id' fehlt."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "Der erforderliche Parameter 'value' fehlt."
 

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-19 22:12+0000\n"
-"Last-Translator: WKobes <github@wouterkobes.nl>\n"
+"PO-Revision-Date: 2026-11-26 22:12+0000\n"
+"Last-Translator: PhiVis <tolls-pattens-1e@icloud.com>\n"
 "Language-Team: Dutch <https://translations.zammad.org/projects/zammad/zammad-"
 "stable/nl/>\n"
 "Language: nl-nl\n"
@@ -481,8 +481,6 @@ msgstr "%s geleden"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleFooter.vue:29
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleBubble.vue:222
-#, fuzzy
-#| msgid "%s attached files"
 msgid "%s attached file(s)"
 msgstr "%s bijlagen"
 
@@ -8127,12 +8125,6 @@ msgstr "Meldingen uitschakelen"
 msgid "Disable the banner for the BETA switch"
 msgstr ""
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr ""
-"Schakelt het aanmaken van gebruikers uit bij het aanmelden met een "
-"applicatie van derden."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9968,7 +9960,7 @@ msgstr "Uitgebreid zoeken"
 msgid "External data source field"
 msgstr "Extern gegevensbronveld"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "Extraheer zammad-bijlage-informatie uit arrays"
 
@@ -15576,10 +15568,6 @@ msgstr "Je hebt geen ongelezen notificaties. :)"
 msgid "No unread notifications."
 msgstr "Geen ongelezen notificaties."
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "Geen gebruiker aanmaken bij inloggen"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr ""
@@ -20892,6 +20880,20 @@ msgstr "Plaktoets"
 msgid "Skip"
 msgstr "Overslaan"
 
+#: db/seeds/settings.rb:1399
+#, fuzzy
+#| msgid "No user creation on logon"
+msgid "Skip user creation on logon"
+msgstr "Geen gebruiker aanmaken bij inloggen"
+
+#: db/seeds/settings.rb:1402
+#, fuzzy
+#| msgid "Disables user creation on logon with a third-party application."
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr ""
+"Schakelt het aanmaken van gebruikers uit bij het aanmelden met een "
+"applicatie van derden."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Slack Notificaties"
@@ -23267,7 +23269,7 @@ msgstr "De vereiste parameter 'group_id' ontbreekt."
 msgid "The required parameter 'id' is missing."
 msgstr "De vereiste parameter 'id' ontbreekt."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "De vereiste parameter 'key' ontbreekt."
 
@@ -23331,7 +23333,7 @@ msgstr "De vereiste parameter 'ticket_number' ontbreekt."
 msgid "The required parameter 'user_id' is missing."
 msgstr "De vereiste parameter 'user_id' ontbreekt."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "De vereiste parameter 'value' ontbreekt."
 

@@ -7984,10 +7984,6 @@ msgstr "ปิดการแจ้งเตือน"
 msgid "Disable the banner for the BETA switch"
 msgstr ""
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr ""
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9871,7 +9867,7 @@ msgstr "การค้นหาเพิ่มเติม"
 msgid "External data source field"
 msgstr "ภายใน"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr ""
 
@@ -15712,10 +15708,6 @@ msgstr "ไม่มีการแจ้งเตือนที่ยังไ
 msgid "No unread notifications."
 msgstr "การแจ้งเตือน"
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr ""
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr ""
@@ -21235,6 +21227,14 @@ msgstr "วาง"
 msgid "Skip"
 msgstr "ข้าม"
 
+#: db/seeds/settings.rb:1399
+msgid "Skip user creation on logon"
+msgstr ""
+
+#: db/seeds/settings.rb:1402
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr ""
+
 #: app/models/webhook/pre_defined/slack.rb:5
 #, fuzzy
 #| msgid "Block Notifications"
@@ -23704,7 +23704,7 @@ msgstr ""
 msgid "The required parameter 'id' is missing."
 msgstr ""
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 #, fuzzy
 #| msgid "The required parameter 'payload->class_name' is missing."
 msgid "The required parameter 'key' is missing."
@@ -23776,7 +23776,7 @@ msgstr ""
 msgid "The required parameter 'user_id' is missing."
 msgstr "ไม่มีพารามิเตอร์ที่จำเป็น 'payload->class_name'"
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 #, fuzzy
 #| msgid "The required parameter 'payload->class_name' is missing."
 msgid "The required parameter 'value' is missing."

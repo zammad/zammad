@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-14 12:12+0000\n"
+"PO-Revision-Date: 2026-11-26 22:12+0000\n"
 "Last-Translator: Igor Costa <igor_sfx@yahoo.com.br>\n"
 "Language-Team: Portuguese (Brazil) <https://translations.zammad.org/projects/"
 "zammad/zammad-stable/pt_BR/>\n"
@@ -7748,11 +7748,6 @@ msgstr "Desabilitar notificações"
 msgid "Disable the banner for the BETA switch"
 msgstr "Desativar o banner para o botão de alternância da BETA"
 
-#: db/seeds/settings.rb:1402
-msgid "Disables user creation on logon with a third-party application."
-msgstr ""
-"Desativa a criação de usuários no logon com um aplicativo de terceiros."
-
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:23
 msgid ""
 "Disabling the notifications from all groups will turn off the limit. "
@@ -9492,7 +9487,7 @@ msgstr "Pesquisa avançada"
 msgid "External data source field"
 msgstr "Campo de fonte de dados externa"
 
-#: lib/search_index_backend.rb:843
+#: lib/search_index_backend.rb:849
 msgid "Extract zammad-attachment information from arrays"
 msgstr "Extraia informações de anexo Zammad de matrizes"
 
@@ -14793,10 +14788,6 @@ msgstr "Nenhuma notificação não lida. :)"
 msgid "No unread notifications."
 msgstr "Nenhuma notificação não lida."
 
-#: db/seeds/settings.rb:1399
-msgid "No user creation on logon"
-msgstr "Nenhuma criação de usuário no logon"
-
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
 msgstr "Nenhuma categoria válida da base de conhecimento fornecida."
@@ -19702,6 +19693,14 @@ msgstr "Chave do site"
 msgid "Skip"
 msgstr "Pular"
 
+#: db/seeds/settings.rb:1399
+msgid "Skip user creation on logon"
+msgstr "Não criar usuários no logon"
+
+#: db/seeds/settings.rb:1402
+msgid "Skips creating users when they sign in via a third-party application."
+msgstr "Não cria usuários quando eles entram por um aplicativo de terceiros."
+
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
 msgstr "Notificações do Slack"
@@ -22026,7 +22025,7 @@ msgstr "O parâmetro obrigatório 'group_id' está ausente."
 msgid "The required parameter 'id' is missing."
 msgstr "O parâmetro obrigatório 'id' está ausente."
 
-#: lib/search_index_backend.rb:766
+#: lib/search_index_backend.rb:772
 msgid "The required parameter 'key' is missing."
 msgstr "O parâmetro obrigatório 'key' está ausente."
 
@@ -22086,7 +22085,7 @@ msgstr "O parâmetro obrigatório 'ticket_number' está ausente."
 msgid "The required parameter 'user_id' is missing."
 msgstr "O parâmetro obrigatório 'user_id' está faltando."
 
-#: lib/search_index_backend.rb:767
+#: lib/search_index_backend.rb:773
 msgid "The required parameter 'value' is missing."
 msgstr "O parâmetro obrigatório 'value' está ausente."
 
