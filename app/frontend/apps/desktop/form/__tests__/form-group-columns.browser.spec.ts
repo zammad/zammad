@@ -143,18 +143,26 @@ describe('form group columns', () => {
   })
 
   it('shows a single field at full width in a group of half-size fields', async () => {
-    await mountFormGroup([{ name: 'State' }], { width: '400px', halfSizeFields: true })
+    await mountFormGroup([{ name: 'State' }], { halfSizeFields: true })
 
     expect(fieldWidths('State')).toEqual(['full'])
   })
 
   it('pairs the fields of a group of half-size fields', async () => {
     await mountFormGroup([{ name: 'State' }, { name: 'Priority' }, { name: 'Owner' }], {
-      width: '400px',
       halfSizeFields: true,
     })
 
     expect(fieldWidths('State', 'Priority', 'Owner')).toEqual(['half', 'half', 'full'])
     expect(isSameRow('State', 'Priority')).toBe(true)
+  })
+
+  it('shows the fields of a group of half-size fields at full width below the medium breakpoint', async () => {
+    await mountFormGroup([{ name: 'State' }, { name: 'Priority' }], {
+      width: '440px',
+      halfSizeFields: true,
+    })
+
+    expect(fieldWidths('State', 'Priority')).toEqual(['full', 'full'])
   })
 })

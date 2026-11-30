@@ -60,7 +60,7 @@ export const useEmailOutboundForm = (options: EmailOutboundFormOptions = {}) => 
               isLayout: true,
               element: 'div',
               attrs: {
-                class: 'grid grid-cols-2 gap-y-2.5 gap-x-3 col-span-2',
+                class: '@container grid grid-cols-2 gap-y-2.5 gap-x-3 col-span-2',
               },
               children: [
                 {
@@ -98,7 +98,7 @@ export const useEmailOutboundForm = (options: EmailOutboundFormOptions = {}) => 
                   name: 'port',
                   label: __('Port'),
                   type: 'text',
-                  outerClass: 'col-span-1',
+                  outerClass: 'col-span-full @md:col-span-1',
                   validation: 'number',
                   props: {
                     maxLength: 6,
@@ -109,8 +109,8 @@ export const useEmailOutboundForm = (options: EmailOutboundFormOptions = {}) => 
                   name: 'sslVerify',
                   label: __('SSL verification'),
                   type: 'toggle',
-                  outerClass: 'col-span-1',
-                  wrapperClass: 'mt-6',
+                  outerClass: 'col-span-full @md:col-span-1',
+                  wrapperClass: '@md:mt-6',
                   value: true,
                   props: {
                     variants: {

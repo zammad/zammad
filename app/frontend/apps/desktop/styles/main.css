@@ -164,9 +164,9 @@
     }
   }
 
-  /* Single-column style for all fields of a group (small+ breakpoint), unless they have no partner. */
+  /* Single-column style for all fields of a group (medium+ breakpoint), unless they have no partner. */
   .form-group.form-group-half-size-fields > :not([data-form-group-unpaired]) {
-    @apply @sm:col-span-1;
+    @apply @md:col-span-1;
   }
 
   /*
