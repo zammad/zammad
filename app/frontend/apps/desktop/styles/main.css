@@ -404,7 +404,11 @@
         color: rgb(204, 204, 204) !important;
       }
 
-      /* neutral 2 is the same for both themes */
+      /* neutral 2 */
+      [style*='color:rgb(153, 153, 153)'],
+      [style*='color: rgb(153, 153, 153)'] {
+        color: rgb(153, 153, 153) !important;
+      }
 
       /* neutral 3 */
       [style*='color:rgb(204, 204, 204)'],
