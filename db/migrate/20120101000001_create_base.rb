@@ -226,7 +226,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.references :user
       t.references :organization
     end
-    add_index :organizations_users, [:user_id]
+    add_index :organizations_users, %i[user_id organization_id], unique: true
     add_index :organizations_users, [:organization_id]
     add_foreign_key :organizations_users, :users
     add_foreign_key :organizations_users, :organizations
