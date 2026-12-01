@@ -105,6 +105,23 @@ RSpec.describe Gql::Mutations::GuidedSetup::SetSystemInformation, type: :graphql
             .to(Time.current.to_i)
         end
       end
+
+      context 'when logo is given but not supported' do
+        let(:image_data) { Base64.strict_encode64("%PDF-1.4\n") }
+        let(:variables)  { { input: required_variables.merge(logo: image_data) } }
+
+        it 'returns an error' do
+          gql.execute(query, variables: variables)
+
+          expect(gql.result.data)
+            .to include(
+              'success' => nil,
+              'errors'  => include(
+                'message' => 'The uploaded file is not a supported image or its dimensions are too large.', 'field' => 'logo'
+              )
+            )
+        end
+      end
     end
   end
 end

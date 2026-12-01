@@ -187,6 +187,33 @@ RSpec.describe Service::System::SetSystemInformation do
       end
     end
 
+    context 'when logo is given but not supported' do
+      let(:variables) { required_variables.merge(logo: "%PDF-1.4\n", locale_default: 'lt') }
+
+      it 'raises an error for the logo and changes nothing', :aggregate_failures do
+        expect { service_result }
+          .to raise_error(Exceptions::InvalidAttribute, %r{The uploaded file is not a supported image}) { expect(it.attribute).to eq('logo') }
+          .and not_change { Setting.get('product_logo') }
+          .and not_change { Setting.get('locale_default') }
+      end
+    end
+
+    context 'when only the resized logo is given but not supported' do
+      let(:variables) { required_variables.merge(logo_resize: "%PDF-1.4\n") }
+
+      it 'raises an error for the logo', :aggregate_failures do
+        expect { service_result }.to raise_error(Exceptions::InvalidAttribute) { expect(it.attribute).to eq('logo') }
+      end
+    end
+
+    context 'when an SVG logo is given' do
+      let(:variables) { required_variables.merge(logo: Rails.public_path.join('assets/images/icons/rss.svg').binread) }
+
+      it 'sets logo timestamp' do
+        expect { service_result }.to change { Setting.get('product_logo') }.to(Time.current.to_i)
+      end
+    end
+
     context 'when logo is not given' do
       let(:variables) { required_variables }
 

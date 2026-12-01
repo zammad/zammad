@@ -335,6 +335,20 @@ RSpec.describe Store, type: :model do
             end
           end
 
+          context 'with content without dimensions' do
+            let(:content_type) { 'image/png' }
+            let(:data) { Rails.root.join('test/data/image/1000x1000.png').binread }
+
+            before do
+              allow(Rszr::Image).to receive(:load).and_return(instance_double(Rszr::Image, width: 0, height: 0))
+            end
+
+            it 'cannot be resized and falls back to the content for OCR', :aggregate_failures do
+              expect(store.preferences).not_to include(:resizable)
+              expect(store.content_ocr).to eq(data)
+            end
+          end
+
           context 'with more pixels than Store::RESIZE_PIXELS_MAX' do
             let(:content_type) { 'image/png' }
             let(:data) { Rails.root.join('test/data/image/1000x1000.png').binread }

@@ -609,6 +609,31 @@ RSpec.describe 'Settings', type: :request do
       end
     end
 
+    context 'with an image above the pixel limit', authenticated_as: :admin_branding do
+      before { stub_const('Store::RESIZE_PIXELS_MAX', 24) }
+
+      it 'does not change the product logo', :aggregate_failures do
+        expect { put "/api/v1/settings/image/#{product_logo.id}", params: params, as: :json }
+          .not_to change { product_logo.reload.state_current }
+        expect(response).to have_http_status(:ok)
+        expect(json_response).to include(
+          'result'  => 'invalid',
+          'message' => 'The uploaded file is not a supported image or its dimensions are too large.',
+        )
+      end
+    end
+
+    context 'without an image', authenticated_as: :admin_branding do
+      it 'does not change the product logo', :aggregate_failures do
+        expect { put "/api/v1/settings/image/#{product_logo.id}", params: {}, as: :json }
+          .not_to change { product_logo.reload.state_current }
+        expect(json_response).to include(
+          'result'  => 'invalid',
+          'message' => 'The uploaded image could not be processed. Need data:image in logo or logo_resize param.',
+        )
+      end
+    end
+
     context 'with the branding permission', authenticated_as: :admin_branding do
       it 'changes the product logo', :aggregate_failures do
         expect { put "/api/v1/settings/image/#{product_logo.id}", params: params, as: :json }

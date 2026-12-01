@@ -49,9 +49,15 @@ class SettingsController < ApplicationController
     logo_timestamp = Service::SystemAssets::ProductLogo.store(logo_content[:logo], logo_content[:logo_resize])
 
     if !logo_timestamp
+      message = if logo_content.empty?
+                  __('The uploaded image could not be processed. Need data:image in logo or logo_resize param.')
+                else
+                  __('The uploaded file is not a supported image or its dimensions are too large.')
+                end
+
       render json: {
         result:  'invalid',
-        message: __('The uploaded image could not be processed. Need data:image in logo or logo_resize param.'),
+        message: message,
       }
       return
     end

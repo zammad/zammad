@@ -4410,7 +4410,7 @@ msgstr ""
 msgid "Content could not be loaded."
 msgstr ""
 
-#: app/models/store.rb:166
+#: app/services/service/image_processing/validate_decodable.rb:54
 msgid "Content is not a resizable image."
 msgstr ""
 
@@ -9741,7 +9741,7 @@ msgstr ""
 msgid "Image actions"
 msgstr ""
 
-#: app/models/store.rb:173
+#: app/services/service/image_processing/validate_decodable.rb:32
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr ""
 
@@ -20204,7 +20204,12 @@ msgstr ""
 msgid "The type of the private key is wrong."
 msgstr ""
 
-#: app/controllers/settings_controller.rb:49
+#: app/controllers/settings_controller.rb:50
+#: app/services/service/system/set_system_information.rb:60
+msgid "The uploaded file is not a supported image or its dimensions are too large."
+msgstr ""
+
+#: app/controllers/settings_controller.rb:48
 msgid "The uploaded image could not be processed. Need data:image in logo or logo_resize param."
 msgstr ""
 

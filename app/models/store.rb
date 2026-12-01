@@ -242,42 +242,26 @@ returns
   end
 
   def image_resize_via_temp_file(content, width)
-    raise __('Content is not a resizable image.') if !resizable_content?(content)
+    Service::ImageProcessing::ValidateDecodable.execute(content:, signatures: RESIZABLE_SIGNATURES, pixels_max: RESIZE_PIXELS_MAX) do |path|
+      image = Rszr::Image.load(path)
 
-    temp_file = ::Tempfile.new
-    temp_file.binmode
-    temp_file.write(content)
-    temp_file.close
+      # do not resize image if image is smaller or already same size
+      next if image.width <= width
 
-    raise __('Image exceeds the maximum resizable pixel count.') if image_oversized?(temp_file.path)
+      # do not resize image if new height is smaller then 7px (images
+      # with small height are usually useful to resize)
+      ratio = image.width / width
+      next if image.height / ratio <= 6
 
-    image = Rszr::Image.load(temp_file.path)
+      original_format = image.format
 
-    # do not resize image if image is smaller or already same size
-    return if image.width <= width
-
-    # do not resize image if new height is smaller then 7px (images
-    # with small height are usually useful to resize)
-    ratio = image.width / width
-    return if image.height / ratio <= 6
-
-    original_format = image.format
-
-    image.resize!(width, :auto)
-    temp_file_resize = ::Tempfile.new.path
-    image.save(temp_file_resize, format: original_format)
-    ::File.binread(temp_file_resize)
-  end
-
-  def resizable_content?(content)
-    content.to_s.byteslice(0, 4).b.start_with?(*RESIZABLE_SIGNATURES)
-  end
-
-  def image_oversized?(path)
-    # Header-only load: autorotate would turn!/flop! the image during load and decode it in full before the check.
-    image = Rszr::Image.load(path, autorotate: false)
-
-    image.width * image.height > RESIZE_PIXELS_MAX
+      image.resize!(width, :auto)
+      temp_file_resize = ::Tempfile.new.path
+      image.save(temp_file_resize, format: original_format)
+      ::File.binread(temp_file_resize)
+    end
+  rescue Service::ImageProcessing::ValidateDecodable::EmptyImageError
+    nil
   end
 
   def image_resize(content, width, no_cache: false)

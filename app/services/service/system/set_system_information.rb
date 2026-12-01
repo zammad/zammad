@@ -44,11 +44,20 @@ class Service::System::SetSystemInformation < Service::Base
     params[:locale_default]   = kwargs[:locale_default]   if kwargs[:locale_default].present?
     params[:timezone_default] = kwargs[:timezone_default] if kwargs[:timezone_default].present?
 
-    if (logo_timestamp = Service::SystemAssets::ProductLogo.store(kwargs[:logo], kwargs[:logo_resize]))
+    if (logo_timestamp = store_logo(kwargs[:logo], kwargs[:logo_resize]))
       params[:product_logo] = logo_timestamp
     end
 
     params
+  end
+
+  def store_logo(logo, logo_resize)
+    logo_timestamp = Service::SystemAssets::ProductLogo.store(logo, logo_resize)
+
+    return logo_timestamp if logo_timestamp
+    return if logo.blank? && logo_resize.blank?
+
+    raise Exceptions::InvalidAttribute.new('logo', __('The uploaded file is not a supported image or its dimensions are too large.'))
   end
 
   def update_settings
