@@ -37,10 +37,10 @@ RSpec.describe 'Desktop > Login', app: :desktop_view, authenticated_as: false, t
     before do
       open_desktop('/login')
       sign_in(username: 'admin@example.com', password: 'test')
-      wait_for_test_flag('useSessionUserStore.getCurrentUser.loaded', skip_clearing: true)
 
-      # Firefox reports a route component still loading when the page is left as an uncaught error.
-      main_content.get_by_text("Hello, #{User.find_by(login: 'admin@example.com').fullname}!").wait_for(state: 'visible')
+      # The router changes the URL only after loading the route's chunk, Firefox reports a chunk cut off
+      #   by leaving as an uncaught error.
+      page.wait_for_url(%r{/desktop/(?!login)})
 
       # Left first, so that the open app does not notice the ended session itself.
       page.goto('about:blank')

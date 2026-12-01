@@ -13,7 +13,6 @@ RSpec.describe 'Mobile > Login', app: :mobile, authenticated_as: false, type: :p
   def sign_in_and_leave
     open_mobile('/login')
     sign_in(username: 'admin@example.com', password: 'test')
-    wait_for_test_flag('useSessionUserStore.getCurrentUser.loaded', skip_clearing: true)
 
     # Firefox reports a route component still loading when the page is left as an uncaught error.
     home.wait_for(state: 'visible')
