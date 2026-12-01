@@ -21,7 +21,7 @@
 'lint: shellcheck':
   extends:
     - .template_lint
-  timeout: 2 minutes
+  timeout: 4 minutes
   image: koalaman/shellcheck-alpine:stable
   cache: []
   before_script: []
@@ -79,7 +79,7 @@
 'lint: markdown, coffee & css':
   extends:
     - .template_lint
-  timeout: 5 minutes
+  timeout: 6 minutes
   cache: !reference [.cache, read_only_nodejs]
   before_script:
     - !reference [.scripts, pnpm_install]
@@ -124,7 +124,7 @@
 'lint: orphaned ruby gems':
   extends:
     - .template_lint_rails
-  timeout: 2 minutes
+  timeout: 4 minutes
   allow_failure: true
   rules:
     - !reference [.job_rules, variable_filters]
@@ -135,7 +135,7 @@
 'update CI variables':
   extends:
     - .template_lint_rails
-  timeout: 4 minutes
+  timeout: 6 minutes
   rules:
     - !reference [.job_rules, variable_filters]
     - if: $CI_PIPELINE_SOURCE != "schedule"
@@ -151,7 +151,7 @@
     name: 'zricethezav/gitleaks:latest'
     entrypoint: ['']
   cache: []
-  timeout: 2 minutes
+  timeout: 4 minutes
   variables:
     # Go uses all CPUs by default.
     GOMAXPROCS: 1
