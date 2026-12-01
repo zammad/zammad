@@ -112,19 +112,20 @@ class Checklist < ApplicationModel
     end
   end
 
-  def self.create_from_template!(ticket, template)
+  def self.create_from_template!(ticket, template, sourceable: nil)
     ensure_template_active!(template)
 
     ActiveRecord::Base.transaction do
       # Refreshed behind the lock, so the ticket's check for an existing checklist judges the stored
       #   state rather than a copy another request has changed since.
       ticket.reload(lock: 'FOR NO KEY UPDATE')
+      ticket.history_change_source_attribute(sourceable, 'checklist_id')
 
-      Checklist.create!(name: template.name, ticket:)
+      Checklist.create!(name: template.name, ticket:) { |checklist| checklist.history_change_source_attribute(sourceable, 'created') }
         .tap do |checklist|
           sorted_item_ids = template
             .sorted_items
-            .map { |elem| checklist.items.create!(text: elem.text, initial_clone: true) }
+            .map { |elem| create_item_from_template!(checklist, elem, sourceable:) }
             .pluck(:id)
 
           checklist.update! sorted_item_ids:
@@ -132,7 +133,7 @@ class Checklist < ApplicationModel
     end
   end
 
-  def self.add_from_template!(ticket, template)
+  def self.add_from_template!(ticket, template, sourceable: nil)
     ensure_template_active!(template)
 
     # A savepoint, because the perform action rescues a failed write inside the job's slice
@@ -145,9 +146,9 @@ class Checklist < ApplicationModel
       checklist_id = Ticket.where(id: ticket.id).lock('FOR NO KEY UPDATE').pick(:checklist_id)
 
       if checklist_id
-        append_from_template!(Checklist.lock('FOR NO KEY UPDATE').find(checklist_id), template)
+        append_from_template!(Checklist.lock('FOR NO KEY UPDATE').find(checklist_id), template, sourceable:)
       else
-        create_from_template!(ticket, template)
+        create_from_template!(ticket, template, sourceable:)
       end
     end
   end
@@ -156,7 +157,7 @@ class Checklist < ApplicationModel
     Ticket.where(checklist_id:).lock('FOR NO KEY UPDATE').pick(:id)
   end
 
-  def self.append_from_template!(checklist, template)
+  def self.append_from_template!(checklist, template, sourceable: nil)
     template_items = template.sorted_items.to_a
 
     # initial_clone skips the per-item limit validation, so the limit is checked before anything is written.
@@ -164,13 +165,20 @@ class Checklist < ApplicationModel
       raise Exceptions::UnprocessableContent, __('Checklist items are limited to 100 items per checklist.')
     end
 
-    new_item_ids = template_items.map { |elem| checklist.items.create!(text: elem.text, initial_clone: true).id.to_s }
+    new_item_ids = template_items.map { |elem| create_item_from_template!(checklist, elem, sourceable:).id.to_s }
 
     checklist.update! sorted_item_ids: checklist.sorted_item_ids + new_item_ids
 
     checklist
   end
   private_class_method :append_from_template!
+
+  def self.create_item_from_template!(checklist, template_item, sourceable: nil)
+    checklist.items.create!(text: template_item.text, initial_clone: true) do |item|
+      item.history_change_source_attribute(sourceable, 'created')
+    end
+  end
+  private_class_method :create_item_from_template!
 
   def self.ensure_template_active!(template)
     return if template.active

@@ -849,6 +849,18 @@ RSpec.describe 'Ticket::PerformChanges', :aggregate_failures do
       expect(object.checklist.sorted_items.map(&:text)).to eq(['Template item 1', 'Template item 2'])
     end
 
+    it 'lists the checklist changes under the trigger in the history (#6621)' do
+      object.perform_changes(performable, 'trigger', object, 1)
+
+      expect(History.where(related_o_id: object.id).or(History.where(o_id: object.id, history_attribute: History::Attribute.where(name: 'checklist'))))
+        .to contain_exactly(
+          have_attributes(history_object: have_attributes(name: 'Checklist'), value_to: template.name, sourceable: performable),
+          have_attributes(history_object: have_attributes(name: 'Ticket'), value_to: template.name, sourceable: performable),
+          have_attributes(history_object: have_attributes(name: 'Checklist::Item'), value_to: 'Template item 1', sourceable: performable),
+          have_attributes(history_object: have_attributes(name: 'Checklist::Item'), value_to: 'Template item 2', sourceable: performable),
+        )
+    end
+
     context 'when the ticket already has a checklist' do
       let(:checklist) { create(:checklist, name: 'Existing checklist', item_count: 1, ticket: object) }
 
@@ -860,6 +872,16 @@ RSpec.describe 'Ticket::PerformChanges', :aggregate_failures do
         expect(object.reload.checklist).to have_attributes(id: checklist.id, name: 'Existing checklist')
         expect(object.checklist.sorted_items.map(&:text).last(2)).to eq(['Template item 1', 'Template item 2'])
         expect(object.checklist.items.count).to eq(3)
+      end
+
+      it 'lists the added items under the trigger in the history (#6621)' do
+        object.perform_changes(performable, 'trigger', object, 1)
+
+        expect(History.where(related_o_id: object.id, history_object: History::Object.where(name: 'Checklist::Item')).last(2))
+          .to contain_exactly(
+            have_attributes(value_to: 'Template item 1', sourceable: performable),
+            have_attributes(value_to: 'Template item 2', sourceable: performable),
+          )
       end
     end
 
