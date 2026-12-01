@@ -56,7 +56,7 @@ Rails.application.config.content_security_policy do |policy| # rubocop:disable M
   policy.frame_src       frame_src
   policy.img_src         '*', :data, :blob
   policy.object_src      :none
-  policy.script_src      :self, :unsafe_eval
+  policy.script_src      :self
   policy.style_src       :self, :unsafe_inline
 
   if Rails.env.development?

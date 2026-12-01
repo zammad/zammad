@@ -116,6 +116,14 @@ instead.
 
 ## 7.4
 
+### Zammad removed `'unsafe-eval'` from its production Content Security Policy
+
+**Who is affected?** Developers of custom packages that evaluate strings as JavaScript or compile WebAssembly in the browser.
+
+⚠️ Update affected packages to run without `eval()`, `new Function()`, or browser-side WebAssembly compilation.
+
+**Related issue:** [#6087](https://github.com/zammad/zammad/issues/6087)
+
 ### The `eval` group of the Core Workflow result was removed
 
 **Who is affected?** Developers of third-party packages, patches or add-ons with custom Core Workflow
