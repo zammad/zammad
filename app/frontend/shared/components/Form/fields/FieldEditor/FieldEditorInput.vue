@@ -324,6 +324,10 @@ const editor = useEditor({
       return false
     },
     handleDrop(view, event) {
+      // A dragged image carries its file too: uploading it would leave the original in place. A drag
+      //   that ended outside of the editor can leave `dragging` set, an OS file drop has no HTML.
+      if (view.dragging && event.dataTransfer?.types.includes('text/html')) return false
+
       if (!hasImageExtension.value) return
 
       if (isReduced) return dropFilesInstead(event, editor.value)

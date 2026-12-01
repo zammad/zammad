@@ -67,6 +67,18 @@ const onLoadImage = () => {
   testFlags.set('editor.imageResized')
 }
 
+// After a drop outside of the editor, tiptap's node view swallows the `dragend`, so ProseMirror would
+//   keep the image as the slice of the next HTML drop. Matched by its slice: a document change during
+//   the drag replaces the `Dragging` object, keeping the slice.
+const releaseDrag = () => {
+  const { view } = props.editor
+  const dragSlice = view.dragging?.slice
+
+  setTimeout(() => {
+    if (dragSlice && view.dragging?.slice === dragSlice) view.dragging = null
+  }, 50)
+}
+
 const frame = useTemplateRef<InstanceType<typeof DraggableResizable>>('frame')
 
 // The frame takes the focus from the editor, else ProseMirror would handle the arrow keys.
@@ -309,6 +321,7 @@ const toolbarActions = computed<ImageToolbarAction[]>(() => [
       @click="startResizing"
       @keydown.space.prevent="startResizing"
       @keydown.enter.prevent="startResizing"
+      @dragend="releaseDrag"
     >
       <ImageFailedUploadOverlay
         v-if="uploadFailed"
@@ -320,6 +333,8 @@ const toolbarActions = computed<ImageToolbarAction[]>(() => [
         </template>
       </ImageFailedUploadOverlay>
 
+      <!-- tiptap hands a drag inside a node view to ProseMirror only from its drag handle, else the
+        browser drops a copy of the image and leaves the original in place. -->
       <img
         class="block"
         :src="src"
@@ -327,6 +342,7 @@ const toolbarActions = computed<ImageToolbarAction[]>(() => [
         v-bind="sizeAttributes"
         :title="node.attrs.title"
         :draggable="isDraggable"
+        :data-drag-handle="isDraggable ? '' : undefined"
         @load="onLoadImage"
       />
     </button>
