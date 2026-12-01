@@ -196,4 +196,37 @@ RSpec.describe CanSelector::AdvancedSorting::SelectFieldSort, db_strategy: :rese
       end
     end
   end
+
+  context 'when sorting tickets by an attribute without historical options' do
+    let(:types) do
+      Ticket
+        .raw_selectors({}, order_by: [{ column: 'type', direction: }], locale: 'en-us', access: 'ignore')
+        .where(type: ['Incident', 'Problem', 'Request for Change'])
+        .map(&:type)
+    end
+
+    before do
+      ObjectManager::Attribute.get(object: 'Ticket', name: 'type').tap do |attribute|
+        attribute.update!(data_option: attribute.data_option.except(:historical_options))
+      end
+
+      ['Problem', 'Request for Change', 'Incident'].each { |type| create(:ticket, type:) }
+    end
+
+    context 'with ascending direction' do
+      let(:direction) { 'ASC' }
+
+      it 'sorts by the options of the attribute' do
+        expect(types).to eq(['Incident', 'Problem', 'Request for Change'])
+      end
+    end
+
+    context 'with descending direction' do
+      let(:direction) { 'DESC' }
+
+      it 'sorts by the options of the attribute in reverse' do
+        expect(types).to eq(['Request for Change', 'Problem', 'Incident'])
+      end
+    end
+  end
 end
