@@ -211,6 +211,7 @@ RSpec.describe KnowledgeBase::Answer, current_user_id: 1, type: :model do
 
   describe '.visible_by_categories' do
     include_context 'basic Knowledge Base'
+
     let(:struct) { KnowledgeBase::AccessibleCategories::CategoriesStruct.new }
 
     before do

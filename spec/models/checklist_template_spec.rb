@@ -7,6 +7,7 @@ require 'models/checklist_template/has_audit_logs_examples'
 RSpec.describe ChecklistTemplate, :aggregate_failures, current_user_id: 1, type: :model do
   it_behaves_like 'HasAuditLogs', update_attribute: 'name', update_value: 'Some updated name'
   it_behaves_like 'ChecklistTemplate::HasAuditLogs'
+
   describe '#replace_items!' do
     let(:template) { create(:checklist_template, item_count: 0) }
 

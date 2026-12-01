@@ -5,6 +5,7 @@ require 'models/concerns/has_audit_logs_examples'
 
 RSpec.describe Template, type: :model do
   it_behaves_like 'HasAuditLogs', update_attribute: 'name', update_value: 'Some updated name'
+
   describe 'validation' do
     it 'uses Validations::VerifyPerformRulesValidator' do
       expect(described_class).to have_validator(Validations::VerifyPerformRulesValidator).on(:options)

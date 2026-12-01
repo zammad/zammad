@@ -5,6 +5,7 @@ require 'models/core_workflow/base'
 
 RSpec.describe 'CoreWorkflow > Attribute types', db_strategy: :reset, type: :model do
   include_context 'with core workflow base'
+
   include CoreWorkflowFieldMatrix
 
   let(:object_name) { 'Ticket' }
