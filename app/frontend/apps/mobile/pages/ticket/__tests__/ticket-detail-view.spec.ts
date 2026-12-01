@@ -789,6 +789,120 @@ describe('ticket viewers inside a ticket', () => {
 
     expect(view.queryByRole('button', { name: 'Show ticket viewers' })).not.toBeInTheDocument()
   })
+
+  const mockDeferredLiveUserUpsert = () => {
+    const pendingUpserts = new Map<string, () => void>()
+
+    const mockUpsert = mockGraphQLApi(TicketLiveUserUpsertDocument).willBehave(
+      ({ id }: { id: string }) =>
+        new Promise((resolve) => {
+          pendingUpserts.set(id, () =>
+            resolve({
+              data: {
+                ticketLiveUserUpsert: {
+                  success: true,
+                  errors: null,
+                  __typename: 'TicketLiveUserUpsertPayload',
+                },
+              },
+            }),
+          )
+        }),
+    )
+
+    const storeLiveUser = async (ticketInternalId: number) => {
+      pendingUpserts.get(convertToGraphQLId('Ticket', ticketInternalId))?.()
+      await flushPromises()
+    }
+
+    return { mockUpsert, storeLiveUser }
+  }
+
+  const liveUsers = {
+    data: {
+      ticketLiveUserUpdates: {
+        liveUsers: [
+          {
+            user: {
+              id: 'gid://zammad/User/160',
+              firstname: 'Agent 1',
+              lastname: 'Test',
+              fullname: 'Agent 1 Test',
+              __typename: 'User',
+            },
+            apps: [
+              {
+                name: 'mobile',
+                editing: false,
+                lastInteraction: '2022-01-31T16:45:53Z',
+                __typename: 'TicketLiveUserApp',
+              },
+            ],
+            __typename: 'TicketLiveUser',
+          },
+        ],
+        __typename: 'TicketLiveUserUpdatesPayload',
+      },
+    },
+  }
+
+  const visitAsAgent = async (url: string) => {
+    mockUserCurrent({
+      lastname: 'Doe',
+      firstname: 'John',
+      fullname: 'John Doe',
+      id: convertToGraphQLId('User', 4),
+    })
+    mockPermissions(['ticket.agent'])
+
+    return visitView(url)
+  }
+
+  it('subscribes to viewers only after the own live user entry is stored', async () => {
+    const { waitUntilTicketLoaded, mockTicketLiveUsersSubscription } = mockTicketDetailViewGql()
+    const { mockUpsert, storeLiveUser } = mockDeferredLiveUserUpsert()
+
+    const view = await visitAsAgent('/tickets/1')
+
+    await waitUntilTicketLoaded()
+    await waitUntil(() => mockUpsert.calls.behave === 1)
+
+    await mockTicketLiveUsersSubscription.next(liveUsers)
+
+    expect(view.queryByRole('button', { name: 'Show ticket viewers' })).not.toBeInTheDocument()
+
+    await storeLiveUser(1)
+    await mockTicketLiveUsersSubscription.next(liveUsers)
+
+    expect(await view.findByRole('button', { name: 'Show ticket viewers' })).toBeInTheDocument()
+  })
+
+  it('subscribes to viewers only after the entry of the last opened ticket is stored', async () => {
+    const { waitUntilTicketLoaded, mockTicketLiveUsersSubscription } = mockTicketDetailViewGql()
+    const { mockUpsert, storeLiveUser } = mockDeferredLiveUserUpsert()
+
+    const view = await visitAsAgent('/tickets/1')
+
+    await waitUntilTicketLoaded()
+    await waitUntil(() => mockUpsert.calls.behave === 1)
+    await storeLiveUser(1)
+
+    const router = getTestRouter()
+
+    await router.push('/tickets/2')
+    await router.push('/tickets/3')
+    await waitUntil(() => mockUpsert.calls.behave === 3)
+
+    await storeLiveUser(2)
+    await mockTicketLiveUsersSubscription.next(liveUsers)
+
+    expect(view.queryByRole('button', { name: 'Show ticket viewers' })).not.toBeInTheDocument()
+
+    await storeLiveUser(3)
+    await mockTicketLiveUsersSubscription.next(liveUsers)
+
+    expect(await view.findByRole('button', { name: 'Show ticket viewers' })).toBeInTheDocument()
+  })
 })
 
 describe('ticket add/edit reply article', () => {
