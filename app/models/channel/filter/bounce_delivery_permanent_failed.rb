@@ -82,7 +82,6 @@ module Channel::Filter::BounceDeliveryPermanentFailed
     %w[to cc].each do |line|
       next if article[line].blank?
 
-      recipients = []
       begin
         list = Mail::AddressList.new(article[line])
         list.addresses.each do |address|
@@ -92,9 +91,11 @@ module Channel::Filter::BounceDeliveryPermanentFailed
         end
       rescue
         Rails.logger.info "Unable to parse email address in '#{article[line]}'"
+        return []
       end
     end
 
+    recipients.uniq!
     return [] if recipients.many?
 
     recipients
