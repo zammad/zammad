@@ -18844,6 +18844,10 @@ msgstr ""
 msgid "The URL to this installation of Zammad."
 msgstr ""
 
+#: lib/whatsapp/client.rb:25
+msgid "The WhatsApp Cloud API responded with HTTP status %s."
+msgstr ""
+
 #: lib/whatsapp/webhook/configuration.rb:25
 msgid "The WhatsApp channel webhook configuration could not be verified."
 msgstr ""

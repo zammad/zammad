@@ -126,6 +126,23 @@ RSpec.describe Service::Ticket::Article::Type::WhatsappMessage::Deliver do
           it_behaves_like 'successful delivery'
         end
 
+        context 'with a rate limit response without a Graph error object' do
+          before do
+            stub_request(:post, %r{\Ahttps://graph\.facebook\.com/v\d+\.\d+/\d+/messages\z})
+              .to_return(status: 429, body: '{}', headers: { 'Content-Type' => 'application/json' })
+          end
+
+          it 'raises a temporary delivery error and records the failure', :aggregate_failures do
+            expect { service_result }.to raise_error(Service::Ticket::Article::Type::TemporaryDeliveryError, %r{The WhatsApp Cloud API responded with HTTP status 429\.})
+
+            expect(article.reload.preferences).to include(
+              delivery_status:         'fail',
+              delivery_status_message: include('The WhatsApp Cloud API responded with HTTP status 429.'),
+              delivery_retry:          1,
+            )
+          end
+        end
+
         context 'with unsuccessful response' do
           before do
             allow_any_instance_of(WhatsappSdk::Api::Messages).to receive(:send_text).and_return(internal_response)
