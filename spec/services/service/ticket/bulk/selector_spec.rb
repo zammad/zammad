@@ -32,7 +32,7 @@ RSpec.describe Service::Ticket::Bulk::Selector do
         allow(Ticket::Overviews)
           .to receive(:tickets_for_overview)
           .with(overview, user)
-          .and_return(Ticket.where(id: tickets))
+          .and_return(Ticket.where(id: tickets).reorder(:id))
       end
 
       it 'returns the overview contents' do
