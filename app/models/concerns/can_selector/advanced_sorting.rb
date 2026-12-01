@@ -15,7 +15,9 @@ module CanSelector
         TranslatedRelationSort,
         UntranslatedRelationSort,
         SelectFieldSort,
+        MultiSelectFieldSort,
         TreeSelectFieldSort,
+        MultiTreeSelectFieldSort,
         ExternalDataSourceFieldSort,
         BooleanFieldSort,
       ]

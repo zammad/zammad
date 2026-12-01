@@ -145,6 +145,118 @@ describe('common entity attribute interface', () => {
     expect(view.getByText('llave1')).toBeInTheDocument()
   })
 
+  describe('multi value attributes', () => {
+    const renderValue = (attribute: any, value: string[]) =>
+      renderComponent(EntityAttributeContent, {
+        props: {
+          object: { objectAttributeValues: [{ attribute, value }] },
+          attribute,
+        },
+        router: true,
+      })
+
+    const multiSelect = (dataOption: Record<string, unknown> = {}) => ({
+      ...attributesByKey.multi_select_field,
+      dataOption: {
+        ...attributesByKey.multi_select_field.dataOption,
+        historical_options: { key1: 'Zebra', key2: 'Apple', key3: 'Mango' },
+        ...dataOption,
+      },
+    })
+
+    it('shows multiselect values sorted by display name, not in saved order', () => {
+      const view = renderValue(multiSelect(), ['key1', 'key3', 'key2'])
+
+      expect(view.getByText('Apple, Mango, Zebra')).toBeInTheDocument()
+    })
+
+    it('shows multiselect values sorted by their translation', () => {
+      i18n.setTranslationMap(
+        new Map([
+          ['Zebra', 'Affe'],
+          ['Apple', 'Zitrone'],
+        ]),
+      )
+
+      const view = renderValue(multiSelect({ translate: true }), ['key2', 'key3', 'key1'])
+
+      expect(view.getByText('Affe, Mango, Zitrone')).toBeInTheDocument()
+    })
+
+    it('shows multiselect values in option order when custom sort is enabled', () => {
+      const view = renderValue(
+        multiSelect({
+          customsort: 'on',
+          options: [
+            { name: 'Mango', value: 'key3' },
+            { name: 'Zebra', value: 'key1' },
+            { name: 'Apple', value: 'key2' },
+          ],
+        }),
+        ['key2', 'key1', 'key3'],
+      )
+
+      expect(view.getByText('Mango, Zebra, Apple')).toBeInTheDocument()
+    })
+
+    it('shows a multiselect value without a known option last', () => {
+      const view = renderValue(multiSelect(), ['aaa_unknown', 'key1', 'key2'])
+
+      expect(view.getByText('Apple, Zebra, aaa_unknown')).toBeInTheDocument()
+    })
+
+    it('shows a value named like an inherited object property as unknown value', () => {
+      const view = renderValue(multiSelect(), ['toString', 'key1', 'constructor'])
+
+      expect(view.getByText('Zebra, constructor, toString')).toBeInTheDocument()
+    })
+
+    it('shows values that were removed from the custom sorted options last, sorted by name', () => {
+      const view = renderValue(
+        multiSelect({
+          customsort: 'on',
+          historical_options: { key1: 'Zebra', key2: 'Apple', key3: 'Mango', key4: 'Kiwi' },
+          options: [
+            { name: 'Mango', value: 'key3' },
+            { name: 'Zebra', value: 'key1' },
+          ],
+        }),
+        ['key4', 'key1', 'key2', 'key3'],
+      )
+
+      expect(view.getByText('Mango, Zebra, Apple, Kiwi')).toBeInTheDocument()
+    })
+
+    it('shows multi tree select values sorted by their translated path', () => {
+      i18n.setTranslationMap(
+        new Map([
+          ['key1', 'zulu'],
+          ['key2', 'alpha'],
+        ]),
+      )
+
+      const view = renderValue(
+        {
+          ...attributesByKey.multi_tree_select,
+          dataOption: { ...attributesByKey.multi_tree_select.dataOption, translate: true },
+        },
+        ['key1', 'key2::key2_child1', 'key2'],
+      )
+
+      expect(view.getByText('alpha, alpha › key2_child1, zulu')).toBeInTheDocument()
+    })
+
+    it('shows multi tree select values sorted by their path', () => {
+      const view = renderValue(attributesByKey.multi_tree_select, [
+        'key2::key2_child1',
+        'key2',
+        'key1',
+      ])
+
+      expect(view.getByText('key1, key2, key2 › key2_child1')).toBeInTheDocument()
+    })
+  })
+
   it('renders links', () => {
     const view = renderComponent(EntityAttributeContent, {
       props: {

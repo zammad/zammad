@@ -218,6 +218,75 @@ RSpec.describe Ticket::Overviews do
         end
       end
     end
+
+    context 'when sorting by a multiselect attribute', db_strategy: :reset do
+      let(:group)    { create(:group) }
+      let(:user)     { create(:agent, groups: [group]) }
+      let(:overview) { create(:overview, condition: { 'ticket.group_id' => { operator: 'is', value: group.id } }) }
+
+      let(:attribute) do
+        params = attributes_for(:object_manager_attribute_multiselect)
+        params[:data_option][:translate] = false
+        params[:data_option][:options]   = {
+          'key_zebra' => 'Zebra',
+          'key_apple' => 'Apple',
+          'key_mango' => 'Mango',
+        }
+
+        attr = ObjectManager::Attribute.add(params)
+
+        ObjectManager::Attribute.migration_execute(false)
+
+        attr
+      end
+
+      let(:ticket_apple_zebra) { create(:ticket, group: group, attribute.name => %w[key_zebra key_apple]) }
+      let(:ticket_mango)       { create(:ticket, group: group, attribute.name => %w[key_mango]) }
+      let(:ticket_zebra)       { create(:ticket, group: group, attribute.name => %w[key_zebra]) }
+      let(:ticket_empty)       { create(:ticket, group: group, attribute.name => []) }
+      let(:ticket_apple)       { create(:ticket, group: group, attribute.name => %w[key_apple]) }
+      let(:ticket_apple_mango) { create(:ticket, group: group, attribute.name => %w[key_mango key_apple]) }
+
+      before do
+        ticket_zebra
+        ticket_empty
+        ticket_apple_zebra
+        ticket_mango
+        ticket_apple_mango
+        ticket_apple
+      end
+
+      it 'sorts ascending by the values in display order, empty values last' do
+        result = described_class.tickets_for_overview(overview, user, order_by: attribute.name, order_direction: 'ASC')
+
+        expect(result.map(&:id)).to eq([ticket_apple.id, ticket_apple_mango.id, ticket_apple_zebra.id, ticket_mango.id, ticket_zebra.id, ticket_empty.id])
+      end
+
+      it 'sorts descending by the values in display order, empty values first' do
+        result = described_class.tickets_for_overview(overview, user, order_by: attribute.name, order_direction: 'DESC')
+
+        expect(result.map(&:id)).to eq([ticket_empty.id, ticket_zebra.id, ticket_mango.id, ticket_apple_zebra.id, ticket_apple_mango.id, ticket_apple.id])
+      end
+
+      context 'when tickets hold values that are not among the options' do
+        let(:ticket_unknown)       { create(:ticket, group: group).tap { |ticket| ticket.update_columns(attribute.name => %w[key_removed]) } }
+        let(:ticket_mango_unknown) { create(:ticket, group: group).tap { |ticket| ticket.update_columns(attribute.name => %w[key_removed key_mango]) } }
+
+        before do
+          ticket_unknown
+          ticket_mango_unknown
+        end
+
+        it 'ranks by the known values and sorts tickets with only unknown values like empty ones', :aggregate_failures do
+          ids = described_class.tickets_for_overview(overview, user, order_by: attribute.name, order_direction: 'ASC').map(&:id)
+
+          expect(ids[0..2]).to eq([ticket_apple.id, ticket_apple_mango.id, ticket_apple_zebra.id])
+          expect(ids[3..4]).to contain_exactly(ticket_mango.id, ticket_mango_unknown.id)
+          expect(ids[5]).to eq(ticket_zebra.id)
+          expect(ids[6..7]).to contain_exactly(ticket_empty.id, ticket_unknown.id)
+        end
+      end
+    end
   end
 
   describe 'with a custom set of overviews' do
