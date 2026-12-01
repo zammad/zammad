@@ -365,6 +365,13 @@ RSpec.describe 'Ticket zoom > Link knowledge base answer', type: :system do
       true
     end
 
+    # The search result re-renders the widget, which swallows a click landing at the same time. A
+    #   pending result shows the same text as the running search, so wait for the request instead.
+    def wait_for_sidebar_search
+      wait.until { requested_drafts_and_archived.present? }
+      await_empty_ajax_queue
+    end
+
     before do
       # Force the Knowledge Base into existence up front (some `search_results` stubs below never
       # reference `translation`), otherwise `kb_active` may still be false when the sidebar first
@@ -489,6 +496,8 @@ RSpec.describe 'Ticket zoom > Link knowledge base answer', type: :system do
       current_search[:result] = { answers: [], pending: false }
 
       within :active_content, '.link_kb_answers' do
+        wait_for_sidebar_search
+
         find('.js-kb-ai-generate').click
       end
 
@@ -516,6 +525,8 @@ RSpec.describe 'Ticket zoom > Link knowledge base answer', type: :system do
       current_search[:result] = pending_search
 
       within :active_content, '.link_kb_answers' do
+        wait_for_sidebar_search
+
         find('.js-kb-ai-generate').click
       end
 
@@ -597,6 +608,8 @@ RSpec.describe 'Ticket zoom > Link knowledge base answer', type: :system do
 
       it 'opens the modal and blocks the submit until the search settles' do
         within :active_content, '.link_kb_answers' do
+          wait_for_sidebar_search
+
           find('.js-kb-ai-generate').click
         end
 
