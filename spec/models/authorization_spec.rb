@@ -180,6 +180,38 @@ RSpec.describe Authorization, type: :model do
       let(:provider) { 'openid_connect' }
 
       include_examples 'matching the login as given'
+
+      context 'when the identity provider marks the email as verified' do
+        let(:extra) { { 'raw_info' => { 'email_verified' => true } } }
+
+        include_examples 'linking the account'
+      end
+
+      context 'when the identity provider marks the email as unverified' do
+        let(:extra) { { 'raw_info' => { 'email_verified' => false } } }
+
+        include_examples 'not linking the account'
+      end
+
+      context 'when the identity provider marks the email as unverified with a string' do
+        let(:extra) { { 'raw_info' => { 'email_verified' => 'false' } } }
+
+        include_examples 'not linking the account'
+      end
+
+      context 'when the identity provider sends no email verification claim' do
+        let(:extra) { { 'raw_info' => {} } }
+
+        include_examples 'linking the account'
+      end
+
+      context 'when the identity provider marks the email as unverified but the uid matches a login' do
+        let(:extra) { { 'raw_info' => { 'email_verified' => false } } }
+
+        before { existing_user.update!(login: uid) }
+
+        include_examples 'linking the account'
+      end
     end
 
     context 'when auto-link is disabled' do

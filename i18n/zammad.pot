@@ -7612,7 +7612,7 @@ msgid "Enables sending of an email notification to a user when they link their a
 msgstr ""
 
 #: db/seeds/settings.rb:1350
-msgid "Enables the automatic linking of an existing account on initial login via a third party application. If this is disabled, an existing user must first log into Zammad and then link his \"Third Party\" account to his Zammad account via Profile -> Linked Accounts."
+msgid "Enables the automatic linking of an existing account on initial login via a third party application. If this is disabled, an existing user must first log into Zammad and then link his \"Third Party\" account to his Zammad account via Profile -> Linked Accounts. The email address sent by the identity provider is trusted as is, so only enable this if all configured identity providers verify email addresses."
 msgstr ""
 
 #: db/seeds/settings.rb:1284
