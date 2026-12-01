@@ -206,7 +206,7 @@ RSpec.describe Sessions do
 
         described_class.deliver_many([{ data: { event: 'one' }, recipient: 'public' }])
 
-        expect(store).to have_received(:get_many).with(sessions.keys)
+        expect(store).to have_received(:get_many).with(sessions.keys).twice
       end
 
       it 'skips a listed session without a value' do
@@ -243,7 +243,64 @@ RSpec.describe Sessions do
 
         expect(described_class.deliver_many(buffer)).to match([contain_exactly('a1', 'a2', 'b1'), ['b1']])
         expect(described_class.deliver_many(buffer)).to match([contain_exactly('a1', 'a2', 'd1'), []])
-        expect(store).to have_received(:get_many).twice
+        expect(store).to have_received(:get_many).exactly(4).times
+      end
+
+      context 'when a session changes after the sessions were read' do
+        let(:buffer) { [{ data: { event: 'one' }, recipient: 'public' }, { data: { event: 'two' }, user_id: 12 }] }
+
+        def change_session_after_first_read
+          changed = false
+          allow(store).to receive(:get_many).and_wrap_original do |original, client_ids|
+            original.call(client_ids).tap do
+              next if changed
+
+              changed = true
+              yield
+            end
+          end
+        end
+
+        it 'sends nothing to a client that got another user' do
+          change_session_after_first_read { described_class.create('b1', { 'id' => 13 }, { type: 'websocket' }) }
+
+          described_class.deliver_many(buffer)
+
+          expect(received).to eq('a1' => ['one'], 'a2' => ['one'], 'b1' => ['ws:login'], 'c1' => ['one'])
+        end
+
+        it 'sends nothing to a client that was logged out' do
+          change_session_after_first_read { described_class.create('b1', {}, { type: 'websocket' }) }
+
+          described_class.deliver_many(buffer)
+
+          expect(received).to eq('a1' => ['one'], 'a2' => ['one'], 'b1' => [], 'c1' => ['one'])
+        end
+
+        it 'sends nothing to a client that was logged in' do
+          change_session_after_first_read { described_class.create('c1', { 'id' => 13 }, { type: 'websocket' }) }
+
+          described_class.deliver_many(buffer)
+
+          expect(received).to eq('a1' => ['one'], 'a2' => ['one'], 'b1' => %w[one two], 'c1' => ['ws:login'])
+        end
+
+        it 'still sends to a client that was logged in again as the same user' do
+          change_session_after_first_read { described_class.create('b1', { 'id' => 12 }, { type: 'websocket' }) }
+
+          described_class.deliver_many(buffer)
+
+          expect(received).to eq('a1' => ['one'], 'a2' => ['one'], 'b1' => %w[ws:login one two], 'c1' => ['one'])
+        end
+
+        it 'sends nothing to a session that is gone' do
+          change_session_after_first_read { described_class.destroy('b1') }
+          allow(store).to receive(:send_data_many).and_call_original
+
+          described_class.deliver_many(buffer)
+
+          expect(store).to have_received(:send_data_many).with(contain_exactly(['a1', { event: 'one' }], ['a2', { event: 'one' }], ['c1', { event: 'one' }]))
+        end
       end
 
       it 'returns the recipients of every message' do

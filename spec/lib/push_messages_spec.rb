@@ -35,13 +35,13 @@ RSpec.describe PushMessages do
         .to eq('a1' => %w[one two three], 'b1' => %w[one four], 'c1' => ['three'])
     end
 
-    it 'reads the sessions once and writes all messages at once', :aggregate_failures do
+    it 'reads the sessions twice, however many messages there are, and writes all messages at once', :aggregate_failures do
       allow(store).to receive(:get_many).and_call_original
       allow(store).to receive(:send_data_many).and_call_original
 
       described_class.deliver(messages)
 
-      expect(store).to have_received(:get_many).once
+      expect(store).to have_received(:get_many).twice
       expect(store).to have_received(:send_data_many).once
     end
 
@@ -57,13 +57,13 @@ RSpec.describe PushMessages do
         Sessions.instance_variable_set(:@store, original_store)
       end
 
-      it 'reads all sessions with one MGET and pushes all messages in one pipeline', :aggregate_failures do
+      it 'reads the sessions with two MGETs and pushes all messages in one pipeline', :aggregate_failures do
         %i[smembers mget pipelined get rpush].each { allow(redis).to receive(it).and_call_original }
 
         described_class.deliver(messages)
 
         expect(redis).to have_received(:smembers).once
-        expect(redis).to have_received(:mget).once
+        expect(redis).to have_received(:mget).twice
         expect(redis).to have_received(:pipelined).twice
         expect(redis).not_to have_received(:get)
         expect(redis).not_to have_received(:rpush)

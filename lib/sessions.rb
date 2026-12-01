@@ -288,7 +288,7 @@ broadcase also not to sender
 
 =begin
 
-send several messages, reading the sessions only once
+send several messages, reading the sessions once for all of them and again for the recipients right before writing
 
   Sessions.deliver_many([
     { data: data, user_id: user_id },                              # like Sessions.send_to
@@ -315,9 +315,23 @@ returns
       client_ids
     end
 
-    @store.send_data_many(entries)
+    @store.send_data_many(entries_of_unchanged_identities(entries, client_sessions))
     recipients
   end
+
+  # A login can give a client another identity after the sessions were read.
+  def self.entries_of_unchanged_identities(entries, client_sessions)
+    return entries if entries.empty?
+
+    current_sessions = @store.get_many(entries.map(&:first).uniq)
+
+    entries.select do |client_id, _data|
+      current_session = current_sessions[client_id]
+
+      current_session && !identity_changed?(client_sessions[client_id][:user] || {}, current_session[:user])
+    end
+  end
+  private_class_method :entries_of_unchanged_identities
 
   def self.recipient?(session, message)
     if message.key?(:user_id)
