@@ -157,6 +157,24 @@ RSpec.describe 'Telegram Webhook Integration', type: :request do
           expect(json_response['error']).to eq('invalid callback token')
         end
 
+        it 'acknowledges and discards a message for a disabled channel' do
+          channel.update!(active: false)
+
+          expect { post callback_url, params: read_message('private', 'text'), as: :json }
+            .to not_change(User, :count)
+            .and not_change(Ticket, :count)
+            .and not_change(Ticket::Article, :count)
+          expect(response).to have_http_status(:ok)
+        end
+
+        it 'rejects an invalid callback token for a disabled channel' do
+          channel.update!(active: false)
+          callback_url = "/api/v1/channels_telegram_webhook/not_existing?bid=#{channel.options[:bot][:id]}"
+          post callback_url, params: read_message('private', 'text'), as: :json
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(json_response['error']).to eq('invalid callback token')
+        end
+
         it 'start message' do
           post callback_url, params: read_message('private', 'start'), as: :json
           expect(response).to have_http_status(:ok)
