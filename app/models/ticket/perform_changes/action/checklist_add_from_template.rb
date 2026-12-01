@@ -12,7 +12,7 @@ class Ticket::PerformChanges::Action::ChecklistAddFromTemplate < Ticket::Perform
     template = ChecklistTemplate.find_by(id: template_id)
     return skip("checklist template #{template_id} not found") if !template
 
-    Checklist.add_from_template!(record, template)
+    Checklist.add_from_template!(record, template, sourceable: performable)
   rescue Exceptions::UnprocessableContent, ActiveRecord::RecordInvalid => e
     # An inactive template and the item limit are rejected before anything is written; a ticket that
     #   fails its own validation while the checklist takes it has been rolled back to the savepoint.

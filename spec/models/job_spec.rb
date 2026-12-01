@@ -238,13 +238,13 @@ RSpec.describe Job, type: :model do
               let!(:rejecting_ticket) { create(:ticket, state: Ticket::State.lookup(name: 'new'), created_at: 3.days.ago) }
 
               before do
-                allow(Checklist).to receive(:add_from_template!).and_wrap_original do |original, ticket, template|
+                allow(Checklist).to receive(:add_from_template!).and_wrap_original do |original, ticket, template, **options|
                   if ticket == rejecting_ticket
                     ticket.errors.add(:base, 'rejected the checklist')
                     raise ActiveRecord::RecordInvalid, ticket
                   end
 
-                  original.call(ticket, template)
+                  original.call(ticket, template, **options)
                 end
               end
 
