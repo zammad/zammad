@@ -1,7 +1,13 @@
 <!-- Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/ -->
 
 <script setup lang="ts">
-import { onClickOutside, onKeyStroke, useElementBounding, useWindowSize } from '@vueuse/core'
+import {
+  onClickOutside,
+  onKeyStroke,
+  useElementBounding,
+  useResizeObserver,
+  useWindowSize,
+} from '@vueuse/core'
 import { omit } from 'lodash-es'
 import { computed, ref, toRef, useTemplateRef, watch } from 'vue'
 
@@ -296,6 +302,62 @@ const isOverGroups = (event: MouseEvent) => {
   return !groups?.width || event.clientX <= groups.right
 }
 
+// The groups underneath follow the text of the input, also when it is scrolled.
+const groupsShift = ref(0)
+
+const followInputScroll = () => {
+  groupsShift.value = -(inputElement.value?.scrollLeft ?? 0)
+}
+
+const groupsStyle = computed(() =>
+  groupsShift.value ? { transform: `translateX(${groupsShift.value}px)` } : undefined,
+)
+
+const scrollInputTo = (offset: number, rtl: boolean) => {
+  if (!inputElement.value) return
+
+  inputElement.value.scrollLeft = rtl ? -offset : offset
+  followInputScroll()
+}
+
+// A field narrower than its text cuts it off, and the browser does not scroll a group selected
+// by the field into view. So the group being edited is scrolled into view, and the text goes back
+// to its start once the field is left.
+const revealActiveGroup = () => {
+  const input = inputElement.value
+  const groups = groupsElement.value
+  const group = groups?.children.item(segmented.activePart.value)
+  const visibleWidth = groups?.parentElement?.clientWidth
+
+  if (!input || !groups || !group || !visibleWidth) return
+
+  const rtl = getComputedStyle(input).direction === 'rtl'
+  const groupsBox = groups.getBoundingClientRect()
+  const groupBox = group.getBoundingClientRect()
+  const start = rtl ? groupsBox.right - groupBox.right : groupBox.left - groupsBox.left
+  const end = start + groupBox.width
+  const offset = Math.abs(input.scrollLeft)
+
+  if (start < offset) scrollInputTo(start, rtl)
+  else if (end > offset + visibleWidth) scrollInputTo(end - visibleWidth, rtl)
+}
+
+// A press entering the field does not reveal the group edited before: the click picks the group
+// under the pointer, and a stretch selected by a drag or a double click stays where it was selected.
+watch(
+  [() => segmented.activePart.value, segmented.text, segmented.focused],
+  (_, [, , wasFocused]) => {
+    if (!segmented.focused.value) scrollInputTo(0, false)
+    else if (wasFocused || !segmented.hasPointerDown()) revealActiveGroup()
+  },
+  { flush: 'post' },
+)
+
+// A stretch selected by hand keeps its place, the group edited before it is not revealed over it.
+useResizeObserver(inputElement, () => {
+  if (segmented.focused.value && segmented.selectsActiveGroup()) revealActiveGroup()
+})
+
 // A click shows the panel alongside the group it hit. The text ends well before the icon: a click
 // in the blank part behind it starts at the first group, rather than selecting the last group
 // from far away. A click on the label moves the focus into the panel, like the icon.
@@ -314,6 +376,8 @@ const onInputClick = announceSegmentChange((event: MouseEvent) => {
   if (isOverGroups(event)) segmented.onClick()
   else segmented.selectFirst()
 
+  // The group may have been active already, the watcher does not reveal it then.
+  revealActiveGroup()
   open({ focusPanel: false })
 })
 
@@ -359,59 +423,69 @@ const iconClasses =
     @click="onWrapperClick"
     @focusout="onFieldFocusout"
   >
-    <!-- The groups are painted by the layer underneath, the input keeps the caret and paints the
-      selection over it. The selection colors are opaque and explicit: the system ones are
-      translucent on some platforms, letting the layer underneath show through, and their text
-      color differs, transparent on macOS. Kerning is off in both: the layer underneath sets every
-      group apart, which drops the kerning pairs between them and lets it drift from the input. The
-      figures are tabular, so a changed digit does not shift the groups after it. -->
-    <input
-      :id="context.id"
-      ref="input"
-      :name="context.node.name"
-      :class="[
-        context.classes.input,
-        'relative z-1 grow text-transparent tabular-nums caret-black [font-kerning:none] selection:bg-blue-800 selection:text-white dark:caret-white',
-      ]"
-      type="text"
-      role="spinbutton"
-      autocomplete="off"
-      spellcheck="false"
-      :disabled="context.disabled"
-      :aria-labelledby="inputLabelledBy"
-      :aria-describedby="context.describedBy"
-      :aria-valuemin="segmented.activeSegment.value?.min"
-      :aria-valuemax="segmented.activeSegment.value?.max"
-      :aria-valuenow="segmented.activeSegment.value?.valueNow"
-      :aria-valuetext="activeSegmentValueText"
-      inputmode="numeric"
-      aria-haspopup="dialog"
-      :aria-controls="isOpen ? panelId : undefined"
-      v-bind="inputAttrs"
-      @keydown="onInputKeydown"
-      @beforeinput="onInputBeforeInput"
-      @paste="onInputPaste"
-      @mousedown="segmented.onMousedown"
-      @click="onInputClick"
-      @focus="segmented.onFocus"
-      @blur="onInputBlur"
-    />
+    <!-- The layer underneath spans the content box of the input, so the text is cut off where the
+      input cuts off its own. -->
+    <span class="relative flex w-full min-w-0 grow">
+      <!-- The groups are painted by the layer underneath, the input keeps the caret and paints the
+        selection over it. The selection colors are opaque and explicit: the system ones are
+        translucent on some platforms, letting the layer underneath show through, and their text
+        color differs, transparent on macOS. Kerning is off in both: the layer underneath sets every
+        group apart, which drops the kerning pairs between them and lets it drift from the input. The
+        figures are tabular, so a changed digit does not shift the groups after it. -->
+      <input
+        :id="context.id"
+        ref="input"
+        :name="context.node.name"
+        :class="[
+          context.classes.input,
+          'relative z-1 min-w-0 grow text-transparent tabular-nums caret-black [font-kerning:none] selection:bg-blue-800 selection:text-white dark:caret-white',
+        ]"
+        type="text"
+        role="spinbutton"
+        autocomplete="off"
+        spellcheck="false"
+        :disabled="context.disabled"
+        :aria-labelledby="inputLabelledBy"
+        :aria-describedby="context.describedBy"
+        :aria-valuemin="segmented.activeSegment.value?.min"
+        :aria-valuemax="segmented.activeSegment.value?.max"
+        :aria-valuenow="segmented.activeSegment.value?.valueNow"
+        :aria-valuetext="activeSegmentValueText"
+        inputmode="numeric"
+        aria-haspopup="dialog"
+        :aria-controls="isOpen ? panelId : undefined"
+        v-bind="inputAttrs"
+        @keydown="onInputKeydown"
+        @beforeinput="onInputBeforeInput"
+        @paste="onInputPaste"
+        @mousedown="segmented.onMousedown"
+        @click="onInputClick"
+        @focus="segmented.onFocus"
+        @blur="onInputBlur"
+        @scroll="followInputScroll"
+      />
+      <span
+        v-if="segmented.text.value"
+        class="pointer-events-none absolute inset-x-2.5 inset-y-0 flex items-center overflow-hidden"
+        aria-hidden="true"
+      >
+        <span
+          ref="groups"
+          class="flex shrink-0 pe-2.5 whitespace-pre text-contrast tabular-nums [font-kerning:none]"
+          :style="groupsStyle"
+          data-test-id="field-date-groups"
+        >
+          <span
+            v-for="(part, index) in segmented.displayParts.value"
+            :key="index"
+            :class="{ 'text-stone-200 dark:text-neutral-500': !part.filled }"
+            >{{ part.text }}</span
+          >
+        </span>
+      </span>
+    </span>
     <span v-if="attrsLabel" :id="attrsLabelId" class="sr-only">{{ attrsLabel }}</span>
     <span :id="segmentNameId" class="sr-only">{{ activeSegmentName }}</span>
-    <span
-      v-if="segmented.text.value"
-      ref="groups"
-      class="pointer-events-none absolute inset-y-0 inset-s-0 flex items-center overflow-hidden px-2.5 whitespace-pre text-contrast tabular-nums [font-kerning:none]"
-      aria-hidden="true"
-      data-test-id="field-date-groups"
-    >
-      <span
-        v-for="(part, index) in segmented.displayParts.value"
-        :key="index"
-        :class="{ 'text-stone-200 dark:text-neutral-500': !part.filled }"
-        >{{ part.text }}</span
-      >
-    </span>
     <CommonIcon
       v-if="context.clearable && hasValue && !context.disabled"
       v-tooltip="$t('Clear the value')"

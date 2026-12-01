@@ -116,6 +116,11 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
     )
   })
 
+  // Where the group being edited is among the display parts, so a field can keep it in view.
+  const activePart = computed(() =>
+    parts.value.findIndex((part) => part.type === 'segment' && part.index === activeIndex.value),
+  )
+
   const valueNow = (spec: SegmentSpec, value: string | null) => {
     if (value === null) return undefined
     if (spec.kind === 'meridiem') return MERIDIEMS.indexOf(value)
@@ -200,6 +205,19 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
     if (!range || !hasFocus()) return
 
     options.el.value?.setSelectionRange(range.start, range.end)
+  }
+
+  // The selection is the group being edited, rather than a stretch selected by hand or a caret.
+  const selectsActiveGroup = () => {
+    const element = options.el.value
+    const range = ranges.value[activeIndex.value]
+
+    return Boolean(
+      element &&
+      range &&
+      element.selectionStart === range.start &&
+      element.selectionEnd === range.end,
+    )
   }
 
   const syncElement = () => {
@@ -508,9 +526,18 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
     focused.value = true
     edited = undefined
 
-    if (pointerFocus) return
-
     const element = options.el.value
+
+    // Chrome selects the group again that was selected when the field was left. A press on it
+    // would only grab it for a drag, and put the caret down after the click selected the group.
+    if (pointerFocus) {
+      if (element && selectsActiveGroup()) {
+        element.setSelectionRange(element.selectionStart, element.selectionStart)
+      }
+
+      return
+    }
+
     const related = event.relatedTarget as Node | null
     const backwards = Boolean(
       element &&
@@ -531,6 +558,9 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
 
     return pointerDown
   }
+
+  // A press into the field whose click has not picked a group yet.
+  const hasPointerDown = () => pointerFocus
 
   const expectsSeparator = () => separatorDue
 
@@ -601,6 +631,7 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
   }
 
   return {
+    activePart,
     activeSegment,
     displayParts,
     focused,
@@ -616,6 +647,8 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
     consumePointerDown,
     expectsSeparator,
     hasManualSelection,
+    hasPointerDown,
     selectFirst,
+    selectsActiveGroup,
   }
 }
