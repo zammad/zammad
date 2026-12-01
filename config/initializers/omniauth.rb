@@ -53,3 +53,7 @@ OmniAuth.config.full_host = proc {
 }
 
 OmniAuth.config.logger = Rails.logger
+
+# The 512-byte default protects cookie sessions; ours live in the database, and
+# a long deep link in the redirect param would otherwise be dropped with the fingerprint.
+OmniAuth.config.max_remembered_params_bytesize = 8.kilobytes

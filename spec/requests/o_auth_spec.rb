@@ -13,6 +13,7 @@ RSpec.describe 'OAuth', type: :request do
     end
 
     it 'does o365 - start' do
+      Setting.set('auth_microsoft_office365_credentials', { 'app_id' => 'o365-id' })
       post '/auth/microsoft_office365'
       expect(response).to have_http_status(:found)
       expect(response.location).to include('https://login.microsoftonline.com/common/oauth2/v2.0/authorize')
@@ -71,6 +72,33 @@ RSpec.describe 'OAuth', type: :request do
           post "/auth/#{provider}"
           expect(response.location).to include("client_id=#{client_id}")
         end
+      end
+    end
+
+    context 'with a long deep link' do
+      let(:fingerprint) { 'fingerprint-1234' }
+      let(:redirect)    { "/tickets/search?query=#{'a' * 600}" }
+      let(:agent)       { create(:agent) }
+
+      before do
+        create(:authorization, user: agent, provider: 'gitlab', uid: '4711')
+        Setting.set('auth_gitlab', true)
+        Setting.set('auth_gitlab_credentials', { 'app_id' => 'gitlab-id', 'app_secret' => 'gitlab-secret', 'site' => 'https://gitlab.example.com' })
+
+        stub_request(:post, 'https://gitlab.example.com/oauth/token')
+          .to_return(status: 200, headers: { 'Content-Type' => 'application/json' }, body: { access_token: 'token', token_type: 'bearer' }.to_json)
+        stub_request(:get, 'https://gitlab.example.com/api/v4/user')
+          .to_return(status: 200, headers: { 'Content-Type' => 'application/json' }, body: { id: 4711, username: 'jdoe', name: 'John Doe', email: 'john.doe@example.com' }.to_json)
+      end
+
+      it 'keeps the redirect and the fingerprint until the callback' do
+        post "/auth/gitlab?#{{ fingerprint:, redirect: }.to_query}", headers: { 'Referer' => 'http://zammad.example.com/desktop/login' }
+        state = Rack::Utils.parse_query(URI.parse(response.location).query)['state']
+
+        get "/auth/gitlab/callback?code=1234&state=#{state}"
+
+        expect(response).to redirect_to("/desktop#{redirect}")
+        expect(session[:user_device_fingerprint]).to eq(fingerprint)
       end
     end
 
