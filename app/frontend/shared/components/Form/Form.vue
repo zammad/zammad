@@ -3,7 +3,7 @@
 <script setup lang="ts">
 import { getNode, createMessage } from '@formkit/core'
 import { FormKit, FormKitMessages, FormKitSchema } from '@formkit/vue'
-import { refDebounced, watchOnce } from '@vueuse/shared'
+import { refDebounced, until, watchOnce } from '@vueuse/shared'
 import { isEqual, cloneDeep, merge, isEmpty, isObject } from 'lodash-es'
 import {
   useTemplateRef,
@@ -214,7 +214,11 @@ const findNodeByName = (name: string) => {
   return formNode.value?.find(name, 'name')
 }
 
-const autofocusFirstInput = (node: FormKitNode) => {
+const autofocusFirstInput = async (node: FormKitNode) => {
+  // After a slow initial load, the fields stay hidden until the debounced loading animation is gone,
+  //   and a hidden field cannot take focus.
+  await until(debouncedShowInitialLoadingAnimation).toBe(false)
+
   nextTick(() => {
     const firstInput = getFirstFocusableElement(formElement.value)
 

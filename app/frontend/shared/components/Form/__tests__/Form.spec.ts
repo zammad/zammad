@@ -930,6 +930,38 @@ describe('Form.vue - with entity attributes', () => {
     const input = view.getByLabelText('Title')
     expect(input).toHaveFocus()
   })
+
+  it('focuses the first focusable input only once the fields are shown after a slow initial load', async () => {
+    mockGraphQLApi(ObjectManagerFrontendAttributesDocument).willBehave(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 400))
+
+      return { data: { objectManagerFrontendAttributes: frontendObjectAttributes } }
+    })
+
+    const view = renderComponent(Form, {
+      ...wrapperParameters,
+      props: {
+        shouldAutofocus: true,
+        useEntityAttributes: true,
+        schema: [
+          {
+            entity: EnumObjectManagerObjects.Ticket,
+            name: 'title',
+            screen: 'create_top',
+          },
+        ],
+      },
+    })
+
+    const input = await view.findByLabelText('Title', undefined, { timeout: 1000 })
+
+    expect(input).not.toBeVisible()
+    expect(input).not.toHaveFocus()
+
+    await waitFor(() => expect(input).toHaveFocus())
+
+    expect(input).toBeVisible()
+  })
 })
 
 describe('Form.vue - Flatten form groups', () => {
