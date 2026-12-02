@@ -396,8 +396,8 @@ importers:
         version: 7.4.1
     devDependencies:
       '@colbymchenry/codegraph':
-        specifier: ^1.6.4
-        version: 1.6.4
+        specifier: ^1.6.5
+        version: 1.6.7
       '@faker-js/faker':
         specifier: ^10.6.0
         version: 10.6.0
@@ -1211,38 +1211,38 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@colbymchenry/codegraph-darwin-arm64@1.6.4':
-    resolution: {integrity: sha512-kbUVrDpMJyi3KtPZBPHskqAT5e+tOs3JoP9BYk0ZOWVnAl4GhcCZAkiLqLAk12iQf21Qwe0ju/Aflv2JIhBvaw==}
+  '@colbymchenry/codegraph-darwin-arm64@1.6.7':
+    resolution: {integrity: sha512-hWWj5/pz5pmU2VAlGHIpYFU3AHnVWDDalAs4kmakm6whvtn/LtwKp8W2Oa3LewyCTakcywaYN944dgqF6KglqA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@colbymchenry/codegraph-darwin-x64@1.6.4':
-    resolution: {integrity: sha512-EqET7Pvjm+Jcpjt6m2LBXE4PFnUtM0TKtgNiDKhXIZaIrKhn0UyvvhS01jZWrIwI+snedspSAhEdCHFP8hfhoQ==}
+  '@colbymchenry/codegraph-darwin-x64@1.6.7':
+    resolution: {integrity: sha512-hGTy6bdG8RV5zlz64gHXNjMok1i9AIMxw+JBCVlabfUPZDlMDBn83avctJ5oqLP4wSAr0QFIrnBkE08ksmvYog==}
     cpu: [x64]
     os: [darwin]
 
-  '@colbymchenry/codegraph-linux-arm64@1.6.4':
-    resolution: {integrity: sha512-ltLpoFlaCSXPhBdyWlwA5XtJOvTtIBSjURK5eBoYEcIlYIBPIQVqC0O6XBuE4bCQvZLGFW5/GKoOvZelzXrLsw==}
+  '@colbymchenry/codegraph-linux-arm64@1.6.7':
+    resolution: {integrity: sha512-C8uVoa8NjTMw34/oXIhiRjCnoXb67BPGRjfLplRkXtlXtNc+aZ4HVWeOv8VrSH0mx8dVqZGvHwGOYXiZWRXrEQ==}
     cpu: [arm64]
     os: [linux]
 
-  '@colbymchenry/codegraph-linux-x64@1.6.4':
-    resolution: {integrity: sha512-oY1ycOKNFZlSy23tIuJdMbyhV4KSftQf+5CxDFg+/E7Et7fHICXv1nAhuOncd+1cLSWnwaIGuzJFw10/l41UvA==}
+  '@colbymchenry/codegraph-linux-x64@1.6.7':
+    resolution: {integrity: sha512-9ar7iSDcTwvPCXzB2UYRfsZ+i+sLSsQ5P03PzXsxZKAekHSfGcHTI+j9fVKdQkKzOh6y7ZUxRnCQtADcLoHn5A==}
     cpu: [x64]
     os: [linux]
 
-  '@colbymchenry/codegraph-win32-arm64@1.6.4':
-    resolution: {integrity: sha512-MaXr2S/G5I9t8eIH6ViAFNPwSS+iOLwMzRKI2wVyFK+fw5o1Gz7iRr1mzINZVdnHKQ4Ks+ROwSDzdpF0606yzg==}
+  '@colbymchenry/codegraph-win32-arm64@1.6.7':
+    resolution: {integrity: sha512-sn78UyDWwYuy1HsPFlaksbp9fjdXp4Dpl+yPD22e+lXFH2seaIqEJGvKqYhJuxHd+rnYvyVak2bNUW+nLDIQmg==}
     cpu: [arm64]
     os: [win32]
 
-  '@colbymchenry/codegraph-win32-x64@1.6.4':
-    resolution: {integrity: sha512-7AjniuQ9I9y7D2tA4PlruOfHRxxtHMue940S+emhwvmogKZwzmWClgyRvaKKD8TByWvDwlpq91pSjXAQ7/9I8A==}
+  '@colbymchenry/codegraph-win32-x64@1.6.7':
+    resolution: {integrity: sha512-3sJog6gH6Dn/aQgK6Fus7pbH0r8+jGCzIIjpiRDyTWZFs4CJ0MX/zD9LS3fmzA2rTyc4UfropvSHCIV20dPHWw==}
     cpu: [x64]
     os: [win32]
 
-  '@colbymchenry/codegraph@1.6.4':
-    resolution: {integrity: sha512-Vn4rKe3wTDi8jV3Ni3nUtCX17X3y+hv5rBGkOrO1dtE9ICj3eByVbHM/A9CmR68Cjl8QiGRoOhn7phnS1hyjZg==}
+  '@colbymchenry/codegraph@1.6.7':
+    resolution: {integrity: sha512-A3k8VPDF8T5bpVHuLVzpWvBgl3Hh4avvWlFYo6jY7CAEZ7Qcx1fFVvN/aFkPAEIRpFlkr7fs0v3R6yHRx0bNgw==}
     hasBin: true
 
   '@csstools/css-calc@3.4.4':
@@ -7463,32 +7463,32 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@colbymchenry/codegraph-darwin-arm64@1.6.4':
+  '@colbymchenry/codegraph-darwin-arm64@1.6.7':
     optional: true
 
-  '@colbymchenry/codegraph-darwin-x64@1.6.4':
+  '@colbymchenry/codegraph-darwin-x64@1.6.7':
     optional: true
 
-  '@colbymchenry/codegraph-linux-arm64@1.6.4':
+  '@colbymchenry/codegraph-linux-arm64@1.6.7':
     optional: true
 
-  '@colbymchenry/codegraph-linux-x64@1.6.4':
+  '@colbymchenry/codegraph-linux-x64@1.6.7':
     optional: true
 
-  '@colbymchenry/codegraph-win32-arm64@1.6.4':
+  '@colbymchenry/codegraph-win32-arm64@1.6.7':
     optional: true
 
-  '@colbymchenry/codegraph-win32-x64@1.6.4':
+  '@colbymchenry/codegraph-win32-x64@1.6.7':
     optional: true
 
-  '@colbymchenry/codegraph@1.6.4':
+  '@colbymchenry/codegraph@1.6.7':
     optionalDependencies:
-      '@colbymchenry/codegraph-darwin-arm64': 1.6.4
-      '@colbymchenry/codegraph-darwin-x64': 1.6.4
-      '@colbymchenry/codegraph-linux-arm64': 1.6.4
-      '@colbymchenry/codegraph-linux-x64': 1.6.4
-      '@colbymchenry/codegraph-win32-arm64': 1.6.4
-      '@colbymchenry/codegraph-win32-x64': 1.6.4
+      '@colbymchenry/codegraph-darwin-arm64': 1.6.7
+      '@colbymchenry/codegraph-darwin-x64': 1.6.7
+      '@colbymchenry/codegraph-linux-arm64': 1.6.7
+      '@colbymchenry/codegraph-linux-x64': 1.6.7
+      '@colbymchenry/codegraph-win32-arm64': 1.6.7
+      '@colbymchenry/codegraph-win32-x64': 1.6.7
 
   '@csstools/css-calc@3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)':
     dependencies:
