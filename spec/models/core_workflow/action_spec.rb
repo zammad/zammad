@@ -876,4 +876,118 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
       end
     end
   end
+
+  describe '.perform - Saved value of a field missing from the params after option restriction' do
+    let(:priority_low)                 { Ticket::Priority.find_by(name: '1 low') }
+    let(:priority_normal)              { Ticket::Priority.find_by(name: '2 normal') }
+    let(:priority_high)                { Ticket::Priority.find_by(name: '3 high') }
+    let(:additional_ticket_attributes) { { priority: priority_high } }
+    let(:payload) do
+      base_payload.merge('screen' => 'edit', 'params' => { 'id' => ticket.id })
+    end
+
+    before do
+      create(:core_workflow,
+             object:             'Ticket',
+             condition_selected: {
+               'ticket.priority_id': {
+                 operator: 'is',
+                 value:    [priority_high.id.to_s],
+               },
+             },
+             perform:            {
+               'ticket.owner_id': {
+                 operator: 'hide',
+                 hide:     'true'
+               },
+             })
+    end
+
+    it 'matches the selected condition with the saved value' do
+      expect(result[:visibility]['owner_id']).to eq('hide')
+    end
+
+    context 'with remove_option on the missing field' do
+      before do
+        create(:core_workflow,
+               object:  'Ticket',
+               perform: {
+                 'ticket.priority_id': {
+                   operator:      'remove_option',
+                   remove_option: [priority_low.id.to_s]
+                 },
+               })
+      end
+
+      it 'matches the selected condition with the saved value' do
+        expect(result[:visibility]['owner_id']).to eq('hide')
+      end
+    end
+
+    context 'with set_fixed_to on the missing field' do
+      before do
+        create(:core_workflow,
+               object:  'Ticket',
+               perform: {
+                 'ticket.priority_id': {
+                   operator:     'set_fixed_to',
+                   set_fixed_to: [priority_normal.id.to_s, priority_high.id.to_s]
+                 },
+               })
+      end
+
+      it 'matches the selected condition with the saved value' do
+        expect(result[:visibility]['owner_id']).to eq('hide')
+      end
+    end
+
+    context 'with a saved owner' do
+      let(:owner)                        { create(:agent, groups: [group]) }
+      let(:additional_ticket_attributes) { { owner: owner } }
+      let(:payload) do
+        base_payload.merge('screen' => 'edit', 'params' => { 'id' => ticket.id, 'group_id' => ticket.group_id.to_s })
+      end
+
+      before do
+        create(:core_workflow,
+               object:             'Ticket',
+               condition_selected: {
+                 'ticket.owner_id': {
+                   operator: 'is',
+                   value:    [owner.id.to_s],
+                 },
+               },
+               perform:            {
+                 'ticket.priority_id': {
+                   operator: 'hide',
+                   hide:     'true'
+                 },
+               })
+      end
+
+      it 'matches the selected condition with the saved owner' do
+        expect(result[:visibility]['priority_id']).to eq('hide')
+      end
+
+      context 'with set_fixed_to on the missing owner field' do
+        let(:owners) { create_list(:agent, 2, groups: [group]) }
+        let(:owner)  { owners.last }
+
+        before do
+          create(:core_workflow,
+                 object:  'Ticket',
+                 perform: {
+                   'ticket.owner_id': {
+                     operator:     'set_fixed_to',
+                     set_fixed_to: owners.map { |user| user.id.to_s }
+                   },
+                 })
+        end
+
+        it 'matches the selected condition with the saved owner' do
+          expect(result[:visibility]['priority_id']).to eq('hide')
+        end
+      end
+    end
+  end
 end

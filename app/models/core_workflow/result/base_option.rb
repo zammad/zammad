@@ -2,6 +2,8 @@
 
 class CoreWorkflow::Result::BaseOption < CoreWorkflow::Result::Backend
   def remove_excluded_param_values
+    return if saved_value_selected?
+
     if multiple?
       remove_array
     elsif excluded_by_restrict_values?(@result_object.payload['params'][field])
@@ -11,6 +13,14 @@ class CoreWorkflow::Result::BaseOption < CoreWorkflow::Result::Backend
 
   def skip?
     @result_object.payload['params'][field].blank?
+  end
+
+  # a field missing from the params (e.g. removed from the form) is selected with its saved value
+  def saved_value_selected?
+    return false if @result_object.payload['params'].key?(field)
+
+    values = Array.wrap(@result_object.attributes.saved_only&.try(field)).map(&:to_s)
+    values.any?(&:present?) && values.none? { |value| excluded_by_restrict_values?(value) }
   end
 
   def remove_array
