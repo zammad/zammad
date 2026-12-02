@@ -157,7 +157,12 @@ RSpec.describe 'Desktop > Ticket > Checklist', app: :desktop_view, authenticated
     checkboxes = content_sidebar.get_by_role('checkbox')
     expect(checkboxes.first).to be_visible
 
-    checkboxes.all.each(&:check)
+    # An update the server sent before a later item was saved unchecks that item for a moment,
+    #   too briefly for a check that looks right after its click.
+    checkboxes.all.each do |checkbox|
+      checkbox.click
+      expect(checkbox).to be_checked
+    end
 
     # A checkbox is checked before the server knows, and closing the ticket asks the server.
     wait_until('The checklist items are not checked') { ticket.reload.checklist.items.where(ticket_id: nil).incomplete.none? }
