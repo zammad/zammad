@@ -2,7 +2,8 @@
 
 ## Supported Versions
 
-Security fixes are provided for the [current stable version of Zammad](https://zammad.com/en/product/releases) only.
+Security fixes are provided for the [current stable version of Zammad](https://zammad.com/en/product/releases)
+and the previous minor version.
 Any older version is not supported and needs to be updated first before reporting security issues.
 
 ## Reporting a Vulnerability
