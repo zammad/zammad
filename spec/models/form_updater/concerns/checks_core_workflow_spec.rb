@@ -90,6 +90,32 @@ RSpec.describe FormUpdater::Concerns::ChecksCoreWorkflow, :aggregate_failures do
     expect(create['group_id']).to contain_exactly(group.id, readonly.id)
   end
 
+  describe 'the relation fields a request names' do
+    let(:merged) { Ticket::State.find_by(name: 'merged') }
+
+    it 'lists the states the screen offers the user, whatever records the request names' do
+      relation_fields = [{ name: 'state_id', relation: 'TicketState', filter_ids: [merged.id] }]
+
+      agent_create    = options(FormUpdater::Updater::Ticket::Create, user: agent, data: {}, relation_fields:)
+      customer_create = options(FormUpdater::Updater::Ticket::Create, user: create(:customer), data: {}, relation_fields:)
+
+      expect(agent_create['state_id']).to match_array(Ticket::State.where(active: true).by_category_ids(:viewable_agent_new))
+      expect(customer_create['state_id']).to match_array(Ticket::State.where(active: true).by_category_ids(:viewable_customer_new))
+    end
+
+    it 'lists a custom attribute that names a relation, which has no foreign key', db_strategy: :reset do
+      create(:object_manager_attribute_select, name: 'custom_group', data_option: {
+               'relation' => 'Group', 'default' => '', 'nulloption' => true, 'null' => true, 'maxlength' => 255,
+             }, screens: { 'create_middle' => { 'ticket.agent' => { 'shown' => true, 'required' => false } } })
+      ObjectManager::Attribute.migration_execute
+
+      hidden_group = create(:group)
+      form         = options(FormUpdater::Updater::Ticket::Create, user: agent, data: {}, relation_fields: [{ name: 'custom_group' }])
+
+      expect(form['custom_group']).to include(group.id).and(not_include(hidden_group.id))
+    end
+  end
+
   describe 'a list the form holds already' do
     def group_field(known_option_signatures: nil, group_id: ticket.group_id)
       form = FormUpdater::Updater::Ticket::Edit.new(

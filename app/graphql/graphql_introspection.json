@@ -9381,7 +9381,7 @@
           "inputFields": [
             {
               "name": "name",
-              "description": "Field name of the relation field",
+              "description": "Field name of the relation field, which the form updater lists as it defines it",
               "type": {
                 "kind": "NON_NULL",
                 "name": null,
@@ -9389,38 +9389,6 @@
                   "kind": "SCALAR",
                   "name": "String",
                   "ofType": null
-                }
-              },
-              "defaultValue": null
-            },
-            {
-              "name": "relation",
-              "description": "Relation name for the current field (e.g. group)",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "SCALAR",
-                  "name": "String",
-                  "ofType": null
-                }
-              },
-              "defaultValue": null
-            },
-            {
-              "name": "filterIds",
-              "description": "Optional filter ids from the frontend",
-              "type": {
-                "kind": "LIST",
-                "name": null,
-                "ofType": {
-                  "kind": "NON_NULL",
-                  "name": null,
-                  "ofType": {
-                    "kind": "SCALAR",
-                    "name": "Int",
-                    "ofType": null
-                  }
                 }
               },
               "defaultValue": null

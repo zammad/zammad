@@ -65,10 +65,6 @@ export class FieldResolverSelect extends FieldResolver {
     if (this.attributeConfig.relation) {
       attributes.relation = { type: this.attributeConfig.relation as string }
 
-      if (this.attributeConfig.filter) {
-        attributes.relation.filterIds = this.attributeConfig.filter as number[]
-      }
-
       props.belongsToObjectField = camelize((this.attributeConfig.belongs_to as string) || '')
     } else if (this.attributeConfig.options) {
       props.options = this.mappedOptions()

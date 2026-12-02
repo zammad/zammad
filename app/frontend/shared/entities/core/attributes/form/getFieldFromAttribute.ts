@@ -18,10 +18,6 @@ export const transformResolvedFieldForScreen = (
     resolvedField.value = screen.default as FormFieldValue
   }
 
-  if ('filter' in screen && resolvedField.relation) {
-    resolvedField.relation.filterIds = screen.filter as number[]
-  }
-
   // Special handling for the clearable prop in the select/treeselect/autocomplete fields.
   if ('nulloption' in screen && resolvedField.props && 'clearable' in resolvedField.props) {
     resolvedField.props.clearable = screen.nulloption

@@ -55,7 +55,6 @@ export interface FormSchemaField {
   show?: boolean
   relation?: {
     type: string
-    filterIds?: number[]
   }
   updateFields?: boolean
   triggerFormUpdater?: boolean

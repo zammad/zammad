@@ -662,11 +662,7 @@ const initializeFieldRelation = (
   belongsToObjectField?: string,
 ) => {
   if (relation) {
-    relationFields.push({
-      name: fieldName,
-      relation: relation.type,
-      filterIds: relation.filterIds,
-    })
+    relationFields.push({ name: fieldName })
   }
 
   if (belongsToObjectField) {

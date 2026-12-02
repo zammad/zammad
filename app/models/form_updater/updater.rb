@@ -6,7 +6,7 @@ class FormUpdater::Updater
   # Context from GraphQL or possibly other environments.
   # It must respond to :current_user and :current_user? for session information (see Gql::Context::CurrentUserAware).
   # It may respond to :schema with an object providing :id_for_object to perform ID mappings like in Gql::ZammadSchema.
-  attr_reader :context, :current_user, :relation_fields, :meta, :data, :id, :object, :result, :flags, :option_signatures
+  attr_reader :context, :current_user, :requested_relation_field_names, :meta, :data, :id, :object, :result, :flags, :option_signatures
 
   def initialize(context:, relation_fields:, meta:, data:, id: nil)
     @context         = context
@@ -19,10 +19,13 @@ class FormUpdater::Updater
     @flags             = {}
     @option_signatures = {}
 
-    # Build lookup for relation fields for better usage.
-    @relation_fields = relation_fields.to_h do |relation_field|
-      [relation_field[:name], relation_field.to_h]
-    end
+    # Only the names: what a field lists is the server's to decide, see #defined_relation_fields.
+    @requested_relation_field_names = Array(relation_fields).pluck(:name)
+  end
+
+  # The relation fields the form asks for, of those the updater lists.
+  def relation_fields
+    @relation_fields ||= defined_relation_fields.slice(*requested_relation_field_names)
   end
 
   # An `id` in the request reaches this for an updater without an object, so it fails as a regular
@@ -33,6 +36,24 @@ class FormUpdater::Updater
 
   def self.updaters
     descendants
+  end
+
+  # The foreign keys of a model that a relation class lists. Read once per model, as models and relation classes do
+  #   not change while the process runs.
+  def self.model_relation_fields(model)
+    @model_relation_fields ||= {}
+    @model_relation_fields[model.name] ||= model.reflect_on_all_associations(:belongs_to).reject(&:polymorphic?).each_with_object({}) do |association, fields|
+      field = { name: association.foreign_key.to_s, relation: association.class_name.delete('::') }
+
+      fields[field[:name]] = field.freeze if relation_class(field)
+    end.freeze
+  end
+
+  # By the field's name first, so that `owner_id` lists through FormUpdater::Relation::Owner, not its attribute's `User`.
+  def self.relation_class(relation_field)
+    [relation_field[:name].to_s.humanize, relation_field[:relation]].compact_blank.lazy
+      .filter_map { |name| "#{RELATION_CLASS_PREFIX}#{name}".safe_constantize }
+      .find { |relation_class| relation_class.is_a?(Class) && relation_class < FormUpdater::Relation }
   end
 
   def self.requires_authentication
@@ -77,6 +98,35 @@ class FormUpdater::Updater
   end
 
   private
+
+  # The relation fields the updater lists, by name, each a hash of `:name`, `:relation` and optionally `:filter_ids`.
+  #   Records a request picks would give a list for every subset of what the user may see, so none comes from it.
+  #
+  # The foreign keys of the updater's model that a relation class lists, e.g. `owner_id` of a ticket or `calendar_id`
+  #   of an SLA, and the custom attributes of the model with such a relation. An updater without a model defines its own.
+  def defined_relation_fields
+    return {} if method(:object_type).owner == FormUpdater::Updater || object_type.nil?
+
+    # Core Workflow narrows a field down in its hash.
+    fields = self.class.model_relation_fields(object_type).slice(*requested_relation_field_names).deep_dup
+
+    fields.merge(attribute_relation_fields(requested_relation_field_names - fields.keys))
+  end
+
+  # A custom attribute stores its record without a foreign key. Read only for the names the model does not know, as
+  #   admins add attributes while the process runs.
+  def attribute_relation_fields(names)
+    return {} if names.empty?
+
+    # Not ObjectLookup.by_name, which creates the lookup of a model that has none yet.
+    lookup_id = ObjectLookup.where(name: object_type.name).select(:id)
+
+    ObjectManager::Attribute.where(object_lookup_id: lookup_id, name: names, active: true).each_with_object({}) do |attribute, fields|
+      field = { name: attribute.name, relation: attribute.data_option[:relation] }
+
+      fields[field[:name]] = field if field[:relation].present? && relation_class(field)
+    end
+  end
 
   # The object's own value for a form field, and whether the object has one at all. The taskbar
   #   state concerns compare against these to tell a value the user typed from one the object
@@ -229,10 +279,8 @@ class FormUpdater::Updater
   RELATION_CLASS_PREFIX = 'FormUpdater::Relation::'.freeze
 
   def get_relation_resolver(relation_field)
-    relation_class = "#{RELATION_CLASS_PREFIX}#{relation_field[:name].humanize}".safe_constantize
-    if !relation_class
-      relation_class = "#{RELATION_CLASS_PREFIX}#{relation_field[:relation]}".constantize
-    end
+    relation_class = relation_class(relation_field)
+    raise "Cannot resolve relation type #{relation_field[:relation]} (#{relation_field[:name]})." if relation_class.nil?
 
     relation_class.new(
       context:      context,
@@ -240,8 +288,10 @@ class FormUpdater::Updater
       data:         data,
       filter_ids:   relation_field[:filter_ids],
     )
-  rescue
-    raise "Cannot resolve relation type #{relation_field[:relation]} (#{relation_field[:name]})."
+  end
+
+  def relation_class(relation_field)
+    self.class.relation_class(relation_field)
   end
 
   def result_initialize_field(name)

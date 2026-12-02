@@ -23,8 +23,9 @@ RSpec.describe(FormUpdater::Updater) do
 
     def owner_options
       updater = FormUpdater::Updater::GuidedSetup::EmailInbound.new(
-        context: { current_user: admin }, relation_fields: [{ name: 'owner_id', relation: 'user', filter_ids: [owner.id] }], meta: {}, data: {}
+        context: { current_user: admin }, relation_fields: [{ name: 'owner_id' }], meta: {}, data: {}
       )
+      allow(updater).to receive(:defined_relation_fields).and_return('owner_id' => { name: 'owner_id', relation: 'Owner', filter_ids: [owner.id] })
       updater.authorized?
 
       updater.resolve[:fields]['owner_id'][:options]
@@ -53,6 +54,46 @@ RSpec.describe(FormUpdater::Updater) do
 
       expect(owner_options).to eq([{ value: owner.id, label: 'Carla Agent' }])
       expect(owner_options).to eq([{ value: owner.id, label: 'Carla Agent' }])
+    end
+  end
+
+  describe 'the relation fields a request names', :aggregate_failures do
+    let(:group) { create(:group) }
+    let(:other_group) { create(:group) }
+    let(:agent)       { create(:agent, groups: [group, other_group]) }
+
+    # A group the agent may not see, which no request gets listed.
+    before { create(:group) }
+
+    def fields_of(updater_class, user:, relation_fields:)
+      updater = updater_class.new(context: { current_user: user }, relation_fields:, meta: { form_id: SecureRandom.uuid }, data: {})
+      updater.authorized?
+
+      updater.resolve[:fields]
+    end
+
+    it 'lists the foreign keys of the model that a relation class lists, as the server narrows them' do
+      fields = fields_of(FormUpdater::Updater::Ticket::TimeAccounting, user: agent, relation_fields: [
+                           { name: 'group_id', relation: 'Owner', filter_ids: [other_group.id] },
+                           { name: 'other_owner_id', relation: 'Owner', filter_ids: [agent.id] },
+                           { name: 'customer_id', relation: 'Owner', filter_ids: [agent.id] },
+                         ])
+
+      expect(fields['group_id'][:options].pluck(:value)).to contain_exactly(group.id, other_group.id)
+      expect(fields.keys).not_to include('other_owner_id', 'customer_id')
+    end
+
+    it 'lists none for an updater without a model' do
+      fields = fields_of(FormUpdater::Updater::GuidedSetup::EmailInbound, user: create(:admin), relation_fields: [{ name: 'owner_id', relation: 'Owner', filter_ids: [agent.id] }])
+
+      expect(fields).not_to have_key('owner_id')
+    end
+
+    it 'creates no lookup for a model without custom attributes' do
+      ObjectLookup.where(name: 'KnowledgeBase::Answer').destroy_all
+      updater = FormUpdater::Updater::KnowledgeBase::Answer::Create.new(context: { current_user: agent }, relation_fields: [{ name: 'categoryId' }], meta: {}, data: {})
+
+      expect { expect(updater.relation_fields).to be_empty }.not_to change(ObjectLookup, :count)
     end
   end
 

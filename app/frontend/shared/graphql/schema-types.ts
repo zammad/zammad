@@ -1682,12 +1682,8 @@ export type FormUpdaterMetaInput = {
 
 /** Represents the relation field information. */
 export type FormUpdaterRelationField = {
-  /** Optional filter ids from the frontend */
-  filterIds?: InputMaybe<Array<Scalars['Int']['input']>>;
-  /** Field name of the relation field */
+  /** Field name of the relation field, which the form updater lists as it defines it */
   name: Scalars['String']['input'];
-  /** Relation name for the current field (e.g. group) */
-  relation: Scalars['String']['input'];
 };
 
 /** Holds the fields and flags information for an form updater resolver. */
