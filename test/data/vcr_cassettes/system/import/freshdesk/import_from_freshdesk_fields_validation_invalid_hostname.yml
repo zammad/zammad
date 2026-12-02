@@ -21,37 +21,51 @@ http_interactions:
       message: Not Found
     headers:
       Date:
-      - Tue, 04 Jan 2022 12:44:01 GMT
+      - Tue, 01 Dec 2026 08:25:06 GMT
       Content-Type:
-      - application/json; charset=utf-8
+      - application/json
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
       Status:
       - 404 Not Found
-      X-Request-Id:
-      - b4148d62-dba8-4793-863d-1b105508d70f
-      X-Rack-Cache:
-      - miss
-      Cache-Control:
-      - no-cache
       X-Xss-Protection:
       - 1; mode=block
-      X-Ua-Compatible:
-      - IE=Edge,chrome=1
+      X-Request-Id:
+      - ed1a408d-d67f-9e88-858f-89e335378eb9
       X-Content-Type-Options:
       - nosniff
+      X-Envoy-Upstream-Service-Time:
+      - '29'
+      X-Trace-Id:
+      - 00-9c5a1d7a2e83fbed9a25e2357ad060b9-fe782f276a160978-01
+      Nel:
+      - '{ "report_to": "nel-endpoint-freshdesk", "max_age": 2592000, "include_subdomains":
+        true}'
+      Report-To:
+      - '{ "group": "nel-endpoint-freshdesk", "max_age": 2592000, "include_subdomains":
+        true, "endpoints": [{"url": "https://nel.us-east-1.freshedge.net/nelreports/freshdesk"}]}'
+      X-Server-Processing-Time-Ms:
+      - '33'
       X-Fw-Ratelimiting-Managed:
       - 'false'
-      X-Envoy-Upstream-Service-Time:
-      - '35'
-      X-Trace-Id:
-      - 00-5dc27c3d059e008ef1749ca95a2ccf82-c7226e440cca5cf6-00
       Server:
-      - fwe
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      Vary:
+      - accept-encoding
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Set-Cookie:
+      - __cf_bm=Zb5QXUP3nV0XoH5FXjj2C0MPYdZ9IyrA3IfNloZCLAE-1796113506.5173013-1.0.1.1-c_lnBgKz1ZqqKPR3keGRibUXlos_0X8ECIYHBFZNzthIqdXG7ElgbYlym6EjPSnkzgFB8r3M7e9HF5KEbChcafslgbcttj8xmiOLQpxHj7D.0aeJxpebpLX8tpvv5S0N;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=freshdesk.com;
+        Expires=Tue, 01 Dec 2026 08:55:06 GMT
+      Cf-Ray:
+      - a630b307bdcd1b5f-TXL
     body:
       encoding: ASCII-8BIT
-      string: " "
-  recorded_at: Tue, 04 Jan 2022 12:44:01 GMT
-recorded_with: VCR 6.0.0
+      string: ''
+  recorded_at: Tue, 01 Dec 2026 08:25:06 GMT
+recorded_with: VCR 6.4.1

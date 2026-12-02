@@ -57,13 +57,13 @@ RSpec.describe 'Freshdesk import', db_strategy: :reset, integration: true, requi
         },
         'Tickets'       => {
           'skipped'     => 0,
-          'created'     => 13,
+          'created'     => 11,
           'updated'     => 0,
           'unchanged'   => 0,
           'failed'      => 0,
           'deactivated' => 0,
-          'sum'         => 13,
-          'total'       => 13,
+          'sum'         => 11,
+          'total'       => 11,
         },
       }
     end
