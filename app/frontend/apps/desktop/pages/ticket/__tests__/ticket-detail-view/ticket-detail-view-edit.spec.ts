@@ -1,7 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import { getNode } from '@formkit/core'
-import { getByLabelText, getByRole, waitFor, within } from '@testing-library/vue'
+import { getByLabelText, getByRole, waitFor, within, findAllByLabelText } from '@testing-library/vue'
 import { expect } from 'vitest'
 
 import { getGraphQLMockCalls } from '#tests/graphql/builders/mocks.ts'
@@ -541,6 +541,256 @@ describe('Ticket detail view', () => {
         ),
       )
     })
+
+    it('hide InternalNew', async () => {
+      mockApplicationConfig({
+        ui_ticket_hide_article_actions: ["InternalNew"]
+      })
+
+      mockTicketQuery({
+        ticket: createDummyTicket({
+          articleType: 'phone',
+          defaultPolicy: {
+            update: true,
+            agentReadAccess: true,
+          },
+        }),
+      })
+
+      mockTicketArticlesQuery({
+        articles: {
+          totalCount: 1,
+          edges: [
+            {
+              node: createDummyArticle({
+                articleType: 'phone',
+                internal: false,
+              }),
+            },
+          ],
+        },
+      })
+
+      mockFormUpdaterQuery({
+        formUpdater: {
+          fields: {
+            group_id: {
+              options: [
+                {
+                  value: 1,
+                  label: 'Users',
+                },
+                {
+                  value: 2,
+                  label: 'test group',
+                },
+              ],
+            },
+            owner_id: {
+              options: [
+                {
+                  value: 3,
+                  label: 'Test Admin Agent',
+                },
+              ],
+            },
+            state_id: {
+              options: [
+                {
+                  value: 4,
+                  label: 'closed',
+                },
+                {
+                  value: 2,
+                  label: 'open',
+                },
+                {
+                  value: 6,
+                  label: 'pending close',
+                },
+                {
+                  value: 3,
+                  label: 'pending reminder',
+                },
+              ],
+            },
+            pending_time: {
+              show: false,
+            },
+            priority_id: {
+              options: [
+                {
+                  value: 1,
+                  label: '1 low',
+                },
+                {
+                  value: 2,
+                  label: '2 normal',
+                },
+                {
+                  value: 3,
+                  label: '3 high',
+                },
+              ],
+            },
+          },
+          flags: {
+            newArticlePresent: false,
+          },
+        },
+      })
+
+      const view = await visitView('/tickets/1')
+
+      // The floating toolbar offers the same action under the same name.
+      await view.events.click(
+        await within(await view.findByRole('toolbar', { name: 'Ticket actions' })).findByRole(
+          'button',
+          { name: 'Add internal note' },
+        ),
+      )
+      const complementary = await view.findByRole('complementary', {
+        name: 'Reply',
+      })
+      expect((await findAllByLabelText(complementary, 'Visibility')).length).eq(1)
+
+      await view.events.click(
+        await within(await view.findByTestId("article-bubble-container-1")).findByRole(
+          'button',
+          {
+            description: "Action menu button"
+          }
+        ),
+      )
+      const actions = await view.findByRole('menu')
+      expect(await (findAllByLabelText(actions, 'Set to internal')).length).eq(0)
+    })
+
+
+    it('hide Internal', async () => {
+      mockApplicationConfig({
+        ui_ticket_hide_article_actions: ["Internal"]
+      })
+
+      mockTicketQuery({
+        ticket: createDummyTicket({
+          articleType: 'phone',
+          defaultPolicy: {
+            update: true,
+            agentReadAccess: true,
+          },
+        }),
+      })
+
+      mockTicketArticlesQuery({
+        articles: {
+          totalCount: 1,
+          edges: [
+            {
+              node: createDummyArticle({
+                articleType: 'phone',
+                internal: false,
+              }),
+            },
+          ],
+        },
+      })
+
+      mockFormUpdaterQuery({
+        formUpdater: {
+          fields: {
+            group_id: {
+              options: [
+                {
+                  value: 1,
+                  label: 'Users',
+                },
+                {
+                  value: 2,
+                  label: 'test group',
+                },
+              ],
+            },
+            owner_id: {
+              options: [
+                {
+                  value: 3,
+                  label: 'Test Admin Agent',
+                },
+              ],
+            },
+            state_id: {
+              options: [
+                {
+                  value: 4,
+                  label: 'closed',
+                },
+                {
+                  value: 2,
+                  label: 'open',
+                },
+                {
+                  value: 6,
+                  label: 'pending close',
+                },
+                {
+                  value: 3,
+                  label: 'pending reminder',
+                },
+              ],
+            },
+            pending_time: {
+              show: false,
+            },
+            priority_id: {
+              options: [
+                {
+                  value: 1,
+                  label: '1 low',
+                },
+                {
+                  value: 2,
+                  label: '2 normal',
+                },
+                {
+                  value: 3,
+                  label: '3 high',
+                },
+              ],
+            },
+          },
+          flags: {
+            newArticlePresent: false,
+          },
+        },
+      })
+
+      const view = await visitView('/tickets/1')
+
+      // The floating toolbar offers the same action under the same name.
+      await view.events.click(
+        await within(await view.findByRole('toolbar', { name: 'Ticket actions' })).findByRole(
+          'button',
+          { name: 'Add internal note' },
+        ),
+      )
+      const complementary = await view.findByRole('complementary', {
+        name: 'Reply',
+      })
+      expect((await findAllByLabelText(complementary, 'Visibility')).length).eq(0)
+
+      await view.events.click(
+        await within(await view.findByTestId("article-bubble-container-1")).findByRole(
+          'button',
+          {
+            description: "Action menu button"
+          }
+        ),
+      )
+      const actions = await view.findByRole('menu')
+      expect((await findAllByLabelText(actions, 'Set to internal')).length).eq(1)
+    })
+
 
     it('hides CC behind an "Add CC" link until revealed', async () => {
       mockTicketQuery({
