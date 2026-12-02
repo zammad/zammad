@@ -149,8 +149,8 @@ You MUST read the relevant file(s) below before responding when working on that 
   form request: saved vs. selected objects, defaults, result backends, reruns,
   the three visibility states and the param clean-up after option restrictions;
   read it for changes and for analysing unexpected form behaviour alike
-- `.dev/agent_docs/database_migrations.md` — How to write migrations and work
-  with seeds; where a new relation or column belongs
+- `.dev/agent_docs/database_migrations.md` — How to write migrations (up only,
+  no `down`) and work with seeds; where a new relation or column belongs
 - `.dev/agent_docs/code_analysis.md` — The fallow hooks that audit a branch on
   their own and what to do when one blocks; when to run fallow yourself: finding
   an existing helper before writing one, tracing an "unused" export before
