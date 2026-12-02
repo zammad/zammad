@@ -376,6 +376,9 @@ class App.ArticleViewItem extends App.ControllerObserver
           type: 'success'
           msg:  __('Downloading attachments…')
 
+        # The websocket push of the article update is lost if it arrives before the websocket login.
+        App.TicketArticle.full(article_id, false, true)
+
       error: (data, status, xhr) =>
         details = data.responseJSON || {}
         @notify
