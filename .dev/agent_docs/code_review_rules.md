@@ -41,6 +41,7 @@ authority, and they change.
 | Service objects (`app/services/service/`)             | `service_patterns.md`             |
 | Any Ruby class or module in `app/` or `lib/`          | `ruby_patterns.md`                |
 | Migrations or seeds                                   | `database_migrations.md`          |
+| Core Workflow engine, custom modules, form code using its result | `core_workflow.md`     |
 
 A convention violation is a finding. "The surrounding code doesn't follow it either" is not a
 defence — if the doc says it, the change should do it.
