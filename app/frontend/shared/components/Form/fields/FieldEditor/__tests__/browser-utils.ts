@@ -81,6 +81,15 @@ export const findEditor = async () => {
   return editor
 }
 
+// What a drag or a drop of these files from outside the browser carries.
+export const fileDataTransfer = (...files: File[]) => {
+  const dataTransfer = new DataTransfer()
+
+  files.forEach((file) => dataTransfer.items.add(file))
+
+  return dataTransfer
+}
+
 export const editorHtml = () => page.getByRole('textbox').element().innerHTML
 
 export const editorElements = (selector: string) =>

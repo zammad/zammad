@@ -19,6 +19,7 @@ import type {
 } from '#shared/types/form.ts'
 import type { ImportGlobEagerOutput } from '#shared/types/utils.ts'
 
+import CommonDropZone from '#desktop/components/CommonDropZone/CommonDropZone.vue'
 import KnowledgeBaseAnswerLinkForm from '#desktop/components/Form/fields/FieldEditor/features/knowledge-base-answer-link/KnowledgeBaseAnswerLinkForm.vue'
 import FieldEditorActionBar from '#desktop/components/Form/fields/FieldEditor/FieldEditorActionBar.vue'
 import FieldEditorActionMenu from '#desktop/components/Form/fields/FieldEditor/FieldEditorActionMenu.vue'
@@ -94,6 +95,7 @@ export const initializeFormFields = () => {
         'px-2.5 py-2 formkit-invalid:outline formkit-invalid:outline-1 formkit-invalid:-outline-offset-1 formkit-errors:-outline-offset-1  formkit-invalid:outline-red-500 formkit-errors:outline formkit-errors:outline-1 formkit-errors:outline-red-500 formkit-warning:outline-1 formkit-warning:outline-yellow-600! formkit-warning:-outline-offset-1 ',
       inlineContainer: 'px-1.5! py-1!',
     },
+    dropCursor: 'bg-blue-800',
     tableMenu: {
       triggerButton: 'w-6 h-6 flex items-center justify-center bg-blue-800/80 text-contrast',
     },
@@ -116,13 +118,12 @@ export const initializeFormFields = () => {
     // Not async loaded: the link form is handed to a `VueRenderer`, which renders nothing when the
     //   component is still a promise at that point.
     knowledgeBaseAnswerLinkForm: KnowledgeBaseAnswerLinkForm,
+    dropZone: CommonDropZone,
   })
 
   initializeFileClasses({
     button: 'disabled:opacity-60',
     divider: 'bg-neutral-100 dark:bg-gray-900',
     listContainer: 'max-h-96',
-    dropZoneContainer: 'bg-blue-200 dark:bg-gray-700',
-    dropZoneBorder: 'border-blue-800',
   })
 }

@@ -32,23 +32,25 @@ const getAttributeFromElement = (element: Element, attr: 'width' | 'height') => 
 
 const insertImages =
   (toSrc: (image: ImageFileData) => string) =>
-  (images: ImageFileData[]): Command =>
-  ({ chain }) =>
-    chain()
-      .focus()
-      .insertContent([
-        ...images.map((image) => ({
-          type: 'image',
-          attrs: {
-            src: toSrc(image),
-            alt: image.name,
-            type: image.type,
-            content: image.content,
-          },
-        })),
-        { type: 'paragraph' },
-      ])
-      .run()
+  (images: ImageFileData[], position?: number): Command =>
+  ({ chain }) => {
+    const content = [
+      ...images.map((image) => ({
+        type: 'image',
+        attrs: {
+          src: toSrc(image),
+          alt: image.name,
+          type: image.type,
+          content: image.content,
+        },
+      })),
+      { type: 'paragraph' },
+    ]
+
+    if (position === undefined) return chain().focus().insertContent(content).run()
+
+    return chain().focus().insertContentAt(position, content).run()
+  }
 
 // Typing over a selected image would replace it, only Backspace and Delete remove it.
 const typeBesideSelectedImage = (name: string) =>

@@ -231,6 +231,10 @@ export const allowedImageTypesString = () => {
   return allowedImageTypes().join(',')
 }
 
+/** The formats of image MIME types as shown to the user, e.g. `PNG, JPEG, SVG`. */
+export const humanizeImageTypes = (types: string[]) =>
+  types.map((type) => type.replace(/^image\/|\+xml$/g, '').toUpperCase()).join(', ')
+
 export const sanitizedContentType = (type?: Maybe<string>) =>
   type?.replace(/^(.+?\/.+?)(\b|\s).+?$/, '$1')
 
@@ -280,6 +284,27 @@ export const validateFileSizes = (files: File[], allowedFiles: AllowedFile[]) =>
     })
   })
   return failedFiles
+}
+
+/**
+ * Whether a file matches the value of an `accept` attribute: MIME types, `type/*` wildcards and
+ *   `.ext` extensions, separated by commas. An empty value accepts any file.
+ */
+export const isFileTypeAccepted = (file: Pick<File, 'name' | 'type'>, accept?: Maybe<string>) => {
+  if (!accept?.trim()) return true
+
+  const fileName = file.name.toLowerCase()
+  const fileType = file.type.toLowerCase()
+
+  return accept.split(',').some((entry) => {
+    const token = entry.trim().toLowerCase()
+
+    if (!token) return false
+    if (token.startsWith('.')) return fileName.endsWith(token)
+    if (token.endsWith('/*')) return fileType.startsWith(token.slice(0, -1))
+
+    return fileType === token
+  })
 }
 
 /**

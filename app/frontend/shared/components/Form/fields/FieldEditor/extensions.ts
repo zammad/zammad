@@ -39,6 +39,7 @@ import type {
   EditorExtensionSet,
   FieldEditorProps,
 } from '#shared/components/Form/fields/FieldEditor/types.ts'
+import { getFieldEditorClasses } from '#shared/components/Form/initializeFieldEditor.ts'
 import type { FormFieldContext } from '#shared/components/Form/types/field.ts'
 
 import { HtmlCharacterCount } from './extensions/CharacterCount/HtmlCharacterCount.ts'
@@ -85,6 +86,15 @@ export const getDisabledExtensionNames = (
 }
 
 const lowlight = createLowlight(common)
+
+// The line that shows where dragged content or files land, in the colour of the drop zones where the
+//   app has them.
+const getDropcursorOptions = () => {
+  const { dropCursor } = getFieldEditorClasses()
+  if (!dropCursor) return {}
+
+  return { class: dropCursor, color: false as const, width: 2 }
+}
 
 export const getPlainExtensions = (
   placeholder = '',
@@ -135,6 +145,7 @@ export const getReducedExtensions = (
     bulletList: false,
     code: false,
     codeBlock: false,
+    dropcursor: getDropcursorOptions(),
     heading: false,
     horizontalRule: false,
     italic: false,
@@ -164,6 +175,7 @@ export const getHtmlExtensions = (placeholder = '', meta: FieldEditorProps['meta
     blockquote: false,
     paragraph: false,
     codeBlock: false,
+    dropcursor: getDropcursorOptions(),
     link: false,
     orderedList: false,
   }),

@@ -27,6 +27,7 @@ import {
 import { initializeConfirmationDialog } from '#desktop/components/CommonConfirmationDialog/initializeConfirmationDialog.ts'
 import CommonImageViewer from '#desktop/components/CommonImageViewer/CommonImageViewer.vue'
 import { initializeKeyboardShortcutsDialog } from '#desktop/components/KeyboardShortcutsDialog/useKeyboardShortcutsDialog.ts'
+import { useFileDragOverWindowListeners } from '#desktop/composables/dragAndDrop/useFileDragOverWindow.ts'
 import { useBrowserNotificationPermissionRequest } from '#desktop/composables/useBrowserNotification.ts'
 import { useConnection } from '#desktop/composables/useConnection.ts'
 import { useFormSubmitShortcut } from '#desktop/composables/useFormSubmitShortcut.ts'
@@ -63,6 +64,7 @@ useAppMaintenanceCheck()
 useUnknownAddressDetection()
 usePushMessages()
 useFormSubmitShortcut()
+useFileDragOverWindowListeners()
 
 // Add a check for authenticated changes (e.g. login/logout in a other
 // browser tab or maintenance mode switch).

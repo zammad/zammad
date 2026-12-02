@@ -318,6 +318,8 @@ export type FieldEditorClass = {
     container: string
     inlineContainer: string
   }
+  /** The line that shows where a dragged file lands. Without it, the line takes the text colour. */
+  dropCursor?: string
   tableMenu: {
     triggerButton: string
   }

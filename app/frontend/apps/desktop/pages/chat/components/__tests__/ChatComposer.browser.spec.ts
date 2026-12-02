@@ -7,10 +7,14 @@ import { defineComponent, h, onMounted, useTemplateRef } from 'vue'
 
 import { mountComponent } from '#tests/browser/utils.ts'
 
+import { useNotifications } from '#shared/components/CommonNotifications/useNotifications.ts'
+import { fileDataTransfer } from '#shared/components/Form/fields/FieldEditor/__tests__/browser-utils.ts'
 import { mockKnowledgeBaseAnswerSuggestionContentTransformMutation } from '#shared/components/Form/fields/FieldEditor/graphql/mutations/knowledgeBase/suggestion/content/transform.mocks.ts'
 import { mockKnowledgeBaseAnswerSuggestionsQuery } from '#shared/components/Form/fields/FieldEditor/graphql/queries/knowledgeBase/answerSuggestions.mocks.ts'
 import { mockTextModuleSuggestionsQuery } from '#shared/components/Form/fields/FieldEditor/graphql/queries/textModule/textModuleSuggestions.mocks.ts'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
+
+import { listenToFileDrags } from '#desktop/composables/dragAndDrop/__tests__/support/listenToFileDrags.ts'
 
 import ChatComposer from '../ChatComposer.vue'
 
@@ -77,6 +81,26 @@ const holdImageReading = () => {
   }
 }
 
+const dispatchFileDrag = (
+  target: Element,
+  type: 'dragenter' | 'drop',
+  file = new File(['%PDF'], 'invoice.pdf', { type: 'application/pdf' }),
+) => {
+  const { left, top } = target.getBoundingClientRect()
+
+  target.dispatchEvent(
+    new DragEvent(type, {
+      dataTransfer: fileDataTransfer(file),
+      clientX: left + 5,
+      clientY: top + 5,
+      bubbles: true,
+      cancelable: true,
+    }),
+  )
+}
+
+const dropZone = () => document.querySelector<HTMLElement>('[data-test-id="dropZone"]')
+
 describe('ChatComposer in the browser', () => {
   it('sends the message as HTML on Enter and breaks the line on Shift+Enter', async () => {
     const { send, field } = await mountComposer()
@@ -118,6 +142,39 @@ describe('ChatComposer in the browser', () => {
     await mountComponent(FocusedOnMount, {}, { config })
 
     await expect.element(page.getByRole('textbox', { name: 'Message' })).toHaveFocus()
+  })
+
+  it('reveals its drop zone while a file is dragged and turns active over the message', async () => {
+    listenToFileDrags()
+
+    const { field } = await mountComposer()
+
+    dispatchFileDrag(document.body, 'dragenter')
+
+    await expect.poll(dropZone).not.toBeNull()
+    // eslint-disable-next-line no-restricted-syntax -- the revealed and active states differ only in colour
+    expect(dropZone()).toHaveClass('border-muted')
+
+    dispatchFileDrag(field.element(), 'dragenter')
+
+    await expect.poll(() => dropZone()?.classList.contains('border-blue-800')).toBe(true)
+  })
+
+  it('says why a dropped file other than an image is left out, and adds nothing', async () => {
+    listenToFileDrags()
+    useNotifications().clearAllNotifications()
+
+    const { field } = await mountComposer()
+
+    dispatchFileDrag(field.element(), 'dragenter')
+    dispatchFileDrag(field.element(), 'drop')
+
+    await expect
+      .poll(() => useNotifications().notifications.value.map(({ message }) => message))
+      .toEqual(['This file cannot be added. You can add images in these formats: %s.'])
+    await expect.poll(dropZone).toBeNull()
+    expect(field.element().querySelector('img:not(.ProseMirror-separator)')).toBeNull()
+    await expect.element(page.getByRole('button', { name: 'Send' })).toBeDisabled()
   })
 
   it('offers no formatting toolbar', async () => {
@@ -192,6 +249,78 @@ describe('ChatComposer in the browser', () => {
     ])
     await expect.element(field).toHaveTextContent('Next')
     expect(field.element().querySelector('img[src]')).toBeNull()
+  })
+
+  it('sends an image dropped right before the Enter where it was dropped', async () => {
+    const letImagesGo = holdImageReading()
+
+    const { send, field } = await mountComposer()
+
+    await userEvent.click(field)
+    await userEvent.keyboard('first{Shift>}{Enter}{/Shift}second')
+
+    const blob = await (await fetch(PNG_DATA_URL)).blob()
+    const dataTransfer = fileDataTransfer(new File([blob], 'pixel.png', { type: 'image/png' }))
+
+    // At the start of the first line, away from the cursor at the end of the second one.
+    const startOfText = document.createRange()
+    startOfText.setStart(field.element().querySelector('p')!.firstChild!, 0)
+
+    const { left, top, height } = startOfText.getBoundingClientRect()
+
+    field.element().dispatchEvent(
+      new DragEvent('drop', {
+        dataTransfer,
+        clientX: left + 1,
+        clientY: top + height / 2,
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+    await userEvent.keyboard('{Enter}')
+
+    expect(send).not.toHaveBeenCalled()
+    letImagesGo()
+
+    await expect.poll(() => send.mock.calls.length).toBe(1)
+
+    const [sent] = send.mock.calls[0] as unknown as [string]
+
+    expect(sent).toMatch(/<img [^>]*src="data:image\/[a-z]+;base64,[^"]+"[^>]*>/)
+    expect(sent.indexOf('<img')).toBeLessThan(sent.indexOf('first'))
+    expect(sent).toMatch(/first<br>second$/)
+  })
+
+  it('sends every image pasted over a selection right before the Enter', async () => {
+    const letImagesGo = holdImageReading()
+
+    const { send, field } = await mountComposer()
+
+    await userEvent.click(field)
+    await userEvent.keyboard('Look{Control>}a{/Control}')
+
+    const blob = await (await fetch(PNG_DATA_URL)).blob()
+
+    ;['one.png', 'two.png'].forEach((name) => {
+      const clipboardData = new DataTransfer()
+
+      clipboardData.items.add(new File([blob], name, { type: 'image/png' }))
+      field
+        .element()
+        .dispatchEvent(
+          new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }),
+        )
+    })
+
+    await userEvent.keyboard('{Enter}')
+    letImagesGo()
+
+    await expect.poll(() => send.mock.calls.length).toBe(1)
+
+    const [sent] = send.mock.calls[0] as unknown as [string]
+
+    expect(sent.match(/<img /g)).toHaveLength(2)
+    expect(sent).not.toContain('Look')
   })
 
   it('keeps the line break before an image that is still being read on the Enter', async () => {

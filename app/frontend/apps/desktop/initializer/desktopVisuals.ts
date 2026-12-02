@@ -4,10 +4,12 @@ import { initButtonGroup } from '#shared/components/EntityAttributes/attributes/
 import { setupCommonVisualConfig } from '#shared/composables/useSharedVisualConfig.ts'
 
 import CommonButton from '#desktop/components/CommonButton/CommonButton.vue'
+import CommonDropZone from '#desktop/components/CommonDropZone/CommonDropZone.vue'
 import CommonEntityAttribute from '#desktop/components/CommonEntityAttribute/CommonEntityAttribute.vue'
 import CommonEntityAttributeContainer from '#desktop/components/CommonEntityAttribute/CommonEntityAttributeContainer.vue'
 import CommonInlineEditButtons from '#desktop/components/CommonInlineEditButtons/CommonInlineEditButtons.vue'
 import FieldFileList from '#desktop/components/Form/fields/FieldFile/FieldFileList.vue'
+import { useFileDragOverWindow } from '#desktop/composables/dragAndDrop/useFileDragOverWindow.ts'
 
 export const initializeDesktopVisuals = () => {
   setupCommonVisualConfig({
@@ -27,6 +29,8 @@ export const initializeDesktopVisuals = () => {
     fieldFile: {
       buttonComponent: CommonButton,
       listComponent: FieldFileList,
+      dropZoneComponent: CommonDropZone,
+      isDragFromPage: useFileDragOverWindow().isDragFromPage,
     },
   })
 

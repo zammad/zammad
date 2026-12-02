@@ -11,6 +11,7 @@ import { useNotifications } from '#shared/components/CommonNotifications/useNoti
 import { getButtonGroup } from '#shared/components/EntityAttributes/attributes/AttributeRichtext/initializeRichtextButtons.ts'
 import useValue from '#shared/components/Form/composables/useValue.ts'
 import { useAttachments } from '#shared/components/Form/fields/FieldEditor/composables/useAttachments.ts'
+import { useFileDragOverElement } from '#shared/components/Form/fields/FieldEditor/composables/useFileDragOverElement.ts'
 import { useSignatureHandling } from '#shared/components/Form/fields/FieldEditor/composables/useSignatureHandling.ts'
 import { EXTENSION_NAME as knowledgeBaseMentionExtensionName } from '#shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts'
 import { EXTENSION_NAME as textModuleExtensionName } from '#shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts'
@@ -38,12 +39,14 @@ import {
 } from '#shared/components/Form/initializeFieldEditor.ts'
 import type { FormFieldContext } from '#shared/components/Form/types/field.ts'
 import { useSessionStore } from '#shared/stores/session.ts'
-import { allowedImageTypes } from '#shared/utils/files.ts'
+import { allowedImageTypes, humanizeImageTypes } from '#shared/utils/files.ts'
 import { htmlCleanup } from '#shared/utils/htmlCleanup.ts'
 import testFlags from '#shared/utils/testFlags.ts'
 
 import { TableKitExtensionName } from './extensions/TableKit.ts'
 import { useInlineMode } from './useInlineMode.ts'
+
+import type { EditorView } from '@tiptap/pm/view'
 
 interface Props {
   context: FormFieldContext<FieldEditorProps>
@@ -110,7 +113,7 @@ const getEditorContent = (editor: Editor, type: EditorContentType) => {
   return htmlAsContent(editor.getHTML())
 }
 
-const actionBarComponent = getEditorComponents().actionBar
+const { actionBar: actionBarComponent, dropZone: dropZoneComponent } = getEditorComponents()
 
 const reactiveContext = toRef(props, 'context')
 const { currentValue } = useValue(reactiveContext)
@@ -215,11 +218,7 @@ const rejectFiles = () =>
     id: 'editor-file-not-added',
     type: NotificationTypes.Warn,
     message: __('This file cannot be added. You can add images in these formats: %s.'),
-    messagePlaceholder: [
-      allowedImageTypes()
-        .map((type) => type.replace('image/', '').toUpperCase())
-        .join(', '),
-    ],
+    messagePlaceholder: [humanizeImageTypes(allowedImageTypes())],
   })
 
 const pasteFilesInstead = (event: ClipboardEvent, currentEditor: Editor | undefined) => {
@@ -243,7 +242,11 @@ const pasteFilesInstead = (event: ClipboardEvent, currentEditor: Editor | undefi
   return true
 }
 
-const dropFilesInstead = (event: DragEvent, currentEditor: Editor | undefined) => {
+const dropFilesInstead = (
+  event: DragEvent,
+  currentEditor: Editor | undefined,
+  position: number | undefined,
+) => {
   const files = Array.from(event.dataTransfer?.files || [])
   if (!files.length) return false
 
@@ -251,11 +254,16 @@ const dropFilesInstead = (event: DragEvent, currentEditor: Editor | undefined) =
 
   const images = files.filter(isAllowedImage)
 
-  if (images.length) loadFiles(images, currentEditor, { attachNonInlineFiles: false })
+  if (images.length) loadFiles(images, currentEditor, { attachNonInlineFiles: false, position })
   if (images.length < files.length) rejectFiles()
 
   return true
 }
+
+// Where the drop cursor shows the files to land. ProseMirror asks before it moves the selection
+//   there, and the images are read only afterwards.
+const getDropPosition = (view: EditorView, event: DragEvent) =>
+  view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos
 
 const wrapperElement = useTemplateRef('wrapper')
 
@@ -330,12 +338,13 @@ const editor = useEditor({
 
       if (!hasImageExtension.value) return
 
-      if (isReduced) return dropFilesInstead(event, editor.value)
+      const position = getDropPosition(view, event)
 
-      const e = event as unknown as InputEvent
-      const files = e.dataTransfer?.files || null
-      const loaded = loadFiles(files, editor.value, {
+      if (isReduced) return dropFilesInstead(event, editor.value, position)
+
+      const loaded = loadFiles(event.dataTransfer?.files || null, editor.value, {
         attachNonInlineFiles: true,
+        position,
       })
       if (loaded) {
         event.preventDefault()
@@ -597,6 +606,18 @@ watch(isEditing, (editing) => {
   editor.value?.storage?.characterCount?.clearWarnings?.()
 })
 
+const contentElement = useTemplateRef('content')
+
+const isDropZone = computed(
+  () => Boolean(dropZoneComponent) && hasImageExtension.value && !props.context.disabled,
+)
+
+const isDropZoneRevealed = ref(false)
+
+const { isOver: isFileOverContent } = useFileDragOverElement(() =>
+  isDropZone.value ? contentElement.value : null,
+)
+
 const reclaimEditorFocus = (event: MouseEvent) => {
   // Place cursor at end when clicking the wrapper directly (not editor content).
   // Should be true only for inline mode, when button group is not sticky.
@@ -635,6 +656,8 @@ const reclaimEditorFocus = (event: MouseEvent) => {
     <!-- We don't need to make thi div a11y, since it affects only no SR users.    -->
     <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events   -->
     <div
+      ref="content"
+      class="relative"
       :class="[
         classes.input.container,
         wrapperInlineDesktopClasses,
@@ -642,6 +665,8 @@ const reclaimEditorFocus = (event: MouseEvent) => {
           [classes.input.inlineContainer]: isInlineMode,
           // No action bar above it to fit the outline to.
           'rounded-t-lg': isReduced,
+          // The focus and hover outline would run along the dashed one of the drop zone.
+          'outline-none!': isDropZoneRevealed,
         },
       ]"
       data-field="wrapper"
@@ -671,6 +696,14 @@ const reclaimEditorFocus = (event: MouseEvent) => {
         @click.stop
         @cancel="handleCancel"
         @submit="handleChange"
+      />
+
+      <component
+        :is="dropZoneComponent"
+        v-if="isDropZone"
+        variant="outline"
+        :active="isFileOverContent"
+        @reveal="isDropZoneRevealed = $event"
       />
     </div>
 

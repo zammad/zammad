@@ -42,6 +42,10 @@ msgstr "mm/dd/yyyy"
 msgid "FORMAT_DATETIME"
 msgstr "mm/dd/yyyy l:MM P"
 
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:232
+msgid "\"%s\" cannot be added. This file type is not allowed here."
+msgstr ""
+
 #: db/seeds/settings.rb:431
 msgid "\"Database\" stores all attachments in the database (not recommended for storing large amounts of data). \"Filesystem\" stores the data in the filesystem. \"Simple Storage (S3)\" stores the data in a remote S3 compatible object filesystem. You can switch between the modules even on a system that is already in production without any loss of data."
 msgstr ""
@@ -2211,7 +2215,7 @@ msgstr ""
 msgid "Are you sure to remove this article?"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:152
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:151
 msgid "Are you sure you want to delete \"%s\"?"
 msgstr ""
 
@@ -2452,15 +2456,15 @@ msgstr ""
 msgid "At least one user needs to have admin permissions."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:186
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:182
 msgid "Attach another file"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:181
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:179
 msgid "Attach file"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:184
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:180
 msgid "Attach files"
 msgstr ""
 
@@ -2588,20 +2592,20 @@ msgstr ""
 msgid "Authentication Token"
 msgstr ""
 
-#: lib/email_helper/probe.rb:304
+#: lib/email_helper/probe.rb:312
 msgid "Authentication failed due to incorrect credentials."
 msgstr ""
 
-#: lib/email_helper/probe.rb:302
+#: lib/email_helper/probe.rb:310
 msgid "Authentication failed due to incorrect username."
 msgstr ""
 
 #: app/controllers/import_otrs_controller.rb:17
-#: lib/email_helper/probe.rb:300
+#: lib/email_helper/probe.rb:308
 msgid "Authentication failed."
 msgstr ""
 
-#: lib/email_helper/probe.rb:305
+#: lib/email_helper/probe.rb:313
 msgid "Authentication not possible (not offered by the service)"
 msgstr ""
 
@@ -6259,7 +6263,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSharedDraftFlyout.vue:226
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/delete.ts:11
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:151
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:154
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:153
 msgid "Delete"
 msgstr ""
 
@@ -6976,14 +6980,18 @@ msgstr ""
 msgid "Drag here to cancel"
 msgstr ""
 
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:205
+msgid "Drop file here"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/attachment.jst.eco:28
 #: app/assets/javascripts/app/views/knowledge_base/sidebar/attachments.jst.eco:44
 #: app/assets/javascripts/app/views/ticket_zoom/article_new.jst.eco:119
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:279
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:205
 msgid "Drop files here"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:100
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:194
 msgid "Drop image file here"
 msgstr ""
 
@@ -7330,7 +7338,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:891
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:405
-#: app/frontend/apps/desktop/entities/channel-email/composables/useEmailChannelConfiguration.ts:153
+#: app/frontend/apps/desktop/entities/channel-email/composables/useEmailChannelConfiguration.ts:109
 msgid "Email sending and receiving could not be verified. Please check your settings."
 msgstr ""
 
@@ -8335,7 +8343,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_settings/area_logo.coffee:39
 #: app/assets/javascripts/app/controllers/getting_started/base.coffee:79
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:66
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:79
 msgid "File too big, max. %s MB allowed."
 msgstr ""
 
@@ -9769,7 +9777,7 @@ msgstr ""
 msgid "Image of %s"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:111
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:152
 msgid "Image preview"
 msgstr ""
 
@@ -15594,7 +15602,7 @@ msgstr ""
 msgid "Remove highlight"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:118
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:159
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:296
 msgid "Remove image"
 msgstr ""
@@ -19140,7 +19148,7 @@ msgstr ""
 #: app/services/service/system/import/apply_kayako_configuration.rb:51
 #: app/services/service/system/import/apply_otrs_configuration.rb:89
 #: app/services/service/system/import/apply_zendesk_configuration.rb:51
-#: lib/email_helper/probe.rb:310
+#: lib/email_helper/probe.rb:318
 msgid "The connection was refused."
 msgstr ""
 
@@ -19366,7 +19374,7 @@ msgstr ""
 #: app/services/service/system/import/apply_kayako_configuration.rb:24
 #: app/services/service/system/import/apply_otrs_configuration.rb:85
 #: app/services/service/system/import/apply_zendesk_configuration.rb:24
-#: lib/email_helper/probe.rb:306
+#: lib/email_helper/probe.rb:314
 msgid "The hostname could not be found."
 msgstr ""
 
@@ -19974,7 +19982,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:614
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:200
-#: app/frontend/apps/desktop/entities/channel-email/composables/useEmailChannelConfiguration.ts:220
+#: app/frontend/apps/desktop/entities/channel-email/composables/useEmailChannelConfiguration.ts:232
 msgid "The server settings could not be automatically detected. Please configure them manually."
 msgstr ""
 
@@ -20377,7 +20385,7 @@ msgstr ""
 #: app/services/service/system/import/apply_kayako_configuration.rb:50
 #: app/services/service/system/import/apply_otrs_configuration.rb:88
 #: app/services/service/system/import/apply_zendesk_configuration.rb:50
-#: lib/email_helper/probe.rb:308
+#: lib/email_helper/probe.rb:316
 msgid "There is no route to this host."
 msgstr ""
 
@@ -20552,6 +20560,8 @@ msgstr ""
 msgid "This field %s"
 msgstr ""
 
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:111
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:221
 #: app/frontend/shared/components/Form/fields/FieldFile/features/multipleFilesError.ts:18
 msgid "This field allows only one file."
 msgstr ""
@@ -20702,6 +20712,7 @@ msgstr ""
 msgid "This field was configured incorrectly and can't be submitted."
 msgstr ""
 
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:120
 #: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:217
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
@@ -20728,7 +20739,7 @@ msgstr ""
 msgid "This group's children would exceed the allowed nesting depth."
 msgstr ""
 
-#: lib/email_helper/probe.rb:309
+#: lib/email_helper/probe.rb:317
 msgid "This host cannot be reached."
 msgstr ""
 
@@ -22572,7 +22583,7 @@ msgstr ""
 msgid "Upload Private Key"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:131
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:173
 msgid "Upload image"
 msgstr ""
 

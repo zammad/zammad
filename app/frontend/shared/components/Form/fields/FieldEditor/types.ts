@@ -39,7 +39,8 @@ declare module '@tiptap/core' {
       insertKnowledgeBaseAnswer: (translationId: ID) => ReturnType
     }
     images: {
-      setImages(images: ImageFileData[]): ReturnType
+      /** Inserts at `position` when given, e.g. where a file was dropped, else at the selection. */
+      setImages(images: ImageFileData[], position?: number): ReturnType
     }
     aiAssistantTextTools: {
       modifyTextWithAi: (textToolId: ID) => ReturnType
@@ -269,4 +270,10 @@ export type EditorChangeCallback = (event: FormKitEvent) => void
 
 export interface EditorChangeEvent extends FormKitEvent {
   payload: EditChangePayload
+}
+
+export interface LoadImagesOptions {
+  attachNonInlineFiles: boolean
+  /** Where the images go, e.g. where the files were dropped. Without it, they go to the selection. */
+  position?: number
 }

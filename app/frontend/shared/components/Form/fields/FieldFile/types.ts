@@ -28,7 +28,7 @@ export type FieldFileLoading = SetOptional<FileUploaded, 'id'>
 /**
  * The contract every app implements for `fieldFile.listComponent`. Desktop renders
  *   `CommonFileList`, mobile renders `CommonFilePreview` — the field itself only owns the
- *   upload cache, validation and the drop zone.
+ *   upload cache, validation and the drop handling.
  */
 export interface FieldFileListProps {
   files: FieldFileUploaded[]
@@ -44,12 +44,20 @@ export interface FileClassMap {
   button: string
   divider?: string
   listContainer: string
-  dropZoneContainer?: string
-  dropZoneBorder?: string
 }
 
 export interface FieldFileVisualConfig {
   buttonComponent: Component
   /** Renders the uploaded files, see `FieldFileListProps`. */
   listComponent: Component
+  /**
+   * Revealed while a file is dragged, behind the field content. Takes the `active` and `label`
+   *   props and emits `reveal` with whether it is on screen. Without it, the field shows no drop zone.
+   */
+  dropZoneComponent?: Component
+  /**
+   * Whether the drag in progress started in the page. The drop zone stays hidden for such a drag,
+   *   so the field refuses it. Without it, the field takes every drag.
+   */
+  isDragFromPage?: () => boolean
 }

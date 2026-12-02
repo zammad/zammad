@@ -40,6 +40,9 @@ let editorComponents: EditorComponentMap = {
   knowledgeBaseAnswerLinkForm: null,
   // The toolbar of a selected image. Mobile has none: it has no floating forms to open from it.
   imageToolbar: null,
+  // Revealed around the content while a file is dragged, see `FieldFileVisualConfig.dropZoneComponent`.
+  //   Mobile has none and keeps the editor as it is.
+  dropZone: null,
 }
 
 export const initializeFieldEditorClasses = (classes: FieldEditorClass) => {
