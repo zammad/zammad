@@ -27,4 +27,6 @@ curl --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3000 | grep
 
 bash "$(dirname "$0")/shared.sbom.sh"
 
+bash "$(dirname "$0")/shared.permissions.sh"
+
 # Backup script does not work on RHEL out of the box, so we cannot test it.

@@ -31,3 +31,7 @@ tar -xzf "${SYFT_DIR}/syft.tar.gz" -C "${SYFT_DIR}" syft
   --output cyclonedx-json=sbom.cdx.json
 
 rm -rf "${SYFT_DIR}" pnpm-lock.cdx.json
+
+# Build tools can leave world-writable files behind (e.g. npm sets its global config to 0666),
+#   and the package keeps the modes. Symlinks are skipped, chmod would change their target.
+find . ! -type l -perm -0002 -exec chmod o-w {} +

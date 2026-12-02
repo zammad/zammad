@@ -17,3 +17,5 @@ zammad run cp /opt/zammad/contrib/backup/config.dist /opt/zammad/contrib/backup/
 zammad run /opt/zammad/contrib/backup/zammad_backup.sh
 
 bash ./shared.sbom.sh
+
+bash ./shared.permissions.sh
