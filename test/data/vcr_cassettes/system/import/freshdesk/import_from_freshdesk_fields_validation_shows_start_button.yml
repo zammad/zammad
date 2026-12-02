@@ -21,7 +21,7 @@ http_interactions:
       message: Unauthorized
     headers:
       Date:
-      - Tue, 04 Jan 2022 12:43:13 GMT
+      - Tue, 01 Dec 2026 08:25:17 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -30,41 +30,76 @@ http_interactions:
       - keep-alive
       Status:
       - 401 Unauthorized
-      X-Request-Id:
-      - 5745f576-faca-4cf5-84dc-66da88902de7
-      X-Freshdesk-Api-Version:
-      - latest=v2; requested=v2
-      X-Rack-Cache:
-      - miss
-      Cache-Control:
-      - no-cache
       X-Xss-Protection:
       - 1; mode=block
-      X-Ua-Compatible:
-      - IE=Edge,chrome=1
+      X-Request-Id:
+      - 21904d24-7570-9ef8-b6f2-4e9eb1858a2e
       X-Content-Type-Options:
       - nosniff
-      Set-Cookie:
-      - _x_w=5_2; path=/; HttpOnly; secure
+      X-Freshdesk-Api-Version:
+      - latest=v2; requested=v2
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Envoy-Upstream-Service-Time:
+      - '35'
+      X-Trace-Id:
+      - 00-3861c92d2bb2e4cfff97b19db629dbd7-15a86d5679ca164b-01
+      Nel:
+      - '{ "report_to": "nel-endpoint-freshdesk", "max_age": 2592000, "include_subdomains":
+        true}'
+      Report-To:
+      - '{ "group": "nel-endpoint-freshdesk", "max_age": 2592000, "include_subdomains":
+        true, "endpoints": [{"url": "https://nel.eu-central-1.freshedge.net/nelreports/freshdesk"}]}'
+      X-Server-Processing-Time-Ms:
+      - '39'
       X-Fw-Ratelimiting-Managed:
       - 'true'
       X-Ratelimit-Total:
-      - '40'
+      - '40.0'
       X-Ratelimit-Remaining:
-      - '39'
+      - '39.0'
       X-Ratelimit-Used-Currentrequest:
       - '1'
-      X-Envoy-Upstream-Service-Time:
-      - '48'
-      X-Trace-Id:
-      - 00-42b68f35b1e7b55b914e542cd24f1194-25d22a931984720d-00
+      X-Ratelimit-Account-Total:
+      - '100'
+      X-Ratelimit-Account-Remaining:
+      - '99'
+      X-Ratelimit-Account-Used:
+      - '1'
+      X-Ratelimit-Account-Window-Start-At:
+      - '2026-12-01T08:25:00.000+00:00'
+      X-Ratelimit-Account-Window-End-At:
+      - '2026-12-01T08:26:00.000+00:00'
+      X-Ratelimit-Account-Label:
+      - Account Overall Limit
+      X-Ratelimit-Sublimit-Total:
+      - '40'
+      X-Ratelimit-Sublimit-Remaining:
+      - '39'
+      X-Ratelimit-Sublimit-Used:
+      - '1'
+      X-Ratelimit-Sublimit-Window-Start-At:
+      - '2026-12-01T08:25:00.000+00:00'
+      X-Ratelimit-Sublimit-Window-End-At:
+      - '2026-12-01T08:26:00.000+00:00'
+      X-Ratelimit-Sublimit-Label:
+      - GET_STARTS_WITH_API_V2_CONTACTS
       Server:
-      - fwe
+      - cloudflare
+      Set-Cookie:
+      - _x_w=5_2; path=/; HttpOnly; secure
+      - __cf_bm=OMti5SPcX1r5hF1fpV81AtvUcI.rHTwbELr9fmuSYuE-1796113517.1148176-1.0.1.1-bLck5Dpkb9awDfIkB4h3TtESI4UgsxTbjoBadvirhKM_O7VinoFssv5VtZY_W3umzgfTdX5KhMCHoU23HpZ7753ZWkziwsClKWe1z_s9pVF5mmvJ.hZlSUTltUqkXFUZ;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=freshdesk.com;
+        Expires=Tue, 01 Dec 2026 08:55:17 GMT
+      Cf-Cache-Status:
+      - DYNAMIC
+      Cf-Ray:
+      - a630b349f9c94e9f-TXL
     body:
       encoding: UTF-8
       string: '{"code":"invalid_credentials","message":"You have to be logged in to
         perform this action."}'
-  recorded_at: Tue, 04 Jan 2022 12:43:13 GMT
+  recorded_at: Tue, 01 Dec 2026 08:25:17 GMT
 - request:
     method: get
     uri: https://<IMPORT_FRESHDESK_ENDPOINT_SUBDOMAIN>.freshdesk.com/api/v2/agents/me
@@ -90,7 +125,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 04 Jan 2022 12:43:15 GMT
+      - Tue, 01 Dec 2026 08:25:18 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -99,47 +134,74 @@ http_interactions:
       - keep-alive
       Status:
       - 200 OK
+      Cache-Control:
+      - no-store
       Pragma:
       - no-cache
-      X-Request-Id:
-      - 993f3356-2352-4fb3-9788-25732c019fe9
-      X-Freshdesk-Api-Version:
-      - latest=v2; requested=v2
-      X-Rack-Cache:
-      - miss
-      Cache-Control:
-      - must-revalidate, no-cache, no-store, private, max-age=0
       X-Xss-Protection:
       - 1; mode=block
-      X-Ua-Compatible:
-      - IE=Edge,chrome=1
+      X-Request-Id:
+      - d6bbd5f7-7bf1-9535-b110-a5079713c4dd
       X-Content-Type-Options:
       - nosniff
+      X-Freshdesk-Api-Version:
+      - latest=v2; requested=v2
       Expires:
       - Wed, 13 Oct 2010 00:00:00 UTC
-      Set-Cookie:
-      - _helpkit_session=BAh7B0kiD3Nlc3Npb25faWQGOgZFVEkiJTUyNmE2MTg5OGRhNjY4NzUwMGU5Mjg1MzY4YzQyMzJkBjsAVEkiEF9jc3JmX3Rva2VuBjsARkkiMU9RWkc5bjlBQlh3cmc2V1MvSll6bnRvREFncDVuaWxGdTVzVnBDaUlvdXc9BjsARg%3D%3D--af05d1409834c6632dd49fc0b6f3a5a704655a1f;
-        path=/; HttpOnly; secure
-      - _x_w=5_2; path=/; HttpOnly; secure
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Envoy-Upstream-Service-Time:
+      - '150'
+      X-Trace-Id:
+      - 00-c0197e929c4ea89fe26ee3f7bb983f9e-6a776d4a13795adf-01
+      Nel:
+      - '{ "report_to": "nel-endpoint-freshdesk", "max_age": 2592000, "include_subdomains":
+        true}'
+      Report-To:
+      - '{ "group": "nel-endpoint-freshdesk", "max_age": 2592000, "include_subdomains":
+        true, "endpoints": [{"url": "https://nel.eu-central-1.freshedge.net/nelreports/freshdesk"}]}'
+      X-Server-Processing-Time-Ms:
+      - '164'
       X-Fw-Ratelimiting-Managed:
       - 'true'
       X-Ratelimit-Total:
-      - '100'
+      - '100.0'
       X-Ratelimit-Remaining:
-      - '98'
+      - '99.0'
       X-Ratelimit-Used-Currentrequest:
       - '1'
-      X-Envoy-Upstream-Service-Time:
-      - '78'
-      X-Trace-Id:
-      - 00-76b5ddcacdcb6167517e3ce8ab8730f1-e607ea520c3e4b2f-00
+      X-Ratelimit-Account-Total:
+      - '100'
+      X-Ratelimit-Account-Remaining:
+      - '99'
+      X-Ratelimit-Account-Used:
+      - '1'
+      X-Ratelimit-Account-Window-Start-At:
+      - '2026-12-01T08:25:00.000+00:00'
+      X-Ratelimit-Account-Window-End-At:
+      - '2026-12-01T08:26:00.000+00:00'
+      X-Ratelimit-Account-Label:
+      - Account Overall Limit
       Server:
-      - fwe
+      - cloudflare
+      Set-Cookie:
+      - _x_w=5_2; path=/; HttpOnly; secure
+      - _helpkit_session=WDE5UlBhcXB3M0NLK3NTdjVVakgrdU1LNTBJQ1docW91QXZiaDhsUnRtOFlzbG8rVENIOFFLVXlVd3VtRkx0NUg5WmNOT1Vnc3NoZjBmOHNiSHlYWmhxWUY0czJQcWQ4WWpReFU1SjJDMEpXWGdHeEFudnRiU1AzRjNSUFBEQ0svRlE1NytCTzh4THdrVFdKL1NWbHFqU1VxUGpwcmF5V1RpM0pManJwWG1QZUhpNWp0SWwxMWVuaXFCcElxcjRWLS1DR2NkSHBaUERUc2FqRlVtTmFhSktRPT0%3D--81766b89faa64bb3cf4d78ee3629a401b24cc198;
+        path=/; HttpOnly; secure
+      - __cf_bm=D7y2bimSzcQeIZ5bFx8F8ug94gFK7wwqiE6s13LA1Ok-1796113518.2850397-1.0.1.1-Nsk02nQFPAAmusbislw7SgNXc2D23MgD4osBu53RoMyvGb14sXTnKPzuMjwfAxuAZZnRVL7RGNC3r3ZOXuT47c5HcTdv0CyrHk5o.4ZY_9vocGlgXc4RkSwdPkP65tOW;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=freshdesk.com;
+        Expires=Tue, 01 Dec 2026 08:55:18 GMT
+      Vary:
+      - accept-encoding
+      Cf-Cache-Status:
+      - DYNAMIC
+      Cf-Ray:
+      - a630b3514c3a78bb-TXL
     body:
       encoding: ASCII-8BIT
       string: '{"available":false,"occasional":false,"id":80014400475,"ticket_scope":1,"signature":null,"group_ids":[],"role_ids":[80000198826],"skill_ids":[],"available_since":null,"contact":{"active":true,"email":"info@<IMPORT_FRESHDESK_ENDPOINT_SUBDOMAIN>.org","job_title":null,"language":"en","mobile":null,"name":"Thorsten
-        Eckel","phone":null,"time_zone":"Eastern Time (US & Canada)","created_at":"2021-04-09T13:23:58Z","updated_at":"2021-04-09T13:31:00Z","last_login_at":"2021-10-07T17:33:11Z"},"created_at":"2021-04-09T13:23:58Z","updated_at":"2022-01-03T18:35:31Z","type":"support_agent"}'
-  recorded_at: Tue, 04 Jan 2022 12:43:15 GMT
+        Eckel","phone":null,"time_zone":"Eastern Time (US & Canada)","city":null,"state":null,"zipcode":null,"country":null,"other_phone_numbers":[],"phone_dialable":null,"mobile_dialable":null,"social_handler":[],"owner_agent":null,"created_at":"2021-04-09T13:23:58Z","updated_at":"2022-01-12T09:06:31Z","last_login_at":"2026-05-06T09:53:00Z"},"created_at":"2021-04-09T13:23:58Z","updated_at":"2026-12-01T08:17:20Z","type":"support_agent"}'
+  recorded_at: Tue, 01 Dec 2026 08:25:18 GMT
 - request:
     method: get
     uri: https://<IMPORT_FRESHDESK_ENDPOINT_SUBDOMAIN>.freshdesk.com/api/v2/agents
@@ -165,7 +227,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 04 Jan 2022 12:43:15 GMT
+      - Tue, 01 Dec 2026 08:25:18 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -174,44 +236,70 @@ http_interactions:
       - keep-alive
       Status:
       - 200 OK
+      Cache-Control:
+      - no-store
       Pragma:
       - no-cache
-      X-Request-Id:
-      - 5826ff4b-05d3-91c4-b4ab-1d6bf8508335
-      X-Freshdesk-Api-Version:
-      - latest=v2; requested=v2
-      X-Rack-Cache:
-      - miss
-      Cache-Control:
-      - must-revalidate, no-cache, no-store, private, max-age=0
       X-Xss-Protection:
       - 1; mode=block
-      X-Ua-Compatible:
-      - IE=Edge,chrome=1
+      X-Request-Id:
+      - 86776db6-cee9-9f82-982c-543fa67e2975
       X-Content-Type-Options:
       - nosniff
+      X-Freshdesk-Api-Version:
+      - latest=v2; requested=v2
       Expires:
       - Wed, 13 Oct 2010 00:00:00 UTC
-      Set-Cookie:
-      - _x_w=5_2; path=/; HttpOnly; secure
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Envoy-Upstream-Service-Time:
+      - '58'
+      X-Trace-Id:
+      - 00-4e8a69ced5bfe4d86476f7aa1d19b8e0-5076b5eac5779215-01
+      Nel:
+      - '{ "report_to": "nel-endpoint-freshdesk", "max_age": 2592000, "include_subdomains":
+        true}'
+      Report-To:
+      - '{ "group": "nel-endpoint-freshdesk", "max_age": 2592000, "include_subdomains":
+        true, "endpoints": [{"url": "https://nel.eu-central-1.freshedge.net/nelreports/freshdesk"}]}'
+      X-Server-Processing-Time-Ms:
+      - '70'
       X-Fw-Ratelimiting-Managed:
       - 'true'
       X-Ratelimit-Total:
-      - '100'
+      - '100.0'
       X-Ratelimit-Remaining:
-      - '97'
+      - '98.0'
       X-Ratelimit-Used-Currentrequest:
       - '1'
-      X-Envoy-Upstream-Service-Time:
-      - '63'
-      X-Trace-Id:
-      - 00-b8ca4c0600032eb7fcb920b2abd0013d-ab8383a7478ac77f-01
+      X-Ratelimit-Account-Total:
+      - '100'
+      X-Ratelimit-Account-Remaining:
+      - '98'
+      X-Ratelimit-Account-Used:
+      - '2'
+      X-Ratelimit-Account-Window-Start-At:
+      - '2026-12-01T08:25:00.000+00:00'
+      X-Ratelimit-Account-Window-End-At:
+      - '2026-12-01T08:26:00.000+00:00'
+      X-Ratelimit-Account-Label:
+      - Account Overall Limit
       Server:
-      - fwe
+      - cloudflare
+      Set-Cookie:
+      - _x_w=5_2; path=/; HttpOnly; secure
+      - __cf_bm=meWTT0AnKOwyHnR5rOZE0TqDflJjrY8IdvrM9u0CK6M-1796113518.5336688-1.0.1.1-iFtPlSGUgAjC1XdvzdxqT1AFwu74YUYDKZxAk3o8TkFFMQKbFbc.8S7bNAN.xpF4u5FWz.ceyiXQ2qjd9M.L0bcCwnV_y1NsGMM3_.sVi1hS8sABxGnoITRlWY5uO._E;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=freshdesk.com;
+        Expires=Tue, 01 Dec 2026 08:55:18 GMT
+      Vary:
+      - accept-encoding
+      Cf-Cache-Status:
+      - DYNAMIC
+      Cf-Ray:
+      - a630b352df63e50d-TXL
     body:
       encoding: ASCII-8BIT
-      string: '[{"available":false,"occasional":true,"id":80014400480,"ticket_scope":1,"created_at":"2021-04-09T13:24:01Z","updated_at":"2021-04-09T13:24:01Z","last_active_at":null,"available_since":null,"type":"support_agent","contact":{"active":false,"email":"custserv@freshdesk.com","job_title":null,"language":"en","last_login_at":null,"mobile":null,"name":"Customer
-        Service","phone":null,"time_zone":"Eastern Time (US & Canada)","created_at":"2021-04-09T13:24:01Z","updated_at":"2021-04-09T13:24:01Z"},"signature":null},{"available":false,"occasional":false,"id":80014400475,"ticket_scope":1,"created_at":"2021-04-09T13:23:58Z","updated_at":"2022-01-03T18:35:31Z","last_active_at":"2022-01-03T18:35:31Z","available_since":null,"type":"support_agent","contact":{"active":true,"email":"info@<IMPORT_FRESHDESK_ENDPOINT_SUBDOMAIN>.org","job_title":null,"language":"en","last_login_at":"2021-10-07T17:33:11Z","mobile":null,"name":"Thorsten
-        Eckel","phone":null,"time_zone":"Eastern Time (US & Canada)","created_at":"2021-04-09T13:23:58Z","updated_at":"2021-04-09T13:31:00Z"},"signature":null}]'
-  recorded_at: Tue, 04 Jan 2022 12:43:15 GMT
-recorded_with: VCR 6.0.0
+      string: '[{"available":false,"occasional":false,"id":80014400475,"ticket_scope":1,"created_at":"2021-04-09T13:23:58Z","updated_at":"2026-12-01T08:17:20Z","last_active_at":"2026-12-01T08:17:20Z","available_since":null,"type":"support_agent","contact":{"active":true,"email":"info@<IMPORT_FRESHDESK_ENDPOINT_SUBDOMAIN>.org","job_title":null,"language":"en","last_login_at":"2026-05-06T09:53:00Z","mobile":null,"name":"Thorsten
+        Eckel","phone":null,"time_zone":"Eastern Time (US & Canada)","created_at":"2021-04-09T13:23:58Z","updated_at":"2022-01-12T09:06:31Z"},"deactivated":false,"signature":null,"focus_mode":true,"agent_operational_status":"available","api_key_enabled":true}]'
+  recorded_at: Tue, 01 Dec 2026 08:25:18 GMT
+recorded_with: VCR 6.4.1
