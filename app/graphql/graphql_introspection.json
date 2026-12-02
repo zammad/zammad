@@ -3817,6 +3817,18 @@
               "deprecationReason": null
             },
             {
+              "name": "inboundErrorMessage",
+              "description": "If present, the inbound server was reached, but its mailbox holds an email that cannot be read and has to be removed",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
               "name": "mailboxStats",
               "description": "Inbound mailbox data",
               "args": [],

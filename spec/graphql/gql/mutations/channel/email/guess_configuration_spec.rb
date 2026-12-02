@@ -28,6 +28,7 @@ RSpec.describe Gql::Mutations::Channel::Email::GuessConfiguration, type: :graphq
             mailboxStats {
               contentMessages
             }
+            inboundErrorMessage
           }
         }
       }
@@ -84,6 +85,7 @@ RSpec.describe Gql::Mutations::Channel::Email::GuessConfiguration, type: :graphq
             'mailboxStats'          => {
               'contentMessages' => 23,
             },
+            'inboundErrorMessage'   => nil,
             'inboundConfiguration'  => {
               'adapter'   => 'imap',
               'host'      => 'imap.gmail.com',
@@ -159,12 +161,36 @@ RSpec.describe Gql::Mutations::Channel::Email::GuessConfiguration, type: :graphq
             'mailboxStats'          => nil,
             'inboundConfiguration'  => nil,
             'outboundConfiguration' => nil,
+            'inboundErrorMessage'   => nil,
           }
         }
       end
 
       it 'finds configuration data' do
         expect(gql.result.data).to eq(expected_result)
+      end
+    end
+
+    context 'with failed probe on a mailbox with an unreadable email' do
+      let(:probe_full_response) do
+        {
+          result:             'failed',
+          reason:             'inbound failed',
+          message:            'One of your incoming emails could not be imported (unknown token).',
+          message_human:      nil,
+          unreadable_message: true,
+        }
+      end
+
+      it 'returns the notice to remove the email' do
+        expect(gql.result.data).to eq(
+          'result' => {
+            'mailboxStats'          => nil,
+            'inboundConfiguration'  => nil,
+            'outboundConfiguration' => nil,
+            'inboundErrorMessage'   => 'One of your incoming emails could not be imported (unknown token).',
+          }
+        )
       end
     end
   end

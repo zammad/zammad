@@ -5,6 +5,9 @@ class Channel::Driver::BaseEmailInbound < Channel::EmailParser
 
   MessageResult = Struct.new(:success, :after_action)
 
+  # The server could be reached, but a message in the mailbox cannot be read and has to be removed by the admin.
+  class UnreadableMessageError < StandardError; end
+
   def fetchable?(_channel)
     true
   end

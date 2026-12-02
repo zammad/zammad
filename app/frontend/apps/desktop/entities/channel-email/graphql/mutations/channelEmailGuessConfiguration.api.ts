@@ -27,6 +27,7 @@ export const ChannelEmailGuessConfigurationDocument = gql`
       mailboxStats {
         contentMessages
       }
+      inboundErrorMessage
     }
     errors {
       ...errors

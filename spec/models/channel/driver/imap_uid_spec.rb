@@ -45,7 +45,7 @@ RSpec.describe Channel::Driver::Imap, :aggregate_failures do
       next [] if !message
 
       # Like net-imap, which closes the connection when it cannot parse a response.
-      if uid == unparsable_uid && attributes.include?('RFC822.SIZE')
+      if uid == unparsable_uid
         connection[:closed] = true
         raise Net::IMAP::ResponseParseError, 'unknown token - "BODYSTRUCTURE"'
       end
@@ -262,6 +262,16 @@ RSpec.describe Channel::Driver::Imap, :aggregate_failures do
         expect(Channel::Driver::BaseEmailInbound::MessageValidator).to have_received(:new).with({ 'Subject' => 'previously deleted' })
       end
     end
+
+    context 'when the headers of a message cannot be parsed' do
+      let(:unparsable_uid) { 10 }
+
+      it 'reports the message to be removed and checks no further message' do
+        expect { driver.check_configuration({}) }
+          .to raise_error(Channel::Driver::BaseEmailInbound::UnreadableMessageError, %r{could not be imported \(unknown token.*remove it from your inbox}m)
+        expect(imap).not_to have_received(:uid_fetch).with(20, anything)
+      end
+    end
   end
 
   describe '#verify_transport' do
@@ -302,6 +312,16 @@ RSpec.describe Channel::Driver::Imap, :aggregate_failures do
 
         expect(result).to include(result: 'ok')
         expect(messages.pluck(:uid)).to eq([20])
+      end
+    end
+
+    context 'when the headers of a message cannot be parsed' do
+      let(:unparsable_uid) { 30 }
+
+      it 'reports the message to be removed and searches no further message' do
+        expect { driver.verify_transport({}, 'first message') }
+          .to raise_error(Channel::Driver::BaseEmailInbound::UnreadableMessageError, %r{could not be imported \(unknown token.*remove it from your inbox}m)
+        expect(imap).not_to have_received(:uid_fetch).with(20, anything)
       end
     end
   end

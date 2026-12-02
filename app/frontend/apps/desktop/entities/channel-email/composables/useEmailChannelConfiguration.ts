@@ -84,6 +84,36 @@ export const useEmailChannelConfiguration = (
     }
   })
 
+  const showRoundtripErrors = (errors: unknown) => {
+    if (errors instanceof UserError && Object.keys(errors.getFieldErrorList()).length > 0) {
+      if (Object.keys(errors.getFieldErrorList()).some((key) => key.startsWith('outbound'))) {
+        setActiveStep('outbound')
+        emailChannelForms.emailOutbound.setErrors(errors as MutationSendError)
+      } else {
+        setActiveStep('inbound')
+        emailChannelForms.emailInbound.setErrors(errors as MutationSendError)
+      }
+      return
+    }
+
+    if (errors instanceof UserError && errors.generalErrors.some((message) => message?.trim())) {
+      emailChannelForms.emailAccount.setErrors(errors as MutationSendError)
+      setActiveStep('account')
+      return
+    }
+
+    emailChannelForms.emailAccount.setErrors(
+      new UserError([
+        {
+          message: __(
+            'Email sending and receiving could not be verified. Please check your settings.',
+          ),
+        },
+      ]),
+    )
+    setActiveStep('account')
+  }
+
   const validateConfigurationRoundtripAndChannelAdd = async (
     account: EmailAccountData,
     inboundConfiguration: EmailInboundData,
@@ -135,27 +165,7 @@ export const useEmailChannelConfiguration = (
         }
       }
     } catch (errors) {
-      if (errors instanceof UserError && Object.keys(errors.getFieldErrorList()).length > 0) {
-        if (Object.keys(errors.getFieldErrorList()).some((key) => key.startsWith('outbound'))) {
-          setActiveStep('outbound')
-          emailChannelForms.emailOutbound.setErrors(errors as MutationSendError)
-        } else {
-          setActiveStep('inbound')
-          emailChannelForms.emailInbound.setErrors(errors as MutationSendError)
-        }
-        return
-      }
-
-      emailChannelForms.emailAccount.setErrors(
-        new UserError([
-          {
-            message: __(
-              'Email sending and receiving could not be verified. Please check your settings.',
-            ),
-          },
-        ]),
-      )
-      setActiveStep('account')
+      showRoundtripErrors(errors)
     }
   }
 
@@ -216,9 +226,11 @@ export const useEmailChannelConfiguration = (
           emailChannelForms.emailInbound.setErrors(
             new UserError([
               {
-                message: __(
-                  'The server settings could not be automatically detected. Please configure them manually.',
-                ),
+                message:
+                  result?.channelEmailGuessConfiguration?.result.inboundErrorMessage ||
+                  __(
+                    'The server settings could not be automatically detected. Please configure them manually.',
+                  ),
               },
             ]),
           )

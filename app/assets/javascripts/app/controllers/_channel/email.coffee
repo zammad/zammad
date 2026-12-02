@@ -611,7 +611,7 @@ class ChannelEmailAccountWizard extends App.ControllerWizardModal
         else
           @initializeInboundForm(params)
           @showSlide('js-inbound')
-          @showAlert('js-inbound', __('The server settings could not be automatically detected. Please configure them manually.'))
+          @showAlert('js-inbound', data.message_human || data.message || __('The server settings could not be automatically detected. Please configure them manually.'))
 
         @enable(e)
       error: =>

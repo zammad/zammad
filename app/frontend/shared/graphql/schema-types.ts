@@ -577,6 +577,8 @@ export type ChannelEmailGuessConfigurationResult = {
   __typename?: 'ChannelEmailGuessConfigurationResult';
   /** If present, the probing for inbound was successful */
   inboundConfiguration?: Maybe<ChannelEmailInboundConfiguration>;
+  /** If present, the inbound server was reached, but its mailbox holds an email that cannot be read and has to be removed */
+  inboundErrorMessage?: Maybe<Scalars['String']['output']>;
   /** Inbound mailbox data */
   mailboxStats?: Maybe<ChannelEmailInboundMailboxStats>;
   /** If present, the probing for inbound was successful */

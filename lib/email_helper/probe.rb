@@ -22,6 +22,9 @@ class EmailHelper
         }
       end
 
+      # Settings that reached a mailbox with an unreadable message work, so its notice replaces the generic failure.
+      unreadable_message_result = nil
+
       # probe provider based settings
       provider_map = EmailHelper.provider(params[:email], params[:password])
       domains = [domain]
@@ -46,6 +49,7 @@ class EmailHelper
           Rails.logger.debug { "INBOUND PROBE PROVIDER: #{filter_for_log(settings[:inbound]).inspect}" }
           result_inbound = EmailHelper::Probe.inbound(settings[:inbound])
           Rails.logger.debug { "INBOUND RESULT PROVIDER: #{filter_for_log(result_inbound).inspect}" }
+          unreadable_message_result ||= result_inbound if result_inbound[:unreadable_message]
           next if result_inbound[:result] != 'ok'
 
           # probe outbound
@@ -86,6 +90,7 @@ class EmailHelper
         Rails.logger.debug { "INBOUND PROBE GUESS: #{filter_for_log(config).inspect}" }
         result_inbound = EmailHelper::Probe.inbound(config)
         Rails.logger.debug { "INBOUND RESULT GUESS: #{filter_for_log(result_inbound).inspect}" }
+        unreadable_message_result ||= result_inbound if result_inbound[:unreadable_message]
 
         next if result_inbound[:result] != 'ok'
 
@@ -101,6 +106,7 @@ class EmailHelper
         return {
           result: 'failed',
           reason: 'inbound failed',
+          **unreadable_message_result.to_h.slice(:message, :message_human, :unreadable_message),
         }
       end
 
@@ -161,13 +167,16 @@ class EmailHelper
       rescue => e
         Rails.logger.debug { e }
 
-        return {
+        result = {
           result:        'invalid',
           settings:      params,
           message:       e.message,
           message_human: translation(e.message),
           invalid_field: invalid_field(e.message),
         }
+        result[:unreadable_message] = true if e.is_a?(Channel::Driver::BaseEmailInbound::UnreadableMessageError)
+
+        return result
       end
       result_inbound
     end

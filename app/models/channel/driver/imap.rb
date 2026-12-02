@@ -239,13 +239,7 @@ returns
     rescue Net::IMAP::ResponseParseError => e
       raise if e.message.exclude?('unknown token')
 
-      notice = <<~NOTICE
-        One of your incoming emails could not be imported (#{e.message}).
-        Please remove it from your inbox directly
-        to prevent Zammad from trying to import it again.
-      NOTICE
-      Rails.logger.error "Net::IMAP failed to parse message #{message_id}: #{e.message} (#{e.class})"
-      Rails.logger.error '(See https://github.com/zammad/zammad/issues/2754 for more details)'
+      notice = unparsable_message_notice(message_id, e)
 
       # net-imap closes the connection on a parse error, so the remaining messages need a new one.
       setup_connection(@options)
@@ -414,9 +408,25 @@ returns
   def fetch_headers(message_id)
     message_meta = Timeout.timeout(FETCH_METADATA_TIMEOUT) do
       uid_fetch_message(message_id, ['RFC822.HEADER'])
+    rescue Net::IMAP::ResponseParseError => e
+      raise if e.message.exclude?('unknown token')
+
+      # net-imap closes the connection on a parse error, so no further message can be checked.
+      raise UnreadableMessageError, unparsable_message_notice(message_id, e)
     end
 
     self.class.extract_rfc822_headers(message_meta)
+  end
+
+  def unparsable_message_notice(message_id, error)
+    Rails.logger.error "Net::IMAP failed to parse message #{message_id}: #{error.message} (#{error.class})"
+    Rails.logger.error '(See https://github.com/zammad/zammad/issues/2754 for more details)'
+
+    <<~NOTICE
+      One of your incoming emails could not be imported (#{error.message}).
+      Please remove it from your inbox directly
+      to prevent Zammad from trying to import it again.
+    NOTICE
   end
 
   # The server may send untagged FETCH responses for other messages during the command (RFC 3501 section 7),

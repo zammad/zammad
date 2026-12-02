@@ -12,7 +12,9 @@ module Gql::Mutations
     def resolve(email_address:, password:)
       internal_result = EmailHelper::Probe.full(email: email_address, password:)
 
-      return { result: {} } if internal_result&.dig(:result) != 'ok'
+      if internal_result&.dig(:result) != 'ok'
+        return { result: { inbound_error_message: internal_result&.dig(:message_human) || internal_result&.dig(:message) } }
+      end
 
       {
         result: {
