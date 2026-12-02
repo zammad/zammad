@@ -136,6 +136,13 @@ RSpec.describe AI::Provider, '.check_temperature_support!' do
     include_examples 'a config validating temperature check'
     include_examples 'a temperature check skipping known models'
     include_examples 'a temperature check not fooled by other errors'
+
+    it 'maps an exhausted quota to the provider message' do
+      stub_response(failed_response(429, { error: { type: 'insufficient_quota', code: 'credit_balance_exhausted' } }.to_json))
+
+      expect { provider.check_temperature_support!(config) }
+        .to raise_error(AI::Provider::CheckTemperatureSupportError, 'Payment required - please top up your account')
+    end
   end
 
   context 'with Azure' do

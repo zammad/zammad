@@ -26,8 +26,14 @@ class AI::Provider
         code = response.code.to_i
         return response.data if (200..399).cover?(code)
 
-        message = error_message_for_code(code)
+        message = error_message_for_code(error_code_for(response))
         raise AI::Provider::ResponseError, message
+      end
+
+      # The status code a failed response is reported as. A provider whose status says less than
+      # its error body overrides this.
+      def error_code_for(response)
+        response.code.to_i
       end
     end
 

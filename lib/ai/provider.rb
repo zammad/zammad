@@ -125,13 +125,10 @@ class AI::Provider
 
     # True when the endpoint refused nothing but the temperature parameter. Any other failure is
     # a config problem (wrong token, wrong URL, unreachable host) that has to surface with the
-    # mapped provider message, so the body is never trusted: on a transport error it is nil, and
-    # a proxy in between may answer with HTML.
+    # mapped provider message.
     def temperature_unsupported?(response)
-      data  = JSON.parse(response.body.to_s)
-      data  = data.pop if data.is_a?(Array) # some endpoints answer with an array of errors
-      error = data.is_a?(Hash) ? data['error'] : nil
-      return false if !error.is_a?(Hash)
+      error = response_error(response)
+      return false if !error
 
       type, param, code = error.values_at('type', 'param', 'code')
       return true if [type, param, code] == %w[invalid_request_error temperature unsupported_value]
@@ -140,8 +137,18 @@ class AI::Provider
       # the message only.
       message = error['message'].to_s
       type == 'invalid_request_error' && param.blank? && code.blank? && message.valid_encoding? && message.match?(%r{\btemperature\b}i)
+    end
+
+    # The error object of a failed response in the OpenAI format, or nil. The body is never
+    # trusted: on a transport error it is nil, and a proxy in between may answer with HTML.
+    def response_error(response)
+      data  = JSON.parse(response.body.to_s)
+      data  = data.last if data.is_a?(Array) # some endpoints answer with an array of errors
+      error = data.is_a?(Hash) ? data['error'] : nil
+
+      error.is_a?(Hash) ? error : nil
     rescue JSON::ParserError
-      false
+      nil
     end
 
     # Shared tail of check_temperature_support! for providers that probe the endpoint with a real
