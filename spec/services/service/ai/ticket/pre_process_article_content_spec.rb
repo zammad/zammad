@@ -155,6 +155,27 @@ RSpec.describe Service::AI::Ticket::PreProcessArticleContent do
       end
     end
 
+    context 'with images whose format cannot be read' do
+      subject(:service_result) { described_class.execute(articles: [article]) }
+
+      let(:article) { create(:ticket_article, ticket:, content_type: 'text/html', body: 'some text') }
+
+      before do
+        %w[image/gif image/webp].each do |mime_type|
+          create(:store, :image, object: 'Ticket::Article', o_id: article.id, data: mime_type, preferences: { 'Content-Type' => mime_type })
+        end
+
+        allow(AI::PromptImage).to receive(:readable_format?).and_call_original
+        allow(AI::PromptImage).to receive(:readable_format?).with('webp').and_return(false)
+        allow(Service::AI::Feature::OCR).to receive(:execute)
+      end
+
+      it 'makes no OCR call and does not return them as attachments', :aggregate_failures do
+        expect(service_result).to contain_exactly(include(text: 'some text', attachments: []))
+        expect(Service::AI::Feature::OCR).not_to have_received(:execute)
+      end
+    end
+
     context 'with skip_quotes_strip_first_article option', aggregate_failures: true do
       subject(:service_result) { described_class.execute(articles:, skip_quotes_strip_first_article: true) }
 

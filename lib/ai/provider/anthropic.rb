@@ -103,6 +103,8 @@ class AI::Provider::Anthropic < AI::Provider
 
     # https://platform.claude.com/docs/en/build-with-claude/vision#base64-encoded-image-example
     content = if prompt_image.is_a?(::Store)
+                image = AI::PromptImage.from_store(prompt_image)
+
                 [
                   {
                     type: 'text',
@@ -112,8 +114,8 @@ class AI::Provider::Anthropic < AI::Provider
                     type:   'image',
                     source: {
                       type:       'base64',
-                      media_type: image_media_type(prompt_image),
-                      data:       Base64.strict_encode64(prompt_image.content_ocr)
+                      media_type: image.media_type,
+                      data:       image.base64,
                     },
                   },
                 ]

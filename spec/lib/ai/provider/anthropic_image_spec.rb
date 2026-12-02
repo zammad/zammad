@@ -26,33 +26,19 @@ RSpec.describe AI::Provider::Anthropic do
   end
 
   describe '#ask with image' do
-    [
-      [{ 'Content-Type' => 'image/png' }, 'image/png'],
-      [{ 'Content-Type' => 'image/png; name=image.png' }, 'image/png'],
-      [{ 'Content-Type' => 'image/gif; name=image.png' }, 'image/gif'],
-      [{ 'Content-Type' => 'image/jpeg; name=image010.jpg' }, 'image/jpeg'],
-      [{ 'Mime-Type' => 'image/png' }, 'image/png'],
-    ].each do |preferences, expected_type|
-      it "normalizes #{preferences} to #{expected_type}" do
-        image = Store.new(
-          filename:    'image.png',
-          preferences:,
-        )
+    let(:image) do
+      create(:store, :image,
+             data:        Rails.root.join('spec/fixtures/files/image/ocr.png').binread,
+             preferences: { 'Content-Type' => 'image/jpeg; name=image010.jpg' })
+    end
 
-        allow(image).to receive(:content_ocr).and_return('fake image bytes')
+    it 'sends the prepared image with the type of its content', :aggregate_failures do
+      ai_provider.ask(prompt_system: '', prompt_user: 'Extract text', prompt_image: image)
 
-        ai_provider.ask(
-          prompt_system: '',
-          prompt_user:   'Extract text',
-          prompt_image:  image,
-        )
+      source = request_bodies.first.dig(:messages, 0, :content, 1, :source)
 
-        media_type = request_bodies.first.dig(
-          :messages, 0, :content, 1, :source, :media_type
-        )
-
-        expect(media_type).to eq(expected_type)
-      end
+      expect(source[:media_type]).to eq('image/png')
+      expect(source[:data]).to eq(AI::PromptImage.new(image.content).base64)
     end
   end
 end

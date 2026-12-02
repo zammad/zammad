@@ -1,7 +1,6 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 class Service::AI::Ticket::PreProcessArticleContent < Service::Base
-  IMAGE_MIME_TYPES = %w[image/jpeg image/jpg image/png image/gif image/tiff image/bmp image/webp].freeze
   MARKER_START     = "[OCR_TEXT_START]\n".freeze
   MARKER_END       = "\n[OCR_TEXT_END]".freeze
 
@@ -75,7 +74,7 @@ class Service::AI::Ticket::PreProcessArticleContent < Service::Base
 
   def select_inline_image_attachments(article)
     article.attachments_inline.select do |attachment|
-      IMAGE_MIME_TYPES.include?(attachment_mime_type(attachment))
+      AI::PromptImage.readable_mime_type?(attachment_mime_type(attachment))
     end
   end
 
@@ -83,7 +82,7 @@ class Service::AI::Ticket::PreProcessArticleContent < Service::Base
     article.attachments.reject do |attachment|
       inline_images.any? { |inline_image| inline_image.store_file_id == attachment.store_file_id }
     end.select do |attachment|
-      IMAGE_MIME_TYPES.include?(attachment_mime_type(attachment))
+      AI::PromptImage.readable_mime_type?(attachment_mime_type(attachment))
     end
   end
 

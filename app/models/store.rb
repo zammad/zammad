@@ -171,26 +171,6 @@ returns
     image_resize(file.content, 1800)
   end
 
-=begin
-
-get content of file in OCR size
-
-  store = Store.find(store_id)
-  content_as_string = store.content_ocr
-
-returns
-
-  content_as_string
-
-=end
-
-  def content_ocr
-    file = Store::File.find_by(id: store_file_id)
-    raise "No such file #{store_file_id}!" if !file
-
-    image_resize(file.content, 2000, no_cache: true) || file.content
-  end
-
   def attributes_for_display
     slice :id, :store_file_id, :filename, :size, :preferences
   end
@@ -264,9 +244,7 @@ returns
     nil
   end
 
-  def image_resize(content, width, no_cache: false)
-    return image_resize_via_temp_file(content, width) if no_cache
-
+  def image_resize(content, width)
     local_sha = Digest::SHA256.hexdigest(content)
 
     Rails.cache.fetch("#{self.class}/image-resize-#{local_sha}_#{width}", expires_in: 6.months) do

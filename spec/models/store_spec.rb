@@ -343,9 +343,8 @@ RSpec.describe Store, type: :model do
               allow(Rszr::Image).to receive(:load).and_return(instance_double(Rszr::Image, width: 0, height: 0))
             end
 
-            it 'cannot be resized and falls back to the content for OCR', :aggregate_failures do
+            it 'cannot be resized' do
               expect(store.preferences).not_to include(:resizable)
-              expect(store.content_ocr).to eq(data)
             end
           end
 
@@ -452,22 +451,10 @@ RSpec.describe Store, type: :model do
         allow(Rails.cache).to receive(:fetch).and_call_original
       end
 
-      it 'caches by default' do
+      it 'caches the resized image' do
         result = store_instance.send(:image_resize, content, width)
 
         expect(Rails.cache).to have_received(:fetch)
-
-        File.binwrite(temp_file, result)
-
-        expect(Rszr::Image.load(temp_file).width).to eq(width)
-      end
-
-      it 'skips caching when asked not to' do
-        allow(Rails.cache).to receive(:fetch).and_call_original
-
-        result = store_instance.send(:image_resize, content, width, no_cache: true)
-
-        expect(Rails.cache).not_to have_received(:fetch)
 
         File.binwrite(temp_file, result)
 
