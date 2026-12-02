@@ -32,6 +32,8 @@ module Import
         statistic = Import::OTRS::Requester.list
         return statistic if !statistic
 
+        statistic['State'] -= removed_state_count
+
         Rails.cache.write('import_otrs_stats', statistic)
         statistic
       end
@@ -44,6 +46,13 @@ module Import
 
       def base_total
         sum_stat(%w[Queue State Priority])
+      end
+
+      def removed_state_count
+        # Any option bypasses the process-wide export cache, which would outlive this snapshot.
+        states = Import::OTRS::Requester.load('State', diff: false) || []
+
+        states.count { |state| Import::OTRS::State.removed?(state) }
       end
 
       def user_done

@@ -15,6 +15,10 @@ module Import
         Comment:    :note,
       }.freeze
 
+      def self.removed?(state)
+        state['TypeName'].eql?('removed')
+      end
+
       def initialize(state)
         import(state)
       end
@@ -34,7 +38,7 @@ module Import
       end
 
       def skip?(state)
-        if state['TypeName'].eql?('removed')
+        if self.class.removed?(state)
           log "skip Ticket::State.find_by(id: #{state[:id]}) due to state #{state['Name']} and state type #{state['TypeName']}"
           return true
         end
