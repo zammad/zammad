@@ -5,12 +5,20 @@
 
 # Rails might not be available at this point, so we can't use `.presence` here.
 def puma_env_presence(key)
-  value = ENV[key]
-  value.to_s.strip.empty? ? nil : value
+  value = ENV[key].to_s.strip
+  value.empty? ? nil : value
 end
 
-worker_count = Integer(puma_env_presence('ZAMMAD_WEB_CONCURRENCY') || puma_env_presence('WEB_CONCURRENCY') || 0)
-workers worker_count
+worker_count_key = %w[ZAMMAD_WEB_CONCURRENCY WEB_CONCURRENCY].find { |key| puma_env_presence(key) }
+
+begin
+  # Puma takes an integer or 'auto', which it resolves to the number of available processors.
+  workers(worker_count_key ? puma_env_presence(worker_count_key) : 0)
+rescue ArgumentError
+  # Puma's own message names neither the variable nor the value.
+  raise ArgumentError, "#{worker_count_key} must be an integer or 'auto' (lowercase), got #{ENV[worker_count_key].inspect}"
+end
+worker_count = get(:workers)
 
 threads_count_min = Integer(puma_env_presence('MIN_THREADS') || 5)
 threads_count_max = Integer(puma_env_presence('MAX_THREADS') || 30)

@@ -35,3 +35,9 @@ number_of_other_processes =
   count_of_concurrent_cronjobs_or_service_pods + # automatic processes starting Zammad, such as reindex cronjobs
   count_of_concurrent_manual_rails_commands      # manual `rails r / rails c` calls.
 ```
+
+With `WEB_CONCURRENCY=auto` Puma starts one process per processor that is available to the
+railsserver (a CPU limit of its container counts, rounded down). Below one processor it runs a
+single process. Use that number, but at least 1, in the formula.
+`rake zammad:db:max_connections` does the same, but for the processors it sees itself, so run it
+where the railsserver runs.

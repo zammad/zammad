@@ -40,6 +40,25 @@ RSpec.describe Zammad::DB::MaxConnections do
         allow(ENV).to receive(:[]).with('WEB_CONCURRENCY').and_return('2')
         expect(described_class.new.calculate).to eq(30)
       end
+
+      it 'returns correct amount with WEB_CONCURRENCY=auto' do
+        allow(ENV).to receive(:[]).with('WEB_CONCURRENCY').and_return('auto')
+        allow(Concurrent).to receive(:available_processor_count).and_return(3.5)
+        expect(described_class.new.calculate).to eq(40)
+      end
+
+      it 'prefers ZAMMAD_WEB_CONCURRENCY over WEB_CONCURRENCY' do
+        allow(ENV).to receive(:[]).with('ZAMMAD_WEB_CONCURRENCY').and_return('2')
+        allow(ENV).to receive(:[]).with('WEB_CONCURRENCY').and_return('auto')
+        allow(Concurrent).to receive(:available_processor_count).and_return(5)
+        expect(described_class.new.calculate).to eq(30)
+      end
+
+      it 'falls back to WEB_CONCURRENCY with an empty ZAMMAD_WEB_CONCURRENCY' do
+        allow(ENV).to receive(:[]).with('ZAMMAD_WEB_CONCURRENCY').and_return(' ')
+        allow(ENV).to receive(:[]).with('WEB_CONCURRENCY').and_return('2')
+        expect(described_class.new.calculate).to eq(30)
+      end
     end
 
     context 'when relying on default values' do
