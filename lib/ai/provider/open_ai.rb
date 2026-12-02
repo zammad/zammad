@@ -16,12 +16,21 @@ class AI::Provider::OpenAI < AI::Provider
 
   RECOMMENDED_EMBEDDING_MODEL = 'text-embedding-3-small'.freeze
 
+  # OpenAI tells some failures apart only in the error body, not in the status.
+  ERROR_CODES_BY_TYPE = {
+    'insufficient_quota' => 402, # sent with 429, the status of a rate limit
+  }.freeze
+
   def self.supports_embeddings?
     true
   end
 
   def self.recommended_embedding_model
     RECOMMENDED_EMBEDDING_MODEL
+  end
+
+  def self.error_code_for(response)
+    ERROR_CODES_BY_TYPE[response_error(response)&.dig('type')] || super
   end
 
   def self.check_temperature_support!(config, related_object: nil)
