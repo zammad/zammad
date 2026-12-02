@@ -23,6 +23,7 @@ const badgeVariant = computed(() => {
     case EnumTicketStateColorCode.Escalating:
       return 'danger'
     case EnumTicketStateColorCode.Open:
+    case EnumTicketStateColorCode.PendingReached:
     default:
       return 'open'
   }

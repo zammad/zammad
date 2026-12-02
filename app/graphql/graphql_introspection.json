@@ -8962,6 +8962,12 @@
               "deprecationReason": null
             },
             {
+              "name": "pending_reached",
+              "description": "Pending reminder whose time has passed; ready for action.",
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
               "name": "escalating",
               "description": "Requires urgent attention.",
               "isDeprecated": false,

@@ -127,6 +127,10 @@ msgstr ""
 msgid "%s (unknown)"
 msgstr ""
 
+#: app/frontend/apps/mobile/components/CommonTicketStateIndicator/CommonTicketStateIndicator.vue:67
+msgid "%s - reached"
+msgstr ""
+
 #: app/assets/javascripts/app/views/telegram/bot_add.jst.eco:9
 #: app/assets/javascripts/app/views/telegram/bot_edit.jst.eco:6
 msgid "%s API Token"
@@ -25444,6 +25448,7 @@ msgid "quarter-hour(s)"
 msgstr ""
 
 #: app/assets/javascripts/app/models/ticket.coffee:87
+#: app/frontend/apps/desktop/components/CommonTicketStateIndicator/CommonTicketStateIndicatorIcon.vue:51
 msgid "reached"
 msgstr ""
 

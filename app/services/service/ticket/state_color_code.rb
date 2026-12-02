@@ -1,6 +1,6 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-# The color of a ticket's state icon in the desktop view: escalating, open, pending or closed.
+# The state indicator (icon and color) of a ticket in the desktop and mobile view: escalating, open, pending, pending_reached or closed.
 class Service::Ticket::StateColorCode < Service::Base
   attr_reader :ticket
 
@@ -13,7 +13,7 @@ class Service::Ticket::StateColorCode < Service::Base
 
     case state_type_name
     when 'new', 'open'      then 'open'
-    when 'pending reminder' then over_pending_time? ? 'open' : 'pending'
+    when 'pending reminder' then over_pending_time? ? 'pending_reached' : 'pending'
     when 'pending action'   then 'pending'
     else 'closed'
     end

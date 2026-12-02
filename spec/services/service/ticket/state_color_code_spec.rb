@@ -14,12 +14,23 @@ RSpec.describe Service::Ticket::StateColorCode do
     expect(color_of(state: Ticket::State.find_by(name: 'closed'))).to eq('closed')
   end
 
-  it 'colors a pending reminder past its time as open' do
-    expect(color_of(state: Ticket::State.find_by(name: 'pending reminder'), pending_time: 1.day.ago)).to eq('open')
+  it 'colors a pending reminder past its time as pending_reached' do
+    expect(color_of(state: Ticket::State.find_by(name: 'pending reminder'), pending_time: 1.day.ago)).to eq('pending_reached')
+  end
+
+  it 'colors a pending action past its time as pending' do
+    expect(color_of(state: Ticket::State.find_by(name: 'pending close'), pending_time: 1.day.ago)).to eq('pending')
   end
 
   it 'colors an escalating ticket as escalating, whatever its state' do
     ticket = create(:ticket)
+    ticket.update_columns(escalation_at: 1.hour.ago)
+
+    expect(described_class.execute(ticket:)).to eq('escalating')
+  end
+
+  it 'colors an escalating pending reminder past its time as escalating' do
+    ticket = create(:ticket, state: Ticket::State.find_by(name: 'pending reminder'), pending_time: 1.day.ago)
     ticket.update_columns(escalation_at: 1.hour.ago)
 
     expect(described_class.execute(ticket:)).to eq('escalating')

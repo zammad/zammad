@@ -37,6 +37,16 @@ describe('CommonTicketStateIndicator.vue', () => {
     expect(view.getByRole('group')).toHaveTextContent('pending reminder')
   })
 
+  it('renders pending reached state correctly', () => {
+    const view = renderCommonTicketStateIndicator({
+      colorCode: EnumTicketStateColorCode.PendingReached,
+      label: 'pending reminder',
+    })
+
+    expect(view.getByRole('group')).toHaveTextContent('pending reminder')
+    expect(view.getByIconName('clock-fill')).toBeInTheDocument()
+  })
+
   it('renders escalated state correctly', () => {
     const view = renderCommonTicketStateIndicator({
       colorCode: EnumTicketStateColorCode.Escalating,

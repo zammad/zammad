@@ -1591,7 +1591,9 @@ export enum EnumTicketStateColorCode {
   /** Ready for action. */
   Open = 'open',
   /** Marked as pending; no immediate action required. */
-  Pending = 'pending'
+  Pending = 'pending',
+  /** Pending reminder whose time has passed; ready for action. */
+  PendingReached = 'pending_reached'
 }
 
 /** Ticket state color code */

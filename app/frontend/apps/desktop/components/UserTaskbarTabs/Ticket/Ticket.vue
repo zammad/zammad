@@ -61,6 +61,7 @@ const activeBackgroundColor = computed(() => {
     case EnumTicketStateColorCode.Escalating:
       return '!bg-red-300 text-white dark:text-white'
     case EnumTicketStateColorCode.Open:
+    case EnumTicketStateColorCode.PendingReached:
     default:
       return '!bg-yellow-500 text-white dark:text-white'
   }

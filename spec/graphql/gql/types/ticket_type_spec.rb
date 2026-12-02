@@ -42,8 +42,8 @@ RSpec.describe Gql::Types::TicketType do
       context 'with pending time in past' do
         let(:pending_time) { 1.day.ago }
 
-        it "returns 'open'" do
-          expect(instance.state_color_code).to eq('open')
+        it "returns 'pending_reached'" do
+          expect(instance.state_color_code).to eq('pending_reached')
         end
       end
 

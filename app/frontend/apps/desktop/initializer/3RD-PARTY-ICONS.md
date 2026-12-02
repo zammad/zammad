@@ -39,6 +39,8 @@
 - `assets/chevron-left.svg`
 - `assets/chevron-right.svg`
 - `assets/chevron-up.svg`
+- `assets/clock-fill.svg`
+- `assets/clock-history.svg`
 - `assets/clock.svg`
 - `assets/code-slash.svg`
 - `assets/code-square.svg`
