@@ -52,6 +52,8 @@ RSpec.describe 'Desktop > Guided Setup', app: :desktop_view, authenticated_as: f
 
     # Accept default setting (local MTA).
     expect(page.get_by_role('heading', name: 'Email notification', level: 1)).to be_visible
+    # The submit button is outside the form, which renders only after the form updater answered.
+    wait_for_form_to_settle('email-notification-setup')
     button('Save and continue').click
 
     button('Email channel').click
