@@ -355,8 +355,28 @@ RSpec.describe 'Sessions endpoints', type: :request do
       end
     end
 
+    context 'without user login' do
+      it 'returns unauthorized response' do
+        get '/auth/sso', as: :json
+
+        expect(response).to have_http_status(:unauthorized)
+        expect(json_response).to include('error' => "Neither an SSO environment variable 'REMOTE_USER' nor a 'X-Forwarded-User' header could be found.")
+      end
+    end
+
     context 'with invalid user login' do
       let(:login) { User.pluck(:login).max.next }
+
+      context 'in all sources with differing case' do
+        let(:headers) { { 'X-Forwarded-User' => login.upcase } }
+        let(:env)     { { 'REMOTE_USER' => login.capitalize, 'HTTP_REMOTE_USER' => login } }
+
+        it 'reports the login of the "REMOTE_USER" request env var' do
+          get '/auth/sso', as: :json, headers: headers, env: env
+
+          expect(json_response).to include('error' => "User '#{login.capitalize}' could not be found.")
+        end
+      end
 
       context 'in "REMOTE_USER" request env var' do
         let(:env) { { 'REMOTE_USER' => login } }
@@ -390,7 +410,7 @@ RSpec.describe 'Sessions endpoints', type: :request do
     end
 
     context 'with valid user login' do
-      let(:user) { create(:agent) }
+      let(:user)  { create(:agent) }
       let(:login) { user.login }
 
       shared_examples 'refusing the login with 403 Forbidden' do
@@ -559,6 +579,55 @@ RSpec.describe 'Sessions endpoints', type: :request do
         it 'sets the :user_id session parameter' do
           expect { get '/auth/sso', as: :json, headers: headers, env: env }
             .to change { request&.session&.fetch(:user_id) }.to(user.id)
+        end
+      end
+    end
+
+    context 'with a selected login source' do
+      let(:user)       { create(:agent) }
+      let(:other_user) { create(:agent) }
+
+      before { Setting.set('auth_sso_login_source', login_source) }
+
+      shared_examples 'reading only the selected source' do
+        it 'signs in the user from the selected source although the other sources name someone else' do
+          expect { get '/auth/sso', as: :json, headers: headers, env: env }
+            .to change { request&.session&.fetch(:user_id) }.to(user.id)
+        end
+      end
+
+      context 'when it is the "REMOTE_USER" request env var' do
+        let(:login_source) { 'remote_user_variable' }
+        let(:headers)      { { 'X-Forwarded-User' => other_user.login } }
+        let(:env)          { { 'REMOTE_USER' => user.login, 'HTTP_REMOTE_USER' => other_user.login } }
+
+        include_examples 'reading only the selected source'
+      end
+
+      context 'when it is the "Remote-User" request header' do
+        let(:login_source) { 'remote_user_header' }
+        let(:headers)      { { 'X-Forwarded-User' => other_user.login } }
+        let(:env)          { { 'REMOTE_USER' => other_user.login, 'HTTP_REMOTE_USER' => user.login } }
+
+        include_examples 'reading only the selected source'
+      end
+
+      context 'when it is the "X-Forwarded-User" request header' do
+        let(:login_source) { 'x_forwarded_user_header' }
+        let(:headers)      { { 'X-Forwarded-User' => user.login } }
+        let(:env)          { { 'REMOTE_USER' => other_user.login, 'HTTP_REMOTE_USER' => other_user.login } }
+
+        include_examples 'reading only the selected source'
+
+        context 'when only another source contains a login' do
+          let(:headers) { {} }
+
+          it 'returns 401 Unauthorized' do
+            get '/auth/sso', as: :json, headers: headers, env: env
+
+            expect(response).to have_http_status(:unauthorized)
+            expect(json_response).to include('error' => "The SSO login source 'X-Forwarded-User' does not contain a user login.")
+          end
         end
       end
     end

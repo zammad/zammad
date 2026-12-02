@@ -50,13 +50,8 @@ class SessionsController < ApplicationController
 
     verify_sso_trusted_ip!
 
-    logins = [
-      request.env['REMOTE_USER'],
-      request.env['HTTP_REMOTE_USER'],
-      request.headers['X-Forwarded-User'],
-    ].compact_blank
+    logins = sso_logins
 
-    raise Exceptions::NotAuthorized, __("Neither an SSO environment variable 'REMOTE_USER' nor a 'X-Forwarded-User' header could be found.") if logins.blank?
     raise Exceptions::NotAuthorized, __('The SSO environment variables and headers contain different user logins.') if logins.map(&:downcase).uniq.many?
 
     login = logins.first
@@ -311,6 +306,16 @@ class SessionsController < ApplicationController
   end
 
   private
+
+  def sso_logins
+    source = Setting.get('auth_sso_login_source').presence || Auth::Sso::LoginSource::ANY
+    logins = Auth::Sso::LoginSource.logins(source, request)
+    return logins if logins.present?
+
+    raise Exceptions::NotAuthorized, __("Neither an SSO environment variable 'REMOTE_USER' nor a 'X-Forwarded-User' header could be found.") if source == Auth::Sso::LoginSource::ANY
+
+    raise Exceptions::NotAuthorized, format(__("The SSO login source '%s' does not contain a user login."), Auth::Sso::LoginSource.display_name(source) || source)
+  end
 
   def verify_sso_trusted_ip!
     trusted_ips = Auth::Sso::TrustedIps.new(Setting.get('auth_sso_trusted_ips'))

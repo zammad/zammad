@@ -532,6 +532,10 @@ msgstr ""
 msgid "'%s' is not a valid IP address or CIDR range."
 msgstr ""
 
+#: app/models/setting/validation/sso_login_source.rb:7
+msgid "'%s' is not a valid SSO login source."
+msgstr ""
+
 #: app/models/setting/validation/backend_class.rb:19
 msgid "'%s' is not a valid backend for this setting."
 msgstr ""
@@ -754,15 +758,15 @@ msgstr ""
 msgid "AI Knowledge Base"
 msgstr ""
 
-#: db/seeds/settings.rb:6918
+#: db/seeds/settings.rb:6950
 msgid "AI Knowledge Base Answer Suggestions"
 msgstr ""
 
-#: db/seeds/settings.rb:6932
+#: db/seeds/settings.rb:6964
 msgid "AI Knowledge Base Answer Suggestions Relevance Score"
 msgstr ""
 
-#: db/seeds/settings.rb:6904
+#: db/seeds/settings.rb:6936
 msgid "AI Knowledge Base Answer from Ticket"
 msgstr ""
 
@@ -835,7 +839,7 @@ msgid "AI error log"
 msgstr ""
 
 #: app/models/audit_log/object_type_labels.rb:6
-#: db/seeds/settings.rb:6808
+#: db/seeds/settings.rb:6840
 msgid "AI provider"
 msgstr ""
 
@@ -1819,7 +1823,7 @@ msgstr ""
 msgid "Allow AI Agent to select multiple categories from all possible values."
 msgstr ""
 
-#: db/seeds/settings.rb:6787
+#: db/seeds/settings.rb:6819
 msgid "Allow admins to manage availability and access to the desktop BETA UI switch."
 msgstr ""
 
@@ -1867,7 +1871,7 @@ msgstr ""
 msgid "Allow users to create new tags."
 msgstr ""
 
-#: db/seeds/settings.rb:6775
+#: db/seeds/settings.rb:6807
 msgid "Allow users to switch automatically to the new desktop UI."
 msgstr ""
 
@@ -1877,6 +1881,10 @@ msgstr ""
 
 #: app/assets/javascripts/app/models/chat.coffee:255
 msgid "Allow websites (separated by ;)"
+msgstr ""
+
+#: db/seeds/settings.rb:6394
+msgid "Allowed SSO IP addresses"
 msgstr ""
 
 #: app/assets/javascripts/app/views/generic/notification_matrix.jst.eco:9
@@ -2042,6 +2050,10 @@ msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/iconset_picker.coffee:9
 msgid "Anticon"
+msgstr ""
+
+#: db/seeds/settings.rb:6432
+msgid "Any (REMOTE_USER, Remote-User, X-Forwarded-User)"
 msgstr ""
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:8
@@ -2622,7 +2634,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/authenticator_app.coffee:4
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/authenticator_app.coffee:5
-#: db/seeds/settings.rb:6479
+#: db/seeds/settings.rb:6511
 msgid "Authenticator App"
 msgstr ""
 
@@ -2671,7 +2683,7 @@ msgstr ""
 msgid "Auto Assignment Selector"
 msgstr ""
 
-#: db/seeds/settings.rb:6758
+#: db/seeds/settings.rb:6790
 msgid "Auto Shutdown"
 msgstr ""
 
@@ -3742,7 +3754,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/checklist_template.coffee:3
 #: app/assets/javascripts/app/views/checklist_template/index.jst.eco:7
 #: db/seeds/permissions.rb:365
-#: db/seeds/settings.rb:6591
+#: db/seeds/settings.rb:6623
 msgid "Checklists"
 msgstr ""
 
@@ -4138,7 +4150,7 @@ msgid "Combined subscription URL"
 msgstr ""
 
 #: db/seeds/settings.rb:6397
-msgid "Comma-separated list of trusted proxy IP addresses or CIDR ranges for SSO header acceptance."
+msgid "Comma-separated list of IP addresses or CIDR ranges that may sign in via SSO."
 msgstr ""
 
 #: app/models/tag/item.rb:6
@@ -4170,7 +4182,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/security_keys.coffee:6
 #: app/frontend/shared/entities/two-factor/plugins/security-keys.ts:10
-#: db/seeds/settings.rb:6471
+#: db/seeds/settings.rb:6503
 msgid "Complete the sign-in with your security key."
 msgstr ""
 
@@ -5221,35 +5233,35 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: db/seeds/settings.rb:6632
+#: db/seeds/settings.rb:6664
 msgid "Dashboard activity stream"
 msgstr ""
 
-#: db/seeds/settings.rb:6646
+#: db/seeds/settings.rb:6678
 msgid "Dashboard activity stream own activities"
 msgstr ""
 
-#: db/seeds/settings.rb:6716
+#: db/seeds/settings.rb:6748
 msgid "Dashboard assigned tickets widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6702
+#: db/seeds/settings.rb:6734
 msgid "Dashboard channel distribution widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6660
+#: db/seeds/settings.rb:6692
 msgid "Dashboard first steps"
 msgstr ""
 
-#: db/seeds/settings.rb:6688
+#: db/seeds/settings.rb:6720
 msgid "Dashboard mood widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6744
+#: db/seeds/settings.rb:6776
 msgid "Dashboard reopening rate widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6730
+#: db/seeds/settings.rb:6762
 msgid "Dashboard tickets in process widget"
 msgstr ""
 
@@ -5257,7 +5269,7 @@ msgstr ""
 msgid "Dashboard views"
 msgstr ""
 
-#: db/seeds/settings.rb:6674
+#: db/seeds/settings.rb:6706
 msgid "Dashboard waiting time widget"
 msgstr ""
 
@@ -5709,7 +5721,7 @@ msgstr ""
 msgid "Defines if application is used as online service."
 msgstr ""
 
-#: db/seeds/settings.rb:6422
+#: db/seeds/settings.rb:6454
 msgid "Defines if calendar weeks are shown in the picker of date/datetime fields to easily select the correct date."
 msgstr ""
 
@@ -5717,7 +5729,7 @@ msgstr ""
 msgid "Defines if generic CTI integration is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6514
+#: db/seeds/settings.rb:6546
 msgid "Defines if recovery codes can be used by users in the event they lose access to other two-factor authentication methods."
 msgstr ""
 
@@ -5733,7 +5745,7 @@ msgstr ""
 msgid "Defines if system notification emails are S/MIME signed."
 msgstr ""
 
-#: db/seeds/settings.rb:6811
+#: db/seeds/settings.rb:6843
 msgid "Defines if the AI provider is configured."
 msgstr ""
 
@@ -5757,11 +5769,11 @@ msgstr ""
 msgid "Defines if the application is in developer mode (all users have the same password and password reset will work without email delivery)."
 msgstr ""
 
-#: db/seeds/settings.rb:7068
+#: db/seeds/settings.rb:7100
 msgid "Defines if the bubble menu feature of the richtext editor is enabled. Note that this setting will be ignored if the writing assistant is turned on."
 msgstr ""
 
-#: db/seeds/settings.rb:6566
+#: db/seeds/settings.rb:6598
 msgid "Defines if the change of the primary organization of a user will update the 100 most recent tickets for this user as well."
 msgstr ""
 
@@ -5789,11 +5801,11 @@ msgstr ""
 msgid "Defines if the time accounting types are enabled."
 msgstr ""
 
-#: db/seeds/settings.rb:6482
+#: db/seeds/settings.rb:6514
 msgid "Defines if the two-factor authentication method authenticator app is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6450
+#: db/seeds/settings.rb:6482
 msgid "Defines if the two-factor authentication method security keys is enabled or not."
 msgstr ""
 
@@ -5989,7 +6001,7 @@ msgstr ""
 msgid "Defines the backend service for ticket article language detection."
 msgstr ""
 
-#: db/seeds/settings.rb:7042
+#: db/seeds/settings.rb:7074
 msgid "Defines the chunking strategy for the knowledge base vector database."
 msgstr ""
 
@@ -6033,7 +6045,7 @@ msgstr ""
 msgid "Defines the duration of customer activity (in seconds) on a call until the user profile dialog is shown."
 msgstr ""
 
-#: db/seeds/settings.rb:6893
+#: db/seeds/settings.rb:6925
 msgid "Defines the fixed instructions that guide the AI Writing Assistant on e.g. how to format its output."
 msgstr ""
 
@@ -6069,7 +6081,7 @@ msgstr ""
 msgid "Defines the maximum number of allowed open tabs before auto cleanup removes surplus tabs when creating new tabs."
 msgstr ""
 
-#: db/seeds/settings.rb:6935
+#: db/seeds/settings.rb:6967
 msgid "Defines the minimum relevance score (in percent) a knowledge base answer must reach to be suggested in the ticket sidebar."
 msgstr ""
 
@@ -6085,11 +6097,11 @@ msgstr ""
 msgid "Defines the port of the WebSocket server."
 msgstr ""
 
-#: db/seeds/settings.rb:7108
+#: db/seeds/settings.rb:7140
 msgid "Defines the private key used to sign web push notifications."
 msgstr ""
 
-#: db/seeds/settings.rb:7121
+#: db/seeds/settings.rb:7153
 msgid "Defines the public key browsers use to subscribe to web push notifications."
 msgstr ""
 
@@ -6194,7 +6206,7 @@ msgstr ""
 msgid "Defines whether the matching tickets are shown in case of already existing tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:7030
+#: db/seeds/settings.rb:7062
 msgid "Defines which knowledge base categories are excluded from the vector database. Sub-categories of an excluded category are excluded as well. Note that the vector database has to be rebuilt after removing a category from this list, so that its answers get indexed."
 msgstr ""
 
@@ -6202,8 +6214,12 @@ msgstr ""
 msgid "Defines which parameters are allowed to be submitted via the form API."
 msgstr ""
 
-#: db/seeds/settings.rb:6799
+#: db/seeds/settings.rb:6831
 msgid "Defines which roles are allowed to access the desktop BETA UI switch."
+msgstr ""
+
+#: db/seeds/settings.rb:6423
+msgid "Defines which source Zammad reads the user login of an SSO request from. Any other source is ignored."
 msgstr ""
 
 #: db/seeds/settings.rb:2823
@@ -6506,15 +6522,15 @@ msgstr ""
 msgid "Desktop"
 msgstr ""
 
-#: db/seeds/settings.rb:6772
+#: db/seeds/settings.rb:6804
 msgid "Desktop BETA UI Switch"
 msgstr ""
 
-#: db/seeds/settings.rb:6784
+#: db/seeds/settings.rb:6816
 msgid "Desktop BETA UI Switch Admin Menu"
 msgstr ""
 
-#: db/seeds/settings.rb:6796
+#: db/seeds/settings.rb:6828
 msgid "Desktop BETA UI Switch Roles"
 msgstr ""
 
@@ -6758,7 +6774,7 @@ msgstr ""
 msgid "Do not sign email"
 msgstr ""
 
-#: db/seeds/settings.rb:6576
+#: db/seeds/settings.rb:6608
 msgid "Do not update any tickets."
 msgstr ""
 
@@ -7437,7 +7453,7 @@ msgstr ""
 msgid "Enable REST API using tokens (not username/email address and password). Each user needs to create its own access tokens in user profile."
 msgstr ""
 
-#: db/seeds/settings.rb:6511
+#: db/seeds/settings.rb:6543
 msgid "Enable Recovery Codes"
 msgstr ""
 
@@ -7457,7 +7473,7 @@ msgstr ""
 msgid "Enable automatic assignment the first time an agent opens a ticket."
 msgstr ""
 
-#: db/seeds/settings.rb:6594
+#: db/seeds/settings.rb:6626
 msgid "Enable checklists."
 msgstr ""
 
@@ -7485,11 +7501,11 @@ msgstr ""
 msgid "Enable keyboard shortcuts"
 msgstr ""
 
-#: db/seeds/settings.rb:6907
+#: db/seeds/settings.rb:6939
 msgid "Enable or disable AI generation of knowledge base answers from ticket content."
 msgstr ""
 
-#: db/seeds/settings.rb:6761
+#: db/seeds/settings.rb:6793
 msgid "Enable or disable self-shutdown of Zammad processes after significant configuration changes. This should only be used if the controlling process manager like systemd or docker supports an automatic restart policy."
 msgstr ""
 
@@ -7497,7 +7513,7 @@ msgstr ""
 msgid "Enable or disable the automatic translation of ticket articles when an agent opens a ticket."
 msgstr ""
 
-#: db/seeds/settings.rb:6921
+#: db/seeds/settings.rb:6953
 msgid "Enable or disable the display of AI suggested knowledge base answers in the ticket sidebar."
 msgstr ""
 
@@ -7509,7 +7525,7 @@ msgstr ""
 msgid "Enable or disable the maintenance mode of Zammad. If enabled, all non-administrators get logged out and only administrators can start a new session."
 msgstr ""
 
-#: db/seeds/settings.rb:6828
+#: db/seeds/settings.rb:6860
 msgid "Enable or disable the ticket summary."
 msgstr ""
 
@@ -7517,24 +7533,24 @@ msgstr ""
 msgid "Enable or disable the translation of ticket articles."
 msgstr ""
 
-#: db/seeds/settings.rb:7003
+#: db/seeds/settings.rb:7035
 msgid "Enable or disable the vector database, which is used for storing and retrieving vectorized data. Elasticsearch is used as the vector database backend."
 msgstr ""
 
-#: db/seeds/settings.rb:6879
+#: db/seeds/settings.rb:6911
 msgid "Enable or disable the writing assistant text tools."
 msgstr ""
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:45
-#: db/seeds/settings.rb:6963
+#: db/seeds/settings.rb:6995
 msgid "Enable the MCP server, so that AI clients can use Zammad with personal access tokens."
 msgstr ""
 
-#: db/seeds/settings.rb:6635
+#: db/seeds/settings.rb:6667
 msgid "Enable the activity stream on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6719
+#: db/seeds/settings.rb:6751
 msgid "Enable the assigned tickets widget on the dashboard."
 msgstr ""
 
@@ -7542,31 +7558,31 @@ msgstr ""
 msgid "Enable the banner for the BETA switch"
 msgstr ""
 
-#: db/seeds/settings.rb:6705
+#: db/seeds/settings.rb:6737
 msgid "Enable the channel distribution widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6621
+#: db/seeds/settings.rb:6653
 msgid "Enable the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6663
+#: db/seeds/settings.rb:6695
 msgid "Enable the first steps tab on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6691
+#: db/seeds/settings.rb:6723
 msgid "Enable the mood widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6747
+#: db/seeds/settings.rb:6779
 msgid "Enable the reopening rate widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6733
+#: db/seeds/settings.rb:6765
 msgid "Enable the tickets in process widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6677
+#: db/seeds/settings.rb:6709
 msgid "Enable the waiting time widget on the dashboard."
 msgstr ""
 
@@ -7574,7 +7590,7 @@ msgstr ""
 msgid "Enable ticket auto assignment."
 msgstr ""
 
-#: db/seeds/settings.rb:6861
+#: db/seeds/settings.rb:6893
 msgid "Enable ticket summary for following matching tickets."
 msgstr ""
 
@@ -7604,7 +7620,7 @@ msgid "Enables a warning to users during ticket creation if there is an existing
 msgstr ""
 
 #: db/seeds/settings.rb:6366
-msgid "Enables button for user authentication via %s. The button will redirect to /auth/sso on user interaction. Configure trusted proxy IP addresses or CIDR ranges from which authentication headers (%s, %s, %s) are accepted. Leave empty to accept from any IP (not recommended for production)."
+msgid "Enables button for user authentication via %s. The button will redirect to /auth/sso on user interaction. The allowed IP addresses are matched against the client address of each SSO request. The login source defines where Zammad reads the user login from; all other sources are ignored."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
@@ -7743,11 +7759,11 @@ msgstr ""
 msgid "Endpoint Settings"
 msgstr ""
 
-#: db/seeds/settings.rb:6538
+#: db/seeds/settings.rb:6570
 msgid "Enforce the setup of the two-factor authentication"
 msgstr ""
 
-#: db/seeds/settings.rb:6545
+#: db/seeds/settings.rb:6577
 msgid "Enforced for user roles"
 msgstr ""
 
@@ -8879,7 +8895,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/authenticator_app.coffee:6
 #: app/frontend/shared/entities/two-factor/plugins/authenticator-app.ts:10
-#: db/seeds/settings.rb:6503
+#: db/seeds/settings.rb:6535
 msgid "Get the security code from the authenticator app on your device."
 msgstr ""
 
@@ -9609,6 +9625,10 @@ msgstr ""
 msgid "IP address"
 msgstr ""
 
+#: db/seeds/settings.rb:6406
+msgid "IP addresses or CIDR ranges that may sign in via SSO, separated by commas. Matched against the client address Zammad determines for the request, so /auth/sso must only be reachable through the authenticating proxy."
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:3
 msgid "Icinga"
 msgstr ""
@@ -10214,7 +10234,7 @@ msgstr ""
 msgid "Internal error"
 msgstr ""
 
-#: db/seeds/settings.rb:7018
+#: db/seeds/settings.rb:7050
 msgid "Internal record of the embedding model and vector size the knowledge base index was last built with. Used to detect a stale index by comparison, without probing Elasticsearch."
 msgstr ""
 
@@ -10718,7 +10738,7 @@ msgstr ""
 msgid "Knowledge base navigation"
 msgstr ""
 
-#: db/seeds/settings.rb:6986
+#: db/seeds/settings.rb:7018
 msgid "Knowledge base self-hosted video servers"
 msgstr ""
 
@@ -11160,7 +11180,7 @@ msgstr ""
 msgid "List of issue labels"
 msgstr ""
 
-#: db/seeds/settings.rb:6989
+#: db/seeds/settings.rb:7021
 msgid "List of self-hosted video servers. This list is used for content security policy."
 msgstr ""
 
@@ -11326,7 +11346,7 @@ msgid "MAC address (unique identifier of the report)"
 msgstr ""
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:42
-#: db/seeds/settings.rb:6960
+#: db/seeds/settings.rb:6992
 msgid "MCP server"
 msgstr ""
 
@@ -12445,7 +12465,7 @@ msgstr ""
 msgid "Negative feedback"
 msgstr ""
 
-#: app/controllers/sessions_controller.rb:56
+#: app/controllers/sessions_controller.rb:288
 msgid "Neither an SSO environment variable 'REMOTE_USER' nor a 'X-Forwarded-User' header could be found."
 msgstr ""
 
@@ -14275,7 +14295,7 @@ msgstr ""
 msgid "Packages"
 msgstr ""
 
-#: db/seeds/settings.rb:7092
+#: db/seeds/settings.rb:7124
 msgid "Packages Token"
 msgstr ""
 
@@ -15225,6 +15245,10 @@ msgstr ""
 msgid "Queue already exists!"
 msgstr ""
 
+#: db/seeds/settings.rb:6433
+msgid "REMOTE_USER variable"
+msgstr ""
+
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:12
 msgid "REST API access using the username/email address and password is currently disabled. Please contact your administrator."
 msgstr ""
@@ -15382,7 +15406,7 @@ msgstr ""
 msgid "Recursive Ticket Triggers"
 msgstr ""
 
-#: db/seeds/settings.rb:7051
+#: db/seeds/settings.rb:7083
 msgid "Recursive hierarchical chunking"
 msgstr ""
 
@@ -15508,6 +15532,10 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/generic/postmaster_set_row.jst.eco:17
 msgid "Remote"
+msgstr ""
+
+#: db/seeds/settings.rb:6434
+msgid "Remote-User header"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/translation.coffee:108
@@ -15837,7 +15865,7 @@ msgstr ""
 msgid "Requires the \"xms_edov\" ID token claim to be true, and the \"email\" claim to match the incoming email address, before trusting that address for account auto-linking. Both claims must first be configured as optional claims on the Azure app registration. Until that is done, enabling this blocks all Microsoft 365 account auto-linking by email."
 msgstr ""
 
-#: db/seeds/settings.rb:6541
+#: db/seeds/settings.rb:6573
 msgid "Requires the setup of the two-factor authentication for certain user roles."
 msgstr ""
 
@@ -16004,7 +16032,7 @@ msgstr ""
 msgid "Rewrite complex section and make it easy to understand"
 msgstr ""
 
-#: db/seeds/settings.rb:7065
+#: db/seeds/settings.rb:7097
 msgid "Richtext Bubble Menu"
 msgstr ""
 
@@ -16249,7 +16277,11 @@ msgstr ""
 msgid "SSO"
 msgstr ""
 
-#: app/controllers/sessions_controller.rb:292
+#: db/seeds/settings.rb:6420
+msgid "SSO login source"
+msgstr ""
+
+#: app/controllers/sessions_controller.rb:297
 msgid "SSO request from untrusted IP address."
 msgstr ""
 
@@ -16768,7 +16800,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/security_keys.coffee:4
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/security_keys.coffee:5
-#: db/seeds/settings.rb:6447
+#: db/seeds/settings.rb:6479
 msgid "Security Keys"
 msgstr ""
 
@@ -17124,7 +17156,7 @@ msgstr ""
 msgid "Sent successfully!"
 msgstr ""
 
-#: db/seeds/settings.rb:7052
+#: db/seeds/settings.rb:7084
 msgid "Sentence-based chunking"
 msgstr ""
 
@@ -17458,7 +17490,7 @@ msgstr ""
 msgid "Show additional notes for ticket creation depending on the selected type."
 msgstr ""
 
-#: db/seeds/settings.rb:6649
+#: db/seeds/settings.rb:6681
 msgid "Show agents only their own activities in the activity stream."
 msgstr ""
 
@@ -17472,7 +17504,7 @@ msgstr ""
 msgid "Show authenticator app secret"
 msgstr ""
 
-#: db/seeds/settings.rb:6419
+#: db/seeds/settings.rb:6451
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr ""
 
@@ -18185,7 +18217,7 @@ msgstr ""
 msgid "Stores the credentials (e.g. site key and secret) of the selected CAPTCHA provider."
 msgstr ""
 
-#: db/seeds/settings.rb:6842
+#: db/seeds/settings.rb:6874
 msgid "Stores the ticket summarization options (e.g. which content is visible)."
 msgstr ""
 
@@ -18827,8 +18859,12 @@ msgstr ""
 msgid "The PGP signature key has been revoked."
 msgstr ""
 
-#: app/controllers/sessions_controller.rb:57
+#: app/controllers/sessions_controller.rb:52
 msgid "The SSO environment variables and headers contain different user logins."
+msgstr ""
+
+#: app/controllers/sessions_controller.rb:290
+msgid "The SSO login source '%s' does not contain a user login."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/telegram.coffee:159
@@ -19481,6 +19517,10 @@ msgstr ""
 msgid "The linked account could not be found."
 msgstr ""
 
+#: app/assets/javascripts/app/views/settings/sso_trusted_ips_warning.jst.eco:1
+msgid "The list of allowed SSO IP addresses is empty, so SSO logins are accepted from any address. Restrict it to the addresses that may sign in via SSO."
+msgstr ""
+
 #: app/services/service/content_translation/base.rb:15
 msgid "The locale '%s' is not active."
 msgstr ""
@@ -19534,6 +19574,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_edit.coffee:70
 #: app/assets/javascripts/app/controllers/_channel/sms.coffee:265
 #: app/assets/javascripts/app/controllers/_settings/area_switch.coffee:102
+#: app/assets/javascripts/app/controllers/_settings/area_switch_sso.coffee:60
 #: app/assets/javascripts/app/controllers/_settings/area_ticket_number.coffee:134
 #: app/assets/javascripts/app/controllers/_settings/form.coffee:91
 #: app/assets/javascripts/app/controllers/object_manager.coffee:342
@@ -20238,7 +20279,7 @@ msgstr ""
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr ""
 
-#: app/controllers/sessions_controller.rb:277
+#: app/controllers/sessions_controller.rb:272
 #: app/graphql/gql/mutations/two_factor_method_initiate_authentication.rb:36
 msgid "The username or password is incorrect."
 msgstr ""
@@ -20920,7 +20961,7 @@ msgstr ""
 msgid "This service shows you contacts of incoming calls and a caller list in realtime."
 msgstr ""
 
-#: db/seeds/settings.rb:7095
+#: db/seeds/settings.rb:7127
 msgid "This setting defines the token to access the support.zammad.com instance for package remote commands."
 msgstr ""
 
@@ -21122,7 +21163,7 @@ msgstr ""
 msgid "Ticket Number ignore system_id"
 msgstr ""
 
-#: db/seeds/settings.rb:6563
+#: db/seeds/settings.rb:6595
 msgid "Ticket Organization Reassignment"
 msgstr ""
 
@@ -21187,15 +21228,15 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:2
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:7
 #: db/seeds/permissions.rb:245
-#: db/seeds/settings.rb:6825
+#: db/seeds/settings.rb:6857
 msgid "Ticket Summary"
 msgstr ""
 
-#: db/seeds/settings.rb:6839
+#: db/seeds/settings.rb:6871
 msgid "Ticket Summary Config"
 msgstr ""
 
-#: db/seeds/settings.rb:6858
+#: db/seeds/settings.rb:6890
 msgid "Ticket Summary Selector"
 msgstr ""
 
@@ -21928,10 +21969,6 @@ msgstr ""
 msgid "Triggers activated by actions are executed whenever a ticket is created or updated, while triggers activated by time events are executed when certain times are reached (e.g. pending time, escalation)."
 msgstr ""
 
-#: db/seeds/settings.rb:6394
-msgid "Trusted SSO Proxy IPs"
-msgstr ""
-
 #: app/assets/javascripts/app/views/widget/two_factor_login/try_another_method.jst.eco:2
 msgid "Try Another Method"
 msgstr ""
@@ -22425,6 +22462,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:134
 #: app/assets/javascripts/app/controllers/_settings/area_logo.coffee:72
 #: app/assets/javascripts/app/controllers/_settings/area_switch.coffee:91
+#: app/assets/javascripts/app/controllers/_settings/area_switch_sso.coffee:43
 #: app/assets/javascripts/app/controllers/_settings/area_ticket_number.coffee:123
 #: app/assets/javascripts/app/controllers/_settings/form.coffee:81
 #: app/assets/javascripts/app/controllers/maintenance.coffee:74
@@ -22433,7 +22471,7 @@ msgstr ""
 msgid "Update successful."
 msgstr ""
 
-#: db/seeds/settings.rb:6575
+#: db/seeds/settings.rb:6607
 msgid "Update the most recent tickets."
 msgstr ""
 
@@ -22862,7 +22900,7 @@ msgstr ""
 msgid "User is inactive"
 msgstr ""
 
-#: app/controllers/sessions_controller.rb:175
+#: app/controllers/sessions_controller.rb:170
 #: app/frontend/apps/desktop/components/Search/QuickSearch/entities/User.vue:25
 msgid "User is inactive."
 msgstr ""
@@ -23018,19 +23056,19 @@ msgstr ""
 msgid "Variables"
 msgstr ""
 
-#: db/seeds/settings.rb:7000
+#: db/seeds/settings.rb:7032
 msgid "Vector DB"
 msgstr ""
 
-#: db/seeds/settings.rb:7015
+#: db/seeds/settings.rb:7047
 msgid "Vector DB indexed embedding configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:7039
+#: db/seeds/settings.rb:7071
 msgid "Vector DB knowledge base chunking strategy"
 msgstr ""
 
-#: db/seeds/settings.rb:7027
+#: db/seeds/settings.rb:7059
 msgid "Vector DB knowledge base excluded categories"
 msgstr ""
 
@@ -23257,11 +23295,11 @@ msgstr ""
 msgid "Web (in)"
 msgstr ""
 
-#: db/seeds/settings.rb:7105
+#: db/seeds/settings.rb:7137
 msgid "Web Push VAPID Private Key"
 msgstr ""
 
-#: db/seeds/settings.rb:7118
+#: db/seeds/settings.rb:7150
 msgid "Web Push VAPID Public Key"
 msgstr ""
 
@@ -23521,11 +23559,11 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/text_tool.coffee:30
 #: db/seeds/permissions.rb:251
-#: db/seeds/settings.rb:6876
+#: db/seeds/settings.rb:6908
 msgid "Writing Assistant"
 msgstr ""
 
-#: db/seeds/settings.rb:6890
+#: db/seeds/settings.rb:6922
 msgid "Writing Assistant Fixed Instructions"
 msgstr ""
 
@@ -23545,6 +23583,10 @@ msgstr ""
 #: app/assets/javascripts/app/views/generic/text_tools_modal.jst.eco:8
 #: app/frontend/shared/components/Form/fields/FieldEditor/extensions/AiAssistantTextTools.ts:38
 msgid "Writing assistant could not generate text. Please try again or contact your administrator."
+msgstr ""
+
+#: db/seeds/settings.rb:6435
+msgid "X-Forwarded-User header"
 msgstr ""
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2

@@ -6370,7 +6370,7 @@ Setting.create_if_not_exists(
   title:       __('Authentication via %s'),
   name:        'auth_sso',
   area:        'Security::ThirdPartyAuthentication',
-  description: __('Enables button for user authentication via %s. The button will redirect to /auth/sso on user interaction. Configure trusted proxy IP addresses or CIDR ranges from which authentication headers (%s, %s, %s) are accepted. Leave empty to accept from any IP (not recommended for production).'),
+  description: __('Enables button for user authentication via %s. The button will redirect to /auth/sso on user interaction. The allowed IP addresses are matched against the client address of each SSO request. The login source defines where Zammad reads the user login from; all other sources are ignored.'),
   options:     {
     form: [
       {
@@ -6386,10 +6386,10 @@ Setting.create_if_not_exists(
     ],
   },
   preferences: {
-    controller:             'SettingsAreaSwitch',
-    sub:                    ['auth_sso_trusted_ips'],
+    controller:             'SettingsAreaSwitchSso',
+    sub:                    %w[auth_sso_trusted_ips auth_sso_login_source],
     title_i18n:             [__('SSO')],
-    description_i18n:       [__('SSO'), 'REMOTE_USER', 'HTTP_REMOTE_USER', 'X-Forwarded-User'],
+    description_i18n:       [__('SSO')],
     permission:             ['admin.security'],
     online_service_disable: true,
   },
@@ -6398,18 +6398,19 @@ Setting.create_if_not_exists(
 )
 
 Setting.create_if_not_exists(
-  title:       __('Trusted SSO Proxy IPs'),
+  title:       __('Allowed SSO IP addresses'),
   name:        'auth_sso_trusted_ips',
   area:        'Security::ThirdPartyAuthentication::SSO',
-  description: __('Comma-separated list of trusted proxy IP addresses or CIDR ranges for SSO header acceptance.'),
+  description: __('Comma-separated list of IP addresses or CIDR ranges that may sign in via SSO.'),
   options:     {
     form: [
       {
-        display:     __('Trusted SSO Proxy IPs'),
+        display:     __('Allowed SSO IP addresses'),
         null:        true,
         name:        'auth_sso_trusted_ips',
         tag:         'input',
         placeholder: '192.168.1.1, 10.0.0.0/8',
+        help:        __('IP addresses or CIDR ranges that may sign in via SSO, separated by commas. Matched against the client address Zammad determines for the request, so /auth/sso must only be reachable through the authenticating proxy.'),
       },
     ],
   },
@@ -6419,6 +6420,37 @@ Setting.create_if_not_exists(
     online_service_disable: true,
   },
   state:       '',
+  frontend:    false
+)
+
+Setting.create_if_not_exists(
+  title:       __('SSO login source'),
+  name:        'auth_sso_login_source',
+  area:        'Security::ThirdPartyAuthentication::SSO',
+  description: __('Defines which source Zammad reads the user login of an SSO request from. Any other source is ignored.'),
+  options:     {
+    form: [
+      {
+        display:   __('SSO login source'),
+        null:      false,
+        name:      'auth_sso_login_source',
+        tag:       'select',
+        options:   {
+          'any'                     => __('Any (REMOTE_USER, Remote-User, X-Forwarded-User)'),
+          'remote_user_variable'    => __('REMOTE_USER variable'),
+          'remote_user_header'      => __('Remote-User header'),
+          'x_forwarded_user_header' => __('X-Forwarded-User header'),
+        },
+        translate: true,
+      },
+    ],
+  },
+  preferences: {
+    permission:             ['admin.security'],
+    validations:            ['Setting::Validation::SsoLoginSource'],
+    online_service_disable: true,
+  },
+  state:       'any',
   frontend:    false
 )
 

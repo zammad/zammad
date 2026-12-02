@@ -246,6 +246,113 @@ RSpec.describe 'Manage > Settings > Security', type: :system do
 
       include_examples 'for third-party applications button in login page'
       include_examples 'for third-party applications settings'
+
+      context 'with the trusted IPs warning', authenticated_as: true do
+        let(:warning) { 'The list of allowed SSO IP addresses is empty' }
+        let(:sso_enabled) { true }
+        let(:trusted_ips) { '' }
+
+        before do
+          Setting.set('auth_sso', sso_enabled)
+          Setting.set('auth_sso_trusted_ips', trusted_ips)
+
+          visit '/#settings/security'
+
+          within :active_content do
+            click 'a[href="#third_party_auth"]'
+          end
+        end
+
+        it 'shows the warning while the list is empty and hides it once the list is saved' do
+          within :active_content do
+            expect(page).to have_text(warning)
+
+            within 'form[data-name="auth_sso"]' do
+              fill_in 'auth_sso_trusted_ips', with: '10.0.0.0/8'
+              click_on 'Submit'
+            end
+
+            expect(page).to have_no_text(warning)
+          end
+
+          wait.until { Setting.get('auth_sso_trusted_ips') == '10.0.0.0/8' }
+          expect(Setting.get('auth_sso_trusted_ips')).to eq('10.0.0.0/8')
+        end
+
+        it 'keeps the warning when the list is rejected' do
+          within :active_content do
+            within 'form[data-name="auth_sso"]' do
+              fill_in 'auth_sso_trusted_ips', with: 'not-an-ip'
+              click_on 'Submit'
+            end
+          end
+
+          expect(page).to have_text("'not-an-ip' is not a valid IP address or CIDR range.")
+
+          within :active_content do
+            expect(page).to have_text(warning)
+          end
+        end
+
+        context 'when the list is filled' do
+          let(:trusted_ips) { '10.0.0.0/8' }
+
+          it 'does not show the warning' do
+            within :active_content do
+              expect(page).to have_field('auth_sso_trusted_ips')
+              expect(page).to have_no_text(warning)
+            end
+          end
+        end
+
+        context 'when SSO is disabled' do
+          let(:sso_enabled) { false }
+
+          it 'shows the warning only after SSO is switched on' do
+            within :active_content do
+              expect(page).to have_field('auth_sso_trusted_ips')
+              expect(page).to have_no_text(warning)
+
+              check 'setting-auth_sso', allow_label_click: true
+
+              expect(page).to have_text(warning)
+            end
+          end
+        end
+      end
+
+      context 'with the login source', authenticated_as: true do
+        before do
+          visit '/#settings/security'
+
+          within :active_content do
+            click 'a[href="#third_party_auth"]'
+          end
+        end
+
+        it 'shows the login source below the allowed IP addresses in the same form', :aggregate_failures do
+          within :active_content do
+            within 'form[data-name="auth_sso"]' do
+              expect(page).to have_css('[data-attribute-name="auth_sso_trusted_ips"] ~ [data-attribute-name="auth_sso_login_source"]')
+              expect(page).to have_button('Submit', count: 1)
+            end
+          end
+        end
+
+        it 'saves the allowed IP addresses and the login source with one submit', :aggregate_failures do
+          within :active_content do
+            within 'form[data-name="auth_sso"]' do
+              fill_in 'auth_sso_trusted_ips', with: '10.0.0.0/8'
+              select 'X-Forwarded-User header', from: 'auth_sso_login_source'
+              click_on 'Submit'
+            end
+          end
+
+          wait.until { Setting.get('auth_sso_login_source') == 'x_forwarded_user_header' }
+          expect(Setting.get('auth_sso_trusted_ips')).to eq('10.0.0.0/8')
+          expect(Setting.get('auth_sso_login_source')).to eq('x_forwarded_user_header')
+        end
+      end
     end
 
     describe 'Authentication via Twitter' do
