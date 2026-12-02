@@ -24,6 +24,8 @@ import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 import { i18n } from '#shared/i18n.ts'
 import type { ObjectLike } from '#shared/types/utils.ts'
 
+import type { FormKitNode } from '@formkit/core'
+
 const testOptions: AutocompleteSearchUserEntry[] = [
   {
     __typename: 'AutocompleteSearchUserEntry',
@@ -230,6 +232,55 @@ describe('Form - Field - AutoComplete - Dropdown', () => {
     autofocusFormField(field)
 
     expect(await wrapper.findByRole('menu')).toBeInTheDocument()
+  })
+
+  it('opens its dropdown on mount when asked to, and tells the node once it closes', async () => {
+    const onDropdownClose = vi.fn()
+
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...testProps,
+        id: 'autocomplete',
+        autoOpenDropdown: true,
+        onNode: (node: FormKitNode) => node.on('dropdown-close', onDropdownClose),
+      },
+    })
+
+    expect(await wrapper.findByRole('menu')).toBeInTheDocument()
+
+    await wrapper.events.click(wrapper.getByRole('combobox', { name: 'Select…' }))
+
+    await waitFor(() => expect(wrapper.queryByRole('menu')).not.toBeInTheDocument())
+    expect(onDropdownClose).toHaveBeenCalledOnce()
+  })
+  it('offers to accept the selection of a multiple autocomplete once something is selected', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...testProps,
+        id: 'autocomplete',
+        multiple: true,
+        debounceInterval: 0,
+      },
+    })
+
+    await wrapper.events.click(wrapper.getByLabelText('Select…'))
+
+    expect(wrapper.queryByRole('button', { name: 'accept selection' })).not.toBeInTheDocument()
+
+    mockAutocompleteSearchUserQuery({
+      autocompleteSearchUser: [testOptions[0]],
+    })
+
+    await wrapper.events.type(wrapper.getByRole('searchbox'), testOptions[0].label)
+    await waitForAutocompleteSearchUserQueryCalls()
+    await wrapper.events.click(wrapper.getByRole('option', { name: /foo/ }))
+
+    await wrapper.events.click(await wrapper.findByRole('button', { name: 'accept selection' }))
+
+    expect(wrapper.queryByRole('menu')).not.toBeInTheDocument()
+    expect(getNode('autocomplete')?.value).toEqual([testOptions[0].value])
   })
 })
 

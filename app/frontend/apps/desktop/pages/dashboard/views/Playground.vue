@@ -12,6 +12,7 @@ import { useNotifications } from '#shared/components/CommonNotifications/useNoti
 import CommonProgressBar from '#shared/components/CommonProgressBar/CommonProgressBar.vue'
 import CommonTranslateRenderer from '#shared/components/CommonTranslateRenderer/CommonTranslateRenderer.vue'
 import CommonUserAvatar from '#shared/components/CommonUserAvatar/CommonUserAvatar.vue'
+import { AutocompleteSearchUserDocument } from '#shared/components/Form/fields/FieldCustomer/graphql/queries/autocompleteSearch/user.api.ts'
 import Form from '#shared/components/Form/Form.vue'
 import type { FormSchemaNode, FormValues } from '#shared/components/Form/types.ts'
 import { useConfirmation } from '#shared/composables/useConfirmation.ts'
@@ -72,6 +73,22 @@ const longOption = ref({
   label:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, nullam pulvinar nunc sapien, vitae malesuada justo interdum feugiat, mauris odio, mattis et malesuada quis, vulputate vitae enim',
 })
+
+// The size the story asks the selection list to handle: 500 candidates, 200 of them selected.
+const roleOptions = [...Array(500).keys()].map((i) => ({
+  value: i + 1,
+  label:
+    i % 50 === 0
+      ? `Client ${i + 1} with a name long enough to need more than a single line in the list`
+      : `Client ${i + 1}`,
+  secondaryLabel: '– Customers',
+  department: `Department ${(i % 40) + 100}`,
+}))
+
+const selectedRoleValues = [...Array(3).keys()].map((i) => i * 2 + 1)
+
+// The logged-in user starts selected, as a form updater would send a selected entry.
+const sessionUser = useSessionStore().user
 
 const permissions = [
   {
@@ -852,6 +869,36 @@ const formSchema = defineFormSchema([
       multiple: true,
       options: [...alphabetOptions.value, longOption.value],
       clearable: true,
+    },
+  },
+  {
+    type: 'selectionList',
+    name: 'selection_list',
+    label: 'Selection list',
+    value: selectedRoleValues,
+    props: {
+      options: roleOptions,
+      emptyLabel: 'No roles added yet.',
+      addLabel: 'Add role',
+      removeLabel: 'Remove role',
+      filterAttributes: ['department'],
+    },
+  },
+  {
+    type: 'selectionList',
+    name: 'selection_list_users',
+    label: 'Selection list with search',
+    value: sessionUser ? [sessionUser.internalId] : [],
+    props: {
+      options: sessionUser
+        ? [{ value: sessionUser.internalId, label: sessionUser.fullname, user: sessionUser }]
+        : [],
+      gqlQuery: AutocompleteSearchUserDocument,
+      noOptionsLabelTranslation: true,
+      filterAttributes: ['user.organization.name'],
+      emptyLabel: 'No members added yet.',
+      addLabel: 'Add member',
+      removeLabel: 'Remove member',
     },
   },
   {

@@ -38,7 +38,9 @@ const { addTag, removeTag, newTagId, isNewTagVisible, showNewTag, hideNewTag } =
           class="flex w-full flex-col rounded-lg bg-blue-200 p-1 dark:bg-gray-700"
         >
           <li v-for="tag in currentTags" :key="tag" class="group flex items-center gap-1.5 p-2.5">
-            <CommonLabel class="line-clamp-1 grow" prefix-icon="tag">{{ tag }}</CommonLabel>
+            <CommonLabel v-tooltip="tag" class="line-clamp-1 grow" prefix-icon="tag">
+              {{ tag }}
+            </CommonLabel>
 
             <!-- Hover-only on a pointer device, always there on a touch one. -->
             <CommonButton

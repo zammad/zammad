@@ -52,7 +52,7 @@ const { addTag, removeTag, newTagId, isNewTagVisible, showNewTag, hideNewTag } =
         >
           <li v-for="tag in tags" :key="tag.label" class="group flex items-center gap-1.5 py-2.5">
             <CommonLabel class="grow" prefix-icon="tag">
-              <CommonLink class="line-clamp-1" :link="tag.link" size="medium">
+              <CommonLink v-tooltip="tag.label" class="line-clamp-1" :link="tag.link" size="medium">
                 {{ tag.label }}
               </CommonLink>
             </CommonLabel>

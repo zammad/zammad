@@ -2,10 +2,8 @@
 
 <script setup lang="ts">
 import { useDebounceFn } from '@vueuse/core'
-import { escapeRegExp } from 'lodash-es'
 import { useTemplateRef, computed, ref, toRef, watch } from 'vue'
 
-import type { SelectOption } from '#shared/components/CommonSelect/types.ts'
 import useValue from '#shared/components/Form/composables/useValue.ts'
 import type { SelectContext } from '#shared/components/Form/fields/FieldSelect/types.ts'
 import useSelectOptions from '#shared/composables/useSelectOptions.ts'
@@ -13,7 +11,7 @@ import useSelectPreselect from '#shared/composables/useSelectPreselect.ts'
 import { useFormBlock } from '#shared/form/useFormBlock.ts'
 import { i18n } from '#shared/i18n.ts'
 import stopEvent from '#shared/utils/events.ts'
-import { deaccent } from '#shared/utils/labelMatching.ts'
+import { createKeywordMatcher } from '#shared/utils/labelMatching.ts'
 
 import CommonInputSearch from '#desktop/components/CommonInputSearch/CommonInputSearch.vue'
 import CommonSelect from '#desktop/components/CommonSelect/CommonSelect.vue'
@@ -22,6 +20,7 @@ import { useSelectDropdown } from '#desktop/form/composables/useSelectDropdown/u
 interface Props {
   context: SelectContext & {
     alternativeBackground?: boolean
+    filterAttributes?: string[]
   }
 }
 
@@ -66,23 +65,11 @@ const clearFilter = () => {
 
 watch(() => contextReactive.value.noFiltering, clearFilter)
 
-const filteredOptions = computed(() => {
-  // Trim and de-accent search keywords and compile them as a case-insensitive regex.
-  //   Make sure to escape special regex characters!
-  const filterRegex = new RegExp(escapeRegExp(deaccent(filter.value.trim())), 'i')
-
-  return sortedOptions.value
-    .map(
-      (option) =>
-        ({
-          ...option,
-
-          // Match options via their de-accented labels.
-          match: filterRegex.exec(deaccent(option.label || String(option.value))),
-        }) as SelectOption,
-    )
-    .filter((option) => option.match)
-})
+const filteredOptions = computed(() =>
+  sortedOptions.value.filter(
+    createKeywordMatcher(filter.value, contextReactive.value.filterAttributes),
+  ),
+)
 
 const suggestedOptionLabel = computed(() => {
   if (!filter.value || !filteredOptions.value.length) return undefined
@@ -104,13 +91,13 @@ const suggestedOptionLabel = computed(() => {
 const onCloseDropdown = () => {
   clearFilter()
   deactivateTabTrap()
+
+  props.context.node.emit('dropdown-close')
 }
 
 const foldDropdown = (event: MouseEvent) => {
   if ((event?.target as HTMLElement)?.tagName !== 'INPUT' && selectInstance.value) {
     selectInstance.value.closeDropdown()
-
-    return onCloseDropdown()
   }
 }
 

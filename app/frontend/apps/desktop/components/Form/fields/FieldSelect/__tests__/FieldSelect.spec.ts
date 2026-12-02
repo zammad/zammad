@@ -788,6 +788,81 @@ describe('Form - Field - Select - Options', () => {
     expect(selectOptions[0]).toHaveTextContent('Ítem D')
   })
 
+  it('matches the further option attributes it is given', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...commonProps,
+        options: [
+          { value: 0, label: 'Nicole Braun', email: 'nicole.braun@zammad.org' },
+          { value: 1, label: 'Erika Mustermann', email: 'erika@example.com' },
+        ],
+        filterAttributes: ['email'],
+      },
+    })
+
+    await wrapper.events.click(wrapper.getByLabelText('Select'))
+    await wrapper.events.type(wrapper.getByRole('searchbox'), 'zammad.org')
+
+    const selectOptions = wrapper.getAllByRole('option')
+
+    expect(selectOptions).toHaveLength(1)
+    expect(selectOptions[0]).toHaveTextContent('Nicole Braun')
+  })
+
+  it('offers to accept the selection of a multiple select once something is selected', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...commonProps,
+        id: 'select',
+        options: testOptions,
+        multiple: true,
+      },
+    })
+
+    await wrapper.events.click(wrapper.getByLabelText('Select'))
+
+    expect(wrapper.queryByRole('button', { name: 'accept selection' })).not.toBeInTheDocument()
+
+    await wrapper.events.click(wrapper.getByRole('option', { name: 'Item B' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'accept selection' }))
+
+    expect(wrapper.queryByRole('menu')).not.toBeInTheDocument()
+    expect(getNode('select')?.value).toEqual([1])
+  })
+
+  it('tells the node when its dropdown closes', async () => {
+    const onDropdownClose = vi.fn()
+
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...commonProps,
+        id: 'select',
+        options: testOptions,
+      },
+    })
+
+    await waitForNextTick(true)
+
+    getNode('select')!.on('dropdown-close', onDropdownClose)
+
+    await wrapper.events.click(wrapper.getByLabelText('Select'))
+
+    expect(onDropdownClose).not.toHaveBeenCalled()
+
+    await wrapper.events.keyboard('{Escape}')
+
+    expect(onDropdownClose).toHaveBeenCalledOnce()
+
+    await wrapper.events.click(wrapper.getByLabelText('Select'))
+    await wrapper.events.click(wrapper.getByLabelText('Select'))
+
+    expect(wrapper.queryByRole('menu')).not.toBeInTheDocument()
+    expect(onDropdownClose).toHaveBeenCalledTimes(2)
+  })
+
   it('supports disabling filtering', async () => {
     const wrapper = renderComponent(FormKit, {
       ...wrapperParameters,

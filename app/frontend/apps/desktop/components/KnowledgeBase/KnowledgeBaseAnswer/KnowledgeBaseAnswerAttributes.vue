@@ -108,7 +108,12 @@ const categoryPath = computed(() => {
           class="flex rounded-md bg-blue-200 px-1.5 py-0.5 dark:bg-gray-700"
         >
           <CommonLabel size="small" prefix-icon="tag">
-            <CommonLink class="line-clamp-1!" size="small" :link="tagSearchRoute(tag)">
+            <CommonLink
+              v-tooltip="tag"
+              class="line-clamp-1!"
+              size="small"
+              :link="tagSearchRoute(tag)"
+            >
               {{ tag }}
             </CommonLink>
           </CommonLabel>

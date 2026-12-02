@@ -2,7 +2,14 @@
 
 import { getNode } from '@formkit/core'
 import { FormKit } from '@formkit/vue'
-import { getAllByRole, getByRole, getByText, queryByRole, waitFor } from '@testing-library/vue'
+import {
+  findByRole,
+  getAllByRole,
+  getByRole,
+  getByText,
+  queryByRole,
+  waitFor,
+} from '@testing-library/vue'
 import { cloneDeep, keyBy } from 'lodash-es'
 
 import {
@@ -690,6 +697,37 @@ describe('Form - Field - TreeSelect - Features', () => {
 
     expect(listitem).not.toBeInTheDocument()
     expect(clearSelectionButton).not.toBeInTheDocument()
+  })
+
+  it('offers to accept the selection of a multiple treeselect once something is selected', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...commonProps,
+        id: 'treeselect',
+        options: testOptions,
+        multiple: true,
+      },
+    })
+
+    await wrapper.events.click(wrapper.getByLabelText('Treeselect'))
+
+    const menu = wrapper.getByRole('menu')
+
+    expect(queryByRole(menu, 'button', { name: 'accept selection' })).not.toBeInTheDocument()
+
+    await wrapper.events.click(getByRole(menu, 'option', { name: 'Item B' }).firstChild as Element)
+
+    const accept = await findByRole(menu, 'button', { name: 'accept selection' })
+
+    expect(
+      accept.compareDocumentPosition(getByRole(menu, 'button', { name: 'select all options' })),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+
+    await wrapper.events.click(accept)
+
+    expect(wrapper.queryByRole('menu')).not.toBeInTheDocument()
+    expect(getNode('treeselect')?.value).toEqual([8])
   })
 
   it('supports multiple selection', async () => {

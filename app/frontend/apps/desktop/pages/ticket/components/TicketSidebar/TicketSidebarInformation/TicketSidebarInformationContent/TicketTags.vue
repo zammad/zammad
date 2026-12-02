@@ -80,7 +80,12 @@ const getTagSearchLink = (tag: string) => ({
     >
       <div v-for="tag in tags" :key="tag" class="group flex h-10 grow items-center gap-1.5">
         <CommonLabel class="grow" prefix-icon="tag">
-          <CommonLink class="line-clamp-1" :link="getTagSearchLink(tag)" size="medium">
+          <CommonLink
+            v-tooltip="tag"
+            class="line-clamp-1"
+            :link="getTagSearchLink(tag)"
+            size="medium"
+          >
             {{ tag }}
           </CommonLink>
         </CommonLabel>

@@ -367,12 +367,13 @@ const onCloseDropdown = () => {
   clearFilter()
   deactivateTabTrap()
   emit('close-select-dropdown')
+
+  props.context.node.emit('dropdown-close')
 }
 
 const foldDropdown = (event?: MouseEvent) => {
   if ((event?.target as HTMLElement)?.tagName !== 'INPUT' && select.value) {
     select.value.closeDropdown()
-    return onCloseDropdown()
   }
 }
 
