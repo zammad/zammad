@@ -193,9 +193,9 @@ Setting.create_if_not_exists(
   frontend:    true
 )
 Setting.create_if_not_exists(
-  title:       __('Language Detection Service'),
+  title:       __('Article - language detection service'),
   name:        'language_detection_article',
-  area:        'Ticket::LanguageDetection',
+  area:        'Ticket::Articles',
   description: __('Defines the backend service for ticket article language detection.'),
   options:     {
     form: [
@@ -213,6 +213,7 @@ Setting.create_if_not_exists(
   },
   state:       '',
   preferences: {
+    prio:           150,
     authentication: true,
     permission:     ['admin.ticket'],
   },
@@ -720,7 +721,7 @@ Setting.create_if_not_exists(
 Setting.create_if_not_exists(
   title:       __('Note - default visibility'),
   name:        'ui_ticket_zoom_article_note_new_internal',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Defines the default visibility for new notes.'),
   options:     {
     form: [
@@ -740,7 +741,7 @@ Setting.create_if_not_exists(
   state:       true,
   preferences: {
     prio:       100,
-    permission: ['admin.ui'],
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )
@@ -748,7 +749,7 @@ Setting.create_if_not_exists(
 Setting.create_if_not_exists(
   title:       __('Article - visibility confirmation dialog'),
   name:        'ui_ticket_zoom_article_visibility_confirmation_dialog',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Defines if the agent has to accept a confirmation dialog when changing the article visibility to "public".'),
   options:     {
     form: [
@@ -766,8 +767,8 @@ Setting.create_if_not_exists(
   },
   state:       false,
   preferences: {
-    prio:       100,
-    permission: ['admin.ui'],
+    prio:       110,
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )
@@ -775,7 +776,7 @@ Setting.create_if_not_exists(
 Setting.create_if_not_exists(
   title:       __('Email - subject field'),
   name:        'ui_ticket_zoom_article_email_subject',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Use subject field for emails. If disabled, the ticket title will be used as subject.'),
   options:     {
     form: [
@@ -795,14 +796,14 @@ Setting.create_if_not_exists(
   state:       false,
   preferences: {
     prio:       200,
-    permission: ['admin.ui'],
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )
 Setting.create_if_not_exists(
   title:       __('Email - full quote'),
   name:        'ui_ticket_zoom_article_email_full_quote',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Enable if you want to quote the full email in your answer. The quoted email will be put at the end of your answer. If you just want to quote a certain phrase, just mark the text and press reply (this feature is always available).'),
   options:     {
     form: [
@@ -822,14 +823,14 @@ Setting.create_if_not_exists(
   state:       false,
   preferences: {
     prio:       220,
-    permission: ['admin.ui'],
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )
 Setting.create_if_not_exists(
   title:       __('Email - quote header'),
   name:        'ui_ticket_zoom_article_email_full_quote_header',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Enable if you want a timestamped reply header to be automatically inserted in front of quoted messages.'),
   options:     {
     form: [
@@ -849,7 +850,7 @@ Setting.create_if_not_exists(
   state:       true,
   preferences: {
     prio:       240,
-    permission: ['admin.ui'],
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )

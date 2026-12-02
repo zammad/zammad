@@ -1,6 +1,7 @@
 class Security extends App.ControllerTabs
   @requiredPermission: 'admin.security'
   header: __('Security')
+  tabsRoute: '#settings/security'
   constructor: ->
     super
 

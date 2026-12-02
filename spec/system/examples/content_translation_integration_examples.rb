@@ -319,7 +319,7 @@ RSpec.shared_examples 'a content translation provider integration' do |provider:
 
         within :active_content do
           expect(page).to have_css('.js-languageDetectionAlert', text: language_detection_warning)
-          expect(page).to have_css('.js-languageDetectionAlert a[href="#settings/ticket"]')
+          expect(page).to have_css('.js-languageDetectionAlert a[href="#settings/ticket/articles"]')
         end
       end
     end

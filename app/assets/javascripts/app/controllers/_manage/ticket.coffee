@@ -1,6 +1,7 @@
 class Ticket extends App.ControllerTabs
   @requiredPermission: 'admin.ticket'
   header: __('Ticket')
+  tabsRoute: '#settings/ticket'
   constructor: ->
     super
 
@@ -9,9 +10,9 @@ class Ticket extends App.ControllerTabs
       { name: __('Base'),                target: 'base',                controller: App.SettingsArea, params: { area: 'Ticket::Base' } }
       { name: __('Number'),              target: 'number',              controller: App.SettingsArea, params: { area: 'Ticket::Number' } }
       { name: __('Auto Assignment'),     target: 'auto_assignment',     controller: App.SettingTicketAutoAssignment }
-      { name: __('Article Language Detection'),  target: 'language_detection',  controller: App.SettingsArea, params: { area: 'Ticket::LanguageDetection' } }
       { name: __('Notifications'),       target: 'notification',        controller: App.SettingTicketNotifications }
       { name: __('Duplicate Detection'), target: 'duplicate_detection', controller: App.SettingTicketDuplicateDetection }
+      { name: __('Articles'),            target: 'articles',            controller: App.SettingsArea, params: { area: 'Ticket::Articles' } }
     ]
     @render()
 

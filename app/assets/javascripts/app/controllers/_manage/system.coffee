@@ -1,6 +1,7 @@
 class System extends App.ControllerTabs
   @requiredPermission: 'admin.system'
   header: __('System')
+  tabsRoute: '#settings/system'
   constructor: ->
     super
 

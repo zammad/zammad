@@ -272,7 +272,7 @@ class App.ContentTranslationArticleSettings extends App.Controller
   # permissionCheckRedirect.
   languageDetectionAlert: ->
     if @permissionCheck('admin.ticket')
-      return App.i18n.translateContent('The article language detection is disabled. Enable it to avoid translating articles that are already in the target language. %l', '#settings/ticket')
+      return App.i18n.translateContent('The article language detection is disabled. Enable it to avoid translating articles that are already in the target language. %l', '#settings/ticket/articles')
 
     App.i18n.translateContent('The article language detection is disabled. To avoid translating articles that are already in the target language, ask an administrator with access to the ticket settings to enable it.')
 

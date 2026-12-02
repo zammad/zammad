@@ -399,4 +399,39 @@ RSpec.describe 'Ticket zoom', type: :system do
       end
     end
   end
+
+  describe 'ticket settings cog', authenticated_as: :user do
+    let(:ticket) { create(:ticket, group: Group.find_by(name: 'Users')) }
+
+    before do
+      visit "#ticket/zoom/#{ticket.id}"
+    end
+
+    context 'with permission to change the ticket settings' do
+      let(:user) { create(:agent, groups: [ticket.group], roles: [Role.find_by(name: 'Agent'), create(:role, permission_names: %w[admin.ticket])]) }
+
+      it 'opens the article settings' do
+        within :active_content do
+          click '.js-settingContainer .js-setting'
+        end
+
+        expect_current_route('settings/ticket/articles')
+
+        within :active_content do
+          expect(page).to have_css('.nav-tabs li.active a[href="#articles"]')
+        end
+      end
+    end
+
+    context 'without permission to change the ticket settings' do
+      let(:user) { create(:agent, groups: [ticket.group]) }
+
+      it 'shows no cog' do
+        within :active_content do
+          expect(page).to have_css('.js-settingContainer')
+          expect(page).to have_no_css('.js-settingContainer .js-setting')
+        end
+      end
+    end
+  end
 end

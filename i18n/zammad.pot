@@ -42,7 +42,7 @@ msgstr "mm/dd/yyyy"
 msgid "FORMAT_DATETIME"
 msgstr "mm/dd/yyyy l:MM P"
 
-#: db/seeds/settings.rb:430
+#: db/seeds/settings.rb:431
 msgid "\"Database\" stores all attachments in the database (not recommended for storing large amounts of data). \"Filesystem\" stores the data in the filesystem. \"Simple Storage (S3)\" stores the data in a remote S3 compatible object filesystem. You can switch between the modules even on a system that is already in production without any loss of data."
 msgstr ""
 
@@ -249,7 +249,7 @@ msgid "%s ended switch to |%s|!"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/Search/composables/useSearchTitle.ts:10
-#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:224
+#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:222
 msgid "%s filter(s)"
 msgstr ""
 
@@ -305,7 +305,7 @@ msgstr ""
 msgid "%s months ago"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchResultList/QuickSearchResultList.vue:172
+#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchResultList/QuickSearchResultList.vue:173
 msgid "%s more"
 msgstr ""
 
@@ -500,7 +500,7 @@ msgstr ""
 msgid "%s years ago"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:104
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:124
 msgid "%s × %s pixels"
 msgstr ""
 
@@ -556,7 +556,7 @@ msgstr ""
 msgid "+ %s more"
 msgstr ""
 
-#: db/seeds/settings.rb:1198
+#: db/seeds/settings.rb:1199
 msgid "1 day"
 msgstr ""
 
@@ -565,7 +565,7 @@ msgid "1 day ago"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:32
-#: db/seeds/settings.rb:1198
+#: db/seeds/settings.rb:1199
 msgid "1 hour"
 msgstr ""
 
@@ -585,7 +585,7 @@ msgstr ""
 msgid "1 month ago"
 msgstr ""
 
-#: db/seeds/settings.rb:1198
+#: db/seeds/settings.rb:1199
 msgid "1 week"
 msgstr ""
 
@@ -597,11 +597,11 @@ msgstr ""
 msgid "1 year ago"
 msgstr ""
 
-#: db/seeds/settings.rb:1198
+#: db/seeds/settings.rb:1199
 msgid "2 hours"
 msgstr ""
 
-#: db/seeds/settings.rb:2272
+#: db/seeds/settings.rb:2273
 msgid "2 lower case and 2 upper case characters"
 msgstr ""
 
@@ -609,7 +609,7 @@ msgstr ""
 msgid "2 normal"
 msgstr ""
 
-#: db/seeds/settings.rb:1198
+#: db/seeds/settings.rb:1199
 msgid "2 weeks"
 msgstr ""
 
@@ -621,11 +621,11 @@ msgstr ""
 msgid "3 high"
 msgstr ""
 
-#: db/seeds/settings.rb:1198
+#: db/seeds/settings.rb:1199
 msgid "3 weeks"
 msgstr ""
 
-#: db/seeds/settings.rb:1198
+#: db/seeds/settings.rb:1199
 msgid "4 weeks"
 msgstr ""
 
@@ -654,7 +654,7 @@ msgstr ""
 msgid "A group's email address determines which address should be used for outgoing mails, e.g. when an agent is composing an email or a trigger is sending an auto-reply"
 msgstr ""
 
-#: db/seeds/settings.rb:4264
+#: db/seeds/settings.rb:4265
 msgid "A list of active import backends that gets scheduled automatically."
 msgstr ""
 
@@ -722,7 +722,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:64
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:30
-#: app/assets/javascripts/app/controllers/manage.coffee:50
+#: app/assets/javascripts/app/controllers/manage.coffee:51
 #: app/assets/javascripts/app/lib/app_post/content_translation_service/ai.coffee:5
 msgid "AI"
 msgstr ""
@@ -750,15 +750,15 @@ msgstr ""
 msgid "AI Knowledge Base"
 msgstr ""
 
-#: db/seeds/settings.rb:6917
+#: db/seeds/settings.rb:6918
 msgid "AI Knowledge Base Answer Suggestions"
 msgstr ""
 
-#: db/seeds/settings.rb:6931
+#: db/seeds/settings.rb:6932
 msgid "AI Knowledge Base Answer Suggestions Relevance Score"
 msgstr ""
 
-#: db/seeds/settings.rb:6903
+#: db/seeds/settings.rb:6904
 msgid "AI Knowledge Base Answer from Ticket"
 msgstr ""
 
@@ -831,7 +831,7 @@ msgid "AI error log"
 msgstr ""
 
 #: app/models/audit_log/object_type_labels.rb:6
-#: db/seeds/settings.rb:6807
+#: db/seeds/settings.rb:6808
 msgid "AI provider"
 msgstr ""
 
@@ -886,7 +886,7 @@ msgstr ""
 msgid "AI writing assistant tools"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
 msgid "AM/PM"
 msgstr ""
 
@@ -899,7 +899,7 @@ msgstr ""
 msgid "API Key"
 msgstr ""
 
-#: db/seeds/settings.rb:3696
+#: db/seeds/settings.rb:3697
 msgid "API Password Access"
 msgstr ""
 
@@ -908,7 +908,7 @@ msgstr ""
 msgid "API Token"
 msgstr ""
 
-#: db/seeds/settings.rb:3671
+#: db/seeds/settings.rb:3672
 msgid "API Token Access"
 msgstr ""
 
@@ -1153,7 +1153,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: db/seeds/settings.rb:2968
+#: db/seeds/settings.rb:2969
 msgid "Activate the recursive processing of ticket triggers."
 msgstr ""
 
@@ -1161,7 +1161,7 @@ msgstr ""
 msgid "Activated by"
 msgstr ""
 
-#: db/seeds/settings.rb:1175
+#: db/seeds/settings.rb:1176
 msgid "Activates lost password feature for users. This setting is only effective if the password login is enabled."
 msgstr ""
 
@@ -1550,7 +1550,7 @@ msgstr ""
 msgid "Additional actions"
 msgstr ""
 
-#: db/seeds/settings.rb:3501
+#: db/seeds/settings.rb:3502
 msgid "Additional follow-up detection"
 msgstr ""
 
@@ -1562,7 +1562,7 @@ msgstr ""
 msgid "Additional information and links"
 msgstr ""
 
-#: db/seeds/settings.rb:913
+#: db/seeds/settings.rb:914
 msgid "Additional notes for ticket create types."
 msgstr ""
 
@@ -1570,11 +1570,11 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: db/seeds/settings.rb:573
+#: db/seeds/settings.rb:574
 msgid "Address of the proxy server for http and https resources."
 msgstr ""
 
-#: db/seeds/settings.rb:3279
+#: db/seeds/settings.rb:3280
 msgid "Adds an invisible field to the web form and rejects submissions that fill it in, which automated clients tend to do."
 msgstr ""
 
@@ -1599,7 +1599,7 @@ msgid "Admin documentation"
 msgstr ""
 
 #: db/seeds/permissions.rb:5
-#: db/seeds/settings.rb:1215
+#: db/seeds/settings.rb:1216
 msgid "Admin interface"
 msgstr ""
 
@@ -1631,7 +1631,7 @@ msgstr ""
 msgid "Advance to next ticket from overview"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:263
+#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:261
 msgid "Advanced filters"
 msgstr ""
 
@@ -1677,11 +1677,11 @@ msgstr ""
 msgid "Agent"
 msgstr ""
 
-#: db/seeds/settings.rb:3414
+#: db/seeds/settings.rb:3415
 msgid "Agent Name"
 msgstr ""
 
-#: db/seeds/settings.rb:3414
+#: db/seeds/settings.rb:3415
 msgid "Agent Name + FromSeparator + System Address Display Name"
 msgstr ""
 
@@ -1689,12 +1689,12 @@ msgstr ""
 msgid "Agent chat"
 msgstr ""
 
-#: db/seeds/settings.rb:3771
+#: db/seeds/settings.rb:3772
 msgid "Agent idle timeout"
 msgstr ""
 
 #: app/models/role.rb:195
-#: app/models/user.rb:834
+#: app/models/user.rb:832
 msgid "Agent limit exceeded, please check your account settings."
 msgstr ""
 
@@ -1703,7 +1703,7 @@ msgid "Agent phone"
 msgstr ""
 
 #: db/seeds/permissions.rb:438
-#: db/seeds/settings.rb:1224
+#: db/seeds/settings.rb:1225
 msgid "Agent tickets"
 msgstr ""
 
@@ -1815,7 +1815,7 @@ msgstr ""
 msgid "Allow AI Agent to select multiple categories from all possible values."
 msgstr ""
 
-#: db/seeds/settings.rb:6786
+#: db/seeds/settings.rb:6787
 msgid "Allow admins to manage availability and access to the desktop BETA UI switch."
 msgstr ""
 
@@ -1859,15 +1859,15 @@ msgstr ""
 msgid "Allow users to add new tags."
 msgstr ""
 
-#: db/seeds/settings.rb:4433
+#: db/seeds/settings.rb:4434
 msgid "Allow users to create new tags."
 msgstr ""
 
-#: db/seeds/settings.rb:6774
+#: db/seeds/settings.rb:6775
 msgid "Allow users to switch automatically to the new desktop UI."
 msgstr ""
 
-#: db/seeds/settings.rb:1259
+#: db/seeds/settings.rb:1260
 msgid "Allow using one email address for multiple users."
 msgstr ""
 
@@ -1880,7 +1880,7 @@ msgstr ""
 msgid "Also notify via email"
 msgstr ""
 
-#: db/seeds/settings.rb:5599
+#: db/seeds/settings.rb:5600
 msgid "Alternative FQDN for callbacks if you operate Zammad in an internal network."
 msgstr ""
 
@@ -1889,7 +1889,7 @@ msgstr ""
 msgid "Alternative Translations"
 msgstr ""
 
-#: db/seeds/settings.rb:354
+#: db/seeds/settings.rb:355
 msgid "Alternative fully qualified domain name"
 msgstr ""
 
@@ -1899,7 +1899,7 @@ msgid "Alternative name"
 msgstr ""
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageAltForm.vue:42
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:223
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:260
 msgid "Alternative text"
 msgstr ""
 
@@ -2003,7 +2003,7 @@ msgid "Answer"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerCard.vue:143
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:234
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:244
 msgid "Answer actions"
 msgstr ""
 
@@ -2052,15 +2052,15 @@ msgstr ""
 msgid "Apologies, we're unable to process this kind of message due to restrictions within WhatsApp Business."
 msgstr ""
 
-#: db/seeds/settings.rb:1526
+#: db/seeds/settings.rb:1527
 msgid "App ID"
 msgstr ""
 
-#: db/seeds/settings.rb:1532
+#: db/seeds/settings.rb:1533
 msgid "App Secret"
 msgstr ""
 
-#: db/seeds/settings.rb:1871
+#: db/seeds/settings.rb:1872
 msgid "App Tenant ID"
 msgstr ""
 
@@ -2076,11 +2076,11 @@ msgstr ""
 msgid "App could not be verified."
 msgstr ""
 
-#: db/seeds/settings.rb:1522
+#: db/seeds/settings.rb:1523
 msgid "App credentials for Facebook."
 msgstr ""
 
-#: db/seeds/settings.rb:1457
+#: db/seeds/settings.rb:1458
 msgid "App credentials for Twitter."
 msgstr ""
 
@@ -2093,7 +2093,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/profile/appearance.jst.eco:3
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/plugins/appearance.ts:9
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/appearance.ts:6
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:209
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:304
 #: db/seeds/permissions.rb:461
 msgid "Appearance"
 msgstr ""
@@ -2326,7 +2326,11 @@ msgstr ""
 msgid "Article"
 msgstr ""
 
-#: db/seeds/settings.rb:749
+#: db/seeds/settings.rb:196
+msgid "Article - language detection service"
+msgstr ""
+
+#: db/seeds/settings.rb:750
 msgid "Article - visibility confirmation dialog"
 msgstr ""
 
@@ -2338,12 +2342,8 @@ msgstr ""
 msgid "Article Count"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/ticket.coffee:12
-msgid "Article Language Detection"
-msgstr ""
-
 #: app/assets/javascripts/app/controllers/_ai/article_translation.coffee:7
-#: db/seeds/settings.rb:6320
+#: db/seeds/settings.rb:6321
 msgid "Article Translation"
 msgstr ""
 
@@ -2372,6 +2372,10 @@ msgstr ""
 
 #: app/models/ai/agent/type/ticket_text_extractor.rb:125
 msgid "Article(s) to analyze"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_manage/ticket.coffee:15
+msgid "Articles"
 msgstr ""
 
 #: db/seeds/object_manager_attributes.rb:2239
@@ -2427,7 +2431,7 @@ msgstr ""
 msgid "Assignment timeout in minutes if assigned agent is not working on it. Ticket will be shown as unassigend."
 msgstr ""
 
-#: app/models/user.rb:736
+#: app/models/user.rb:734
 msgid "At least one identifier (firstname, lastname, phone, mobile or email) for user is required."
 msgstr ""
 
@@ -2444,7 +2448,7 @@ msgid "At least one object must be selected."
 msgstr ""
 
 #: app/models/role.rb:172
-#: app/models/user.rb:813
+#: app/models/user.rb:811
 msgid "At least one user needs to have admin permissions."
 msgstr ""
 
@@ -2477,7 +2481,7 @@ msgstr ""
 msgid "Attachment"
 msgstr ""
 
-#: db/seeds/settings.rb:3515
+#: db/seeds/settings.rb:3516
 msgid "Attachment - Search for follow-up also in attachments."
 msgstr ""
 
@@ -2531,7 +2535,7 @@ msgstr ""
 msgid "Attribute '%s' is required in the mapping"
 msgstr ""
 
-#: db/seeds/settings.rb:2058
+#: db/seeds/settings.rb:2059
 msgid "Attribute that uniquely identifies the user. If unset, the name identifier returned by the IDP is used."
 msgstr ""
 
@@ -2542,7 +2546,7 @@ msgid "Attributes"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:32
-#: db/seeds/settings.rb:2819
+#: db/seeds/settings.rb:2820
 msgid "Attributes to compare"
 msgstr ""
 
@@ -2608,13 +2612,13 @@ msgstr ""
 msgid "Authentication required"
 msgstr ""
 
-#: db/seeds/settings.rb:1281
+#: db/seeds/settings.rb:1282
 msgid "Authentication via %s"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/authenticator_app.coffee:4
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/authenticator_app.coffee:5
-#: db/seeds/settings.rb:6478
+#: db/seeds/settings.rb:6479
 msgid "Authenticator App"
 msgstr ""
 
@@ -2649,21 +2653,21 @@ msgstr ""
 msgid "Authy"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/ticket.coffee:11
+#: app/assets/javascripts/app/controllers/_manage/ticket.coffee:12
 #: app/assets/javascripts/app/views/settings/ticket_auto_assignment.jst.eco:7
-#: db/seeds/settings.rb:2665
+#: db/seeds/settings.rb:2666
 msgid "Auto Assignment"
 msgstr ""
 
-#: db/seeds/settings.rb:2708
+#: db/seeds/settings.rb:2709
 msgid "Auto Assignment Ignored Users"
 msgstr ""
 
-#: db/seeds/settings.rb:2691
+#: db/seeds/settings.rb:2692
 msgid "Auto Assignment Selector"
 msgstr ""
 
-#: db/seeds/settings.rb:6757
+#: db/seeds/settings.rb:6758
 msgid "Auto Shutdown"
 msgstr ""
 
@@ -2671,7 +2675,7 @@ msgstr ""
 msgid "Auto Wizard"
 msgstr ""
 
-#: db/seeds/settings.rb:4910
+#: db/seeds/settings.rb:4911
 msgid "Auto close"
 msgstr ""
 
@@ -2679,7 +2683,7 @@ msgstr ""
 msgid "Auto create"
 msgstr ""
 
-#: db/seeds/settings.rb:4936
+#: db/seeds/settings.rb:4937
 msgid "Auto-close state"
 msgstr ""
 
@@ -2693,23 +2697,23 @@ msgstr ""
 msgid "Automated setup"
 msgstr ""
 
-#: db/seeds/settings.rb:6334
+#: db/seeds/settings.rb:6335
 msgid "Automatic Article Translation"
 msgstr ""
 
-#: db/seeds/settings.rb:6348
+#: db/seeds/settings.rb:6349
 msgid "Automatic Article Translation Roles"
 msgstr ""
 
-#: db/seeds/settings.rb:1119
+#: db/seeds/settings.rb:1120
 msgid "Automatic Third-party Login"
 msgstr ""
 
-#: db/seeds/settings.rb:1347
+#: db/seeds/settings.rb:1348
 msgid "Automatic account link on initial logon"
 msgstr ""
 
-#: db/seeds/settings.rb:1373
+#: db/seeds/settings.rb:1374
 msgid "Automatic account linking notification"
 msgstr ""
 
@@ -2729,11 +2733,11 @@ msgstr ""
 msgid "Automatically loads the chat.css file. If you want to use your own css, just set it to false."
 msgstr ""
 
-#: app/frontend/shared/components/Form/Form.vue:1359
+#: app/frontend/shared/components/Form/Form.vue:1401
 msgid "Autosave in progress…"
 msgstr ""
 
-#: app/frontend/shared/components/Form/Form.vue:1368
+#: app/frontend/shared/components/Form/Form.vue:1410
 msgid "Autosaving is taking longer than expected…"
 msgstr ""
 
@@ -2772,7 +2776,7 @@ msgstr ""
 msgid "Available tags are limited to existing in the manage tags section. AI agent won't be able to generate new ones. %l"
 msgstr ""
 
-#: db/seeds/settings.rb:956
+#: db/seeds/settings.rb:957
 msgid "Available types for a new ticket"
 msgstr ""
 
@@ -2825,7 +2829,7 @@ msgstr ""
 msgid "Azure AI (legacy deployment-based endpoints)"
 msgstr ""
 
-#: db/seeds/settings.rb:3657
+#: db/seeds/settings.rb:3658
 msgid "BCC address for all outgoing emails"
 msgstr ""
 
@@ -2869,7 +2873,7 @@ msgid "Back to previous page"
 msgstr ""
 
 #: app/assets/javascripts/app/views/knowledge_base/reader.jst.eco:7
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:230
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:240
 msgid "Back to search results"
 msgstr ""
 
@@ -2901,9 +2905,9 @@ msgid "Bar chart showing ticket statistics. Created and closed tickets over the 
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/branding.coffee:9
-#: app/assets/javascripts/app/controllers/_manage/security.coffee:9
-#: app/assets/javascripts/app/controllers/_manage/system.coffee:10
-#: app/assets/javascripts/app/controllers/_manage/ticket.coffee:9
+#: app/assets/javascripts/app/controllers/_manage/security.coffee:10
+#: app/assets/javascripts/app/controllers/_manage/system.coffee:11
+#: app/assets/javascripts/app/controllers/_manage/ticket.coffee:10
 msgid "Base"
 msgstr ""
 
@@ -2945,7 +2949,7 @@ msgid "Before creating a new knowledge base answer, please check whether an exis
 msgstr ""
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:102
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
 msgid "Before you mention a user, please select a group."
 msgstr ""
 
@@ -2972,7 +2976,7 @@ msgstr ""
 msgid "Bind User"
 msgstr ""
 
-#: db/seeds/settings.rb:3634
+#: db/seeds/settings.rb:3635
 msgid "Block Notifications"
 msgstr ""
 
@@ -3008,7 +3012,7 @@ msgstr ""
 msgid "Body"
 msgstr ""
 
-#: db/seeds/settings.rb:3514
+#: db/seeds/settings.rb:3515
 msgid "Body - Search for follow-up also in mail body."
 msgstr ""
 
@@ -3095,7 +3099,7 @@ msgstr ""
 msgid "But it's only available in these languages:"
 msgstr ""
 
-#: db/seeds/settings.rb:3504
+#: db/seeds/settings.rb:3505
 msgid "By default, the follow-up check is done via the subject of an email. This setting lets you add more fields for which the follow-up check will be executed."
 msgstr ""
 
@@ -3112,11 +3116,11 @@ msgid "CA"
 msgstr ""
 
 #: app/assets/javascripts/app/views/channel/form.jst.eco:41
-#: db/seeds/settings.rb:3301
+#: db/seeds/settings.rb:3302
 msgid "CAPTCHA provider"
 msgstr ""
 
-#: db/seeds/settings.rb:3312
+#: db/seeds/settings.rb:3313
 msgid "CAPTCHA provider options"
 msgstr ""
 
@@ -3157,19 +3161,19 @@ msgstr ""
 msgid "CTI (generic)"
 msgstr ""
 
-#: db/seeds/settings.rb:5658
+#: db/seeds/settings.rb:5659
 msgid "CTI Token"
 msgstr ""
 
-#: db/seeds/settings.rb:5645
+#: db/seeds/settings.rb:5646
 msgid "CTI config"
 msgstr ""
 
-#: db/seeds/settings.rb:5679
+#: db/seeds/settings.rb:5680
 msgid "CTI customer last activity"
 msgstr ""
 
-#: db/seeds/settings.rb:5617
+#: db/seeds/settings.rb:5618
 msgid "CTI integration"
 msgstr ""
 
@@ -3186,7 +3190,7 @@ msgstr ""
 msgid "Calendar"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
 msgid "Calendar week"
 msgstr ""
@@ -3446,7 +3450,7 @@ msgstr ""
 msgid "Caution!"
 msgstr ""
 
-#: db/seeds/settings.rb:2084
+#: db/seeds/settings.rb:2085
 msgid "Certificate (PEM)"
 msgstr ""
 
@@ -3484,7 +3488,7 @@ msgstr ""
 msgid "Change customer"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:315
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:407
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr ""
@@ -3598,7 +3602,7 @@ msgstr ""
 msgid "Channel Distribution"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/manage.coffee:48
+#: app/assets/javascripts/app/controllers/manage.coffee:49
 msgid "Channels"
 msgstr ""
 
@@ -3720,12 +3724,12 @@ msgstr ""
 msgid "Checklist item"
 msgstr ""
 
-#: app/models/checklist.rb:159
+#: app/models/checklist.rb:160
 #: app/models/checklist/item.rb:111
 msgid "Checklist items are limited to 100 items per checklist."
 msgstr ""
 
-#: app/models/checklist.rb:173
+#: app/models/checklist.rb:181
 msgid "Checklist template must be active to use as a checklist starting point."
 msgstr ""
 
@@ -3734,7 +3738,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/checklist_template.coffee:3
 #: app/assets/javascripts/app/views/checklist_template/index.jst.eco:7
 #: db/seeds/permissions.rb:365
-#: db/seeds/settings.rb:6590
+#: db/seeds/settings.rb:6591
 msgid "Checklists"
 msgstr ""
 
@@ -3742,15 +3746,15 @@ msgstr ""
 msgid "Checkmk"
 msgstr ""
 
-#: db/seeds/settings.rb:5057
+#: db/seeds/settings.rb:5058
 msgid "Checkmk integration"
 msgstr ""
 
-#: db/seeds/settings.rb:5178
+#: db/seeds/settings.rb:5179
 msgid "Checkmk token"
 msgstr ""
 
-#: db/seeds/settings.rb:2586
+#: db/seeds/settings.rb:2587
 msgid "Checksum"
 msgstr ""
 
@@ -3758,7 +3762,7 @@ msgstr ""
 msgid "Child"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:318
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:410
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -3885,7 +3889,7 @@ msgstr ""
 msgid "Clear all advanced filter(s)?"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:227
+#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:225
 msgid "Clear all filters"
 msgstr ""
 
@@ -3924,7 +3928,7 @@ msgstr ""
 msgid "Clear selection"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:386
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:491
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr ""
@@ -3934,11 +3938,11 @@ msgstr ""
 msgid "Clearbit"
 msgstr ""
 
-#: db/seeds/settings.rb:5781
+#: db/seeds/settings.rb:5782
 msgid "Clearbit config"
 msgstr ""
 
-#: db/seeds/settings.rb:5755
+#: db/seeds/settings.rb:5756
 msgid "Clearbit integration"
 msgstr ""
 
@@ -3959,14 +3963,14 @@ msgstr ""
 #: app/assets/javascripts/app/views/integration/idoit.jst.eco:21
 #: app/assets/javascripts/app/views/microsoft365/app_config.jst.eco:9
 #: app/assets/javascripts/app/views/microsoft_graph/app_config.jst.eco:9
-#: db/seeds/settings.rb:1591
+#: db/seeds/settings.rb:1592
 msgid "Client ID"
 msgstr ""
 
 #: app/assets/javascripts/app/views/exchange/app_config.jst.eco:17
 #: app/assets/javascripts/app/views/microsoft365/app_config.jst.eco:17
 #: app/assets/javascripts/app/views/microsoft_graph/app_config.jst.eco:17
-#: db/seeds/settings.rb:1597
+#: db/seeds/settings.rb:1598
 msgid "Client Secret"
 msgstr ""
 
@@ -4017,7 +4021,7 @@ msgid "Close chat sessions where participants are offline."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:243
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:139
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:219
 msgid "Close current tab"
 msgstr ""
 
@@ -4026,7 +4030,7 @@ msgstr ""
 msgid "Close dialog"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonImageViewer/CommonImageViewer.vue:88
+#: app/frontend/apps/desktop/components/CommonImageViewer/CommonImageViewer.vue:99
 msgid "Close image preview"
 msgstr ""
 
@@ -4037,7 +4041,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/macro.coffee:9
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:41
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketScreenBehavior/behaviorOptions.ts:12
-#: db/seeds/settings.rb:3138
+#: db/seeds/settings.rb:3139
 msgid "Close tab"
 msgstr ""
 
@@ -4056,7 +4060,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/macro.coffee:9
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:46
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketScreenBehavior/behaviorOptions.ts:16
-#: db/seeds/settings.rb:3139
+#: db/seeds/settings.rb:3140
 msgid "Close tab on ticket close"
 msgstr ""
 
@@ -4105,7 +4109,7 @@ msgstr ""
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar.vue:193
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarFooterMenu.vue:85
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerSidebar.vue:95
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar.vue:71
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar.vue:81
 msgid "Collapse sidebar"
 msgstr ""
 
@@ -4117,7 +4121,7 @@ msgstr ""
 msgid "Color %s highlight applied to \"%s\""
 msgstr ""
 
-#: db/seeds/settings.rb:987
+#: db/seeds/settings.rb:988
 msgid "Color representation of the open ticket indicator in the sidebar."
 msgstr ""
 
@@ -4129,7 +4133,7 @@ msgstr ""
 msgid "Combined subscription URL"
 msgstr ""
 
-#: db/seeds/settings.rb:6396
+#: db/seeds/settings.rb:6397
 msgid "Comma-separated list of trusted proxy IP addresses or CIDR ranges for SSO header acceptance."
 msgstr ""
 
@@ -4162,7 +4166,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/security_keys.coffee:6
 #: app/frontend/shared/entities/two-factor/plugins/security-keys.ts:10
-#: db/seeds/settings.rb:6470
+#: db/seeds/settings.rb:6471
 msgid "Complete the sign-in with your security key."
 msgstr ""
 
@@ -4282,7 +4286,7 @@ msgid "Confirm your #{config.product_name} account, #{user.firstname} #{user.las
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:305
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:156
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:242
 msgid "Confirm/submit dialog"
 msgstr ""
 
@@ -4548,7 +4552,7 @@ msgid "Copy codes"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:359
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:190
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:282
 msgid "Copy current object number (e. g. Ticket#) to clipboard"
 msgstr ""
 
@@ -4601,7 +4605,7 @@ msgstr ""
 msgid "Copy user display name"
 msgstr ""
 
-#: db/seeds/settings.rb:668
+#: db/seeds/settings.rb:669
 msgid "Core Workflow Ajax Mode"
 msgstr ""
 
@@ -4630,7 +4634,7 @@ msgstr ""
 msgid "Could not fetch security keys"
 msgstr ""
 
-#: app/models/channel/email_parser.rb:104
+#: app/models/channel/email_parser.rb:107
 msgid "Could not find any header field in the email."
 msgstr ""
 
@@ -4651,7 +4655,7 @@ msgstr ""
 msgid "Could not load the two-factor authentication configuration for this user."
 msgstr ""
 
-#: app/models/channel/email_parser.rb:34
+#: app/models/channel/email_parser.rb:36
 msgid "Could not parse any sender attribute from the email. Checked fields:"
 msgstr ""
 
@@ -4967,7 +4971,7 @@ msgstr ""
 msgid "Created within last 14 days"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:53
+#: app/assets/javascripts/app/controllers/audit_log.coffee:54
 msgid "Created within last 24 hours"
 msgstr ""
 
@@ -5152,7 +5156,7 @@ msgstr ""
 msgid "Customer intent"
 msgstr ""
 
-#: db/seeds/settings.rb:3558
+#: db/seeds/settings.rb:3559
 msgid "Customer selection based on sender and receiver list"
 msgstr ""
 
@@ -5163,7 +5167,7 @@ msgid "Customer sentiment"
 msgstr ""
 
 #: db/seeds/permissions.rb:447
-#: db/seeds/settings.rb:1233
+#: db/seeds/settings.rb:1234
 msgid "Customer tickets"
 msgstr ""
 
@@ -5207,41 +5211,41 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/dashboard.coffee:52
 #: app/assets/javascripts/app/controllers/package.coffee:61
 #: app/frontend/apps/desktop/pages/dashboard/routes.ts:31
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:110
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:161
 #: db/seeds/permissions.rb:203
-#: db/seeds/settings.rb:5875
+#: db/seeds/settings.rb:5876
 msgid "Dashboard"
 msgstr ""
 
-#: db/seeds/settings.rb:6631
+#: db/seeds/settings.rb:6632
 msgid "Dashboard activity stream"
 msgstr ""
 
-#: db/seeds/settings.rb:6645
+#: db/seeds/settings.rb:6646
 msgid "Dashboard activity stream own activities"
 msgstr ""
 
-#: db/seeds/settings.rb:6715
+#: db/seeds/settings.rb:6716
 msgid "Dashboard assigned tickets widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6701
+#: db/seeds/settings.rb:6702
 msgid "Dashboard channel distribution widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6659
+#: db/seeds/settings.rb:6660
 msgid "Dashboard first steps"
 msgstr ""
 
-#: db/seeds/settings.rb:6687
+#: db/seeds/settings.rb:6688
 msgid "Dashboard mood widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6743
+#: db/seeds/settings.rb:6744
 msgid "Dashboard reopening rate widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6729
+#: db/seeds/settings.rb:6730
 msgid "Dashboard tickets in process widget"
 msgstr ""
 
@@ -5249,7 +5253,7 @@ msgstr ""
 msgid "Dashboard views"
 msgstr ""
 
-#: db/seeds/settings.rb:6673
+#: db/seeds/settings.rb:6674
 msgid "Dashboard waiting time widget"
 msgstr ""
 
@@ -5276,7 +5280,7 @@ msgid "DataPrivacyTasks"
 msgstr ""
 
 #: app/assets/javascripts/app/views/settings/storage_provider.jst.eco:7
-#: db/seeds/settings.rb:439
+#: db/seeds/settings.rb:440
 msgid "Database"
 msgstr ""
 
@@ -5294,7 +5298,7 @@ msgstr ""
 msgid "Date & time field"
 msgstr ""
 
-#: db/seeds/settings.rb:2564
+#: db/seeds/settings.rb:2565
 msgid "Date (Year.Month.Day.SystemID.Counter)"
 msgstr ""
 
@@ -5304,7 +5308,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/generic/timer.jst.eco:7
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:86
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
 msgid "Day"
 msgstr ""
 
@@ -5353,7 +5357,7 @@ msgstr ""
 msgid "DeepL"
 msgstr ""
 
-#: db/seeds/settings.rb:6290
+#: db/seeds/settings.rb:6291
 msgid "DeepL Config"
 msgstr ""
 
@@ -5370,7 +5374,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/object_manager/attribute/tree_select.jst.eco:9
 #: app/assets/javascripts/app/views/profile/password.jst.eco:44
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:214
-#: db/seeds/settings.rb:928
+#: db/seeds/settings.rb:929
 msgid "Default"
 msgstr ""
 
@@ -5388,11 +5392,11 @@ msgstr ""
 msgid "Default Notifications"
 msgstr ""
 
-#: db/seeds/settings.rb:3793
+#: db/seeds/settings.rb:3794
 msgid "Default Screen"
 msgstr ""
 
-#: db/seeds/settings.rb:2726
+#: db/seeds/settings.rb:2727
 msgid "Default Ticket Agent Notifications"
 msgstr ""
 
@@ -5401,7 +5405,7 @@ msgstr ""
 msgid "Default at Signup"
 msgstr ""
 
-#: db/seeds/settings.rb:4457
+#: db/seeds/settings.rb:4458
 msgid "Default calendar tickets subscriptions"
 msgstr ""
 
@@ -5436,7 +5440,7 @@ msgstr ""
 msgid "Default time diff (minutes)"
 msgstr ""
 
-#: db/seeds/settings.rb:928
+#: db/seeds/settings.rb:929
 msgid "Default type for a new ticket"
 msgstr ""
 
@@ -5445,39 +5449,39 @@ msgid "Default value is required."
 msgstr ""
 
 #: app/assets/javascripts/app/views/settings/ticket_auto_assignment.jst.eco:15
-#: db/seeds/settings.rb:2711
+#: db/seeds/settings.rb:2712
 msgid "Define an exception of \"automatic assignment\" for certain users (e.g. executives)."
 msgstr ""
 
-#: db/seeds/settings.rb:3929
+#: db/seeds/settings.rb:3930
 msgid "Define if asciifolding analyzer should be used in Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3881
+#: db/seeds/settings.rb:3882
 msgid "Define max. attachment size for Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3893
+#: db/seeds/settings.rb:3894
 msgid "Define max. payload size for Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3917
+#: db/seeds/settings.rb:3918
 msgid "Define model configuration for Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3905
+#: db/seeds/settings.rb:3906
 msgid "Define pipeline name for Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:4669
+#: db/seeds/settings.rb:4670
 msgid "Define postmaster filter to check if follow-ups get created (based on admin settings)."
 msgstr ""
 
-#: db/seeds/settings.rb:4565
+#: db/seeds/settings.rb:4566
 msgid "Define postmaster filter to import archive mailboxes."
 msgstr ""
 
-#: db/seeds/settings.rb:4562
+#: db/seeds/settings.rb:4563
 msgid "Define postmaster filter."
 msgstr ""
 
@@ -5489,7 +5493,7 @@ msgstr ""
 msgid "Define rules for adding tags in the system."
 msgstr ""
 
-#: db/seeds/settings.rb:2729
+#: db/seeds/settings.rb:2730
 msgid "Define the default agent notifications for new users."
 msgstr ""
 
@@ -5497,7 +5501,7 @@ msgstr ""
 msgid "Define the extraction rules for the AI agent, e.g. how to identify target text. For examples, please refer to our documentation."
 msgstr ""
 
-#: db/seeds/settings.rb:1069
+#: db/seeds/settings.rb:1070
 msgid "Define the maximum number of ticket shown in overviews."
 msgstr ""
 
@@ -5509,91 +5513,91 @@ msgstr ""
 msgid "Define which ticket article(s) should be analyzed."
 msgstr ""
 
-#: db/seeds/settings.rb:3857
+#: db/seeds/settings.rb:3858
 msgid "Defines Elasticsearch SSL verification."
 msgstr ""
 
-#: db/seeds/settings.rb:3845
+#: db/seeds/settings.rb:3846
 msgid "Defines Elasticsearch index name."
 msgstr ""
 
-#: db/seeds/settings.rb:4178
+#: db/seeds/settings.rb:4179
 msgid "Defines Freshdesk endpoint authentication API key."
 msgstr ""
 
-#: db/seeds/settings.rb:3833
+#: db/seeds/settings.rb:3834
 msgid "Defines HTTP basic auth password of Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3821
+#: db/seeds/settings.rb:3822
 msgid "Defines HTTP basic auth user of Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:4070
+#: db/seeds/settings.rb:4071
 msgid "Defines HTTP basic authentication password (only if OTRS is protected via HTTP basic auth)."
 msgstr ""
 
-#: db/seeds/settings.rb:4048
+#: db/seeds/settings.rb:4049
 msgid "Defines HTTP basic authentication user (only if OTRS is protected via HTTP basic auth)."
 msgstr ""
 
-#: db/seeds/settings.rb:4242
+#: db/seeds/settings.rb:4243
 msgid "Defines Kayako endpoint authentication password."
 msgstr ""
 
-#: db/seeds/settings.rb:4221
+#: db/seeds/settings.rb:4222
 msgid "Defines Kayako endpoint authentication user."
 msgstr ""
 
-#: db/seeds/settings.rb:4026
+#: db/seeds/settings.rb:4027
 msgid "Defines OTRS endpoint authentication key."
 msgstr ""
 
-#: db/seeds/settings.rb:4113
+#: db/seeds/settings.rb:4114
 msgid "Defines Zendesk endpoint authentication API key."
 msgstr ""
 
-#: db/seeds/settings.rb:4135
+#: db/seeds/settings.rb:4136
 msgid "Defines Zendesk endpoint authentication user."
 msgstr ""
 
-#: db/seeds/settings.rb:4157
+#: db/seeds/settings.rb:4158
 msgid "Defines a Freshdesk endpoint to import users, tickets, states, and articles."
 msgstr ""
 
-#: db/seeds/settings.rb:4200
+#: db/seeds/settings.rb:4201
 msgid "Defines a Kayako endpoint to import users, tickets, states, and articles."
 msgstr ""
 
-#: db/seeds/settings.rb:4092
+#: db/seeds/settings.rb:4093
 msgid "Defines a Zendesk endpoint to import users, tickets, states, and articles."
 msgstr ""
 
-#: db/seeds/settings.rb:5876
+#: db/seeds/settings.rb:5877
 msgid "Defines a dashboard stats backend that gets scheduled automatically."
 msgstr ""
 
-#: db/seeds/settings.rb:3236
+#: db/seeds/settings.rb:3237
 msgid "Defines a limit for how many tickets can be created via web form from one IP address per day."
 msgstr ""
 
-#: db/seeds/settings.rb:3215
+#: db/seeds/settings.rb:3216
 msgid "Defines a limit for how many tickets can be created via web form from one IP address per hour."
 msgstr ""
 
-#: db/seeds/settings.rb:3257
+#: db/seeds/settings.rb:3258
 msgid "Defines a limit for how many tickets can be created via web form per day."
 msgstr ""
 
-#: db/seeds/settings.rb:2353
+#: db/seeds/settings.rb:2354
 msgid "Defines after how many failed logins accounts will be deactivated."
 msgstr ""
 
-#: db/seeds/settings.rb:4005
+#: db/seeds/settings.rb:4006
 msgid "Defines an OTRS endpoint to import users, tickets, states, and articles."
 msgstr ""
 
-#: db/seeds/settings.rb:357
+#: db/seeds/settings.rb:358
 msgid "Defines an additional fully qualified domain name of the system, which is accepted as an origin for WebSocket connections."
 msgstr ""
 
@@ -5605,11 +5609,11 @@ msgstr ""
 msgid "Defines an optional icon of this priority in ticket tables. Important will be rendered with an exclamation point, while low priority with a downwards arrow."
 msgstr ""
 
-#: db/seeds/settings.rb:3869
+#: db/seeds/settings.rb:3870
 msgid "Defines attachment extensions which will be ignored by Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3809
+#: db/seeds/settings.rb:3810
 msgid "Defines endpoint of Elasticsearch."
 msgstr ""
 
@@ -5617,79 +5621,79 @@ msgstr ""
 msgid "Defines global configuration when the summary will be generated in the ticket zoom."
 msgstr ""
 
-#: db/seeds/settings.rb:3104
+#: db/seeds/settings.rb:3105
 msgid "Defines groups for which a customer can create tickets via web interface. No selection means all groups are available."
 msgstr ""
 
-#: db/seeds/settings.rb:3404
+#: db/seeds/settings.rb:3405
 msgid "Defines how the From field of emails (sent from answers and email tickets) should look like."
 msgstr ""
 
-#: db/seeds/settings.rb:2472
+#: db/seeds/settings.rb:2473
 msgid "Defines how the last customer contact time of tickets should be calculated."
 msgstr ""
 
-#: db/seeds/settings.rb:369
+#: db/seeds/settings.rb:370
 msgid "Defines how to reach WebSocket server. \"websocket\" is default on production, \"websocketPort\" is for CI."
 msgstr ""
 
-#: db/seeds/settings.rb:275
+#: db/seeds/settings.rb:276
 msgid "Defines how user names are displayed in dropdowns, overviews and selection fields."
 msgstr ""
 
-#: db/seeds/settings.rb:5060
+#: db/seeds/settings.rb:5061
 msgid "Defines if Checkmk (https://checkmk.com/) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5758
+#: db/seeds/settings.rb:5759
 msgid "Defines if Clearbit (http://www.clearbit.com) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5347
+#: db/seeds/settings.rb:5348
 msgid "Defines if Exchange is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:4864
+#: db/seeds/settings.rb:4865
 msgid "Defines if Icinga (http://www.icinga.org) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5995
+#: db/seeds/settings.rb:5996
 msgid "Defines if Knowledge Base navbar button is enabled for users without Knowledge Base permission."
 msgstr ""
 
-#: db/seeds/settings.rb:5980
+#: db/seeds/settings.rb:5981
 msgid "Defines if Knowledge Base navbar button is enabled."
 msgstr ""
 
-#: db/seeds/settings.rb:5294
+#: db/seeds/settings.rb:5295
 msgid "Defines if LDAP is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5193
+#: db/seeds/settings.rb:5194
 msgid "Defines if Monit (https://mmonit.com/monit/) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:4962
+#: db/seeds/settings.rb:4963
 msgid "Defines if Nagios (http://www.nagios.org) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6179
+#: db/seeds/settings.rb:6180
 msgid "Defines if PGP encryption is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5695
+#: db/seeds/settings.rb:5696
 msgid "Defines if Placetel (http://www.placetel.de) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6109
+#: db/seeds/settings.rb:6110
 msgid "Defines if S/MIME encryption is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:3077
+#: db/seeds/settings.rb:3078
 msgid "Defines if a customer can create tickets via the web interface."
 msgstr ""
 
-#: db/seeds/settings.rb:6263
+#: db/seeds/settings.rb:6264
 msgid "Defines if a translation service is configured."
 msgstr ""
 
@@ -5701,47 +5705,47 @@ msgstr ""
 msgid "Defines if application is used as online service."
 msgstr ""
 
-#: db/seeds/settings.rb:6421
+#: db/seeds/settings.rb:6422
 msgid "Defines if calendar weeks are shown in the picker of date/datetime fields to easily select the correct date."
 msgstr ""
 
-#: db/seeds/settings.rb:5620
+#: db/seeds/settings.rb:5621
 msgid "Defines if generic CTI integration is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6513
+#: db/seeds/settings.rb:6514
 msgid "Defines if recovery codes can be used by users in the event they lose access to other two-factor authentication methods."
 msgstr ""
 
-#: db/seeds/settings.rb:5537
+#: db/seeds/settings.rb:5538
 msgid "Defines if sipgate.io (http://www.sipgate.io) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6221
+#: db/seeds/settings.rb:6222
 msgid "Defines if system notification emails are PGP signed."
 msgstr ""
 
-#: db/seeds/settings.rb:6151
+#: db/seeds/settings.rb:6152
 msgid "Defines if system notification emails are S/MIME signed."
 msgstr ""
 
-#: db/seeds/settings.rb:6810
+#: db/seeds/settings.rb:6811
 msgid "Defines if the AI provider is configured."
 msgstr ""
 
-#: db/seeds/settings.rb:5456
+#: db/seeds/settings.rb:5457
 msgid "Defines if the GitHub (http://www.github.com) integration is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5414
+#: db/seeds/settings.rb:5415
 msgid "Defines if the GitLab (http://www.gitlab.com) integration is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6249
+#: db/seeds/settings.rb:6250
 msgid "Defines if the PGP recipient alias configuration is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:752
+#: db/seeds/settings.rb:753
 msgid "Defines if the agent has to accept a confirmation dialog when changing the article visibility to \"public\"."
 msgstr ""
 
@@ -5749,231 +5753,231 @@ msgstr ""
 msgid "Defines if the application is in developer mode (all users have the same password and password reset will work without email delivery)."
 msgstr ""
 
-#: db/seeds/settings.rb:7067
+#: db/seeds/settings.rb:7068
 msgid "Defines if the bubble menu feature of the richtext editor is enabled. Note that this setting will be ignored if the writing assistant is turned on."
 msgstr ""
 
-#: db/seeds/settings.rb:6565
+#: db/seeds/settings.rb:6566
 msgid "Defines if the change of the primary organization of a user will update the 100 most recent tickets for this user as well."
 msgstr ""
 
-#: db/seeds/settings.rb:671
+#: db/seeds/settings.rb:672
 msgid "Defines if the core workflow communication should run over AJAX instead of WebSocket."
 msgstr ""
 
-#: db/seeds/settings.rb:697
+#: db/seeds/settings.rb:698
 msgid "Defines if the email should be displayed in the result of the user/organization widget."
 msgstr ""
 
-#: db/seeds/settings.rb:5374
+#: db/seeds/settings.rb:5375
 msgid "Defines if the i-doit (https://www.i-doit.org/) integration is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:2499
+#: db/seeds/settings.rb:2500
 msgid "Defines if the ticket conditions editor supports complex logical expressions."
 msgstr ""
 
-#: db/seeds/settings.rb:2525
+#: db/seeds/settings.rb:2526
 msgid "Defines if the ticket conditions editor supports regular expression operators for triggers and ticket auto assignment."
 msgstr ""
 
-#: db/seeds/settings.rb:4397
+#: db/seeds/settings.rb:4398
 msgid "Defines if the time accounting types are enabled."
 msgstr ""
 
-#: db/seeds/settings.rb:6481
+#: db/seeds/settings.rb:6482
 msgid "Defines if the two-factor authentication method authenticator app is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6449
+#: db/seeds/settings.rb:6450
 msgid "Defines if the two-factor authentication method security keys is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:3158
+#: db/seeds/settings.rb:3159
 msgid "Defines if tickets can be created via web form."
 msgstr ""
 
-#: db/seeds/settings.rb:4913
+#: db/seeds/settings.rb:4914
 msgid "Defines if tickets should be closed if service is recovered."
 msgstr ""
 
-#: db/seeds/settings.rb:4721
+#: db/seeds/settings.rb:4722
 msgid "Defines postmaster filter for filters managed via admin interface."
 msgstr ""
 
-#: db/seeds/settings.rb:4578
+#: db/seeds/settings.rb:4579
 msgid "Defines postmaster filter to check if email has been created by Zammad itself and will set the article sender."
 msgstr ""
 
-#: db/seeds/settings.rb:4591
+#: db/seeds/settings.rb:4592
 msgid "Defines postmaster filter to check if the email is a self-created notification email, then ignore it to prevent email loops."
 msgstr ""
 
-#: db/seeds/settings.rb:4630
+#: db/seeds/settings.rb:4631
 msgid "Defines postmaster filter to handle secure mailing."
 msgstr ""
 
-#: db/seeds/settings.rb:4812
+#: db/seeds/settings.rb:4813
 msgid "Defines postmaster filter to identify Jira mails for correct follow-ups."
 msgstr ""
 
-#: db/seeds/settings.rb:4786
+#: db/seeds/settings.rb:4787
 msgid "Defines postmaster filter to identify ServiceNow mails for correct follow-ups."
 msgstr ""
 
-#: db/seeds/settings.rb:4500
+#: db/seeds/settings.rb:4501
 msgid "Defines postmaster filter to identify auto responses to prevent auto replies from Zammad."
 msgstr ""
 
-#: db/seeds/settings.rb:4526
+#: db/seeds/settings.rb:4527
 msgid "Defines postmaster filter to identify follow-up ticket for merged tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:4513
+#: db/seeds/settings.rb:4514
 msgid "Defines postmaster filter to identify follow-ups (based on admin settings)."
 msgstr ""
 
-#: db/seeds/settings.rb:4656
+#: db/seeds/settings.rb:4657
 msgid "Defines postmaster filter to identify out-of-office emails for follow-up detection and keeping current ticket state."
 msgstr ""
 
-#: db/seeds/settings.rb:4695
+#: db/seeds/settings.rb:4696
 msgid "Defines postmaster filter to identify postmaster bounces; and disables sending notification if delivery fails permanently."
 msgstr ""
 
-#: db/seeds/settings.rb:4682
+#: db/seeds/settings.rb:4683
 msgid "Defines postmaster filter to identify postmaster bounces; and handles them as follow-up of the original tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:4708
+#: db/seeds/settings.rb:4709
 msgid "Defines postmaster filter to identify postmaster bounces; and reopens tickets if delivery fails permanently."
 msgstr ""
 
-#: db/seeds/settings.rb:4617
+#: db/seeds/settings.rb:4618
 msgid "Defines postmaster filter to identify sender user."
 msgstr ""
 
-#: db/seeds/settings.rb:4604
+#: db/seeds/settings.rb:4605
 msgid "Defines postmaster filter to identify session user."
 msgstr ""
 
-#: db/seeds/settings.rb:4851
+#: db/seeds/settings.rb:4852
 msgid "Defines postmaster filter to identify ticket group."
 msgstr ""
 
-#: db/seeds/settings.rb:4760
+#: db/seeds/settings.rb:4761
 msgid "Defines postmaster filter to manage Checkmk (http://mathias-kettner.com/check_mk.html) emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4734
+#: db/seeds/settings.rb:4735
 msgid "Defines postmaster filter to manage Icinga (http://www.icinga.org) emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4773
+#: db/seeds/settings.rb:4774
 msgid "Defines postmaster filter to manage Monit (https://mmonit.com/monit/) emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4747
+#: db/seeds/settings.rb:4748
 msgid "Defines postmaster filter to manage Nagios (http://www.nagios.org) emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4487
+#: db/seeds/settings.rb:4488
 msgid "Defines postmaster filter to remove X-Zammad headers from untrustworthy sources."
 msgstr ""
 
-#: db/seeds/settings.rb:4643
+#: db/seeds/settings.rb:4644
 msgid "Defines postmaster filter to remove references to local attachments from incoming emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4539
+#: db/seeds/settings.rb:4540
 msgid "Defines postmaster filter to set the owner (based on group follow up assignment)."
 msgstr ""
 
-#: db/seeds/settings.rb:4552
+#: db/seeds/settings.rb:4553
 msgid "Defines postmaster filter to set the sender/from of emails based on reply-to header."
 msgstr ""
 
-#: db/seeds/settings.rb:4838
+#: db/seeds/settings.rb:4839
 msgid "Defines postmaster filter which sets the articles visibility to internal if it is a rely to an internal article or the last outgoing email is internal."
 msgstr ""
 
-#: db/seeds/settings.rb:4484
+#: db/seeds/settings.rb:4485
 msgid "Defines postmaster filter."
 msgstr ""
 
-#: db/seeds/settings.rb:246
+#: db/seeds/settings.rb:247
 msgid "Defines pretty date format."
 msgstr ""
 
-#: db/seeds/settings.rb:5863
+#: db/seeds/settings.rb:5864
 msgid "Defines processing timeout for the html sanitizer."
 msgstr ""
 
-#: db/seeds/settings.rb:5495
+#: db/seeds/settings.rb:5496
 msgid "Defines sync transaction backend."
 msgstr ""
 
-#: db/seeds/settings.rb:3304
+#: db/seeds/settings.rb:3305
 msgid "Defines the CAPTCHA provider used to protect the web form. Leave empty to disable. The list of available providers is derived from the registered FormSpamProtection::Captcha backends."
 msgstr ""
 
-#: db/seeds/settings.rb:5851
+#: db/seeds/settings.rb:5852
 msgid "Defines the CSS font information for HTML emails."
 msgstr ""
 
-#: db/seeds/settings.rb:5648
+#: db/seeds/settings.rb:5649
 msgid "Defines the CTI config."
 msgstr ""
 
-#: db/seeds/settings.rb:5181
+#: db/seeds/settings.rb:5182
 msgid "Defines the Checkmk token for allowing updates."
 msgstr ""
 
-#: db/seeds/settings.rb:5784
+#: db/seeds/settings.rb:5785
 msgid "Defines the Clearbit config."
 msgstr ""
 
-#: db/seeds/settings.rb:5334
+#: db/seeds/settings.rb:5335
 msgid "Defines the Exchange OAuth config."
 msgstr ""
 
-#: db/seeds/settings.rb:5321
+#: db/seeds/settings.rb:5322
 msgid "Defines the Exchange config."
 msgstr ""
 
-#: db/seeds/settings.rb:402
+#: db/seeds/settings.rb:403
 msgid "Defines the HTTP protocol of your instance."
 msgstr ""
 
-#: db/seeds/settings.rb:6207
+#: db/seeds/settings.rb:6208
 msgid "Defines the PGP config."
 msgstr ""
 
-#: db/seeds/settings.rb:5723
+#: db/seeds/settings.rb:5724
 msgid "Defines the Placetel config."
 msgstr ""
 
-#: db/seeds/settings.rb:6137
+#: db/seeds/settings.rb:6138
 msgid "Defines the S/MIME config."
 msgstr ""
 
-#: db/seeds/settings.rb:5837
+#: db/seeds/settings.rb:5838
 msgid "Defines the agent limit."
 msgstr ""
 
-#: db/seeds/settings.rb:489
+#: db/seeds/settings.rb:490
 msgid "Defines the backend for geo IP lookups. Also shows location of an IP address if it is traceable."
 msgstr ""
 
-#: db/seeds/settings.rb:545
+#: db/seeds/settings.rb:546
 msgid "Defines the backend for geo calendar lookups. Used for initial calendar succession."
 msgstr ""
 
-#: db/seeds/settings.rb:517
+#: db/seeds/settings.rb:518
 msgid "Defines the backend for geo location lookups to store geo locations for addresses."
 msgstr ""
 
-#: db/seeds/settings.rb:461
+#: db/seeds/settings.rb:462
 msgid "Defines the backend for user and organization image lookups."
 msgstr ""
 
@@ -5981,27 +5985,27 @@ msgstr ""
 msgid "Defines the backend service for ticket article language detection."
 msgstr ""
 
-#: db/seeds/settings.rb:7041
+#: db/seeds/settings.rb:7042
 msgid "Defines the chunking strategy for the knowledge base vector database."
 msgstr ""
 
-#: db/seeds/settings.rb:3013
+#: db/seeds/settings.rb:3014
 msgid "Defines the configuration how many articles can be created in a minute range globally."
 msgstr ""
 
-#: db/seeds/settings.rb:2994
+#: db/seeds/settings.rb:2995
 msgid "Defines the configuration how many articles can be created in a minute range per ticket."
 msgstr ""
 
-#: db/seeds/settings.rb:4379
+#: db/seeds/settings.rb:4380
 msgid "Defines the custom unit to be shown next to the time accounting input field."
 msgstr ""
 
-#: db/seeds/settings.rb:4460
+#: db/seeds/settings.rb:4461
 msgid "Defines the default calendar tickets subscription settings."
 msgstr ""
 
-#: db/seeds/settings.rb:3796
+#: db/seeds/settings.rb:3797
 msgid "Defines the default screen."
 msgstr ""
 
@@ -6009,43 +6013,43 @@ msgstr ""
 msgid "Defines the default system language."
 msgstr ""
 
-#: db/seeds/settings.rb:225
+#: db/seeds/settings.rb:226
 msgid "Defines the default system timezone."
 msgstr ""
 
-#: db/seeds/settings.rb:4415
+#: db/seeds/settings.rb:4416
 msgid "Defines the default time accounting type."
 msgstr ""
 
-#: db/seeds/settings.rb:724
+#: db/seeds/settings.rb:725
 msgid "Defines the default visibility for new notes."
 msgstr ""
 
-#: db/seeds/settings.rb:5682
+#: db/seeds/settings.rb:5683
 msgid "Defines the duration of customer activity (in seconds) on a call until the user profile dialog is shown."
 msgstr ""
 
-#: db/seeds/settings.rb:6892
+#: db/seeds/settings.rb:6893
 msgid "Defines the fixed instructions that guide the AI Writing Assistant on e.g. how to format its output."
 msgstr ""
 
-#: db/seeds/settings.rb:334
+#: db/seeds/settings.rb:335
 msgid "Defines the fully qualified domain name of the system. This setting is used as a variable, #{setting.fqdn} which is found in all forms of messaging used by the application, to build links to the tickets within your system."
 msgstr ""
 
-#: db/seeds/settings.rb:5109
+#: db/seeds/settings.rb:5110
 msgid "Defines the group of created tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:3192
+#: db/seeds/settings.rb:3193
 msgid "Defines the group of tickets created via web form."
 msgstr ""
 
-#: db/seeds/settings.rb:5401
+#: db/seeds/settings.rb:5402
 msgid "Defines the i-doit config."
 msgstr ""
 
-#: db/seeds/settings.rb:4278
+#: db/seeds/settings.rb:4279
 msgid "Defines the log levels for various logging actions of the Sequencer."
 msgstr ""
 
@@ -6053,15 +6057,15 @@ msgstr ""
 msgid "Defines the logo of the application, shown in the web interface."
 msgstr ""
 
-#: db/seeds/settings.rb:3454
+#: db/seeds/settings.rb:3455
 msgid "Defines the maximum accepted email size in MB."
 msgstr ""
 
-#: db/seeds/settings.rb:1082
+#: db/seeds/settings.rb:1083
 msgid "Defines the maximum number of allowed open tabs before auto cleanup removes surplus tabs when creating new tabs."
 msgstr ""
 
-#: db/seeds/settings.rb:6934
+#: db/seeds/settings.rb:6935
 msgid "Defines the minimum relevance score (in percent) a knowledge base answer must reach to be suggested in the ticket sidebar."
 msgstr ""
 
@@ -6069,19 +6073,19 @@ msgstr ""
 msgid "Defines the name of the application, shown in the web interface, tabs, and title bar of the web browser."
 msgstr ""
 
-#: db/seeds/settings.rb:2907
+#: db/seeds/settings.rb:2908
 msgid "Defines the permission level used for lookups."
 msgstr ""
 
-#: db/seeds/settings.rb:380
+#: db/seeds/settings.rb:381
 msgid "Defines the port of the WebSocket server."
 msgstr ""
 
-#: db/seeds/settings.rb:7107
+#: db/seeds/settings.rb:7108
 msgid "Defines the private key used to sign web push notifications."
 msgstr ""
 
-#: db/seeds/settings.rb:7120
+#: db/seeds/settings.rb:7121
 msgid "Defines the public key browsers use to subscribe to web push notifications."
 msgstr ""
 
@@ -6089,116 +6093,116 @@ msgstr ""
 msgid "Defines the random application secret."
 msgstr ""
 
-#: db/seeds/settings.rb:4890
+#: db/seeds/settings.rb:4891
 msgid "Defines the sender email address of Icinga emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4988
+#: db/seeds/settings.rb:4989
 msgid "Defines the sender email address of Nagios emails."
 msgstr ""
 
-#: db/seeds/settings.rb:5086
+#: db/seeds/settings.rb:5087
 msgid "Defines the sender email address of the service emails."
 msgstr ""
 
-#: db/seeds/settings.rb:3614
+#: db/seeds/settings.rb:3615
 msgid "Defines the sender of email notifications."
 msgstr ""
 
-#: db/seeds/settings.rb:3432
+#: db/seeds/settings.rb:3433
 msgid "Defines the separator between the agent's real name and the given group email address."
 msgstr ""
 
-#: db/seeds/settings.rb:1203
+#: db/seeds/settings.rb:1204
 msgid "Defines the session timeout for inactivity of users. Based on the assigned permissions the highest timeout value will be used, otherwise the default."
 msgstr ""
 
-#: db/seeds/settings.rb:5586
+#: db/seeds/settings.rb:5587
 msgid "Defines the sipgate.io config."
 msgstr ""
 
-#: db/seeds/settings.rb:4939
+#: db/seeds/settings.rb:4940
 msgid "Defines the state of auto-closed tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:309
+#: db/seeds/settings.rb:310
 msgid "Defines the system identifier. Every ticket number contains this ID. This ensures that only tickets which belong to your system will be processed as follow-ups (useful when communicating between two instances of Zammad)."
 msgstr ""
 
-#: db/seeds/settings.rb:3129
+#: db/seeds/settings.rb:3130
 msgid "Defines the tab behaviour after a ticket action."
 msgstr ""
 
-#: db/seeds/settings.rb:2924
+#: db/seeds/settings.rb:2925
 msgid "Defines the ticket states used for lookups."
 msgstr ""
 
-#: db/seeds/settings.rb:6008
+#: db/seeds/settings.rb:6009
 msgid "Defines the timeframe during which a self-created note can be deleted."
 msgstr ""
 
-#: db/seeds/settings.rb:5737
+#: db/seeds/settings.rb:5738
 msgid "Defines the token for Placetel."
 msgstr ""
 
-#: db/seeds/settings.rb:5524
+#: db/seeds/settings.rb:5525
 msgid "Defines the transaction backend to detect customer signatures in emails."
 msgstr ""
 
-#: db/seeds/settings.rb:5498
+#: db/seeds/settings.rb:5499
 msgid "Defines the transaction backend to execute triggers."
 msgstr ""
 
-#: db/seeds/settings.rb:5511
+#: db/seeds/settings.rb:5512
 msgid "Defines the transaction backend to send agent notifications."
 msgstr ""
 
-#: db/seeds/settings.rb:5810
+#: db/seeds/settings.rb:5811
 msgid "Defines the transaction backend which detects caller IDs in objects and stores them for CTI lookups."
 msgstr ""
 
-#: db/seeds/settings.rb:5823
+#: db/seeds/settings.rb:5824
 msgid "Defines the transaction backend which executes time based triggers."
 msgstr ""
 
-#: db/seeds/settings.rb:5797
+#: db/seeds/settings.rb:5798
 msgid "Defines the transaction backend which will enrich customer and organization information from Clearbit (http://www.clearbit.com)."
 msgstr ""
 
 #: app/assets/javascripts/app/views/time_accounting/settings.jst.eco:14
-#: db/seeds/settings.rb:4361
+#: db/seeds/settings.rb:4362
 msgid "Defines the unit to be shown next to the time accounting input field."
 msgstr ""
 
-#: db/seeds/settings.rb:2856
+#: db/seeds/settings.rb:2857
 msgid "Defines the warning message that is shown when a matching ticket is present."
 msgstr ""
 
-#: db/seeds/settings.rb:2839
+#: db/seeds/settings.rb:2840
 msgid "Defines the warning title that is shown when a matching ticket is present."
 msgstr ""
 
-#: db/seeds/settings.rb:5508
+#: db/seeds/settings.rb:5509
 msgid "Defines transaction backend."
 msgstr ""
 
-#: db/seeds/settings.rb:2890
+#: db/seeds/settings.rb:2891
 msgid "Defines whether the matching tickets are shown in case of already existing tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:7029
+#: db/seeds/settings.rb:7030
 msgid "Defines which knowledge base categories are excluded from the vector database. Sub-categories of an excluded category are excluded as well. Note that the vector database has to be rebuilt after removing a category from this list, so that its answers get indexed."
 msgstr ""
 
-#: db/seeds/settings.rb:3327
+#: db/seeds/settings.rb:3328
 msgid "Defines which parameters are allowed to be submitted via the form API."
 msgstr ""
 
-#: db/seeds/settings.rb:6798
+#: db/seeds/settings.rb:6799
 msgid "Defines which roles are allowed to access the desktop BETA UI switch."
 msgstr ""
 
-#: db/seeds/settings.rb:2822
+#: db/seeds/settings.rb:2823
 msgid "Defines which ticket attributes are checked before creating a ticket."
 msgstr ""
 
@@ -6206,15 +6210,15 @@ msgstr ""
 msgid "Defines which tickets can use the ticket summary sidebar."
 msgstr ""
 
-#: db/seeds/settings.rb:6278
+#: db/seeds/settings.rb:6279
 msgid "Defines which translation provider is active."
 msgstr ""
 
-#: db/seeds/settings.rb:6351
+#: db/seeds/settings.rb:6352
 msgid "Defines which user roles automatic article translation applies to."
 msgstr ""
 
-#: db/seeds/settings.rb:2873
+#: db/seeds/settings.rb:2874
 msgid "Defines which user roles will receive a warning in case of matching tickets."
 msgstr ""
 
@@ -6309,7 +6313,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerEdit/KnowledgeBaseAnswerEditContent.vue:226
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerCard.vue:88
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:112
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:122
 msgid "Delete answer"
 msgstr ""
 
@@ -6434,7 +6438,7 @@ msgstr ""
 msgid "Deletion failed."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:51
+#: app/assets/javascripts/app/controllers/audit_log.coffee:52
 msgid "Deletions only"
 msgstr ""
 
@@ -6498,15 +6502,15 @@ msgstr ""
 msgid "Desktop"
 msgstr ""
 
-#: db/seeds/settings.rb:6771
+#: db/seeds/settings.rb:6772
 msgid "Desktop BETA UI Switch"
 msgstr ""
 
-#: db/seeds/settings.rb:6783
+#: db/seeds/settings.rb:6784
 msgid "Desktop BETA UI Switch Admin Menu"
 msgstr ""
 
-#: db/seeds/settings.rb:6795
+#: db/seeds/settings.rb:6796
 msgid "Desktop BETA UI Switch Roles"
 msgstr ""
 
@@ -6539,7 +6543,7 @@ msgid "Destination group > Sending email address"
 msgstr ""
 
 #: app/assets/javascripts/app/views/settings/ticket_duplicate_detection.jst.eco:7
-#: db/seeds/settings.rb:2793
+#: db/seeds/settings.rb:2794
 msgid "Detect Duplicate Ticket Creation"
 msgstr ""
 
@@ -6609,7 +6613,7 @@ msgstr ""
 msgid "Did you verify that the user has access to the mailbox? Or consider removing this channel and switch to using a different mailbox type. %l"
 msgstr ""
 
-#: db/seeds/settings.rb:2298
+#: db/seeds/settings.rb:2299
 msgid "Digit required"
 msgstr ""
 
@@ -6726,7 +6730,7 @@ msgid "Display Zammad with the new BETA user interface"
 msgstr ""
 
 #: app/assets/javascripts/app/models/email_address.coffee:32
-#: db/seeds/settings.rb:2006
+#: db/seeds/settings.rb:2007
 msgid "Display name"
 msgstr ""
 
@@ -6750,7 +6754,7 @@ msgstr ""
 msgid "Do not sign email"
 msgstr ""
 
-#: db/seeds/settings.rb:6575
+#: db/seeds/settings.rb:6576
 msgid "Do not update any tickets."
 msgstr ""
 
@@ -6834,7 +6838,7 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:273
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:243
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
@@ -7067,7 +7071,7 @@ msgid "Edit Video Server"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerCard.vue:79
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:103
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:113
 msgid "Edit answer"
 msgstr ""
 
@@ -7144,47 +7148,47 @@ msgstr ""
 msgid "Editor"
 msgstr ""
 
-#: db/seeds/settings.rb:3926
+#: db/seeds/settings.rb:3927
 msgid "Elasticsearch Asciifolding Configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:3866
+#: db/seeds/settings.rb:3867
 msgid "Elasticsearch Attachment Extensions"
 msgstr ""
 
-#: db/seeds/settings.rb:3878
+#: db/seeds/settings.rb:3879
 msgid "Elasticsearch Attachment Size"
 msgstr ""
 
-#: db/seeds/settings.rb:3842
+#: db/seeds/settings.rb:3843
 msgid "Elasticsearch Endpoint Index"
 msgstr ""
 
-#: db/seeds/settings.rb:3830
+#: db/seeds/settings.rb:3831
 msgid "Elasticsearch Endpoint Password"
 msgstr ""
 
-#: db/seeds/settings.rb:3806
+#: db/seeds/settings.rb:3807
 msgid "Elasticsearch Endpoint URL"
 msgstr ""
 
-#: db/seeds/settings.rb:3818
+#: db/seeds/settings.rb:3819
 msgid "Elasticsearch Endpoint User"
 msgstr ""
 
-#: db/seeds/settings.rb:3914
+#: db/seeds/settings.rb:3915
 msgid "Elasticsearch Model Configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:3902
+#: db/seeds/settings.rb:3903
 msgid "Elasticsearch Pipeline Name"
 msgstr ""
 
-#: db/seeds/settings.rb:3854
+#: db/seeds/settings.rb:3855
 msgid "Elasticsearch SSL verification"
 msgstr ""
 
-#: db/seeds/settings.rb:3890
+#: db/seeds/settings.rb:3891
 msgid "Elasticsearch Total Payload Size"
 msgstr ""
 
@@ -7236,15 +7240,15 @@ msgstr ""
 msgid "Email (out)"
 msgstr ""
 
-#: db/seeds/settings.rb:803
+#: db/seeds/settings.rb:804
 msgid "Email - full quote"
 msgstr ""
 
-#: db/seeds/settings.rb:830
+#: db/seeds/settings.rb:831
 msgid "Email - quote header"
 msgstr ""
 
-#: db/seeds/settings.rb:776
+#: db/seeds/settings.rb:777
 msgid "Email - subject field"
 msgstr ""
 
@@ -7294,7 +7298,7 @@ msgstr ""
 msgid "Email address"
 msgstr ""
 
-#: app/models/user.rb:746
+#: app/models/user.rb:744
 msgid "Email address '%{email}' is already used for another user."
 msgstr ""
 
@@ -7408,12 +7412,12 @@ msgstr ""
 msgid "Enable AI provider"
 msgstr ""
 
-#: db/seeds/settings.rb:3744
+#: db/seeds/settings.rb:3745
 msgid "Enable Chat"
 msgstr ""
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:27
-#: db/seeds/settings.rb:3699
+#: db/seeds/settings.rb:3700
 msgid "Enable REST API access using the username/email address and password for the authentication user."
 msgstr ""
 
@@ -7421,15 +7425,15 @@ msgstr ""
 msgid "Enable REST API using tokens (not username/email address and password). All users need to create their own access tokens in the user profile."
 msgstr ""
 
-#: db/seeds/settings.rb:3674
+#: db/seeds/settings.rb:3675
 msgid "Enable REST API using tokens (not username/email address and password). Each user needs to create its own access tokens in user profile."
 msgstr ""
 
-#: db/seeds/settings.rb:6510
+#: db/seeds/settings.rb:6511
 msgid "Enable Recovery Codes"
 msgstr ""
 
-#: db/seeds/settings.rb:3074
+#: db/seeds/settings.rb:3075
 msgid "Enable Ticket creation"
 msgstr ""
 
@@ -7437,7 +7441,7 @@ msgstr ""
 msgid "Enable activity type selection. This would allow agents to select one of the types below when adding accounted time."
 msgstr ""
 
-#: db/seeds/settings.rb:2694
+#: db/seeds/settings.rb:2695
 msgid "Enable auto assignment for following matching tickets."
 msgstr ""
 
@@ -7445,7 +7449,7 @@ msgstr ""
 msgid "Enable automatic assignment the first time an agent opens a ticket."
 msgstr ""
 
-#: db/seeds/settings.rb:6593
+#: db/seeds/settings.rb:6594
 msgid "Enable checklists."
 msgstr ""
 
@@ -7457,11 +7461,11 @@ msgstr ""
 msgid "Enable honeypot protection (an invisible field that traps automated submissions)."
 msgstr ""
 
-#: db/seeds/settings.rb:833
+#: db/seeds/settings.rb:834
 msgid "Enable if you want a timestamped reply header to be automatically inserted in front of quoted messages."
 msgstr ""
 
-#: db/seeds/settings.rb:806
+#: db/seeds/settings.rb:807
 msgid "Enable if you want to quote the full email in your answer. The quoted email will be put at the end of your answer. If you just want to quote a certain phrase, just mark the text and press reply (this feature is always available)."
 msgstr ""
 
@@ -7469,23 +7473,23 @@ msgstr ""
 msgid "Enable it in the chat channel settings."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:58
+#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:59
 msgid "Enable keyboard shortcuts"
 msgstr ""
 
-#: db/seeds/settings.rb:6906
+#: db/seeds/settings.rb:6907
 msgid "Enable or disable AI generation of knowledge base answers from ticket content."
 msgstr ""
 
-#: db/seeds/settings.rb:6760
+#: db/seeds/settings.rb:6761
 msgid "Enable or disable self-shutdown of Zammad processes after significant configuration changes. This should only be used if the controlling process manager like systemd or docker supports an automatic restart policy."
 msgstr ""
 
-#: db/seeds/settings.rb:6337
+#: db/seeds/settings.rb:6338
 msgid "Enable or disable the automatic translation of ticket articles when an agent opens a ticket."
 msgstr ""
 
-#: db/seeds/settings.rb:6920
+#: db/seeds/settings.rb:6921
 msgid "Enable or disable the display of AI suggested knowledge base answers in the ticket sidebar."
 msgstr ""
 
@@ -7497,32 +7501,32 @@ msgstr ""
 msgid "Enable or disable the maintenance mode of Zammad. If enabled, all non-administrators get logged out and only administrators can start a new session."
 msgstr ""
 
-#: db/seeds/settings.rb:6827
+#: db/seeds/settings.rb:6828
 msgid "Enable or disable the ticket summary."
 msgstr ""
 
-#: db/seeds/settings.rb:6323
+#: db/seeds/settings.rb:6324
 msgid "Enable or disable the translation of ticket articles."
 msgstr ""
 
-#: db/seeds/settings.rb:7002
+#: db/seeds/settings.rb:7003
 msgid "Enable or disable the vector database, which is used for storing and retrieving vectorized data. Elasticsearch is used as the vector database backend."
 msgstr ""
 
-#: db/seeds/settings.rb:6878
+#: db/seeds/settings.rb:6879
 msgid "Enable or disable the writing assistant text tools."
 msgstr ""
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:45
-#: db/seeds/settings.rb:6962
+#: db/seeds/settings.rb:6963
 msgid "Enable the MCP server, so that AI clients can use Zammad with personal access tokens."
 msgstr ""
 
-#: db/seeds/settings.rb:6634
+#: db/seeds/settings.rb:6635
 msgid "Enable the activity stream on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6718
+#: db/seeds/settings.rb:6719
 msgid "Enable the assigned tickets widget on the dashboard."
 msgstr ""
 
@@ -7530,43 +7534,43 @@ msgstr ""
 msgid "Enable the banner for the BETA switch"
 msgstr ""
 
-#: db/seeds/settings.rb:6704
+#: db/seeds/settings.rb:6705
 msgid "Enable the channel distribution widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6620
+#: db/seeds/settings.rb:6621
 msgid "Enable the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6662
+#: db/seeds/settings.rb:6663
 msgid "Enable the first steps tab on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6690
+#: db/seeds/settings.rb:6691
 msgid "Enable the mood widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6746
+#: db/seeds/settings.rb:6747
 msgid "Enable the reopening rate widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6732
+#: db/seeds/settings.rb:6733
 msgid "Enable the tickets in process widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6676
+#: db/seeds/settings.rb:6677
 msgid "Enable the waiting time widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:2668
+#: db/seeds/settings.rb:2669
 msgid "Enable ticket auto assignment."
 msgstr ""
 
-#: db/seeds/settings.rb:6860
+#: db/seeds/settings.rb:6861
 msgid "Enable ticket summary for following matching tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:4316
+#: db/seeds/settings.rb:4317
 msgid "Enable time accounting."
 msgstr ""
 
@@ -7574,7 +7578,7 @@ msgstr ""
 msgid "Enable/disable inline translations"
 msgstr ""
 
-#: db/seeds/settings.rb:3747
+#: db/seeds/settings.rb:3748
 msgid "Enable/disable online chat."
 msgstr ""
 
@@ -7582,16 +7586,16 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: db/seeds/settings.rb:888
+#: db/seeds/settings.rb:889
 msgid "Enables a sidebar to show an overview of all attachments."
 msgstr ""
 
 #: app/assets/javascripts/app/views/settings/ticket_duplicate_detection.jst.eco:12
-#: db/seeds/settings.rb:2796
+#: db/seeds/settings.rb:2797
 msgid "Enables a warning to users during ticket creation if there is an existing ticket with the same attributes."
 msgstr ""
 
-#: db/seeds/settings.rb:6365
+#: db/seeds/settings.rb:6366
 msgid "Enables button for user authentication via %s. The button will redirect to /auth/sso on user interaction. Configure trusted proxy IP addresses or CIDR ranges from which authentication headers (%s, %s, %s) are accepted. Leave empty to accept from any IP (not recommended for production)."
 msgstr ""
 
@@ -7599,63 +7603,63 @@ msgstr ""
 msgid "Enables console logging."
 msgstr ""
 
-#: db/seeds/settings.rb:1041
+#: db/seeds/settings.rb:1042
 msgid "Enables display of ticket priority icons in UI."
 msgstr ""
 
-#: db/seeds/settings.rb:861
+#: db/seeds/settings.rb:862
 msgid "Enables preview of attachments."
 msgstr ""
 
-#: db/seeds/settings.rb:1376
+#: db/seeds/settings.rb:1377
 msgid "Enables sending of an email notification to a user when they link their account with a third-party application."
 msgstr ""
 
-#: db/seeds/settings.rb:1350
+#: db/seeds/settings.rb:1351
 msgid "Enables the automatic linking of an existing account on initial login via a third party application. If this is disabled, an existing user must first log into Zammad and then link his \"Third Party\" account to his Zammad account via Profile -> Linked Accounts. The email address sent by the identity provider is trusted as is, so only enable this if all configured identity providers verify email addresses."
 msgstr ""
 
-#: db/seeds/settings.rb:1284
+#: db/seeds/settings.rb:1285
 msgid "Enables user authentication via %s."
 msgstr ""
 
-#: db/seeds/settings.rb:1428
+#: db/seeds/settings.rb:1429
 msgid "Enables user authentication via %s. Register your app first at [%s](%s)."
 msgstr ""
 
-#: db/seeds/settings.rb:1717
+#: db/seeds/settings.rb:1718
 msgid "Enables user authentication via GitHub."
 msgstr ""
 
-#: db/seeds/settings.rb:1782
+#: db/seeds/settings.rb:1783
 msgid "Enables user authentication via GitLab."
 msgstr ""
 
-#: db/seeds/settings.rb:1587
+#: db/seeds/settings.rb:1588
 msgid "Enables user authentication via Google."
 msgstr ""
 
-#: db/seeds/settings.rb:1652
+#: db/seeds/settings.rb:1653
 msgid "Enables user authentication via LinkedIn."
 msgstr ""
 
-#: db/seeds/settings.rb:1854
+#: db/seeds/settings.rb:1855
 msgid "Enables user authentication via Microsoft 365."
 msgstr ""
 
-#: db/seeds/settings.rb:2160
+#: db/seeds/settings.rb:2161
 msgid "Enables user authentication via OpenID Connect."
 msgstr ""
 
-#: db/seeds/settings.rb:2002
+#: db/seeds/settings.rb:2003
 msgid "Enables user authentication via SAML."
 msgstr ""
 
-#: db/seeds/settings.rb:1938
+#: db/seeds/settings.rb:1939
 msgid "Enables user authentication via Weibo."
 msgstr ""
 
-#: db/seeds/settings.rb:1149
+#: db/seeds/settings.rb:1150
 msgid "Enables users to create their own account via web interface. This setting is only effective if the password login is enabled."
 msgstr ""
 
@@ -7731,11 +7735,11 @@ msgstr ""
 msgid "Endpoint Settings"
 msgstr ""
 
-#: db/seeds/settings.rb:6537
+#: db/seeds/settings.rb:6538
 msgid "Enforce the setup of the two-factor authentication"
 msgstr ""
 
-#: db/seeds/settings.rb:6544
+#: db/seeds/settings.rb:6545
 msgid "Enforced for user roles"
 msgstr ""
 
@@ -8014,7 +8018,7 @@ msgstr ""
 msgid "Example Payload"
 msgstr ""
 
-#: db/seeds/community_user_resources.rb:50
+#: db/seeds/community_user_resources.rb:57
 msgid "Example tag"
 msgstr ""
 
@@ -8040,15 +8044,15 @@ msgstr ""
 msgid "Exchange"
 msgstr ""
 
-#: db/seeds/settings.rb:5331
+#: db/seeds/settings.rb:5332
 msgid "Exchange OAuth"
 msgstr ""
 
-#: db/seeds/settings.rb:5318
+#: db/seeds/settings.rb:5319
 msgid "Exchange config"
 msgstr ""
 
-#: db/seeds/settings.rb:5344
+#: db/seeds/settings.rb:5345
 msgid "Exchange integration"
 msgstr ""
 
@@ -8101,7 +8105,7 @@ msgstr ""
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar.vue:194
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarFooterMenu.vue:86
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerSidebar.vue:96
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar.vue:72
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar.vue:82
 msgid "Expand sidebar"
 msgstr ""
 
@@ -8173,7 +8177,7 @@ msgstr ""
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:38
 #: app/frontend/shared/entities/ticket-article/action/plugins/facebook.ts:47
 #: db/seeds/permissions.rb:167
-#: db/seeds/settings.rb:1510
+#: db/seeds/settings.rb:1511
 msgid "Facebook"
 msgstr ""
 
@@ -8185,7 +8189,7 @@ msgstr ""
 msgid "Facebook Account"
 msgstr ""
 
-#: db/seeds/settings.rb:1519
+#: db/seeds/settings.rb:1520
 msgid "Facebook App Credentials"
 msgstr ""
 
@@ -8193,7 +8197,7 @@ msgstr ""
 msgid "Facebook App Secret"
 msgstr ""
 
-#: db/seeds/settings.rb:1511
+#: db/seeds/settings.rb:1512
 msgid "Facebook Developer Site"
 msgstr ""
 
@@ -8315,7 +8319,7 @@ msgstr ""
 msgid "Feedback Form"
 msgstr ""
 
-#: db/seeds/settings.rb:2192
+#: db/seeds/settings.rb:2193
 msgid "Field that uniquely identifies the user. If unset, \"sub\" is used."
 msgstr ""
 
@@ -8340,7 +8344,7 @@ msgid "Filepath to Zammad directory"
 msgstr ""
 
 #: app/assets/javascripts/app/views/settings/storage_provider.jst.eco:5
-#: db/seeds/settings.rb:440
+#: db/seeds/settings.rb:441
 msgid "Filesystem"
 msgstr ""
 
@@ -8451,7 +8455,7 @@ msgstr ""
 msgid "First response time"
 msgstr ""
 
-#: db/seeds/settings.rb:284
+#: db/seeds/settings.rb:285
 msgid "Firstname Lastname"
 msgstr ""
 
@@ -8459,7 +8463,7 @@ msgstr ""
 msgid "Fit to screen"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:252
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:289
 msgid "Fit to width"
 msgstr ""
 
@@ -8600,7 +8604,7 @@ msgstr ""
 msgid "Form"
 msgstr ""
 
-#: db/seeds/settings.rb:3324
+#: db/seeds/settings.rb:3325
 msgid "Form Allowed Parameters"
 msgstr ""
 
@@ -8613,27 +8617,27 @@ msgid "Format"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:607
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:308
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:420
 msgid "Format as //strikethrough//"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:656
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:348
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:460
 msgid "Format as H1 heading"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:662
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:353
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:465
 msgid "Format as H2 heading"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:668
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:358
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:470
 msgid "Format as H3 heading"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:589
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:293
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:405
 msgid "Format as _underlined_"
 msgstr ""
 
@@ -8650,7 +8654,7 @@ msgid "Format as italic"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:650
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:343
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:455
 msgid "Format as ordered list"
 msgstr ""
 
@@ -8672,17 +8676,17 @@ msgid "Format as underlined"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:644
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:338
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:450
 msgid "Format as unordered list"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:595
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:298
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:410
 msgid "Format as |bold|"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:601
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:303
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:415
 msgid "Format as ||italic||"
 msgstr ""
 
@@ -8745,7 +8749,7 @@ msgstr ""
 msgid "From"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/system.coffee:16
+#: app/assets/javascripts/app/controllers/_manage/system.coffee:17
 msgid "Frontend"
 msgstr ""
 
@@ -8763,7 +8767,7 @@ msgstr ""
 msgid "Full name"
 msgstr ""
 
-#: db/seeds/settings.rb:331
+#: db/seeds/settings.rb:332
 msgid "Fully Qualified Domain Name"
 msgstr ""
 
@@ -8775,7 +8779,7 @@ msgstr ""
 msgid "GID"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:91
+#: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:92
 msgid "Game over! Press the up or down arrow key to try again."
 msgstr ""
 
@@ -8837,15 +8841,15 @@ msgstr ""
 msgid "Generic API to integrate VoIP service provider with real-time push."
 msgstr ""
 
-#: db/seeds/settings.rb:542
+#: db/seeds/settings.rb:543
 msgid "Geo Calendar Service"
 msgstr ""
 
-#: db/seeds/settings.rb:486
+#: db/seeds/settings.rb:487
 msgid "Geo IP Service"
 msgstr ""
 
-#: db/seeds/settings.rb:514
+#: db/seeds/settings.rb:515
 msgid "Geo Location Service"
 msgstr ""
 
@@ -8867,7 +8871,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/authenticator_app.coffee:6
 #: app/frontend/shared/entities/two-factor/plugins/authenticator-app.ts:10
-#: db/seeds/settings.rb:6502
+#: db/seeds/settings.rb:6503
 msgid "Get the security code from the authenticator app on your device."
 msgstr ""
 
@@ -8885,23 +8889,23 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarExternalIssueTracker/useTicketExternalIssueTracker.ts:45
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/plugins/github.ts:11
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:59
-#: db/seeds/settings.rb:1706
+#: db/seeds/settings.rb:1707
 msgid "GitHub"
 msgstr ""
 
-#: db/seeds/settings.rb:1714
+#: db/seeds/settings.rb:1715
 msgid "GitHub App Credentials"
 msgstr ""
 
-#: db/seeds/settings.rb:1707
+#: db/seeds/settings.rb:1708
 msgid "GitHub OAuth Applications"
 msgstr ""
 
-#: db/seeds/settings.rb:5480
+#: db/seeds/settings.rb:5481
 msgid "GitHub config"
 msgstr ""
 
-#: db/seeds/settings.rb:5453
+#: db/seeds/settings.rb:5454
 msgid "GitHub integration"
 msgstr ""
 
@@ -8918,23 +8922,23 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarExternalIssueTracker/useTicketExternalIssueTracker.ts:46
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/plugins/gitlab.ts:11
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:66
-#: db/seeds/settings.rb:1771
+#: db/seeds/settings.rb:1772
 msgid "GitLab"
 msgstr ""
 
-#: db/seeds/settings.rb:1779
+#: db/seeds/settings.rb:1780
 msgid "GitLab App Credentials"
 msgstr ""
 
-#: db/seeds/settings.rb:1772
+#: db/seeds/settings.rb:1773
 msgid "GitLab Applications"
 msgstr ""
 
-#: db/seeds/settings.rb:5438
+#: db/seeds/settings.rb:5439
 msgid "GitLab config"
 msgstr ""
 
-#: db/seeds/settings.rb:5411
+#: db/seeds/settings.rb:5412
 msgid "GitLab integration"
 msgstr ""
 
@@ -9014,15 +9018,15 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:96
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:80
-#: db/seeds/settings.rb:1576
+#: db/seeds/settings.rb:1577
 msgid "Google"
 msgstr ""
 
-#: db/seeds/settings.rb:1577
+#: db/seeds/settings.rb:1578
 msgid "Google API Console Site"
 msgstr ""
 
-#: db/seeds/settings.rb:1584
+#: db/seeds/settings.rb:1585
 msgid "Google App Credentials"
 msgstr ""
 
@@ -9088,7 +9092,7 @@ msgstr ""
 #: app/views/messaging/ticket_create/zh-tw.md.erb:3
 #: app/views/messaging/ticket_info/zh-tw.md.erb:3
 #: db/seeds/object_manager_attributes.rb:168
-#: db/seeds/settings.rb:3101
+#: db/seeds/settings.rb:3102
 #: lib/excel_sheet/ticket.rb:27
 msgid "Group"
 msgstr ""
@@ -9136,11 +9140,11 @@ msgid "Group permissions"
 msgstr ""
 
 #: app/assets/javascripts/app/views/channel/form.jst.eco:18
-#: db/seeds/settings.rb:3101
+#: db/seeds/settings.rb:3102
 msgid "Group selection for Ticket creation"
 msgstr ""
 
-#: db/seeds/settings.rb:3189
+#: db/seeds/settings.rb:3190
 msgid "Group selection for ticket creation"
 msgstr ""
 
@@ -9180,11 +9184,11 @@ msgstr ""
 msgid "HMAC signature token"
 msgstr ""
 
-#: db/seeds/settings.rb:5848
+#: db/seeds/settings.rb:5849
 msgid "HTML Email CSS Font"
 msgstr ""
 
-#: db/seeds/settings.rb:5860
+#: db/seeds/settings.rb:5861
 msgid "HTML Sanitizer Processing Timeout"
 msgstr ""
 
@@ -9212,7 +9216,7 @@ msgstr ""
 msgid "HTTP Log"
 msgstr ""
 
-#: db/seeds/settings.rb:399
+#: db/seeds/settings.rb:400
 msgid "HTTP type"
 msgstr ""
 
@@ -9418,7 +9422,7 @@ msgstr ""
 msgid "High priority"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:101
+#: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:102
 msgid "High score: %s"
 msgstr ""
 
@@ -9458,11 +9462,11 @@ msgstr ""
 msgid "Highlighting is inactive."
 msgstr ""
 
-#: db/seeds/settings.rb:6024
+#: db/seeds/settings.rb:6025
 msgid "Highlights if the note a user is writing is public or private"
 msgstr ""
 
-#: db/seeds/settings.rb:6021
+#: db/seeds/settings.rb:6022
 msgid "Hint for adding an article to an existing ticket."
 msgstr ""
 
@@ -9493,7 +9497,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: db/seeds/settings.rb:3276
+#: db/seeds/settings.rb:3277
 msgid "Honeypot spam protection"
 msgstr ""
 
@@ -9531,8 +9535,8 @@ msgid "Hour(s)"
 msgstr ""
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:95
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
 msgid "Hours"
 msgstr ""
 
@@ -9573,19 +9577,19 @@ msgstr ""
 msgid "ID:"
 msgstr ""
 
-#: db/seeds/settings.rb:2013
+#: db/seeds/settings.rb:2014
 msgid "IDP SSO target URL"
 msgstr ""
 
-#: db/seeds/settings.rb:2021
+#: db/seeds/settings.rb:2022
 msgid "IDP Single Logout target URL"
 msgstr ""
 
-#: db/seeds/settings.rb:2029
+#: db/seeds/settings.rb:2030
 msgid "IDP certificate"
 msgstr ""
 
-#: db/seeds/settings.rb:2037
+#: db/seeds/settings.rb:2038
 msgid "IDP certificate fingerprint"
 msgstr ""
 
@@ -9601,7 +9605,7 @@ msgstr ""
 msgid "Icinga"
 msgstr ""
 
-#: db/seeds/settings.rb:4861
+#: db/seeds/settings.rb:4862
 msgid "Icinga integration"
 msgstr ""
 
@@ -9622,7 +9626,7 @@ msgstr ""
 msgid "Icons cannot be carried over between icon sets. Switching the set will therefore reset all category icons to the default icon of the new set, and your current selections will be lost. Do you want to continue?"
 msgstr ""
 
-#: db/seeds/settings.rb:2171
+#: db/seeds/settings.rb:2172
 #: lib/excel_sheet/ai/analytics/errors.rb:24
 #: lib/excel_sheet/ai/analytics/with_usage.rb:24
 msgid "Identifier"
@@ -9632,7 +9636,7 @@ msgstr ""
 msgid "Identifier of the chat topic."
 msgstr ""
 
-#: db/seeds/settings.rb:3774
+#: db/seeds/settings.rb:3775
 msgid "Idle timeout in seconds until agent is set offline automatically."
 msgstr ""
 
@@ -9655,11 +9659,11 @@ msgstr ""
 msgid "If the host and service have recovered, the ticket can be closed automatically."
 msgstr ""
 
-#: db/seeds/settings.rb:3561
+#: db/seeds/settings.rb:3562
 msgid "If the sender is an agent, set the first user in the recipient list as the customer."
 msgstr ""
 
-#: db/seeds/settings.rb:3637
+#: db/seeds/settings.rb:3638
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr ""
 
@@ -9711,7 +9715,7 @@ msgstr ""
 msgid "Ignore Escalation"
 msgstr ""
 
-#: db/seeds/settings.rb:3976
+#: db/seeds/settings.rb:3977
 msgid "Ignore Escalation/SLA Information"
 msgstr ""
 
@@ -9719,25 +9723,25 @@ msgstr ""
 msgid "Ignore Message"
 msgstr ""
 
-#: db/seeds/settings.rb:3979
+#: db/seeds/settings.rb:3980
 msgid "Ignore escalation/SLA information for import."
 msgstr ""
 
-#: db/seeds/settings.rb:2945
+#: db/seeds/settings.rb:2946
 msgid "Ignore system_id"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/richtext_additions/insert_image_button.coffee:4
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:317
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:358
 msgid "Image"
 msgstr ""
 
-#: db/seeds/settings.rb:458
+#: db/seeds/settings.rb:459
 msgid "Image Service"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonImageViewer/FloatingToolbar.vue:23
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:319
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:360
 msgid "Image actions"
 msgstr ""
 
@@ -9795,51 +9799,51 @@ msgstr ""
 msgid "Import API key could not be extracted from URL."
 msgstr ""
 
-#: db/seeds/settings.rb:4175
+#: db/seeds/settings.rb:4176
 msgid "Import API key for requesting the Freshdesk API"
 msgstr ""
 
-#: db/seeds/settings.rb:4110
+#: db/seeds/settings.rb:4111
 msgid "Import API key for requesting the Zendesk API"
 msgstr ""
 
-#: db/seeds/settings.rb:3964
+#: db/seeds/settings.rb:3965
 msgid "Import Backend"
 msgstr ""
 
-#: db/seeds/settings.rb:4261
+#: db/seeds/settings.rb:4262
 msgid "Import Backends"
 msgstr ""
 
-#: db/seeds/settings.rb:4002
+#: db/seeds/settings.rb:4003
 msgid "Import Endpoint"
 msgstr ""
 
-#: db/seeds/settings.rb:4023
+#: db/seeds/settings.rb:4024
 msgid "Import Key"
 msgstr ""
 
-#: db/seeds/settings.rb:3939
+#: db/seeds/settings.rb:3940
 msgid "Import Mode"
 msgstr ""
 
-#: db/seeds/settings.rb:4067
+#: db/seeds/settings.rb:4068
 msgid "Import Password for HTTP basic authentication"
 msgstr ""
 
-#: db/seeds/settings.rb:4239
+#: db/seeds/settings.rb:4240
 msgid "Import Password for requesting the Kayako API"
 msgstr ""
 
-#: db/seeds/settings.rb:4045
+#: db/seeds/settings.rb:4046
 msgid "Import User for HTTP basic authentication"
 msgstr ""
 
-#: db/seeds/settings.rb:4218
+#: db/seeds/settings.rb:4219
 msgid "Import User for requesting the Kayako API"
 msgstr ""
 
-#: db/seeds/settings.rb:4132
+#: db/seeds/settings.rb:4133
 msgid "Import User for requesting the Zendesk API"
 msgstr ""
 
@@ -9993,7 +9997,7 @@ msgstr ""
 msgid "Incomplete ticket checklist"
 msgstr ""
 
-#: db/seeds/settings.rb:2563
+#: db/seeds/settings.rb:2564
 msgid "Increment (SystemID.Counter)"
 msgstr ""
 
@@ -10104,27 +10108,27 @@ msgstr ""
 msgid "Insert the widget code into the source code of every page the chat shall be visible on. It should be placed at the end of the page's source code before the §</body>§ closing tag."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:294
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:332
 msgid "Inserting image not possible due to source restrictions"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:638
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:333
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:445
 msgid "Inserts a horizontal rule"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:571
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:276
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:387
 msgid "Inserts a mention for a user"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:565
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:271
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:380
 msgid "Inserts knowledge base answer"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:559
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:266
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:373
 msgid "Inserts text module"
 msgstr ""
 
@@ -10202,7 +10206,7 @@ msgstr ""
 msgid "Internal error"
 msgstr ""
 
-#: db/seeds/settings.rb:7017
+#: db/seeds/settings.rb:7018
 msgid "Internal record of the embedding model and vector size the knowledge base index was last built with. Used to detect a stale index by comparison, without probing Elasticsearch."
 msgstr ""
 
@@ -10265,10 +10269,10 @@ msgstr ""
 msgid "Invalid GitLab issue link format"
 msgstr ""
 
-#: lib/external_credential/exchange.rb:43
-#: lib/external_credential/facebook.rb:42
-#: lib/external_credential/google.rb:39
-#: lib/external_credential/microsoft_base.rb:76
+#: lib/external_credential/exchange.rb:44
+#: lib/external_credential/facebook.rb:43
+#: lib/external_credential/google.rb:40
+#: lib/external_credential/microsoft_base.rb:79
 msgid "Invalid OAuth state parameter."
 msgstr ""
 
@@ -10280,15 +10284,15 @@ msgstr ""
 msgid "Invalid bot information from Telegram."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:83
+#: app/controllers/long_polling_controller.rb:91
 msgid "Invalid client_id in receive loop!"
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:51
+#: app/controllers/long_polling_controller.rb:52
 msgid "Invalid client_id received!"
 msgstr ""
 
-#: app/models/user.rb:685
+#: app/models/user.rb:683
 msgid "Invalid email '%{email}'"
 msgstr ""
 
@@ -10448,7 +10452,7 @@ msgstr ""
 msgid "Issue status"
 msgstr ""
 
-#: db/seeds/settings.rb:2179
+#: db/seeds/settings.rb:2180
 msgid "Issuer"
 msgstr ""
 
@@ -10570,7 +10574,7 @@ msgstr ""
 msgid "Keyboard Shortcuts Enabled"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:48
+#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:49
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/plugins/keyboard-shortcuts.ts:9
 msgid "Keyboard shortcuts"
 msgstr ""
@@ -10633,11 +10637,11 @@ msgstr ""
 msgid "Knowledge Base Reader"
 msgstr ""
 
-#: db/seeds/settings.rb:5977
+#: db/seeds/settings.rb:5978
 msgid "Knowledge Base active"
 msgstr ""
 
-#: db/seeds/settings.rb:5992
+#: db/seeds/settings.rb:5993
 msgid "Knowledge Base active publicly"
 msgstr ""
 
@@ -10645,7 +10649,7 @@ msgstr ""
 msgid "Knowledge Base language"
 msgstr ""
 
-#: db/seeds/settings.rb:5963
+#: db/seeds/settings.rb:5964
 msgid "Knowledge Base multilingual support"
 msgstr ""
 
@@ -10657,7 +10661,7 @@ msgstr ""
 #: app/frontend/apps/desktop/components/UserTaskbarTabs/KnowledgeBase/KnowledgeBaseAnswerEdit.vue:50
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerCreate/KnowledgeBaseAnswerCreateContent.vue:214
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerEdit/KnowledgeBaseAnswerEditContent.vue:503
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:261
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:271
 msgid "Knowledge base answer"
 msgstr ""
 
@@ -10677,7 +10681,7 @@ msgstr ""
 msgid "Knowledge base answer with specified ID was not found. Try checking the URL for errors."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
 msgid "Knowledge base articles"
 msgstr ""
 
@@ -10706,7 +10710,7 @@ msgstr ""
 msgid "Knowledge base navigation"
 msgstr ""
 
-#: db/seeds/settings.rb:6985
+#: db/seeds/settings.rb:6986
 msgid "Knowledge base self-hosted video servers"
 msgstr ""
 
@@ -10718,7 +10722,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_integration/ldap.coffee:3
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:8
 #: app/models/audit_log/object_type_labels.rb:11
-#: db/seeds/settings.rb:1320
+#: db/seeds/settings.rb:1321
 msgid "LDAP"
 msgstr ""
 
@@ -10726,7 +10730,7 @@ msgstr ""
 msgid "LDAP Host"
 msgstr ""
 
-#: db/seeds/settings.rb:5291
+#: db/seeds/settings.rb:5292
 msgid "LDAP integration"
 msgstr ""
 
@@ -10757,10 +10761,6 @@ msgstr ""
 #: app/frontend/apps/mobile/pages/account/views/AccountOverview.vue:153
 #: db/seeds/permissions.rb:468
 msgid "Language"
-msgstr ""
-
-#: db/seeds/settings.rb:196
-msgid "Language Detection Service"
 msgstr ""
 
 #: app/services/service/user/content_translation_excluded_languages.rb:29
@@ -10892,11 +10892,11 @@ msgstr ""
 msgid "Last used"
 msgstr ""
 
-#: db/seeds/settings.rb:285
+#: db/seeds/settings.rb:286
 msgid "Lastname Firstname"
 msgstr ""
 
-#: db/seeds/settings.rb:286
+#: db/seeds/settings.rb:287
 msgid "Lastname, Firstname"
 msgstr ""
 
@@ -10946,7 +10946,7 @@ msgstr ""
 msgid "LibreTranslate"
 msgstr ""
 
-#: db/seeds/settings.rb:6305
+#: db/seeds/settings.rb:6306
 msgid "LibreTranslate Config"
 msgstr ""
 
@@ -10983,15 +10983,15 @@ msgstr ""
 msgid "Limit priorities and provide optional descriptions"
 msgstr ""
 
-#: db/seeds/settings.rb:3233
+#: db/seeds/settings.rb:3234
 msgid "Limit tickets by IP per day"
 msgstr ""
 
-#: db/seeds/settings.rb:3212
+#: db/seeds/settings.rb:3213
 msgid "Limit tickets by IP per hour"
 msgstr ""
 
-#: db/seeds/settings.rb:3254
+#: db/seeds/settings.rb:3255
 msgid "Limit tickets per day"
 msgstr ""
 
@@ -11128,15 +11128,15 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:76
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:52
-#: db/seeds/settings.rb:1641
+#: db/seeds/settings.rb:1642
 msgid "LinkedIn"
 msgstr ""
 
-#: db/seeds/settings.rb:1649
+#: db/seeds/settings.rb:1650
 msgid "LinkedIn App Credentials"
 msgstr ""
 
-#: db/seeds/settings.rb:1642
+#: db/seeds/settings.rb:1643
 msgid "LinkedIn Developer Site"
 msgstr ""
 
@@ -11152,12 +11152,12 @@ msgstr ""
 msgid "List of issue labels"
 msgstr ""
 
-#: db/seeds/settings.rb:6988
+#: db/seeds/settings.rb:6989
 msgid "List of self-hosted video servers. This list is used for content security policy."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:215
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:129
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:205
 msgid "List of shortcuts"
 msgstr ""
 
@@ -11289,11 +11289,11 @@ msgid "Logo"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:232
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:134
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:212
 msgid "Logout"
 msgstr ""
 
-#: db/seeds/settings.rb:1172
+#: db/seeds/settings.rb:1173
 msgid "Lost Password"
 msgstr ""
 
@@ -11318,7 +11318,7 @@ msgid "MAC address (unique identifier of the report)"
 msgstr ""
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:42
-#: db/seeds/settings.rb:6959
+#: db/seeds/settings.rb:6960
 msgid "MCP server"
 msgstr ""
 
@@ -11762,7 +11762,7 @@ msgid "Match none (NOT)"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:38
-#: db/seeds/settings.rb:2921
+#: db/seeds/settings.rb:2922
 msgid "Match tickets in following states"
 msgstr ""
 
@@ -11792,7 +11792,7 @@ msgstr ""
 msgid "Max. length"
 msgstr ""
 
-#: db/seeds/settings.rb:3339
+#: db/seeds/settings.rb:3340
 msgid "Max. length of the subject in an email reply."
 msgstr ""
 
@@ -11816,27 +11816,27 @@ msgstr ""
 msgid "Maximal value must be lower than 2147483648"
 msgstr ""
 
-#: db/seeds/settings.rb:3451
+#: db/seeds/settings.rb:3452
 msgid "Maximum Email Size"
 msgstr ""
 
-#: db/seeds/settings.rb:3029
+#: db/seeds/settings.rb:3030
 msgid "Maximum Recursive Ticket Triggers Depth"
 msgstr ""
 
-#: db/seeds/settings.rb:2350
+#: db/seeds/settings.rb:2351
 msgid "Maximum failed logins"
 msgstr ""
 
-#: db/seeds/settings.rb:1079
+#: db/seeds/settings.rb:1080
 msgid "Maximum number of open tabs."
 msgstr ""
 
-#: db/seeds/settings.rb:3032
+#: db/seeds/settings.rb:3033
 msgid "Maximum number of recursively executed triggers."
 msgstr ""
 
-#: db/seeds/settings.rb:1066
+#: db/seeds/settings.rb:1067
 msgid "Maximum number of ticket shown in overviews"
 msgstr ""
 
@@ -11879,7 +11879,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/popover/organization.jst.eco:6
 #: app/assets/javascripts/app/views/widget/organization.jst.eco:29
 #: app/frontend/apps/desktop/components/Organization/OrganizationPopoverWithTrigger/OrganizationPopover.vue:80
-#: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:141
+#: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
 msgid "Members"
@@ -11933,7 +11933,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/sms.coffee:398
 #: app/assets/javascripts/app/views/maintenance.jst.eco:32
-#: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:234
+#: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:229
 #: public/assets/form/form.js:41
 msgid "Message"
 msgstr ""
@@ -11994,11 +11994,11 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:91
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:73
-#: db/seeds/settings.rb:1843
+#: db/seeds/settings.rb:1844
 msgid "Microsoft"
 msgstr ""
 
-#: db/seeds/settings.rb:1851
+#: db/seeds/settings.rb:1852
 msgid "Microsoft 365 App Credentials"
 msgstr ""
 
@@ -12012,7 +12012,7 @@ msgstr ""
 msgid "Microsoft 365 IMAP Email"
 msgstr ""
 
-#: db/seeds/settings.rb:1844
+#: db/seeds/settings.rb:1845
 msgid "Microsoft Application Registration Portal"
 msgstr ""
 
@@ -12053,7 +12053,7 @@ msgstr ""
 msgid "Milestone"
 msgstr ""
 
-#: db/seeds/settings.rb:2596
+#: db/seeds/settings.rb:2597
 msgid "Min. size of number"
 msgstr ""
 
@@ -12073,7 +12073,7 @@ msgstr ""
 msgid "Minimal value must be lower than 2147483648"
 msgstr ""
 
-#: db/seeds/settings.rb:2232
+#: db/seeds/settings.rb:2233
 msgid "Minimum length"
 msgstr ""
 
@@ -12090,8 +12090,8 @@ msgid "Minute(s)"
 msgstr ""
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:253
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:96
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
 msgid "Minutes"
 msgstr ""
 
@@ -12101,7 +12101,7 @@ msgstr ""
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
 #: app/services/service/ai/vectordb/create_table.rb:18
-#: lib/ai/provider.rb:288
+#: lib/ai/provider.rb:293
 msgid "Missing embedding model in the provider configuration"
 msgstr ""
 
@@ -12154,7 +12154,7 @@ msgstr ""
 msgid "Monit"
 msgstr ""
 
-#: db/seeds/settings.rb:5190
+#: db/seeds/settings.rb:5191
 msgid "Monit integration"
 msgstr ""
 
@@ -12164,12 +12164,12 @@ msgstr ""
 msgid "Monitoring"
 msgstr ""
 
-#: db/seeds/settings.rb:3722
+#: db/seeds/settings.rb:3723
 msgid "Monitoring Token"
 msgstr ""
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
 msgid "Month"
 msgstr ""
 
@@ -12186,7 +12186,7 @@ msgstr ""
 msgid "More information can be found here."
 msgstr ""
 
-#: app/models/user.rb:765
+#: app/models/user.rb:763
 msgid "More than 250 secondary organizations are not allowed."
 msgstr ""
 
@@ -12208,7 +12208,7 @@ msgid "Move down"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:344
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:173
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:261
 msgid "Move left and right"
 msgstr ""
 
@@ -12217,7 +12217,7 @@ msgid "Move up"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:340
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:167
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:254
 msgid "Move up and down"
 msgstr ""
 
@@ -12292,7 +12292,7 @@ msgstr ""
 msgid "Nagios"
 msgstr ""
 
-#: db/seeds/settings.rb:4959
+#: db/seeds/settings.rb:4960
 msgid "Nagios integration"
 msgstr ""
 
@@ -12375,7 +12375,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: db/seeds/settings.rb:2045
+#: db/seeds/settings.rb:2046
 msgid "Name Identifier Format"
 msgstr ""
 
@@ -12389,7 +12389,7 @@ msgid "Name of form submit button"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:549
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:254
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:360
 msgid "Navigate through article"
 msgstr ""
 
@@ -12400,7 +12400,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:139
 #: app/frontend/apps/desktop/components/PageNavigation/PageNavigation.vue:71
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:102
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:152
 msgid "Navigation"
 msgstr ""
 
@@ -12441,7 +12441,7 @@ msgstr ""
 msgid "Neither an SSO environment variable 'REMOTE_USER' nor a 'X-Forwarded-User' header could be found."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/system.coffee:15
+#: app/assets/javascripts/app/controllers/_manage/system.coffee:16
 msgid "Network"
 msgstr ""
 
@@ -12572,7 +12572,7 @@ msgid "New Source"
 msgstr ""
 
 #: app/assets/javascripts/app/views/tag/index.jst.eco:14
-#: db/seeds/settings.rb:4430
+#: db/seeds/settings.rb:4431
 msgid "New Tags"
 msgstr ""
 
@@ -12588,7 +12588,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:71
 #: app/assets/javascripts/app/views/customer_ticket_create.jst.eco:6
 #: app/assets/javascripts/app/views/navigation/menu_cti_ringing.jst.eco:25
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:123
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:190
 msgid "New Ticket"
 msgstr ""
 
@@ -12610,7 +12610,7 @@ msgstr ""
 msgid "New User"
 msgstr ""
 
-#: db/seeds/settings.rb:1146
+#: db/seeds/settings.rb:1147
 msgid "New User Accounts"
 msgstr ""
 
@@ -12679,7 +12679,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
-#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:12
+#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
 #: app/frontend/apps/desktop/entities/ticket/composables/useTicketCreateTitle.ts:21
 #: app/frontend/apps/desktop/pages/cti/components/CallerLogParticipant.vue:243
 #: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:82
@@ -12740,14 +12740,14 @@ msgstr ""
 msgid "Next decade"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonImageViewer/CommonImageViewer.vue:76
+#: app/frontend/apps/desktop/components/CommonImageViewer/CommonImageViewer.vue:87
 msgid "Next image"
 msgstr ""
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:52
 #: app/assets/javascripts/app/views/ticket_zoom/overview_navigator.jst.eco:12
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketScreenBehavior/behaviorOptions.ts:21
-#: db/seeds/settings.rb:3140
+#: db/seeds/settings.rb:3141
 msgid "Next in overview"
 msgstr ""
 
@@ -12817,11 +12817,11 @@ msgstr ""
 msgid "No Entry"
 msgstr ""
 
-#: lib/external_credential/exchange.rb:12
+#: lib/external_credential/exchange.rb:13
 msgid "No Exchange app configured!"
 msgstr ""
 
-#: lib/external_credential/facebook.rb:12
+#: lib/external_credential/facebook.rb:13
 msgid "No Facebook app configured!"
 msgstr ""
 
@@ -12833,7 +12833,7 @@ msgstr ""
 msgid "No Microsoft Graph app configured!"
 msgstr ""
 
-#: db/seeds/settings.rb:643
+#: db/seeds/settings.rb:644
 msgid "No Proxy"
 msgstr ""
 
@@ -12856,7 +12856,7 @@ msgstr ""
 msgid "No additional text can be sent with this media type. Please remove the text."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:298
+#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:296
 msgid "No advanced filters available for %s."
 msgstr ""
 
@@ -13040,7 +13040,7 @@ msgid "No private key found."
 msgstr ""
 
 #: app/assets/javascripts/app/views/settings/proxy.jst.eco:21
-#: db/seeds/settings.rb:646
+#: db/seeds/settings.rb:647
 msgid "No proxy for these comma-separated addresses. Supports wildcards like *.example.com. Note: Loopback addresses are always excluded from proxying."
 msgstr ""
 
@@ -13064,7 +13064,7 @@ msgstr ""
 msgid "No related knowledge base answer links."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchResultList/QuickSearchResultList.vue:178
+#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchResultList/QuickSearchResultList.vue:179
 msgid "No results for this query."
 msgstr ""
 
@@ -13206,7 +13206,7 @@ msgstr ""
 msgid "No welcome messages added yet."
 msgstr ""
 
-#: app/models/channel/email_parser.rb:145
+#: app/models/channel/email_parser.rb:148
 msgid "No x-zammad-session-user-id, no sender set!"
 msgstr ""
 
@@ -13224,7 +13224,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
 #: app/graphql/gql/types/ticket_type.rb:105
-#: db/seeds/settings.rb:2077
+#: db/seeds/settings.rb:2078
 msgid "None"
 msgstr ""
 
@@ -13348,7 +13348,7 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
-#: db/seeds/settings.rb:721
+#: db/seeds/settings.rb:722
 msgid "Note - default visibility"
 msgstr ""
 
@@ -13388,7 +13388,7 @@ msgstr ""
 msgid "Notification"
 msgstr ""
 
-#: db/seeds/settings.rb:3611
+#: db/seeds/settings.rb:3612
 msgid "Notification Sender"
 msgstr ""
 
@@ -13438,7 +13438,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/notifications.ts:6
 #: app/frontend/apps/mobile/pages/account/components/AccountPushNotifications.vue:48
 #: app/frontend/apps/mobile/pages/online-notification/routes.ts:8
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:118
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:183
 #: db/seeds/permissions.rb:527
 msgid "Notifications"
 msgstr ""
@@ -13461,7 +13461,7 @@ msgstr ""
 msgid "November"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/ticket.coffee:10
+#: app/assets/javascripts/app/controllers/_manage/ticket.coffee:11
 #: app/assets/javascripts/app/views/agent_ticket_view/detail.jst.eco:20
 #: app/frontend/apps/desktop/components/Chat/ChatSessionListTable.vue:51
 #: app/graphql/gql/types/overview_type.rb:87
@@ -13675,11 +13675,11 @@ msgstr ""
 msgid "Only %s% of this language is already translated. Please help to improve Zammad and complete the translation."
 msgstr ""
 
-#: db/seeds/settings.rb:2080
+#: db/seeds/settings.rb:2081
 msgid "Only Encrypting"
 msgstr ""
 
-#: db/seeds/settings.rb:2079
+#: db/seeds/settings.rb:2080
 msgid "Only Signing"
 msgstr ""
 
@@ -13699,7 +13699,7 @@ msgstr ""
 msgid "Only packages from known, trusted, and verified sources should be installed."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:92
+#: app/controllers/long_polling_controller.rb:100
 msgid "Only session based authentication is supported!"
 msgstr ""
 
@@ -13802,7 +13802,7 @@ msgid "Open macro selection"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:466
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:234
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:332
 msgid "Open note box"
 msgstr ""
 
@@ -13830,7 +13830,7 @@ msgstr ""
 msgid "Open the years overlay"
 msgstr ""
 
-#: db/seeds/settings.rb:984
+#: db/seeds/settings.rb:985
 msgid "Open ticket indicator"
 msgstr ""
 
@@ -13853,11 +13853,11 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:116
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:110
-#: db/seeds/settings.rb:2149
+#: db/seeds/settings.rb:2150
 msgid "OpenID Connect"
 msgstr ""
 
-#: db/seeds/settings.rb:2157
+#: db/seeds/settings.rb:2158
 msgid "OpenID Connect Options"
 msgstr ""
 
@@ -13959,7 +13959,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/TopBarHeaderFull.vue:28
 #: app/frontend/apps/desktop/pages/organization/routes.ts:9
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/plugins/organization.ts:13
-#: app/frontend/apps/desktop/pages/user/components/UserDetailViewContent.vue:84
+#: app/frontend/apps/desktop/pages/user/components/UserDetailViewContent.vue:90
 #: app/frontend/apps/mobile/pages/organization/routes.ts:8
 #: app/frontend/apps/mobile/pages/organization/views/OrganizationDetailView.vue:30
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/plugins/organization.ts:6
@@ -14004,7 +14004,7 @@ msgstr ""
 msgid "Organization support"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:190
+#: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:196
 #: app/frontend/apps/mobile/pages/user/views/UserDetailView.vue:79
 msgid "Organization tickets"
 msgstr ""
@@ -14057,7 +14057,7 @@ msgstr ""
 msgid "Original formatting"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:244
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:281
 msgid "Original size"
 msgstr ""
 
@@ -14139,7 +14139,7 @@ msgstr ""
 msgid "Outdent text"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/FieldEditorActionBar/ActionToolbar.vue:200
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/FieldEditorActionBar/ActionToolbar.vue:215
 msgid "Overflow menu"
 msgstr ""
 
@@ -14174,7 +14174,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/ticketOverviews.ts:6
 #: app/frontend/apps/desktop/pages/ticket-overviews/routes.ts:17
 #: app/frontend/apps/desktop/pages/ticket-overviews/views/TicketOverviews.vue:98
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:114
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:169
 #: db/seeds/permissions.rb:35
 msgid "Overviews"
 msgstr ""
@@ -14221,15 +14221,15 @@ msgstr ""
 msgid "PGP"
 msgstr ""
 
-#: db/seeds/settings.rb:6246
+#: db/seeds/settings.rb:6247
 msgid "PGP Recipient Alias Configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:6204
+#: db/seeds/settings.rb:6205
 msgid "PGP config"
 msgstr ""
 
-#: db/seeds/settings.rb:6176
+#: db/seeds/settings.rb:6177
 msgid "PGP integration"
 msgstr ""
 
@@ -14237,11 +14237,11 @@ msgstr ""
 msgid "PGP signature does not cover the displayed message body"
 msgstr ""
 
-#: db/seeds/settings.rb:6218
+#: db/seeds/settings.rb:6219
 msgid "PGP signing for system notifications"
 msgstr ""
 
-#: db/seeds/settings.rb:2203
+#: db/seeds/settings.rb:2204
 msgid "PKCE"
 msgstr ""
 
@@ -14267,7 +14267,7 @@ msgstr ""
 msgid "Packages"
 msgstr ""
 
-#: db/seeds/settings.rb:7091
+#: db/seeds/settings.rb:7092
 msgid "Packages Token"
 msgstr ""
 
@@ -14306,7 +14306,7 @@ msgid "Parent group"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:381
-#: app/assets/javascripts/app/controllers/_manage/security.coffee:10
+#: app/assets/javascripts/app/controllers/_manage/security.coffee:11
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:82
 #: app/assets/javascripts/app/controllers/getting_started/email_notification.coffee:76
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:44
@@ -14341,7 +14341,7 @@ msgstr ""
 msgid "Password Access"
 msgstr ""
 
-#: db/seeds/settings.rb:1092
+#: db/seeds/settings.rb:1093
 msgid "Password Login"
 msgstr ""
 
@@ -14369,23 +14369,23 @@ msgstr ""
 msgid "Password for proxy connection"
 msgstr ""
 
-#: db/seeds/settings.rb:622
+#: db/seeds/settings.rb:623
 msgid "Password for proxy connection."
 msgstr ""
 
-#: db/seeds/settings.rb:2275
+#: db/seeds/settings.rb:2276
 msgid "Password needs to contain 2 lower case and 2 upper case characters."
 msgstr ""
 
-#: db/seeds/settings.rb:2301
+#: db/seeds/settings.rb:2302
 msgid "Password needs to contain at least one digit."
 msgstr ""
 
-#: db/seeds/settings.rb:2327
+#: db/seeds/settings.rb:2328
 msgid "Password needs to contain at least one special character."
 msgstr ""
 
-#: db/seeds/settings.rb:2235
+#: db/seeds/settings.rb:2236
 msgid "Password needs to have at least a minimal number of characters."
 msgstr ""
 
@@ -14409,12 +14409,12 @@ msgid "Paste Private Key"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:613
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:313
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:425
 msgid "Paste from clipboard"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:620
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:318
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:430
 msgid "Paste from clipboard (plain text)"
 msgstr ""
 
@@ -14472,7 +14472,7 @@ msgid "Permission"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
-#: db/seeds/settings.rb:2904
+#: db/seeds/settings.rb:2905
 msgid "Permission level for looking up tickets"
 msgstr ""
 
@@ -14583,15 +14583,15 @@ msgstr ""
 msgid "Placetel"
 msgstr ""
 
-#: db/seeds/settings.rb:5734
+#: db/seeds/settings.rb:5735
 msgid "Placetel Token"
 msgstr ""
 
-#: db/seeds/settings.rb:5720
+#: db/seeds/settings.rb:5721
 msgid "Placetel config"
 msgstr ""
 
-#: db/seeds/settings.rb:5692
+#: db/seeds/settings.rb:5693
 msgid "Placetel integration"
 msgstr ""
 
@@ -14695,7 +14695,7 @@ msgstr ""
 msgid "Please note that email aliases have to be configured on the Microsoft 365 side beforehand. %l"
 msgstr ""
 
-#: db/seeds/settings.rb:2042
+#: db/seeds/settings.rb:2043
 msgid "Please note that this attribute is deprecated within one of the next versions of Zammad. Use the IDP certificate instead."
 msgstr ""
 
@@ -14838,11 +14838,11 @@ msgstr ""
 msgid "Press the button below to finish the setup."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:90
+#: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:91
 msgid "Press the up or down arrow key to start."
 msgstr ""
 
-#: db/seeds/settings.rb:243
+#: db/seeds/settings.rb:244
 msgid "Pretty Date"
 msgstr ""
 
@@ -14909,7 +14909,7 @@ msgstr ""
 msgid "Previous decade"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonImageViewer/CommonImageViewer.vue:64
+#: app/frontend/apps/desktop/components/CommonImageViewer/CommonImageViewer.vue:75
 msgid "Previous image"
 msgstr ""
 
@@ -14969,11 +14969,11 @@ msgstr ""
 msgid "Priority tagging rules"
 msgstr ""
 
-#: db/seeds/settings.rb:2091
+#: db/seeds/settings.rb:2092
 msgid "Private key (PEM)"
 msgstr ""
 
-#: db/seeds/settings.rb:2098
+#: db/seeds/settings.rb:2099
 msgid "Private key secret"
 msgstr ""
 
@@ -15032,7 +15032,7 @@ msgstr ""
 msgid "Project ID"
 msgstr ""
 
-#: db/seeds/settings.rb:2213
+#: db/seeds/settings.rb:2214
 msgid "Proof Key for Code Exchange is currently only supporting SHA256 as code challenge method."
 msgstr ""
 
@@ -15098,15 +15098,15 @@ msgstr ""
 msgid "Providers"
 msgstr ""
 
-#: db/seeds/settings.rb:619
+#: db/seeds/settings.rb:620
 msgid "Proxy Password"
 msgstr ""
 
-#: db/seeds/settings.rb:570
+#: db/seeds/settings.rb:571
 msgid "Proxy Settings"
 msgstr ""
 
-#: db/seeds/settings.rb:595
+#: db/seeds/settings.rb:596
 msgid "Proxy User"
 msgstr ""
 
@@ -15205,7 +15205,7 @@ msgstr ""
 msgid "Put a message on the login page. To change it, click on the text area below and change it in-line."
 msgstr ""
 
-#: db/seeds/settings.rb:3942
+#: db/seeds/settings.rb:3943
 msgid "Puts Zammad into import mode. This disables some triggers and denies access to all users without the permission \"admin.maintenance\"."
 msgstr ""
 
@@ -15370,15 +15370,15 @@ msgstr ""
 msgid "Recovery codes can be used to access your account in the event you lose access to other two-factor authentication methods."
 msgstr ""
 
-#: db/seeds/settings.rb:2965
+#: db/seeds/settings.rb:2966
 msgid "Recursive Ticket Triggers"
 msgstr ""
 
-#: db/seeds/settings.rb:7050
+#: db/seeds/settings.rb:7051
 msgid "Recursive hierarchical chunking"
 msgstr ""
 
-#: db/seeds/settings.rb:1122
+#: db/seeds/settings.rb:1123
 msgid "Redirect users from the login page directly to the third-party sign-in. Takes effect only if password login is disabled and exactly one third-party authentication is enabled."
 msgstr ""
 
@@ -15393,7 +15393,7 @@ msgstr ""
 msgid "Redis version"
 msgstr ""
 
-#: db/seeds/settings.rb:3513
+#: db/seeds/settings.rb:3514
 msgid "References - Search for follow-up also in In-Reply-To or References headers."
 msgstr ""
 
@@ -15456,7 +15456,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerLinkedTickets.vue:79
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:134
-#: app/frontend/apps/desktop/pages/user/components/UserDetailViewContent.vue:176
+#: app/frontend/apps/desktop/pages/user/components/UserDetailViewContent.vue:182
 msgid "Related tickets"
 msgstr ""
 
@@ -15595,7 +15595,7 @@ msgid "Remove highlight"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:118
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:259
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:296
 msgid "Remove image"
 msgstr ""
 
@@ -15660,12 +15660,12 @@ msgid "Removed reaction from message %s from %s"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:674
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:363
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:475
 msgid "Removes any hyperlink"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:626
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:323
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:435
 msgid "Removes the formatting"
 msgstr ""
 
@@ -15748,7 +15748,7 @@ msgid "Reply allowed only for open tickets"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:481
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:239
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:339
 msgid "Reply to last article"
 msgstr ""
 
@@ -15808,7 +15808,7 @@ msgstr ""
 msgid "Requesting the Grant"
 msgstr ""
 
-#: db/seeds/settings.rb:1878
+#: db/seeds/settings.rb:1879
 msgid "Require verified email domain"
 msgstr ""
 
@@ -15825,11 +15825,11 @@ msgstr ""
 msgid "Requirements"
 msgstr ""
 
-#: db/seeds/settings.rb:1888
+#: db/seeds/settings.rb:1889
 msgid "Requires the \"xms_edov\" ID token claim to be true, and the \"email\" claim to match the incoming email address, before trusting that address for account auto-linking. Both claims must first be configured as optional claims on the Azure app registration. Until that is done, enabling this blocks all Microsoft 365 account auto-linking by email."
 msgstr ""
 
-#: db/seeds/settings.rb:6540
+#: db/seeds/settings.rb:6541
 msgid "Requires the setup of the two-factor authentication for certain user roles."
 msgstr ""
 
@@ -15869,7 +15869,7 @@ msgstr ""
 msgid "Reset overview order"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchInput/QuickSearchInput.vue:78
+#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchInput/QuickSearchInput.vue:80
 msgid "Reset search"
 msgstr ""
 
@@ -15918,7 +15918,7 @@ msgstr ""
 msgid "Resize column"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:336
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:379
 msgid "Resize frame"
 msgstr ""
 
@@ -15958,7 +15958,7 @@ msgstr ""
 msgid "Result:"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:671
+#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:678
 msgid "Results"
 msgstr ""
 
@@ -15996,7 +15996,7 @@ msgstr ""
 msgid "Rewrite complex section and make it easy to understand"
 msgstr ""
 
-#: db/seeds/settings.rb:7064
+#: db/seeds/settings.rb:7065
 msgid "Richtext Bubble Menu"
 msgstr ""
 
@@ -16119,7 +16119,7 @@ msgstr ""
 msgid "S/MIME (Secure/Multipurpose Internet Mail Extensions) is a widely accepted method (or more precisely, a protocol) for sending digitally signed and encrypted messages."
 msgstr ""
 
-#: db/seeds/settings.rb:6134
+#: db/seeds/settings.rb:6135
 msgid "S/MIME config"
 msgstr ""
 
@@ -16127,21 +16127,21 @@ msgstr ""
 msgid "S/MIME enables you to send digitally signed and encrypted messages."
 msgstr ""
 
-#: db/seeds/settings.rb:6106
+#: db/seeds/settings.rb:6107
 msgid "S/MIME integration"
 msgstr ""
 
-#: db/seeds/settings.rb:6148
+#: db/seeds/settings.rb:6149
 msgid "S/MIME signing for system notifications"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:106
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:94
-#: db/seeds/settings.rb:1991
+#: db/seeds/settings.rb:1992
 msgid "SAML"
 msgstr ""
 
-#: db/seeds/settings.rb:1999
+#: db/seeds/settings.rb:2000
 msgid "SAML App Credentials"
 msgstr ""
 
@@ -16202,7 +16202,7 @@ msgstr ""
 msgid "SSL"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/security.coffee:12
+#: app/assets/javascripts/app/controllers/_manage/security.coffee:13
 #: app/assets/javascripts/app/views/ssl_certificates.jst.eco:2
 msgid "SSL Certificates"
 msgstr ""
@@ -16237,7 +16237,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:111
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:101
-#: db/seeds/settings.rb:6383
+#: db/seeds/settings.rb:6384
 msgid "SSO"
 msgstr ""
 
@@ -16393,15 +16393,15 @@ msgstr ""
 msgid "Schedulers"
 msgstr ""
 
-#: db/seeds/settings.rb:2195
+#: db/seeds/settings.rb:2196
 msgid "Scopes"
 msgstr ""
 
-#: db/seeds/settings.rb:2200
+#: db/seeds/settings.rb:2201
 msgid "Scopes that are included, separated by a single space character. If unset, \"openid email profile\" is used."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:104
+#: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:105
 msgid "Score: %s"
 msgstr ""
 
@@ -16463,10 +16463,10 @@ msgstr ""
 #: app/assets/javascripts/app/views/integration/idoit_object_selector.jst.eco:3
 #: app/assets/javascripts/app/views/knowledge_base/search_field_widget.jst.eco:1
 #: app/assets/javascripts/app/views/widget/text_module.jst.eco:4
-#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:669
+#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:676
 #: app/frontend/apps/mobile/pages/search/routes.ts:8
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:216
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:115
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:176
 msgid "Search"
 msgstr ""
 
@@ -16486,13 +16486,13 @@ msgstr ""
 msgid "Search URL is unsafe."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:171
+#: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:177
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationRelatedTickets/OrganizationTicketList.vue:96
 #: app/frontend/apps/desktop/pages/user/components/UserRelatedCustomerTickets/CustomerTicketList.vue:102
 msgid "Search all"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:245
+#: app/frontend/apps/desktop/pages/search/components/SearchControls.vue:243
 msgid "Search entity"
 msgstr ""
 
@@ -16508,7 +16508,7 @@ msgstr ""
 msgid "Search for activity types"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:59
+#: app/assets/javascripts/app/controllers/audit_log.coffee:60
 msgid "Search for audit logs"
 msgstr ""
 
@@ -16602,7 +16602,7 @@ msgstr ""
 msgid "Search or enter phone number…"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:724
+#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:731
 msgid "Search result for: %s"
 msgstr ""
 
@@ -16698,28 +16698,28 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/User/UserPopoverWithTrigger/UserPopover.vue:82
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarCustomer/TicketSidebarCustomerContent.vue:80
-#: app/frontend/apps/desktop/pages/user/components/UserDetailViewContent.vue:145
+#: app/frontend/apps/desktop/pages/user/components/UserDetailViewContent.vue:151
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationCustomer.vue:101
 #: app/frontend/apps/mobile/pages/user/views/UserDetailView.vue:133
 #: db/seeds/object_manager_attributes.rb:1186
 msgid "Secondary organizations"
 msgstr ""
 
-#: app/models/user.rb:753
+#: app/models/user.rb:751
 msgid "Secondary organizations are only allowed when the primary organization is given."
 msgstr ""
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:759
+#: app/models/user.rb:757
 msgid "Secondary organizations cannot include the primary organization."
 msgstr ""
 
 #: app/models/organization.rb:128
-#: app/models/user.rb:993
+#: app/models/user.rb:991
 msgid "Secondary organizations cannot include the same organization twice."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:91
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:97
 msgid "Seconds"
 msgstr ""
 
@@ -16760,7 +16760,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/security_keys.coffee:4
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/security_keys.coffee:5
-#: db/seeds/settings.rb:6446
+#: db/seeds/settings.rb:6447
 msgid "Security Keys"
 msgstr ""
 
@@ -16884,12 +16884,12 @@ msgstr ""
 msgid "Select attribute"
 msgstr ""
 
-#: db/seeds/settings.rb:931
+#: db/seeds/settings.rb:932
 msgid "Select default ticket type"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:348
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:179
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:268
 msgid "Select item"
 msgstr ""
 
@@ -17002,7 +17002,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
-#: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:223
+#: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
 msgstr ""
@@ -17053,11 +17053,11 @@ msgstr ""
 msgid "Send out automatic reminders to customers asking them for reply if the 24-hour window is about to expire."
 msgstr ""
 
-#: db/seeds/settings.rb:3584
+#: db/seeds/settings.rb:3585
 msgid "Send postmaster mail if mail too large"
 msgstr ""
 
-#: db/seeds/settings.rb:3587
+#: db/seeds/settings.rb:3588
 msgid "Send postmaster reject mail to sender of mail if mail is too large."
 msgstr ""
 
@@ -17070,16 +17070,16 @@ msgstr ""
 #: app/models/channel/driver/sms/massenversand.rb:45
 #: app/models/channel/driver/sms/message_bird.rb:92
 #: app/models/channel/driver/sms/twilio.rb:106
-#: db/seeds/settings.rb:3401
+#: db/seeds/settings.rb:3402
 #: lib/excel_sheet/ticket.rb:32
 msgid "Sender"
 msgstr ""
 
-#: db/seeds/settings.rb:3401
+#: db/seeds/settings.rb:3402
 msgid "Sender Format"
 msgstr ""
 
-#: db/seeds/settings.rb:3429
+#: db/seeds/settings.rb:3430
 msgid "Sender Format Separator"
 msgstr ""
 
@@ -17088,7 +17088,7 @@ msgstr ""
 msgid "Sender Type"
 msgstr ""
 
-#: db/seeds/settings.rb:3530
+#: db/seeds/settings.rb:3531
 msgid "Sender based on Reply-To header"
 msgstr ""
 
@@ -17116,7 +17116,7 @@ msgstr ""
 msgid "Sent successfully!"
 msgstr ""
 
-#: db/seeds/settings.rb:7051
+#: db/seeds/settings.rb:7052
 msgid "Sentence-based chunking"
 msgstr ""
 
@@ -17134,7 +17134,7 @@ msgstr ""
 msgid "September"
 msgstr ""
 
-#: db/seeds/settings.rb:4275
+#: db/seeds/settings.rb:4276
 msgid "Sequencer log level"
 msgstr ""
 
@@ -17158,7 +17158,7 @@ msgstr ""
 msgid "Service overloaded - please try again later"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/system.coffee:11
+#: app/assets/javascripts/app/controllers/_manage/system.coffee:12
 msgid "Services"
 msgstr ""
 
@@ -17168,7 +17168,7 @@ msgstr ""
 msgid "Session"
 msgstr ""
 
-#: db/seeds/settings.rb:1200
+#: db/seeds/settings.rb:1201
 msgid "Session Timeout"
 msgstr ""
 
@@ -17189,12 +17189,12 @@ msgstr ""
 msgid "Set a title for your ticket"
 msgstr ""
 
-#: db/seeds/settings.rb:5834
+#: db/seeds/settings.rb:5835
 msgid "Set agent limit"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:496
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:244
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:346
 msgid "Set article to internal/public"
 msgstr ""
 
@@ -17213,11 +17213,11 @@ msgstr ""
 msgid "Set authenticator app as default"
 msgstr ""
 
-#: db/seeds/settings.rb:959
+#: db/seeds/settings.rb:960
 msgid "Set available ticket types"
 msgstr ""
 
-#: db/seeds/settings.rb:3967
+#: db/seeds/settings.rb:3968
 msgid "Set backend which is being used for import."
 msgstr ""
 
@@ -17250,7 +17250,7 @@ msgstr ""
 msgid "Set security keys as default"
 msgstr ""
 
-#: db/seeds/settings.rb:6011
+#: db/seeds/settings.rb:6012
 msgid "Set timeframe in seconds. If it's set to 0 you can delete notes without time limits."
 msgstr ""
 
@@ -17300,7 +17300,7 @@ msgstr ""
 msgid "Set up two-factor authentication: %s"
 msgstr ""
 
-#: db/seeds/settings.rb:3533
+#: db/seeds/settings.rb:3534
 msgid "Set/overwrite sender/from of email based on \"Reply-To\" header. Useful to set correct customer if email is received from a third-party system on behalf of a customer."
 msgstr ""
 
@@ -17314,8 +17314,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:52
 #: app/assets/javascripts/app/controllers/_channel/web.coffee:11
 #: app/assets/javascripts/app/controllers/chat.coffee:878
-#: app/assets/javascripts/app/controllers/manage.coffee:49
-#: app/assets/javascripts/app/controllers/ticket_zoom/setting.coffee:20
+#: app/assets/javascripts/app/controllers/manage.coffee:50
 #: app/assets/javascripts/app/controllers/time_accounting.coffee:18
 #: app/assets/javascripts/app/views/channel/form.jst.eco:13
 #: app/assets/javascripts/app/views/customer_chat/index.jst.eco:8
@@ -17447,11 +17446,11 @@ msgstr ""
 msgid "Show active chat sessions"
 msgstr ""
 
-#: db/seeds/settings.rb:916
+#: db/seeds/settings.rb:917
 msgid "Show additional notes for ticket creation depending on the selected type."
 msgstr ""
 
-#: db/seeds/settings.rb:6648
+#: db/seeds/settings.rb:6649
 msgid "Show agents only their own activities in the activity stream."
 msgstr ""
 
@@ -17465,7 +17464,7 @@ msgstr ""
 msgid "Show authenticator app secret"
 msgstr ""
 
-#: db/seeds/settings.rb:6418
+#: db/seeds/settings.rb:6419
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr ""
 
@@ -17486,7 +17485,7 @@ msgstr ""
 msgid "Show matching ticket(s) in the warning"
 msgstr ""
 
-#: db/seeds/settings.rb:2887
+#: db/seeds/settings.rb:2888
 msgid "Show matching tickets in the warning"
 msgstr ""
 
@@ -17504,7 +17503,7 @@ msgid "Show more tabs"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:255
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:144
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:226
 msgid "Show next tab"
 msgstr ""
 
@@ -17516,12 +17515,12 @@ msgstr ""
 msgid "Show original"
 msgstr ""
 
-#: db/seeds/settings.rb:1095
+#: db/seeds/settings.rb:1096
 msgid "Show password login for users on login page. Disabling only takes effect if third-party authentication is enabled."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:281
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:149
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:233
 msgid "Show previous tab"
 msgstr ""
 
@@ -17547,7 +17546,7 @@ msgid "Show ticket viewers"
 msgstr ""
 
 #: app/assets/javascripts/app/views/time_accounting/settings.jst.eco:6
-#: db/seeds/settings.rb:4343
+#: db/seeds/settings.rb:4344
 msgid "Show time accounting dialog when updating matching tickets."
 msgstr ""
 
@@ -17555,7 +17554,7 @@ msgstr ""
 msgid "Show title in form."
 msgstr ""
 
-#: db/seeds/settings.rb:2870
+#: db/seeds/settings.rb:2871
 msgid "Show to user roles"
 msgstr ""
 
@@ -17589,7 +17588,7 @@ msgstr ""
 msgid "Side panel footer"
 msgstr ""
 
-#: db/seeds/settings.rb:858
+#: db/seeds/settings.rb:859
 msgid "Sidebar Attachments"
 msgstr ""
 
@@ -17695,7 +17694,7 @@ msgstr ""
 msgid "Signed"
 msgstr ""
 
-#: db/seeds/settings.rb:2072
+#: db/seeds/settings.rb:2073
 msgid "Signing & Encrypting"
 msgstr ""
 
@@ -17703,7 +17702,7 @@ msgstr ""
 msgid "Signup Screen"
 msgstr ""
 
-#: db/seeds/settings.rb:2849
+#: db/seeds/settings.rb:2850
 msgid "Similar tickets found"
 msgstr ""
 
@@ -17711,7 +17710,7 @@ msgstr ""
 msgid "Simple Line Icons"
 msgstr ""
 
-#: db/seeds/settings.rb:441
+#: db/seeds/settings.rb:442
 msgid "Simple Storage (S3)"
 msgstr ""
 
@@ -17731,11 +17730,11 @@ msgstr ""
 msgid "Simple Storage Service not reachable."
 msgstr ""
 
-#: db/seeds/settings.rb:1928
+#: db/seeds/settings.rb:1929
 msgid "Sina Weibo"
 msgstr ""
 
-#: db/seeds/settings.rb:1928
+#: db/seeds/settings.rb:1929
 msgid "Sina Weibo Open Portal"
 msgstr ""
 
@@ -17759,7 +17758,7 @@ msgstr ""
 msgid "Sipgate"
 msgstr ""
 
-#: db/seeds/settings.rb:1799
+#: db/seeds/settings.rb:1800
 msgid "Site"
 msgstr ""
 
@@ -17779,11 +17778,11 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
-#: db/seeds/settings.rb:1399
+#: db/seeds/settings.rb:1400
 msgid "Skip user creation on logon"
 msgstr ""
 
-#: db/seeds/settings.rb:1402
+#: db/seeds/settings.rb:1403
 msgid "Skips creating users when they sign in via a third-party application."
 msgstr ""
 
@@ -17791,7 +17790,7 @@ msgstr ""
 msgid "Slack Notifications"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:235
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:272
 msgid "Small size"
 msgstr ""
 
@@ -17912,7 +17911,7 @@ msgstr ""
 msgid "Spam protection"
 msgstr ""
 
-#: db/seeds/settings.rb:2324
+#: db/seeds/settings.rb:2325
 msgid "Special character required"
 msgstr ""
 
@@ -17993,12 +17992,12 @@ msgstr ""
 msgid "Start typing to find the ticket to merge into."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
 msgid "Start typing to search for text modules…"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:62
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
 msgid "Start typing to search for users…"
 msgstr ""
 
@@ -18006,7 +18005,7 @@ msgstr ""
 msgid "Start typing to search in Knowledge Base…"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:154
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 msgid "Start typing to search in knowledge base…"
 msgstr ""
 
@@ -18078,7 +18077,7 @@ msgstr ""
 msgid "State icon"
 msgstr ""
 
-#: db/seeds/settings.rb:5873
+#: db/seeds/settings.rb:5874
 msgid "Stats Backend"
 msgstr ""
 
@@ -18112,7 +18111,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:58
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerScreenBehavior/behaviorOptions.ts:12
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketScreenBehavior/behaviorOptions.ts:8
-#: db/seeds/settings.rb:3141
+#: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr ""
 
@@ -18146,11 +18145,11 @@ msgstr ""
 msgid "Stop after match enabled"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/system.coffee:13
+#: app/assets/javascripts/app/controllers/_manage/system.coffee:14
 msgid "Storage"
 msgstr ""
 
-#: db/seeds/settings.rb:427
+#: db/seeds/settings.rb:428
 msgid "Storage Method"
 msgstr ""
 
@@ -18158,27 +18157,27 @@ msgstr ""
 msgid "Store"
 msgstr ""
 
-#: db/seeds/settings.rb:6293
+#: db/seeds/settings.rb:6294
 msgid "Stores the DeepL configuration."
 msgstr ""
 
-#: db/seeds/settings.rb:5483
+#: db/seeds/settings.rb:5484
 msgid "Stores the GitHub configuration."
 msgstr ""
 
-#: db/seeds/settings.rb:5441
+#: db/seeds/settings.rb:5442
 msgid "Stores the GitLab configuration."
 msgstr ""
 
-#: db/seeds/settings.rb:6308
+#: db/seeds/settings.rb:6309
 msgid "Stores the LibreTranslate configuration."
 msgstr ""
 
-#: db/seeds/settings.rb:3315
+#: db/seeds/settings.rb:3316
 msgid "Stores the credentials (e.g. site key and secret) of the selected CAPTCHA provider."
 msgstr ""
 
-#: db/seeds/settings.rb:6841
+#: db/seeds/settings.rb:6842
 msgid "Stores the ticket summarization options (e.g. which content is visible)."
 msgstr ""
 
@@ -18201,7 +18200,7 @@ msgstr ""
 msgid "Subject"
 msgstr ""
 
-#: db/seeds/settings.rb:3516
+#: db/seeds/settings.rb:3517
 msgid "Subject & References - Additional search for same article subject and same message ID in references header if no follow-up was recognized using default settings."
 msgstr ""
 
@@ -18355,7 +18354,7 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: db/seeds/settings.rb:5966
+#: db/seeds/settings.rb:5967
 msgid "Support of multilingual Knowledge Base."
 msgstr ""
 
@@ -18402,7 +18401,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
-#: app/assets/javascripts/app/controllers/manage.coffee:51
+#: app/assets/javascripts/app/controllers/manage.coffee:52
 #: app/assets/javascripts/app/views/generic/history.jst.eco:15
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
@@ -18411,7 +18410,7 @@ msgstr ""
 msgid "System"
 msgstr ""
 
-#: db/seeds/settings.rb:3413
+#: db/seeds/settings.rb:3414
 msgid "System Address Display Name"
 msgstr ""
 
@@ -18453,15 +18452,15 @@ msgstr ""
 msgid "System translations can be contributed and shared with the community on our public platform %l. It sports a very convenient user interface based on Weblate, give it a try!"
 msgstr ""
 
-#: db/seeds/settings.rb:6043
+#: db/seeds/settings.rb:6044
 msgid "System-wide configuration of the query polling mechanism for ticket overviews."
 msgstr ""
 
-#: db/seeds/settings.rb:306
+#: db/seeds/settings.rb:307
 msgid "SystemID"
 msgstr ""
 
-#: db/seeds/settings.rb:3126
+#: db/seeds/settings.rb:3127
 msgid "Tab behaviour after ticket action"
 msgstr ""
 
@@ -18525,11 +18524,11 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: db/seeds/settings.rb:3544
+#: db/seeds/settings.rb:3545
 msgid "Take Reply-To header as sender/from of email and use the real name of origin from."
 msgstr ""
 
-#: db/seeds/settings.rb:3543
+#: db/seeds/settings.rb:3544
 msgid "Take Reply-To header as sender/from of email."
 msgstr ""
 
@@ -18640,7 +18639,7 @@ msgid "Text Modules"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:580
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:285
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:397
 msgid "Text editing"
 msgstr ""
 
@@ -18658,7 +18657,7 @@ msgstr ""
 msgid "Text module"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:75
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
 msgid "Text modules"
 msgstr ""
 
@@ -19227,7 +19226,7 @@ msgstr ""
 msgid "The device could not be deleted."
 msgstr ""
 
-#: db/seeds/settings.rb:2419
+#: db/seeds/settings.rb:2420
 msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr ""
 
@@ -19285,7 +19284,7 @@ msgstr ""
 msgid "The entry was created, but it is hidden by the current search or filter."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:81
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
 msgid "The entry was not a valid date and has been cleared."
 msgstr ""
 
@@ -19375,7 +19374,7 @@ msgstr ""
 msgid "The hours overlay"
 msgstr ""
 
-#: db/seeds/settings.rb:2394
+#: db/seeds/settings.rb:2395
 msgid "The identifier for a ticket, e.g. Ticket#, Call#, MyTicket#. The default is Ticket#."
 msgstr ""
 
@@ -19494,7 +19493,7 @@ msgstr ""
 msgid "The model list could not be fetched: %s"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:213
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
 msgid "The month picker"
 msgstr ""
@@ -19786,11 +19785,11 @@ msgstr ""
 msgid "The required parameter 'access_token' is missing."
 msgstr ""
 
-#: lib/external_credential/facebook.rb:23
+#: lib/external_credential/facebook.rb:24
 msgid "The required parameter 'application_id' is missing."
 msgstr ""
 
-#: lib/external_credential/facebook.rb:24
+#: lib/external_credential/facebook.rb:25
 msgid "The required parameter 'application_secret' is missing."
 msgstr ""
 
@@ -19802,21 +19801,21 @@ msgstr ""
 msgid "The required parameter 'business_id' is missing."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:27
-#: lib/external_credential/google.rb:26
-#: lib/external_credential/microsoft_base.rb:54
+#: lib/external_credential/exchange.rb:28
+#: lib/external_credential/google.rb:27
+#: lib/external_credential/microsoft_base.rb:57
 msgid "The required parameter 'client_id' is missing."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:28
-#: lib/external_credential/google.rb:27
-#: lib/external_credential/microsoft_base.rb:55
+#: lib/external_credential/exchange.rb:29
+#: lib/external_credential/google.rb:28
+#: lib/external_credential/microsoft_base.rb:58
 msgid "The required parameter 'client_secret' is missing."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:47
-#: lib/external_credential/google.rb:43
-#: lib/external_credential/microsoft_base.rb:80
+#: lib/external_credential/exchange.rb:48
+#: lib/external_credential/google.rb:44
+#: lib/external_credential/microsoft_base.rb:83
 msgid "The required parameter 'code' is missing."
 msgstr ""
 
@@ -19900,7 +19899,7 @@ msgstr ""
 msgid "The required value 'group_id' is missing."
 msgstr ""
 
-#: lib/ai/provider.rb:255
+#: lib/ai/provider.rb:260
 #: lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82
 #: lib/content_translation/html.rb:17
@@ -20105,11 +20104,11 @@ msgstr ""
 msgid "The test run was successful."
 msgstr ""
 
-#: db/seeds/settings.rb:3382
+#: db/seeds/settings.rb:3383
 msgid "The text at the beginning of the subject in an email forward, e. g. FWD."
 msgstr ""
 
-#: db/seeds/settings.rb:3360
+#: db/seeds/settings.rb:3361
 msgid "The text at the beginning of the subject in an email reply, e.g. RE, AW, or AS."
 msgstr ""
 
@@ -20226,8 +20225,8 @@ msgstr ""
 msgid "The user will be notified of the password change by email."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:55
-#: lib/external_credential/microsoft_base.rb:88
+#: lib/external_credential/exchange.rb:56
+#: lib/external_credential/microsoft_base.rb:91
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr ""
 
@@ -20278,7 +20277,7 @@ msgstr ""
 msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
 msgid "The year picker"
 msgstr ""
@@ -20351,7 +20350,7 @@ msgstr ""
 msgid "There is existing content. Do you want to overwrite it?"
 msgstr ""
 
-#: lib/external_credential/google.rb:15
+#: lib/external_credential/google.rb:16
 msgid "There is no Google app configured."
 msgstr ""
 
@@ -20443,7 +20442,7 @@ msgstr ""
 msgid "These permissions are invalid because they would lock you out."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/security.coffee:13
+#: app/assets/javascripts/app/controllers/_manage/security.coffee:14
 msgid "Third-party Applications"
 msgstr ""
 
@@ -20703,7 +20702,7 @@ msgstr ""
 msgid "This field was configured incorrectly and can't be submitted."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:216
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:217
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -20910,7 +20909,7 @@ msgstr ""
 msgid "This service shows you contacts of incoming calls and a caller list in realtime."
 msgstr ""
 
-#: db/seeds/settings.rb:7094
+#: db/seeds/settings.rb:7095
 msgid "This setting defines the token to access the support.zammad.com instance for package remote commands."
 msgstr ""
 
@@ -21056,11 +21055,11 @@ msgstr ""
 msgid "Ticket Categorizer"
 msgstr ""
 
-#: db/seeds/settings.rb:2496
+#: db/seeds/settings.rb:2497
 msgid "Ticket Conditions Expert Mode"
 msgstr ""
 
-#: db/seeds/settings.rb:2522
+#: db/seeds/settings.rb:2523
 msgid "Ticket Conditions Regular Expression Operators"
 msgstr ""
 
@@ -21080,43 +21079,43 @@ msgstr ""
 msgid "Ticket Group Dispatcher"
 msgstr ""
 
-#: db/seeds/settings.rb:2391
+#: db/seeds/settings.rb:2392
 msgid "Ticket Hook"
 msgstr ""
 
-#: db/seeds/settings.rb:2416
+#: db/seeds/settings.rb:2417
 msgid "Ticket Hook Divider"
 msgstr ""
 
-#: db/seeds/settings.rb:2437
+#: db/seeds/settings.rb:2438
 msgid "Ticket Hook Position"
 msgstr ""
 
-#: db/seeds/settings.rb:2469
+#: db/seeds/settings.rb:2470
 msgid "Ticket Last Contact Behaviour"
 msgstr ""
 
-#: db/seeds/settings.rb:2548
+#: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr ""
 
-#: db/seeds/settings.rb:2579
+#: db/seeds/settings.rb:2580
 msgid "Ticket Number Increment"
 msgstr ""
 
-#: db/seeds/settings.rb:2636
+#: db/seeds/settings.rb:2637
 msgid "Ticket Number Increment Date"
 msgstr ""
 
-#: db/seeds/settings.rb:2938
+#: db/seeds/settings.rb:2939
 msgid "Ticket Number ignore system_id"
 msgstr ""
 
-#: db/seeds/settings.rb:6562
+#: db/seeds/settings.rb:6563
 msgid "Ticket Organization Reassignment"
 msgstr ""
 
-#: db/seeds/settings.rb:6040
+#: db/seeds/settings.rb:6041
 msgid "Ticket Overview Query Polling"
 msgstr ""
 
@@ -21137,7 +21136,7 @@ msgstr ""
 msgid "Ticket Priority"
 msgstr ""
 
-#: db/seeds/settings.rb:1038
+#: db/seeds/settings.rb:1039
 msgid "Ticket Priority Icons"
 msgstr ""
 
@@ -21158,15 +21157,15 @@ msgstr ""
 msgid "Ticket States"
 msgstr ""
 
-#: db/seeds/settings.rb:3379
+#: db/seeds/settings.rb:3380
 msgid "Ticket Subject Forward"
 msgstr ""
 
-#: db/seeds/settings.rb:3357
+#: db/seeds/settings.rb:3358
 msgid "Ticket Subject Reply"
 msgstr ""
 
-#: db/seeds/settings.rb:3336
+#: db/seeds/settings.rb:3337
 msgid "Ticket Subject Size"
 msgstr ""
 
@@ -21177,15 +21176,15 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:2
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:7
 #: db/seeds/permissions.rb:245
-#: db/seeds/settings.rb:6824
+#: db/seeds/settings.rb:6825
 msgid "Ticket Summary"
 msgstr ""
 
-#: db/seeds/settings.rb:6838
+#: db/seeds/settings.rb:6839
 msgid "Ticket Summary Config"
 msgstr ""
 
-#: db/seeds/settings.rb:6857
+#: db/seeds/settings.rb:6858
 msgid "Ticket Summary Selector"
 msgstr ""
 
@@ -21205,11 +21204,11 @@ msgstr ""
 msgid "Ticket Title Rewriter"
 msgstr ""
 
-#: db/seeds/settings.rb:3010
+#: db/seeds/settings.rb:3011
 msgid "Ticket Trigger Loop Protection Articles Total"
 msgstr ""
 
-#: db/seeds/settings.rb:2991
+#: db/seeds/settings.rb:2992
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr ""
 
@@ -21417,7 +21416,7 @@ msgstr ""
 #: app/frontend/apps/mobile/pages/search/plugins/ticket.ts:9
 #: app/frontend/apps/mobile/pages/ticket/routes.ts:50
 #: app/frontend/apps/mobile/pages/ticket/views/TicketOverview.vue:158
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:226
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:323
 msgid "Tickets"
 msgstr ""
 
@@ -21454,7 +21453,7 @@ msgstr ""
 msgid "Tickets with \"%s\""
 msgstr ""
 
-#: db/seeds/settings.rb:2866
+#: db/seeds/settings.rb:2867
 msgid "Tickets with the same attributes were found."
 msgstr ""
 
@@ -21469,27 +21468,27 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_accounting_modal.coffee:12
 #: app/assets/javascripts/app/controllers/time_accounting.coffee:3
 #: db/seeds/permissions.rb:107
-#: db/seeds/settings.rb:4313
+#: db/seeds/settings.rb:4314
 msgid "Time Accounting"
 msgstr ""
 
-#: db/seeds/settings.rb:4376
+#: db/seeds/settings.rb:4377
 msgid "Time Accounting Custom Unit"
 msgstr ""
 
-#: db/seeds/settings.rb:4412
+#: db/seeds/settings.rb:4413
 msgid "Time Accounting Default Type"
 msgstr ""
 
-#: db/seeds/settings.rb:4340
+#: db/seeds/settings.rb:4341
 msgid "Time Accounting Selector"
 msgstr ""
 
-#: db/seeds/settings.rb:4394
+#: db/seeds/settings.rb:4395
 msgid "Time Accounting Types"
 msgstr ""
 
-#: db/seeds/settings.rb:4358
+#: db/seeds/settings.rb:4359
 msgid "Time Accounting Unit"
 msgstr ""
 
@@ -21550,7 +21549,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/models/job.coffee:14
 #: app/assets/javascripts/app/models/trigger.coffee:13
-#: db/seeds/settings.rb:222
+#: db/seeds/settings.rb:223
 #: lib/excel_sheet.rb:138
 msgid "Timezone"
 msgstr ""
@@ -21601,7 +21600,7 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: db/seeds/settings.rb:3660
+#: db/seeds/settings.rb:3661
 msgid "To archive all outgoing emails from Zammad to external, you can store a BCC email address here."
 msgstr ""
 
@@ -21663,14 +21662,14 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:285
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:263
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
 msgid "Toggle AM/PM mode"
 msgstr ""
@@ -21680,7 +21679,7 @@ msgid "Toggle article meta information"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:446
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:217
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:313
 msgid "Toggle dark mode"
 msgstr ""
 
@@ -21725,15 +21724,15 @@ msgstr ""
 msgid "Token authorization failed."
 msgstr ""
 
-#: db/seeds/settings.rb:5661
+#: db/seeds/settings.rb:5662
 msgid "Token for CTI."
 msgstr ""
 
-#: db/seeds/settings.rb:5565
+#: db/seeds/settings.rb:5566
 msgid "Token for Sipgate."
 msgstr ""
 
-#: db/seeds/settings.rb:3725
+#: db/seeds/settings.rb:3726
 msgid "Token for monitoring."
 msgstr ""
 
@@ -21771,7 +21770,7 @@ msgstr ""
 msgid "Total accounted time"
 msgstr ""
 
-#: db/seeds/settings.rb:1014
+#: db/seeds/settings.rb:1015
 msgid "Total display of the number of objects in a grouping."
 msgstr ""
 
@@ -21833,11 +21832,11 @@ msgstr ""
 msgid "Translation"
 msgstr ""
 
-#: db/seeds/settings.rb:6275
+#: db/seeds/settings.rb:6276
 msgid "Translation Provider"
 msgstr ""
 
-#: db/seeds/settings.rb:6260
+#: db/seeds/settings.rb:6261
 msgid "Translation Service"
 msgstr ""
 
@@ -21918,7 +21917,7 @@ msgstr ""
 msgid "Triggers activated by actions are executed whenever a ticket is created or updated, while triggers activated by time events are executed when certain times are reached (e.g. pending time, escalation)."
 msgstr ""
 
-#: db/seeds/settings.rb:6393
+#: db/seeds/settings.rb:6394
 msgid "Trusted SSO Proxy IPs"
 msgstr ""
 
@@ -22000,23 +21999,23 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:71
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:45
-#: db/seeds/settings.rb:1446
+#: db/seeds/settings.rb:1447
 msgid "Twitter"
 msgstr ""
 
-#: db/seeds/settings.rb:1454
+#: db/seeds/settings.rb:1455
 msgid "Twitter App Credentials"
 msgstr ""
 
-#: db/seeds/settings.rb:1447
+#: db/seeds/settings.rb:1448
 msgid "Twitter Developer Site"
 msgstr ""
 
-#: db/seeds/settings.rb:1461
+#: db/seeds/settings.rb:1462
 msgid "Twitter Key"
 msgstr ""
 
-#: db/seeds/settings.rb:1467
+#: db/seeds/settings.rb:1468
 msgid "Twitter Secret"
 msgstr ""
 
@@ -22028,13 +22027,13 @@ msgstr ""
 msgid "Twitter status"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/security.coffee:11
+#: app/assets/javascripts/app/controllers/_manage/security.coffee:12
 #: app/assets/javascripts/app/views/profile/password.jst.eco:22
 #: db/seeds/permissions.rb:499
 msgid "Two-factor Authentication"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_manage/security.coffee:11
+#: app/assets/javascripts/app/controllers/_manage/security.coffee:12
 msgid "Two-factor Authentication Methods"
 msgstr ""
 
@@ -22120,11 +22119,11 @@ msgstr ""
 msgid "UID"
 msgstr ""
 
-#: db/seeds/settings.rb:2053
+#: db/seeds/settings.rb:2054
 msgid "UID Attribute Name"
 msgstr ""
 
-#: db/seeds/settings.rb:2187
+#: db/seeds/settings.rb:2188
 msgid "UID Field"
 msgstr ""
 
@@ -22386,7 +22385,7 @@ msgid "Update Time"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:516
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:249
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:353
 msgid "Update as closed"
 msgstr ""
 
@@ -22423,7 +22422,7 @@ msgstr ""
 msgid "Update successful."
 msgstr ""
 
-#: db/seeds/settings.rb:6574
+#: db/seeds/settings.rb:6575
 msgid "Update the most recent tickets."
 msgstr ""
 
@@ -22640,7 +22639,7 @@ msgstr ""
 msgid "Use one of your safely stored recovery codes."
 msgstr ""
 
-#: db/seeds/settings.rb:779
+#: db/seeds/settings.rb:780
 msgid "Use subject field for emails. If disabled, the ticket title will be used as subject."
 msgstr ""
 
@@ -22652,11 +22651,11 @@ msgstr ""
 msgid "Use the left and right arrow keys to resize the column."
 msgstr ""
 
-#: db/seeds/settings.rb:2483
+#: db/seeds/settings.rb:2484
 msgid "Use the start time of the last customer thread (which may consist of multiple articles)."
 msgstr ""
 
-#: db/seeds/settings.rb:2482
+#: db/seeds/settings.rb:2483
 msgid "Use the time of the very last customer article."
 msgstr ""
 
@@ -22665,7 +22664,7 @@ msgid "Use this switch to start synchronization of your LDAP sources."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:143
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:106
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:156
 msgid "Used anywhere"
 msgstr ""
 
@@ -22682,12 +22681,12 @@ msgid "Used in"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:336
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:163
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:250
 msgid "Used in lists (views and results)"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:353
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:186
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:275
 msgid "Used in object views"
 msgstr ""
 
@@ -22700,11 +22699,11 @@ msgid "Used when composing a Ticket article"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:584
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:289
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:401
 msgid "Used when composing a text"
 msgstr ""
 
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:262
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:369
 msgid "Used when composing a ticket article"
 msgstr ""
 
@@ -22712,7 +22711,7 @@ msgstr ""
 msgid "Used when viewing a Ticket"
 msgstr ""
 
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:230
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:327
 msgid "Used when viewing a ticket"
 msgstr ""
 
@@ -22746,7 +22745,7 @@ msgstr ""
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundForm.ts:117
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailOutboundForm.ts:79
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/TopBarHeaderFull.vue:24
-#: app/frontend/apps/desktop/pages/user/components/UserDetailViewContent.vue:42
+#: app/frontend/apps/desktop/pages/user/components/UserDetailViewContent.vue:43
 #: app/frontend/apps/desktop/pages/user/routes.ts:9
 #: app/frontend/apps/mobile/pages/user/routes.ts:7
 #: app/frontend/apps/mobile/pages/user/views/UserDetailView.vue:32
@@ -22774,11 +22773,11 @@ msgstr ""
 msgid "User Mismatch"
 msgstr ""
 
-#: db/seeds/settings.rb:272
+#: db/seeds/settings.rb:273
 msgid "User Name Format"
 msgstr ""
 
-#: db/seeds/settings.rb:694
+#: db/seeds/settings.rb:695
 msgid "User Organization Selector - email"
 msgstr ""
 
@@ -22786,7 +22785,7 @@ msgstr ""
 msgid "User authorization failed."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:52
+#: app/assets/javascripts/app/controllers/audit_log.coffee:53
 msgid "User changes only"
 msgstr ""
 
@@ -22807,11 +22806,11 @@ msgstr ""
 msgid "User documentation"
 msgstr ""
 
-#: lib/external_credential/google.rb:51
+#: lib/external_credential/google.rb:52
 msgid "User email could not be extracted from 'id_token'."
 msgstr ""
 
-#: db/seeds/settings.rb:1256
+#: db/seeds/settings.rb:1257
 msgid "User email for multiple users"
 msgstr ""
 
@@ -22875,7 +22874,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:204
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/AvatarMenu.vue:48
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:126
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:198
 msgid "User menu"
 msgstr ""
 
@@ -22922,7 +22921,7 @@ msgstr ""
 msgid "Username for proxy connection"
 msgstr ""
 
-#: db/seeds/settings.rb:598
+#: db/seeds/settings.rb:599
 msgid "Username for proxy connection."
 msgstr ""
 
@@ -22940,7 +22939,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:61
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
 #: db/seeds/groups.rb:5
 #: db/seeds/permissions.rb:11
 msgid "Users"
@@ -23008,19 +23007,19 @@ msgstr ""
 msgid "Variables"
 msgstr ""
 
-#: db/seeds/settings.rb:6999
+#: db/seeds/settings.rb:7000
 msgid "Vector DB"
 msgstr ""
 
-#: db/seeds/settings.rb:7014
+#: db/seeds/settings.rb:7015
 msgid "Vector DB indexed embedding configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:7038
+#: db/seeds/settings.rb:7039
 msgid "Vector DB knowledge base chunking strategy"
 msgstr ""
 
-#: db/seeds/settings.rb:7026
+#: db/seeds/settings.rb:7027
 msgid "Vector DB knowledge base excluded categories"
 msgstr ""
 
@@ -23036,7 +23035,7 @@ msgstr ""
 msgid "Verification email could not be sent."
 msgstr ""
 
-#: db/seeds/settings.rb:2069
+#: db/seeds/settings.rb:2070
 msgid "Verification of the TLS connection to the IDP SSO target URL. Only relevant during setting up SAML authentication."
 msgstr ""
 
@@ -23222,12 +23221,12 @@ msgid "Warning"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:34
-#: db/seeds/settings.rb:2853
+#: db/seeds/settings.rb:2854
 msgid "Warning message"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:33
-#: db/seeds/settings.rb:2836
+#: db/seeds/settings.rb:2837
 msgid "Warning title"
 msgstr ""
 
@@ -23247,11 +23246,11 @@ msgstr ""
 msgid "Web (in)"
 msgstr ""
 
-#: db/seeds/settings.rb:7104
+#: db/seeds/settings.rb:7105
 msgid "Web Push VAPID Private Key"
 msgstr ""
 
-#: db/seeds/settings.rb:7117
+#: db/seeds/settings.rb:7118
 msgid "Web Push VAPID Public Key"
 msgstr ""
 
@@ -23260,11 +23259,11 @@ msgstr ""
 msgid "Web Server Configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:366
+#: db/seeds/settings.rb:367
 msgid "WebSocket backend"
 msgstr ""
 
-#: db/seeds/settings.rb:377
+#: db/seeds/settings.rb:378
 msgid "WebSocket port"
 msgstr ""
 
@@ -23320,11 +23319,11 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:101
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:87
-#: db/seeds/settings.rb:1927
+#: db/seeds/settings.rb:1928
 msgid "Weibo"
 msgstr ""
 
-#: db/seeds/settings.rb:1935
+#: db/seeds/settings.rb:1936
 msgid "Weibo App Credentials"
 msgstr ""
 
@@ -23511,11 +23510,11 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/text_tool.coffee:30
 #: db/seeds/permissions.rb:251
-#: db/seeds/settings.rb:6875
+#: db/seeds/settings.rb:6876
 msgid "Writing Assistant"
 msgstr ""
 
-#: db/seeds/settings.rb:6889
+#: db/seeds/settings.rb:6890
 msgid "Writing Assistant Fixed Instructions"
 msgstr ""
 
@@ -23538,7 +23537,7 @@ msgid "Writing assistant could not generate text. Please try again or contact yo
 msgstr ""
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:88
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:94
 msgid "Year"
 msgstr ""
 
@@ -23597,19 +23596,19 @@ msgstr ""
 msgid "You are part of the BETA UI feedback program."
 msgstr ""
 
-#: app/models/transaction/notification.rb:124
+#: app/models/transaction/notification.rb:133
 msgid "You are receiving this because you are a member of the group of this ticket."
 msgstr ""
 
-#: app/models/transaction/notification.rb:197
+#: app/models/transaction/notification.rb:202
 msgid "You are receiving this because you are out-of-office replacement for a participant of this ticket."
 msgstr ""
 
-#: app/models/transaction/notification.rb:92
+#: app/models/transaction/notification.rb:101
 msgid "You are receiving this because you are the owner of this ticket."
 msgstr ""
 
-#: app/models/transaction/notification.rb:86
+#: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr ""
 
@@ -24026,7 +24025,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/google/app_config.jst.eco:23
 #: app/assets/javascripts/app/views/microsoft365/app_config.jst.eco:31
 #: app/assets/javascripts/app/views/microsoft_graph/app_config.jst.eco:31
-#: db/seeds/settings.rb:1474
+#: db/seeds/settings.rb:1475
 msgid "Your callback URL"
 msgstr ""
 
@@ -24151,7 +24150,7 @@ msgstr ""
 msgid "[undeliverable] Message too large\nDear #{mail.from_display_name},\n\nUnfortunately your email titled \"#{mail.subject}\" could not be delivered to one or more recipients.\n\nYour message was #{mail.msg_size} MB but we only accept messages up to #{config.postmaster_max_size} MB.\n\nPlease reduce the message size and try again. Thank you for your understanding.\n\nRegretfully,\n\nPostmaster of #{config.fqdn}\n"
 msgstr ""
 
-#: db/seeds/settings.rb:256
+#: db/seeds/settings.rb:257
 msgid "absolute - e. g. \"Monday 09:30\" or \"Tuesday 23. Feb 14:20\""
 msgstr ""
 
@@ -24487,15 +24486,15 @@ msgstr ""
 msgid "descending"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchResultList/QuickSearchResultList.vue:132
+#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchResultList/QuickSearchResultList.vue:133
 msgid "detailed search"
 msgstr ""
 
-#: db/seeds/settings.rb:1303
+#: db/seeds/settings.rb:1304
 msgid "developer password"
 msgstr ""
 
-#: db/seeds/settings.rb:1198
+#: db/seeds/settings.rb:1199
 msgid "disabled"
 msgstr ""
 
@@ -24744,7 +24743,7 @@ msgstr ""
 msgid "hours"
 msgstr ""
 
-#: db/seeds/settings.rb:2183
+#: db/seeds/settings.rb:2184
 msgid "https://example.com"
 msgstr ""
 
@@ -24758,11 +24757,11 @@ msgstr ""
 msgid "i-doit"
 msgstr ""
 
-#: db/seeds/settings.rb:5398
+#: db/seeds/settings.rb:5399
 msgid "i-doit config"
 msgstr ""
 
-#: db/seeds/settings.rb:5371
+#: db/seeds/settings.rb:5372
 msgid "i-doit integration"
 msgstr ""
 
@@ -24861,7 +24860,7 @@ msgstr ""
 msgid "internal"
 msgstr ""
 
-#: db/seeds/settings.rb:1286
+#: db/seeds/settings.rb:1287
 msgid "internal database"
 msgstr ""
 
@@ -25005,7 +25004,7 @@ msgstr ""
 msgid "is the wrong length (should be 1 character)"
 msgstr ""
 
-#: app/models/user.rb:952
+#: app/models/user.rb:950
 msgid "is too long"
 msgstr ""
 
@@ -25037,7 +25036,7 @@ msgstr ""
 msgid "just now"
 msgstr ""
 
-#: db/seeds/settings.rb:2453
+#: db/seeds/settings.rb:2454
 msgid "left"
 msgstr ""
 
@@ -25235,7 +25234,7 @@ msgstr ""
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationDetails.vue:82
 #: app/frontend/shared/components/EntityAttributes/attributes/AttributeBoolean/AttributeBoolean.vue:13
 #: app/frontend/shared/entities/core/attributes/form/resolver/fields/active.ts:13
-#: db/seeds/settings.rb:681
+#: db/seeds/settings.rb:682
 msgid "no"
 msgstr ""
 
@@ -25266,7 +25265,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/integration/idoit_object_result.jst.eco:3
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:27
 #: app/assets/javascripts/app/views/widget/ticket_stats_list.jst.eco:7
-#: db/seeds/settings.rb:2455
+#: db/seeds/settings.rb:2456
 msgid "none"
 msgstr ""
 
@@ -25285,7 +25284,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:113
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:102
 #: app/assets/javascripts/app/controllers/_ui_element/object_selector.coffee:140
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:132
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:138
 msgid "not set"
 msgstr ""
 
@@ -25421,7 +25420,7 @@ msgstr ""
 msgid "relative"
 msgstr ""
 
-#: db/seeds/settings.rb:255
+#: db/seeds/settings.rb:256
 msgid "relative - e. g. \"2 hours ago\" or \"2 days and 15 minutes ago\""
 msgstr ""
 
@@ -25458,11 +25457,11 @@ msgstr ""
 msgid "required"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:103
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:123
 msgid "resizable image"
 msgstr ""
 
-#: db/seeds/settings.rb:2454
+#: db/seeds/settings.rb:2455
 msgid "right"
 msgstr ""
 
@@ -25553,19 +25552,19 @@ msgstr ""
 msgid "shown"
 msgstr ""
 
-#: db/seeds/settings.rb:5562
+#: db/seeds/settings.rb:5563
 msgid "sipgate.io Token"
 msgstr ""
 
-#: db/seeds/settings.rb:5596
+#: db/seeds/settings.rb:5597
 msgid "sipgate.io alternative FQDN"
 msgstr ""
 
-#: db/seeds/settings.rb:5583
+#: db/seeds/settings.rb:5584
 msgid "sipgate.io config"
 msgstr ""
 
-#: db/seeds/settings.rb:5534
+#: db/seeds/settings.rb:5535
 msgid "sipgate.io integration"
 msgstr ""
 
@@ -25667,7 +25666,7 @@ msgstr ""
 msgid "till (relative)"
 msgstr ""
 
-#: db/seeds/settings.rb:257
+#: db/seeds/settings.rb:258
 msgid "timestamp - e. g. \"2018-08-30 14:30\""
 msgstr ""
 
@@ -25838,7 +25837,7 @@ msgstr ""
 #: app/frontend/shared/components/EntityAttributes/attributes/AttributeBoolean/AttributeBoolean.vue:13
 #: app/frontend/shared/entities/core/attributes/form/resolver/fields/active.ts:12
 #: db/seeds/object_manager_attributes.rb:1533
-#: db/seeds/settings.rb:680
+#: db/seeds/settings.rb:681
 msgid "yes"
 msgstr ""
 
@@ -25859,17 +25858,17 @@ msgid "|Right| means |Some Subject [Ticket#12345]|"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:410
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:200
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:294
 msgid "…add object link URL"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:403
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:195
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:288
 msgid "…add object title"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:632
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:328
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:440
 msgid "…of whole text area"
 msgstr ""
 

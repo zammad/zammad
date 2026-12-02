@@ -1,6 +1,7 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 require 'rails_helper'
+require 'system/examples/settings_tabs_routing_examples'
 
 RSpec.describe 'Manage > Settings > Security', type: :system do
   describe 'Manage Two-Factor Authentication' do
@@ -264,5 +265,9 @@ RSpec.describe 'Manage > Settings > Security', type: :system do
       include_examples 'for third-party applications settings'
       include_examples 'Display callback urls for third-party applications #3622'
     end
+  end
+
+  describe 'tab routing' do
+    it_behaves_like 'routing settings page tabs', 'security', %w[base password two_factor_auth]
   end
 end
