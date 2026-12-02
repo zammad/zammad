@@ -38,4 +38,65 @@ RSpec.describe User, '.search', :aggregate_failures do
     expect(search('Max% Hu_er')).to eq([person.id])
     expect(search('Max_ Hu%er')).to be_empty
   end
+
+  describe 'role filter' do
+    let(:firstname)    { "RoleFilter#{SecureRandom.hex(8)}" }
+    let!(:other_agent) { create(:agent, firstname:) }
+    let!(:customer)    { create(:customer, firstname:) }
+
+    shared_examples 'filtering by role' do
+      it 'is not restricted by role without role ids or permissions' do
+        expect(search(firstname)).to contain_exactly(other_agent.id, customer.id)
+      end
+
+      it 'filters by role ids' do
+        expect(search(firstname, role_ids: [Role.lookup(name: 'Agent').id])).to contain_exactly(other_agent.id)
+      end
+
+      it 'filters by permissions' do
+        expect(search(firstname, permissions: ['ticket.customer'])).to contain_exactly(customer.id)
+      end
+
+      context 'with role ids and permissions' do
+        let(:agent_role_id) { Role.lookup(name: 'Agent').id }
+
+        it 'returns the users of either' do
+          expect(search(firstname, role_ids: [agent_role_id], permissions: ['ticket.customer'])).to contain_exactly(other_agent.id, customer.id)
+          expect(search(firstname, role_ids: agent_role_id, permissions: ['ticket.customer'])).to contain_exactly(other_agent.id, customer.id)
+          expect(search(firstname, role_ids: agent_role_id.to_s, permissions: ['ticket.customer'])).to contain_exactly(other_agent.id, customer.id)
+        end
+
+        it 'ignores a blank role id' do
+          expect(search(firstname, role_ids: '', permissions: ['ticket.customer'])).to contain_exactly(customer.id)
+        end
+      end
+
+      context 'with an empty role filter' do
+        it 'returns nobody for permissions that no active role holds' do
+          expect(search(firstname, permissions: ['does.not.exist'])).to be_empty
+        end
+
+        it 'returns nobody for an empty list of role ids' do
+          expect(search(firstname, role_ids: [])).to be_empty
+          expect(search(firstname, role_ids: [''])).to be_empty
+        end
+
+        it 'returns nobody for a blank role id' do
+          expect(search(firstname, role_ids: '')).to be_empty
+        end
+      end
+    end
+
+    context 'with the database' do
+      it_behaves_like 'filtering by role'
+    end
+
+    context 'with Elasticsearch', searchindex: true do
+      before do
+        searchindex_model_reload([described_class])
+      end
+
+      it_behaves_like 'filtering by role'
+    end
+  end
 end
