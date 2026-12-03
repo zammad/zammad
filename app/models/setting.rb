@@ -166,8 +166,8 @@ reload config settings
     preferences[:protected].present?
   end
 
-  # Shared by SettingPolicy and its denial message, so the two cannot name different permissions.
-  # Only a missing permission falls back to admin: an empty list still grants nobody.
+  # Shared by SettingPolicy, its denial message and the change notices, so they read the same list.
+  # The notices resolve literal names only; an empty list grants nobody, only a missing one falls back to admin.
   def required_permission
     preferences[:permission] || ['admin']
   end
@@ -330,18 +330,10 @@ reload config settings
   end
 
   def notify_clients_send(data)
-    permissions = preferences['permission']
+    return if protected?
 
-    if permissions.present?
-      User.with_permissions(permissions).each do |user|
-        PushMessages.send_to(user.id, data[:message])
-      end
-
-      return
-    end
-
-    User.with_permissions('admin.*').each do |user|
-      PushMessages.send_to(user.id, data[:message])
+    User.with_permissions(required_permission).pluck(:id).each do |user_id|
+      PushMessages.send_to(user_id, data[:message])
     end
   end
 

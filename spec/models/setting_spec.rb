@@ -396,6 +396,55 @@ RSpec.describe Setting, type: :model do
     end
   end
 
+  describe 'change notices' do
+    let(:admin)          { create(:admin) }
+    let(:agent)          { create(:agent) }
+    let(:branding_admin) { create(:user, roles: [create(:role, permission_names: 'admin.branding')]) }
+    let(:setting)        { create(:setting, state: 'initial', preferences:) }
+
+    before do
+      admin && agent && branding_admin && setting
+      allow(PushMessages).to receive(:send_to)
+
+      setting.update!(state: 'changed')
+    end
+
+    context 'when setting has no permission' do
+      let(:preferences) { {} }
+
+      it 'notifies full admins only', :aggregate_failures do
+        expect(PushMessages).to have_received(:send_to).with(admin.id, include(event: 'Setting:update'))
+        expect(PushMessages).not_to have_received(:send_to).with(branding_admin.id, anything)
+        expect(PushMessages).not_to have_received(:send_to).with(agent.id, anything)
+      end
+    end
+
+    context 'when setting requires a partial admin permission' do
+      let(:preferences) { { permission: ['admin.branding'] } }
+
+      it 'notifies the holders of that permission and full admins', :aggregate_failures do
+        expect(PushMessages).to have_received(:send_to).with(branding_admin.id, include(event: 'Setting:update'))
+        expect(PushMessages).to have_received(:send_to).with(admin.id, include(event: 'Setting:update'))
+      end
+    end
+
+    context 'when setting has an empty permission list' do
+      let(:preferences) { { permission: [] } }
+
+      it 'notifies nobody' do
+        expect(PushMessages).not_to have_received(:send_to)
+      end
+    end
+
+    context 'when setting is protected' do
+      let(:preferences) { { permission: ['admin'], protected: true } }
+
+      it 'notifies nobody' do
+        expect(PushMessages).not_to have_received(:send_to)
+      end
+    end
+  end
+
   # A configuration change made while one of the switches was off must not be lost: re-enabling
   # compares what the index holds against what is configured now, rather than assuming a disabled
   # switch means nothing to reconcile.

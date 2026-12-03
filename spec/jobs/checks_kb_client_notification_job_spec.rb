@@ -26,14 +26,8 @@ RSpec.describe ChecksKbClientNotificationJob, performs_jobs: true, type: :job do
 
         args.each do |key, value|
           it "#{key} #{value ? 'is' : 'not'} notified", aggregate_failures: true do
-            times = if key == :admin
-                      5
-                    else
-                      1
-                    end
-
             if value
-              expect(PushMessages).to have_received(:send_to).exactly(times).times.with(send(key).id, any_args)
+              expect(PushMessages).to have_received(:send_to).once.with(send(key).id, include(event: 'kb_data_changed'))
             else
               expect(PushMessages).not_to have_received(:send_to).with(send(key).id, any_args)
             end
