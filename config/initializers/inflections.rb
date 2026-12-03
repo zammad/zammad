@@ -34,4 +34,5 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   inflect.acronym 'OCR'
   inflect.acronym 'DeepL'
   inflect.acronym 'MCP'
+  inflect.acronym 'GIF'
 end

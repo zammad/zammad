@@ -155,6 +155,23 @@ RSpec.describe Service::AI::Ticket::PreProcessArticleContent do
       end
     end
 
+    context 'with a GIF attachment' do
+      subject(:service_result) { described_class.execute(articles: [article]) }
+
+      let(:article) { create(:ticket_article, ticket:, content_type: 'text/html', body: 'some text') }
+      let!(:gif)    { create(:store, object: 'Ticket::Article', o_id: article.id, filename: 'error.gif', data: Rails.root.join('spec/fixtures/files/image/animated.gif').binread, preferences: { 'Content-Type' => 'image/gif' }) }
+
+      before do
+        allow(AI::PromptImage).to receive(:readable_format?).and_call_original
+        allow(AI::PromptImage).to receive(:readable_format?).with('gif').and_return(true)
+        allow_any_instance_of(AI::Provider::ZammadAI).to receive(:ask).with(hash_including(prompt_image: gif)).and_return('Error 4711')
+      end
+
+      it 'reads its text' do
+        expect(service_result).to contain_exactly(include(text: 'some text', attachments: [{ text: 'Error 4711', type: 'image/gif' }]))
+      end
+    end
+
     context 'with images whose format cannot be read' do
       subject(:service_result) { described_class.execute(articles: [article]) }
 
@@ -166,6 +183,7 @@ RSpec.describe Service::AI::Ticket::PreProcessArticleContent do
         end
 
         allow(AI::PromptImage).to receive(:readable_format?).and_call_original
+        allow(AI::PromptImage).to receive(:readable_format?).with('gif').and_return(false)
         allow(AI::PromptImage).to receive(:readable_format?).with('webp').and_return(false)
         allow(Service::AI::Feature::OCR).to receive(:execute)
       end

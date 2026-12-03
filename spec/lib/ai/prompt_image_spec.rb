@@ -49,14 +49,44 @@ RSpec.describe AI::PromptImage do
     end
   end
 
+  describe 'a GIF' do
+    let(:content) { Rails.root.join('spec/fixtures/files/image/animated.gif').binread }
+
+    before { skip 'the installed imlib2 cannot read GIF' if !described_class.readable_format?('gif') }
+
+    it 'sends the first frame of an animation as PNG', :aggregate_failures do
+      expect(prompt_image.media_type).to eq('image/png')
+
+      image = decode(prompt_image.data)
+      pixel = image[5, 5]
+
+      expect(image.dimensions).to eq([40, 20])
+      expect([pixel.red, pixel.green, pixel.blue]).to eq([255, 255, 255])
+    end
+
+    context 'when it declares more pixels than are read' do
+      let(:content) { declared_gif(30_000, 30_000) }
+
+      before { allow(Rszr::Image).to receive(:load).and_call_original }
+
+      it 'raises an error without loading it', :aggregate_failures do
+        expect { prompt_image.data }.to raise_error(described_class::Error, 'Image exceeds the maximum resizable pixel count.')
+        expect(Rszr::Image).not_to have_received(:load)
+      end
+    end
+  end
+
   describe '.readable_mime_type?' do
     it 'accepts the supported image types, also with a stored upper-case type', :aggregate_failures do
       expect(described_class.readable_mime_type?('image/jpeg')).to be(true)
       expect(described_class.readable_mime_type?('IMAGE/PNG')).to be(true)
     end
 
-    it 'rejects GIF and anything else', :aggregate_failures do
-      expect(described_class.readable_mime_type?('image/gif')).to be(false)
+    it 'accepts GIF where the installed imlib2 reads it' do
+      expect(described_class.readable_mime_type?('image/gif')).to eq(described_class.readable_format?('gif'))
+    end
+
+    it 'rejects anything else', :aggregate_failures do
       expect(described_class.readable_mime_type?('application/pdf')).to be(false)
       expect(described_class.readable_mime_type?(nil)).to be(false)
     end
@@ -188,7 +218,7 @@ RSpec.describe AI::PromptImage do
 
   describe 'invalid content' do
     context 'with an unsupported format' do
-      let(:content) { "GIF89a\x01\x00\x01\x00\x80\x00\x00".b }
+      let(:content) { '%PDF-1.7'.b }
 
       it 'raises an error' do
         expect { prompt_image.data }.to raise_error(described_class::Error, %r{unsupported format})

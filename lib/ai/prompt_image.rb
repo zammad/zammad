@@ -10,17 +10,18 @@ class AI::PromptImage
   MAX_BYTES    = 3_750_000
   JPEG_QUALITY = 90
 
-  # GIF is left out: imlib2 decodes its pixels even when only the header is read.
+  # An animated GIF is read by its first frame, as the providers that take GIFs do.
   SOURCE_FORMATS = {
     'jpeg' => ->(head) { head.start_with?("\xFF\xD8\xFF".b) },
     'png'  => ->(head) { head.start_with?("\x89PNG".b) },
     'tiff' => ->(head) { head.start_with?("II*\x00".b, "MM\x00*".b) },
     'bmp'  => ->(head) { head.start_with?('BM'.b) },
     'webp' => ->(head) { head.start_with?('RIFF'.b) && head.byteslice(8, 4) == 'WEBP'.b },
+    'gif'  => ->(head) { head.start_with?('GIF8'.b) },
   }.freeze
 
   # The leading bytes of SOURCE_FORMATS, which it checks more strictly.
-  SIGNATURES = ["\xFF\xD8\xFF".b, "\x89PNG".b, "II*\x00".b, "MM\x00*".b, 'BM'.b, 'RIFF'.b].freeze
+  SIGNATURES = ["\xFF\xD8\xFF".b, "\x89PNG".b, "II*\x00".b, "MM\x00*".b, 'BM'.b, 'RIFF'.b, 'GIF8'.b].freeze
 
   MIME_TYPES = {
     'image/jpeg' => 'jpeg',
@@ -29,6 +30,7 @@ class AI::PromptImage
     'image/tiff' => 'tiff',
     'image/bmp'  => 'bmp',
     'image/webp' => 'webp',
+    'image/gif'  => 'gif',
   }.freeze
 
   # imlib2 builds the loaders of these formats only optionally, so a one-pixel sample tells whether it can read them.
@@ -36,6 +38,7 @@ class AI::PromptImage
     'tiff' => 'SUkqABYAAAB4nAEDAPz/////Bf0C/gwAAAEDAAEAAAABAAAAAQEDAAEAAAABAAAAAgEDAAMAAACsAAAAAwEDAAEAAAAIAAAABgEDAAEAAAACAAAAEQEEAAEAAAAIAAAAEgEDAAEAAAABAAAAFQEDAAEAAAADAAAAFgEDAAEAAACqCgAAFwEEAAEAAAAOAAAAHAEDAAEAAAABAAAAKAEDAAEAAAABAAAAAAAAAAgACAAIAA==',
     'bmp'  => 'Qk06AAAAAAAAADYAAAAoAAAAAQAAAAEAAAABABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAA////AA==',
     'webp' => 'UklGRkAAAABXRUJQVlA4WAoAAAAQAAAAAAAAAAAAQUxQSAIAAAAAAFZQOCAYAAAAMAEAnQEqAQABAAPAZCWkAANwAP7zBAAA',
+    'gif'  => 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
   }.freeze
 
   class Error < StandardError; end

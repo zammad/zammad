@@ -48,6 +48,32 @@ RSpec.describe Service::ImageProcessing::ValidateDecodable do
       end
     end
 
+    context 'with a GIF that declares more pixels than accepted' do
+      let(:signatures) { ['GIF8'.b] }
+
+      before { allow(Rszr::Image).to receive(:load).and_call_original }
+
+      {
+        'on its canvas'    => [30_000, 30_000, []],
+        'in a later frame' => [1, 1, [[0, 0, 1, 1], [0, 0, 30_000, 30_000]]],
+      }.each do |where, (width, height, frames)|
+        it "raises an error without loading it, when it declares them #{where}", :aggregate_failures do
+          expect { described_class.execute(content: declared_gif(width, height, frames:), signatures:, pixels_max:) }
+            .to raise_error(described_class::OversizedError, 'Image exceeds the maximum resizable pixel count.')
+          expect(Rszr::Image).not_to have_received(:load)
+        end
+      end
+    end
+
+    context 'with a GIF signature only' do
+      let(:content)    { 'GIF89a'.b }
+      let(:signatures) { ['GIF8'.b] }
+
+      it 'raises an error' do
+        expect { service.execute }.to raise_error(described_class::UnsupportedFormatError)
+      end
+    end
+
     context 'with more pixels than accepted' do
       let(:pixels_max) { 999_999 }
 

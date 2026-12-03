@@ -22,6 +22,7 @@ class Service::ImageProcessing::ValidateDecodable < Service::Base
 
   def execute
     raise_unsupported_format if !supported_format?
+    raise_oversized if declared_gif_pixels.to_i > pixels_max
 
     Tempfile.create(binmode: true) do |file|
       file.write(content)
@@ -30,7 +31,7 @@ class Service::ImageProcessing::ValidateDecodable < Service::Base
       pixel_count = pixels(file.path)
 
       raise_unsupported_format(EmptyImageError) if pixel_count.zero?
-      raise OversizedError, __('Image exceeds the maximum resizable pixel count.') if pixel_count > pixels_max
+      raise_oversized if pixel_count > pixels_max
 
       block ? block.call(file.path) : true
     end
@@ -49,6 +50,19 @@ class Service::ImageProcessing::ValidateDecodable < Service::Base
     image.width * image.height
   rescue Rszr::LoadError
     raise_unsupported_format
+  end
+
+  # imlib2 decodes a GIF's frames even when only its size is read, so the sizes its header declares are checked first.
+  def declared_gif_pixels
+    return if !GIFFrameSizes.gif?(content)
+
+    GIFFrameSizes.new(content).max_pixels
+  rescue GIFFrameSizes::Error
+    raise_unsupported_format
+  end
+
+  def raise_oversized
+    raise OversizedError, __('Image exceeds the maximum resizable pixel count.')
   end
 
   def raise_unsupported_format(error_class = UnsupportedFormatError)
