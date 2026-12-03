@@ -32,7 +32,7 @@ describe('CommonTicketStateIndicator.vue', () => {
       label: 'pending reminder',
     })
 
-    expect(view.getByIconName('clock-history')).toBeInTheDocument()
+    expect(view.getByIconName('clock-pending')).toBeInTheDocument()
   })
 
   it('renders pending reached state correctly', () => {

@@ -21,7 +21,7 @@ const iconName = computed(() => {
     case EnumTicketStateColorCode.Closed:
       return 'check-circle-outline'
     case EnumTicketStateColorCode.Pending:
-      return 'clock-history'
+      return 'clock-pending'
     case EnumTicketStateColorCode.PendingReached:
       return 'clock-fill'
     case EnumTicketStateColorCode.Escalating:
