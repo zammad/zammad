@@ -464,9 +464,18 @@ describe('Ticket detail view - keyboard shortcuts', () => {
 
   describe('arrow keys', () => {
     it('navigate the articles only while nothing has the focus', async () => {
+      const scrollIntoView = vi.spyOn(domUtils, 'scrollIntoView')
+
       const view = await visitTicket()
 
-      const scrollIntoView = vi.spyOn(domUtils, 'scrollIntoView')
+      // The view scrolls to the last article once after loading, on a timer.
+      await waitFor(() =>
+        expect(scrollIntoView).toHaveBeenCalledWith(
+          expect.anything(),
+          'end',
+          expect.objectContaining({ behavior: 'instant' }),
+        ),
+      )
       scrollIntoView.mockClear()
 
       const noteButton = view.getAllByRole('button', { name: 'Add internal note' })[0]
