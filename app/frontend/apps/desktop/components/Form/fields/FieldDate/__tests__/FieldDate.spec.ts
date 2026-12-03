@@ -5,10 +5,13 @@ import { FormKit } from '@formkit/vue'
 import { fireEvent } from '@testing-library/vue'
 
 import { renderComponent } from '#tests/support/components/index.ts'
+import { initializePiniaStore } from '#tests/support/components/renderComponent.ts'
 import { mockApplicationConfig } from '#tests/support/mock-applicationConfig.ts'
 import { waitForNextTick } from '#tests/support/utils.ts'
 
+import { EnumTextDirection } from '#shared/graphql/types.ts'
 import { i18n } from '#shared/i18n.ts'
+import { useLocaleStore } from '#shared/stores/locale.ts'
 
 const now = new Date('2021-04-13T11:10:00Z')
 
@@ -39,6 +42,7 @@ const mockGroupsWidth = (view: Awaited<ReturnType<typeof renderDateField>>) => {
 
   vi.spyOn(groups, 'getBoundingClientRect').mockReturnValue({
     width: 80,
+    left: 10,
     right: 90,
   } as DOMRect)
 }
@@ -1933,6 +1937,97 @@ describe('Fields - FieldDate', () => {
       await view.events.click(view.getByRole('button', { name: 'Thursday, April 15th, 2021' }))
 
       expect(emittedValues(view).at(-1)).toBe('2021-04-15T15:30:00Z')
+    })
+  })
+
+  describe('right-to-left language', () => {
+    beforeEach(() => {
+      initializePiniaStore()
+      useLocaleStore().localeData = { dir: EnumTextDirection.Rtl } as any
+    })
+
+    afterEach(() => {
+      useLocaleStore().localeData = null
+    })
+
+    const iconOf = (button: HTMLElement) => button.querySelector('use')?.getAttribute('href')
+
+    it('keeps the value in the order of its format', async () => {
+      const view = await renderDateField({ type: 'datetime', value: '2021-04-10T15:30:00Z' })
+
+      const input = view.getByLabelText('Date')
+
+      expect(input).toHaveAttribute('dir', 'ltr')
+      expect(input).toHaveDisplayValue('2021-04-10 15:30')
+    })
+
+    it('points the header buttons outwards', async () => {
+      const view = await renderDateField()
+
+      await openPanel(view)
+
+      expect(iconOf(view.getByRole('button', { name: 'Previous month' }))).toBe(
+        '#icon-chevron-right',
+      )
+      expect(iconOf(view.getByRole('button', { name: 'Next month' }))).toBe('#icon-chevron-left')
+
+      await view.events.click(view.getByRole('button', { name: 'Open the months overlay' }))
+
+      expect(iconOf(view.getByRole('button', { name: 'Previous year' }))).toBe(
+        '#icon-chevron-right',
+      )
+      expect(iconOf(view.getByRole('button', { name: 'Next year' }))).toBe('#icon-chevron-left')
+    })
+
+    it('moves the focus to the cell on the side of the arrow key', async () => {
+      const view = await renderDateField()
+
+      await openPanel(view)
+      await waitForNextTick()
+
+      expect(document.activeElement).toHaveAccessibleName('Tuesday, April 13th, 2021')
+
+      await view.events.keyboard('{ArrowRight}')
+      await waitForNextTick()
+
+      expect(document.activeElement).toHaveAccessibleName('Monday, April 12th, 2021')
+
+      await view.events.keyboard('{ArrowLeft}{ArrowLeft}')
+      await waitForNextTick()
+
+      expect(document.activeElement).toHaveAccessibleName('Wednesday, April 14th, 2021')
+
+      await view.events.click(view.getByRole('button', { name: 'Open the months overlay' }))
+      await waitForNextTick()
+
+      expect(document.activeElement).toHaveAccessibleName('April 2021')
+
+      await view.events.keyboard('{ArrowLeft}')
+      await waitForNextTick()
+
+      expect(document.activeElement).toHaveAccessibleName('May 2021')
+
+      await view.events.keyboard('{ArrowRight}{ArrowRight}')
+      await waitForNextTick()
+
+      expect(document.activeElement).toHaveAccessibleName('March 2021')
+    })
+
+    it('reads the time panel from left to right', async () => {
+      const view = await renderDateField({ type: 'datetime', value: '2021-04-10T15:30:00Z' })
+
+      await openPanel(view)
+      await view.events.click(view.getByRole('button', { name: 'Saturday, April 10th, 2021' }))
+      await waitForNextTick()
+
+      const hours = view.getByLabelText('Hours')
+
+      expect(hours.parentElement).toHaveAttribute('dir', 'ltr')
+      expect(hours).toHaveFocus()
+
+      await view.events.keyboard('{ArrowRight}')
+
+      expect(view.getByLabelText('Minutes')).toHaveFocus()
     })
   })
 })

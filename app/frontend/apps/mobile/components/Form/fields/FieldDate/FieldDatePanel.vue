@@ -42,8 +42,10 @@ const {
   isSelected,
   minutesDisplay,
   monthRows,
+  nextIcon,
   nextLabel,
   onGridKeydown,
+  prevIcon,
   prevLabel,
   timeBase,
   title: panelTitle,
@@ -182,7 +184,7 @@ const actionButtonClasses = 'h-10 w-60 self-center rounded-xl text-base text-whi
         :aria-label="prevLabel"
         @click="calendar.prev()"
       >
-        <CommonIcon name="chevron-left" size="small" decorative />
+        <CommonIcon :name="prevIcon" size="small" decorative />
       </button>
       <button
         type="button"
@@ -200,7 +202,7 @@ const actionButtonClasses = 'h-10 w-60 self-center rounded-xl text-base text-whi
         :aria-label="nextLabel"
         @click="calendar.next()"
       >
-        <CommonIcon name="chevron-right" size="small" decorative />
+        <CommonIcon :name="nextIcon" size="small" decorative />
       </button>
     </div>
 
@@ -291,7 +293,8 @@ const actionButtonClasses = 'h-10 w-60 self-center rounded-xl text-base text-whi
       </button>
     </div>
 
-    <div v-else class="flex items-center justify-center gap-4 py-6">
+    <!-- A time reads from left to right also in a right-to-left language, like the field. -->
+    <div v-else class="flex items-center justify-center gap-4 py-6" dir="ltr">
       <div class="flex flex-col items-center">
         <button
           type="button"

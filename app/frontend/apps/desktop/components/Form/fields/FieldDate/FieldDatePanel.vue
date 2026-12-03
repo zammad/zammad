@@ -48,8 +48,10 @@ const {
   isSelected,
   minutesDisplay,
   monthRows,
+  nextIcon,
   nextLabel,
   onGridKeydown: moveGridFocus,
+  prevIcon,
   prevLabel,
   timeBase,
   title,
@@ -159,7 +161,7 @@ const timeInputClasses =
         :class="navigationButtonClasses"
         @click="calendar.prev()"
       >
-        <CommonIcon name="chevron-left" size="xs" decorative />
+        <CommonIcon :name="prevIcon" size="xs" decorative />
       </button>
       <button
         type="button"
@@ -178,7 +180,7 @@ const timeInputClasses =
         :class="navigationButtonClasses"
         @click="calendar.next()"
       >
-        <CommonIcon name="chevron-right" size="xs" decorative />
+        <CommonIcon :name="nextIcon" size="xs" decorative />
       </button>
     </div>
 
@@ -231,7 +233,8 @@ const timeInputClasses =
     />
 
     <div v-else class="flex flex-col items-center gap-3 py-1">
-      <div class="flex items-center gap-1.5">
+      <!-- A time reads from left to right also in a right-to-left language, like the field. -->
+      <div class="flex items-center gap-1.5" dir="ltr">
         <input
           ref="hours-input"
           :value="hours.draft.value"

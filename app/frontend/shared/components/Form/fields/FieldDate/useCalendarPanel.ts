@@ -12,7 +12,9 @@ import {
 import { chunk } from 'lodash-es'
 import { computed, nextTick, toRef, watch, type Ref } from 'vue'
 
+import { EnumTextDirection } from '#shared/graphql/types.ts'
 import { i18n } from '#shared/i18n.ts'
+import { useLocaleStore } from '#shared/stores/locale.ts'
 import stopEvent from '#shared/utils/events.ts'
 
 import { mergeTime, useCalendar, type CalendarBounds } from './useCalendar.ts'
@@ -48,6 +50,8 @@ export const YEAR_FORMAT = 'yyyy'
 
 export const padTime = (value: number) => String(value).padStart(2, '0')
 
+const MIRRORED_KEYS: Record<string, string> = { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }
+
 // The ISO week of the row's fourth day: that day lies in the same ISO week whether the row
 // starts on a Monday or on a Sunday.
 export const weekNumber = (week: Date[]) => getISOWeek(week[3])
@@ -66,6 +70,14 @@ export const useCalendarPanel = (props: CalendarPanelProps, options: UseCalendar
   })
 
   const { focusedDate, months, panel, visibleMonth, years } = calendar
+
+  const locale = useLocaleStore()
+
+  const isRtl = computed(() => locale.localeData?.dir === EnumTextDirection.Rtl)
+
+  // The header is mirrored in a right-to-left language, the button going back sits on the right.
+  const prevIcon = computed(() => (isRtl.value ? 'chevron-right' : 'chevron-left'))
+  const nextIcon = computed(() => (isRtl.value ? 'chevron-left' : 'chevron-right'))
 
   const focusActive = () => {
     nextTick(() => {
@@ -163,9 +175,12 @@ export const useCalendarPanel = (props: CalendarPanelProps, options: UseCalendar
     return isSameDay(date, focusedDate.value)
   }
 
-  // Moves the keyboard focus within the grid, returns whether the key was handled.
+  // Moves the keyboard focus within the grid, returns whether the key was handled. The grid is
+  // mirrored in a right-to-left language, an arrow key still moves to the cell on its side.
   const onGridKeydown = (event: KeyboardEvent) => {
-    if (!calendar.moveFocus(event)) return false
+    const key = (isRtl.value && MIRRORED_KEYS[event.key]) || event.key
+
+    if (!calendar.moveFocus({ key, shiftKey: event.shiftKey })) return false
 
     stopEvent(event)
     focusActive()
@@ -212,8 +227,10 @@ export const useCalendarPanel = (props: CalendarPanelProps, options: UseCalendar
     isSelected,
     minutesDisplay,
     monthRows,
+    nextIcon,
     nextLabel,
     onGridKeydown,
+    prevIcon,
     prevLabel,
     timeBase,
     title,

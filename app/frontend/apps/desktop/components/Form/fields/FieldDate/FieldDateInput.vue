@@ -21,7 +21,9 @@ import { useDateFieldValue } from '#shared/components/Form/fields/FieldDate/useD
 import { useDatePanel } from '#shared/components/Form/fields/FieldDate/useDatePanel.ts'
 import { useSegmentedDateInput } from '#shared/components/Form/fields/FieldDate/useSegmentedDateInput.ts'
 import { useTrapTab } from '#shared/composables/useTrapTab.ts'
+import { EnumTextDirection } from '#shared/graphql/types.ts'
 import { i18n } from '#shared/i18n.ts'
+import { useLocaleStore } from '#shared/stores/locale.ts'
 import stopEvent from '#shared/utils/events.ts'
 
 import { useAnnouncer } from '#desktop/composables/accessibility/useAnnouncer.ts'
@@ -52,6 +54,10 @@ const {
 } = useDateFieldValue(contextReactive)
 
 const editable = computed(() => !contextReactive.value.disabled)
+
+const locale = useLocaleStore()
+
+const isRtl = computed(() => locale.localeData?.dir === EnumTextDirection.Rtl)
 
 const inputElement = useTemplateRef<HTMLInputElement>('input')
 
@@ -180,13 +186,22 @@ const OWNER_OFFSET = 4
 
 const opensUpwards = computed(() => ownerBounds.y.value > windowHeight.value / 2)
 
+// In a right-to-left language the panel is anchored by its right edge, so its first frame needs
+// no width of its own: that is only measured once it is shown.
 const panelStyle = computed(() => {
-  const left = Math.max(
+  const ownerOffset = isRtl.value
+    ? windowWidth.value - ownerBounds.right.value
+    : ownerBounds.left.value
+
+  const offset = Math.max(
     VIEWPORT_MARGIN,
-    Math.min(ownerBounds.left.value, windowWidth.value - panelBounds.width.value - VIEWPORT_MARGIN),
+    Math.min(ownerOffset, windowWidth.value - panelBounds.width.value - VIEWPORT_MARGIN),
   )
 
-  const style: Record<string, string> = { left: `${left}px` }
+  const style: Record<string, string> = {}
+
+  if (isRtl.value) style.right = `${offset}px`
+  else style.left = `${offset}px`
 
   if (opensUpwards.value) {
     style.bottom = `${windowHeight.value - ownerBounds.top.value + OWNER_OFFSET}px`
@@ -299,7 +314,7 @@ const groupsElement = useTemplateRef('groups')
 const isOverGroups = (event: MouseEvent) => {
   const groups = groupsElement.value?.getBoundingClientRect()
 
-  return !groups?.width || event.clientX <= groups.right
+  return !groups?.width || (event.clientX >= groups.left && event.clientX <= groups.right)
 }
 
 // The groups underneath follow the text of the input, also when it is scrolled.
@@ -313,10 +328,10 @@ const groupsStyle = computed(() =>
   groupsShift.value ? { transform: `translateX(${groupsShift.value}px)` } : undefined,
 )
 
-const scrollInputTo = (offset: number, rtl: boolean) => {
+const scrollInputTo = (offset: number) => {
   if (!inputElement.value) return
 
-  inputElement.value.scrollLeft = rtl ? -offset : offset
+  inputElement.value.scrollLeft = offset
   followInputScroll()
 }
 
@@ -331,15 +346,13 @@ const revealActiveGroup = () => {
 
   if (!input || !groups || !group || !visibleWidth) return
 
-  const rtl = getComputedStyle(input).direction === 'rtl'
-  const groupsBox = groups.getBoundingClientRect()
   const groupBox = group.getBoundingClientRect()
-  const start = rtl ? groupsBox.right - groupBox.right : groupBox.left - groupsBox.left
+  const start = groupBox.left - groups.getBoundingClientRect().left
   const end = start + groupBox.width
-  const offset = Math.abs(input.scrollLeft)
+  const offset = input.scrollLeft
 
-  if (start < offset) scrollInputTo(start, rtl)
-  else if (end > offset + visibleWidth) scrollInputTo(end - visibleWidth, rtl)
+  if (start < offset) scrollInputTo(start)
+  else if (end > offset + visibleWidth) scrollInputTo(end - visibleWidth)
 }
 
 // A press entering the field does not reveal the group edited before: the click picks the group
@@ -347,7 +360,7 @@ const revealActiveGroup = () => {
 watch(
   [() => segmented.activePart.value, segmented.text, segmented.focused],
   (_, [, , wasFocused]) => {
-    if (!segmented.focused.value) scrollInputTo(0, false)
+    if (!segmented.focused.value) scrollInputTo(0)
     else if (wasFocused || !segmented.hasPointerDown()) revealActiveGroup()
   },
   { flush: 'post' },
@@ -359,7 +372,7 @@ useResizeObserver(inputElement, () => {
 })
 
 // A click shows the panel alongside the group it hit. The text ends well before the icon: a click
-// in the blank part behind it starts at the first group, rather than selecting the last group
+// in the blank part beside it starts at the first group, rather than selecting the last group
 // from far away. A click on the label moves the focus into the panel, like the icon.
 const onInputClick = announceSegmentChange((event: MouseEvent) => {
   if (!segmented.consumePointerDown()) {
@@ -431,7 +444,9 @@ const iconClasses =
         translucent on some platforms, letting the layer underneath show through, and their text
         color differs, transparent on macOS. Kerning is off in both: the layer underneath sets every
         group apart, which drops the kerning pairs between them and lets it drift from the input. The
-        figures are tabular, so a changed digit does not shift the groups after it. -->
+        figures are tabular, so a changed digit does not shift the groups after it. The value keeps
+        the order of its format in a right-to-left language, where the bidi algorithm would reorder
+        its numbers and separators, and is aligned to the right there. -->
       <input
         :id="context.id"
         ref="input"
@@ -439,7 +454,9 @@ const iconClasses =
         :class="[
           context.classes.input,
           'relative z-1 min-w-0 grow text-transparent tabular-nums caret-black [font-kerning:none] selection:bg-blue-800 selection:text-white dark:caret-white',
+          { 'text-right': isRtl },
         ]"
+        dir="ltr"
         type="text"
         role="spinbutton"
         autocomplete="off"
@@ -464,14 +481,18 @@ const iconClasses =
         @blur="onInputBlur"
         @scroll="followInputScroll"
       />
+      <!-- The trailing padding of the groups stands for the one the input scrolls over; aligned to
+        the right, it lies outside the layer, so the groups end where the text of the input ends. -->
       <span
         v-if="segmented.text.value"
         class="pointer-events-none absolute inset-x-2.5 inset-y-0 flex items-center overflow-hidden"
+        dir="ltr"
         aria-hidden="true"
       >
         <span
           ref="groups"
           class="flex shrink-0 pe-2.5 whitespace-pre text-contrast tabular-nums [font-kerning:none]"
+          :class="{ 'ms-auto -me-2.5': isRtl }"
           :style="groupsStyle"
           data-test-id="field-date-groups"
         >
