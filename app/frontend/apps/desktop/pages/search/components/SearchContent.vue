@@ -4,7 +4,7 @@
 import { watchThrottled } from '@vueuse/core'
 import { debounce, isEqual } from 'lodash-es'
 import { storeToRefs } from 'pinia'
-import { computed, ref, useTemplateRef, watch, type Ref, nextTick, shallowRef } from 'vue'
+import { computed, ref, useTemplateRef, watch, type Ref, nextTick } from 'vue'
 import { stringifyQuery, useRoute, useRouter } from 'vue-router'
 
 import { useSorting } from '#shared/composables/list/useSorting.ts'
@@ -393,6 +393,7 @@ const detailSearchQuery = new QueryHandler(
       },
     },
     fetchPolicy: 'cache-and-network', // TODO: for now until the cache handling is implemented
+    keepPreviousResult: true,
   }),
   {
     triggerRefetchOnConnectionReconnect: () => pageActive.value,
@@ -415,12 +416,32 @@ const searchCountsQuery = new QueryHandler(
 )
 
 const searchResult = detailSearchQuery.result()
+const isPreviousSearchResult = detailSearchQuery.isPreviousResult()
 const currentSearchCountsResult = searchCountsQuery.result()
 
-// We store the search result to be able to overwrite it
-// On entity switch, the result of the previous entity might be reflect and breaks theUI
-// Local state can be overwritten so we always clear the result on entity switch
-const currentSearchResult = shallowRef(searchResult.value)
+// The entity of the last answered search. A result of another entity is not shown, kept or not: its
+//   rows can't render under the new entity's columns, and a stopped query still holds it unmarked
+//   until it restarts.
+const searchResultEntity = ref<EnumSearchableModels>()
+
+// A result kept across a visit to another entity belongs to criteria the agent has left: its rows
+//   could be selected for a bulk action that the next result no longer lists.
+const isSearchResultRetainable = ref(false)
+
+watch(
+  selectedEntity,
+  () => {
+    isSearchResultRetainable.value = false
+  },
+  { flush: 'sync' },
+)
+
+const currentSearchResult = computed(() => {
+  if (searchResultEntity.value !== selectedEntity.value) return undefined
+  if (isPreviousSearchResult.value && !isSearchResultRetainable.value) return undefined
+
+  return searchResult.value
+})
 
 const refetchQueries = () => {
   detailSearchQuery.refetch({
@@ -452,14 +473,12 @@ const detailSearchHeaders = computed(() => {
 // flickering to '-' while the next response is in flight.
 const searchEntityCurrentCounts = ref<Partial<Record<EnumSearchableModels, number>>>({})
 
-watch(searchResult, (result) => {
-  // Keep the previous result while the next response is in flight: under
-  // cache-and-network Apollo can momentarily yield `undefined`, and copying that
-  // through would flash the list empty until the new result arrives.
-  if (!result) return
+watch([searchResult, isPreviousSearchResult], ([result, isPrevious]) => {
+  if (!result || isPrevious) return
 
   searchEntityCurrentCounts.value[selectedEntity.value] = result.search.totalCount
-  currentSearchResult.value = result
+  searchResultEntity.value = selectedEntity.value
+  isSearchResultRetainable.value = true
 })
 
 watch(currentSearchCountsResult, (countsResult) => {
@@ -471,12 +490,9 @@ watch(currentSearchCountsResult, (countsResult) => {
 })
 
 // Show the loading state only when there is nothing to display yet (first
-// search, entity switch). While a previous result is remembered we keep it on
-// screen instead of swapping in the skeleton — otherwise the list would flash
-// hidden on every search-term / filter change while the next response loads.
-// A query stopped mid-flight keeps reporting `loading`, so an idle search is
-// never loading.
-const detailSearchLoading = detailSearchQuery.loadingWithoutCachedResult()
+// search, entity switch). A query stopped mid-flight keeps reporting `loading`,
+// so an idle search is never loading.
+const detailSearchLoading = detailSearchQuery.loading()
 const isLoading = computed(
   () =>
     shouldDetailRun.value && currentSearchResult.value === undefined && detailSearchLoading.value,
@@ -528,7 +544,7 @@ const fetchNextPage = async () => {
   // Don't paginate a retained (stale) result while the new first page is still
   // loading — it would fetch page 2 of the new query before page 1, mixing or
   // skipping results.
-  if (detailSearchLoading.value) return
+  if (isPreviousSearchResult.value) return
 
   const requestedOffset = offset.value + PAGE_SIZE
 
@@ -600,12 +616,6 @@ watch(
   detailCriteria,
   (current, previous) => {
     setNewSearchState(current.search)
-
-    // Clear the displayed result only on entity switch — the previous entity's
-    // rows can't render under the new entity's columns. For search-term / filter
-    // changes we keep the previous result so the list doesn't flash empty while
-    // the next response is in flight.
-    if (previous && previous.onlyIn !== current.onlyIn) currentSearchResult.value = undefined
 
     if (!previous) return
 

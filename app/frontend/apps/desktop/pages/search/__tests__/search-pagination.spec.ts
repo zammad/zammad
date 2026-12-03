@@ -5,6 +5,7 @@ import { ref } from 'vue'
 
 import { getTestRouter } from '#tests/support/components/renderComponent.ts'
 import { visitView } from '#tests/support/components/visitView.ts'
+import { holdOperation } from '#tests/support/holdOperation.ts'
 import { mockPermissions } from '#tests/support/mock-permissions.ts'
 
 import useMetaTitle from '#shared/composables/useMetaTitle.ts'
@@ -139,5 +140,31 @@ describe('search pagination', () => {
 
     // Not offset 0 - the first page of the new term is already loaded.
     expect(nextPageCalls.at(-1)?.variables).toMatchObject({ offset: PAGE_SIZE, search: 'testing' })
+  })
+
+  it('loads no next page of the previous result kept while a changed search term loads', async () => {
+    mockPages(() => firstPage)
+
+    const { view, searchInput } = await visitSearchView()
+
+    const releaseFirstPage = holdOperation(
+      'detailSearch',
+      ({ search, offset }) => search === 'testing' && !offset,
+    )
+
+    await view.events.type(searchInput, 'ing')
+
+    await waitFor(() =>
+      expect(getTestRouter().currentRoute.value.fullPath).toBe('/search/testing?entity=Ticket'),
+    )
+
+    await triggerLoadMore?.()
+
+    releaseFirstPage()
+
+    const calls = await waitForDetailSearchQueryCallCount(2)
+
+    expect(calls.at(-1)?.variables).toMatchObject({ search: 'testing' })
+    expect(calls.at(-1)?.variables).not.toHaveProperty('offset')
   })
 })

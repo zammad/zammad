@@ -1,6 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import { within, waitFor } from '@testing-library/vue'
+import { onTestFinished } from 'vitest'
 import { computed } from 'vue'
 
 import { getGraphQLMockCalls } from '#tests/graphql/builders/mocks.ts'
@@ -156,6 +157,93 @@ describe('SearchContent', () => {
     // Once the new response resolves it replaces the previous result.
     expect(await wrapper.findByText('Ticket B')).toBeInTheDocument()
     expect(wrapper.queryByText('Ticket A')).not.toBeInTheDocument()
+  })
+
+  it('shows the skeleton instead of the previous entity results while another entity loads', async () => {
+    mockTicketSearchResult(1, [createSampleTicket(469, 'Ticket A')])
+
+    const wrapper = renderSearchContent({ searchTerm: 'nicole' })
+
+    expect(await wrapper.findByText('Ticket A')).toBeInTheDocument()
+
+    mockDetailSearchQuery({
+      search: {
+        totalCount: 1,
+        items: [{ __typename: 'User', id: convertToGraphQLId('User', 2), internalId: 2 }],
+      },
+    })
+    const releaseDetailSearch = holdOperation('detailSearch')
+
+    await wrapper.events.click(wrapper.getByRole('tab', { name: 'User' }))
+
+    const tabPanel = await wrapper.findByTestId('tab-panel-User')
+
+    expect(within(tabPanel).queryByText('Ticket A')).not.toBeInTheDocument()
+    expect(within(tabPanel).getByRole('status')).toBeInTheDocument()
+
+    releaseDetailSearch()
+
+    await waitFor(() => expect(within(tabPanel).queryByRole('status')).not.toBeInTheDocument())
+    // The header row and the user found.
+    expect(within(tabPanel).getAllByRole('row')).toHaveLength(2)
+  })
+
+  it('does not bring back the previous results of an entity after another entity was visited', async () => {
+    mockTicketSearchResult(1, [createSampleTicket(469, 'Ticket A')])
+
+    const wrapper = renderSearchContent({ searchTerm: 'alpha' })
+
+    expect(await wrapper.findByText('Ticket A')).toBeInTheDocument()
+
+    const releaseDetailSearch = holdOperation('detailSearch')
+
+    await wrapper.events.click(wrapper.getByRole('tab', { name: 'User' }))
+    await wrapper.rerender({ searchTerm: 'beta' })
+
+    mockTicketSearchResult(1, [createSampleTicket(470, 'Ticket B')])
+
+    await wrapper.events.click(wrapper.getByRole('tab', { name: 'Ticket' }))
+
+    const tabPanel = await wrapper.findByTestId('tab-panel-Ticket')
+
+    expect(within(tabPanel).queryByText('Ticket A')).not.toBeInTheDocument()
+    expect(within(tabPanel).getAllByRole('status').length).toBeGreaterThan(0)
+
+    releaseDetailSearch()
+
+    expect(await within(tabPanel).findByText('Ticket B')).toBeInTheDocument()
+  })
+
+  it('does not render the results of another entity when a search starts after an entity switch while idle', async () => {
+    mockTicketSearchResult(1, [createSampleTicket(469, 'Ticket A')])
+
+    const wrapper = renderSearchContent({ searchTerm: 'alpha' })
+
+    expect(await wrapper.findByText('Ticket A')).toBeInTheDocument()
+
+    await wrapper.rerender({ searchTerm: '' })
+    await wrapper.events.click(wrapper.getByRole('tab', { name: 'User' }))
+    const tabPanel = await wrapper.findByTestId('tab-panel-User')
+
+    holdOperation('detailSearch')
+
+    // The stopped query restarts a tick after the search term arrives - check every render in
+    //   between, not only the one after it. The ticket shows as a row under the user columns.
+    let resultRowsRendered = false
+    const observer = new MutationObserver(() => {
+      const resultCells = within(tabPanel)
+        .queryAllByRole('cell')
+        .filter((cell) => !within(cell).queryByRole('progressbar'))
+
+      if (resultCells.length) resultRowsRendered = true
+    })
+    observer.observe(tabPanel, { childList: true, subtree: true })
+    onTestFinished(() => observer.disconnect())
+
+    await wrapper.rerender({ searchTerm: 'beta' })
+    await waitForNextTick()
+
+    expect(resultRowsRendered).toBe(false)
   })
 
   it('supports optional ticket priority column', async () => {

@@ -54,21 +54,17 @@ export default class QueryHandler<
   }
 
   /**
-   * Like `loading()`, but returns false when the Apollo cache already holds
-   * data for this exact query + variables. Use this instead of `loading()`
-   * in places where showing a spinner on the initial render would cause a
-   * visible flicker (e.g. page-level skeleton states with `cache-and-network`).
+   * Like `loading()`, but false while there is a result to show: one from the
+   * cache, or one kept by `keepPreviousResult`. Equals `loading` with the
+   * `resultState` `empty`. Use it for skeleton states, where a loader over a
+   * result would flicker (e.g. with `cache-and-network`).
    *
    * For explicit refetch / fetchMore operations, use `loading()` as usual.
    */
   public loadingWithoutCachedResult(): ComputedRef<boolean> {
-    return computed(() => {
-      if (!this.operationResult.loading.value) return false
-
-      // vue-apollo may briefly yield undefined result even when the cache is
-      // complete — keep showing the loader until the result ref is populated.
-      return this.operationResult.result.value === undefined
-    })
+    return computed(
+      () => this.operationResult.loading.value && this.operationResult.result.value === undefined,
+    )
   }
 
   /**
@@ -177,6 +173,15 @@ export default class QueryHandler<
     // The native ref is typed with partial results too; `returnPartialData` is
     // never enabled here.
     return this.operationResult.result as Readonly<Ref<TResult | undefined>>
+  }
+
+  /**
+   * True while `result()` holds data that `keepPreviousResult` kept in place of
+   * an empty result - e.g. while a query for new variables has not answered yet,
+   * or after it failed. It stays set until a result with data arrives.
+   */
+  public isPreviousResult(): Readonly<Ref<boolean>> {
+    return this.operationResult.isPreviousResult
   }
 
   public watchQuery(): Readonly<Ref<ObservableQuery<TResult, TVariables> | null | undefined>> {

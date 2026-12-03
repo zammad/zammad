@@ -7,7 +7,7 @@ import gql from 'graphql-tag'
 import { createMockSubscription } from 'mock-apollo-client'
 import { Observable } from 'rxjs'
 import { onTestFinished } from 'vitest'
-import { effectScope, ref } from 'vue'
+import { effectScope, nextTick, ref, watch } from 'vue'
 
 import {
   SampleTypedQueryDocument,
@@ -19,9 +19,10 @@ import type {
   SampleUpdatedSubscriptionVariables,
 } from '#tests/fixtures/graphqlSampleTypes.ts'
 import createMockClient from '#tests/support/mock-apollo-client.ts'
-import { waitForNextTick, waitUntilSpyCalled } from '#tests/support/utils.ts'
+import { waitForNextTick, waitForTimeout, waitUntilSpyCalled } from '#tests/support/utils.ts'
 
 import { useNotifications } from '#shared/components/CommonNotifications/index.ts'
+import registerRedirect from '#shared/server/apollo/cache/utils/registerRedirect.ts'
 import { GraphQLErrorTypes } from '#shared/types/error.ts'
 import type { QueryHandlerResult } from '#shared/types/server/apollo/handler.ts'
 
@@ -122,6 +123,34 @@ describe('QueryHandler', () => {
   }
 
   const scope = effectScope()
+
+  // Answers like the server, a macrotask later, so a response reaches the query the way it does
+  //   in the browser. An `Error` answers with a GraphQL error.
+  const provideDelayedClient = (
+    respond: (variables: Record<string, unknown>) => Record<string, unknown> | Error,
+    cache: InMemoryCache,
+  ) =>
+    provideApolloClient(
+      new ApolloClient({
+        link: new ApolloLink(
+          (operation) =>
+            new Observable((observer) => {
+              const response = respond(operation.variables)
+
+              setTimeout(() => {
+                if (response instanceof Error) {
+                  observer.next({ errors: [{ message: response.message }] })
+                } else {
+                  observer.next({ data: response })
+                }
+                observer.complete()
+              })
+            }),
+        ),
+        cache,
+        devtools: { enabled: false },
+      }),
+    )
 
   // The notification store accumulates across examples.
   beforeEach(() => {
@@ -627,30 +656,18 @@ describe('QueryHandler', () => {
       }
     }
 
-    // Answers like the server, a macrotask later, so the merged page reaches the query the way it
-    //   does in the browser.
     const requestedCursors: unknown[] = []
 
     beforeEach(() => {
       requestedCursors.length = 0
 
-      provideApolloClient(
-        new ApolloClient({
-          link: new ApolloLink(
-            (operation) =>
-              new Observable((observer) => {
-                requestedCursors.push(operation.variables.cursor)
-
-                setTimeout(() => {
-                  observer.next({ data: itemsPage(operation.variables.cursor) })
-                  observer.complete()
-                })
-              }),
-          ),
-          cache: new InMemoryCache({
-            typePolicies: { Query: { fields: { items: relayStylePagination() } } },
-          }),
-          devtools: { enabled: false },
+      provideDelayedClient(
+        ({ cursor }) => {
+          requestedCursors.push(cursor)
+          return itemsPage(cursor as string | undefined)
+        },
+        new InMemoryCache({
+          typePolicies: { Query: { fields: { items: relayStylePagination() } } },
         }),
       )
     })
@@ -1000,6 +1017,432 @@ describe('QueryHandler', () => {
         )
 
         await vi.waitFor(() => expect(queryHandlerObject.result().value).toBeTruthy())
+      })
+    })
+  })
+
+  // vue-apollo 5 reports `current.resultState` beside `result`; the handler's
+  //   `loadingWithoutCachedResult()` predates it and reads `loading && result === undefined`.
+  describe('result states', () => {
+    const SampleDocument = gql`
+      query resultStateSample($id: ID!) {
+        sample(id: $id) {
+          id
+          title
+        }
+      }
+    `
+
+    const SamplesDocument = gql`
+      query resultStateSamples {
+        samples {
+          id
+          title
+        }
+      }
+    `
+
+    type SampleEntity = { __typename: 'Sample'; id: string; title: string }
+    type SampleResult = { sample: SampleEntity | null }
+    type SampleVariables = { id: string }
+
+    const sample = (id: string): SampleEntity => ({
+      __typename: 'Sample',
+      id,
+      title: `Sample ${id}`,
+    })
+
+    let cache: InMemoryCache
+    let answer: (id: string) => SampleResult | Error
+
+    beforeEach(() => {
+      answer = (id) => ({ sample: sample(id) })
+      cache = new InMemoryCache(registerRedirect({}, 'sample', 'Sample'))
+
+      provideDelayedClient(({ id }) => answer(id as string), cache)
+    })
+
+    const writeSample = (id: string) =>
+      cache.writeQuery({ query: SampleDocument, variables: { id }, data: { sample: sample(id) } })
+
+    type RecordedState = {
+      resultState: string
+      loading: boolean
+      pending: boolean
+      isPreviousResult: boolean
+      error: boolean
+      withoutCachedResult: boolean
+    }
+
+    // Every state the query passes through, with the handler's predicate read in the same state.
+    const recordStates = (handler: QueryHandler<SampleResult, SampleVariables>) => {
+      const states: RecordedState[] = []
+      const withoutCachedResult = handler.loadingWithoutCachedResult()
+      const { current } = handler.operationResult
+
+      const record = () =>
+        states.push({
+          resultState: current.value.resultState,
+          loading: current.value.loading,
+          pending: current.value.pending,
+          isPreviousResult: current.value.isPreviousResult,
+          error: current.value.error !== undefined,
+          withoutCachedResult: withoutCachedResult.value,
+        })
+
+      record()
+      watch(current, record, { flush: 'sync' })
+
+      return states
+    }
+
+    const disagreements = (states: RecordedState[]) =>
+      states.filter(
+        (state) => state.withoutCachedResult !== (state.loading && state.resultState === 'empty'),
+      )
+
+    const compact = (states: RecordedState[]) =>
+      states.map(({ resultState, loading, withoutCachedResult }) => ({
+        resultState,
+        loading,
+        withoutCachedResult,
+      }))
+
+    const sampleQuery = (
+      variables: SampleVariables | (() => SampleVariables),
+      options: Partial<useQuery.Options<SampleResult, SampleVariables>> = {},
+    ) =>
+      useQuery<SampleResult, SampleVariables>(SampleDocument, {
+        variables,
+        fetchPolicy: 'cache-and-network',
+        ...options,
+      })
+
+    // The test link answers a macrotask later.
+    const settle = () => waitForTimeout(20)
+
+    it('reports loading without a result until the first answer on a cache miss', async () => {
+      await scope.run(async () => {
+        const handler = new QueryHandler(sampleQuery({ id: '1' }))
+        const states = recordStates(handler)
+
+        await settle()
+
+        expect(compact(states)).toEqual([
+          { resultState: 'empty', loading: true, withoutCachedResult: true },
+          { resultState: 'complete', loading: false, withoutCachedResult: false },
+        ])
+        expect(disagreements(states)).toEqual([])
+      })
+    })
+
+    it('serves a complete cache entry as soon as the query starts', async () => {
+      await scope.run(async () => {
+        writeSample('1')
+
+        const handler = new QueryHandler(sampleQuery({ id: '1' }))
+        const states = recordStates(handler)
+
+        expect(handler.result().value).toEqual({ sample: sample('1') })
+
+        await settle()
+
+        expect(compact(states)).toEqual([
+          { resultState: 'complete', loading: true, withoutCachedResult: false },
+          { resultState: 'complete', loading: false, withoutCachedResult: false },
+        ])
+        expect(disagreements(states)).toEqual([])
+      })
+    })
+
+    it('serves an entity found through a cache redirect as soon as the query starts', async () => {
+      await scope.run(async () => {
+        cache.writeQuery({ query: SamplesDocument, data: { samples: [sample('1')] } })
+
+        const handler = new QueryHandler(sampleQuery({ id: '1' }))
+
+        expect(handler.result().value).toEqual({ sample: sample('1') })
+
+        const states = recordStates(handler)
+
+        await settle()
+
+        expect(states[0]).toMatchObject({ resultState: 'complete', withoutCachedResult: false })
+        expect(disagreements(states)).toEqual([])
+      })
+    })
+
+    it('treats an entity missing a field in the cache as no result', async () => {
+      await scope.run(async () => {
+        cache.writeQuery({
+          query: gql`
+            query resultStateSampleIds {
+              samples {
+                id
+              }
+            }
+          `,
+          data: { samples: [{ __typename: 'Sample', id: '1' }] },
+        })
+
+        expect(cache.extract()).toHaveProperty('Sample:1', { __typename: 'Sample', id: '1' })
+
+        const handler = new QueryHandler(sampleQuery({ id: '1' }))
+        const states = recordStates(handler)
+
+        await settle()
+
+        expect(states[0]).toMatchObject({ resultState: 'empty', withoutCachedResult: true })
+        expect(disagreements(states)).toEqual([])
+      })
+    })
+
+    it('reports loading without a result again after switching to uncached variables', async () => {
+      await scope.run(async () => {
+        writeSample('3')
+
+        const id = ref('1')
+        const handler = new QueryHandler(sampleQuery(() => ({ id: id.value })))
+        const states = recordStates(handler)
+
+        await settle()
+
+        const statesBeforeUncachedSwitch = states.length
+
+        id.value = '2'
+        await settle()
+
+        expect(states.slice(statesBeforeUncachedSwitch)).toContainEqual(
+          expect.objectContaining({ resultState: 'empty', withoutCachedResult: true }),
+        )
+
+        const statesBeforeCachedSwitch = states.length
+
+        id.value = '3'
+        await settle()
+
+        expect(states.slice(statesBeforeCachedSwitch)).not.toContainEqual(
+          expect.objectContaining({ resultState: 'empty' }),
+        )
+        expect(disagreements(states)).toEqual([])
+      })
+    })
+
+    it('keeps the previous result in its state with keepPreviousResult', async () => {
+      await scope.run(async () => {
+        const id = ref('1')
+        const handler = new QueryHandler(
+          sampleQuery(() => ({ id: id.value }), { keepPreviousResult: true }),
+        )
+        const states = recordStates(handler)
+        const isPreviousResult = handler.isPreviousResult()
+
+        await settle()
+
+        id.value = '2'
+        await nextTick()
+
+        expect(isPreviousResult.value).toBe(true)
+        expect(handler.result().value).toEqual({ sample: sample('1') })
+
+        await settle()
+
+        expect(states).toContainEqual(
+          expect.objectContaining({
+            resultState: 'complete',
+            loading: true,
+            isPreviousResult: true,
+            withoutCachedResult: false,
+          }),
+        )
+        expect(isPreviousResult.value).toBe(false)
+        expect(handler.result().value).toEqual({ sample: sample('2') })
+        expect(disagreements(states)).toEqual([])
+      })
+    })
+
+    it('keeps the result while fetchMore loads', async () => {
+      await scope.run(async () => {
+        const handler = new QueryHandler(sampleQuery({ id: '1' }))
+        const states = recordStates(handler)
+
+        await settle()
+
+        const statesBeforeFetchMore = states.length
+
+        await handler.fetchMore({
+          variables: { id: '2' },
+          updateQuery: (_previous, { fetchMoreResult }) => fetchMoreResult,
+        })
+
+        const fetchMoreStates = states.slice(statesBeforeFetchMore)
+
+        expect(handler.result().value).toEqual({ sample: sample('2') })
+        expect(fetchMoreStates).toContainEqual(
+          expect.objectContaining({ resultState: 'complete', loading: true }),
+        )
+        expect(fetchMoreStates).not.toContainEqual(
+          expect.objectContaining({ resultState: 'empty' }),
+        )
+        expect(disagreements(states)).toEqual([])
+      })
+    })
+
+    it('keeps the result complete beside the error of a failed refetch', async () => {
+      await scope.run(async () => {
+        const handler = new QueryHandler(sampleQuery({ id: '1' }))
+        const states = recordStates(handler)
+
+        await settle()
+
+        answer = () => new Error('Refetch failed')
+        await handler.refetch()
+
+        expect(states.at(-1)).toMatchObject({
+          resultState: 'complete',
+          loading: false,
+          error: true,
+          withoutCachedResult: false,
+        })
+        expect(disagreements(states)).toEqual([])
+      })
+    })
+
+    it('reports no loading for a lazy query before load() and for a disabled query', async () => {
+      await scope.run(async () => {
+        const enabled = ref(false)
+        const lazyHandler = new QueryHandler(
+          useLazyQuery<SampleResult, SampleVariables>(SampleDocument, { variables: { id: '1' } }),
+        )
+        const disabledHandler = new QueryHandler(sampleQuery({ id: '1' }, { enabled }))
+        const lazyStates = recordStates(lazyHandler)
+        const disabledStates = recordStates(disabledHandler)
+
+        await settle()
+
+        expect(lazyStates).toEqual([
+          expect.objectContaining({ resultState: 'empty', loading: false }),
+        ])
+        expect(disabledStates).toEqual([
+          expect.objectContaining({ resultState: 'empty', loading: false }),
+        ])
+
+        lazyHandler.load()
+        enabled.value = true
+        await settle()
+
+        expect(disagreements(lazyStates)).toEqual([])
+        expect(disagreements(disabledStates)).toEqual([])
+      })
+    })
+
+    it('reports a pending debounce as loading beside the previous result', async () => {
+      await scope.run(async () => {
+        const id = ref('1')
+        const handler = new QueryHandler(sampleQuery(() => ({ id: id.value }), { debounce: 30 }))
+        const states = recordStates(handler)
+
+        await settle()
+
+        id.value = '2'
+
+        expect(states.at(-1)).toMatchObject({
+          resultState: 'complete',
+          loading: true,
+          pending: true,
+          withoutCachedResult: false,
+        })
+
+        await vi.waitFor(() => expect(handler.result().value).toEqual({ sample: sample('2') }))
+
+        expect(disagreements(states)).toEqual([])
+      })
+    })
+
+    it('calls the native onCompleteResult for the states which onResult leaves out', async () => {
+      await scope.run(async () => {
+        const handler = new QueryHandler(sampleQuery({ id: '1' }))
+        const completeResultSpy = vi.fn()
+        const resultSpy = vi.fn()
+
+        handler.operationResult.onCompleteResult(completeResultSpy)
+        handler.onResult(resultSpy)
+
+        await settle()
+
+        expect(completeResultSpy).toHaveBeenCalledTimes(1)
+        expect(resultSpy).toHaveBeenCalledTimes(1)
+
+        await handler.refetch()
+        await settle()
+
+        // The refetch reports its loading state with the previous data, then the answer.
+        expect(completeResultSpy).toHaveBeenCalledTimes(3)
+        expect(resultSpy).toHaveBeenCalledTimes(2)
+
+        answer = () => new Error('Refetch failed')
+        await handler.refetch()
+        await settle()
+
+        // A failed refetch keeps the result complete, so the error state counts as a result too.
+        expect(completeResultSpy).toHaveBeenCalledTimes(5)
+        expect(resultSpy).toHaveBeenCalledTimes(2)
+      })
+    })
+
+    it('calls both onResult and the native onCompleteResult twice for a cached start', async () => {
+      await scope.run(async () => {
+        writeSample('1')
+
+        const handler = new QueryHandler(sampleQuery({ id: '1' }))
+        const completeResultSpy = vi.fn()
+        const resultSpy = vi.fn()
+
+        handler.operationResult.onCompleteResult(completeResultSpy)
+        handler.onResult(resultSpy)
+
+        await settle()
+
+        expect(completeResultSpy).toHaveBeenCalledTimes(2)
+        expect(resultSpy).toHaveBeenCalledTimes(2)
+      })
+    })
+
+    it('resolves loaded() for a lazy query never loaded, while the awaited query waits', async () => {
+      await scope.run(async () => {
+        const query = useLazyQuery<SampleResult, SampleVariables>(SampleDocument, {
+          variables: { id: '1' },
+        })
+        const handler = new QueryHandler(query)
+        const loadedSpy = vi.fn()
+        const awaitedSpy = vi.fn()
+
+        handler.loaded().then(loadedSpy)
+        Promise.resolve(query).then(awaitedSpy, awaitedSpy)
+
+        await settle()
+
+        expect(loadedSpy).toHaveBeenCalled()
+        expect(awaitedSpy).not.toHaveBeenCalled()
+      })
+    })
+
+    it('resolves loaded() on an error, while the awaited query rejects', async () => {
+      await scope.run(async () => {
+        answer = () => new Error('Query failed')
+
+        const query = sampleQuery({ id: '1' })
+        const handler = new QueryHandler(query)
+        const loadedSpy = vi.fn()
+        const rejectedSpy = vi.fn()
+
+        handler.loaded().then(loadedSpy)
+        Promise.resolve(query).catch(rejectedSpy)
+
+        await settle()
+
+        expect(loadedSpy).toHaveBeenCalled()
+        expect(rejectedSpy).toHaveBeenCalled()
       })
     })
   })
