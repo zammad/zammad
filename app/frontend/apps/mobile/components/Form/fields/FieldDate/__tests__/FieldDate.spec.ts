@@ -3,10 +3,13 @@
 import { FormKit } from '@formkit/vue'
 
 import { renderComponent } from '#tests/support/components/index.ts'
+import { initializePiniaStore } from '#tests/support/components/renderComponent.ts'
 import { mockApplicationConfig } from '#tests/support/mock-applicationConfig.ts'
 import { waitForNextTick } from '#tests/support/utils.ts'
 
+import { EnumTextDirection } from '#shared/graphql/types.ts'
 import { i18n } from '#shared/i18n.ts'
+import { useLocaleStore } from '#shared/stores/locale.ts'
 
 const now = new Date('2021-04-13T11:10:00Z')
 
@@ -495,6 +498,38 @@ describe('Fields - FieldDate', () => {
       await view.events.click(view.getByRole('option', { name: '03' }))
 
       expect(input).toHaveDisplayValue('04/13/2021 03:00 pm')
+    })
+  })
+
+  describe('right-to-left language', () => {
+    beforeEach(() => {
+      initializePiniaStore()
+      useLocaleStore().localeData = { dir: EnumTextDirection.Rtl } as any
+    })
+
+    afterEach(() => {
+      useLocaleStore().localeData = null
+    })
+
+    it('points the header buttons outwards and mirrors the arrow keys', async () => {
+      const view = await renderDateField({ value: '2021-04-12' })
+
+      await view.events.click(view.getByLabelText('Date'))
+
+      const iconOf = (name: string) =>
+        view.getByRole('button', { name }).querySelector('use')?.getAttribute('href')
+
+      expect(iconOf('Previous month')).toBe('#icon-chevron-right')
+      expect(iconOf('Next month')).toBe('#icon-chevron-left')
+
+      view.getByRole('button', day('April 12th')).focus()
+      await view.events.keyboard('{ArrowRight}')
+
+      expect(view.getByRole('button', day('April 11th'))).toHaveFocus()
+
+      await view.events.keyboard('{ArrowLeft}{ArrowLeft}')
+
+      expect(view.getByRole('button', day('April 13th'))).toHaveFocus()
     })
   })
 })
