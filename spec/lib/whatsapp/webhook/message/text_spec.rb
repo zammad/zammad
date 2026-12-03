@@ -49,6 +49,11 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
 
     let(:data) { JSON.parse(json).deep_symbolize_keys }
 
+    # A message with an ID that was processed before is skipped as a repeated delivery.
+    def next_message_id
+      "wamid.#{SecureRandom.hex(16)}"
+    end
+
     context 'when all data is valid' do
       it 'creates a user' do
         expect { described_class.new(data:, channel:).process }.to change(User, :count).by(1)
@@ -124,6 +129,7 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
           value = payload['entry'][0]['changes'][0]['value']
           value['contacts'][0] = { 'profile' => { 'name' => name, 'username' => user }, 'user_id' => user_id }
           value['messages'][0]['from_user_id'] = user_id
+          value['messages'][0]['id'] = next_message_id
         end.to_json.then { |j| JSON.parse(j).deep_symbolize_keys }
       end
 
@@ -150,10 +156,10 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
         expect(Ticket.last.title).to eq("#{from[:name]} (#{username}) via WhatsApp")
       end
 
-      it 'resolves repeated messages of the same BSUID to the same user and ticket' do
+      it 'resolves further messages of the same BSUID to the same user and ticket' do
         process
 
-        expect { process }.to not_change(User, :count).and not_change(Ticket, :count)
+        expect { process(payload_for(user_id: bsuid)) }.to not_change(User, :count).and not_change(Ticket, :count)
       end
 
       it 'treats the username as display information only' do
@@ -178,7 +184,10 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
         phone_user = User.by_mobile(number: "+#{from[:phone]}")
 
         payload = JSON.parse(json).tap do |p|
-          p['entry'][0]['changes'][0]['value']['messages'][0]['from_user_id'] = bsuid
+          message = p['entry'][0]['changes'][0]['value']['messages'][0]
+
+          message['from_user_id'] = bsuid
+          message['id'] = next_message_id
         end
 
         expect { process(JSON.parse(payload.to_json).deep_symbolize_keys) }.to not_change(User, :count)
@@ -196,6 +205,7 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
 
           value['contacts'][0] = { 'profile' => { 'name' => from[:name] }, 'user_id' => bsuid }
           message['from_user_id'] = bsuid
+          message['id'] = next_message_id
           phone ? value['contacts'][0]['wa_id'] = from[:phone] : message.delete('from')
         end.to_json.then { |j| JSON.parse(j).deep_symbolize_keys }
       end
