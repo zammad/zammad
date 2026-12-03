@@ -58,7 +58,12 @@ const hasOnlyWaitingCustomers = computed(
 </script>
 
 <template>
-  <LayoutContent class="relative" :breadcrumb-items="breadcrumbItems" no-scrollable content-padding>
+  <LayoutContent
+    class="@container relative"
+    :breadcrumb-items="breadcrumbItems"
+    no-scrollable
+    content-padding
+  >
     <template v-if="isChatEnabled && isLoaded && !hasNoTopics" #headerRight>
       <CommonButton
         variant="tertiary"
@@ -73,18 +78,19 @@ const hasOnlyWaitingCustomers = computed(
     <ChatNotEnabled v-if="!isChatEnabled" />
 
     <!-- The windows of the agent's conversations; without any, the drawn empty page. -->
-    <div v-else class="h-full min-h-0 px-4">
-      <!-- Centred in the row of the breadcrumb, which stays free for the settings button. -->
+    <div v-else class="flex h-full min-h-0 flex-col px-4">
+      <!-- Centred in the row of the breadcrumb where the page has the room for both next to the
+        settings button, in a row of its own below it otherwise. -->
       <div
         v-if="isLoaded"
-        class="pointer-events-none absolute inset-x-0 top-4 z-10 flex justify-center"
+        class="pointer-events-none flex justify-center pb-2 @5xl:absolute @5xl:inset-x-0 @5xl:top-4 @5xl:z-10 @5xl:pb-0"
       >
         <ChatToolbar class="pointer-events-auto" />
       </div>
 
-      <!-- The empty states lie over the windows' area, which takes the whole height, and stay below
-        the breadcrumb: on a short screen they would otherwise cover the settings button. -->
-      <div class="relative h-full">
+      <!-- The empty states lie over the windows' area, which takes the remaining height, and stay
+        below the breadcrumb: on a short screen they would otherwise cover the settings button. -->
+      <div class="relative min-h-0 flex-1">
         <!-- Always there, so the last window still scales out when it closes. -->
         <ChatWorkspace
           v-model:window-to-reveal="windowToReveal"

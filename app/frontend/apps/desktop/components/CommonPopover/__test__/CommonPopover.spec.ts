@@ -320,10 +320,10 @@ describe('CommonPopover.vue', () => {
         maxWidth: '',
       },
       {
-        case: 'arrow placement',
+        case: 'below, arrow placement',
         props: { orientation: 'bottom', placement: 'arrowStart' },
         bounds: { left: 100, right: 200 },
-        maxWidth: '',
+        maxWidth: '1008px',
       },
     ])(
       'limits the width to the space next to the owner ($case)',

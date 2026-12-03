@@ -68,6 +68,20 @@ const onTriggerSpace = (event: KeyboardEvent) => {
   open()
 }
 
+const onTriggerClick = (event: MouseEvent) => {
+  if (hasOpenedViaLongPress.value) {
+    event.preventDefault()
+    return
+  }
+
+  // A link navigates. Elsewhere the click opens a popover that something else closed while the
+  //   pointer stayed on the trigger, where no new hover comes: on a touch screen a tap on the same
+  //   trigger does not count as entering it again.
+  if (props.disabled || props.triggerLink) return
+
+  open()
+}
+
 // NB: We purposefully don't use `useDelayTimings` values here, because they may be 0 for users with reduced motion
 //   preferences. This delay is meant to prevent accidental popover opening/closing when the user is moving their mouse
 //   across the screen,  and it's not related to transitions. We want it to be a small, but noticeable delay always.
@@ -173,7 +187,7 @@ defineExpose({ hasOpenedViaLongPress })
       },
     ]"
     @keydown.space="onTriggerSpace"
-    @click="hasOpenedViaLongPress && $event.preventDefault()"
+    @click="onTriggerClick"
   >
     <slot
       :popover-id="uniqueId"

@@ -43,8 +43,11 @@ const runningSessionsNewestFirst = computed(() =>
 </script>
 
 <template>
-  <div class="flex items-center gap-1 rounded-2xl bg-blue-200 p-1 dark:bg-gray-700">
+  <div
+    class="flex w-full items-center gap-1 rounded-2xl bg-blue-200 p-1 @chat-toolbar-labels:w-auto dark:bg-gray-700"
+  >
     <ChatToolbarCounter
+      icon="user"
       :label="$t('Waiting customers')"
       :trigger-label="$t('Show waiting customers')"
       :count="waitingCount"
@@ -63,6 +66,7 @@ const runningSessionsNewestFirst = computed(() =>
     </ChatToolbarCounter>
 
     <ChatToolbarCounter
+      icon="chat-right-dots"
       :label="$t('Active chat sessions')"
       :trigger-label="$t('Show active chat sessions')"
       :count="runningSessions.length"
@@ -75,6 +79,7 @@ const runningSessionsNewestFirst = computed(() =>
     </ChatToolbarCounter>
 
     <ChatToolbarCounter
+      icon="headphones"
       :label="$t('Active agents')"
       :trigger-label="$t('Show active agents')"
       :count="availableAgents.length"

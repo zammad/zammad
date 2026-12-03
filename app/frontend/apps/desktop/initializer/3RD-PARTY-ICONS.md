@@ -30,6 +30,7 @@
 - `assets/caret-right-fill.svg`
 - `assets/caret-up-fill.svg`
 - `assets/chat-left-text.svg`
+- `assets/chat-right-dots.svg`
 - `assets/chat.svg`
 - `assets/check-all.svg`
 - `assets/check-square.svg`
@@ -66,6 +67,7 @@
 - `assets/globe.svg`
 - `assets/grid.svg`
 - `assets/grip-vertical.svg`
+- `assets/headphones.svg`
 - `assets/image.svg`
 - `assets/info-circle.svg`
 - `assets/key.svg`

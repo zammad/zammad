@@ -34,7 +34,7 @@ const namedAgents = computed(() =>
     <li
       v-for="{ agent, name } in namedAgents"
       :key="agent.id"
-      class="flex items-center gap-2 px-3 py-1 even:bg-blue-200 even:dark:bg-gray-700"
+      class="flex items-center gap-2 p-1 odd:bg-blue-200 lg:px-3 odd:dark:bg-gray-700"
     >
       <CommonUserAvatar :entity="agent" size="small" />
       <CommonLabel class="truncate" size="small">{{ name }}</CommonLabel>

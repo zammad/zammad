@@ -48,15 +48,15 @@ const limitReasonId = useId()
 const describedBy = computed(() => (showLimitReason.value ? limitReasonId : undefined))
 
 const gridColumns = computed(() =>
-  props.showAgent ? 'grid-cols-[auto_auto_auto]' : 'grid-cols-[auto_auto]',
+  props.showAgent ? 'lg:grid-cols-[auto_auto_auto]' : 'lg:grid-cols-[auto_auto]',
 )
 </script>
 
 <template>
   <CommonLabel v-if="!sessions.length" class="px-3 py-2" size="small">{{ emptyText }}</CommonLabel>
 
-  <!-- One grid for all groups, so their columns line up. -->
-  <div v-else class="grid gap-y-2" :class="gridColumns">
+  <!-- One grid for all groups, so their columns line up; in a narrow window a single column. -->
+  <div v-else class="grid gap-y-2 max-lg:mt-1" :class="gridColumns">
     <CommonLabel
       v-if="showLimitReason"
       :id="limitReasonId"
@@ -69,7 +69,7 @@ const gridColumns = computed(() =>
     <template v-for="group in groups" :key="group.topic?.id ?? 'all'">
       <ChatWaitingTopicHeader
         v-if="group.topic"
-        class="col-span-full not-first:mt-2"
+        class="col-span-full not-first:mt-2 max-lg:-mb-2 max-lg:p-2 max-lg:not-first:-mt-1.5"
         :topic="group.topic"
         :count="group.sessions.length"
         :limit-reason-id="describedBy"

@@ -43,6 +43,7 @@ import { useDelayTimings } from '#desktop/composables/useDelayTimings.ts'
 import { useTransitionConfig } from '#desktop/composables/useTransitionConfig.ts'
 
 import { usePopoverInstances } from './usePopoverInstances.ts'
+import { useWidePopoverShift } from './useWidePopoverShift.ts'
 
 import type {
   Placement,
@@ -61,7 +62,9 @@ export interface Props {
   noCloseOnClickOutside?: boolean
   noFullWidth?: boolean
   /**
-   * Allows a wider popover, limited to the space the popover has next to its owner.
+   * Allows a wider popover, limited to the space the popover has next to its owner. Above or below
+   * its owner it is limited to the main content, and moves back into it where it fits on neither
+   * side.
    */
   wide?: boolean
   zIndex?: string
@@ -164,33 +167,22 @@ const PLACEMENT_OFFSET_WO_ARROW = 16
 const PLACEMENT_OFFSET_WITH_ARROW = 30
 const ORIENTATION_OFFSET_WO_ARROW = 6
 const ORIENTATION_OFFSET_WITH_ARROW = 16
-const WIDE_VIEWPORT_MARGIN = 8
-const WIDE_MIN_WIDTH = 448
 
-// Below a usable width the popover keeps its size, so the regular overflow handling flips it.
-const getWideMaxWidth = () => {
-  if (!props.wide || !targetElementBounds.value) return
+const orientationOffset = computed(() =>
+  props.hideArrow ? ORIENTATION_OFFSET_WO_ARROW : ORIENTATION_OFFSET_WITH_ARROW,
+)
 
-  const bounds = targetElementBounds.value
-  const orientationOffset = props.hideArrow
-    ? ORIENTATION_OFFSET_WO_ARROW
-    : ORIENTATION_OFFSET_WITH_ARROW
-
-  let availableWidth: number
-
-  if (autoOrientation.value === 'left') availableWidth = bounds.left - orientationOffset
-  else if (autoOrientation.value === 'right')
-    availableWidth = windowSize.width.value - bounds.right - orientationOffset
-  else if (currentPlacement.value === 'start') availableWidth = windowSize.width.value - bounds.left
-  else if (currentPlacement.value === 'end') availableWidth = bounds.right
-  else return
-
-  availableWidth -= WIDE_VIEWPORT_MARGIN
-
-  if (availableWidth < WIDE_MIN_WIDTH) return
-
-  return availableWidth
-}
+const { horizontalShift, maxWidth, arrowStyle, measureLimits, place } = useWidePopoverShift({
+  popoverElement,
+  ownerBounds: targetElementBounds,
+  windowSize,
+  isOpen: showPopover,
+  isWide: computed(() => !!props.wide),
+  isVertical: verticalOrientation,
+  orientation: autoOrientation,
+  orientationOffset,
+  placement: currentPlacement,
+})
 
 // Positions the popover along the owner's edge, across the orientation axis.
 const getPlacementStyle = (
@@ -202,16 +194,18 @@ const getPlacementStyle = (
   if (verticalOrientation.value) {
     switch (currentPlacement.value) {
       case 'start':
-        return { left: `${bounds.left - BORDER_OFFSET}px` }
+        return { left: `${bounds.left - BORDER_OFFSET + horizontalShift.value}px` }
       case 'arrowStart':
-        return { left: `${bounds.left + placementOffset + BORDER_OFFSET}px` }
+        return {
+          left: `${bounds.left + placementOffset + BORDER_OFFSET + horizontalShift.value}px`,
+        }
       case 'arrowEnd':
         return {
-          right: `${windowSize.width.value - bounds.left + placementOffset - bounds.width - BORDER_OFFSET}px`,
+          right: `${windowSize.width.value - bounds.left + placementOffset - bounds.width - BORDER_OFFSET - horizontalShift.value}px`,
         }
       case 'end':
         return {
-          right: `${windowSize.width.value - bounds.left - bounds.width - BORDER_OFFSET}px`,
+          right: `${windowSize.width.value - bounds.left - bounds.width - BORDER_OFFSET - horizontalShift.value}px`,
         }
       default:
         return {}
@@ -261,18 +255,14 @@ const popoverStyle = computed(() => {
   const maxHeight = hasDirectionUp.value ? bounds.top : windowSize.height.value - bounds.bottom
 
   const arrowOffset = props.hideArrow ? PLACEMENT_OFFSET_WO_ARROW : PLACEMENT_OFFSET_WITH_ARROW
-  const orientationOffset = props.hideArrow
-    ? ORIENTATION_OFFSET_WO_ARROW
-    : ORIENTATION_OFFSET_WITH_ARROW
 
   const style: Record<string, string> = {
     maxHeight: `${verticalOrientation.value ? maxHeight - 24 : maxHeight + 34}px`,
     ...getPlacementStyle(bounds, arrowOffset),
-    ...getOrientationStyle(bounds, orientationOffset),
+    ...getOrientationStyle(bounds, orientationOffset.value),
   }
 
-  const wideMaxWidth = getWideMaxWidth()
-  if (wideMaxWidth) style.maxWidth = `${wideMaxWidth}px`
+  if (maxWidth.value) style.maxWidth = `${maxWidth.value}px`
 
   style.zIndex = props.zIndex
 
@@ -412,6 +402,8 @@ const closePopover = (isInteractive = false) => {
 const checkHorizontalOverflow = () => {
   if (!popoverElement.value || !showPopover.value) return
 
+  measureLimits()
+
   nextTick(() => {
     const popoverElementReference = popoverElement.value as HTMLElement
     const popoverRect = popoverElementReference.getBoundingClientRect()
@@ -444,6 +436,9 @@ const checkHorizontalOverflow = () => {
         overflowOrientation.value = 'left'
       }
     }
+
+    // After the other side had its turn.
+    nextTick(place)
   })
 }
 
@@ -571,7 +566,7 @@ useOnEmitter('resize-layout', () => {
         ref="popover"
         role="region"
         class="popover fixed flex print:hidden"
-        :class="[classes.base]"
+        :class="[classes.base, { 'max-w-[calc(100vw-1rem)]': wide }]"
         :style="popoverStyle"
         :aria-labelledby="popoverLabelledBy"
         v-bind="$attrs"
@@ -586,6 +581,7 @@ useOnEmitter('resize-layout', () => {
           v-if="!hideArrow"
           class="absolute -z-10 -rotate-45 transform"
           :class="[arrowPlacementClasses, classes.arrow]"
+          :style="arrowStyle"
         />
       </div>
     </Transition>
