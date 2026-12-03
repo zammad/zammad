@@ -43,7 +43,7 @@
     "node": ">=24",
     "pnpm": ">=12"
   },
-  "packageManager": "pnpm@12.24.0",
+  "packageManager": "pnpm@12.25.1",
   "devDependencies": {
     "@colbymchenry/codegraph": "^1.6.5",
     "@faker-js/faker": "^10.6.0",
