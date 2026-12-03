@@ -41,11 +41,12 @@ RSpec.describe 'Online notification', type: :system do
 
     context 'when pending time is set to reached soon to an open ticket' do
       before do
-        ensure_websocket do
-          visit "ticket/zoom/#{ticket.id}"
+        visit "ticket/zoom/#{ticket.id}"
 
-          find("a[data-key='Ticket-#{ticket.id}']")
-        end
+        find("a[data-key='Ticket-#{ticket.id}']")
+
+        # The update below is pushed to authenticated sessions only.
+        wait_for_authenticated_session(user: session_user)
 
         ticket.update! state: Ticket::State.lookup(name: 'pending reminder'), pending_time: 10.seconds.from_now
       end
