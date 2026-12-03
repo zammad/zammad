@@ -131,10 +131,15 @@ const { tabs, activeTab } = usePersonalSettingTabs()
           class="min-w-150"
           :aria-label="helpText"
         >
-          <template #item-suffix-name="{ item }">
-            <CommonBadge v-if="item.current" variant="info" class="ltr:ml-2 rtl:mr-2"
-              >{{ $t('This device') }}
-            </CommonBadge>
+          <template #column-cell-name="{ item }">
+            <div class="flex items-center gap-2">
+              <CommonLabel v-tooltip.truncate="item.name" class="block! truncate">
+                {{ item.name }}
+              </CommonLabel>
+              <CommonBadge v-if="item.current" variant="info" class="shrink-0">
+                {{ $t('This device') }}
+              </CommonBadge>
+            </div>
           </template>
         </CommonSimpleTable>
       </div>
