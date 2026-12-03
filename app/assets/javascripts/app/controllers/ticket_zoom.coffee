@@ -259,6 +259,14 @@ class App.TicketZoom extends App.Controller
   url: =>
     "#ticket/zoom/#{@ticket_id}"
 
+  # Opened from a deep link, e. g. a badge of the overview popover. A rendered sidebar
+  #   switches right away, one that is still to come picks the tab up from its state.
+  activateSidebarTab: (name) =>
+    return if !name
+
+    @sidebarState.active = name
+    @sidebarWidget?.toggleTab(name)
+
   show: (params) =>
 
     # if controller is not active, then delay the fetch
@@ -333,23 +341,30 @@ class App.TicketZoom extends App.Controller
     # scroll to article if given
     # only switch if url contains the article id so it does not always move to the article on opening
     article_id = window.location.hash.match(/ticket\/zoom\/\d+\/(\d+)/)?[1]
+    articlesChanged = !@last_ticket_article_ids || !_.isEqual(_.sortBy(@last_ticket_article_ids), _.sortBy(@ticket_article_ids))
+
+    # trigger shown to article
+    if articlesChanged || !@shown
+      App.Event.trigger('ui::ticket::shown', { ticket_id: @ticket_id })
+
     if article_id && article_id isnt @last_article_id
       @scrollToPosition('article', 300, article_id)
 
     # scroll to end if new article has been added
-    else if !@last_ticket_article_ids || !_.isEqual(_.sortBy(@last_ticket_article_ids), _.sortBy(@ticket_article_ids))
-      App.Event.trigger('ui::ticket::shown', { ticket_id: @ticket_id })
+    else if articlesChanged
       @scrollToPosition('bottom', 100, article_id)
 
-    # trigger shown to article
     else if !@shown
-      App.Event.trigger('ui::ticket::shown', { ticket_id: @ticket_id })
       @scrollToPosition('bottom', 50, article_id)
 
     # save page position state
     @shown                   = true
     @last_ticket_article_ids = @ticket_article_ids
     @last_article_id         = article_id
+
+  # The flagged articles of unprocessable emails are shown as warning boxes only.
+  articleViewIds: =>
+    _.difference(@ticket_article_ids, App.TicketZoomEmailUnprocessable.flaggedArticleIds(@ticket_article_ids))
 
   setPosition: (position) =>
     @$('.main').scrollTop(position)
@@ -616,12 +631,17 @@ class App.TicketZoom extends App.Controller
         ticket_id: @ticket_id
       )
 
+      @emailUnprocessable = new App.TicketZoomEmailUnprocessable(
+        el:                 elLocal.find('.js-emailUnprocessable')
+        ticket_article_ids: @ticket_article_ids
+      )
+
       @articleView = new App.TicketZoomArticleView(
         ticket:             @ticket
         el:                 elLocal.find('.ticket-article')
         ui:                 @
         highlighter:        @highlighter
-        ticket_article_ids: @ticket_article_ids
+        ticket_article_ids: @articleViewIds()
         time_accountings:   @time_accountings
         form_id:            @form_id
       )
@@ -659,8 +679,11 @@ class App.TicketZoom extends App.Controller
 
     # show article
     else
-      @articleView.execute(
+      @emailUnprocessable.execute(
         ticket_article_ids: @ticket_article_ids
+      )
+      @articleView.execute(
+        ticket_article_ids: @articleViewIds()
         time_accountings:   @time_accountings
       )
 
@@ -1443,7 +1466,26 @@ class TicketZoomRouter extends App.ControllerPermanent
       show:       true
     )
 
+    return if !params.sidebar_tab
+
+    # An already running task keeps its params, so the tab is handed to the controller
+    #   itself - directly if it exists, otherwise as soon as its worker has started.
+    App.TaskManager.ensureWorker("Ticket-#{@ticket_id}", (worker) ->
+      worker.activateSidebarTab(params.sidebar_tab)
+    )
+
+    # The task has taken the tab over, so the link is dropped from the address bar instead
+    #   of ending up in the browser history - like the desktop view drops its query
+    #   parameter. 'Spine.Route' hears of a hash change through its event only, so its
+    #   path has to be corrected along with it.
+    return if !window.history
+
+    url = "#ticket/zoom/#{@ticket_id}"
+    window.history.replaceState(null, null, url)
+    Spine.Route.path = url.replace(/^#/, '')
+
 App.Config.set('ticket/zoom/number/:ticket_number', TicketZoomRouter, 'Routes')
 App.Config.set('ticket/zoom/:ticket_id', TicketZoomRouter, 'Routes')
 App.Config.set('ticket/zoom/:ticket_id/nav/:nav', TicketZoomRouter, 'Routes')
+App.Config.set('ticket/zoom/:ticket_id/sidebar/:sidebar_tab', TicketZoomRouter, 'Routes')
 App.Config.set('ticket/zoom/:ticket_id/:article_id', TicketZoomRouter, 'Routes')

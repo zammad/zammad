@@ -144,11 +144,11 @@ class ReportsController < ApplicationController
     end
 
     local_config = Report.config
-    if !local_config || !local_config[:metric] || !local_config[:metric][params[:metric].to_sym]
+    if !local_config || !local_config[:metric] || !local_config[:metric][params.expect(:metric).to_sym]
       raise Exceptions::UnprocessableContent, "Could not find metric #{params[:metric]}"
     end
 
-    metric = local_config[:metric][params[:metric].to_sym]
+    metric = local_config[:metric][params.expect(:metric).to_sym]
 
     timezone = params[:timezone].presence || Setting.get('timezone_default')
 

@@ -26,7 +26,7 @@ Your initial migration file now should like so:
 
 ```ruby
 class Issue1337IssueDescription < ActiveRecord::Migration[6.1]
-  def change
+  def up
     # return if it's a new setup
     return if !Setting.exists?(name: 'system_init_done')
 
@@ -36,6 +36,9 @@ class Issue1337IssueDescription < ActiveRecord::Migration[6.1]
   end
 end
 ```
+
+Migrations only run forward: write `def up`, and no `def change` or `def down` (`Zammad/MigrationUpOnly` reports
+them, and a migration without `up`).
 
 ## 4. Adjust seeds file or base migrations
 
@@ -52,5 +55,8 @@ Any changes that involve database content must be applied in the corresponding [
 
 Now you're ready to test the migration (`rake db:migrate`) and installation/seeding (`rake zammad:db:reset`).
 
-If your newly created migration is not running fine, don't be worried. You could simply do a rollback via
-`rake db:rollback STEP=1` and re-run the migration.
+If your newly created migration fails, fix it and run `rake db:migrate` again. A migration that ran cannot be undone:
+without a `down`, `rake db:rollback` and `rake db:migrate:redo VERSION=<timestamp>` only remove its version and leave
+schema and data changed. `redo` therefore runs `up` once more on the migrated state: it fails on the first schema
+change, and on data code that expects the old state (a setting looked up by its old name, a `create!`). Use it only for
+a data migration whose `up` can run twice; for any other, restore the old state by hand first.

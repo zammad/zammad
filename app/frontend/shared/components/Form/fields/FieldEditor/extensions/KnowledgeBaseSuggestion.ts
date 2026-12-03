@@ -3,7 +3,13 @@
 import Mention, { type MentionOptions } from '@tiptap/extension-mention'
 import { cloneDeep } from 'lodash-es'
 
-import buildMentionSuggestion from '#shared/components/Form/fields/FieldEditor/features/suggestions/suggestions.ts'
+import {
+  claimInlineImages,
+  getEditorFormId,
+} from '#shared/components/Form/fields/FieldEditor/features/image-handler/inlineImageUploads.ts'
+import buildMentionSuggestion, {
+  openSuggestion,
+} from '#shared/components/Form/fields/FieldEditor/features/suggestions/suggestions.ts'
 import type { FormFieldContext } from '#shared/components/Form/types/field.ts'
 import { getNodeByName } from '#shared/components/Form/utils.ts'
 import type { StoredFile } from '#shared/graphql/types.ts'
@@ -20,12 +26,12 @@ import type {
   MentionKnowledgeBaseRelatedItem,
   MentionKnowledgeBaseRelatedSection,
 } from '../types.ts'
-import type { CommandProps } from '@tiptap/core'
+import type { CommandProps, EditorEvents } from '@tiptap/core'
 import type { Ref } from 'vue'
 
 export const EXTENSION_NAME = 'mentionKnowledgeBase'
 
-const ACTIVATOR = '??'
+export const KNOWLEDGE_BASE_ACTIVATOR = '??'
 
 const toRelatedMention = (
   answer: MentionKnowledgeBaseRelatedAnswer,
@@ -33,11 +39,7 @@ const toRelatedMention = (
 ): MentionKnowledgeBaseRelatedItem => ({ ...answer, section })
 
 export default (context: Ref<FormFieldContext<FieldEditorProps>>) => {
-  const queryHandler = new QueryHandler(
-    useKnowledgeBaseAnswerSuggestionsLazyQuery({
-      query: '',
-    }),
-  )
+  const queryHandler = new QueryHandler(useKnowledgeBaseAnswerSuggestionsLazyQuery())
 
   const getKnowledgeBaseMentions = async (query: string) => {
     const { data } = await queryHandler.query({ variables: { query } })
@@ -63,53 +65,93 @@ export default (context: Ref<FormFieldContext<FieldEditorProps>>) => {
   }
 
   const translateHandler = new MutationHandler(
-    useKnowledgeBaseAnswerSuggestionContentTransformMutation({}),
+    useKnowledgeBaseAnswerSuggestionContentTransformMutation(),
   )
+
+  // Shared by `??` and the insert from outside the editor, so both bring the same content.
+  //   Attachments are only added while the answer is still wanted: the editor that asked for it is
+  //   there, and so is the search it replaces. Without a form, like in a chat message, the images
+  //   come embedded and there are no attachments.
+  const loadAnswerContent = async (translationId: ID, isStillWanted: () => boolean) => {
+    const { meta: editorMeta = {}, formId } = context.value
+    const meta = editorMeta[EXTENSION_NAME] || {}
+
+    const result = await translateHandler.send({
+      translationId,
+      formId: formId || null,
+    })
+
+    if (!isStillWanted()) return ''
+
+    const attachmentsNodeName = meta?.attachmentsNodeName
+
+    if (attachmentsNodeName) {
+      const attachmentField = getNodeByName(context.value.formId, attachmentsNodeName)
+
+      const existingAttachments = (cloneDeep(attachmentField?.value) || []) as StoredFile[]
+      const newAttachments =
+        result?.knowledgeBaseAnswerSuggestionContentTransform?.attachments || []
+
+      attachmentField?.input?.([...existingAttachments, ...newAttachments])
+    }
+
+    return htmlCleanup(result?.knowledgeBaseAnswerSuggestionContentTransform?.body || '')
+  }
 
   return Mention.extend({
     name: EXTENSION_NAME,
     addCommands: () => ({
-      openKnowledgeBaseMention:
-        () =>
-        // TODO: Check if this explicit typing is still needed after the stable release of next TipTap version.
-        ({ chain }: CommandProps) =>
-          chain().insertContent(` ${ACTIVATOR}`).run(),
+      openKnowledgeBaseMention: () => openSuggestion(KNOWLEDGE_BASE_ACTIVATOR),
+      insertKnowledgeBaseAnswer:
+        (translationId: ID) =>
+        ({ editor, dispatch }: CommandProps) => {
+          if (!dispatch) return true
+
+          // Taken now, so the answer replaces the current selection. Text typed at either edge while the
+          //   content loads stays outside the replaced range.
+          let { from, to } = editor.state.selection
+
+          const trackPosition = ({
+            transaction,
+            appendedTransactions,
+          }: EditorEvents['transaction']) => {
+            ;[transaction, ...appendedTransactions].forEach((tr) => {
+              from = tr.mapping.map(from)
+              to = Math.max(from, tr.mapping.map(to, -1))
+            })
+          }
+
+          editor.on('transaction', trackPosition)
+
+          loadAnswerContent(translationId, () => !editor.isDestroyed)
+            .then((content) => {
+              if (!content || editor.isDestroyed) return
+
+              claimInlineImages(getEditorFormId(editor), content)
+              editor.chain().focus().insertContentAt({ from, to }, content).run()
+            })
+            // A failed request is already notified by the handler, and inserts nothing.
+            .catch(() => {})
+            .finally(() => editor.off('transaction', trackPosition))
+
+          return true
+        },
     }),
     addOptions() {
       return {
         ...(this as unknown as { parent: () => MentionOptions }).parent?.(),
-        permission: 'ticket.agent',
+        // An editor outside of a ticket names who gets the list in it, like the chat composer.
+        permission: context.value.meta?.[EXTENSION_NAME]?.permission ?? ['ticket.agent'],
       }
     },
   }).configure({
     suggestion: buildMentionSuggestion<MentionKnowledgeBaseItem | MentionKnowledgeBaseRelatedItem>({
-      activator: ACTIVATOR,
+      activator: KNOWLEDGE_BASE_ACTIVATOR,
       type: 'knowledge-base',
       label: __('Knowledge base articles'),
       placeholder: __('Start typing to search in knowledge base…'),
-      async insert(props: MentionKnowledgeBaseItem | MentionKnowledgeBaseRelatedItem) {
-        const { meta: editorMeta = {}, formId } = context.value
-        const meta = editorMeta[EXTENSION_NAME] || {}
-
-        const result = await translateHandler.send({
-          translationId: props.id,
-          formId,
-        })
-
-        const attachmentsNodeName = meta?.attachmentsNodeName
-
-        if (attachmentsNodeName) {
-          const attachmentField = getNodeByName(context.value.formId, attachmentsNodeName)
-
-          const existingAttachments = (cloneDeep(attachmentField?.value) || []) as StoredFile[]
-          const newAttachments =
-            result?.knowledgeBaseAnswerSuggestionContentTransform?.attachments || []
-
-          attachmentField?.input?.([...existingAttachments, ...newAttachments])
-        }
-
-        return htmlCleanup(result?.knowledgeBaseAnswerSuggestionContentTransform?.body || '')
-      },
+      insert: (props: MentionKnowledgeBaseItem | MentionKnowledgeBaseRelatedItem, isStillWanted) =>
+        loadAnswerContent(props.id, isStillWanted),
       // The related answers are at hand, so they skip the debounce. A search still on its way when the
       //   term is cleared is discarded by the suggestion plugin.
       items: ({ query }) => (query ? searchKnowledgeBaseMentions({ query }) : getRelatedMentions()),

@@ -13,7 +13,7 @@ class TicketsSharedDraftStartsController < ApplicationController
   end
 
   def show
-    object = scope.find params[:id]
+    object = scope.find params.expect(:id)
 
     render json: {
       shared_draft_id:      object.id,
@@ -34,7 +34,7 @@ class TicketsSharedDraftStartsController < ApplicationController
   end
 
   def update
-    object = scope.find params[:id]
+    object = scope.find params.expect(:id)
 
     Service::Ticket::SharedDraft::Start::Update
       .with_current_user(current_user)
@@ -47,7 +47,7 @@ class TicketsSharedDraftStartsController < ApplicationController
   end
 
   def destroy
-    object = scope.find params[:id]
+    object = scope.find params.expect(:id)
 
     object.destroy!
 
@@ -57,7 +57,7 @@ class TicketsSharedDraftStartsController < ApplicationController
   end
 
   def import_attachments
-    object = scope.find params[:id]
+    object = scope.find params.expect(:id)
 
     new_attachments = object.clone_attachments 'UploadCache', params[:form_id], only_attached_attachments: true
 

@@ -6,15 +6,7 @@ module CanSelector
       include CanApplyAdvancedSorting
 
       def calculate_sorting
-        command = if cached_sorted_ids.include?("'")
-                    "array_position(ARRAY[#{cached_sorted_ids}], #{adjusted_column}::text)"
-                  else
-                    # Casting to bigint is required for PostgreSQL 13 only.
-                    # Newer versions figure out types automatically.
-                    # This can be removed once PostgreSQL 13 support is dropped.
-                    # https://github.com/zammad/zammad/issues/5927
-                    "array_position(ARRAY[#{cached_sorted_ids}]::bigint[], #{adjusted_column}::bigint)"
-                  end
+        command = "array_position(ARRAY[#{cached_sorted_ids}]::text[], #{adjusted_column}::text)"
 
         {
           order:  "#{meta_value_name} #{direction}",
@@ -34,7 +26,7 @@ module CanSelector
 
       def sorted_ids_cache_key
         cache_prefix = self.class.name.demodulize.tableize.tr('_', '-')
-        "#{cache_prefix}-#{object_manager_attribute.cache_key_with_version}-#{Translation.all.cache_key_with_version}"
+        "#{cache_prefix}-#{locale}-#{object_manager_attribute.cache_key_with_version}-#{Translation.where(locale:).cache_key_with_version}"
       end
 
       def calculate_sorted_ids
@@ -79,8 +71,11 @@ module CanSelector
         object_manager_attribute.data_option[:translate]
       end
 
+      # Historical options are written by the object manager migration only,
+      # a seeded attribute has just its options.
       def historical_options
-        object_manager_attribute.data_option[:historical_options] || {}
+        object_manager_attribute.data_option[:historical_options].presence ||
+          ObjectManager::Attribute.data_options_hash(object_manager_attribute.data_option[:options] || {})
       end
     end
   end

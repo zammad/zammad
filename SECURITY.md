@@ -2,7 +2,8 @@
 
 ## Supported Versions
 
-Security fixes are provided for the [current stable version of Zammad](https://zammad.com/en/product/releases) only.
+Security fixes are provided for the [current stable version of Zammad](https://zammad.com/en/product/releases)
+and the previous minor version.
 Any older version is not supported and needs to be updated first before reporting security issues.
 
 ## Reporting a Vulnerability
@@ -13,6 +14,8 @@ to [security@zammad.com](mailto:security@zammad.com).
 
 Please do not combine several independent vulnerabilities,
 but send a separate mail for each of them instead.
+
+Please submit security reports in English to ensure a fast response and precise evaluation.
 
 To send us a secure message, please use [our public key](SECURITY.asc).
 
@@ -51,7 +54,7 @@ This config is not visible in our source code, but you can see frequent commits 
 
 ### Dependency Security Analysis
 
-As you can see in the GitLab job linked above, we use
+In a [separate GitLab job](.gitlab/ci/lint.yml#L84), we use
 [bundle-audit](https://github.com/rubysec/bundler-audit) to scan for
 known security issues in Ruby gems.
 

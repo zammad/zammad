@@ -39,7 +39,7 @@ class AIAssistanceController < ApplicationController
   def regeneration_of
     return @regeneration_of if defined?(@regeneration_of)
 
-    @regeneration_of = AI::Analytics::Run.find(params[:regeneration_of_id]) if params[:regeneration_of_id].present?
+    @regeneration_of = AI::Analytics::Run.find(params.expect(:regeneration_of_id)) if params[:regeneration_of_id].present?
   end
 
   def template_render_context(params)

@@ -97,7 +97,7 @@ generate email with S/MIME
         end
         ScrubHtml.new(html_alternative.body.to_s, scrubber).scrub!
       rescue => e
-        logger.error e
+        Rails.logger.error e
       end
 
       html_alternative.body = HtmlSanitizer.adjust_inline_image_size(html_alternative.body.to_s) if found_content_ids.present?
@@ -114,10 +114,12 @@ generate email with S/MIME
         content = attachment_content(attachment)
         next if content.nil?
 
+        encoded_filename = Mail::Encodings.decode_encode attachment.filename, :encode
+
         attachment = Mail::Part.new do
-          content_type attachment.preferences['Content-Type']
+          content_type "#{attachment.preferences['Content-Type']}; name=\"#{encoded_filename}\""
           content_id "<#{attachment.preferences['Content-ID']}>"
-          content_disposition attachment.preferences['Content-Disposition'] || 'inline'
+          content_disposition "#{attachment.preferences['Content-Disposition'] || 'inline'}; filename=\"#{encoded_filename}\""
           content_transfer_encoding 'binary'
           body content.force_encoding('BINARY')
         end
@@ -232,6 +234,8 @@ Add/change markup to display html in any mail client nice.
     # https://github.com/martini/zammad/issues/165
     new_html = html.gsub('<blockquote type="cite">', '<blockquote type="cite" style="border-left: 2px solid blue; margin: 0 0 16px; padding: 8px 12px 8px 12px;">')
     new_html.gsub!(%r{<p>}mxi, '<p style="margin: 0;">')
+    # An empty paragraph has no height in a mail client, the line break keeps it one line high.
+    new_html.gsub!(%r{(<p\b[^>]*>)\s*</p>}i, '\1<br></p>')
     new_html.gsub!(%r{</?hr>}mxi, '<hr style="margin-top: 6px; margin-bottom: 6px; border: 0; border-top: 1px solid #dfdfdf;">')
     new_html
   end

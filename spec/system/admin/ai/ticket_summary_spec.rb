@@ -4,6 +4,25 @@ require 'rails_helper'
 
 RSpec.describe 'Manage > AI > Ticket Summary', type: :system do
 
+  context 'with a non-English locale', authenticated_as: :admin do
+    let(:admin)  { create(:admin, preferences: { locale: 'de-de' }) }
+    let(:source) { 'Submit' }
+    let(:target) { "[TRANSLATED] #{source}" }
+
+    before do
+      Translation.where(locale: 'de-de', source:).destroy_all
+      create(:translation, locale: 'de-de', source:, target:)
+
+      visit '/#ai/ticket_summary'
+    end
+
+    it 'translates the summary generation submit button (#6543)' do
+      within :active_content do
+        expect(page).to have_button(target)
+      end
+    end
+  end
+
   context 'with ticket summary service options', authenticated_as: :admin do
     let(:admin) { create(:admin) }
 
@@ -23,6 +42,7 @@ RSpec.describe 'Manage > AI > Ticket Summary', type: :system do
         find('label', text: 'Customer Sentiment').click
       end
 
+      wait.until { Setting.get('ai_assistance_ticket_summary_config')['customer_sentiment'] == false }
       expect(Setting.get('ai_assistance_ticket_summary_config')).to eq({
                                                                          'generate_on'        => 'on_ticket_detail_opening',
                                                                          'open_questions'     => true, # false by default
@@ -39,22 +59,22 @@ RSpec.describe 'Manage > AI > Ticket Summary', type: :system do
         select('On ticket summary sidebar activation', from: 'generate_on')
         click_on('Submit')
 
+        wait_for_setting('ai_assistance_ticket_summary_config', 'on_ticket_summary_sidebar_activation', key: 'generate_on')
         expect(Setting.get('ai_assistance_ticket_summary_config')).to include(generate_on: 'on_ticket_summary_sidebar_activation')
       end
     end
 
     it 'can configure the ticket summary selector' do
       within(:active_content) do
-        find('.js-filterElement .js-attributeSelector select')
-          .find('option', text: 'Priority')
+        find('.js-filterElement .js-attributeSelector select option', text: 'Priority')
           .select_option
 
-        find('.js-filterElement .js-value select')
-          .find('option', text: '3 high')
+        find('.js-filterElement .js-value select option', text: '3 high')
           .select_option
 
         click_on 'Save'
 
+        wait.until { Setting.get('ai_assistance_ticket_summary_selector').present? }
         expect(Setting.get('ai_assistance_ticket_summary_selector'))
           .to eq({
                    'condition' => {

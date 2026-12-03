@@ -12,6 +12,7 @@ import { useNotifications } from '#shared/components/CommonNotifications/useNoti
 import CommonProgressBar from '#shared/components/CommonProgressBar/CommonProgressBar.vue'
 import CommonTranslateRenderer from '#shared/components/CommonTranslateRenderer/CommonTranslateRenderer.vue'
 import CommonUserAvatar from '#shared/components/CommonUserAvatar/CommonUserAvatar.vue'
+import { AutocompleteSearchUserDocument } from '#shared/components/Form/fields/FieldCustomer/graphql/queries/autocompleteSearch/user.api.ts'
 import Form from '#shared/components/Form/Form.vue'
 import type { FormSchemaNode, FormValues } from '#shared/components/Form/types.ts'
 import { useConfirmation } from '#shared/composables/useConfirmation.ts'
@@ -55,6 +56,7 @@ import LayoutContent from '#desktop/components/layout/LayoutContent.vue'
 import SplitButton from '#desktop/components/SplitButton/SplitButton.vue'
 import ThemeSwitch from '#desktop/components/ThemeSwitch/ThemeSwitch.vue'
 import UserPopoverWithTrigger from '#desktop/components/User/UserPopoverWithTrigger.vue'
+import { useKnowledgeBaseAccess } from '#desktop/entities/knowledge-base/composables/useKnowledgeBaseAccess.ts'
 
 const alphabetOptions = computed(() =>
   [...Array(26).keys()].map((i) => ({
@@ -71,6 +73,22 @@ const longOption = ref({
   label:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, nullam pulvinar nunc sapien, vitae malesuada justo interdum feugiat, mauris odio, mattis et malesuada quis, vulputate vitae enim',
 })
+
+// The size the story asks the selection list to handle: 500 candidates, 200 of them selected.
+const roleOptions = [...Array(500).keys()].map((i) => ({
+  value: i + 1,
+  label:
+    i % 50 === 0
+      ? `Client ${i + 1} with a name long enough to need more than a single line in the list`
+      : `Client ${i + 1}`,
+  secondaryLabel: '– Customers',
+  department: `Department ${(i % 40) + 100}`,
+}))
+
+const selectedRoleValues = [...Array(3).keys()].map((i) => i * 2 + 1)
+
+// The logged-in user starts selected, as a form updater would send a selected entry.
+const sessionUser = useSessionStore().user
 
 const permissions = [
   {
@@ -533,6 +551,8 @@ const buttonGroupOptions: CommonButtonItem[] = [
 
 const application = useApplicationStore()
 
+const { canBrowse: canBrowseKnowledgeBase } = useKnowledgeBaseAccess()
+
 // The second role shows a locked row: it inherits editor from the parent, so nothing below
 //   may override it.
 const kbPermissionRows: KnowledgeBasePermissionRow[] = [
@@ -676,16 +696,20 @@ const formSchema = defineFormSchema([
       `,
     },
   },
-  {
-    type: 'kbCategoryIcon',
-    name: 'kb_category_icon',
-    label: 'Knowledge Base Category Icon',
-    props: {
-      // Pinned, so the catalog does not depend on how the knowledge base is themed.
-      iconSet: 'FontAwesome',
-    },
-    value: 'f115',
-  },
+  ...(canBrowseKnowledgeBase.value
+    ? [
+        {
+          type: 'kbCategoryIcon',
+          name: 'kb_category_icon',
+          label: 'Knowledge Base Category Icon',
+          props: {
+            // Pinned, so the catalog does not depend on how the knowledge base is themed.
+            iconSet: 'FontAwesome',
+          },
+          value: 'f115',
+        },
+      ]
+    : []),
   {
     type: 'kbPermissions',
     name: 'kb_permissions',
@@ -702,7 +726,9 @@ const formSchema = defineFormSchema([
     type: 'externalDataSource',
     name: 'external_data_source',
     label: 'External Data Source',
-    object: EnumObjectManagerObjects.Ticket,
+    props: {
+      object: EnumObjectManagerObjects.Ticket,
+    },
     help: 'Please add external_data_source attribute on Ticket object. Otherwise this field will not work.',
   },
   {
@@ -783,18 +809,17 @@ const formSchema = defineFormSchema([
     },
   },
   {
-    name: 'date_1',
-    label: 'Date range',
-    type: 'date',
-    props: {
-      clearable: true,
-      range: true,
-    },
-  },
-  {
     name: 'datetime_0',
     label: 'Date/Time',
     type: 'datetime',
+    props: {
+      clearable: true,
+    },
+  },
+  {
+    name: 'daterange_0',
+    label: 'Date range',
+    type: 'daterange',
     props: {
       clearable: true,
     },
@@ -844,6 +869,36 @@ const formSchema = defineFormSchema([
       multiple: true,
       options: [...alphabetOptions.value, longOption.value],
       clearable: true,
+    },
+  },
+  {
+    type: 'selectionList',
+    name: 'selection_list',
+    label: 'Selection list',
+    value: selectedRoleValues,
+    props: {
+      options: roleOptions,
+      emptyLabel: 'No roles added yet.',
+      addLabel: 'Add role',
+      removeLabel: 'Remove role',
+      filterAttributes: ['department'],
+    },
+  },
+  {
+    type: 'selectionList',
+    name: 'selection_list_users',
+    label: 'Selection list with search',
+    value: sessionUser ? [sessionUser.internalId] : [],
+    props: {
+      options: sessionUser
+        ? [{ value: sessionUser.internalId, label: sessionUser.fullname, user: sessionUser }]
+        : [],
+      gqlQuery: AutocompleteSearchUserDocument,
+      noOptionsLabelTranslation: true,
+      filterAttributes: ['user.organization.name'],
+      emptyLabel: 'No members added yet.',
+      addLabel: 'Add member',
+      removeLabel: 'Remove member',
     },
   },
   {
@@ -1024,7 +1079,7 @@ const schema: FormSchemaNode[] = [
   },
 ]
 
-const flyout = useFlyout({
+const { open: openFlyout } = useFlyout({
   name: 'playground',
   component: () =>
     new Promise((resolve) => {
@@ -1070,7 +1125,7 @@ const flyout = useFlyout({
     }),
 })
 
-const dialog = useDialog({
+const { open: openDialog } = useDialog({
   name: 'playground',
   component: () =>
     new Promise((resolve) => {
@@ -2151,8 +2206,8 @@ const { openFeedbackDialog } = useFeedbackDialog()
       <div class="w-1/2">
         <h2 class="mt-8 mb-2">Flyout and Dialog</h2>
         <div class="mb-6 flex gap-4">
-          <CommonButton variant="tertiary" @click="dialog.open()">Show Dialog </CommonButton>
-          <CommonButton variant="primary" @click="flyout.open()"> Open Flyout </CommonButton>
+          <CommonButton variant="tertiary" @click="openDialog()">Show Dialog </CommonButton>
+          <CommonButton variant="primary" @click="openFlyout()"> Open Flyout </CommonButton>
         </div>
 
         <h2 class="mb-2">Confirmation</h2>

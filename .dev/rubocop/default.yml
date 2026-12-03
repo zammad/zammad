@@ -543,6 +543,15 @@ Zammad/MigrationEnsureIntegerForeignKey:
   Include:
     - "db/migrate/*.rb"
 
+# Addon migrations keep their down: uninstalling a package runs them in reverse.
+Zammad/MigrationUpOnly:
+  Enabled: true
+  Include:
+    - "db/migrate/*.rb"
+  Exclude:
+    # Copied from engines (e.g. *.active_storage.rb) and kept as shipped.
+    - "db/migrate/*.*.rb"
+
 Capybara/RSpec/NegationMatcherAfterVisit:
   Description: "Allow to use negated matcher after visit"
   Enabled: false
@@ -587,6 +596,3 @@ Lint/MissingSuper:
   Description: "Checks for missing super calls in overridden methods. Skips Service classes."
   Exclude:
     - "app/services/**/*"
-
-Rails/StrongParametersExpect:
-  Enabled: false

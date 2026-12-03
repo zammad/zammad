@@ -15,6 +15,7 @@ const fieldDefinition = createInput(
     'alternativeBackground',
     'autoOpenDropdown',
     'clearable',
+    'filterAttributes',
     'historicalOptions',
     'multiple',
     'noFiltering',

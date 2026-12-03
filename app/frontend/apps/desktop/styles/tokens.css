@@ -108,6 +108,14 @@
 
   --blur-2xs: 2px;
 
+  /* The page width from which the chat toolbar shows its labels, which the longest translations
+     need. A wider limit would lie in the range the page jumps over at a window width of 1024px,
+     where the sidebar gets wider, and the labels would come and go there. */
+  --container-chat-toolbar-labels: 46rem;
+
+  /* The gradient that marks AI in the UI, shared by the AI agent avatar and the AI badge. */
+  --gradient-ai: linear-gradient(to right, var(--color-blue-800), var(--color-pink-200));
+
   /* Not a design token, used for calculating sticky top for the FieldEditorActionBar */
   --top-header-height: 0;
 }

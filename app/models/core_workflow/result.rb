@@ -67,7 +67,7 @@ class CoreWorkflow::Result
   end
 
   def workflows
-    CoreWorkflow.active.object(payload['class_name'])
+    @workflows ||= CoreWorkflow.active.object(payload['class_name']).to_a
   end
 
   def set_default
@@ -77,7 +77,7 @@ class CoreWorkflow::Result
     set_payload_customer_id_default
 
     @result[:restrict_values] = {}
-    %i[request_id visibility mandatory readonly select fill_in eval matched_workflows rerun_count].each do |group|
+    %i[request_id visibility mandatory readonly select fill_in matched_workflows rerun_count].each do |group|
       @result[group] = attributes.send(:"#{group}_default")
     end
 
@@ -166,8 +166,8 @@ class CoreWorkflow::Result
 
   def run_custom(workflow, condition)
     Array(workflow.perform.dig('custom.module', 'execute')).each do |module_path|
-      custom_module = module_path.constantize.new(condition_object: condition, result_object: self)
-      custom_module.perform
+      custom_module = CoreWorkflow::Custom.lookup(module_path)&.new(condition_object: condition, result_object: self)
+      custom_module&.perform
     end
   end
 

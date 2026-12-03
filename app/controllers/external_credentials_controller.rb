@@ -33,7 +33,7 @@ class ExternalCredentialsController < ApplicationController
   end
 
   def link_account
-    provider = params[:provider].downcase
+    provider = params.expect(:provider).downcase
     attributes = ExternalCredential.request_account_to_link(provider, params)
     session[:request_token] = attributes[:request_token]
     session[:code_verifier] = attributes[:code_verifier]
@@ -43,7 +43,7 @@ class ExternalCredentialsController < ApplicationController
   end
 
   def callback
-    provider = params[:provider].downcase
+    provider = params.expect(:provider).downcase
     channel = ExternalCredential.link_account(provider, session[:request_token], link_params)
     return redirect_to(channel), allow_other_host: true if channel.instance_of?(String)
 

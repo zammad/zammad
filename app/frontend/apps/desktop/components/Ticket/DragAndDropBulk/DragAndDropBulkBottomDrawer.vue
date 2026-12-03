@@ -97,23 +97,17 @@ const queryVariables = computed<FormUpdaterQueryVariables>(() => {
         formUpdaterId: EnumFormUpdaterId.FormUpdaterUpdaterTicketBulkEdit,
         meta,
         data: { group_id: selectedGroupInternalId.value },
-        relationFields: [
-          { name: 'group_id', relation: 'Group' },
-          { name: 'owner_id', relation: 'User' },
-        ],
+        relationFields: [{ name: 'group_id' }, { name: 'owner_id' }],
       }
     : {
         formUpdaterId: EnumFormUpdaterId.FormUpdaterUpdaterTicketBulkEdit,
         meta,
         data: {},
-        relationFields: [
-          { name: 'group_id', relation: 'Group' },
-          { name: 'owner_id', relation: 'User' },
-        ],
+        relationFields: [{ name: 'group_id' }, { name: 'owner_id' }],
       }
 })
 
-const queryHandler = new QueryHandler(useFormUpdaterQuery(queryVariables))
+const queryHandler = new QueryHandler(useFormUpdaterQuery({ variables: queryVariables }))
 
 const isLoading = queryHandler.loadingWithoutCachedResult()
 

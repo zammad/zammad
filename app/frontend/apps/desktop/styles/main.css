@@ -158,24 +158,29 @@
     /* All fields default to full-width. */
     @apply col-span-full;
 
-    /* Optional single-column style for configured fields (medium+ breakpoint). */
-    &.form-group-single-column {
+    /* Optional single-column style for configured fields (medium+ breakpoint), unless they have no partner. */
+    &.form-group-single-column:not([data-form-group-unpaired]) {
       @apply @md:col-span-1;
     }
   }
 
+  /* Single-column style for all fields of a group (medium+ breakpoint), unless they have no partner. */
+  .form-group.form-group-half-size-fields > :not([data-form-group-unpaired]) {
+    @apply @md:col-span-1;
+  }
+
   /*
-    Responsive multi-column mode for object attributes:
-    - compatibility layer for object attributes via legacy `.formGroup--halfSize` class
-    - container query via optional TW `@container/object-attributes` class
+    Responsive multi-column mode for entity attributes:
+    - compatibility layer for entity attributes via legacy `.formGroup--halfSize` class
+    - container query via optional TW `@container/entity-attributes` class
   */
-  .object-attributes .object-attribute {
-    @apply col-span-full @md/object-attributes:col-span-1;
+  .entity-attributes .entity-attribute {
+    @apply col-span-full @md/entity-attributes:col-span-1;
 
     /* Optional full-width style for configured attributes. */
-    &.object-attribute-spanned-column,
+    &.entity-attribute-spanned-column,
     &:last-of-type:nth-of-type(odd) {
-      @apply @md/object-attributes:col-span-full;
+      @apply @md/entity-attributes:col-span-full;
     }
   }
 
@@ -229,6 +234,34 @@
     }
   }
 
+  /* The gradient is the badge's own background and the fill covers it 1px smaller, so the ring
+     needs no border and the badge keeps the height of every other badge. */
+  .badge-ai {
+    /* The fill sits 1px inside the badge, so its corners have to curve 1px tighter than the
+       badge's own, or the ring grows thicker around them. */
+    --badge-ai-radius: var(--radius-md);
+
+    @apply relative isolate text-normal before:absolute before:inset-px before:-z-1 before:bg-neutral-50 before:content-[''] dark:before:bg-gray-500;
+
+    background-image: var(--gradient-ai);
+
+    &::before {
+      border-radius: calc(var(--badge-ai-radius) - 1px);
+    }
+
+    &.rounded-lg {
+      --badge-ai-radius: var(--radius-lg);
+    }
+
+    &.rounded-xl {
+      --badge-ai-radius: var(--radius-xl);
+    }
+
+    &.rounded-full {
+      --badge-ai-radius: 9999px;
+    }
+  }
+
   .tooltip {
     @apply fixed z-60 w-fit -translate-y-2 rounded-md border border-neutral-100 bg-blue-200 px-2 py-1 text-xs leading-snug text-wrap text-normal opacity-0 transition-all select-none dark:border-gray-900 dark:bg-gray-700;
   }
@@ -251,7 +284,7 @@
     }
 
     p {
-      @apply my-2 min-h-5;
+      @apply min-h-5;
     }
 
     blockquote {
@@ -376,7 +409,11 @@
         color: rgb(204, 204, 204) !important;
       }
 
-      /* neutral 2 is the same for both themes */
+      /* neutral 2 */
+      [style*='color:rgb(153, 153, 153)'],
+      [style*='color: rgb(153, 153, 153)'] {
+        color: rgb(153, 153, 153) !important;
+      }
 
       /* neutral 3 */
       [style*='color:rgb(204, 204, 204)'],

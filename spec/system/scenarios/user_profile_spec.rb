@@ -40,6 +40,7 @@ RSpec.describe 'Scenario > User profile', authenticated_as: :authenticate, type:
     find('.content.active .profile [data-name="note"]').send_keys 'some note 123'
     find('.content.active .profile-window h1').click
 
+    wait.until { customer.reload.note.to_s.include?('some note 123') }
     expect(customer.reload.note).to include('some note 123')
 
     within(:active_content) do
@@ -57,11 +58,15 @@ RSpec.describe 'Scenario > User profile', authenticated_as: :authenticate, type:
   it 'syncs an inline note change into a second open session' do
     visit "#user/profile/#{customer.id}"
 
+    second_agent = create(:agent, password: 'test', groups: [group])
+
     using_session(:second_browser) do
-      login(username: create(:agent, password: 'test', groups: [group]).login, password: 'test')
+      login(username: second_agent.login, password: 'test')
 
       visit "#user/profile/#{customer.id}"
     end
+
+    wait_for_authenticated_session(user: second_agent)
 
     find('.content.active .profile [data-name="note"]').send_keys 'some realtime note'
     find('.content.active .profile-window h1').click

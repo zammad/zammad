@@ -1,5 +1,6 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+require 'graphql/gql/shared_examples/fails_if_forbidden'
 require 'graphql/gql/shared_examples/fails_if_unauthenticated'
 
 module ZammadSpecSupportGraphql
@@ -15,6 +16,9 @@ module ZammadSpecSupportGraphql
       end
 
       attr_reader :mock_broadcasted_messages
+
+      # A real channel belongs to a connection which decides whether it may still be served.
+      attr_accessor :connection
 
       def stream_from(stream_name, coder: nil, &block)
         block ||= ->(msg) { @mock_broadcasted_messages << msg }

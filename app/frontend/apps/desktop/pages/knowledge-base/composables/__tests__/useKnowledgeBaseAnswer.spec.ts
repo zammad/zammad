@@ -109,16 +109,62 @@ const mountKeptAlive = (props: { answerId?: string; locale?: string } = {}) => {
 //   behind exactly the cache entries that page leaves behind - the category's own pre-info and one
 //   per listed answer. Seeding the fragments by hand would prove only that the reads compose, not
 //   that anything actually writes what they ask for.
-const browseCategory = async () => {
+// What the browse page of a category asks for: the category's own pre-info and one listed answer.
+const mockCategoryListing = ({
+  categoryId,
+  categoryTitle,
+  answerId,
+  answerTitle,
+  translationId,
+}: {
+  categoryId: string
+  categoryTitle: string
+  answerId: string
+  answerTitle: string
+  translationId: number
+}) => {
+  mockKnowledgeBaseCategorySubcategoriesQuery({
+    knowledgeBaseCategorySubcategories: {
+      category: {
+        id: categoryId,
+        directAnswerCount: 1,
+        directSubcategoryCount: 0,
+        breadcrumb: [{ id: categoryId, translation: { title: categoryTitle } }],
+      },
+      subcategories: [],
+    },
+  })
+
+  mockKnowledgeBaseAnswersQuery({
+    knowledgeBaseAnswers: {
+      totalCount: 1,
+      edges: [
+        {
+          node: {
+            id: answerId,
+            category: { id: categoryId },
+            translation: {
+              id: convertToGraphQLId('KnowledgeBase::Answer::Translation', translationId),
+              title: answerTitle,
+            },
+          },
+        },
+      ],
+      pageInfo: { endCursor: null, hasNextPage: false },
+    },
+  })
+}
+
+const browseCategory = async (categoryId = CATEGORY_ID) => {
   // eslint-disable-next-line vue/one-component-per-file
   const CategoryPage = defineComponent({
     setup() {
       useKnowledgeBaseCategorySubcategories({
-        categoryId: ref(CATEGORY_ID),
+        categoryId: ref(categoryId),
         locale: ref('en-us'),
       })
       useKnowledgeBaseAnswers({
-        categoryId: ref(CATEGORY_ID),
+        categoryId: ref(categoryId),
         locale: ref('en-us'),
       })
       return () => null
@@ -290,35 +336,12 @@ describe('useKnowledgeBaseAnswer', () => {
   //   to the loader's own height and grew it back again.
   describe('the cached header', () => {
     beforeEach(() => {
-      mockKnowledgeBaseCategorySubcategoriesQuery({
-        knowledgeBaseCategorySubcategories: {
-          category: {
-            id: CATEGORY_ID,
-            directAnswerCount: 1,
-            directSubcategoryCount: 0,
-            breadcrumb: [{ id: CATEGORY_ID, translation: { title: 'Support' } }],
-          },
-          subcategories: [],
-        },
-      })
-
-      mockKnowledgeBaseAnswersQuery({
-        knowledgeBaseAnswers: {
-          totalCount: 1,
-          edges: [
-            {
-              node: {
-                id: ANSWER_ID,
-                category: { id: CATEGORY_ID },
-                translation: {
-                  id: convertToGraphQLId('KnowledgeBase::Answer::Translation', 1),
-                  title: 'Some Answer',
-                },
-              },
-            },
-          ],
-          pageInfo: { endCursor: null, hasNextPage: false },
-        },
+      mockCategoryListing({
+        categoryId: CATEGORY_ID,
+        categoryTitle: 'Support',
+        answerId: ANSWER_ID,
+        answerTitle: 'Some Answer',
+        translationId: 1,
       })
     })
 
@@ -382,6 +405,46 @@ describe('useKnowledgeBaseAnswer', () => {
 
       expect(api.headerLoading.value).toBe(false)
       expect(api.answer.value?.translation?.title).toBe('Some Answer')
+    })
+
+    // The section keeps one reader mounted across answers, so the header follows the id it is
+    //   given and drops what it showed when the next answer is not cached.
+    it('follows a change of the answer id', async () => {
+      await browseCategory()
+
+      const view = mountComposable({ answerId: ANSWER_ID, locale: 'en-us', withNavigation: false })
+      expect(api.cachedHeader.value?.translation?.title).toBe('Some Answer')
+
+      await view.rerender({ answerId: NEXT_ANSWER_ID })
+      expect(api.cachedHeader.value).toBeUndefined()
+
+      await view.rerender({ answerId: ANSWER_ID })
+      expect(api.cachedHeader.value?.translation?.title).toBe('Some Answer')
+    })
+
+    // The breadcrumb is read by the category the answer names, so it has to move with the answer.
+    it('follows a change to a cached answer of another category', async () => {
+      await browseCategory()
+
+      mockCategoryListing({
+        categoryId: ANCESTOR_CATEGORY_ID,
+        categoryTitle: 'Billing',
+        answerId: NEXT_ANSWER_ID,
+        answerTitle: 'Next Answer',
+        translationId: 6,
+      })
+      await browseCategory(ANCESTOR_CATEGORY_ID)
+
+      const view = mountComposable({ answerId: ANSWER_ID, locale: 'en-us', withNavigation: false })
+      expect(api.cachedHeader.value?.breadcrumb.map((item) => item.translation?.title)).toEqual([
+        'Support',
+      ])
+
+      await view.rerender({ answerId: NEXT_ANSWER_ID })
+      expect(api.cachedHeader.value?.translation?.title).toBe('Next Answer')
+      expect(api.cachedHeader.value?.breadcrumb.map((item) => item.translation?.title)).toEqual([
+        'Billing',
+      ])
     })
   })
 

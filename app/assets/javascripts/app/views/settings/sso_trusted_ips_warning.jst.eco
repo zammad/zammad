@@ -1,0 +1,1 @@
+<div class="alert alert--warning js-trustedIpsWarning hide" role="alert"><%- @T('The list of allowed SSO IP addresses is empty, so SSO logins are accepted from any address. Restrict it to the addresses that may sign in via SSO.') %></div>

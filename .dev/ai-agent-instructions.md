@@ -35,7 +35,10 @@ The CoffeeScript frontend uses REST controllers.
 
 ## General Guidelines
 
-- All new files except Markdown files (`*.md`) must include the Zammad copyright header.
+- Add the Zammad copyright header to new, manually authored source files. Exempt documentation,
+  templates (`*.eco`, `*.erb`), GraphQL documents, generated or third-party files, lockfiles, and
+  non-source fixtures, data, configuration and assets. For other file types, follow the applicable
+  lint configuration and comparable files.
 - Never edit translation files (`i18n/*.po`) directly —
   translations are managed via translations.zammad.org.
 
@@ -59,29 +62,14 @@ small methods are preferred over explanation.
   is publicly mirrored, and the comment points at the vulnerable code in
   installations that are not updated yet.
 
-### UI Principles
-
-- Icon-only buttons need `v-tooltip` supplying the accessible name.
-- Hover/focus-only visible actions need to display on touch fallback
-- Responsive grids should adapt to their container
-- Translatable strings: use complete, meaningful source strings,
-  sentence case for English source strings, and check for existing
-  near-duplicate strings before adding new ones.
-- Red marks the point of no return: `danger` and `remove` stay only on
-  controls that act immediately. A trigger that only opens a confirmation
-  dialog or a confirming flyout is not red: a button becomes `tertiary`
-  with an icon naming the action (`trash3` for delete and discard,
-  `arrow-counterclockwise` for reset), a menu item carries no variant, a
-  `remove` icon button keeps its icon and takes the variant UX names per
-  place. The decisive button in the dialog or flyout is `danger`.
-
 ## Essential Commands
 
 ### Backend
 
 ```bash
-RAILS_ENV=test VITE_TEST_MODE=1 bundle exec rspec spec/path/to/file_spec.rb  # Run specific RSpec test
-bundle exec rubocop --autocorrect app/path/to/file.rb                        # Lint specific Ruby file(s)
+RAILS_ENV=test VITE_TEST_MODE=1 bundle exec rspec spec/path/to/file_spec.rb                                 # Run specific RSpec test
+TEST_BROWSER_HEADLESS=1 RAILS_ENV=test VITE_TEST_MODE=1 bundle exec rspec spec/system/path/to/file_spec.rb  # Run specific system spec (always headless)
+bundle exec rubocop --autocorrect app/path/to/file.rb                                                       # Lint specific Ruby file(s)
 ```
 
 ### Frontend
@@ -97,29 +85,24 @@ pnpm generate-setting-types                       # Regenerate Config types afte
 
 ### Development stack
 
-A browser-clickable instance for this checkout. Start it via `bin/dev` rather
-than `forego` directly, and wait for it to answer before using it.
+A browser-clickable instance for this checkout: `RAILS_ENV=development bundle
+exec rake db:create zammad:bootstrap:reset` once per checkout, then `bin/dev`
+(not `forego` directly; it does not exit, so run it in the background, and
+wait for it to answer before using it). Serves on `localhost:3000`, websocket
+on `6042`, Vite on `3036` — move them via `ZAMMAD_RAILS_PORT`,
+`ZAMMAD_WEBSOCKET_PORT`, `VITE_RUBY_PORT` exported (not per-process) before
+`bin/dev`.
 
-```bash
-RAILS_ENV=development bundle exec rake db:create zammad:bootstrap:reset  # once per checkout
-bin/dev                                                                  # does not exit; run it in the background
-```
-
-It serves on `localhost:3000`, with the websocket server on `6042` and Vite on
-`3036`. Export `ZAMMAD_RAILS_PORT`, `ZAMMAD_WEBSOCKET_PORT` and
-`VITE_RUBY_PORT` before `bin/dev` to move them — the whole stack has to agree
-on them, so export, do not set them per process.
-
-`zammad:bootstrap:reset` migrates, seeds and runs the auto wizard, which creates
-`admin@example.com` / `test`. Plain `zammad:db:init` skips the wizard and leaves
-the browser on the getting-started screen. Never run `zammad:bootstrap:init` or
+`zammad:bootstrap:reset` seeds and runs the auto wizard (`admin@example.com` /
+`test`); `zammad:db:init` skips it. Never run `zammad:bootstrap:init` or
 `zammad:setup:db_config`: they overwrite `config/database.yml` and prompt on
-stdin, which hangs a non-interactive session.
+stdin, hanging a non-interactive session.
 
-The test suite uses its own ports (`3001` and `6043`) and its own database, so
-it can run while the stack is up. Several checkouts, however, share the
-development database and Redis — only one stack per machine unless
-`DATABASE_URL` and `REDIS_URL` say otherwise.
+The test suite runs on its own ports (see `.dev/agent_docs/testing.md`) and
+database, so it can run while this stack is up. Several checkouts share the
+development database and Redis, so only one stack per machine unless
+`DATABASE_URL`/`REDIS_URL` say otherwise.
+See the `dev-stack` skill for devcontainer/TLS-tunnel details.
 
 ## Development Lifecycle
 
@@ -128,11 +111,11 @@ GitHub hosts a read-only mirror. The agent uses the **GitHub MCP server** for
 issues and **`glab` CLI** for GitLab operations.
 
 Stories are refined and broken down into task issues before this lifecycle
-starts (`/refine-story` → `/plan-story`). Bugs skip that and enter it directly.
+starts (`/zammad-refine-story` → `/zammad-plan-story`). Bugs skip that and enter it directly.
 
-Lifecycle: Understand → Research → Plan → Branch (`/prepare-issue-branch`) →
-Implement → Test → Review → Commit → MR (`/create-mr`) → Cherry-pick
-(`/cherry-pick-to-stable`)
+Lifecycle: Understand → Research → Plan → Branch (`/zammad-prepare-issue-branch`) →
+Implement → Test → Review → Commit → MR (`/zammad-create-mr`) → Cherry-pick
+(`/zammad-cherry-pick-to-stable`)
 
 See `.dev/agent_docs/development_workflow.md` for the full lifecycle and
 workflow rules.
@@ -143,8 +126,9 @@ You MUST read the relevant file(s) below before responding when working on that 
 
 - `.dev/agent_docs/graphql_patterns.md` — How to add/modify GraphQL types,
   mutations, queries, and subscriptions
-- `.dev/agent_docs/frontend_patterns.md` — Vue component conventions,
-  composables, routing, and the form system
+- `.dev/agent_docs/frontend_patterns.md` — Vue component and script
+  conventions, composables, GraphQL operation calls, routing, the form system,
+  and UI principles
 - `.dev/agent_docs/frontend_addon_layer.md` — How an addon extends the Vue
   frontend via the build-time weave (Vapor-safe, multi-addon)
 - `.dev/agent_docs/legacy_model_patterns.md` — Concerns needed by new models
@@ -154,12 +138,23 @@ You MUST read the relevant file(s) below before responding when working on that 
 - `.dev/agent_docs/testing_services_and_graphql.md` — How to split spec
   coverage between a service and the query, mutation or subscription that
   calls it
+- `.dev/agent_docs/ruby_patterns.md` — Conventions for every Ruby class or
+  module in `app/` and `lib/`: instance state and readers, behaviour per type,
+  acronyms in constant names, text from outside, timeouts around a caller's block
 - `.dev/agent_docs/service_patterns.md` — Service object conventions and structure
 - `.dev/agent_docs/knowledge_base_patterns.md` — Knowledge base rules for the
   new stack (Vue/GraphQL/services) only: the single active knowledge base and
   the deliberate exceptions to it
-- `.dev/agent_docs/database_migrations.md` — How to write migrations and work
-  with seeds
+- `.dev/agent_docs/core_workflow.md` — How the Core Workflow engine evaluates a
+  form request: saved vs. selected objects, defaults, result backends, reruns,
+  the three visibility states and the param clean-up after option restrictions;
+  read it for changes and for analysing unexpected form behaviour alike
+- `.dev/agent_docs/database_migrations.md` — How to write migrations (up only,
+  no `down`) and work with seeds; where a new relation or column belongs
+- `.dev/agent_docs/code_analysis.md` — The fallow hooks that audit a branch on
+  their own and what to do when one blocks; when to run fallow yourself: finding
+  an existing helper before writing one, tracing an "unused" export before
+  deleting it
 
 ## CodeGraph
 

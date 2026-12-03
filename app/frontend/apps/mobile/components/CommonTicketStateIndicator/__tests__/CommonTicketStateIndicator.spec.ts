@@ -3,6 +3,7 @@
 import { renderComponent } from '#tests/support/components/index.ts'
 
 import { EnumTicketStateColorCode } from '#shared/graphql/types.ts'
+import { i18n } from '#shared/i18n.ts'
 
 import CommonTicketStateIndicator from '../CommonTicketStateIndicator.vue'
 
@@ -17,6 +18,10 @@ const renderCommonTicketStateIndicator = (props: Partial<Props> = {}) => {
 }
 
 describe('CommonTicketStateIndicator.vue', () => {
+  afterEach(() => {
+    i18n.setTranslationMap(new Map())
+  })
+
   it('renders open state correctly', () => {
     const view = renderCommonTicketStateIndicator({
       colorCode: EnumTicketStateColorCode.Open,
@@ -34,7 +39,37 @@ describe('CommonTicketStateIndicator.vue', () => {
     })
 
     expect(view.getByRole('group')).toHaveClass('text-gray')
-    expect(view.getByIconName('check-circle-no')).toHaveAccessibleName('(state: pending reminder)')
+    expect(view.getByIconName('clock-history')).toHaveAccessibleName('(state: pending reminder)')
+  })
+
+  it('renders pending reached state correctly', () => {
+    const view = renderCommonTicketStateIndicator({
+      colorCode: EnumTicketStateColorCode.PendingReached,
+      label: 'pending reminder',
+    })
+
+    expect(view.getByIconName('clock-fill')).toHaveAccessibleName(
+      '(state: pending reminder - reached)',
+    )
+  })
+
+  it('translates the pending reached state label as one message', () => {
+    i18n.setTranslationMap(
+      new Map([
+        ['pending reminder', 'warten auf Erinnerung'],
+        ['%s - reached', 'Erinnerung erreicht: %s'],
+        ['(state: %s)', '(Status: %s)'],
+      ]),
+    )
+
+    const view = renderCommonTicketStateIndicator({
+      colorCode: EnumTicketStateColorCode.PendingReached,
+      label: 'pending reminder',
+    })
+
+    expect(view.getByIconName('clock-fill')).toHaveAccessibleName(
+      '(Status: Erinnerung erreicht: warten auf Erinnerung)',
+    )
   })
 
   it('renders escalated state correctly', () => {
@@ -81,6 +116,20 @@ describe('CommonTicketStateIndicator.vue', () => {
 
     expect(statusIndicator).toHaveClasses(['bg-gray-highlight', 'text-gray'])
     expect(statusIndicator).toHaveTextContent('pending reminder')
+    expect(view.getByIconName('clock-history')).toHaveAccessibleName('(state: pending reminder)')
+  })
+
+  it('renders pending reached state correctly (pill)', () => {
+    const view = renderCommonTicketStateIndicator({
+      colorCode: EnumTicketStateColorCode.PendingReached,
+      label: 'pending reminder',
+      pill: true,
+    })
+
+    expect(view.getByRole('group')).toHaveTextContent('pending reminder')
+    expect(view.getByIconName('clock-fill')).toHaveAccessibleName(
+      '(state: pending reminder - reached)',
+    )
   })
 
   it('renders escalated state correctly (pill)', () => {

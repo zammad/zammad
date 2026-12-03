@@ -335,6 +335,32 @@ RSpec.describe 'Ticket::PerformChanges', :aggregate_failures do
       expect { object.perform_changes(performable, 'trigger', object, User.first) }
         .to change(object, :destroyed?).to(true)
     end
+
+    context 'when the perform hash also contains notifications and articles' do
+      let(:perform) do
+        {
+          'ticket.action'        => { 'value' => 'delete' },
+          'notification.email'   => {
+            'recipient' => 'ticket_customer',
+            'subject'   => 'Ticket deleted',
+            'body'      => "Ticket \#{created_article.ticket_id} (\#{created_article.subject}) was deleted.",
+          },
+          'notification.webhook' => { 'webhook_id' => create(:webhook).id.to_s },
+          'article.note'         => { 'subject' => 'Deleted', 'body' => 'Deleted', 'internal' => 'true' },
+        }
+      end
+
+      it 'deletes the ticket without creating articles' do
+        expect { object.perform_changes(performable, 'trigger', object, User.first) }
+          .to change(object, :destroyed?).to(true)
+          .and not_change(Ticket::Article, :count)
+      end
+
+      it 'does not enqueue webhook jobs', performs_jobs: true do
+        expect { object.perform_changes(performable, 'trigger', object, User.first) }
+          .not_to change { enqueued_jobs.count { |job| job[:job] == TriggerWebhookJob } }
+      end
+    end
   end
 
   context 'with a "notification.email" trigger' do
@@ -370,12 +396,12 @@ RSpec.describe 'Ticket::PerformChanges', :aggregate_failures do
 
         if article.nil?
           last_article = all_articles.last
-          last_internal_article = all_articles.reverse.find(&:internal?)
-          last_external_article = all_articles.reverse.find { |a| !a.internal? }
+          last_internal_article = all_articles.to_a.rfind(&:internal?)
+          last_external_article = all_articles.to_a.rfind { |a| !a.internal? }
         else
           last_article = article
-          last_internal_article = article.internal? ? article : all_articles.reverse.find(&:internal?)
-          last_external_article = article.internal? ? all_articles.reverse.find { |a| !a.internal? } : article
+          last_internal_article = article.internal? ? article : all_articles.to_a.rfind(&:internal?)
+          last_external_article = article.internal? ? all_articles.to_a.rfind { |a| !a.internal? } : article
         end
 
         {
@@ -823,6 +849,18 @@ RSpec.describe 'Ticket::PerformChanges', :aggregate_failures do
       expect(object.checklist.sorted_items.map(&:text)).to eq(['Template item 1', 'Template item 2'])
     end
 
+    it 'lists the checklist changes under the trigger in the history (#6621)' do
+      object.perform_changes(performable, 'trigger', object, 1)
+
+      expect(History.where(related_o_id: object.id).or(History.where(o_id: object.id, history_attribute: History::Attribute.where(name: 'checklist'))))
+        .to contain_exactly(
+          have_attributes(history_object: have_attributes(name: 'Checklist'), value_to: template.name, sourceable: performable),
+          have_attributes(history_object: have_attributes(name: 'Ticket'), value_to: template.name, sourceable: performable),
+          have_attributes(history_object: have_attributes(name: 'Checklist::Item'), value_to: 'Template item 1', sourceable: performable),
+          have_attributes(history_object: have_attributes(name: 'Checklist::Item'), value_to: 'Template item 2', sourceable: performable),
+        )
+    end
+
     context 'when the ticket already has a checklist' do
       let(:checklist) { create(:checklist, name: 'Existing checklist', item_count: 1, ticket: object) }
 
@@ -834,6 +872,16 @@ RSpec.describe 'Ticket::PerformChanges', :aggregate_failures do
         expect(object.reload.checklist).to have_attributes(id: checklist.id, name: 'Existing checklist')
         expect(object.checklist.sorted_items.map(&:text).last(2)).to eq(['Template item 1', 'Template item 2'])
         expect(object.checklist.items.count).to eq(3)
+      end
+
+      it 'lists the added items under the trigger in the history (#6621)' do
+        object.perform_changes(performable, 'trigger', object, 1)
+
+        expect(History.where(related_o_id: object.id, history_object: History::Object.where(name: 'Checklist::Item')).last(2))
+          .to contain_exactly(
+            have_attributes(value_to: 'Template item 1', sourceable: performable),
+            have_attributes(value_to: 'Template item 2', sourceable: performable),
+          )
       end
     end
 
@@ -878,19 +926,6 @@ RSpec.describe 'Ticket::PerformChanges', :aggregate_failures do
       let(:skip_reason) { 'Checklist items are limited to 100 items per checklist.' }
 
       before { create(:checklist, item_count: 2, ticket: object) }
-
-      include_examples 'skipping the action'
-    end
-
-    context 'when the same rule also deletes the ticket' do
-      let(:skip_reason) { 'ticket was deleted' }
-
-      let(:perform) do
-        {
-          'ticket.action'               => { 'value' => 'delete' },
-          'checklist.add_from_template' => { 'checklist_template_id' => template.id.to_s },
-        }
-      end
 
       include_examples 'skipping the action'
     end

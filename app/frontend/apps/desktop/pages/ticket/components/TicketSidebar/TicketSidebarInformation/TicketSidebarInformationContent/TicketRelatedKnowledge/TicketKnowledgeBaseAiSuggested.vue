@@ -1,14 +1,13 @@
 <!-- Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/ -->
 
 <script setup lang="ts">
-import { useTouchDevice } from '#shared/composables/useTouchDevice.ts'
-
 import CommonButton from '#desktop/components/CommonButton/CommonButton.vue'
 import CommonLoader from '#desktop/components/CommonLoader/CommonLoader.vue'
 import { getKnowledgeBaseAnswerLink } from '#desktop/entities/knowledge-base/utils/knowledgeBaseAnswerLink.ts'
 import { useTicketInformation } from '#desktop/pages/ticket/composables/useTicketInformation.ts'
 
 import { useKnowledgeBaseAnswerLinks } from './composables/useKnowledgeBaseAnswerLinks.ts'
+import TicketKnowledgeBaseAiSuggestionsError from './TicketKnowledgeBaseAiSuggestionsError.vue'
 import TicketKnowledgeBaseAnswer from './TicketKnowledgeBaseAnswer.vue'
 import TicketKnowledgeBaseAnswerSkeleton from './TicketKnowledgeBaseAnswerSkeleton.vue'
 
@@ -22,6 +21,7 @@ export interface Props {
   hasError: boolean
   errorDetail: string | null
   isTicketEditable: boolean
+  canInsertAnswer: boolean
   showRelevanceScore: boolean
 }
 
@@ -29,39 +29,27 @@ const props = defineProps<Props>()
 
 defineEmits<{
   retry: []
+  insert: [answerId: string]
 }>()
 
 const { ticketId } = useTicketInformation()
 
 const { linkAnswer } = useKnowledgeBaseAnswerLinks(ticketId.value, props.targetType)
-
-const { isTouchDevice } = useTouchDevice()
 </script>
 
 <template>
   <CommonLabel tag="h3" size="small" class="text-muted!">
-    {{ $t('Suggested knowledge') }}
+    {{ $t('Suggested') }}
   </CommonLabel>
-  <div v-if="hasError" class="flex flex-col items-end gap-3">
-    <CommonAlert class="self-stretch" variant="danger">
-      <div class="flex flex-col gap-1.5">
-        <CommonLabel class="text-red-500 dark:text-red-500">
-          {{
-            $t(
-              'The suggestions could not be generated. Please try again later or contact your administrator.',
-            )
-          }}
-        </CommonLabel>
-        <CommonLabel v-if="errorDetail" class="wrap-anywhere text-red-500 dark:text-red-500">
-          {{ $t('API server error: %s', $t(errorDetail)) }}
-        </CommonLabel>
-      </div>
-    </CommonAlert>
-    <CommonButton variant="tertiary" @click="$emit('retry')">{{ $t('Retry') }}</CommonButton>
-  </div>
+  <TicketKnowledgeBaseAiSuggestionsError
+    v-if="hasError"
+    class="mb-1"
+    :error-detail="errorDetail"
+    @retry="$emit('retry')"
+  />
 
   <CommonLoader v-else :loading="loading || pending">
-    <ul v-if="answers.length">
+    <ul v-if="answers.length" class="mb-1">
       <TicketKnowledgeBaseAnswer
         v-for="answer in answers"
         :key="answer.translation.id"
@@ -77,16 +65,21 @@ const { isTouchDevice } = useTouchDevice()
             {{ `${answer.score}%` }}
           </CommonLabel>
         </template>
-        <template v-if="isTicketEditable" #action="{ hasOpenedViaLongPress }">
+        <template v-if="isTicketEditable" #action>
           <CommonButton
-            v-tooltip="$t('Link knowledge base answer')"
-            :class="{
-              'opacity-100': hasOpenedViaLongPress,
-              'opacity-0 group-hover:opacity-100 focus-visible:opacity-100': !isTouchDevice,
-            }"
+            v-if="canInsertAnswer"
+            v-tooltip="$t('Insert knowledge base answer')"
             class="text-blue-800!"
             size="small"
-            variant="none"
+            variant="tertiary"
+            icon="editor-mention-knowledge-base"
+            @click="$emit('insert', answer.translation.id)"
+          />
+          <CommonButton
+            v-tooltip="$t('Link knowledge base answer')"
+            class="text-blue-800!"
+            size="small"
+            variant="tertiary"
             icon="plus-square-fill"
             @click="linkAnswer(answer.translation.id)"
           />
@@ -96,7 +89,7 @@ const { isTouchDevice } = useTouchDevice()
 
     <!-- Not "no answers found": the best matches may all be linked already, and those are listed
     above rather than suggested again. -->
-    <CommonLabel v-else size="small" class="text-muted!">
+    <CommonLabel v-else class="mb-1" size="small">
       {{ $t('No suggestions.') }}
     </CommonLabel>
 

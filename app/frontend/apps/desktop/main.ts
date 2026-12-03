@@ -6,16 +6,13 @@ import '#desktop/styles/main.css'
 import '#desktop/styles/custom/index.ts'
 
 import { initializeAppName } from '#shared/composables/useAppName.ts'
-import { initializeDefaultObjectAttributes } from '#shared/entities/object-attributes/composables/useObjectAttributes.ts'
 import { initializeTwoFactorPlugins } from '#shared/entities/two-factor/composables/initializeTwoFactorPlugins.ts'
 import initializeGlobalComponents from '#shared/initializer/globalComponents.ts'
 import initializeGlobalProperties from '#shared/initializer/globalProperties.ts'
+import { startApplication } from '#shared/initializer/startApplication.ts'
 import initializeStoreSubscriptions from '#shared/initializer/storeSubscriptions.ts'
 import { setCurrentRouter } from '#shared/router/router.ts'
-import { useApplicationStore } from '#shared/stores/application.ts'
-import { useAuthenticationStore } from '#shared/stores/authentication.ts'
 import initializeStore from '#shared/stores/index.ts'
-import { useLocaleStore } from '#shared/stores/locale.ts'
 import { useSessionStore } from '#shared/stores/session.ts'
 
 import { twoFactorConfigurationPluginLookup } from '#desktop/entities/two-factor-configuration/plugins/index.ts'
@@ -24,6 +21,7 @@ import { initializeDesktopVisuals } from '#desktop/initializer/desktopVisuals.ts
 import { initializeDesktopIcons } from '#desktop/initializer/initializeDesktopIcons.ts'
 import { initializeGlobalComponentStyles } from '#desktop/initializer/initializeGlobalComponentStyles.ts'
 import initializeGlobalDirectives from '#desktop/initializer/initializeGlobalDirectives.ts'
+import { initializeKeyboardShortcutReach } from '#desktop/initializer/initializeKeyboardShortcutReach.ts'
 import { ensureAfterAuth } from '#desktop/pages/authentication/after-auth/composable/useAfterAuthPlugins.ts'
 import initializeRouter from '#desktop/router/index.ts'
 import initializeApolloClient from '#desktop/server/apollo/index.ts'
@@ -42,12 +40,14 @@ export const mountApp = async () => {
   initializeAppName('desktop')
   initializeApolloClient(app)
 
+  // The initial navigation starts with the router, and route redirects may use stores.
+  initializeStore(app)
+
   const router = initializeRouter(app)
 
   // Remember the initialized router.
   setCurrentRouter(router)
 
-  initializeStore(app)
   initializeDesktopIcons()
   initializeForm(app)
   initializeFormFields()
@@ -56,41 +56,12 @@ export const mountApp = async () => {
   initializeGlobalComponents(app)
   initializeGlobalProperties(app)
   initializeGlobalDirectives(app)
+  initializeKeyboardShortcutReach(app)
   initializeStoreSubscriptions()
   initializeDesktopVisuals()
   initializeTwoFactorPlugins(twoFactorConfigurationPluginLookup)
 
-  const session = useSessionStore()
-  const authentication = useAuthenticationStore()
-
-  // If the session is invalid, clear the already set authentication flag from storage.
-  if (!(await session.checkSession()) && authentication.authenticated) {
-    authentication.authenticated = false
-  }
-
-  const application = useApplicationStore()
-
-  const initalizeAfterSessionCheck: Array<Promise<unknown>> = [application.getConfig()]
-
-  if (session.id) {
-    authentication.authenticated = true
-    initalizeAfterSessionCheck.push(session.getCurrentUser())
-
-    // Pre-warm the default object-attribute queries in parallel with the
-    // current-user and config requests, so the cache is hot by the time the
-    // first form mounts and asks for them.
-    initializeDefaultObjectAttributes()
-  }
-
-  await Promise.all(initalizeAfterSessionCheck)
-
-  if (session.id) session.initialized = true
-
-  const locale = useLocaleStore()
-
-  if (!locale.localeData) {
-    await locale.setLocale()
-  }
+  await startApplication()
 
   // sync theme so the store is initialized, and user (if exists) and DOM have the same value
   useThemeStore().syncTheme()
@@ -101,7 +72,9 @@ export const mountApp = async () => {
 
   app.mount('#app')
 
-  if (session.afterAuth) {
-    await ensureAfterAuth(router, session.afterAuth)
+  const { afterAuth } = useSessionStore()
+
+  if (afterAuth) {
+    await ensureAfterAuth(router, afterAuth)
   }
 }

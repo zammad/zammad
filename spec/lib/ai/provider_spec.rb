@@ -343,10 +343,11 @@ RSpec.describe AI::Provider do
 
     context 'when the response code is 200' do
       let(:code) { 200 }
-      let(:success) { true }
+      let(:success)  { true }
+      let(:response) { UserAgent::Result.new(code:, success:, data: { 'content' => 'response content' }) }
 
       it 'returns the response content' do
-        expect { ai_provider.validate_response!(response) }.not_to raise_error
+        expect(ai_provider.validate_response!(response)).to eq({ 'content' => 'response content' })
       end
     end
 
@@ -398,10 +399,57 @@ RSpec.describe AI::Provider do
         expect { ai_provider.validate_response!(response) }
           .to raise_error(AI::Provider::ResponseError, 'Rate limit exceeded - please wait a moment')
       end
+
+      context 'with an exhausted quota in the body' do
+        let(:response) { UserAgent::Result.new(code:, success:, body: { error: { type: 'insufficient_quota' } }.to_json) }
+
+        it "raises an error with message 'Rate limit exceeded - please wait a moment'" do
+          expect { ai_provider.validate_response!(response) }
+            .to raise_error(AI::Provider::ResponseError, 'Rate limit exceeded - please wait a moment')
+        end
+      end
+
+      context 'with OpenAI' do
+        context 'with a rate limit error in the body' do
+          let(:response) { UserAgent::Result.new(code:, success:, body: { error: { type: 'requests', code: 'rate_limit_exceeded' } }.to_json) }
+
+          it "raises an error with message 'Rate limit exceeded - please wait a moment'" do
+            expect { provider.validate_response!(response) }
+              .to raise_error(AI::Provider::ResponseError, 'Rate limit exceeded - please wait a moment')
+          end
+        end
+
+        context 'with an exhausted quota in the body' do
+          let(:response) { UserAgent::Result.new(code:, success:, body: { error: { type: 'insufficient_quota', code: 'credit_balance_exhausted' } }.to_json) }
+
+          it "raises an error with message 'Payment required - please top up your account'" do
+            expect { provider.validate_response!(response) }
+              .to raise_error(AI::Provider::ResponseError, 'Payment required - please top up your account')
+          end
+        end
+
+        context 'with an exhausted quota in an array of errors' do
+          let(:response) { UserAgent::Result.new(code:, success:, body: [{ error: { type: 'insufficient_quota' } }].to_json) }
+
+          it "raises an error with message 'Payment required - please top up your account'" do
+            expect { provider.validate_response!(response) }
+              .to raise_error(AI::Provider::ResponseError, 'Payment required - please top up your account')
+          end
+        end
+
+        context 'with a body that is not JSON' do
+          let(:response) { UserAgent::Result.new(code:, success:, body: '<html>Too Many Requests</html>') }
+
+          it "raises an error with message 'Rate limit exceeded - please wait a moment'" do
+            expect { provider.validate_response!(response) }
+              .to raise_error(AI::Provider::ResponseError, 'Rate limit exceeded - please wait a moment')
+          end
+        end
+      end
     end
 
     context 'when the response code is 500' do
-      let(:code) { 500 }
+      let(:code)    { 500 }
       let(:success) { false }
 
       it "raises an error with message 'API server error - please try again'" do

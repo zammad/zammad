@@ -2,6 +2,49 @@
 
 ## Upcoming releases
 
+### The organization `shared` attribute will be replaced by a sharing mode
+
+**Who is affected?** API clients, imports, integrations and third-party packages that read or write the
+`shared` attribute of organizations, create organizations without setting it, or create conditions on
+it.
+
+The "Shared organization" setting is a boolean today: `true` lets every customer of the organization see
+and update the tickets of all other members, and `false` limits customers to their own tickets. Starting
+with Zammad 7.4, it will be replaced with a sharing mode offering four modes, "None", "Per role",
+"Per member" and "Everyone", so that wider ticket visibility can be granted to selected roles or
+customers only. For the attribute this means:
+
+- The sharing mode will be stored in a new attribute `sharing_mode` with the values `none`, `per_role`,
+  `per_member` and `everyone`, and the selected roles or members will be stored and returned through the
+  API with it. The `shared` database column and the `shared` field of the GraphQL API will be removed.
+- The REST API will keep `shared` beside `sharing_mode`, as a boolean derived from the mode. Reads will
+  return `false` for "None" and `true` for every other mode, so `true` will no longer mean that every
+  member sees the tickets of all other members: under "Per role" and "Per member" only the selected ones
+  will.
+- Writing `false` to `shared` through the REST API will set the mode to "None", and writing `true` will
+  set it to "Everyone", also for an organization set to "Per role" or "Per member", whose selected roles
+  or members will then be discarded. When a request carries both attributes, `sharing_mode` will decide
+  and `shared` will be ignored. The CSV import of organizations will accept a `shared` column by the same
+  rule.
+- Organizations created without `shared` and `sharing_mode` will default to "None" instead of today's
+  `true`, so their customers will no longer see each other's tickets.
+- `sharing_mode`, its selections and `shared` will be readable and writable only by users with the
+  `admin.organization` permission, in every interface and through the API. Agents without that
+  permission, who receive the flag in API responses today, and customers will no longer receive them.
+
+Existing organizations will be migrated automatically (`true` becomes "Everyone", `false` becomes
+"None"), and so will stored conditions on "Organization › Shared organization" in overviews, triggers,
+SLAs, scheduler jobs, core workflows, report profiles and settings, together with core workflow actions
+on it. Conditions created through the API afterwards will have to use `sharing_mode`.
+
+⚠️ Before updating to Zammad 7.4, set `shared` explicitly when creating organizations whose customers
+should see each other's tickets, and run clients and imports with an account that has the
+`admin.organization` permission. With the update, switch GraphQL clients and code that reads the database
+column to `sharing_mode`, and make sure REST clients no longer write `shared: true` back to organizations
+that use "Per role" or "Per member".
+
+**Related issue:** [#6364](https://github.com/zammad/zammad/issues/6364)
+
 ### `String#utf8_encode` and `Object#to_utf8` will be removed
 
 **Who is affected?** Developers of third-party packages, patches or add-ons that still call
@@ -71,7 +114,182 @@ instead.
 
 **Related issue:** [#5580](https://github.com/zammad/zammad/issues/5580)
 
+## 7.4
+
+### Zammad removed `'unsafe-eval'` from its production Content Security Policy
+
+**Who is affected?** Developers of custom packages that evaluate strings as JavaScript or compile WebAssembly in the browser.
+
+⚠️ Update affected packages to run without `eval()`, `new Function()`, or browser-side WebAssembly compilation.
+
+**Related issue:** [#6087](https://github.com/zammad/zammad/issues/6087)
+
+### The `eval` group of the Core Workflow result was removed
+
+**Who is affected?** Developers of third-party packages, patches or add-ons with custom Core Workflow
+backends that add JavaScript statements to `result[:eval]`, or with frontend code that calls
+`App.FormHandlerCoreWorkflow.executeEval`.
+
+The Core Workflow result contained an `eval` group, a list of JavaScript statements that the form handler
+of the old desktop interface executed in the browser. Zammad itself never filled the group, and the new
+desktop and mobile interfaces never processed it. The group, `CoreWorkflow::Attributes#eval_default` and
+`App.FormHandlerCoreWorkflow.executeEval` were removed, so the response of
+`POST /api/v1/core_workflows/perform` no longer contains the `eval` key and statements written to
+`result[:eval]` are no longer executed.
+
+⚠️ Move such logic into the frontend code of the package, for example into a form handler, and control it
+through the remaining result groups of the Core Workflow.
+
+**Related issue:** [#6608](https://github.com/zammad/zammad/issues/6608)
+
+### The outbound check of email channels no longer accepts rejected test emails
+
+**Who is affected?** Admins whose mail server answers the test email of the outbound check with
+"Recipient address rejected" or "Sender address rejected: Domain not found", for the notification sender
+or for an email account, and API clients that run this check.
+
+When an outbound configuration is saved, Zammad sends a test email to an external address. A server that
+refused this email with one of the two replies used to pass the check nevertheless. Both replies now
+count as a failure, like any other refusal:
+
+- For the notification sender ("Channels › Email › Email Notification" and the notification step of the
+  setup wizards), Zammad asks after such a refusal whether the server only delivers to internal
+  recipients. Once confirmed, the test email goes to an address the admin enters, and the sender is saved
+  as internal-only when the server accepts that email.
+- For email accounts, there is no such option. The outbound check fails, and the automatic detection of
+  the account settings skips a server that answers this way.
+
+Saved configurations are not checked again by the update, the change shows the next time one of them is
+saved.
+
+API clients see the change in the response of `POST /api/v1/channels_email_outbound` and
+`POST /api/v1/channels_email_notification`. Both used to answer such a refusal with `"result": "ok"` and
+the reply of the server in `notice`. They now answer with `"result": "invalid"`, the reply in `message`
+and `"refused": true`, and no longer return `notice`. `POST /api/v1/channels_email_notification` takes
+the address for the check of an internal-only server as `test_address`.
+
+⚠️ For a notification sender on a server that only delivers to internal recipients, confirm the question
+and enter an address the server delivers to. For an email account, use a server that accepts email to
+external recipients. A rejected sender domain is not solved by another recipient: use a sender address
+with a resolvable domain. In an API client, treat `"result": "invalid"` of the two endpoints as a failed
+check and stop reading `notice`.
+
+**Related issue:** [#5937](https://github.com/zammad/zammad/issues/5937)
+
+### Switching into another user's session requires the `admin.user` permission
+
+**Who is affected?** Admins of systems that gave the `admin.session` permission to a role without
+`admin.user` and use that role to switch into other users' sessions through
+`GET /api/v1/sessions/switch/:id`.
+
+The endpoint was permitted for users with either `admin.session` or `admin.user`. `admin.session` is
+meant for listing and ending active sessions; the "View from user's perspective" action in the user
+management already requires `admin.user`, as does impersonating a user through the `From` (formerly
+`X-On-Behalf-Of`) header. The restriction was announced with Zammad 7.3: the endpoint now requires
+`admin.user`, and requests from users with only `admin.session` receive `403 Forbidden`.
+
+⚠️ Grant `admin.user` to such roles, or stop relying on the switch.
+
+**Related issue:** [#6506](https://github.com/zammad/zammad/issues/6506)
+
 ## 7.3
+
+### The ticket search matches only customer visible data for customers
+
+**Who is affected?** Customers, and integrations that search tickets with a `ticket.customer` account
+through the search box, `GET /api/v1/tickets/search` or the GraphQL search, and rely on matches in
+internal articles, tags, hidden attributes or the email address of organization colleagues.
+
+The ticket search applied the access check only to which tickets may match. The search term itself
+was matched against the whole ticket: internal articles with their attachments and, with
+Elasticsearch, tags, mentions, checklists and every indexed attribute, including arbitrary
+`field:value` syntax. A customer could therefore learn whether an internal note contains a term by
+watching which of their tickets show up. For the customer access, the search now matches only
+non-internal articles with their attachments and the ticket fields `title`, `number`, `hook_number`,
+`state.name`, `group.name`, `customer.firstname`, `customer.lastname` and `organization.name`. Field syntax on any
+other field is treated as literal text. The `condition` parameter of `GET /api/v1/tickets/search` and
+the `filter` argument of the GraphQL search accept only ticket attributes visible to customers plus
+`customer.firstname`, `customer.lastname`, `owner.firstname`, `owner.lastname` and
+`organization.name`; any other condition returns no result for a customer, and for a user with both
+roles only tickets of their agent groups. Agents are not affected, and no reindex is needed.
+
+⚠️ Adapt integrations that search as a customer and rely on such matches, for example use a
+colleague's name instead of their email address to find their tickets.
+
+**Related advisory:** [GHSA-32wx-47p6-qqvw](https://github.com/zammad/zammad/security/advisories/GHSA-32wx-47p6-qqvw)
+
+### The SSO login rejects conflicting login sources, and the shipped proxy configurations clear `Remote-User`
+
+**Who is affected?** Admins of package installations whose nginx or Apache configuration was set up
+from the files shipped with an earlier version, and admins of SSO setups whose proxy passes more
+than one login source to Zammad.
+
+`GET /auth/sso` took the login from the first present of `REMOTE_USER`, the `Remote-User` request
+header (`HTTP_REMOTE_USER`) and `X-Forwarded-User`, in that order. Behind a reverse proxy,
+`Remote-User` is just a header the client can send itself, and the shipped nginx and Apache
+configurations only cleared `X-Forwarded-User`, so a client could override the login set by the proxy
+with its own `Remote-User` header. The login now collects all present sources and answers
+`401 Unauthorized` when they name different logins (compared case-insensitively). Setups that
+provide exactly one source, or the same login in several sources, keep working.
+
+The shipped `contrib/nginx/zammad.conf`, `contrib/nginx/zammad_ssl.conf`,
+`contrib/apache2/zammad.conf` and `contrib/apache2/zammad_ssl.conf` now also clear the `Remote-User`
+header next to `X-Forwarded-User`. The Docker images rebuild their nginx configuration from the
+shipped one on every start, so the change applies to them automatically. Package installations keep
+the web server configuration they already have.
+
+⚠️ Add `proxy_set_header Remote-User "";` (nginx) respectively `RequestHeader unset Remote-User`
+(Apache) next to the existing `X-Forwarded-User` line of an existing web server configuration. In an
+SSO setup, let the proxy set exactly one of the two headers and clear the other.
+
+**Related advisory:** [GHSA-4749-hj8h-f4jf](https://github.com/zammad/zammad/security/advisories/GHSA-4749-hj8h-f4jf)
+
+### Unprocessable emails no longer create `FailedEmail` records
+
+**Who is affected?** Admins who notice unprocessable emails through the health check or handle them
+with the `zammad:email_parser:failed_email` rake tasks, and developers of packages that call
+`Channel::EmailParser#process` with its third argument.
+
+An inbound email that could not be processed used to be stored as a `FailedEmail` record outside any
+ticket. The record counted towards the `emails that could not be processed` issue of the health
+check and the "Monitoring" section, and waited for an admin to export or reprocess it with
+`zammad run rake zammad:email_parser:failed_email:export_all` or
+`zammad run rake zammad:email_parser:failed_email:reprocess_all`.
+
+Mail processing now creates a ticket for every email instead. A malformed or missing `From` header
+no longer prevents a ticket: the customer is created from the address without an email address, or
+the ticket gets the system account as customer. An email that still cannot be processed becomes an
+error ticket titled `Unprocessable email` in the group of the receiving email channel, with the raw
+email and a processing log attached to an internal note. No new `FailedEmail` records are created,
+so the health check and the system report no longer report new failures; records that exist before
+the update are kept and not migrated, and the rake tasks keep working on them. Reprocessing such a
+record turns it into an error ticket and removes it when the email still cannot be processed.
+
+`Channel::EmailParser#process` lost its third argument, which chose between raising and returning
+`false` on a failure. The method now creates the error ticket itself and raises only when not even
+that is possible. Calls that still pass three arguments fail with `ArgumentError`.
+
+⚠️ Watch for tickets titled `Unprocessable email` instead of the health check to notice processing
+failures, handle the `FailedEmail` records left from before the update with the rake tasks one last
+time, and drop the third argument from calls to `Channel::EmailParser#process`.
+
+**Related issue:** [#6507](https://github.com/zammad/zammad/issues/6507)
+
+### Indexes on name-like columns are no longer turned into `LOWER()` indexes
+
+**Who is affected?** Developers of custom packages, patches or add-ons whose migrations index a column
+named `name`, `login`, `locale` or `alias`, or ending in `name`.
+
+A core extension silently turned every index on such a column into a case-insensitive `LOWER(column)`
+expression index on PostgreSQL. It was removed, so `add_index`, `t.index` and `index: true` create the
+index the migration declares. A unique index created this way is case-sensitive, and queries comparing
+`LOWER(column)` cannot use it. Indexes that already exist on a system are not changed by the update;
+Zammad only adjusted its own.
+
+⚠️ Declare the expression where a package needs a case-insensitive index, e.g.
+`add_index :my_table, 'LOWER(name)', unique: true, name: 'index_my_table_on_name'`.
+
+**Related issue:** [#6450](https://github.com/zammad/zammad/issues/6450)
 
 ### `String#utf8_encode` and `Object#to_utf8` were deprecated in favour of `TextEncoding.utf8_encode`
 
@@ -153,6 +371,142 @@ requires `admin.organization`, and agent tokens receive `403 Forbidden`.
 
 ## 7.2
 
+### Settings naming a backend class accept only the backend they are made for
+
+**Who is affected?** Developers of add-ons that register a postmaster filter, transaction backend,
+dashboard stats backend, service backend or ticket number generator through a setting, and
+integrations or scripts that write such a setting through `PUT /api/v1/settings/{id}` or
+`Setting.set`.
+
+The 50 settings whose value names a Ruby class ran whatever loaded class they named: the `adapter` of
+`auth_internal`, `auth_developer` and `auth_ldap`, `image_backend`, `geo_ip_backend`,
+`geo_location_backend`, `geo_calendar_backend`, `ticket_number`, `import_backends`, the `Stats::*`
+dashboard backends, the postmaster filter registrations such as `0000_postmaster_filter_trusted` and
+the transaction backend registrations such as `0100_trigger`. They are now checked when they are
+saved and where they are used:
+
+- The postmaster filter, transaction backend, dashboard stats and authentication settings accept only
+  the class they were created with. `ticket_number` and the service backends accept only one of their
+  select options, `import_backends` only subclasses of `Import::IntegrationBase`. Any other value is
+  answered with `422` by `PUT /api/v1/settings/{id}` and with `ActiveRecord::RecordInvalid` by
+  `Setting.set`. On update, a postmaster filter, transaction backend, dashboard stats or
+  authentication setting storing another class is reset to the one it was created with, while the
+  other settings keep a stored value the check rejects; both are logged as a warning.
+- A class outside `Channel::Filter`, `Transaction`, `Stats`, `Ticket::Number`, `Service::Image`,
+  `Service::GeoIp`, `Service::GeoLocation` and `Service::GeoCalendar`, or an authentication adapter
+  that is no subclass of `Auth::Backend::Base`, is no longer run: a postmaster pre filter outside
+  `Channel::Filter` fails the processing of every mail, a post filter, transaction backend, import
+  backend or authentication adapter is skipped with an error in the log, a service backend acts as
+  switched off, and `ticket_number` fails the creation of every ticket.
+
+⚠️ Define add-on backends in the namespace that loads them, e.g. `Channel::Filter::MyAddonCheck`, and
+register each under a setting of its own. An add-on migration that renames such a class has to set
+the new name as the setting's `state_initial` as well as its `state_current`.
+
+**Related advisory:** [GHSA-6wx3-xr2r-5xqf](https://github.com/zammad/zammad/security/advisories/GHSA-6wx3-xr2r-5xqf)
+
+### The settings API limits delegated admins to the settings their permissions cover
+
+**Who is affected?** Roles and API tokens holding an admin sub-permission such as `admin.security`
+without `admin` that read or write settings through `/api/v1/settings`, and developers of add-ons
+that ship settings without a permission.
+
+A setting without a `permission` in its preferences could be read and changed through the settings
+API by any user or token holding an admin sub-permission. Such a setting now requires `admin`. Every
+setting shipped with Zammad now declares a permission: the ones that admin pages change for
+delegated admins carry that page's permission, e.g. `session_timeout` requires `admin.security` and
+`language_detection_article` requires `admin.ticket`.
+
+79 settings now require `admin`, among them the Elasticsearch connection and index settings
+(`es_url`, `es_user`, `es_password`, `es_index`, `es_ssl_verify`, …), `import_mode` and the
+importers' endpoints and credentials (`import_*`), `developer_mode`, `system_init_done`,
+`system_bcc`, the WebSocket settings, the postmaster filter and transaction backend registrations,
+and state such as `app_version`. The full list is in the `RestrictAccessToInternalSettings`
+migration. For a role or token holding sub-permissions only, they are left out of
+`GET /api/v1/settings` and `GET /api/v1/settings/area/:area`, and `GET` and
+`PUT /api/v1/settings/:id` and `POST /api/v1/settings/reset/:id` answer `403 Forbidden` for them.
+Full admins keep access to all of them.
+
+⚠️ Give the `admin` permission to roles and API tokens that read or change any of these settings.
+Declare a `permission` in the preferences of settings that an add-on's admin pages change, e.g.
+`preferences: { permission: ['admin.my_addon'] }`.
+
+**Related advisory:** [GHSA-qqr9-58h5-hxc4](https://github.com/zammad/zammad/security/advisories/GHSA-qqr9-58h5-hxc4)
+
+### Templates written in the admin interface only resolve settings sent to the frontend
+
+**Who is affected?** Admins whose triggers, scheduler jobs, macros, text modules, signatures, AI
+text tools, AI agents, link templates, external data source search URLs or setting values use a
+`#{config.<name>}` placeholder for a setting not sent to the frontend, such as `postmaster_max_size`.
+
+Such a placeholder resolved every setting. It now resolves only settings sent to the frontend, plus
+`ticket_hook_divider` and `notification_sender`; any other setting renders as a missing object
+(`#{config.<name> / no such object}` or `-`), and in an AI agent stays as the placeholder itself. A
+setting value takes in only settings its own readers may see, so a public setting such as
+`product_name` no longer takes in `system_id`, which is sent to logged-in users only. The
+placeholders Zammad ships (`product_name`, `fqdn`, `http_type`, `ticket_hook`) keep working.
+
+⚠️ Replace such placeholders with the literal value before updating. The update logs every affected
+template and setting value under `Templates referring to settings` in the Rails log.
+
+**Related advisory:** [GHSA-4x57-g5xr-67vq](https://github.com/zammad/zammad/security/advisories/GHSA-4x57-g5xr-67vq)
+
+### `PUT /api/v1/settings/{id}` only updates the value of the setting
+
+**Who is affected?** Integrations that send anything other than `state_current.value` through
+`PUT /api/v1/settings/{id}`.
+
+The endpoint applied the setting's `title` and `description` and new `preferences` keys from its
+payload, and stored `state_current` as sent. It now applies `state_current.value` only. Other
+attributes, and keys next to `value` in `state_current`, are ignored, and the response still answers
+`200` with the record, so such an integration gets a success response while nothing but the value
+changes. A request without `state_current.value` is rejected with `422`.
+
+⚠️ Send only `state_current: { value: … }` to this endpoint. The title, description and preferences
+of a setting are maintained by Zammad itself.
+
+**Related advisory:** [GHSA-772p-w6hj-6p6v](https://github.com/zammad/zammad/security/advisories/GHSA-772p-w6hj-6p6v)
+
+### Templates written in the admin interface only reach ticket, article, user, organization and group data
+
+**Who is affected?** Admins whose triggers, scheduler jobs, macros, text modules, signatures, AI
+text tools, AI agents, link templates or external data source search URLs use a placeholder that
+steps into another object, such as `#{ticket.group.email_address.email}` or `#{ticket.owner.roles}`,
+or that calls a method other than a documented one, such as `#{ticket.title.reverse}`.
+
+A placeholder could call any method on the object it reached, so a chain could lead from a ticket to
+every record in the database. A placeholder now reaches tickets, articles, users, organizations,
+groups, ticket states and priorities and article types and senders: their attributes except
+`password` and `preferences`, custom object attributes included, the associations among them, and
+the documented helpers such as `fullname`, `longname`, `tags`, `body_as_html` and `avatar`. In an
+external data source search URL, `#{search.term}` keeps working. On a plain value only `first` and
+`last` (optionally with a count), `downcase`, `upcase`, `strip`, `to_s`, `text2html`, `size` and
+`count` are allowed. Any other step renders as `#{<placeholder> / not allowed}` (or `-` where the
+renderer hides errors). The placeholders documented in the admin documentation keep working.
+
+⚠️ Replace such placeholders before updating, for example with a trigger condition or a custom
+object attribute that carries the value. Unlike for settings, the update does not list the affected
+templates: search the triggers, scheduler jobs, macros, text modules, signatures, AI text tools, AI
+agents, link templates and external data source search URLs by hand for placeholders that leave the
+objects named above.
+
+**Related advisory:** [GHSA-gffj-jpc4-76hv](https://github.com/zammad/zammad/security/advisories/GHSA-gffj-jpc4-76hv)
+
+### `PUT /api/v1/online_notifications/{id}` only updates `seen`
+
+**Who is affected?** Integrations that write any attribute other than `seen` through
+`PUT /api/v1/online_notifications/{id}`.
+
+The endpoint accepted every attribute of the notification in its payload, including `o_id`,
+`object`, `type` and `user_id`. It now applies `seen` only. Other attributes in the payload are
+ignored, and the response still answers `200` with the record, so such an integration gets a success
+response while nothing but `seen` changes.
+
+⚠️ Send only `seen` to this endpoint. Where a notification points and whom it belongs to is decided
+by the server when the notification is created.
+
+**Related advisory:** [GHSA-w4xf-rp7v-r2j2](https://github.com/zammad/zammad/security/advisories/GHSA-w4xf-rp7v-r2j2)
+
 ### Verifying a signup email address no longer signs the user in
 
 **Who is affected?** Integrations that redeem a signup verification token through
@@ -167,10 +521,15 @@ address as verified and establish no session. The REST endpoint still answers
 mutation's payload field `session` was replaced by a boolean `success`, so a client selecting
 `session { id }` receives a GraphQL error.
 
+The resend endpoints `POST /api/v1/users/email_verify_send` and the `userSignupResend` mutation now
+refuse to mint a token for an inactive account. They keep answering positively, so that the existence
+of an account is not leaked, but no mail is sent. `POST /api/v1/users/password_reset` has always
+behaved this way.
+
 A non-persistent token — `Signup`, `PasswordReset`, `AdminAuth`, `KnowledgeBasePreview` — is now
 rejected when it belongs to an inactive user. Previously only persistent tokens were checked this
-way. The mail carrying such a link is still sent, but the link itself no longer works while the
-account is deactivated.
+way, so a link minted before the account was deactivated no longer works — a self-signup account
+that is deactivated before the user clicks the link is now refused where it was verified before.
 
 ⚠️ Sign in through `POST /api/v1/signin` or the `login` mutation after redeeming a verification
 token, and pass the configured second factor there. Change GraphQL clients to select `success`
@@ -178,6 +537,8 @@ instead of `session`. Activate a deactivated account before sending it a verific
 reset link.
 
 **Related advisory:** [GHSA-f3qr-94c2-7mx2](https://github.com/zammad/zammad/security/advisories/GHSA-f3qr-94c2-7mx2)
+
+**Related issue:** [#6431](https://github.com/zammad/zammad/issues/6431)
 
 ### The getting started endpoints require `admin.wizard` once the system is set up
 

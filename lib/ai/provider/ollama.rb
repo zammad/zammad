@@ -33,7 +33,7 @@ class AI::Provider::Ollama < AI::Provider
     end
 
     if prompt_image.is_a?(::Store)
-      params[:images] = [Base64.strict_encode64(prompt_image.content_ocr)]
+      params[:images] = [AI::PromptImage.from_store(prompt_image).base64]
     end
 
     if options[:json_response]

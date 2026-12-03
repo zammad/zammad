@@ -172,6 +172,7 @@ RSpec.describe 'Ticket zoom > Article creation', type: :system do
       it 'previously created private note is not visible' do
         visit "ticket/zoom/#{ticket_article.ticket.id}"
 
+        expect(page).to have_selector(:active_ticket_article, ticket_article)
         expect(page).to have_no_selector(:active_ticket_article, ticket_note)
       end
 
@@ -181,6 +182,7 @@ RSpec.describe 'Ticket zoom > Article creation', type: :system do
 
         # make sure ticket is done loading and change will be pushed via WS
         find(:active_ticket_article, ticket_article)
+        wait_for_authenticated_session(user: customer)
 
         ticket_note.update!(internal: false)
 
@@ -199,7 +201,8 @@ RSpec.describe 'Ticket zoom > Article creation', type: :system do
         visit "ticket/zoom/#{ticket.id}"
 
         find('.articleNewEdit-body').send_keys('Some reply')
-        expect(page).to have_no_selector('.js-selectedArticleType')
+        expect(page).to have_css('form.article-add.is-open')
+        expect(page).to have_no_css('.js-selectedArticleType')
       end
     end
 
@@ -224,8 +227,10 @@ RSpec.describe 'Ticket zoom > Article creation', type: :system do
 
     it 'does not expand the article box without changes' do
       refresh
-      sleep 3
-      expect(page).to have_no_selector('form.article-add.is-open')
+      expect(page).to have_css('form.article-add')
+      wait.until { page.evaluate_script("Object.values(App.Delay._all()).every(function(level) { return !('ticket-zoom-form-update' in level) })") }
+      await_empty_ajax_queue
+      expect(page).to have_no_css('form.article-add.is-open')
     end
 
     it 'does open and close by usage' do
@@ -233,7 +238,7 @@ RSpec.describe 'Ticket zoom > Article creation', type: :system do
       find('.js-textarea').send_keys(' ')
       expect(page).to have_css('form.article-add.is-open')
       find('input#global-search').click
-      expect(page).to have_no_selector('form.article-add.is-open')
+      expect(page).to have_no_css('form.article-add.is-open')
     end
 
     it 'does open automatically when body is given from sidebar' do

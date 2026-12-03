@@ -27,10 +27,13 @@ class ExternalCredential::MicrosoftBase < ExternalCredential::Base::ChannelXoaut
 
   def self.app_verify(params)
     request_account_to_link(params, false)
-    params
+
+    stored_credentials = ExternalCredential.find_by(name: provider_name)&.credentials.to_h
+    params.reverse_merge(stored_credentials.slice('client_tenant', 'multi_tenant_app'))
   end
 
   def self.request_account_to_link(credentials = {}, app_required = true)
+    credentials = credentials.dup
     external_credential = ExternalCredential.find_by(name: provider_name)
     raise Exceptions::UnprocessableContent, error_missing_app_configuration if !external_credential && app_required
 
@@ -122,7 +125,11 @@ class ExternalCredential::MicrosoftBase < ExternalCredential::Base::ChannelXoaut
         return "#{Setting.get('http_type')}://#{Setting.get('fqdn')}/#channels/#{provider_name}/error/user_mismatch/channel/#{existing_channel.id}"
       end
 
-      channel_options[:inbound][:options][:shared_mailbox] = shared_mailbox if shared_mailbox.present?
+      if shared_mailbox.present?
+        channel_options[:inbound][:options][:shared_mailbox]  = shared_mailbox
+        channel_options[:outbound][:options][:shared_mailbox] = shared_mailbox
+      end
+
       channel_options[:inbound][:options][:folder]         = existing_channel.options[:inbound][:options][:folder]
       channel_options[:inbound][:options][:keep_on_server] = existing_channel.options[:inbound][:options][:keep_on_server]
 

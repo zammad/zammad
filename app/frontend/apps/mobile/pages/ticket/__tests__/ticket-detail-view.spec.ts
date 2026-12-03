@@ -1,6 +1,5 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import { ApolloError } from '@apollo/client/errors'
 import { getNode } from '@formkit/core'
 import { getAllByTestId, getByLabelText, getByRole } from '@testing-library/vue'
 import { flushPromises } from '@vue/test-utils'
@@ -25,6 +24,8 @@ import {
   type TicketArticleRetrySecurityProcessMutation,
 } from '#shared/graphql/types.ts'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
+import { QueryHandler } from '#shared/server/apollo/handler/index.ts'
+import { SYSTEM_USER_ID, SYSTEM_USER_INTERNAL_ID } from '#shared/utils/constants.ts'
 
 import { TicketWithMentionLimitDocument } from '#mobile/entities/ticket/graphql/queries/ticketWithMentionLimit.api.ts'
 
@@ -262,10 +263,10 @@ test("redirects to error page, if can't find ticket", async () => {
     'The ticket 9866 could not be found',
   )
   mockGraphQLSubscription(TicketUpdatesDocument).error(
-    new ApolloError({ errorMessage: "Couldn't find Ticket with 'id'=9866" }),
+    new Error("Couldn't find Ticket with 'id'=9866"),
   )
   mockGraphQLSubscription(TicketArticleUpdatesDocument).error(
-    new ApolloError({ errorMessage: "Couldn't find Ticket with 'id'=9866" }),
+    new Error("Couldn't find Ticket with 'id'=9866"),
   )
 
   await visitView('/tickets/9866')
@@ -788,6 +789,120 @@ describe('ticket viewers inside a ticket', () => {
 
     expect(view.queryByRole('button', { name: 'Show ticket viewers' })).not.toBeInTheDocument()
   })
+
+  const mockDeferredLiveUserUpsert = () => {
+    const pendingUpserts = new Map<string, () => void>()
+
+    const mockUpsert = mockGraphQLApi(TicketLiveUserUpsertDocument).willBehave(
+      ({ id }: { id: string }) =>
+        new Promise((resolve) => {
+          pendingUpserts.set(id, () =>
+            resolve({
+              data: {
+                ticketLiveUserUpsert: {
+                  success: true,
+                  errors: null,
+                  __typename: 'TicketLiveUserUpsertPayload',
+                },
+              },
+            }),
+          )
+        }),
+    )
+
+    const storeLiveUser = async (ticketInternalId: number) => {
+      pendingUpserts.get(convertToGraphQLId('Ticket', ticketInternalId))?.()
+      await flushPromises()
+    }
+
+    return { mockUpsert, storeLiveUser }
+  }
+
+  const liveUsers = {
+    data: {
+      ticketLiveUserUpdates: {
+        liveUsers: [
+          {
+            user: {
+              id: 'gid://zammad/User/160',
+              firstname: 'Agent 1',
+              lastname: 'Test',
+              fullname: 'Agent 1 Test',
+              __typename: 'User',
+            },
+            apps: [
+              {
+                name: 'mobile',
+                editing: false,
+                lastInteraction: '2022-01-31T16:45:53Z',
+                __typename: 'TicketLiveUserApp',
+              },
+            ],
+            __typename: 'TicketLiveUser',
+          },
+        ],
+        __typename: 'TicketLiveUserUpdatesPayload',
+      },
+    },
+  }
+
+  const visitAsAgent = async (url: string) => {
+    mockUserCurrent({
+      lastname: 'Doe',
+      firstname: 'John',
+      fullname: 'John Doe',
+      id: convertToGraphQLId('User', 4),
+    })
+    mockPermissions(['ticket.agent'])
+
+    return visitView(url)
+  }
+
+  it('subscribes to viewers only after the own live user entry is stored', async () => {
+    const { waitUntilTicketLoaded, mockTicketLiveUsersSubscription } = mockTicketDetailViewGql()
+    const { mockUpsert, storeLiveUser } = mockDeferredLiveUserUpsert()
+
+    const view = await visitAsAgent('/tickets/1')
+
+    await waitUntilTicketLoaded()
+    await waitUntil(() => mockUpsert.calls.behave === 1)
+
+    await mockTicketLiveUsersSubscription.next(liveUsers)
+
+    expect(view.queryByRole('button', { name: 'Show ticket viewers' })).not.toBeInTheDocument()
+
+    await storeLiveUser(1)
+    await mockTicketLiveUsersSubscription.next(liveUsers)
+
+    expect(await view.findByRole('button', { name: 'Show ticket viewers' })).toBeInTheDocument()
+  })
+
+  it('subscribes to viewers only after the entry of the last opened ticket is stored', async () => {
+    const { waitUntilTicketLoaded, mockTicketLiveUsersSubscription } = mockTicketDetailViewGql()
+    const { mockUpsert, storeLiveUser } = mockDeferredLiveUserUpsert()
+
+    const view = await visitAsAgent('/tickets/1')
+
+    await waitUntilTicketLoaded()
+    await waitUntil(() => mockUpsert.calls.behave === 1)
+    await storeLiveUser(1)
+
+    const router = getTestRouter()
+
+    await router.push('/tickets/2')
+    await router.push('/tickets/3')
+    await waitUntil(() => mockUpsert.calls.behave === 3)
+
+    await storeLiveUser(2)
+    await mockTicketLiveUsersSubscription.next(liveUsers)
+
+    expect(view.queryByRole('button', { name: 'Show ticket viewers' })).not.toBeInTheDocument()
+
+    await storeLiveUser(3)
+    await mockTicketLiveUsersSubscription.next(liveUsers)
+
+    expect(await view.findByRole('button', { name: 'Show ticket viewers' })).toBeInTheDocument()
+  })
 })
 
 describe('ticket add/edit reply article', () => {
@@ -1007,6 +1122,69 @@ it('correctly redirects from ticket hash-based routes with other ids', async () 
   expect(route.params).toEqual({ internalId: '1' })
 })
 
+it('ignores a pending article scroll after navigating away', async () => {
+  const { waitUntilTicketLoaded } = mockTicketDetailViewGql({
+    mockFrontendObjectAttributes: true,
+  })
+
+  let finishLoadingArticles!: () => void
+  const pendingArticles = new Promise<{ data: null }>((resolve) => {
+    finishLoadingArticles = () => resolve({ data: null })
+  })
+  const fetchMore = vi
+    .spyOn(QueryHandler.prototype, 'fetchMore')
+    .mockReturnValueOnce(pendingArticles)
+  onTestFinished(() => fetchMore.mockRestore())
+
+  await visitView('/tickets/1#article-20')
+  await waitUntilTicketLoaded()
+  await vi.waitFor(() => expect(fetchMore).toHaveBeenCalledOnce())
+
+  const router = getTestRouter()
+  router.restoreMethods()
+  await router.push('/tickets/1/information')
+
+  const scrollCount = vi.mocked(Element.prototype.scrollIntoView).mock.calls.length
+  finishLoadingArticles()
+  await flushPromises()
+
+  expect(router.currentRoute.value.fullPath).toBe('/tickets/1/information')
+  expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(scrollCount)
+})
+
+it('leaves the scroll position to the browser when coming back to the articles', async () => {
+  const { waitUntilTicketLoaded } = mockTicketDetailViewGql({
+    mockFrontendObjectAttributes: true,
+  })
+
+  vi.spyOn(window, 'scrollTo').mockReturnValue()
+
+  const view = await visitView('/tickets/1')
+  await waitUntilTicketLoaded()
+  await view.findByRole('button', { name: 'Add reply' })
+
+  const main = view.getByRole('main')
+  const scrollHeight = vi.spyOn(main, 'scrollHeight', 'get').mockImplementation(() => {
+    return main.querySelector('[id^="article-"]') ? window.innerHeight + 1000 : window.innerHeight
+  })
+  onTestFinished(() => scrollHeight.mockRestore())
+
+  const router = getTestRouter()
+  router.restoreMethods()
+
+  expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1)
+
+  await router.push('/tickets/1/information')
+
+  // Going back restores the saved position, so the cached articles must not be scrolled to the
+  //   bottom on top of it.
+  router.back()
+
+  expect(await view.findByRole('button', { name: 'Scroll down' })).toBeInTheDocument()
+
+  expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1)
+})
+
 it("scrolls to the bottom the first time, but doesn't trigger rescroll on subsequent updates", async () => {
   const newArticlesQuery = mockArticleQuery(
     {
@@ -1193,5 +1371,104 @@ describe('with ticket on a whatsapp channel', () => {
     await view.events.click(contextTriggers[0])
 
     expect(view.queryByText('Reply')).not.toBeInTheDocument()
+  })
+})
+
+describe('system customer', () => {
+  it('shows the logo avatar without name and inactive styling', async () => {
+    const ticket = defaultTicket()
+
+    ticket.ticket.customer = {
+      ...ticket.ticket.customer,
+      id: SYSTEM_USER_ID,
+      internalId: SYSTEM_USER_INTERNAL_ID,
+      firstname: '-',
+      lastname: '',
+      fullname: '-',
+      active: false,
+    }
+    ticket.ticket.organization = null
+
+    const { waitUntilTicketLoaded } = mockTicketDetailViewGql({ ticket })
+
+    const view = await visitView('/tickets/1')
+
+    await waitUntilTicketLoaded()
+
+    const titleBlock = view.getByTestId('ticket-title')
+    const avatar = getByRole(titleBlock, 'img', { name: 'Avatar (-)' })
+
+    expect(avatar).not.toHaveClass('opacity-60')
+    expect(view.getByTestId('title-content')).toHaveTextContent(/^Test Ticket View/)
+  })
+})
+
+describe('unprocessable email', () => {
+  const flaggedArticles = () => {
+    const articles = defaultArticles()
+    const firstArticle = articles.firstArticles!.edges[0].node
+
+    firstArticle.internal = true
+    firstArticle.preferences = { email_unprocessable: true }
+    firstArticle.attachmentsWithoutInline = [
+      {
+        __typename: 'StoredFile',
+        id: convertToGraphQLId('Store', 41),
+        internalId: 41,
+        name: 'unprocessable_email.eml',
+        type: 'message/rfc822',
+        size: 100,
+        preferences: { email_unprocessable: 'raw' },
+      },
+      {
+        __typename: 'StoredFile',
+        id: convertToGraphQLId('Store', 42),
+        internalId: 42,
+        name: 'processing_log.txt',
+        type: 'text/plain',
+        size: 100,
+        preferences: { email_unprocessable: 'log' },
+      },
+    ]
+
+    return articles
+  }
+
+  it('shows a warning with download actions in place of the flagged article', async () => {
+    const { waitUntilTicketLoaded } = mockTicketDetailViewGql({ articles: flaggedArticles() })
+
+    const view = await visitView('/tickets/1')
+
+    await waitUntilTicketLoaded()
+
+    const articlesList = view.getByRole('group', { name: 'Articles' })
+    const alert = getByRole(articlesList, 'alert')
+
+    expect(alert.firstElementChild).toHaveClasses([
+      'border-yellow',
+      'bg-yellow-highlight',
+      'text-yellow',
+    ])
+    expect(alert).toHaveTextContent(
+      'This ticket was created because the email could not be processed.',
+    )
+    expect(getByRole(alert, 'button', { name: 'Raw email' })).toBeInTheDocument()
+    expect(getByRole(alert, 'button', { name: 'Processing log' })).toBeInTheDocument()
+
+    expect(articlesList.firstElementChild).toBe(alert)
+    expect(view.getByTestId('ticket-title')).not.toContainElement(alert)
+
+    expect(articlesList).not.toHaveTextContent('Body of a test ticket')
+    expect(view.getAllByRole('comment')[0]).toHaveTextContent('energy equals power times time')
+  })
+
+  it('shows no warning for a first article without the flag', async () => {
+    const { waitUntilTicketLoaded } = mockTicketDetailViewGql()
+
+    const view = await visitView('/tickets/1')
+
+    await waitUntilTicketLoaded()
+
+    expect(view.queryByText('Raw email')).not.toBeInTheDocument()
   })
 })

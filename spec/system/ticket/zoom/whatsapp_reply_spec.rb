@@ -184,7 +184,7 @@ RSpec.describe 'Ticket Zoom > Whatsapp reply', :use_vcr, authenticated_as: :user
     let(:article) { create(:whatsapp_article, :with_attachment_media_document, from_phone_number: ENV['WHATSAPP_RECIPIENT_NUMBER'], ticket: ticket) }
 
     def authenticate
-      allow_any_instance_of(Whatsapp::Retry::Media).to receive(:download_media).and_return(true)
+      allow_any_instance_of(Whatsapp::Retry::Media).to receive(:attachment).and_return(['retried attachment content', 'retried-attachment.txt', 'text/plain'])
       article.preferences['whatsapp']['media_error'] = true
       article.save!
       create(:agent, groups: Group.all)
@@ -192,8 +192,13 @@ RSpec.describe 'Ticket Zoom > Whatsapp reply', :use_vcr, authenticated_as: :user
 
     it 'does retry the article attachments' do
       expect(page).to have_text('RETRY ATTACHMENT DOWNLOAD')
+
+      # Without the websocket push of the update, only the reload after the retry can update the article.
+      allow(Sessions).to receive(:deliver_many).and_return([])
+
       click '.js-retryWhatsAppAttachmentDownload'
       expect(page).to have_no_text('RETRY ATTACHMENT DOWNLOAD')
+      expect(page).to have_text('retried-attachment.txt')
     end
   end
 end

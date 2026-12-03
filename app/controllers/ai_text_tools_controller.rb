@@ -29,7 +29,7 @@ class AITextToolsController < ApplicationController
 
   def reset_analytics
     AI::TextTool
-      .find(params[:id])
+      .find(params.expect(:id))
       .reset_analytics_timestamp!
 
     render json: { success: true }

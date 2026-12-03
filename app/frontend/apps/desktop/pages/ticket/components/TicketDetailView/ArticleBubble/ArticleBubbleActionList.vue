@@ -7,13 +7,12 @@ import { useTicketArticleReplyAction } from '#shared/entities/ticket/composables
 import type { TicketArticle } from '#shared/entities/ticket/types.ts'
 import { getTicketView } from '#shared/entities/ticket/utils/getTicketView.ts'
 import { createArticleActions } from '#shared/entities/ticket-article/action/plugins/index.ts'
-import { getArticleSelection } from '#shared/entities/ticket-article/composables/getArticleSelection.ts'
 import { useArticleTranslationStore } from '#shared/entities/ticket-article/stores/articleTranslation.ts'
-import log from '#shared/utils/log.ts'
 
 import CommonActionMenu from '#desktop/components/CommonActionMenu/CommonActionMenu.vue'
 import CommonButton from '#desktop/components/CommonButton/CommonButton.vue'
 import type { MenuItem } from '#desktop/components/CommonPopoverMenu/types.ts'
+import { useArticleActionPerform } from '#desktop/pages/ticket/composables/useArticleActionPerform.ts'
 import { useTicketInformation } from '#desktop/pages/ticket/composables/useTicketInformation.ts'
 
 const props = defineProps<{
@@ -46,30 +45,30 @@ const isTranslationFailed = computed(
   () => articleTranslation.translationFor(props.article.id)?.status === 'error',
 )
 
-// One control in all states, always named by its action: the article body names a running
-// translation and the failure. A running translation cannot be stopped, aria-busy says so.
-const translationToggleLabel = computed(() => {
-  if (isTranslationPending.value) return __('Translate article')
-  if (isTranslationFailed.value) return __('Dismiss alert')
+// The article body names a running translation and a failure, and offers the retry for the latter.
+// A running translation cannot be stopped, aria-busy says so.
+const isTranslationToggleDisabled = computed(
+  () => isTranslationPending.value || isTranslationFailed.value,
+)
 
-  return isTranslationActive.value ? __('Show original') : __('Translate article')
-})
+// One control in all states, always named by its action.
+const translationToggleLabel = computed(() =>
+  isTranslationActive.value && !isTranslationToggleDisabled.value
+    ? __('Show original')
+    : __('Translate article'),
+)
 
 // Styled like the menu button next to it (CommonActionMenu's neutral variants); active = blue icon.
 const translationToggleClasses = computed(() => {
-  const base = 'outline-offset-0! hover:outline-none! border!'
+  const base =
+    'outline-offset-0! hover:outline-none! border! border-neutral-100! dark:border-gray-900!'
 
-  const border = isTranslationFailed.value
-    ? 'border-red-500! dark:border-red-500!'
-    : 'border-neutral-100! dark:border-gray-900!'
-
-  const hover = isTranslationPending.value
+  const hover = isTranslationToggleDisabled.value
     ? 'cursor-default'
     : 'dark:hover:border-blue-700! hover:border-blue-800!'
 
   const color = (() => {
-    if (isTranslationPending.value) return 'text-[#8E9299]! dark:text-[#8E9299]!'
-    if (isTranslationFailed.value) return 'text-red-500! dark:text-red-500!'
+    if (isTranslationToggleDisabled.value) return 'text-normal/50!'
     if (isTranslationActive.value) return 'text-blue-800! dark:text-blue-800!'
 
     return 'text-normal!'
@@ -80,15 +79,13 @@ const translationToggleClasses = computed(() => {
       ? 'bg-neutral-50! hover:bg-white! hover:dark:bg-gray-500! dark:bg-gray-500!'
       : 'bg-blue-100! dark:bg-stone-500!'
 
-  return `${base} ${border} ${hover} ${color} ${background}`
+  return `${base} ${hover} ${color} ${background}`
 })
 
-// A failure is put away like a translation; the menu asks again.
 const toggleTranslation = () => {
-  if (isTranslationPending.value) return
+  if (isTranslationToggleDisabled.value) return
 
-  if (isTranslationActive.value || isTranslationFailed.value)
-    articleTranslation.showOriginal(props.article.id)
+  if (isTranslationActive.value) articleTranslation.showOriginal(props.article.id)
   else articleTranslation.showTranslation(props.article.id)
 }
 
@@ -106,6 +103,14 @@ const { getNewArticleBody, openReplyForm } = useTicketArticleReplyAction(
   showTicketArticleReplyForm,
 )
 
+const { isPending, isActionPending, performArticleAction } = useArticleActionPerform({
+  ticket,
+  form,
+  articleTranslation,
+  openReplyForm,
+  getNewArticleBody,
+})
+
 const disposeCallbacks: (() => unknown)[] = []
 
 const onDispose = (callback: () => unknown) => {
@@ -120,16 +125,6 @@ const handleDisposeCallbacks = () => {
 onUnmounted(handleDisposeCallbacks)
 
 const recalculateTriggerId = ref(0)
-
-const articleSelection = (articleInternalId: number) => {
-  try {
-    // Can throw RangeError.
-    return getArticleSelection(articleInternalId)
-  } catch (err) {
-    log.error('[Article Quote] Failed to parse article selection', err)
-    return undefined
-  }
-}
 
 const actions = computed(() => {
   // Recalculation trigger ID cannot be less than 0, so it's just a hint for Vue to recalculate this computed property.
@@ -161,16 +156,7 @@ const actions = computed(() => {
       separatorTop: action.separatorTop,
       ...(action.perform
         ? {
-            onClick: () => {
-              if (!ticket.value) return
-
-              action.perform!(ticket.value, props.article, {
-                formId: form.value?.formId ?? '',
-                selection: articleSelection(props.article.internalId),
-                openReplyForm,
-                getNewArticleBody,
-              })
-            },
+            onClick: () => performArticleAction(action, props.article),
           }
         : {}),
     }
@@ -209,6 +195,8 @@ const actions = computed(() => {
         class="px-1 py-0.5! text-xs! focus-visible:outline-offset-0! focus-visible:outline-blue-800!"
         :class="buttonVariantClassExtension"
         :prefix-icon="action.icon"
+        :disabled="isPending"
+        :aria-busy="isActionPending(action.key, article.id)"
         size="large"
         @click="action.onClick"
         >{{ $t(action.label) }}
@@ -222,9 +210,9 @@ const actions = computed(() => {
       v-tooltip="$t(translationToggleLabel)"
       :class="[translationToggleClasses, position === 'right' ? '-order-1' : 'order-1']"
       variant="neutral"
-      :aria-pressed="isTranslationActive && !isTranslationPending"
+      :aria-pressed="isTranslationActive && !isTranslationToggleDisabled"
       :aria-busy="isTranslationPending"
-      :aria-disabled="isTranslationPending || undefined"
+      :aria-disabled="isTranslationToggleDisabled || undefined"
       data-test-id="article-translation-toggle"
       icon-class="size-4! p-0.5"
       icon="translate"
@@ -238,6 +226,7 @@ const actions = computed(() => {
       button-size="medium"
       :placement="position === 'left' ? 'arrowStart' : 'arrowEnd'"
       :default-button-variant="position === 'left' ? 'neutral-dark' : 'neutral-light'"
+      :disabled="isPending"
       :actions="actions.popoverActions"
       no-single-action-mode
       z-index="20"

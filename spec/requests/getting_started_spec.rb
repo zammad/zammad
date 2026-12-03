@@ -48,6 +48,7 @@ RSpec.describe 'GettingStarted', :aggregate_failures, type: :request do
 
         get '/api/v1/getting_started', as: :json
 
+        expect(json_response).to include('import_mode' => true)
         expect(json_response.keys).not_to include('groups', 'addresses', 'config', 'channel_driver')
       end
 
@@ -72,6 +73,7 @@ RSpec.describe 'GettingStarted', :aggregate_failures, type: :request do
           get '/api/v1/getting_started', as: :json
 
           expect(response).to have_http_status(:ok)
+          expect(json_response).to include('import_mode' => true)
           expect(json_response.keys).not_to include('groups', 'addresses', 'config', 'channel_driver')
         end
       end
@@ -256,6 +258,7 @@ RSpec.describe 'GettingStarted', :aggregate_failures, type: :request do
 
         get '/api/v1/getting_started/auto_wizard', as: :json
 
+        expect(json_response).to include('import_mode' => true)
         expect(json_response.keys).not_to include('groups', 'addresses', 'config', 'channel_driver')
       end
     end
@@ -313,6 +316,17 @@ RSpec.describe 'GettingStarted', :aggregate_failures, type: :request do
 
         expect(response).to have_http_status(:ok)
         expect(json_response).to include('result' => 'invalid')
+      end
+
+      it 'returns error for a logo which is not supported' do
+        logo = "data:image/png;base64,#{Base64.strict_encode64("%PDF-1.4\n")}"
+
+        post '/api/v1/getting_started/base', params: { url: 'https://example.com', organization: 'Test Corp', logo: logo }, as: :json
+
+        expect(json_response).to include(
+          'result'   => 'invalid',
+          'messages' => { 'logo' => 'The uploaded file is not a supported image or its dimensions are too large.' },
+        )
       end
     end
 

@@ -2,7 +2,7 @@
 
 <script setup lang="ts">
 import { onClickOutside, onLongPress, useElementHover, whenever } from '@vueuse/core'
-import { computed, onDeactivated, onUnmounted, shallowRef, watch } from 'vue'
+import { computed, onActivated, onDeactivated, onUnmounted, shallowRef, watch } from 'vue'
 
 import type { Link } from '#shared/types/router.ts'
 import getUuid from '#shared/utils/getUuid.ts'
@@ -68,6 +68,20 @@ const onTriggerSpace = (event: KeyboardEvent) => {
   open()
 }
 
+const onTriggerClick = (event: MouseEvent) => {
+  if (hasOpenedViaLongPress.value) {
+    event.preventDefault()
+    return
+  }
+
+  // A link navigates. Elsewhere the click opens a popover that something else closed while the
+  //   pointer stayed on the trigger, where no new hover comes: on a touch screen a tap on the same
+  //   trigger does not count as entering it again.
+  if (props.disabled || props.triggerLink) return
+
+  open()
+}
+
 // NB: We purposefully don't use `useDelayTimings` values here, because they may be 0 for users with reduced motion
 //   preferences. This delay is meant to prevent accidental popover opening/closing when the user is moving their mouse
 //   across the screen,  and it's not related to transitions. We want it to be a small, but noticeable delay always.
@@ -81,8 +95,12 @@ const isPopoverTargetHovered = useElementHover(popoverTarget, {
   delayLeave: 200,
 })
 
+// A click on a link trigger navigates away within the hover delay: the delayed hover would still
+//   open the popover on the deactivated page, where no `mouseleave` comes to close it again.
+const isActive = shallowRef(true)
+
 watch([isPopoverHovered, isPopoverTargetHovered], ([isPopoverHovered, isPopoverTargetHovered]) => {
-  if (hasOpenedViaLongPress.value) return
+  if (!isActive.value || hasOpenedViaLongPress.value) return
 
   const shouldOpen = isPopoverTargetHovered || isPopoverHovered
 
@@ -104,7 +122,18 @@ whenever(
 )
 
 onDeactivated(() => {
+  isActive.value = false
+
+  popover.value?.cancelOpenPopover()
   if (isOpen.value) close()
+})
+
+// The hover state still holds what it saw before the page was left.
+onActivated(() => {
+  isPopoverHovered.value = false
+  isPopoverTargetHovered.value = false
+
+  isActive.value = true
 })
 
 onUnmounted(() => {
@@ -158,7 +187,7 @@ defineExpose({ hasOpenedViaLongPress })
       },
     ]"
     @keydown.space="onTriggerSpace"
-    @click="hasOpenedViaLongPress && $event.preventDefault()"
+    @click="onTriggerClick"
   >
     <slot
       :popover-id="uniqueId"

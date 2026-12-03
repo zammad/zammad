@@ -29,6 +29,7 @@ export const autoCompleteProps = [
   'actions',
   'alternativeBackground',
   'additionalQueryParams',
+  'autoOpenDropdown',
   'clearable',
   'debounceInterval',
   'defaultFilter',

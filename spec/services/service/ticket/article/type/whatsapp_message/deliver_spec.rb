@@ -41,9 +41,7 @@ RSpec.describe Service::Ticket::Article::Type::WhatsappMessage::Deliver do
       end
 
       it 'sets the appropriate delivery status attributes' do
-        begin
-          service_result
-        rescue Service::Ticket::Article::Type::PermanentDeliveryError => e
+        expect { service_result }.to raise_error(Service::Ticket::Article::Type::PermanentDeliveryError) do |e|
           expect(article.reload.preferences[:delivery_status]).to eq('fail')
           expect(article.reload.preferences[:delivery_status_date]).to be_an_instance_of(ActiveSupport::TimeWithZone)
           expect(article.reload.preferences[:delivery_status_message]).to eq(e.message)
@@ -153,6 +151,23 @@ RSpec.describe Service::Ticket::Article::Type::WhatsappMessage::Deliver do
           end
 
           it_behaves_like 'successful delivery'
+        end
+
+        context 'with a rate limit response without a Graph error object' do
+          before do
+            stub_request(:post, %r{\Ahttps://graph\.facebook\.com/v\d+\.\d+/\d+/messages\z})
+              .to_return(status: 429, body: '{}', headers: { 'Content-Type' => 'application/json' })
+          end
+
+          it 'raises a temporary delivery error and records the failure', :aggregate_failures do
+            expect { service_result }.to raise_error(Service::Ticket::Article::Type::TemporaryDeliveryError, %r{The WhatsApp Cloud API responded with HTTP status 429\.})
+
+            expect(article.reload.preferences).to include(
+              delivery_status:         'fail',
+              delivery_status_message: include('The WhatsApp Cloud API responded with HTTP status 429.'),
+              delivery_retry:          1,
+            )
+          end
         end
 
         context 'with unsuccessful response' do

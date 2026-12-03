@@ -2,7 +2,9 @@
 
 import { createNode, getNode } from '@formkit/core'
 import { FormKit } from '@formkit/vue'
+import { createEvent, fireEvent } from '@testing-library/vue'
 import { expect } from 'vitest'
+import { nextTick } from 'vue'
 
 import { renderComponent } from '#tests/support/components/index.ts'
 import type { ExtendedRenderResult } from '#tests/support/components/index.ts'
@@ -10,7 +12,9 @@ import { mockApplicationConfig } from '#tests/support/mock-applicationConfig.ts'
 import { mockGraphQLApi } from '#tests/support/mock-graphql-api.ts'
 import { waitUntil } from '#tests/support/utils.ts'
 
+import { useNotifications } from '#shared/components/CommonNotifications/useNotifications.ts'
 import type { FormFieldContext } from '#shared/components/Form/types/field.ts'
+import { useSharedVisualConfig } from '#shared/composables/useSharedVisualConfig.ts'
 import type { FormUploadCacheAddMutation } from '#shared/graphql/types.ts'
 import { createDeferred } from '#shared/utils/helpers.ts'
 
@@ -75,6 +79,26 @@ const uploadFiles = async (
     mockAdd,
   }
 }
+
+// jsdom has no `DataTransfer`. The event bubbles from the hidden input to the drop zone around it.
+// The drop zone listens only once its template ref is set, after the first render.
+const dropFiles = async (view: ExtendedRenderResult, files: File[]) => {
+  await nextTick()
+
+  return fireEvent.drop(view.getByTestId('fileInput'), {
+    dataTransfer: {
+      files,
+      items: files.map((file) => ({ kind: 'file', type: file.type })),
+      types: ['Files'],
+    },
+  })
+}
+
+const notificationMessages = () =>
+  useNotifications().notifications.value.map(({ message, messagePlaceholder }) => ({
+    message,
+    messagePlaceholder,
+  }))
 
 const getImageInViewer = (view: ExtendedRenderResult) => {
   const viewer = view.getByTestId('imageViewer')
@@ -348,5 +372,117 @@ describe('Fields - FieldFile', () => {
     expect(
       view.getByText('File is too big. Image file has to be 5120 KB or smaller.'),
     ).toBeInTheDocument()
+  })
+
+  describe('dropping files', () => {
+    const pdfFile = () => new File(['%PDF'], 'report.pdf', { type: 'application/pdf' })
+    const exeFile = () => new File(['MZ'], 'setup.exe', { type: 'application/x-msdownload' })
+
+    const mockUpload = (...files: File[]) =>
+      mockGraphQLApi(FormUploadCacheAddDocument).willResolve({
+        formUploadCacheAdd: {
+          uploadedFiles: files.map((file, index) => ({
+            id: String(index + 1),
+            name: file.name,
+            size: file.size,
+            type: file.type,
+          })),
+        },
+      })
+
+    beforeEach(() => {
+      useNotifications().clearAllNotifications()
+    })
+
+    it('adds the accepted files and names the rejected ones in a toast', async () => {
+      const mockAdd = mockUpload(pdfFile())
+      const view = renderFileInput({ multiple: true, accept: 'text/plain, application/pdf' })
+
+      await dropFiles(view, [pdfFile(), exeFile()])
+      await waitUntil(() => mockAdd.calls.resolve)
+
+      expect(mockAdd.spies.resolve).toHaveBeenCalledWith(
+        expect.objectContaining({ files: [expect.objectContaining({ name: 'report.pdf' })] }),
+      )
+      expect(notificationMessages()).toEqual([
+        {
+          message: '"%s" cannot be added. This file type is not allowed here.',
+          messagePlaceholder: ['setup.exe'],
+        },
+      ])
+    })
+
+    it('adds nothing when no dropped file is accepted', async () => {
+      const mockAdd = mockUpload()
+      const view = renderFileInput({ multiple: true, accept: 'application/pdf' })
+
+      await dropFiles(view, [exeFile()])
+
+      expect(notificationMessages()).toHaveLength(1)
+      expect(mockAdd.spies.resolve).not.toHaveBeenCalled()
+    })
+
+    it('adds nothing when several files are dropped on a single file field', async () => {
+      const mockAdd = mockUpload()
+      const view = renderFileInput({ multiple: false })
+
+      await dropFiles(view, [pdfFile(), pdfFile()])
+
+      expect(notificationMessages()).toEqual([
+        { message: 'This field allows only one file.', messagePlaceholder: undefined },
+      ])
+      expect(mockAdd.spies.resolve).not.toHaveBeenCalled()
+    })
+
+    it('adds nothing when a dropped file exceeds the allowed size', async () => {
+      const file = pdfFile()
+      Object.defineProperty(file, 'size', { value: 6 * 1024 * 1024 })
+
+      const mockAdd = mockUpload()
+      const view = renderFileInput({
+        multiple: true,
+        allowedFiles: [
+          { label: __('PDF file'), types: ['application/pdf'], size: 5 * 1024 * 1024 },
+        ],
+      })
+
+      await dropFiles(view, [file])
+
+      expect(
+        await view.findByText('File is too big. PDF file has to be 5120 KB or smaller.'),
+      ).toBeInTheDocument()
+      expect(mockAdd.spies.resolve).not.toHaveBeenCalled()
+    })
+
+    it('takes no drop while the field is disabled', async () => {
+      const mockAdd = mockUpload()
+      const view = renderFileInput({ multiple: true, disabled: true })
+
+      await nextTick()
+
+      const input = view.getByTestId('fileInput')
+      const dragOver = createEvent.dragOver(input, {
+        dataTransfer: { items: [{ kind: 'file', type: 'application/pdf' }], types: ['Files'] },
+      })
+      await fireEvent(input, dragOver)
+
+      // Mobile has no window-level listener, so the field itself keeps the browser from opening the file.
+      expect(dragOver.defaultPrevented, 'browser default prevented').toBe(true)
+
+      await dropFiles(view, [pdfFile()])
+
+      expect(notificationMessages()).toHaveLength(0)
+      expect(mockAdd.spies.resolve).not.toHaveBeenCalled()
+    })
+
+    it('shows no drop zone on mobile', async () => {
+      const view = renderFileInput({ multiple: true })
+
+      expect(useSharedVisualConfig().fieldFile?.dropZoneComponent).toBeUndefined()
+
+      await dropFiles(view, [])
+
+      expect(view.queryByTestId('dropZone')).not.toBeInTheDocument()
+    })
   })
 })

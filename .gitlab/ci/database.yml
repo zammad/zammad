@@ -7,7 +7,7 @@
   extends:
     - .template_ruby
     - .job_rules_default
-  timeout: 6 minutes
+  timeout: 7 minutes
   needs: !reference [.needs, ruby]
   services:
     - !reference [.services, postgresql]

@@ -199,6 +199,12 @@ Permission.create_if_not_exists(
   preferences: { prio: 1300 }
 )
 Permission.create_if_not_exists(
+  name:        'admin.dashboard',
+  label:       __('Dashboard'),
+  description: __('Manage dashboard settings of your system.'),
+  preferences: { prio: 1305 }
+)
+Permission.create_if_not_exists(
   name:        'admin.system',
   label:       __('System'),
   description: __('Manage core system settings.'),
@@ -245,6 +251,12 @@ Permission.create_if_not_exists(
   label:       __('Writing Assistant'),
   description: __('Manage writing assistant text tools of your system.'),
   preferences: { prio: 1335 }
+)
+Permission.create_if_not_exists(
+  name:        'admin.ai_assistance_translation',
+  label:       __('AI Translation'),
+  description: __('Manage AI translation of your system.'),
+  preferences: { prio: 1337 }
 )
 Permission.create_if_not_exists(
   name:        'admin.ai_agent',

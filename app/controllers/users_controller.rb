@@ -59,7 +59,7 @@ class UsersController < ApplicationController
   # @response_message 200 [User] User record matching the requested identifier.
   # @response_message 403        Forbidden / Invalid session.
   def show
-    user = User.find(params[:id])
+    user = User.find(params.expect(:id))
     authorize!(user)
 
     if response_expand?
@@ -108,7 +108,7 @@ class UsersController < ApplicationController
   # @response_message 200 [User] Updated User record.
   # @response_message 403        Forbidden / Invalid session.
   def update
-    user = User.find(params[:id])
+    user = User.find(params.expect(:id))
     authorize!(user)
 
     # permission check
@@ -127,6 +127,8 @@ class UsersController < ApplicationController
 
       user.update!(clean_params)
     end
+
+    model_search_index_update(user)
 
     Service::User::NotifyPasswordChange.with_current_user(current_user).execute(user: user)
 
@@ -161,7 +163,7 @@ class UsersController < ApplicationController
   # @response_message 200 User successfully deleted.
   # @response_message 403 Forbidden / Invalid session.
   def destroy
-    user = User.find(params[:id])
+    user = User.find(params.expect(:id))
     authorize!(user)
 
     model_references_check(User, params)
@@ -238,7 +240,7 @@ class UsersController < ApplicationController
   # @response_message 403           Forbidden / Invalid session.
   def history
     # get user data
-    user = User.find(params[:id])
+    user = User.find(params.expect(:id))
 
     # get history of user
     render json: user.history_get(true)
@@ -254,7 +256,7 @@ class UsersController < ApplicationController
   # @response_message 200 Unlocked User record.
   # @response_message 403 Forbidden / Invalid session.
   def unlock
-    user = User.find(params[:id])
+    user = User.find(params.expect(:id))
 
     user.with_lock do
       user.update!(login_failed: 0)
@@ -788,7 +790,7 @@ curl http://localhost/api/v1/users/avatar -v -u #{login}:#{password} -H "Content
   def import_start
     string = params[:data]
     if string.blank? && params[:file].present?
-      string = params[:file].read.force_encoding('utf-8')
+      string = params.expect(:file).read.force_encoding('utf-8')
     end
     raise Exceptions::UnprocessableContent, __('No source data submitted!') if string.blank?
 
@@ -804,7 +806,7 @@ curl http://localhost/api/v1/users/avatar -v -u #{login}:#{password} -H "Content
   end
 
   def two_factor_enabled_authentication_methods
-    user = User.find(params[:id])
+    user = User.find(params.expect(:id))
 
     render json: { methods: user.two_factor_enabled_authentication_methods }, status: :ok
   end
@@ -839,6 +841,8 @@ curl http://localhost/api/v1/users/avatar -v -u #{login}:#{password} -H "Content
     user.associations_from_param(params)
 
     user.save!
+
+    model_search_index_update(user)
 
     if params[:invite].present?
       token = Token.create(action: 'PasswordReset', user_id: user.id)

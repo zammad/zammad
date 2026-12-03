@@ -1,9 +1,9 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import { cloneDeep } from 'lodash-es'
 import { defineStore } from 'pinia'
 import { computed, effectScope, ref } from 'vue'
 
+import { resumeThirdPartyLoginAutoRedirect } from '#shared/composables/authentication/useThirdPartyAuthenticationAutoRedirect.ts'
 import useFingerprint from '#shared/composables/useFingerprint.ts'
 import { useCurrentUserLazyQuery } from '#shared/graphql/queries/currentUser.api.ts'
 import { useSessionLazyQuery } from '#shared/graphql/queries/session.api.ts'
@@ -47,6 +47,9 @@ const getSessionQuery = () => {
           headers: {
             'X-Browser-Fingerprint': fingerprint.value,
           },
+          batch: {
+            active: false,
+          },
         },
       }),
       {
@@ -65,7 +68,12 @@ const getCurrentUserQuery = () => {
 
   const scope = effectScope()
   scope.run(() => {
-    currentUserQuery = new QueryHandler(useCurrentUserLazyQuery({ fetchPolicy: 'network-only' }))
+    currentUserQuery = new QueryHandler(
+      useCurrentUserLazyQuery({
+        fetchPolicy: 'network-only',
+        context: { batch: { active: false } },
+      }),
+    )
   })
 
   return currentUserQuery
@@ -86,6 +94,8 @@ export const useSessionStore = defineStore(
       // Refresh the current sessionId state.
       id.value = result?.session.id || null
       afterAuth.value = result?.session.afterAuth || null
+
+      if (id.value) resumeThirdPartyLoginAutoRedirect()
 
       return id.value
     }
@@ -109,7 +119,7 @@ export const useSessionStore = defineStore(
 
       const { data: result } = await userQuery.query()
 
-      user.value = cloneDeep(result?.currentUser) || null
+      user.value = result?.currentUser || null
 
       log.debug('currentUserUpdate', user.value)
 
@@ -125,9 +135,9 @@ export const useSessionStore = defineStore(
           const scope = effectScope()
           scope.run(() => {
             currentUserUpdateSubscription = new SubscriptionHandler(
-              useCurrentUserUpdatesSubscription(() => ({
-                userId: userId.value,
-              })),
+              useCurrentUserUpdatesSubscription({
+                variables: { userId },
+              }),
             )
 
             currentUserUpdateSubscription.onResult((result) => {
@@ -161,16 +171,17 @@ export const useSessionStore = defineStore(
       return hasPermission(requiredPermission, user.value?.permissions?.names || [])
     }
 
-    const setUserPreference = (key: string, value: JsonValue) => {
+    // Apollo results are frozen, so user updates need a new object.
+    const updateUser = (changes: Partial<UserData>) => {
       if (!user.value) return
 
-      user.value.preferences = {
-        ...user.value.preferences,
-        [key]: value,
-      }
+      user.value = { ...user.value, ...changes }
 
       return user.value
     }
+
+    const setUserPreference = (key: string, value: JsonValue) =>
+      updateUser({ preferences: { ...user.value?.preferences, [key]: value } })
 
     return {
       id,
@@ -182,6 +193,7 @@ export const useSessionStore = defineStore(
       getCurrentUser,
       resetCurrentSession,
       hasPermission: userHasPermission,
+      updateUser,
       setUserPreference,
     }
   },

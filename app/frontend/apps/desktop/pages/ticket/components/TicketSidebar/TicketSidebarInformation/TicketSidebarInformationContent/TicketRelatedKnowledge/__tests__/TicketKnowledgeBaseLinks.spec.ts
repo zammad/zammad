@@ -35,6 +35,7 @@ const linkedAnswer = (
   ],
   content: {
     __typename: 'KnowledgeBaseAnswerTranslationContent',
+    id: convertToGraphQLId('KnowledgeBase::Answer::Translation::Content', id),
     bodyExcerpt: `Excerpt for ${title}`,
   },
   answer: {
@@ -58,11 +59,15 @@ const linkedAnswer = (
 const renderLinks = (
   linkedAnswers = [linkedAnswer(1, 'Reset your password')],
   isTicketEditable = true,
+  canInsertAnswer = false,
+  showAiSuggestedAnswers = false,
 ) =>
   renderComponent(TicketKnowledgeBaseLinks, {
     props: {
       linkedAnswers,
       isTicketEditable,
+      canInsertAnswer,
+      showAiSuggestedAnswers,
     },
     router: true,
     routerRoutes: [
@@ -94,8 +99,6 @@ describe('TicketKnowledgeBaseLinks', () => {
       linkedAnswer(2, 'Internal runbook', EnumKnowledgeBaseVisibility.Internal),
     ])
 
-    expect(wrapper.getByText('Linked')).toBeInTheDocument()
-
     const first = await wrapper.findByText('Reset your password')
     expect(first).toBeInTheDocument()
     expect(first.closest('a')).toHaveAttribute(
@@ -105,6 +108,19 @@ describe('TicketKnowledgeBaseLinks', () => {
 
     expect(wrapper.getByIconName('kb-published')).toBeInTheDocument()
     expect(wrapper.getByIconName('kb-internal')).toBeInTheDocument()
+  })
+
+  it('titles the list while the suggestions are shown alongside it', () => {
+    const wrapper = renderLinks([linkedAnswer(1, 'Reset your password')], true, false, true)
+
+    expect(wrapper.getByText('Linked')).toBeInTheDocument()
+  })
+
+  // Without suggestions there is nothing to set the linked answers apart from.
+  it('leaves the list untitled while no suggestions are shown', () => {
+    const wrapper = renderLinks()
+
+    expect(wrapper.queryByText('Linked')).not.toBeInTheDocument()
   })
 
   it('links to the public answer page when no knowledge base is browsable', async () => {
@@ -156,6 +172,29 @@ describe('TicketKnowledgeBaseLinks', () => {
     expect(wrapper.emitted('unlink')).toEqual([
       [convertToGraphQLId('KnowledgeBase::Answer::Translation', 1)],
     ])
+  })
+
+  it('requests the insert of a linked answer while an article is being written', async () => {
+    const wrapper = renderLinks([linkedAnswer(1, 'Reset your password')], true, true)
+
+    await wrapper.events.click(
+      await wrapper.findByRole('button', { name: 'Insert knowledge base answer' }),
+    )
+
+    expect(wrapper.emitted('insert')).toEqual([
+      [convertToGraphQLId('KnowledgeBase::Answer::Translation', 1)],
+    ])
+  })
+
+  it('hides the insert action while no article is being written', () => {
+    const wrapper = renderLinks([linkedAnswer(1, 'Reset your password')])
+
+    expect(
+      wrapper.queryByRole('button', { name: 'Insert knowledge base answer' }),
+    ).not.toBeInTheDocument()
+    expect(
+      wrapper.getByRole('button', { name: 'Unlink knowledge base answer' }),
+    ).toBeInTheDocument()
   })
 
   it('hides the unlink action when the ticket is not editable', () => {

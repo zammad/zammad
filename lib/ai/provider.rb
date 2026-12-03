@@ -125,24 +125,40 @@ class AI::Provider
 
     # True when the endpoint refused nothing but the temperature parameter. Any other failure is
     # a config problem (wrong token, wrong URL, unreachable host) that has to surface with the
-    # mapped provider message, so the body is never trusted: on a transport error it is nil, and
-    # a proxy in between may answer with HTML.
+    # mapped provider message.
     def temperature_unsupported?(response)
-      data  = JSON.parse(response.body.to_s)
-      data  = data.pop if data.is_a?(Array) # some endpoints answer with an array of errors
-      error = data.is_a?(Hash) ? data['error'] : nil
-      return false if !error.is_a?(Hash)
+      error = response_error(response)
+      return false if !error
 
-      error.values_at('type', 'param', 'code') == %w[invalid_request_error temperature unsupported_value]
+      type, param, code = error.values_at('type', 'param', 'code')
+      return true if [type, param, code] == %w[invalid_request_error temperature unsupported_value]
+
+      # Some compatible endpoints (e.g. Kimi) send neither param nor code and name the parameter in
+      # the message only.
+      message = error['message'].to_s
+      type == 'invalid_request_error' && param.blank? && code.blank? && message.valid_encoding? && message.match?(%r{\btemperature\b}i)
+    end
+
+    # The error object of a failed response in the OpenAI format, or nil. The body is never
+    # trusted: on a transport error it is nil, and a proxy in between may answer with HTML.
+    def response_error(response)
+      data  = JSON.parse(response.body.to_s)
+      data  = data.last if data.is_a?(Array) # some endpoints answer with an array of errors
+      error = data.is_a?(Hash) ? data['error'] : nil
+
+      error.is_a?(Hash) ? error : nil
     rescue JSON::ParserError
-      false
+      nil
     end
 
     # Shared tail of check_temperature_support! for providers that probe the endpoint with a real
     # request: true when it succeeds outright, false when it fails solely on the temperature
     # parameter, otherwise raises with the mapped provider message.
-    def evaluate_temperature_probe!(response)
-      return true if response.success?
+    #
+    # A probe for a model known to reject the temperature leaves the parameter out, so it only
+    # validates the config and does not log an expected error.
+    def evaluate_temperature_probe!(response, temperature_sent: true)
+      return temperature_sent if response.success?
       return false if temperature_unsupported?(response)
 
       # Not a temperature quirk but a broken config: raise with the mapped provider message.
@@ -395,5 +411,6 @@ class AI::Provider
   class RequestError < StandardError; end
   class ResponseError < StandardError; end
   class OutputFormatError < ResponseError; end
+  class OutputTruncatedError < OutputFormatError; end
   class CheckTemperatureSupportError < ResponseError; end
 end

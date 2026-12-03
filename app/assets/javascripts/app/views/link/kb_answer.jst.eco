@@ -1,4 +1,5 @@
 <label><%- @T('Related knowledge') %></label>
+<% if @suggestionsEnabled and @list.length: %><div class="list-title"><%- @T('Linked') %></div><% end %>
 <ol class="tasks tasks--standalone">
   <% for item in @list: %>
     <li class="task">
@@ -13,6 +14,9 @@
         </a>
       </div>
       <% if @editable: %>
+        <a class="list-item-insert js-kb-insert hide" data-object-id="<%= item.id %>" title="<%- @Tp('Insert knowledge base answer') %>">
+          <%- @Icon('book') %>
+        </a>
         <a class="list-item-delete js-delete" data-object="KnowledgeBase::Answer::Translation" data-object-id="<%= item.id %>" data-link-type="normal">
           <%- @Icon('diagonal-cross') %>
         </a>
@@ -30,7 +34,7 @@
 <% end %>
 <div class="js-kb-link-search"></div>
 <% if @suggestionsEnabled: %>
-  <label class="kb-suggestions-title"><%- @T('Suggested knowledge') %></label>
+  <div class="list-title kb-suggestions-title"><%- @T('Suggested') %></div>
   <% if not @suggestionsLoaded: %>
     <p class="text-muted"><%- @T('Searching for related answers…') %></p>
   <% else if @suggestionsError: %>
@@ -60,6 +64,9 @@
             </div>
           </div>
           <% if @editable: %>
+            <a class="task-addon list-item-insert js-kb-insert hide" data-object-id="<%= item.id %>" title="<%- @Tp('Insert knowledge base answer') %>">
+              <%- @Icon('book') %>
+            </a>
             <a class="task-addon list-item-add js-kb-suggestion-add" data-object-id="<%= item.id %>" title="<%- @Tp('Link') %>">
               <%- @Icon('plus') %>
             </a>

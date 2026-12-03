@@ -13,6 +13,9 @@ class SecureMailing::Backend::HandlerRetry < SecureMailing::Backend::Handler
 
     save_result if retry_succeeded?
     retry_result
+  rescue Channel::EmailParser::StructureCheck::LimitExceeded => e
+    failure = { 'success' => false, 'comment' => e.message }
+    { 'type' => type, 'sign' => failure, 'encryption' => failure }
   end
 
   def signature_checked?

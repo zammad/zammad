@@ -26,7 +26,7 @@ class KnowledgeBase::FeedsController < ApplicationController
   end
 
   def category
-    @category = @knowledge_base.categories.find(params[:id])
+    @category = @knowledge_base.categories.find(params.expect(:id))
 
     Pundit.authorize(effective_user, @category, :show_any?)
 

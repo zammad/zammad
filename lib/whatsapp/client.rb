@@ -21,10 +21,8 @@ class Whatsapp::Client
   end
 
   def handle_error(response:)
-    return if response.body.nil?
-
-    error = response.body['error']
-    return if error.nil?
+    error = response.body&.[]('error')
+    raise CloudAPIError.new(format(__('The WhatsApp Cloud API responded with HTTP status %s.'), response.http_status), response) if error.nil?
 
     log_request(response: response.body.inspect)
 
@@ -47,6 +45,9 @@ class Whatsapp::Client
 
     def retryable?
       return true if !original_error
+
+      # No Graph error code to classify, e.g. a rate limit (HTTP 429) answered with an empty body.
+      return true if !original_error.error_info
 
       # https://developers.facebook.com/docs/graph-api/guides/error-handling
       recoverable_errors = [

@@ -27,7 +27,7 @@ class Ticket::SummarizeController < ApplicationController
     if ai_result&.content.blank?
       # When AI analytics error ID is present, return this error message instead of enqueuing a new job.
       if params[:ai_analytics_run_error_id].present?
-        ai_analytics_run_error = AI::Analytics::Run.find(params[:ai_analytics_run_error_id])
+        ai_analytics_run_error = AI::Analytics::Run.find(params.expect(:ai_analytics_run_error_id))
         authorize!(ai_analytics_run_error, :show?)
 
         render json: {
@@ -48,13 +48,13 @@ class Ticket::SummarizeController < ApplicationController
   private
 
   def ticket
-    @ticket ||= Ticket.find(params[:id])
+    @ticket ||= Ticket.find(params.expect(:id))
   end
 
   def regeneration_of
     return @regeneration_of if defined?(@regeneration_of)
 
-    @regeneration_of = AI::Analytics::Run.find(params[:regeneration_of_id]) if params[:regeneration_of_id].present?
+    @regeneration_of = AI::Analytics::Run.find(params.expect(:regeneration_of_id)) if params[:regeneration_of_id].present?
   end
 
   def enqueue_job

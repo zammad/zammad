@@ -76,7 +76,7 @@ class ChannelsEmailController < ApplicationController
     # verify access
     return if params[:channel_id] && !check_access(params[:channel_id])
 
-    channel          = Channel.find_by(id: params[:channel_id])
+    channel          = Channel.find_by(id: params[:channel_id], area: 'Email::Account')
     original_options = channel&.options&.dig(:outbound)
     unmasked_params  = unmask_sensitive_params(params.permit!.to_h, original_options)
 
@@ -91,7 +91,7 @@ class ChannelsEmailController < ApplicationController
     # verify access
     return if params[:channel_id] && !check_access(params[:channel_id])
 
-    channel          = Channel.find_by(id: params[:channel_id])
+    channel          = Channel.find_by(id: params[:channel_id], area: 'Email::Account')
     original_options = channel&.options&.dig(:inbound)
     unmasked_params  = unmask_sensitive_params(params.permit!.to_h, original_options)
 
@@ -112,7 +112,7 @@ class ChannelsEmailController < ApplicationController
     # verify access
     return if channel_id && !check_access(channel_id)
 
-    channel                   = Channel.find_by(id: channel_id)
+    channel                   = channel_id ? Channel.find_by!(id: channel_id, area: 'Email::Account') : nil
     original_options_inbound  = channel&.options&.dig(:inbound)
     original_options_outbound = channel&.options&.dig(:outbound)
     unmasked_params_inbound   = unmask_sensitive_params(params[:inbound].to_h, original_options_inbound)
@@ -140,8 +140,7 @@ class ChannelsEmailController < ApplicationController
     end
 
     # update account
-    if channel_id
-      channel = Channel.find(channel_id)
+    if channel
       channel.update!(
         options:      {
           inbound:  unmasked_params_inbound,
@@ -163,7 +162,7 @@ class ChannelsEmailController < ApplicationController
     ::Service::Channel::Email::Create.execute(
       inbound_configuration:  unmasked_params_inbound,
       outbound_configuration: unmasked_params_outbound,
-      group:                  ::Group.find(params[:group_id]),
+      group:                  ::Group.find(params.expect(:group_id)),
       email_address:          email,
       email_realname:         params[:meta][:realname],
       group_email_address:    handle_group_email_address?,
@@ -208,9 +207,7 @@ class ChannelsEmailController < ApplicationController
 
     check_online_service
 
-    adapter = params[:adapter].downcase
-
-    email = Setting.get('notification_sender')
+    adapter = params.expect(:adapter).downcase
 
     channel = Channel
       .where(area: 'Email::Notification')
@@ -219,17 +216,12 @@ class ChannelsEmailController < ApplicationController
     original_options = channel&.options&.dig(:outbound)
     unmasked_params  = unmask_sensitive_params(params.permit!.to_h, original_options)
 
-    # connection test
-    result = EmailHelper::Probe.outbound(unmasked_params, email)
-
-    # save settings
-    if result[:result] == 'ok'
-      Service::System::SetEmailNotificationConfiguration
-        .execute(
-          adapter:,
-          new_configuration: unmasked_params[:options].to_h
-        )
-    end
+    result = Service::System::CheckAndSetEmailNotificationConfiguration
+      .execute(
+        adapter:,
+        new_configuration: unmasked_params[:options].to_h,
+        test_address:      params[:test_address],
+      )
 
     render json: mask_sensitive_values(result, nil)
   end
@@ -278,11 +270,11 @@ class ChannelsEmailController < ApplicationController
     return if !handle_group_email_address?
 
     if params[:group_email_address_id]
-      email_address = EmailAddress.find(params[:group_email_address_id])
+      email_address = EmailAddress.find(params.expect(:group_email_address_id))
     end
 
     Service::Channel::Email::UpdateDestinationGroupEmail.execute(
-      group:         Group.find(params[:group_id]),
+      group:         Group.find(params.expect(:group_id)),
       channel:       channel,
       email_address:,
     )

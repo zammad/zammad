@@ -32,7 +32,19 @@ describe('CommonTicketStateIndicator.vue', () => {
       label: 'pending reminder',
     })
 
-    expect(view.getByIconName('check-circle-outline-dashed')).toBeInTheDocument()
+    expect(view.getByIconName('clock-pending')).toBeInTheDocument()
+  })
+
+  it('renders pending reached state correctly', () => {
+    const view = renderCommonTicketStateIndicatorIcon({
+      colorCode: EnumTicketStateColorCode.PendingReached,
+      label: 'pending reminder',
+    })
+
+    expect(view.getByIconName('clock-fill')).toHaveAttribute(
+      'aria-roledescription',
+      '(ticket status: reached)',
+    )
   })
 
   it('renders escalated state correctly', () => {

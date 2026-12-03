@@ -7,7 +7,7 @@ class TicketsMassController < ApplicationController
   before_action :fetch_tickets
 
   def macro
-    macro = Macro.find params[:macro_id]
+    macro = Macro.find params.expect(:macro_id)
 
     applicable = macro.applicable_on? @tickets
 
@@ -32,7 +32,7 @@ class TicketsMassController < ApplicationController
     execute_transaction(@tickets) do |ticket|
       ticket.update!(clean_params) if clean_params
       if params[:article].present?
-        article_create(ticket, params[:article])
+        article_create(ticket, params[:article], agent_access: true)
       end
     end
   end
@@ -40,7 +40,8 @@ class TicketsMassController < ApplicationController
   private
 
   def fetch_tickets
-    @tickets = Ticket.find params[:ticket_ids]
+    # An empty list of ids is a valid request here, which expect would reject.
+    @tickets = Ticket.find params[:ticket_ids] # rubocop:disable Rails/StrongParametersExpect
 
     @tickets.each do |elem|
       authorize!(elem, :agent_update_access?)

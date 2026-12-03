@@ -36,7 +36,7 @@ class ChannelsGoogleController < ApplicationController
   end
 
   def rollback_migration
-    channel = Channel.find_by!(id: params[:id], area:)
+    channel = Channel.find_by!(id: params.expect(:id), area:)
     raise __('Failed to find backup on channel!') if !channel.options[:backup_imap_classic]
 
     channel.update!(channel.options[:backup_imap_classic][:attributes])

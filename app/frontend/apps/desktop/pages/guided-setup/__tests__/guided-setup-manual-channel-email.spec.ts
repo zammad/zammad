@@ -245,6 +245,7 @@ describe('guided setup manual channel email', () => {
           result: {
             inboundConfiguration: null,
             outboundConfiguration: null,
+            inboundErrorMessage: null,
           },
         },
       })
@@ -264,6 +265,47 @@ describe('guided setup manual channel email', () => {
       expect(getByRole(inboundForm, 'alert')).toHaveTextContent(
         'The server settings could not be automatically detected. Please configure them manually.',
       )
+
+      expect(view.getByRole('button', { name: 'Continue' })).toBeInTheDocument()
+    })
+
+    it('can show inbound configuration form with the reason when guess fails on an unreadable email', async () => {
+      const view = await visitView('/guided-setup/manual/channels/email')
+
+      const accountForm = view.getByTestId('channel-email-account')
+
+      await view.events.type(getByLabelText(accountForm, 'Full name'), 'Zammad Helpdesk')
+
+      await view.events.type(
+        getByLabelText(accountForm, 'Email address'),
+        'zammad@mail.test.dc.zammad.com',
+      )
+
+      await view.events.type(getByLabelText(accountForm, 'Password'), 'zammad')
+
+      const inboundErrorMessage =
+        'One of your incoming emails could not be imported (unknown token). Please remove it from your inbox directly to prevent Zammad from trying to import it again.'
+
+      mockChannelEmailGuessConfigurationMutation({
+        channelEmailGuessConfiguration: {
+          result: {
+            inboundConfiguration: null,
+            outboundConfiguration: null,
+            inboundErrorMessage,
+          },
+        },
+      })
+
+      await view.events.click(
+        view.getByRole('button', {
+          name: 'Connect and continue',
+        }),
+      )
+
+      const inboundForm = view.getByTestId('channel-email-inbound')
+
+      expect(inboundForm).toBeVisible()
+      expect(getByRole(inboundForm, 'alert')).toHaveTextContent(inboundErrorMessage)
 
       expect(view.getByRole('button', { name: 'Continue' })).toBeInTheDocument()
     })
@@ -318,6 +360,119 @@ describe('guided setup manual channel email', () => {
 
       expect(inboundForm).toBeVisible()
       expect(getByText(inboundForm, 'Something went wrong')).toBeInTheDocument()
+    })
+
+    it('can show the server error on the account form when roundtrip fails without a field', async () => {
+      const view = await visitView('/guided-setup/manual/channels/email')
+
+      const accountForm = view.getByTestId('channel-email-account')
+
+      await view.events.type(getByLabelText(accountForm, 'Full name'), 'Zammad Helpdesk')
+
+      await view.events.type(
+        getByLabelText(accountForm, 'Email address'),
+        'zammad@mail.test.dc.zammad.com',
+      )
+
+      await view.events.type(getByLabelText(accountForm, 'Password'), 'zammad')
+
+      mockChannelEmailGuessConfigurationMutation({
+        channelEmailGuessConfiguration: {
+          result: {
+            inboundConfiguration,
+            outboundConfiguration,
+            mailboxStats: {
+              contentMessages: 0,
+            },
+          },
+        },
+      })
+
+      const serverError =
+        'One of your incoming emails could not be imported (unknown token). Please remove it from your inbox directly to prevent Zammad from trying to import it again.'
+
+      mockChannelEmailValidateConfigurationRoundtripMutation({
+        channelEmailValidateConfigurationRoundtrip: {
+          success: false,
+          errors: [
+            {
+              message: serverError,
+              field: null,
+            },
+          ],
+        },
+      })
+
+      await view.events.click(
+        view.getByRole('button', {
+          name: 'Connect and continue',
+        }),
+      )
+
+      await waitFor(() => {
+        expect(getByRole(accountForm, 'alert')).toHaveTextContent(serverError)
+      })
+
+      expect(accountForm).toBeVisible()
+      expect(
+        queryByText(
+          accountForm,
+          'Email sending and receiving could not be verified. Please check your settings.',
+        ),
+      ).not.toBeInTheDocument()
+    })
+
+    it('keeps the generic alert when roundtrip fails without a field and with an empty message', async () => {
+      const view = await visitView('/guided-setup/manual/channels/email')
+
+      const accountForm = view.getByTestId('channel-email-account')
+
+      await view.events.type(getByLabelText(accountForm, 'Full name'), 'Zammad Helpdesk')
+
+      await view.events.type(
+        getByLabelText(accountForm, 'Email address'),
+        'zammad@mail.test.dc.zammad.com',
+      )
+
+      await view.events.type(getByLabelText(accountForm, 'Password'), 'zammad')
+
+      mockChannelEmailGuessConfigurationMutation({
+        channelEmailGuessConfiguration: {
+          result: {
+            inboundConfiguration,
+            outboundConfiguration,
+            mailboxStats: {
+              contentMessages: 0,
+            },
+          },
+        },
+      })
+
+      mockChannelEmailValidateConfigurationRoundtripMutation({
+        channelEmailValidateConfigurationRoundtrip: {
+          success: false,
+          errors: [
+            {
+              message: '',
+              field: null,
+            },
+          ],
+        },
+      })
+
+      await view.events.click(
+        view.getByRole('button', {
+          name: 'Connect and continue',
+        }),
+      )
+
+      await waitFor(() => {
+        expect(getByRole(accountForm, 'alert')).toHaveTextContent(
+          'Email sending and receiving could not be verified. Please check your settings.',
+        )
+      })
+
+      expect(accountForm).toBeVisible()
     })
 
     it('can show a form error when adding email channel is unsuccessful', async () => {
@@ -517,6 +672,10 @@ describe('guided setup manual channel email', () => {
 
       expect(outboundForm).toBeVisible()
       expect(view.getByRole('button', { name: 'Save and continue' })).toBeInTheDocument()
+
+      // An email account has no internal-only route, unlike the notification sender.
+      expect(getByLabelText(outboundForm, 'Host')).toBeInTheDocument()
+      expect(queryByLabelText(outboundForm, 'Custom verification email')).not.toBeInTheDocument()
     })
 
     it('can show outbound configuration form when roundtrip is unsuccessful', async () => {
@@ -627,6 +786,7 @@ describe('guided setup manual channel email', () => {
       await view.events.type(
         getByLabelText(inboundMessagesForm, 'Archive cut-off time'),
         '2025-01-01 00:00',
+        { initialSelectionStart: 0, initialSelectionEnd: 0 },
       )
 
       await getNode('channel-email-inbound-messages')?.settled

@@ -16,6 +16,7 @@ import { getCurrentApp } from '#desktop/currentApp.ts'
 
 const OVERLAY_CONTAINER_TYPE = 'dialog'
 
+// fallow-ignore-next-line unused-export -- Kept for upcoming overlay features.
 export const getOpenedDialogs = () => getOpenedOverlayContainers(OVERLAY_CONTAINER_TYPE)
 
 export const isDialogOpened = (name?: string) =>

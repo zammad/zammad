@@ -6,7 +6,7 @@ class Integration::SMIMEController < ApplicationController
   SENSITIVE_FIELDS = %w[private_key_secret].freeze
 
   def certificate_download
-    cert = SMIMECertificate.find(params[:id])
+    cert = SMIMECertificate.find(params.expect(:id))
 
     send_data(
       cert.pem,
@@ -17,7 +17,7 @@ class Integration::SMIMEController < ApplicationController
   end
 
   def private_key_download
-    cert = SMIMECertificate.find(params[:id])
+    cert = SMIMECertificate.find(params.expect(:id))
 
     send_data(
       cert.private_key,
@@ -36,7 +36,7 @@ class Integration::SMIMEController < ApplicationController
   end
 
   def certificate_delete
-    SMIMECertificate.find(params[:id]).destroy!
+    SMIMECertificate.find(params.expect(:id)).destroy!
     render json: {
       result: 'ok',
     }
@@ -45,7 +45,7 @@ class Integration::SMIMEController < ApplicationController
   def certificate_add
     string = params[:certificate]
     if string.blank? && params[:file].present?
-      string = params[:file].read.force_encoding('utf-8')
+      string = params.expect(:file).read.force_encoding('utf-8')
     end
 
     cert = Certificate::X509::SMIME.parse(string)
@@ -62,7 +62,7 @@ class Integration::SMIMEController < ApplicationController
   end
 
   def private_key_delete
-    SMIMECertificate.find(params[:id]).update!(
+    SMIMECertificate.find(params.expect(:id)).update!(
       private_key:        nil,
       private_key_secret: nil,
     )
@@ -75,7 +75,7 @@ class Integration::SMIMEController < ApplicationController
   def private_key_add
     string = params[:private_key]
     if string.blank? && params[:file].present?
-      string = params[:file].read.force_encoding('utf-8')
+      string = params.expect(:file).read.force_encoding('utf-8')
     end
 
     raise __("Parameter 'private_key' or 'file' required.") if string.blank?

@@ -20,6 +20,7 @@ mutation channelEmailGuessConfiguration($emailAddress: String!, $password: Strin
       mailboxStats {
         contentMessages
       }
+      inboundErrorMessage
     }
     errors {
       ...errors

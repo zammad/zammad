@@ -15,15 +15,22 @@ check token and return bot attributes of token
 =end
 
   def self.check_token(token)
-    result = nil
-    begin
-      Telegram::Bot::Client.run(token) do |bot|
-        result = bot.api.getMe
-      end
-    rescue
-      raise Exceptions::UnprocessableContent, 'invalid api token'
+    # BotFullInfo also requires capability flags that channel setup does not use.
+    response = Telegram::Bot::Client.new(token).api.call('getMe')
+    identity = response['result'] if response.is_a?(Hash) && response['ok'] == true
+    if !identity.is_a?(Hash) || identity['is_bot'] != true
+      raise Exceptions::UnprocessableContent, __('Invalid bot information from Telegram.')
     end
-    result
+
+    Telegram::Bot::Types::User.new(identity.slice('id', 'is_bot', 'first_name', 'username', 'last_name'))
+  rescue Telegram::Bot::Exceptions::ResponseError => e
+    raise Exceptions::UnprocessableContent, __('Invalid API token.') if [401, 404].include?(e.response.status)
+
+    raise Exceptions::UnprocessableContent, __('Could not verify the bot with Telegram.')
+  rescue Faraday::Error
+    raise Exceptions::UnprocessableContent, __('Could not verify the bot with Telegram.')
+  rescue JSON::ParserError, Dry::Struct::Error
+    raise Exceptions::UnprocessableContent, __('Invalid bot information from Telegram.')
   end
 
 =begin
@@ -100,13 +107,17 @@ returns
         channel = Channel.new
       end
     end
+    # Telegram no longer returns a bot's last name in getMe.
+    previous_bot = channel.options&.dig(:bot)
+    last_name = previous_bot[:last_name] if previous_bot && previous_bot[:id] == bot.id
+
     channel.area = 'Telegram::Bot'
     channel.options = {
       bot:            {
         id:         bot.id,
         username:   bot.username,
         first_name: bot.first_name,
-        last_name:  bot.last_name,
+        last_name:  bot.last_name || last_name,
       },
       callback_token: callback_token,
       callback_url:   callback_url,
@@ -247,7 +258,7 @@ returns
 
   def to_user(params)
     Rails.logger.debug { 'Create user from message...' }
-    Rails.logger.debug { params.inspect }
+    Rails.logger.debug { filter_for_log(params).inspect }
 
     # do message_user lookup
     message_user = user(params)
@@ -265,9 +276,11 @@ returns
       user = User.find(auth.user_id)
       user.update!(user_data)
     else
-      if message_user[:username]
-        user_data[:note] = "Telegram @#{message_user[:username]}"
-      end
+      user_data[:note] = if message_user[:username]
+                           "Telegram @#{message_user[:username]}"
+                         else
+                           "Telegram ID: #{message_user[:id]}"
+                         end
       user_data[:active]   = true
       user_data[:role_ids] = Role.signup_role_ids
       user                 = User.create(user_data)
@@ -293,7 +306,7 @@ returns
     UserInfo.current_user_id = user.id
 
     Rails.logger.debug { 'Create ticket from message...' }
-    Rails.logger.debug { params.inspect }
+    Rails.logger.debug { filter_for_log(params).inspect }
     Rails.logger.debug { user.inspect }
     Rails.logger.debug { group_id.inspect }
 
@@ -368,7 +381,7 @@ returns
     else
       Rails.logger.debug { 'Create article from message...' }
     end
-    Rails.logger.debug { params.inspect }
+    Rails.logger.debug { filter_for_log(params).inspect }
     Rails.logger.debug { user.inspect }
     Rails.logger.debug { ticket.inspect }
 
@@ -707,6 +720,9 @@ returns
       params.delete(:edited_channel_post) # discard unused :edited_channel_post hash
     end
 
+    # Other update types (e.g. my_chat_member when a user blocks the bot) carry nothing to import.
+    return if !params[:message] && !params[:edited_message]
+
     # prevent multiple update
     return if !params[:edited_message] && Ticket::Article.exists?(message_id: TelegramHelper.message_id(params))
 
@@ -818,6 +834,14 @@ returns
     return false if !result.success? || !result.body
 
     true
+  end
+
+  private
+
+  def filter_for_log(params)
+    ActiveSupport::ParameterFilter
+      .new(Rails.application.config.filter_parameters)
+      .filter(params.try(:to_unsafe_h) || params)
   end
 
 end

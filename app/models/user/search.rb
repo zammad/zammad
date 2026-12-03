@@ -7,6 +7,18 @@ class User
     include CanSearch
 
     included do
+      scope :search_sql_query_extension, lambda { |params|
+        query = params[:query]&.delete('*')
+        next if query.blank?
+
+        pattern = "%#{SqlHelper.quote_like(query.to_s.downcase)}%"
+        search_columns = columns.select { |column| column.type == :string && !column.try(:array) }.map(&:name)
+
+        where_or_cis(search_columns, pattern).or(
+          where("LOWER(CONCAT(users.firstname, ' ', users.lastname)) LIKE :pattern OR LOWER(CONCAT(users.lastname, ' ', users.firstname)) LIKE :pattern", pattern:)
+        )
+      }
+
       scope :search_sql_extension, lambda { |params|
         statement = all
 
@@ -71,10 +83,13 @@ returns if user has no permissions to search
       end
 
       def search_params_pre(params)
-        return if params[:permissions].blank?
+        return if params[:role_ids].nil? && params[:permissions].blank?
 
-        params[:role_ids] ||= []
-        params[:role_ids] |= Role.with_permissions(params[:permissions]).pluck(:id)
+        params[:role_ids] = Array(params[:role_ids]).compact_blank
+        params[:role_ids] |= Role.with_permissions(params[:permissions]).pluck(:id) if params[:permissions].present?
+
+        # An empty role filter matches nobody.
+        params[:ids] = [] if params[:role_ids].empty?
       end
 
       def search_query_extension(params)
@@ -82,9 +97,6 @@ returns if user has no permissions to search
         if params[:role_ids].present?
           query_extension['bool'] ||= {}
           query_extension['bool']['must'] ||= []
-          if !params[:role_ids].is_a?(Array)
-            params[:role_ids] = [params[:role_ids]]
-          end
           access_condition = {
             'query_string' => { 'default_field' => 'role_ids', 'query' => "\"#{params[:role_ids].join('" OR "')}\"" }
           }

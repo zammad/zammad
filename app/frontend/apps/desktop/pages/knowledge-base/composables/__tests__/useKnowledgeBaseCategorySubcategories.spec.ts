@@ -1,10 +1,9 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import '#tests/graphql/builders/mocks.ts'
-
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, toRef } from 'vue'
 
+import { mockedApolloClient } from '#tests/graphql/builders/mocks.ts'
 import renderComponent, { getTestRouter } from '#tests/support/components/renderComponent.ts'
 import { waitFor } from '#tests/support/vitest-wrapper.ts'
 
@@ -13,6 +12,7 @@ import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 import { errorOptions } from '#shared/router/error.ts'
 import { GraphQLErrorTypes } from '#shared/types/error.ts'
 
+import { KnowledgeBaseCategoryPreInfoFragmentDoc } from '#desktop/entities/knowledge-base/graphql/fragments/knowledgeBaseCategoryPreInfo.api.ts'
 import {
   mockKnowledgeBaseCategorySubcategoriesQuery,
   mockKnowledgeBaseCategorySubcategoriesQueryError,
@@ -82,6 +82,29 @@ const triggerContentUpdate = async (affectedCategoryIds: string[]) => {
   })
 }
 
+// A child category as the root listing writes it: the pre-info and the policy the opened category
+//   reads back from the cache.
+const listedChildCategory = {
+  id: CHILD_CATEGORY_ID,
+  translation: { title: 'Billing' },
+  categoryIcon: 'folder',
+  visibility: EnumKnowledgeBaseVisibility.Published,
+  answerCount: 0,
+  subcategoryCount: 0,
+  position: 0,
+  directAnswerCount: 7,
+  directSubcategoryCount: 2,
+  breadcrumb: [
+    { id: CHILD_CATEGORY_ID, translation: { title: 'Billing' }, categoryIcon: 'folder' },
+  ],
+  policy: { createSubcategory: true },
+}
+
+const mockRootListing = () =>
+  mockKnowledgeBaseCategorySubcategoriesQuery({
+    knowledgeBaseCategorySubcategories: { category: null, subcategories: [listedChildCategory] },
+  })
+
 describe('useKnowledgeBaseCategorySubcategories', () => {
   beforeEach(() => {
     mockKnowledgeBaseCategorySubcategoriesQuery({
@@ -121,27 +144,7 @@ describe('useKnowledgeBaseCategorySubcategories', () => {
   //   resolves: the listed entry is already in the cache, read back by id. That read has to ask in
   //   the same locale the list wrote it under, or it finds nothing and the header skeletons.
   it('renders the opened category from the cache while its own query is out', async () => {
-    mockKnowledgeBaseCategorySubcategoriesQuery({
-      knowledgeBaseCategorySubcategories: {
-        category: null,
-        subcategories: [
-          {
-            id: CHILD_CATEGORY_ID,
-            translation: { title: 'Billing' },
-            categoryIcon: 'folder',
-            visibility: EnumKnowledgeBaseVisibility.Published,
-            answerCount: 0,
-            subcategoryCount: 0,
-            position: 0,
-            directAnswerCount: 7,
-            directSubcategoryCount: 2,
-            breadcrumb: [
-              { id: CHILD_CATEGORY_ID, translation: { title: 'Billing' }, categoryIcon: 'folder' },
-            ],
-          },
-        ],
-      },
-    })
+    mockRootListing()
 
     mountComposable({ categoryId: undefined, locale: 'en-us' })
     await flushPromises()
@@ -162,23 +165,7 @@ describe('useKnowledgeBaseCategorySubcategories', () => {
   //   the opened category's own query answers - and that query is where its policy comes from. The
   //   grid caches the whole policy set with every category it lists, so it can be read back by id.
   it('reads the opened category policy from the cache while its own query is out', async () => {
-    mockKnowledgeBaseCategorySubcategoriesQuery({
-      knowledgeBaseCategorySubcategories: {
-        category: null,
-        subcategories: [
-          {
-            id: CHILD_CATEGORY_ID,
-            translation: { title: 'Billing' },
-            categoryIcon: 'folder',
-            visibility: EnumKnowledgeBaseVisibility.Published,
-            answerCount: 0,
-            subcategoryCount: 0,
-            position: 0,
-            policy: { createSubcategory: true },
-          },
-        ],
-      },
-    })
+    mockRootListing()
 
     mountComposable({ categoryId: undefined, locale: 'en-us' })
     await flushPromises()
@@ -190,6 +177,50 @@ describe('useKnowledgeBaseCategorySubcategories', () => {
     // Deliberately not `policy`, which the add controls read: they wait for the category's own
     //   answer, so none of them flashes into view on a cached permission and out again.
     expect(api.policy.value).toBeUndefined()
+  })
+
+  // The browse page keeps one reader mounted, and the root has no category to read.
+  it('drops the cached category when the reader goes back to the root', async () => {
+    mockRootListing()
+
+    mountComposable({ categoryId: undefined, locale: 'en-us' })
+    await flushPromises()
+
+    const view = mountComposable({ categoryId: CHILD_CATEGORY_ID, locale: 'en-us' })
+
+    expect(api.directSubcategoryCount.value).toBe(2)
+    expect(api.cachedPolicy.value?.createSubcategory).toBe(true)
+
+    await view.rerender({ categoryId: undefined })
+
+    expect(api.directSubcategoryCount.value).toBeUndefined()
+    expect(api.cachedPolicy.value).toBeNull()
+  })
+
+  it('picks up a cache write for the opened category after it was opened', async () => {
+    mockKnowledgeBaseCategorySubcategoriesQuery({
+      knowledgeBaseCategorySubcategories: { category: null, subcategories: [] },
+    })
+
+    mountComposable({ categoryId: CHILD_CATEGORY_ID, locale: 'en-us' })
+    await flushPromises()
+
+    expect(api.directSubcategoryCount.value).toBeUndefined()
+
+    mockedApolloClient.cache.writeFragment({
+      id: `KnowledgeBaseCategory:${CHILD_CATEGORY_ID}`,
+      fragment: KnowledgeBaseCategoryPreInfoFragmentDoc,
+      variables: { locale: 'en-us' },
+      data: {
+        __typename: 'KnowledgeBaseCategory',
+        id: CHILD_CATEGORY_ID,
+        directAnswerCount: 7,
+        directSubcategoryCount: 2,
+        breadcrumb: [],
+      },
+    })
+
+    await waitFor(() => expect(api.directSubcategoryCount.value).toBe(2))
   })
 
   it('refetches when a content update affects a shown category', async () => {

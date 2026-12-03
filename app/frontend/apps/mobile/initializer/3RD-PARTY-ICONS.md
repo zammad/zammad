@@ -5,6 +5,8 @@
   - URL: <https://www.apple.com/uk/legal/intellectual-property/guidelinesfor3rdparties.html>
 
 - `assets/book.svg`
+- `assets/clock-fill.svg`
+- `assets/clock-history.svg`
 - `assets/quote.svg`
   - Author: The Bootstrap Authors
   - License: MIT

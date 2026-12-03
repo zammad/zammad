@@ -8,6 +8,7 @@ module CanSelector
       def self.applicable?(input, locale, object)
         applicable = super
         return false if !applicable
+        return true if !only_for_translated_attributes?
 
         attr = ObjectManager::Attribute.get(object: object.name, name: column_name(input, object))
         return false if !attr.data_option[:translate]
@@ -15,24 +16,30 @@ module CanSelector
         true
       end
 
+      def self.only_for_translated_attributes?
+        true
+      end
+
       def initialize(input, locale, object)
         super
 
-        attr = ObjectManager::Attribute.get(object: object.name, name: self.class.column_name(input, object))
-        raise "#{self.class.name} can only be used with translatable fields" if !attr.data_option[:translate]
+        raise "#{self.class.name} can only be used with translatable fields" if self.class.only_for_translated_attributes? && !translate?
       end
 
       private
 
       def translate(names_and_ids)
         names_and_ids.map! do |name, id|
-          parts = name.split('::')
-          translated = Translation.translate_all(locale, *parts).values
-
-          [name, id, translated.join('::')]
+          [name, id, translate? ? translate_path(name) : name]
         end
 
         names_and_ids
+      end
+
+      def translate_path(name)
+        parts = name.split('::')
+
+        Translation.translate_all(locale, *parts).values.join('::')
       end
 
       def sort(names_and_ids)

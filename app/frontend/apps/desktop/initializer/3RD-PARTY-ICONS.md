@@ -8,6 +8,7 @@
 - `assets/arrow-clockwise.svg`
 - `assets/arrow-counterclockwise.svg`
 - `assets/arrow-repeat.svg`
+- `assets/arrows-angle-contract.svg`
 - `assets/arrows-collapse.svg`
 - `assets/arrows-expand.svg`
 - `assets/arrows-fullscreen.svg`
@@ -24,7 +25,12 @@
 - `assets/camera-video.svg`
 - `assets/camera.svg`
 - `assets/card-list.svg`
+- `assets/caret-down-fill.svg`
+- `assets/caret-left-fill.svg`
+- `assets/caret-right-fill.svg`
+- `assets/caret-up-fill.svg`
 - `assets/chat-left-text.svg`
+- `assets/chat-right-dots.svg`
 - `assets/chat.svg`
 - `assets/check-all.svg`
 - `assets/check-square.svg`
@@ -34,6 +40,8 @@
 - `assets/chevron-left.svg`
 - `assets/chevron-right.svg`
 - `assets/chevron-up.svg`
+- `assets/clock-fill.svg`
+- `assets/clock-pending.svg`
 - `assets/clock.svg`
 - `assets/code-slash.svg`
 - `assets/code-square.svg`
@@ -59,6 +67,7 @@
 - `assets/globe.svg`
 - `assets/grid.svg`
 - `assets/grip-vertical.svg`
+- `assets/headphones.svg`
 - `assets/image.svg`
 - `assets/info-circle.svg`
 - `assets/key.svg`
@@ -71,6 +80,7 @@
 - `assets/patch-check.svg`
 - `assets/pencil-square.svg`
 - `assets/pencil.svg`
+- `assets/person-workspace.svg`
 - `assets/person-x.svg`
 - `assets/phone.svg`
 - `assets/pin-angle.svg`
@@ -112,6 +122,7 @@
 - `assets/wrench.svg`
 - `assets/x-circle.svg`
 - `assets/x-lg.svg`
+- `assets/x-square.svg`
 - `assets/x.svg`
 - `assets/zoom-in.svg`
 - `assets/zoom-out.svg`

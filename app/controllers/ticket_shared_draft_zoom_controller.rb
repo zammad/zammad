@@ -49,7 +49,7 @@ class TicketSharedDraftZoomController < ApplicationController
   private
 
   def ticket
-    Ticket.find params[:ticket_id]
+    Ticket.find params.expect(:ticket_id)
   end
 
   def draft_params

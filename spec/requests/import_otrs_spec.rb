@@ -27,6 +27,17 @@ RSpec.describe 'ImportOtrs', authenticated_as: false, set_up: false, type: :requ
     end
   end
 
+  describe 'POST /api/v1/import/otrs/url_check' do
+    let(:action) { 'url_check' }
+
+    it 'returns invalid for an empty URL', :aggregate_failures do
+      post endpoint, params: { url: '' }, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(json_response['result']).to eq('invalid')
+    end
+  end
+
   describe 'GET /api/v1/import/otrs/import_status' do
     let(:action) { 'import_status' }
 

@@ -5,20 +5,12 @@ import { useApplicationStore } from '#shared/stores/application.ts'
 
 import log from './log.ts'
 
-import type { Except } from 'type-fest'
-
 export type FilePreview = 'image' | 'calendar'
 
 export interface ImageFileData {
   name: string
   type: string
   content: string
-}
-
-export interface ImageFileSource extends Except<ImageFileData, 'content'> {
-  name: string
-  type: string
-  src: string
 }
 
 interface CompressData {
@@ -165,6 +157,27 @@ export const dataURLToBlob = (dataURL: string) => {
   return new Blob([ia], { type: mimeString })
 }
 
+/**
+ * Splits a file name into its base and its extension, so a truncated name can keep the
+ *   extension visible ("very-long-repor….pdf" instead of "very-long-report-2024-fi…").
+ */
+export const splitFileName = (fileName: string) => {
+  const name = fileName.trim() || 'file'
+  const lastDot = name.lastIndexOf('.')
+
+  // No extension if:
+  // - no dot in filename (README)
+  // - dot is first character → hidden file (.gitignore)
+  if (lastDot <= 0) {
+    return { base: name, ext: '' }
+  }
+
+  return {
+    base: name.slice(0, lastDot),
+    ext: name.slice(lastDot),
+  }
+}
+
 export const convertFileList = async (
   filesList: Maybe<FileList | File[]>,
   options: CompressOptions = {},
@@ -172,15 +185,23 @@ export const convertFileList = async (
   const files = Array.from(filesList || [])
 
   const promises = files.map(async (file) => {
+    let { name, type } = file
     let base64 = await blobToBase64(file)
 
-    if (options?.compress && (file.type == 'image/jpeg' || file.type == 'image/png')) {
-      base64 = await compressImage(base64, file.type, options)
+    if (options?.compress && (type == 'image/jpeg' || type == 'image/png')) {
+      base64 = await compressImage(base64, type, options)
+
+      // The compression may store the image in another format, e.g. a PNG as JPEG.
+      const compressedType = base64.match(/^data:([^;,]+)/)?.[1]
+      if (compressedType && compressedType !== type) {
+        type = compressedType
+        name = `${splitFileName(name).base}.${compressedType === 'image/jpeg' ? 'jpg' : compressedType.split('/')[1]}`
+      }
     }
 
     return {
-      name: file.name,
-      type: file.type,
+      name,
+      type,
       content: base64,
     }
   })
@@ -209,6 +230,10 @@ export const allowedImageTypes = () => {
 export const allowedImageTypesString = () => {
   return allowedImageTypes().join(',')
 }
+
+/** The formats of image MIME types as shown to the user, e.g. `PNG, JPEG, SVG`. */
+export const humanizeImageTypes = (types: string[]) =>
+  types.map((type) => type.replace(/^image\/|\+xml$/g, '').toUpperCase()).join(', ')
 
 export const sanitizedContentType = (type?: Maybe<string>) =>
   type?.replace(/^(.+?\/.+?)(\b|\s).+?$/, '$1')
@@ -262,6 +287,27 @@ export const validateFileSizes = (files: File[], allowedFiles: AllowedFile[]) =>
 }
 
 /**
+ * Whether a file matches the value of an `accept` attribute: MIME types, `type/*` wildcards and
+ *   `.ext` extensions, separated by commas. An empty value accepts any file.
+ */
+export const isFileTypeAccepted = (file: Pick<File, 'name' | 'type'>, accept?: Maybe<string>) => {
+  if (!accept?.trim()) return true
+
+  const fileName = file.name.toLowerCase()
+  const fileType = file.type.toLowerCase()
+
+  return accept.split(',').some((entry) => {
+    const token = entry.trim().toLowerCase()
+
+    if (!token) return false
+    if (token.startsWith('.')) return fileName.endsWith(token)
+    if (token.endsWith('/*')) return fileType.startsWith(token.slice(0, -1))
+
+    return fileType === token
+  })
+}
+
+/**
  * @return {string} - A string of acceptable file types for input element.
  * * */
 export const getAcceptableFileTypesString = (allowedFiles: AllowedFile[]): string => {
@@ -272,27 +318,6 @@ export const getAcceptableFileTypesString = (allowedFiles: AllowedFile[]): strin
     })
   })
   return Array.from(result).join(', ')
-}
-
-/**
- * Splits a file name into its base and its extension, so a truncated name can keep the
- *   extension visible ("very-long-repor….pdf" instead of "very-long-report-2024-fi…").
- */
-export const splitFileName = (fileName: string) => {
-  const name = fileName.trim() || 'file'
-  const lastDot = name.lastIndexOf('.')
-
-  // No extension if:
-  // - no dot in filename (README)
-  // - dot is first character → hidden file (.gitignore)
-  if (lastDot <= 0) {
-    return { base: name, ext: '' }
-  }
-
-  return {
-    base: name.slice(0, lastDot),
-    ext: name.slice(lastDot),
-  }
 }
 
 /**

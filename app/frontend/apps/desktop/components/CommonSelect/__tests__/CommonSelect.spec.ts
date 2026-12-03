@@ -150,6 +150,37 @@ describe('CommonSelect.vue', () => {
     expect(view.queryAllByIconName('check-square')).toHaveLength(3)
   })
 
+  it('offers to accept the selection of a multiple select once something is selected', async () => {
+    const modelValue = ref()
+    const view = renderSelect({ options, multiple: true }, modelValue)
+
+    await view.events.click(view.getByText('Open Select'))
+
+    expect(view.queryByRole('button', { name: 'accept selection' })).not.toBeInTheDocument()
+
+    await view.events.click(view.getByText('Item A'))
+
+    const accept = view.getByRole('button', { name: 'accept selection' })
+    const selectAll = view.getByRole('button', { name: 'select all options' })
+
+    expect(accept.compareDocumentPosition(selectAll)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+
+    await view.events.click(accept)
+
+    expect(view.queryByRole('menu')).not.toBeInTheDocument()
+    expect(view.emitted().close).toHaveLength(1)
+    expect(modelValue.value).toEqual([0])
+  })
+
+  it('does not offer to accept the selection of a single select', async () => {
+    const modelValue = ref(0)
+    const view = renderSelect({ options, noClose: true }, modelValue)
+
+    await view.events.click(view.getByText('Open Select'))
+
+    expect(view.queryByRole('button', { name: 'accept selection' })).not.toBeInTheDocument()
+  })
+
   it('can add additional actions', async () => {
     const modelValue = ref()
 

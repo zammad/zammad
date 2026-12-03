@@ -61,7 +61,7 @@ RSpec.describe 'Login', authenticated_as: false, type: :system do
 
     context 'with security keys method' do
       before do
-        skip('Mocking of Web Authentication API is currently supported only in Chromium-based browsers.') if %i[zammad_chrome zammad_playwright].exclude?(Capybara.current_driver)
+        skip('Mocking of Web Authentication API is currently supported only in Chromium-based browsers.') if %i[zammad_chromium].exclude?(Capybara.current_driver)
 
         stub_const('Auth::BRUTE_FORCE_SLEEP', 0)
         visit '/'
@@ -83,7 +83,7 @@ RSpec.describe 'Login', authenticated_as: false, type: :system do
         let(:two_factor_pref) { create(:user_two_factor_preference, :mocked_security_keys, user: user, page: page) }
 
         it 'signs in with the correct security key present' do
-          expect(page).to have_no_selector('#login')
+          expect(page).to have_no_css('#login')
         end
       end
 
@@ -120,7 +120,7 @@ RSpec.describe 'Login', authenticated_as: false, type: :system do
           click_on('Sign in')
         end
 
-        expect(page).to have_no_selector('#login')
+        expect(page).to have_no_css('#login')
       end
 
       it 'login with wrong payload' do
@@ -167,7 +167,7 @@ RSpec.describe 'Login', authenticated_as: false, type: :system do
             click_on('Sign in')
           end
 
-          expect(page).to have_no_selector('#login')
+          expect(page).to have_no_css('#login')
         end
 
         it 'login with wrong payload' do
@@ -184,6 +184,7 @@ RSpec.describe 'Login', authenticated_as: false, type: :system do
         let(:recovery_codes_enabled) { false }
 
         it 'recovery code link is hidden' do
+          expect(page).to have_field('security_code')
           expect(page).to have_no_text 'Try another method'
         end
       end

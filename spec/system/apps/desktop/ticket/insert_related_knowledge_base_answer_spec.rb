@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Desktop > Ticket > Insert related knowledge base answer', app: :desktop_view, authenticated_as: :authenticate, type: :system do
+RSpec.describe 'Desktop > Ticket > Insert related knowledge base answer', app: :desktop_view, authenticated_as: :authenticate, type: :playwright do
   include_context 'basic Knowledge Base'
 
   let(:ticket)                { create(:ticket, group: Group.find_by(name: 'Users')) }
@@ -25,43 +25,83 @@ RSpec.describe 'Desktop > Ticket > Insert related knowledge base answer', app: :
     true
   end
 
-  before do
-    wait_for_setting('kb_active', true)
-    wait_for_setting('vectordb_enabled', true)
+  def add_internal_note
+    add_internal_note_button.click
+    wait_for_editor_ready(editor('Text'))
+  end
 
-    visit "/tickets/#{ticket.id}"
-    wait_for_form_to_settle("form-ticket-edit-#{ticket.id}")
+  before do
+    open_desktop_ticket(ticket)
   end
 
   it 'offers the linked and the suggested answer before a search term is typed, and inserts one with its attachment' do
-    within 'main' do
-      find('button', text: 'Add internal note').click
+    add_internal_note
+    type_in_editor('Text', '??')
 
-      editor = find_editor('Text')
-      wait_for_editor_ready(editor)
-      editor.input_element.send_keys('??')
+    answers = page.get_by_role('listbox', name: 'Knowledge base articles')
+    expect(answers).to contain_text('Start typing to search in knowledge base…')
+
+    linked    = answers.get_by_role('group', name: 'Linked knowledge', exact: true).get_by_role('option')
+    suggested = answers.get_by_role('group', name: 'Suggested knowledge', exact: true).get_by_role('option')
+
+    expect(linked).to have_count(1)
+    expect(linked).to contain_text(linked_translation.title)
+    expect(suggested).to have_count(1)
+    expect(suggested).to contain_text(suggested_translation.title)
+
+    linked.click
+
+    expect(editor('Text')).to contain_text(linked_translation.content.body)
+    # The file list renders the extension apart from the base name.
+    expect(main_content).to contain_text(%r{hello_world\s*\.txt})
+  end
+
+  context 'when inserting from the sidebar' do
+    def related_answer_row(translation)
+      content_sidebar.get_by_role('listitem').filter(has: page.get_by_role('link', name: translation.title))
     end
 
-    within '[data-test-id="mention-knowledge-base"]' do
-      expect(page).to have_text('Start typing to search in knowledge base…')
-        .and have_text('Linked')
-        .and have_text('Suggested knowledge')
-
-      within '[role="group"][aria-labelledby$="-section-linked"]' do
-        expect(page).to have_css('[role="option"]', count: 1, text: linked_translation.title)
-      end
-
-      within '[role="group"][aria-labelledby$="-section-suggested"]' do
-        expect(page).to have_css('[role="option"]', count: 1, text: suggested_translation.title)
-      end
-
-      find('[role="option"]', text: linked_translation.title).click
+    # The pointer on the row opens the answer's popover over its actions, the keyboard does not.
+    def insert_from_sidebar(translation)
+      button = related_answer_row(translation).get_by_role('button', name: 'Insert knowledge base answer')
+      button.focus
+      button.press('Enter')
     end
 
-    within '#ticketArticleReplyForm' do
-      expect(find_editor('Text').input_element).to have_text(linked_translation.content.body)
-      # The file list renders the extension apart from the base name.
-      expect(page).to have_text(%r{hello_world\s*\.txt})
+    # The row actions only show while the row is hovered or focused, which is not what is checked here.
+    it 'offers the insert action only while an article is being written' do
+      row = related_answer_row(linked_translation)
+
+      expect(row.get_by_role('button', name: 'Unlink knowledge base answer')).to have_count(1)
+      expect(row.get_by_role('button', name: 'Insert knowledge base answer')).to have_count(0)
+
+      add_internal_note
+
+      expect(row.get_by_role('button', name: 'Insert knowledge base answer')).to have_count(1)
+    end
+
+    context 'with a full quote reply' do
+      let(:article) do
+        create(:ticket_article, :inbound_email, ticket:, body: '<p>Customer question.</p>', content_type: 'text/html')
+      end
+
+      prepend_before do
+        Setting.set('ui_ticket_zoom_article_email_full_quote', true)
+        article
+      end
+
+      it 'inserts the answer above the quote when no cursor was placed' do
+        main_content.get_by_role('button', name: 'Reply', exact: true).click
+
+        expect(editor('Text').get_by_role('blockquote')).to contain_text('Customer question.')
+
+        insert_from_sidebar(linked_translation)
+
+        expect(editor('Text')).to contain_text(linked_translation.content.body)
+
+        text = editor('Text').inner_text
+        expect(text.index(linked_translation.content.body)).to be < text.index('Customer question.')
+      end
     end
   end
 end

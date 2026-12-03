@@ -1,13 +1,12 @@
 class <%= migration_class_name %> < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
 <%- if migration_action == 'add' -%>
-  def change
 <%# Begin Zammad customization -%>
+  def up
     # return if it's a new setup
     return if !Setting.exists?(name: 'system_init_done')
-<%# End Zammad customization -%>
 <% attributes.each do |attribute| -%>
   <%- if attribute.reference? -%>
-    add_reference :<%= table_name %>, :<%= attribute.name %><%= attribute.inject_options %><%= foreign_key_type %>
+    add_reference :<%= table_name %>, :<%= attribute.name %><%= attribute.inject_options %><%= foreign_key_type || ', type: :integer' %>
   <%- elsif attribute.token? -%>
     add_column :<%= table_name %>, :<%= attribute.name %>, :string<%= attribute.inject_options %>
     add_index :<%= table_name %>, :<%= attribute.index_name %><%= attribute.inject_index_options %>, unique: true
@@ -18,10 +17,11 @@ class <%= migration_class_name %> < ActiveRecord::Migration[<%= ActiveRecord::Mi
     <%- end -%>
   <%- end -%>
 <%- end -%>
+<%# End Zammad customization -%>
   end
 <%- elsif migration_action == 'join' -%>
-  def change
 <%# Begin Zammad customization -%>
+  def up
     # return if it's a new setup
     return if !Setting.exists?(name: 'system_init_done')
 <%# End Zammad customization -%>
@@ -36,8 +36,8 @@ class <%= migration_class_name %> < ActiveRecord::Migration[<%= ActiveRecord::Mi
     end
   end
 <%- else -%>
-  def change
 <%# Begin Zammad customization -%>
+  def up
     # return if it's a new setup
     return if !Setting.exists?(name: 'system_init_done')
 <%# End Zammad customization -%>

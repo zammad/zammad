@@ -18,7 +18,7 @@ class SSLCertificatesController < ApplicationController
 
   def destroy
     SSLCertificate
-      .find(params[:id])
+      .find(params.expect(:id))
       .destroy!
 
     render json: {
@@ -27,7 +27,7 @@ class SSLCertificatesController < ApplicationController
   end
 
   def download
-    cert = SSLCertificate.find params[:id]
+    cert = SSLCertificate.find params.expect(:id)
 
     send_data(
       cert.certificate,

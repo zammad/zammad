@@ -48,13 +48,11 @@ const getTranslationsQuery = () => {
   const scope = effectScope()
 
   scope.run(() => {
-    translationsQuery = new QueryHandler(
-      useTranslationsLazyQuery({} as TranslationsQueryVariables),
-      {
-        // Don't show an error while app is loading as this would cause startup failure.
-        errorShowNotification: useApplicationStore().loaded,
-      },
-    )
+    // The variables arrive per call through `query({ variables })`.
+    translationsQuery = new QueryHandler(useTranslationsLazyQuery(), {
+      // Don't show an error while app is loading as this would cause startup failure.
+      errorShowNotification: useApplicationStore().loaded,
+    })
   })
 
   return translationsQuery
@@ -66,53 +64,63 @@ export const useTranslationsStore = defineStore(
     const cacheKey = ref<string>(CACHE_KEY_EMPTY_NAME)
     const translationData = ref<Record<string, string>>({})
 
-    const load = async (newLocale: string): Promise<void> => {
-      log.debug('translations.load()', newLocale)
+    // Applying is left to the caller, so that the translations of a locale that was replaced
+    //   in the meantime never take effect.
+    const fetch = async (newLocale: string): Promise<() => void> => {
+      log.debug('translations.fetch()', newLocale)
 
       const cachedData = loadCache(newLocale)
 
       // Always start with the cache key we already have for the requested locale so the
       // backend can decide if the cache is still valid and omit the payload if possible.
-      cacheKey.value = cachedData.cacheKey || CACHE_KEY_EMPTY_NAME
+      const requestedCacheKey = cachedData.cacheKey || CACHE_KEY_EMPTY_NAME
 
       const translationsQuery = getTranslationsQuery()
 
       const { data: result } = await translationsQuery.query({
         variables: {
-          cacheKey: cacheKey.value,
+          cacheKey: requestedCacheKey,
           locale: newLocale,
         },
+        context: { batch: { active: false } },
       })
 
-      if (!result?.translations) return
+      if (!result?.translations) return () => {}
 
-      const isCacheValid = result.translations.isCacheStillValid && cachedData.locale === newLocale
+      const { translations } = result
+      const isCacheValid = translations.isCacheStillValid && cachedData.locale === newLocale
 
-      cacheKey.value = isCacheValid
-        ? cachedData.cacheKey || cacheKey.value
-        : result.translations.cacheKey || CACHE_KEY_EMPTY_NAME
+      return () => {
+        cacheKey.value = isCacheValid
+          ? cachedData.cacheKey || requestedCacheKey
+          : translations.cacheKey || CACHE_KEY_EMPTY_NAME
 
-      translationData.value = isCacheValid
-        ? cachedData.translations
-        : result.translations.translations || {}
+        translationData.value = isCacheValid
+          ? cachedData.translations
+          : translations.translations || {}
 
-      if (!isCacheValid) {
-        setCache(newLocale, {
-          cacheKey: cacheKey.value,
-          translations: translationData.value,
-          locale: newLocale,
-        })
+        if (!isCacheValid) {
+          setCache(newLocale, {
+            cacheKey: cacheKey.value,
+            translations: translationData.value,
+            locale: newLocale,
+          })
+        }
+
+        i18n.setTranslationMap(new Map(Object.entries(translationData.value || {})))
+
+        log.debug(
+          'translations.fetch() setting new translation map',
+          newLocale,
+          translationData.value,
+        )
       }
-
-      i18n.setTranslationMap(new Map(Object.entries(translationData.value || {})))
-
-      log.debug('translations.load() setting new translation map', newLocale, translationData.value)
     }
 
     return {
       cacheKey,
       translationData,
-      load,
+      fetch,
     }
   },
   {

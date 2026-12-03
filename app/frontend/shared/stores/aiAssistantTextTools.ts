@@ -42,7 +42,7 @@ export const useAiAssistantTextToolsStore = defineStore('aiTextTools', () => {
   const enabled = computed(() => !!usageKeys.value.length && isTextToolsFeatureActive.value)
 
   const textToolsSubscription = new SubscriptionHandler(
-    useAiTextToolUpdatesSubscription(() => ({ enabled: enabled.value })),
+    useAiTextToolUpdatesSubscription({ enabled }),
   )
 
   textToolsSubscription.onResult(({ data }) => {
@@ -85,9 +85,6 @@ export const useAiAssistantTextToolsStore = defineStore('aiTextTools', () => {
 
   return {
     lookupResult,
-    usageKeys,
-    queryByUsageKey,
-    queryResultByUsageKey,
     activate,
     deactivate,
   }

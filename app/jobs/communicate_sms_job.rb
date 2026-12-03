@@ -71,7 +71,7 @@ class CommunicateSmsJob < ApplicationJob
     local_record.save!
     Rails.logger.error message
 
-    if local_record.preferences['delivery_retry'] >= max_attempts
+    if local_record.preferences['delivery_retry'] > 3
       Ticket::Article.create(
         ticket_id:     local_record.ticket_id,
         content_type:  'text/plain',
