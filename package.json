@@ -45,7 +45,7 @@
   },
   "packageManager": "pnpm@12.25.1",
   "devDependencies": {
-    "@colbymchenry/codegraph": "^1.6.5",
+    "@colbymchenry/codegraph": "^1.6.7",
     "@faker-js/faker": "^10.6.0",
     "@graphql-codegen/add": "^8.0.0",
     "@graphql-codegen/cli": "^8.0.0",

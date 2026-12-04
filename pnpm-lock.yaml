@@ -396,7 +396,7 @@ importers:
         version: 7.4.1
     devDependencies:
       '@colbymchenry/codegraph':
-        specifier: ^1.6.5
+        specifier: ^1.6.7
         version: 1.6.7
       '@faker-js/faker':
         specifier: ^10.6.0
