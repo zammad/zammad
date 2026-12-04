@@ -77,7 +77,7 @@ class User < ApplicationModel
   # #check_email stores the address downcased as well.
   scope :by_login_or_email, ->(value) { value.nil? ? none : by_login(value).or(where(email: value.downcase)) }
   # Only for the lookups that match the login as given, where a value with
-  # upper-case letters never matches: the SSO uid, mail headers, association names.
+  # upper-case letters never matches: the OpenID Connect uid, mail headers, association names.
   scope :by_login_case_sensitive, lambda { |login|
     return none if login.nil?
     # The bind below takes a scalar only; an array keeps the IN condition where(login:) builds.
