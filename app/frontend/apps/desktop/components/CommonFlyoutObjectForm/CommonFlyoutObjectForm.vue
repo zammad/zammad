@@ -2,7 +2,7 @@
 
 <script setup lang="ts">
 import { merge } from 'lodash-es'
-import { computed } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 
 import Form from '#shared/components/Form/Form.vue'
 import type {
@@ -22,7 +22,6 @@ import type { ObjectLike } from '#shared/types/utils.ts'
 import getUuid from '#shared/utils/getUuid.ts'
 
 import CommonFlyout from '#desktop/components/CommonFlyout/CommonFlyout.vue'
-import { closeFlyout } from '#desktop/components/CommonFlyout/useFlyout.ts'
 
 import type { ActionFooterOptions } from '../CommonFlyout/types'
 
@@ -37,6 +36,7 @@ export interface Props {
   object?: ObjectLike
   title?: string
   icon?: string
+  replacement?: boolean
   footerActionOptions?: ActionFooterOptions
 }
 
@@ -61,6 +61,8 @@ const updateMutation = new MutationHandler(props.mutation({}), {
 })
 
 const { form } = useForm()
+
+const flyout = useTemplateRef('flyout')
 
 // Generate a unique form ID to prevent state sharing between multiple flyout instances
 // Formkit relies on it to manage form state internally and not reuse the same form in memory
@@ -97,7 +99,7 @@ const saveObject = async (formData: FormSubmitData) => {
 
   if (result) {
     emit('success', result)
-    await closeFlyout(props.name)
+    await flyout.value?.dismiss()
   } else {
     emit('error')
   }
@@ -106,6 +108,8 @@ const saveObject = async (formData: FormSubmitData) => {
 
 <template>
   <CommonFlyout
+    ref="flyout"
+    :replacement="replacement"
     :name="name"
     :header-title="title"
     :header-icon="icon"

@@ -57,20 +57,21 @@ export const useInlineMode = (
     handler: handleCancel,
   }
 
-  const { subscribeEvent, unsubscribeEvent } = useKeyboardEventBus(
-    KeyboardKey.Escape,
-    handlerConfig,
-  )
+  if (isInlineMode.value) {
+    const { subscribeEvent, unsubscribeEvent } = useKeyboardEventBus(
+      KeyboardKey.Escape,
+      handlerConfig,
+      { shouldSubscribe: () => isEditing.value },
+    )
 
-  const { stop } = watch(isEditing, () => {
-    if (isEditing.value) {
-      subscribeEvent(handlerConfig)
-    } else {
-      unsubscribeEvent(handlerConfig)
-    }
-  })
-
-  if (!isInlineMode.value) stop()
+    watch(isEditing, () => {
+      if (isEditing.value) {
+        subscribeEvent(handlerConfig)
+      } else {
+        unsubscribeEvent(handlerConfig)
+      }
+    })
+  }
 
   onClickOutside(
     wrapperElement,

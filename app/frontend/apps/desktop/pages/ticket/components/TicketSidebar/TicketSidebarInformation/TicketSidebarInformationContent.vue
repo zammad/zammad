@@ -9,6 +9,10 @@ import type { ObjectLike } from '#shared/types/utils.ts'
 import { useFlyout } from '#desktop/components/CommonFlyout/useFlyout.ts'
 import type { MenuItem } from '#desktop/components/CommonPopoverMenu/types.ts'
 import CommonSectionCollapse from '#desktop/components/CommonSectionCollapse/CommonSectionCollapse.vue'
+import {
+  TICKET_CHANGE_CUSTOMER_FLYOUT_NAME,
+  useTicketChangeCustomerFlyout,
+} from '#desktop/pages/ticket/components/TicketDetailView/actions/TicketChangeCustomer/useTicketChangeCustomerFlyout.ts'
 import { useTicketInformation } from '#desktop/pages/ticket/composables/useTicketInformation.ts'
 import { type TicketSidebarContentProps } from '#desktop/pages/ticket/types/sidebar.ts'
 
@@ -35,7 +39,6 @@ const ticketLinksInstance = useTemplateRef('ticket-links')
 const { isTicketAgent, isTicketEditable } = useTicketView(ticket)
 
 const ticketMergeFlyoutName = 'ticket-merge'
-const ticketChangeCustomerFlyoutName = 'ticket-change-customer'
 
 const { openTicketHistoryFlyout } = useTicketHistory()
 
@@ -45,11 +48,7 @@ const { open: openTicketMergeFlyout } = useFlyout({
     import('#desktop/pages/ticket/components/TicketDetailView/actions/TicketMerge/TicketMergeFlyout.vue'),
 })
 
-const { open: openChangeCustomerFlyout } = useFlyout({
-  name: ticketChangeCustomerFlyoutName,
-  component: () =>
-    import('#desktop/pages/ticket/components/TicketDetailView/actions/TicketChangeCustomer/TicketChangeCustomerFlyout.vue'),
-})
+const { openChangeCustomerFlyout } = useTicketChangeCustomerFlyout(ticket)
 
 // :TODO find a way to provide the ticket via prop
 const actions = computed<MenuItem[]>(() => [
@@ -61,14 +60,11 @@ const actions = computed<MenuItem[]>(() => [
     onClick: () => openTicketHistoryFlyout(ticket.value!.id),
   },
   {
-    key: ticketChangeCustomerFlyoutName,
+    key: TICKET_CHANGE_CUSTOMER_FLYOUT_NAME,
     label: __('Change customer'),
     icon: 'user',
     show: () => isTicketAgent.value && isTicketEditable.value,
-    onClick: () =>
-      openChangeCustomerFlyout({
-        ticket,
-      }),
+    onClick: () => openChangeCustomerFlyout(),
   },
   {
     key: ticketMergeFlyoutName,

@@ -2,9 +2,12 @@
 
 import { useTicketView } from '#shared/entities/ticket/composables/useTicketView.ts'
 
-import { useFlyout } from '#desktop/components/CommonFlyout/useFlyout.ts'
 import type { MenuItem } from '#desktop/components/CommonPopoverMenu/types.ts'
 import type { TicketInformation } from '#desktop/entities/ticket/types.ts'
+import {
+  TICKET_CHANGE_CUSTOMER_FLYOUT_NAME,
+  useTicketChangeCustomerFlyout,
+} from '#desktop/pages/ticket/components/TicketDetailView/actions/TicketChangeCustomer/useTicketChangeCustomerFlyout.ts'
 import { useTicketInformation } from '#desktop/pages/ticket/composables/useTicketInformation.ts'
 import {
   type TicketSidebarContext,
@@ -13,16 +16,8 @@ import {
 
 import type { ComputedRef } from 'vue'
 
-const CUSTOMER_FLYOUT_KEY = 'ticket-change-customer'
-
 export const useChangeCustomerMenuItem = (context: TicketSidebarContext): MenuItem => {
-  const { open: openChangeCustomerFlyout } = useFlyout({
-    name: CUSTOMER_FLYOUT_KEY,
-    component: () =>
-      import('#desktop/pages/ticket/components/TicketDetailView/actions/TicketChangeCustomer/TicketChangeCustomerFlyout.vue'),
-  })
-
-  let ticket: TicketInformation['ticket']
+  let ticket: TicketInformation['ticket'] | undefined
   let isTicketAgent: ComputedRef<boolean>
   let isTicketEditable: ComputedRef<boolean>
 
@@ -32,14 +27,13 @@ export const useChangeCustomerMenuItem = (context: TicketSidebarContext): MenuIt
     ;({ isTicketAgent, isTicketEditable } = useTicketView(ticket))
   }
 
+  const { openChangeCustomerFlyout } = useTicketChangeCustomerFlyout(ticket)
+
   return {
-    key: CUSTOMER_FLYOUT_KEY,
+    key: TICKET_CHANGE_CUSTOMER_FLYOUT_NAME,
     label: __('Change customer'),
     icon: 'user',
-    show: () => ticket && isTicketAgent.value && isTicketEditable.value,
-    onClick: () =>
-      openChangeCustomerFlyout({
-        ticket,
-      }),
+    show: () => Boolean(ticket && isTicketAgent.value && isTicketEditable.value),
+    onClick: () => openChangeCustomerFlyout(),
   }
 }

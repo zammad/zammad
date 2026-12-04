@@ -1,6 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import { defineComponent } from 'vue'
+import { defineComponent, ref } from 'vue'
 
 import renderComponent from '#tests/support/components/renderComponent.ts'
 
@@ -60,6 +60,95 @@ describe('useKeyboardEventBus', () => {
     expect(firstEvent.handler).not.toHaveBeenCalled()
     expect(secondEvent.handler).toHaveBeenCalled()
   })
+
+  it('does not subscribe at creation when `shouldSubscribe` declines, and leaves it to the caller', async () => {
+    const firstEvent = { handler: vi.fn(), key: 'test-should-subscribe-1' }
+    const secondEvent = { handler: vi.fn(), key: 'test-should-subscribe-2' }
+
+    let subscribe: () => void = () => {}
+
+    const wrapper = mountComponent(() => {
+      useKeyboardEventBus(KeyboardKey.Escape, firstEvent)
+
+      const { subscribeEvent } = useKeyboardEventBus(KeyboardKey.Escape, secondEvent, {
+        shouldSubscribe: () => false,
+      })
+
+      subscribe = () => subscribeEvent(secondEvent)
+    })
+
+    await wrapper.events.keyboard('{Escape}')
+
+    expect(firstEvent.handler).toHaveBeenCalledTimes(1)
+    expect(secondEvent.handler).not.toHaveBeenCalled()
+
+    subscribe()
+
+    await wrapper.events.keyboard('{Escape}')
+
+    expect(firstEvent.handler).toHaveBeenCalledTimes(1)
+    expect(secondEvent.handler).toHaveBeenCalledTimes(1)
+
+    wrapper.unmount()
+  })
+
+  it('unmounts a declined handler of a key nobody else has subscribed to', () => {
+    const wrapper = mountComponent(() => {
+      useKeyboardEventBus(
+        [KeyboardKey.Shift, 'F9'],
+        { handler: vi.fn(), key: 'test-declined-only' },
+        { shouldSubscribe: () => false },
+      )
+    })
+
+    expect(() => wrapper.unmount()).not.toThrow()
+  })
+
+  it.each([
+    { allowed: false, handledBy: 'the earlier handler' },
+    { allowed: true, handledBy: 'the kept-alive handler' },
+  ])(
+    'asks `shouldSubscribe` again when reactivated from a keep-alive cache ($handledBy)',
+    async ({ allowed }) => {
+      const earlierEvent = { handler: vi.fn(), key: 'test-reactivate-earlier' }
+      const keptAliveEvent = { handler: vi.fn(), key: 'test-reactivate-kept-alive' }
+      const isAllowed = ref(true)
+
+      const ChildComponent = {
+        setup() {
+          useKeyboardEventBus(KeyboardKey.Escape, keptAliveEvent, {
+            shouldSubscribe: () => isAllowed.value,
+          })
+
+          return () => 'Child Component'
+        },
+      }
+
+      const wrapper = renderComponent(
+        {
+          components: { ChildComponent },
+          props: { visible: { type: Boolean, required: true } },
+          setup() {
+            useKeyboardEventBus(KeyboardKey.Escape, earlierEvent)
+          },
+          template: '<KeepAlive><ChildComponent v-if="visible" /></KeepAlive>',
+        },
+        { props: { visible: true } },
+      )
+
+      await wrapper.rerender({ visible: false })
+
+      isAllowed.value = allowed
+
+      await wrapper.rerender({ visible: true })
+      await wrapper.events.keyboard('{Escape}')
+
+      expect(keptAliveEvent.handler).toHaveBeenCalledTimes(allowed ? 1 : 0)
+      expect(earlierEvent.handler).toHaveBeenCalledTimes(allowed ? 0 : 1)
+
+      wrapper.unmount()
+    },
+  )
 
   it('prevents handler execution if beforeHandlerRuns returns true', async () => {
     const event = {

@@ -51,6 +51,7 @@ export const openUserCreateFlyout = async (options?: {
   title?: string
   organization?: Organization
   phone?: string
+  replacement?: boolean
   onSuccess?: (data: unknown) => void
 }) => {
   const formChangeFields = buildUserCreateFormChangeFields()
@@ -71,12 +72,13 @@ export const openUserCreateFlyout = async (options?: {
     footerActionOptions: {
       actionLabel: __('Create'),
     },
+    replacement: options?.replacement,
     onSuccess: options?.onSuccess,
   })
 }
 
 export const useUserCreate = () => {
-  useFlyoutObjectForm(USER_CREATE_FLYOUT_NAME, EnumObjectManagerObjects.User)
+  const { isOpened } = useFlyoutObjectForm(USER_CREATE_FLYOUT_NAME, EnumObjectManagerObjects.User)
 
-  return { openUserCreateFlyout }
+  return { openUserCreateFlyout, isUserCreateFlyoutOpened: isOpened }
 }

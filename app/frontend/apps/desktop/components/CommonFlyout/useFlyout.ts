@@ -51,10 +51,17 @@ export const openFlyout = async (
   return openOverlayContainer(OVERLAY_CONTAINER_TYPE, currentName, props)
 }
 
-export const closeFlyout = async (name: string, global: boolean = false) => {
+// Without a `routeIdentifier`, the flyout of the page shown right now is closed.
+export const closeFlyout = async (
+  name: string,
+  global: boolean = false,
+  routeIdentifier?: string,
+) => {
   let currentName = name
 
-  if (!global) {
+  if (!global && routeIdentifier) {
+    currentName = `${name}_${routeIdentifier}`
+  } else if (!global) {
     getCurrentApp().runWithContext(() => {
       const route = useRoute()
 

@@ -25,6 +25,9 @@ const scope = effectScope()
 export const useKeyboardEventBus = (
   keyName: KeyboardKey | string[],
   config: OrderKeyHandlerConfig,
+  // The bus runs the last subscribed handler only, so a handler that applies only at times must
+  //   not be subscribed outside them, also not when its component is reactivated.
+  { shouldSubscribe = () => true }: { shouldSubscribe?: () => boolean } = {},
 ) => {
   const keyboardKey = isArray(keyName) ? keyName.join(',') : keyName
 
@@ -46,7 +49,7 @@ export const useKeyboardEventBus = (
     activeKeyboardKeys.value.add(keyboardKey)
   }
 
-  if (config) subscribeEvent(config)
+  if (config && shouldSubscribe()) subscribeEvent(config)
 
   if (!isScopeActive) {
     isScopeActive = true
@@ -89,6 +92,8 @@ export const useKeyboardEventBus = (
   }
 
   const unsubscribeEvent = (handlerConfig: OrderKeyHandlerConfig) => {
+    if (!subscribedHandlers.value[keyboardKey]) return
+
     subscribedHandlers.value[keyboardKey] = subscribedHandlers.value[keyboardKey].filter(
       (config) => config.key !== handlerConfig.key,
     )
@@ -102,7 +107,7 @@ export const useKeyboardEventBus = (
 
   onDeactivated(() => unsubscribeEvent(config))
 
-  useReactivate(() => !hasHandlerConfig(config) && subscribeEvent(config))
+  useReactivate(() => shouldSubscribe() && !hasHandlerConfig(config) && subscribeEvent(config))
 
   onBeforeUnmount(() => {
     unsubscribeEvent(config)

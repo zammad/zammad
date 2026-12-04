@@ -16,6 +16,7 @@ import {
   computed,
   nextTick,
   useTemplateRef,
+  onBeforeUnmount,
   onMounted,
   type Ref,
   ref,
@@ -65,6 +66,10 @@ export interface Props {
   size?: FlyoutSizes
   headerIcon?: string
   resizable?: boolean
+  /** Keep the form mounted while a child flyout takes its place. */
+  suspended?: boolean
+  /** This flyout temporarily replaces another one. */
+  replacement?: boolean
   showBackdrop?: boolean
   noCloseOnBackdropClick?: boolean
   noCloseOnEscape?: boolean
@@ -106,9 +111,45 @@ const routeIdentifier = getRouteIdentifier(useRoute())
 
 const router = useRouter()
 
-const isActive = computed(() =>
-  props.fullscreen ? true : routeIdentifier === getRouteIdentifier(router.currentRoute.value),
+const onCurrentPage = computed(
+  () => props.fullscreen || routeIdentifier === getRouteIdentifier(router.currentRoute.value),
 )
+const isActive = computed(() => onCurrentPage.value && !props.suspended)
+const { transitions } = useTransitionConfig()
+
+const overlayInstance = useTemplateRef('flyout-container')
+const afterLeave = shallowRef<() => void>()
+const hasReplaced = ref(false)
+
+const finishLeave = () => afterLeave.value?.()
+watch(onCurrentPage, finishLeave)
+onBeforeUnmount(finishLeave)
+
+const leaveBefore = async (change: () => Promise<void> | undefined) => {
+  if (afterLeave.value) return
+  if (isActive.value && transitions.value.slide) {
+    await new Promise<void>((resolve) => {
+      afterLeave.value = resolve
+    })
+  }
+  try {
+    await change()
+  } finally {
+    afterLeave.value = undefined
+  }
+}
+
+const replaceWith = (open: () => Promise<void>) => {
+  hasReplaced.value = true
+  return leaveBefore(() => (isActive.value && overlayInstance.value ? open() : undefined))
+}
+
+const dismiss = () => {
+  const closeOnOwnPage = () => closeFlyout(props.name, props.global, routeIdentifier)
+  return props.replacement ? leaveBefore(closeOnOwnPage) : closeOnOwnPage()
+}
+
+defineExpose({ replaceWith, dismiss })
 
 whenever(isActive, () => {
   emit('activated')
@@ -131,6 +172,11 @@ const {
 const { waitForVariantConfirmation } = useConfirmation()
 
 const close = async (isCancel?: boolean) => {
+  if (afterLeave.value) return
+
+  // FormKit can still be committing the last keystroke when Cancel or Escape is pressed.
+  await props.form?.formNode?.settled
+
   if (props.form && isFormDirty.value) {
     let dialogName = `flyout-unsaved-${props.name}`
 
@@ -145,7 +191,7 @@ const close = async (isCancel?: boolean) => {
 
   emit('close', isCancel)
 
-  await closeFlyout(props.name, props.global)
+  await dismiss()
 }
 
 // TODO: maybe we could add a better handling in combination with a form....
@@ -154,14 +200,12 @@ const action = async () => {
 
   if (props.noCloseOnAction) return
 
-  await closeFlyout(props.name, props.global)
+  await dismiss()
 }
 
 const flyoutId = `flyout-${props.name}`
 
 const flyoutSize = { medium: 500, large: 800 }
-
-const overlayInstance = useTemplateRef('flyout-container')
 
 // :TODO: seems to not be typed correctly inside the library
 const flyoutContainerElement = useCurrentElement(
@@ -256,11 +300,14 @@ const escapeConfig: OrderKeyHandlerConfig = {
     if (props.escapeConfig?.handler) props.escapeConfig.handler()
     escapeHandler()
   },
-  key: flyoutId,
+  // The same flyout can be open on several pages; each of them needs its own handler.
+  key: `${flyoutId}_${routeIdentifier}`,
   beforeHandlerRuns: props.escapeConfig?.beforeHandlerRuns,
 }
 
-const { subscribeEvent, unsubscribeEvent } = useKeyboardEventBus(KeyboardKey.Escape, escapeConfig)
+const { subscribeEvent, unsubscribeEvent } = useKeyboardEventBus(KeyboardKey.Escape, escapeConfig, {
+  shouldSubscribe: () => isActive.value,
+})
 
 watch(isActive, (isActive) =>
   isActive ? subscribeEvent(escapeConfig) : unsubscribeEvent(escapeConfig),
@@ -291,7 +338,7 @@ watch(
 
 // Focus
 onMounted(() => {
-  if (props.noAutofocus) return
+  if (props.noAutofocus || !isActive.value) return
 
   const firstFocusableNode =
     getFirstFocusableElement(contentElement.value) ||
@@ -303,25 +350,35 @@ onMounted(() => {
     firstFocusableNode?.scrollIntoView({ block: 'nearest' })
   })
 })
-
-const { transitions } = useTransitionConfig()
 </script>
 
 <template>
-  <Transition :name="transitions.slide" :appear="isActive">
+  <Transition
+    :name="transitions.slide"
+    :css="!!transitions.slide"
+    :appear="isActive"
+    @after-leave="finishLeave"
+  >
     <!--  `display:none` to prevent showing up inactive flyout for cached instance -->
     <!-- Below `lg` (1024px) the flyout switches to a dialog-like fullscreen layout, which also keeps the large size of 800px from ever being out of the viewport on initial render. -->
     <CommonOverlayContainer
+      v-show="!suspended && !afterLeave"
       :id="flyoutId"
       ref="flyout-container"
       tag="aside"
+      :inert="!!afterLeave || suspended"
       tabindex="-1"
       class="fixed z-40 flex max-h-dvh min-w-min flex-col border-neutral-100 bg-neutral-50 dark:border-gray-900 dark:bg-gray-500 print:static print:h-auto print:max-h-none print:border-none"
       :style="{ '--flyout-container-width': `${displayedFlyoutWidth}px` }"
       :no-close-on-backdrop-click="noCloseOnBackdropClick"
       :show-backdrop="showBackdrop && isActive"
       :class="[
-        { 'transition-all': !isResizing, hidden: !isActive },
+        {
+          'transition-all': !isResizing,
+          hidden: !onCurrentPage,
+          '[&.slide-enter-active]:duration-75 [&.slide-leave-active]:duration-75':
+            replacement || hasReplaced,
+        },
         isSmallScreen
           ? 'inset-6 w-auto overflow-hidden rounded-xl border print:inset-0'
           : 'inset-y-0 inset-e-0 w-full overflow-x-clip rounded-s-xl border-y border-s lg:w-(--flyout-container-width) print:w-full',

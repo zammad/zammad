@@ -3,6 +3,7 @@
 import '#tests/graphql/builders/mocks.ts'
 
 import { renderComponent } from '#tests/support/components/index.ts'
+import { mockPermissions } from '#tests/support/mock-permissions.ts'
 
 import {
   mockAutocompleteSearchGenericQuery,
@@ -16,8 +17,39 @@ import { testOptions } from '#desktop/components/Form/fields/FieldCustomer/__tes
 
 import TicketChangeCustomerFlyout from '../TicketChangeCustomerFlyout.vue'
 
+const renderChangeCustomerFlyout = () =>
+  renderComponent(TicketChangeCustomerFlyout, {
+    props: { ticket: createDummyTicket() },
+    flyout: true,
+    store: true,
+    form: true,
+    router: true,
+  })
+
 describe('TicketChangeCustomerFlyout', () => {
+  it.each(['ticket.agent', 'admin.user'])(
+    'offers to create a new customer with the %s permission',
+    async (permission) => {
+      mockPermissions([permission])
+
+      const wrapper = renderChangeCustomerFlyout()
+
+      expect(await wrapper.findByRole('link', { name: 'Create new customer' })).toBeInTheDocument()
+    },
+  )
+
+  it('does not offer to create a new customer without a permission to create users', async () => {
+    mockPermissions([])
+
+    const wrapper = renderChangeCustomerFlyout()
+
+    expect(await wrapper.findByLabelText('Customer')).toBeInTheDocument()
+    expect(wrapper.queryByRole('link', { name: 'Create new customer' })).not.toBeInTheDocument()
+  })
+
   it('updates customer information.', async () => {
+    mockPermissions([])
+
     const wrapper = renderComponent(TicketChangeCustomerFlyout, {
       props: {
         ticket: createDummyTicket(),
