@@ -3,7 +3,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
-import { EDITOR_IMAGE, editorElements, mountImage } from './browser-utils.ts'
+import { EDITOR_IMAGE, editorElements, mountImage, selectImage } from './browser-utils.ts'
 
 const imageInParagraph = (index: number) =>
   editorElements('p')[index]?.querySelector<HTMLImageElement>(EDITOR_IMAGE) ?? null
@@ -94,6 +94,19 @@ describe('moving image within editor', () => {
 
     expect(editorElements(EDITOR_IMAGE)).toHaveLength(1)
     expect(editorElements('p')).toHaveLength(2)
+    expect(imageInParagraph(0)).toBeNull()
+    expect(imageInParagraph(1)!.src).toBe(src)
+  })
+
+  it('moves the image while it is framed for resizing', async () => {
+    const { image } = await mountImage({ width: 200, following: '<p>Target paragraph</p>' })
+    const { src } = image
+
+    const frame = await selectImage()
+
+    await dragImageToSecondParagraph(frame.querySelector('img')!)
+
+    expect(editorElements(EDITOR_IMAGE)).toHaveLength(1)
     expect(imageInParagraph(0)).toBeNull()
     expect(imageInParagraph(1)!.src).toBe(src)
   })

@@ -377,8 +377,8 @@ importers:
         specifier: ^2.8.9
         version: 2.8.9(vue@3.5.46(typescript@6.0.3))
       vue-drag-resize-kit:
-        specifier: 1.3.1
-        version: 1.3.1(vue@3.5.46(typescript@6.0.3))
+        specifier: 1.4.0
+        version: 1.4.0(vue@3.5.46(typescript@6.0.3))
       vue-easy-lightbox:
         specifier: 1.19.0
         version: 1.19.0(vue@3.5.46(typescript@6.0.3))
@@ -6417,8 +6417,8 @@ packages:
   vue-component-type-helpers@3.3.14:
     resolution: {integrity: sha512-Pq3+OnbCiPCHk0R7KSZrx+j/XXaUn2kSQ1epxq60w8CPbByLjC1EJgV51n4WY851sTXUVzsNMuitywdkdVyKjA==}
 
-  vue-drag-resize-kit@1.3.1:
-    resolution: {integrity: sha512-0KfzDo1Frqy7ppGillxmVicj+1YrZ+JIQ9SKRDzAwTrwk/DVOjLJC3KZyuK6rW+dqrvOLU2hWNCWFcyJ5RuHJA==}
+  vue-drag-resize-kit@1.4.0:
+    resolution: {integrity: sha512-x6+8rhVtZN3Ne5R5uZqn4nNe8FKdCFZUGbk6loAeahCG1A5/tyZfn/W+A6sB+b470DPe8GLx35Ee8+CItIgFCA==}
     engines: {node: '>=20'}
     peerDependencies:
       vue: ^3.5.0
@@ -12844,7 +12844,7 @@ snapshots:
 
   vue-component-type-helpers@3.3.14: {}
 
-  vue-drag-resize-kit@1.3.1(vue@3.5.46(typescript@6.0.3)):
+  vue-drag-resize-kit@1.4.0(vue@3.5.46(typescript@6.0.3)):
     dependencies:
       vue: 3.5.46(typescript@6.0.3)
 

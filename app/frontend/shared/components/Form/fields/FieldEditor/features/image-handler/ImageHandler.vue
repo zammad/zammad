@@ -80,6 +80,20 @@ const releaseDrag = () => {
 }
 
 const frame = useTemplateRef<InstanceType<typeof DraggableResizable>>('frame')
+const frameImage = useTemplateRef('frame-image')
+
+// A prevented `mousedown` starts no native drag, and ProseMirror skips it, so tiptap would not start
+//   the drag of its handle either.
+const preventMouseDown = (event: MouseEvent) => {
+  if (isDraggable.value && event.target === frameImage.value) return
+
+  event.preventDefault()
+}
+
+// A click that starts no drag reaches ProseMirror too, which focuses the editor on `mouseup`.
+const refocusAfterImageClick = (event: MouseEvent) => {
+  if (event.target === frameImage.value) frame.value?.$el.focus()
+}
 
 // The frame takes the focus from the editor, else ProseMirror would handle the arrow keys.
 const startResizing = async () => {
@@ -144,7 +158,6 @@ const deactivateOnEnter = (event: KeyboardEvent) => {
 
 const toolbar = getEditorComponents().imageToolbar
 
-const frameImage = useTemplateRef('frame-image')
 const toolbarContent = useTemplateRef<ComponentPublicInstance>('toolbar-content')
 
 const altFormId = `image-alt-form-${getUuid()}`
@@ -359,11 +372,13 @@ const toolbarActions = computed<ImageToolbarAction[]>(() => [
       v-bind="frameAccessibility"
       :toolbar-label="$t('Image actions')"
       :ignore-outside="isInFloatingPopover"
-      @mousedown.prevent
+      @mousedown="preventMouseDown"
+      @click="refocusAfterImageClick"
       @keydown.stop="editBesideImage"
       @keydown.enter="deactivateOnEnter"
       @resize-start="resizeStarted = true"
       @resize-end="stopResizing"
+      @dragend="releaseDrag"
     >
       <!-- Below the image only, where the library places it by default: placed `auto`, it flips above
         an image as far down as the sticky editor toolbar, counting the room behind it as free. -->
@@ -379,6 +394,7 @@ const toolbarActions = computed<ImageToolbarAction[]>(() => [
         :alt="$t('Resize frame')"
         :src="src"
         :draggable="isDraggable"
+        :data-drag-handle="isDraggable ? '' : undefined"
         @load="measureOriginalSize"
       />
     </DraggableResizable>

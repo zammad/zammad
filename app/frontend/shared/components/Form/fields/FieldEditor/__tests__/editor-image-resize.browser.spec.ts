@@ -316,6 +316,22 @@ describe('resizing image within editor', () => {
     await expect.poll(() => savedWidth(node.value)).toBe(180)
   })
 
+  // ProseMirror takes a click within 500 ms of the previous one for a double click, which keeps the focus.
+  it('keeps resizing with the keyboard after a later click on the framed image', async () => {
+    await mountImage({ width: 200 })
+
+    const frame = await selectImage()
+
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    await page.elementLocator(frame.querySelector('img')!).click()
+
+    expect(document.activeElement).toBe(frame)
+
+    await userEvent.keyboard('{Shift>}{ArrowLeft}{ArrowLeft}{/Shift}')
+
+    await expect.poll(() => frame.getBoundingClientRect().width).toBeCloseTo(180, 0)
+  })
+
   it('preserves resized width/height when an article/draft body is reloaded from saved HTML', async () => {
     await routeAttachment()
 
