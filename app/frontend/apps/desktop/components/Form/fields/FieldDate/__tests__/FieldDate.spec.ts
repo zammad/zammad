@@ -816,6 +816,99 @@ describe('Fields - FieldDate', () => {
       expect(selection(input)).toEqual([5, 7])
     })
 
+    it('steps the day within the days of the month entered', async () => {
+      const view = await renderDateField({ value: '2027-02-28' })
+
+      const input = view.getByLabelText('Date')
+
+      await view.events.pointer({ target: input, offset: 9, keys: '[MouseLeft]' })
+
+      expect(input).toHaveAttribute('aria-valuemax', '28')
+
+      await view.events.keyboard('{ArrowUp}')
+
+      expect(input).toHaveDisplayValue('2027-02-01')
+      expect(emittedValues(view).at(-1)).toBe('2027-02-01')
+
+      await view.events.keyboard('{ArrowDown}')
+
+      expect(input).toHaveDisplayValue('2027-02-28')
+      expect(emittedValues(view).at(-1)).toBe('2027-02-28')
+
+      await view.events.keyboard('{Home}{ArrowUp}{End}{ArrowUp}')
+
+      expect(input).toHaveDisplayValue('2028-02-29')
+      expect(emittedValues(view).at(-1)).toBe('2028-02-29')
+      expect(input).toHaveAttribute('aria-valuemax', '29')
+
+      await view.events.keyboard('{ArrowLeft}{ArrowUp}{ArrowUp}{ArrowRight}')
+
+      expect(input).toHaveDisplayValue('2028-04-29')
+      expect(input).toHaveAttribute('aria-valuemax', '30')
+
+      await view.events.keyboard('{ArrowUp}')
+
+      expect(input).toHaveDisplayValue('2028-04-30')
+
+      await view.events.keyboard('{ArrowUp}')
+
+      expect(input).toHaveDisplayValue('2028-04-01')
+      expect(emittedValues(view).at(-1)).toBe('2028-04-01')
+    })
+
+    it('steps the day up to the most days the month can have until it is entered fully', async () => {
+      const view = await renderDateField()
+
+      const input = view.getByLabelText('Date')
+
+      await view.events.tab()
+      await view.events.keyboard('{ArrowRight}02{ArrowDown}')
+
+      expect(input).toHaveDisplayValue('YYYY-02-29')
+
+      await view.events.keyboard('{Backspace}{ArrowLeft}{Backspace}{ArrowRight}{ArrowDown}')
+
+      expect(input).toHaveDisplayValue('YYYY-MM-31')
+    })
+
+    it('steps a typed day the month does not have back into the month', async () => {
+      const view = await renderDateField({ value: '2027-02-12' })
+
+      const input = view.getByLabelText('Date')
+
+      await view.events.pointer({ target: input, offset: 9, keys: '[MouseLeft]' })
+      await view.events.keyboard('30')
+
+      expect(input).toHaveDisplayValue('2027-02-30')
+
+      await view.events.keyboard('{ArrowUp}')
+
+      expect(input).toHaveDisplayValue('2027-02-01')
+      expect(emittedValues(view).at(-1)).toBe('2027-02-01')
+
+      await view.events.keyboard('30{ArrowDown}')
+
+      expect(input).toHaveDisplayValue('2027-02-28')
+      expect(emittedValues(view).at(-1)).toBe('2027-02-28')
+    })
+
+    it('steps a pasted month out of range like before', async () => {
+      const view = await renderDateField()
+
+      const input = view.getByLabelText('Date')
+
+      await view.events.click(input)
+      await view.events.paste('2027-99-12')
+
+      expect(input).toHaveDisplayValue('2027-99-12')
+
+      await view.events.pointer({ target: input, offset: 6, keys: '[MouseLeft]' })
+      await view.events.keyboard('{ArrowDown}')
+
+      expect(input).toHaveDisplayValue('2027-01-12')
+      expect(emittedValues(view).at(-1)).toBe('2027-01-12')
+    })
+
     it('steps an empty year from the current one', async () => {
       const view = await renderDateField()
 
