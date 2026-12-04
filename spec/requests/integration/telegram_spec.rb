@@ -38,6 +38,15 @@ RSpec.describe 'Telegram Webhook Integration', type: :request do
         expect { TelegramHelper.check_token(token) }.to raise_error(Exceptions::UnprocessableContent, 'Could not verify the bot with Telegram.')
       end
 
+      it 'logs why Telegram refused the request' do
+        allow(Rails.logger).to receive(:error)
+        stub_request(:post, "https://api.telegram.org/bot#{token}/getMe")
+          .to_return_json(status: 429, body: { ok: false, error_code: 429, description: 'Too Many Requests: retry after 5' })
+
+        expect { TelegramHelper.check_token(token) }.to raise_error(Exceptions::UnprocessableContent)
+        expect(Rails.logger).to have_received(:error).with('Telegram getMe failed with HTTP 429: Too Many Requests: retry after 5')
+      end
+
       it 'accepts a valid bot identity without capability flags' do
 
         stub_telegram_get_me(token, id: bot_id, username: 'ChrispressoBot', first_name: 'Chrispresso Customer Service')

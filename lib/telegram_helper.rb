@@ -26,8 +26,10 @@ check token and return bot attributes of token
   rescue Telegram::Bot::Exceptions::ResponseError => e
     raise Exceptions::UnprocessableContent, __('Invalid API token.') if [401, 404].include?(e.response.status)
 
+    Rails.logger.error ["Telegram getMe failed with HTTP #{e.response.status}", e.data['description']].compact.join(': ')
     raise Exceptions::UnprocessableContent, __('Could not verify the bot with Telegram.')
-  rescue Faraday::Error
+  rescue Faraday::Error => e
+    Rails.logger.error "Telegram getMe failed: #{e.class}"
     raise Exceptions::UnprocessableContent, __('Could not verify the bot with Telegram.')
   rescue JSON::ParserError, Dry::Struct::Error
     raise Exceptions::UnprocessableContent, __('Invalid bot information from Telegram.')

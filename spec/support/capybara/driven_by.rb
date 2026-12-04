@@ -130,8 +130,13 @@ RSpec.configure do |config|
     use_vcr = example.metadata.fetch(:use_vcr, false)
 
     WebMock.disable! if !use_vcr
-    # rspec-retry
-    example.run_with_retry retry: 3, exceptions_to_retry: retry_exceptions
+    # rspec-retry merges these options into the metadata, so an example's own retry setting
+    #   (e.g. for an external service) would otherwise be overwritten.
+    if example.metadata.key?(:retry)
+      example.run_with_retry
+    else
+      example.run_with_retry retry: 3, exceptions_to_retry: retry_exceptions
+    end
     WebMock.enable! if !use_vcr
   end
 end
