@@ -8,6 +8,8 @@ on:
   push:
     branches:
       - stable
+      # Older release lines only, not other branches named stable-* on the mirror.
+      - 'stable-[0-9]+.[0-9]+'
     tags:
       - '*'
   schedule:
@@ -149,6 +151,17 @@ jobs:
       - name: Get Zammad major version from the most recent tag
         run: echo ZAMMAD_VERSION_MAJOR="$(git describe --tags | cut -f1 -d.)" >> $GITHUB_ENV
 
+      - name: Check whether an older release line should get its version tags
+        # Only after its final release, so pre-release builds can't take X.Y, and only once stable
+        #   has moved on to a newer X.Y, so stable's own build of the same line keeps them.
+        if: startsWith(github.ref, 'refs/heads/stable-')
+        run: |
+          nearest_tag="$(git describe --tags --abbrev=0)"
+          stable_major_minor="$(git describe --tags origin/stable | cut -f1-2 -d.)"
+          if [[ "$nearest_tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && [[ "$ZAMMAD_VERSION_MAJOR_MINOR" != "$stable_major_minor" ]]; then
+            echo ZAMMAD_RELEASE_LINE_TAGS=true >> "$GITHUB_ENV"
+          fi
+
       - name: Get tags for final multiarch reference
         id: meta
         uses: docker/metadata-action@v6
@@ -159,11 +172,11 @@ jobs:
           flavor: |
             latest=false
           tags: |
-            type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'stable') }}
-            type=raw,value=${{ env.ZAMMAD_VERSION }},enable=${{ github.ref == format('refs/heads/{0}', 'stable') }}
-            type=raw,value=${{ env.ZAMMAD_VERSION_MAJOR_MINOR }},enable=${{ github.ref == format('refs/heads/{0}', 'stable') }}
-            type=raw,value=${{ env.ZAMMAD_VERSION_MAJOR }},enable=${{ github.ref == format('refs/heads/{0}', 'stable') }}
-            type=ref,event=branch
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/stable' }}
+            type=raw,value=${{ env.ZAMMAD_VERSION }},enable=${{ github.ref == 'refs/heads/stable' || env.ZAMMAD_RELEASE_LINE_TAGS == 'true' }}
+            type=raw,value=${{ env.ZAMMAD_VERSION_MAJOR_MINOR }},enable=${{ github.ref == 'refs/heads/stable' || env.ZAMMAD_RELEASE_LINE_TAGS == 'true' }}
+            type=raw,value=${{ env.ZAMMAD_VERSION_MAJOR }},enable=${{ github.ref == 'refs/heads/stable' }}
+            type=ref,event=branch,enable=${{ !startsWith(github.ref, 'refs/heads/stable-') }}
             type=ref,event=tag
             type=sha
         env:
