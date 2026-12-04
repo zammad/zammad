@@ -702,6 +702,21 @@ RSpec.describe Escalation do
       end
     end
 
+    context 'when the agent response was deleted and the customer follows up' do
+      before do
+        ticket
+        travel 20.minutes
+        create(:ticket_article, :outbound_email, ticket: ticket).destroy!
+        travel 10.minutes
+      end
+
+      it 'keeps the stored statistics' do
+        create(:ticket_article, :inbound_email, ticket: ticket)
+
+        expect(ticket.reload).to have_attributes(update_in_min: 20, update_diff_in_min: 40)
+      end
+    end
+
     it 'does not touch statistics when sla time is nil' do
       sla_247.update! update_time: nil
       ticket_with_history.last_contact_customer_at = 60.minutes.ago

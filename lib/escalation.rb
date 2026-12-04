@@ -254,7 +254,10 @@ class Escalation
   # Since this changes `update_in_min` calculation to retain longest timespan.
   # But it does not keep track of previous update times.
   def statistics_update_applicable?(minutes)
-    ticket.update_in_min.blank? || minutes > ticket.update_in_min # keep longest timespan
+    return true if ticket.update_in_min.blank?
+    return false if minutes.nil? # no agent communication article left, keep the stored value
+
+    minutes > ticket.update_in_min # keep longest timespan
   end
 
   def statistics_update_responses
