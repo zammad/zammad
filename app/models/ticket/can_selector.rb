@@ -51,8 +51,13 @@ get count of tickets and tickets which match on selector
     # Ticket.raw_selectors({}, { order_by: 'tickets.state_id ASC' })
     # Ticket.raw_selectors({}, { order_by: [{ column: 'state', direction: 'ASC'}] })
     # Ticket.raw_selectors({}, { order_by: [{ column: 'state', direction: 'ASC'}], locale: 'de-de' })
+    #
+    # The relation counts its tickets without the grouping when no join of the selector repeats a ticket
+    #   (SingleRowPerTicket): a join added to it later must not repeat tickets either.
     def raw_selectors(selectors, options)
-      query, bind_params, tables = selector2sql(selectors, options)
+      sql = Selector::Sql.new(selector: selectors, options: options, target_class: self)
+
+      query, bind_params, tables = sql.get
       return if !query
 
       current_user = options[:current_user]
@@ -72,6 +77,8 @@ get count of tickets and tickets which match on selector
         .joins(tables)
         .select('tickets.*')
         .reorder(nil)
+
+      relation = relation.extending(SingleRowPerTicket) if !sql.repeats_rows?
 
       apply_order_onto_relation(relation, order_clause)
     end

@@ -96,11 +96,12 @@ returns
                 user_scopes[:overview]
               end
 
-      count = scope
-        .distinct
+      matching = scope
         .where(db_query_params.query_condition, *db_query_params.bind_condition)
         .joins(db_query_params.tables)
-        .count
+
+      # Without a join that repeats a ticket, counting the rows counts the tickets.
+      count = db_query_params.repeats_rows ? matching.distinct.count : matching.count
 
       {
         overview: {
@@ -156,10 +157,13 @@ returns
     overview.condition.to_s.include?('ticket.mention_user_ids') ? 'read' : 'overview'
   end
 
-  DB_QUERY_PARAMS = Struct.new(:query_condition, :bind_condition, :tables, :order_by, :direction)
+  DB_QUERY_PARAMS = Struct.new(:query_condition, :bind_condition, :tables, :order_by, :direction, :repeats_rows)
 
   def self._db_query_params(overview, user, order_by: nil, order_direction: nil)
-    result = DB_QUERY_PARAMS.new(*Ticket.selector2sql(overview.condition, current_user: user), order_by || overview.order[:by], order_direction || overview.order[:direction])
+    sql    = Selector::Sql.new(selector: overview.condition, options: { current_user: user }, target_class: Ticket)
+    result = DB_QUERY_PARAMS.new(*sql.get, order_by || overview.order[:by], order_direction || overview.order[:direction])
+
+    result.repeats_rows = sql.repeats_rows?
 
     # validate direction
     raise "Invalid order direction '#{result.direction}'" if result.direction && result.direction !~ %r{^(ASC|DESC)$}i

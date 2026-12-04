@@ -77,6 +77,51 @@ RSpec.describe Ticket::Overviews do
       expect(result[0][:tickets].count).to eq(2)
     end
 
+    context 'when counting the tickets of an overview' do
+      let(:agent)    { create(:agent, groups: Group.all) }
+      let(:customer) { create(:customer, vip: true) }
+      let(:queries)  { [] }
+
+      let(:result) do
+        callback = ->(*, payload) { queries << payload[:sql] }
+
+        ActiveSupport::Notifications.subscribed(callback, 'sql.active_record') do
+          described_class.index(agent, [overview.link], with_tickets: false).sole
+        end
+      end
+
+      let(:count_sql) do
+        result
+
+        # The count of the overview, which is limited to the groups of the agent.
+        queries.grep(%r{\ASELECT COUNT\(.+ FROM "tickets" .+tickets\.group_id IN}).sole
+      end
+
+      before do
+        create_list(:ticket, 2, customer:, group: Group.first).each do |ticket|
+          create_list(:ticket_article, 2, ticket:, from: 'sender@count.example')
+        end
+      end
+
+      context 'with a condition that joins a single row per ticket' do
+        let(:overview) { create(:overview, condition: { 'customer.vip' => { operator: 'is', value: true } }) }
+
+        it 'counts the rows, which are the tickets', :aggregate_failures do
+          expect(result[:count]).to eq(2)
+          expect(count_sql).not_to include('DISTINCT')
+        end
+      end
+
+      context 'with a condition that joins several rows per ticket' do
+        let(:overview) { create(:overview, condition: { 'article.from' => { operator: 'contains', value: 'count.example' } }) }
+
+        it 'counts every ticket once', :aggregate_failures do
+          expect(result[:count]).to eq(2)
+          expect(count_sql).to include('DISTINCT')
+        end
+      end
+    end
+
     # https://github.com/zammad/zammad/issues/3853
     context 'with specific group permissions' do
       let(:group_read)      { create(:group) }

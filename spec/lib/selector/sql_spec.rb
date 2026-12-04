@@ -342,6 +342,51 @@ RSpec.describe Selector::Sql do
     end
   end
 
+  describe '#repeats_rows?' do
+    let(:agent) { create(:agent) }
+
+    def repeats_rows?(condition)
+      instance = described_class.new(selector: condition, options: { current_user: agent }, target_class: Ticket)
+      instance.get
+
+      instance.repeats_rows?
+    end
+
+    it 'is false without a join' do
+      expect(repeats_rows?({ 'ticket.state_id' => { operator: 'is', value: Ticket::State.pluck(:id) } })).to be(false)
+    end
+
+    {
+      'customer.vip'      => { operator: 'is', value: true },
+      'organization.name' => { operator: 'contains', value: 'Zammad' },
+      'owner.email'       => { operator: 'contains', value: 'example.com' },
+      'ticket_state.name' => { operator: 'is', value: 'new' },
+    }.each do |name, condition|
+      it "is false for #{name}, which joins a single row" do
+        expect(repeats_rows?({ name => condition })).to be(false)
+      end
+    end
+
+    {
+      'article.from'            => { operator: 'contains', value: 'example.com' },
+      'ticket.tags'             => { operator: 'contains one', value: 'important' },
+      'ticket.mention_user_ids' => { pre_condition: 'current_user.id', operator: 'is', value: [] },
+    }.each do |name, condition|
+      it "is true for #{name}, which joins a row per match" do
+        expect(repeats_rows?({ name => condition })).to be(true)
+      end
+    end
+
+    it 'is true when a join of both kinds is used' do
+      condition = {
+        'customer.vip' => { operator: 'is', value: true },
+        'article.from' => { operator: 'contains', value: 'example.com' },
+      }
+
+      expect(repeats_rows?(condition)).to be(true)
+    end
+  end
+
   describe '.condition_sql' do
     # We test this monstrous method indirectly though ".selectors" :(
 

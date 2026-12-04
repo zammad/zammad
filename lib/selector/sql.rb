@@ -77,6 +77,22 @@ class Selector::Sql < Selector::Base
     " #{final_tables.join(' ')}"
   end
 
+  # Whether an object can come back in several rows, valid after #get. A join that is not listed as joining
+  #   a single row counts as repeating, so that a new one is grouped until it is known to be safe.
+  def repeats_rows?
+    (final_tables - single_row_joins.values).any?
+  end
+
+  # The joins that find at most one row per object: its customer, organization, owner and state.
+  def single_row_joins
+    @single_row_joins ||= {
+      customer:     "INNER JOIN users customers ON #{target_table}.customer_id = customers.id",
+      organization: "LEFT JOIN organizations ON #{target_table}.organization_id = organizations.id",
+      owner:        'INNER JOIN users owners ON tickets.owner_id = owners.id',
+      ticket_state: 'INNER JOIN ticket_states ON tickets.state_id = ticket_states.id',
+    }.freeze
+  end
+
   def run(block, level)
     if block.key?(:conditions)
       run_block(block, level)
@@ -127,19 +143,19 @@ class Selector::Sql < Selector::Base
     if attribute_table && %w[execution_time ticket_owner ticket_customer].exclude?(attribute_table) && attribute_table != target_name && tables.exclude?(attribute_table) && !(attribute_table == 'ticket' && attribute_name != 'mention_user_ids') && !(attribute_table == 'ticket' && attribute_name == 'mention_user_ids' && block_condition[:pre_condition] == 'not_set') && !(attribute_table == 'article' && attribute_name == 'action')
       case attribute_table
       when 'customer'
-        tables         |= ["INNER JOIN users customers ON #{target_table}.customer_id = customers.id"]
+        tables         |= [single_row_joins[:customer]]
         sql_helper      = SqlHelper.new(object: User, table_name: 'customers')
       when 'organization'
-        tables         |= ["LEFT JOIN organizations ON #{target_table}.organization_id = organizations.id"]
+        tables         |= [single_row_joins[:organization]]
         sql_helper      = SqlHelper.new(object: Organization)
       when 'owner'
-        tables         |= ['INNER JOIN users owners ON tickets.owner_id = owners.id']
+        tables         |= [single_row_joins[:owner]]
         sql_helper      = SqlHelper.new(object: User, table_name: 'owners')
       when 'article'
         tables         |= ['INNER JOIN ticket_articles articles ON tickets.id = articles.ticket_id']
         sql_helper      = SqlHelper.new(object: Ticket::Article, table_name: 'articles')
       when 'ticket_state'
-        tables         |= ['INNER JOIN ticket_states ON tickets.state_id = ticket_states.id']
+        tables         |= [single_row_joins[:ticket_state]]
         sql_helper      = SqlHelper.new(object: Ticket::State)
       when 'content'
         tables         |= ['INNER JOIN knowledge_base_answer_translation_contents ON knowledge_base_answer_translations.content_id = knowledge_base_answer_translation_contents.id']
