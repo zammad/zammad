@@ -8,8 +8,15 @@ import type {
 } from '#shared/components/Form/fields/FieldEditor/types.ts'
 import type { FormRefParameter, FormSchemaField } from '#shared/components/Form/types.ts'
 import type { TicketArticlePerformOptions } from '#shared/entities/ticket-article/action/plugins/types.ts'
+import testFlags from '#shared/utils/testFlags.ts'
 
 import type { FormKitNode } from '@formkit/core'
+
+// A settlement can start again while waiting for the previous one, e.g. by the body input below.
+const waitUntilSettled = async (node: FormKitNode): Promise<void> => {
+  await node.settled
+  if (!node.isSettled) return waitUntilSettled(node)
+}
 
 export const useTicketArticleReplyAction = (
   form: FormRefParameter,
@@ -70,10 +77,11 @@ export const useTicketArticleReplyAction = (
     // e.g. article type -> internal, are applied over several ticks). Clearing it too early would
     // let those programmatic commits look like user edits.
     nextTick(async () => {
-      await formNode.settled
+      await waitUntilSettled(formNode)
       if (formNode.context) {
         Object.assign(formNode.context, { _open: false })
       }
+      testFlags.set('ticket-article-reply.settled')
     })
   }
 

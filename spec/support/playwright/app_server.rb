@@ -98,10 +98,14 @@ module PlaywrightNative
       cable_workers.active_count.positive? || cable_workers.queue_length.positive?
     end
 
+    def self.started?
+      !@middleware.nil?
+    end
+
     def self.busy
       {
-        'requests'          => !@middleware.idle?,
-        'queued requests'   => @server.stats[:busy_threads].positive?,
+        'requests'          => started? && !@middleware.idle?,
+        'queued requests'   => started? && @server.stats[:busy_threads].positive?,
         'cable connections' => ActionCable.server.connections.any?,
         'cable work'        => cable_work?,
       }.select { |_name, busy| busy }.keys

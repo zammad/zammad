@@ -17,7 +17,8 @@ RSpec.shared_examples 'mobile app: create article' do |type_label, internal: fal
     visit "/tickets/#{ticket.id}"
     find_button('Add reply').click
 
-    wait_for_test_flag('ticket-article-reply.opened')
+    # Edits typed before the opened reply has settled do not count as changes, so "Done" stays disabled.
+    wait_for_test_flag('ticket-article-reply.settled')
   end
 
   def save_article

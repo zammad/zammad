@@ -29,6 +29,13 @@ RSpec.describe 'Mobile > Ticket > Article > Create', app: :mobile, authenticated
     wait_for_form_to_settle('form-ticket-edit')
 
     find_button('Add reply').click
+
+    wait_for_article_reply_to_settle
+  end
+
+  # Edits typed before the opened reply has settled do not count as changes, so "Done" stays disabled.
+  def wait_for_article_reply_to_settle
+    wait_for_test_flag('ticket-article-reply.settled')
   end
 
   context 'when creating a new article as an agent', authenticated_as: :agent do
@@ -73,6 +80,8 @@ RSpec.describe 'Mobile > Ticket > Article > Create', app: :mobile, authenticated
 
       find_input('Ticket title').type('foobar')
       click_on('Add reply')
+
+      wait_for_article_reply_to_settle
 
       expect(find_select('Channel', visible: :all)).to have_selected_option('Note')
       expect(find_select('Visibility', visible: :all)).to have_selected_option('Internal')
@@ -204,7 +213,7 @@ RSpec.describe 'Mobile > Ticket > Article > Create', app: :mobile, authenticated
       def create_article(article_body, number: 1)
         find_button('Add reply').click
 
-        wait_for_test_flag('ticket-article-reply.opened')
+        wait_for_article_reply_to_settle
 
         within_form(form_updater_gql_number: number) do
           text = find_editor('Text')
