@@ -173,7 +173,29 @@ RSpec.describe Authorization, type: :model do
         include_examples 'linking the account'
       end
 
-      include_examples 'matching the login as given'
+      context 'when NameID differs from an existing login only in case' do
+        let(:auth_hash) { super().merge('uid' => uid.upcase) }
+
+        before { existing_user.update!(login: uid) }
+
+        context 'when auth provider provides no email address' do
+          let(:auth_hash) { super().merge('info' => {}) }
+
+          include_examples 'linking the account'
+        end
+
+        context 'when the email address may be used by several users' do
+          before { Setting.set('user_email_multiple_use', true) }
+
+          include_examples 'linking the account'
+        end
+
+        context 'when the email address belongs to another user' do
+          let(:auth_hash) { super().merge('info' => { 'email' => create(:agent).email }) }
+
+          include_examples 'linking the account'
+        end
+      end
     end
 
     context 'with OpenID Connect' do
