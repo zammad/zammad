@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "ignorePaths": ["**/node_modules/**"],
+  "baseBranchPatterns": ["develop", "stable", "stable-7.2"],
   "enabledManagers": [
     "bundler",
     "npm",
@@ -77,6 +78,18 @@
   },
   "assignees": ["fl"],
   "packageRules": [
+    {
+      "description": "Stable branches only take patch updates. A rule without matchUpdateTypes would disable the dependencies before lookup, so no patch update could be found. An in-range patch update with rangeStrategy bump also counts as bump.",
+      "matchBaseBranches": ["stable", "stable-7.2"],
+      "matchUpdateTypes": ["!patch", "!bump"],
+      "enabled": false
+    },
+    {
+      "description": "Without separateMinorPatch, a newer minor release takes the patch release's place in the update, and the rule above then drops it.",
+      "matchBaseBranches": ["stable", "stable-7.2"],
+      "separateMinorPatch": true,
+      "postUpdateOptions": ["bundlerConservative"]
+    },
     {
       "matchCategories": ["ruby"],
       "addLabels": ["ruby"],
@@ -212,6 +225,12 @@
       "matchPackageNames": ["postcss", "postcss-html", "sass", "autoprefixer", "/tailwind/"],
       "groupName": "Tailwind/Styling packages",
       "groupSlug": "tailwind-styling-related"
+    },
+    {
+      "description": "One merge request per stable branch. Keep this rule last, so the group rules above do not split it.",
+      "matchBaseBranches": ["stable", "stable-7.2"],
+      "groupName": "patch-level dependencies",
+      "groupSlug": "dependencies"
     }
   ]
 }
