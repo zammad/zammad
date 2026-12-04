@@ -32,7 +32,7 @@ onActivated(() => {
 })
 
 watch(currentTaskbarTabId, (newCurrentTaskbarTabId) => {
-  if (!newCurrentTaskbarTabId && currentTaskbarEntityKey) {
+  if (!newCurrentTaskbarTabId && currentTaskbarEntityKey.value) {
     currentTaskbarEntityKey.value = undefined
   }
 })
