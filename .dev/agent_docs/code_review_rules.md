@@ -259,8 +259,9 @@ Run all five parts, in this order, in addition to the rest of the review.
    attack and asserts that it is refused or neutralised — the unauthorised role denied, the payload
    rendered inert. A test that only shows the entitled role still succeeds proves nothing about the
    fix. Paths behind one entry point may share a test. A missing or happy-path-only test is a
-   `[test] P0` in a security fix. The strongest evidence that a test runs the attack is that it
-   fails with the fix reverted; whether that is run is the caller's business.
+   `[test] P0` in a security fix. Whether the test runs the attack is the bug-fix question in
+   **Tests** below: read the assertion against the attack, and where that cannot settle it, ask the
+   author for a failure at that assertion before the fix and a pass after it.
 
 **Disclosure.** A merged change is public before the release that ships it and before its advisory.
 Check what the change makes public — commit messages, code comments, test descriptions — and flag
@@ -419,6 +420,13 @@ practice from memory. Beyond them, the recurring concerns worth checking:
 
 New public behaviour should have tests: new public methods, new components, new endpoints, new
 GraphQL fields. A bug fix should have a regression test that fails without the fix.
+
+For every bug fix, ask: **would this regression test have caught the original bug?** Answer it by
+reading the test's assertions against what the fix changes — a fix to the order of search results
+whose test only checks which records are present passes before and after the fix, and proves
+nothing. A test whose assertions do not reach the changed behaviour is a `[test]` finding, with the
+same severity as a missing one. When reading cannot settle it, the finding asks the author for the
+evidence: a failure at that assertion before the fix, and a pass after it.
 
 `testing.md` covers how tests are written and run here. Flag the gap; do not write
 the test as part of a review.
