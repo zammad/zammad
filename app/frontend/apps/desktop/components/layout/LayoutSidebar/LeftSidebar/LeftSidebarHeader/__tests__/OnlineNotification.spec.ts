@@ -24,6 +24,7 @@ import {
   mockOnlineNotificationMarkAllAsSeenMutationError,
   waitForOnlineNotificationMarkAllAsSeenMutationCalls,
 } from '#shared/entities/online-notification/graphql/mutations/markAllAsSeen.mocks.ts'
+import { waitForOnlineNotificationSeenMutationCalls } from '#shared/entities/online-notification/graphql/mutations/seen.mocks.ts'
 import { OnlineNotificationsDocument } from '#shared/entities/online-notification/graphql/queries/onlineNotifications.api.ts'
 import { mockOnlineNotificationsQuery } from '#shared/entities/online-notification/graphql/queries/onlineNotifications.mocks.ts'
 import { getOnlineNotificationsCountSubscriptionHandler } from '#shared/entities/online-notification/graphql/subscriptions/onlineNotificationsCount.mocks.ts'
@@ -518,6 +519,72 @@ describe('OnlineNotification', () => {
     const calls = await waitForOnlineNotificationMarkAllAsSeenMutationCalls()
 
     expect(calls.at(-1)?.variables).toEqual({})
+  })
+
+  it('marks all notifications for the same ticket as seen when one of them is clicked', async () => {
+    const ticketNode = { ...node, metaObject: { __typename: 'Ticket', ...node.metaObject } }
+
+    mockNotificationList([
+      ticketNode,
+      { ...ticketNode, id: convertToGraphQLId('OnlineNotification', 2) },
+    ])
+
+    const wrapper = renderComponent(OnlineNotification, {
+      router: true,
+    })
+
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+
+    expect(await wrapper.findByRole('button', { name: 'mark all as read' })).toBeInTheDocument()
+
+    const links = await wrapper.findAllByRole('link', { name: /Bunch of articles/ })
+
+    await wrapper.events.click(links[0])
+
+    const calls = await waitForOnlineNotificationSeenMutationCalls()
+
+    expect(calls.at(-1)?.variables).toEqual({ objectId: ticketNode.metaObject.id })
+
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+
+    expect(await wrapper.findAllByRole('link', { name: /Bunch of articles/ })).toHaveLength(2)
+
+    // The button is only offered while an unseen notification is left.
+    expect(wrapper.queryByRole('button', { name: 'mark all as read' })).not.toBeInTheDocument()
+  })
+
+  it('marks a standalone notification as seen by its own ID', async () => {
+    const standaloneNode = {
+      ...node,
+      typeName: 'bulk_job',
+      objectName: 'OnlineNotificationStandalone',
+      metaObject: {
+        __typename: 'OnlineNotificationStandalone' as const,
+        id: convertToGraphQLId('OnlineNotificationStandalone', 1),
+        internalId: 1,
+        data: {
+          __typename: 'OnlineNotificationStandaloneBulkJobData' as const,
+          total: 5,
+          failedCount: 1,
+        },
+      },
+    }
+
+    mockOnlineNotificationsQuery({
+      onlineNotifications: { edges: [{ node: standaloneNode }], pageInfo },
+    })
+
+    const wrapper = renderComponent(OnlineNotification, {
+      router: true,
+    })
+
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+
+    await wrapper.events.click(await wrapper.findByText(/Bulk action completed/))
+
+    const calls = await waitForOnlineNotificationSeenMutationCalls()
+
+    expect(calls.at(-1)?.variables).toEqual({ objectId: standaloneNode.id })
   })
 
   it('toggles the notifications with the a key, closing an active quick search first', async () => {

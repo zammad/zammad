@@ -68,9 +68,14 @@ const handleOpenWebNotification = (notification: OnlineNotification, link?: stri
 const runMarkAsSeen = async (notification: OnlineNotification) => {
   if (notification.seen) return
 
+  // The object ID marks every notification for that object, which no route change does for an
+  //   open one. A standalone object has no policy to authorize, so its notification ID is sent.
+  const isStandalone = notification.metaObject?.__typename === 'OnlineNotificationStandalone'
+  const objectId = isStandalone ? notification.id : (notification.metaObject?.id ?? notification.id)
+
   mutationTriggered = true
 
-  await seenNotification(notification.id)
+  await seenNotification(objectId)
 
   mutationTriggered = false
 }
