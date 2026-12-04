@@ -1,5 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import { getDaysInMonth } from 'date-fns'
+
 // The locale's date format in Zammad's own tokens, split into the groups of a date and written
 // as `date-fns` tokens.
 
@@ -52,6 +54,14 @@ export const enterDigit = (spec: SegmentSpec, typed: string, digit: string) => {
   if (Number(entry) > spec.max) entry = digit
 
   return { entry, complete: entry.length >= spec.length || Number(entry) * 10 > spec.max }
+}
+
+// The days a month has, or the most it can have while the month or the year is not entered yet:
+// a missing year counts as the leap year 2000.
+export const daysInMonth = (month?: number, year?: number) => {
+  if (month === undefined) return 31
+
+  return getDaysInMonth(new Date(year ?? 2000, month - 1))
 }
 
 export const wrap = (value: number, min: number, max: number) => {

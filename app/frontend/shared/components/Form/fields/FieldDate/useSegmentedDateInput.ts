@@ -6,6 +6,7 @@ import { computed, ref, watch, type Ref } from 'vue'
 import {
   buildFormatParts,
   completeYear,
+  daysInMonth,
   enterDigit,
   TIME_KINDS,
   toDateFnsFormat,
@@ -121,6 +122,31 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
     parts.value.findIndex((part) => part.type === 'segment' && part.index === activeIndex.value),
   )
 
+  const valueOf = (kind: SegmentKind) => {
+    const index = segments.value.findIndex((spec) => spec.kind === kind)
+
+    return index === -1 ? null : { spec: segments.value[index], value: values.value[index] }
+  }
+
+  const enteredYear = () => {
+    const year = valueOf('year')
+    if (!year?.value) return undefined
+
+    // Read like the whole entry, so a two-digit year lands in the same century.
+    const date = parse(year.value, year.spec.token, new Date())
+
+    return isValid(date) ? date.getFullYear() : undefined
+  }
+
+  // The day group offers only the days of the month entered so far.
+  const rangeOf = (spec: SegmentSpec) => {
+    if (spec.kind !== 'day') return { min: spec.min, max: spec.max }
+
+    const month = valueOf('month')?.value
+
+    return { min: spec.min, max: daysInMonth(month ? Number(month) : undefined, enteredYear()) }
+  }
+
   const valueNow = (spec: SegmentSpec, value: string | null) => {
     if (value === null) return undefined
     if (spec.kind === 'meridiem') return MERIDIEMS.indexOf(value)
@@ -137,8 +163,7 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
 
     return {
       kind: spec.kind,
-      min: spec.min,
-      max: spec.max,
+      ...rangeOf(spec),
       value,
       valueNow: valueNow(spec, value),
       text: display(activeIndex.value),
@@ -357,6 +382,7 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
     const index = activeIndex.value
     const spec = segments.value[index]
     const value = values.value[index]
+    const { min, max } = rangeOf(spec)
 
     if (spec.kind === 'meridiem') {
       values.value[index] = value === MERIDIEMS[0] ? MERIDIEMS[1] : MERIDIEMS[0]
@@ -364,11 +390,13 @@ export const useSegmentedDateInput = (options: UseSegmentedDateInputOptions) => 
       // Like in the native date input, an empty year starts at the current one.
       values.value[index] = formatDate(new Date(), spec.token)
     } else if (value === null) {
-      values.value[index] = String(delta > 0 ? spec.min : spec.max)
+      values.value[index] = String(delta > 0 ? min : max)
     } else if (spec.kind === 'year') {
-      values.value[index] = String(Math.min(Math.max(Number(value) + delta, spec.min), spec.max))
+      values.value[index] = String(Math.min(Math.max(Number(value) + delta, min), max))
     } else {
-      values.value[index] = String(wrap(Number(value) + delta, spec.min, spec.max))
+      // A typed day the month does not have, the 30th of February say, steps on from its end.
+      const from = spec.kind === 'day' ? Math.min(Number(value), max + 1) : Number(value)
+      values.value[index] = String(wrap(from + delta, min, max))
     }
 
     typed = ''

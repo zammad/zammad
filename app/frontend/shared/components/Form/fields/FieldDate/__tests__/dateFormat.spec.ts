@@ -3,6 +3,7 @@
 import {
   buildFormatParts,
   completeYear,
+  daysInMonth,
   enterDigit,
   expandYear,
   timeSegmentSpec,
@@ -87,6 +88,18 @@ describe('dateFormat', () => {
 
     expect(enterDigit(twelveHour, '', '2')).toEqual({ entry: '2', complete: true })
     expect(enterDigit(twelveHour, '1', '3')).toEqual({ entry: '3', complete: true })
+  })
+
+  it('counts the days of a month, or the most it can have while it is not entered fully', () => {
+    expect(daysInMonth(1, 2027)).toBe(31)
+    expect(daysInMonth(4, 2027)).toBe(30)
+    expect(daysInMonth(2, 2027)).toBe(28)
+    expect(daysInMonth(2, 2028)).toBe(29)
+    expect(daysInMonth(2, 2000)).toBe(29)
+    expect(daysInMonth(2, 1900)).toBe(28)
+    expect(daysInMonth(2)).toBe(29)
+    expect(daysInMonth(11)).toBe(30)
+    expect(daysInMonth()).toBe(31)
   })
 
   it('wraps a stepped value at the bounds', () => {
