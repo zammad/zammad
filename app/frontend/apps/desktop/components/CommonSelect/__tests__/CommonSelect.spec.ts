@@ -1,5 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import { waitFor, within } from '@testing-library/vue'
 import { h, ref } from 'vue'
 
 import { renderComponent } from '#tests/support/components/index.ts'
@@ -11,6 +12,26 @@ import { i18n } from '#shared/i18n.ts'
 import CommonSelect, { type Props } from '../CommonSelect.vue'
 
 import type { ConcreteComponent, Ref } from 'vue'
+
+let loadMoreOptions: () => Promise<void>
+let canLoadMoreOptions: () => boolean
+
+vi.mock('@vueuse/core', async (importOriginal) => {
+  const modules = await importOriginal<typeof import('@vueuse/core')>()
+
+  return {
+    ...modules,
+    useInfiniteScroll: (
+      _element: unknown,
+      callback: () => Promise<void>,
+      { canLoadMore }: { canLoadMore: () => boolean },
+    ) => {
+      loadMoreOptions = callback
+      canLoadMoreOptions = canLoadMore
+      return { reset: vi.fn(), isLoading: ref(false) }
+    },
+  }
+})
 
 const options = [
   {
@@ -385,7 +406,7 @@ describe('CommonSelect.vue', () => {
       value: 1,
       label: 'parent',
       disabled: true,
-      children: [testChildOption],
+      hasChildren: true,
     }
 
     const view = renderSelect({
@@ -440,6 +461,179 @@ describe('CommonSelect.vue', () => {
     await view.events.click(view.getByText('child'))
 
     expect(view.emitted().select).toEqual([[testChildOption]])
+  })
+
+  it('shows a child page and its parent page from their top', async () => {
+    const view = renderSelect({ options })
+
+    await view.events.click(view.getByText('Open Select'))
+
+    const listbox = view.getByRole('listbox')
+
+    listbox.scrollTop = 120
+
+    await view.rerender({ isChildPage: true })
+
+    expect(listbox.scrollTop).toBe(0)
+
+    listbox.scrollTop = 120
+
+    await view.rerender({ isChildPage: false })
+
+    expect(listbox.scrollTop).toBe(0)
+  })
+
+  describe('loading more options', () => {
+    it('loads more options when the end of the list comes close', async () => {
+      const onLoadMore = vi.fn().mockResolvedValue(undefined)
+
+      const view = renderSelect({ options, hasMoreOptions: true, onLoadMore })
+
+      await view.events.click(view.getByText('Open Select'))
+
+      expect(canLoadMoreOptions()).toBe(true)
+
+      const loading = loadMoreOptions()
+
+      await view.rerender({ options: [...options, { value: 3, label: 'Item D' }] })
+
+      await loading
+
+      expect(onLoadMore).toHaveBeenCalledOnce()
+      expect(canLoadMoreOptions()).toBe(true)
+
+      await view.rerender({ hasMoreOptions: false })
+
+      expect(canLoadMoreOptions()).toBe(false)
+    })
+
+    it('shows skeleton rows after the options while more of them load', async () => {
+      const onLoadMore = vi.fn()
+
+      const view = renderSelect({ options, hasMoreOptions: true, onLoadMore })
+
+      await view.events.click(view.getByText('Open Select'))
+
+      const listbox = view.getByRole('listbox')
+
+      expect(listbox).not.toHaveAttribute('aria-busy')
+      expect(view.queryByRole('progressbar')).not.toBeInTheDocument()
+
+      await view.rerender({ isLoadingMoreOptions: true })
+
+      expect(listbox).toHaveAttribute('aria-busy', 'true')
+      expect(await within(listbox).findAllByRole('progressbar')).toHaveLength(3)
+      expect(view.getAllByRole('option')).toHaveLength(3)
+      expect(canLoadMoreOptions()).toBe(false)
+
+      await loadMoreOptions()
+
+      expect(onLoadMore).not.toHaveBeenCalled()
+
+      await view.rerender({ isLoadingMoreOptions: false })
+
+      await waitFor(() => expect(view.queryByRole('progressbar')).not.toBeInTheDocument())
+    })
+
+    it('does not repeat a load on its own which brought no further options', async () => {
+      const onLoadMore = vi.fn().mockResolvedValue(undefined)
+
+      const view = renderSelect({ options, hasMoreOptions: true, onLoadMore })
+
+      await view.events.click(view.getByText('Open Select'))
+
+      await loadMoreOptions()
+
+      expect(onLoadMore).toHaveBeenCalledOnce()
+      expect(canLoadMoreOptions()).toBe(false)
+    })
+
+    describe('resuming a load which brought no further options', () => {
+      const scrollListbox = (
+        listbox: HTMLElement,
+        { scrollRange, scrollTop }: { scrollRange: number; scrollTop: number },
+      ) => {
+        Object.defineProperty(listbox, 'clientHeight', { configurable: true, value: 300 })
+        Object.defineProperty(listbox, 'scrollHeight', {
+          configurable: true,
+          value: 300 + scrollRange,
+        })
+        listbox.scrollTop = scrollTop
+        listbox.dispatchEvent(new Event('scroll'))
+      }
+
+      const renderPausedSelect = async () => {
+        const view = renderSelect({
+          options,
+          hasMoreOptions: true,
+          onLoadMore: vi.fn().mockResolvedValue(undefined),
+        })
+
+        await view.events.click(view.getByText('Open Select'))
+        await loadMoreOptions()
+
+        expect(canLoadMoreOptions()).toBe(false)
+
+        return view.getByRole('listbox')
+      }
+
+      it('resumes once the list is scrolled away from its end', async () => {
+        const listbox = await renderPausedSelect()
+
+        scrollListbox(listbox, { scrollRange: 500, scrollTop: 450 })
+
+        expect(canLoadMoreOptions()).toBe(false)
+
+        scrollListbox(listbox, { scrollRange: 500, scrollTop: 350 })
+
+        expect(canLoadMoreOptions()).toBe(true)
+      })
+
+      it('resumes at the top of a list which scrolls less than the load distance', async () => {
+        const listbox = await renderPausedSelect()
+
+        scrollListbox(listbox, { scrollRange: 60, scrollTop: 60 })
+
+        expect(canLoadMoreOptions()).toBe(false)
+
+        scrollListbox(listbox, { scrollRange: 60, scrollTop: 20 })
+
+        expect(canLoadMoreOptions()).toBe(false)
+
+        scrollListbox(listbox, { scrollRange: 60, scrollTop: 0 })
+
+        expect(canLoadMoreOptions()).toBe(true)
+      })
+    })
+
+    it('loads more options from the last option instead of wrapping around', async () => {
+      const onLoadMore = vi.fn().mockResolvedValue(undefined)
+
+      const view = renderSelect({ options, hasMoreOptions: true, onLoadMore })
+
+      await view.events.click(view.getByText('Open Select'))
+
+      const selectOptions = view.getAllByRole('option')
+
+      selectOptions[0].focus()
+
+      await view.events.keyboard('{ArrowDown}{ArrowDown}')
+
+      expect(selectOptions[2]).toHaveFocus()
+      expect(onLoadMore).not.toHaveBeenCalled()
+
+      await view.events.keyboard('{ArrowDown}')
+
+      expect(selectOptions[2]).toHaveFocus()
+      expect(onLoadMore).toHaveBeenCalledOnce()
+
+      await view.rerender({ hasMoreOptions: false })
+
+      await view.events.keyboard('{ArrowDown}')
+
+      expect(onLoadMore).toHaveBeenCalledOnce()
+      expect(selectOptions[2]).not.toHaveFocus()
+    })
   })
 
   describe('custom option component', () => {

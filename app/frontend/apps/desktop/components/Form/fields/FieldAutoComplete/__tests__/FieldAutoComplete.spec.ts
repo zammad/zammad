@@ -394,6 +394,38 @@ describe('Form - Field - AutoComplete - Query', () => {
     await waitFor(() => expect(wrapper.getByRole('option')).toHaveTextContent('foo refreshed'))
   })
 
+  it('keeps the results of the last search until those of a new one arrive', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...testProps,
+        debounceInterval: 0,
+      },
+    })
+
+    await wrapper.events.click(wrapper.getByLabelText('Select…'))
+    const filterElement = wrapper.getByRole('searchbox')
+
+    mockAutocompleteSearchUserQuery({ autocompleteSearchUser: [testOptions[0]] })
+    await wrapper.events.type(filterElement, 'foo')
+    await waitFor(() => expect(wrapper.getByRole('option')).toHaveTextContent('foo'))
+
+    mockAutocompleteSearchUserQuery({ autocompleteSearchUser: [testOptions[1]] })
+    const release = holdOperation('autocompleteSearchUser')
+
+    try {
+      await wrapper.events.type(filterElement, 'bar')
+      await waitForNextTick()
+
+      expect(wrapper.getByRole('option')).toHaveTextContent('foo')
+      expect(wrapper.queryByRole('status')).not.toBeInTheDocument()
+    } finally {
+      release()
+    }
+
+    await waitFor(() => expect(wrapper.getByRole('option')).toHaveTextContent('bar'))
+  })
+
   it('replaces local options with selection', async () => {
     const wrapper = renderComponent(FormKit, {
       ...wrapperParameters,

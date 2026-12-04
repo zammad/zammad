@@ -1,0 +1,17 @@
+fragment autocompleteSearchOrganizationMember on User {
+  id
+  internalId
+  login
+  image
+  firstname
+  lastname
+  fullname
+  email
+  phone
+  outOfOffice
+  outOfOfficeStartAt
+  outOfOfficeEndAt
+  active
+  vip
+  hasSecondaryOrganizations
+}

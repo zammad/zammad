@@ -73,7 +73,7 @@ module Gql::Types
     end
 
     def secondary_organizations?
-      @object.organization_ids.present?
+      Gql::Loaders::User::SecondaryOrganizationsLoader.load(@object.id)
     end
 
     def created_by

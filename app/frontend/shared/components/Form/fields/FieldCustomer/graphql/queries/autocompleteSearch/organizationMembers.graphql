@@ -1,0 +1,18 @@
+query autocompleteSearchOrganizationMembers($organizationId: ID!, $first: Int!, $after: String) {
+  organization(organizationId: $organizationId) {
+    id
+    allMembers(first: $first, after: $after) @connection(key: "autocompleteSearch") {
+      edges {
+        cursor
+        node {
+          __typename
+          ...autocompleteSearchOrganizationMember
+        }
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+    }
+  }
+}

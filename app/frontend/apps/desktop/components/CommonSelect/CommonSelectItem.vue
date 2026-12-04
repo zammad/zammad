@@ -113,8 +113,8 @@ const locale = useLocaleStore()
       <span
         :class="{
           'text-stone-200 dark:text-neutral-500':
-            option.disabled && !(option as AutoCompleteOption).children?.length,
-          'text-normal': option.disabled && (option as AutoCompleteOption).children?.length,
+            option.disabled && !(option as AutoCompleteOption).hasChildren,
+          'text-normal': option.disabled && (option as AutoCompleteOption).hasChildren,
           'group-hover:text-white': option.disabled,
         }"
         >{{ highlightedLabel.before
@@ -153,7 +153,7 @@ const locale = useLocaleStore()
       >
     </span>
     <div
-      v-if="(option as AutoCompleteOption).children?.length"
+      v-if="(option as AutoCompleteOption).hasChildren"
       class="group/nav -me-2 shrink-0 flex-nowrap items-center justify-center gap-x-2.5 rounded-[5px] p-2.5"
       :aria-label="$t('Has submenu')"
       role="presentation"

@@ -205,4 +205,29 @@ RSpec.describe 'Desktop > Ticket > Create', app: :desktop_view, authenticated_as
       expect(field('Topics', within: user_create).get_by_role('listitem')).to have_text([%r{^Incident$}, %r{^Incident › Hardware › Mouse$}])
     end
   end
+
+  context 'when picking a member of an organization with many members' do
+    let(:organization) { create(:organization, name: 'Member Paging Org') }
+    let!(:members) do
+      Array.new(30) do |index|
+        create(:customer, organization:, firstname: 'Member', lastname: format('%02d', index + 1))
+      end
+    end
+
+    it 'loads further members on scroll' do
+      open_ticket_create
+
+      search_for_option('Customer', organization.name) do |menu|
+        menu.get_by_role('option', name: %r{Member Paging Org – 30 people}).click
+
+        listbox = menu.get_by_role('listbox')
+        expect(listbox.get_by_role('option')).to have_count(25)
+
+        listbox.evaluate('(listbox) => { listbox.scrollTop = listbox.scrollHeight }')
+        listbox.get_by_role('option', name: %r{#{members.last.fullname} – }).click
+      end
+
+      expect(selected_options('Customer')).to have_text(members.last.fullname)
+    end
+  end
 end

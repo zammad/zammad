@@ -21,7 +21,8 @@ export type AutoCompleteOption = {
   disabled?: boolean
   icon?: string
   match?: RegExpExecArray
-  children?: AutoCompleteOption[]
+  // The option opens a child page, whose options are loaded on demand.
+  hasChildren?: boolean
 }
 
 export type AutoCompleteProps = FormFieldContext<{

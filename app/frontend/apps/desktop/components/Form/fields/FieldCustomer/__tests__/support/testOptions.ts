@@ -55,30 +55,27 @@ export const testOptions: AutocompleteSearchGenericEntry[] = [
       name: 'Zammad Foundation',
       active: true,
       vip: false,
-      allMembers: {
-        edges: [
-          {
-            __typename: 'UserEdge',
-            node: nullableMock<GenericUser>({
-              __typename: 'User',
-              id: convertToGraphQLId('User', 1),
-              internalId: 1,
-              login: 'nicole.braun@zammad.org',
-              firstname: 'Nicole',
-              lastname: 'Braun',
-              fullname: 'Nicole Braun',
-              email: 'nicole.braun@zammad.org',
-              image: null,
-              phone: null,
-              outOfOffice: null,
-              outOfOfficeStartAt: null,
-              outOfOfficeEndAt: null,
-              active: true,
-              vip: false,
-            }),
-          },
-        ],
-      },
     }),
   },
 ]
+
+export const testOrganizationOption = testOptions[1]
+export const testOrganization = testOrganizationOption.object as GenericOrganization
+
+export const testMember = (internalId: number, fullname: string) => {
+  const [firstname, lastname] = fullname.split(' ')
+
+  return {
+    cursor: `cursor-${internalId}`,
+    node: {
+      __typename: 'User' as const,
+      id: convertToGraphQLId('User', internalId),
+      internalId,
+      login: `${firstname}.${lastname}@zammad.org`.toLowerCase(),
+      firstname,
+      lastname,
+      fullname,
+      hasSecondaryOrganizations: false,
+    },
+  }
+}

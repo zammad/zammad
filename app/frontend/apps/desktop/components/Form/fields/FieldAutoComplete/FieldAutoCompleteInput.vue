@@ -163,7 +163,7 @@ const trimmedFilter = computed(() => {
   return props.context.stripFilter(filter.value.trim())
 })
 
-const debouncedFilter = refDebounced(trimmedFilter, props.context.debounceInterval ?? 500)
+const debouncedFilter = refDebounced(trimmedFilter, props.context.debounceInterval ?? 400)
 
 const AutocompleteSearchDocument = gql`
   ${props.context.gqlQuery}
@@ -198,6 +198,7 @@ const autocompleteQueryHandler = new QueryHandler(
     }),
     enabled: () => !!(debouncedFilter.value || defaultFilter.value),
     fetchPolicy: 'cache-and-network', // Show cached results immediately, then refresh from the server.
+    keepPreviousResult: true, // Keep the last results shown until those of a new search arrive.
   }),
 )
 
@@ -251,6 +252,8 @@ const selectOption = (option: SelectOption, focus = false) => {
 }
 
 const isLoading = autocompleteQueryHandler.loadingWithoutCachedResult()
+// With a kept result `isLoading` stays false, so the end of a search is told by this one.
+const isSearching = autocompleteQueryHandler.loading()
 const isUserTyping = ref(false)
 
 const selectNewOption = (option: SelectOption, focus = false) => {
@@ -296,7 +299,7 @@ watch(debouncedFilter, (newValue) => {
   emitResultUpdated()
 })
 
-watch(isLoading, (newValue, oldValue) => {
+watch(isSearching, (newValue, oldValue) => {
   // We need not to trigger when query was started.
   if (newValue && !oldValue) return
 
@@ -329,20 +332,38 @@ const availableOptionsWithMatches = computed(() => {
   )
 })
 
-const childOptions = ref<AutoCompleteOption[]>([])
+const { childPage } = props.context
+
+const isChildPageOpen = computed(() => Boolean(childPage?.isOpen.value))
+
+// A child page which cannot be loaded closes on its own, and takes the focused element with it.
+watch(
+  [isChildPageOpen, () => Boolean(childPage?.isLoading.value)],
+  ([isOpen], [wasOpen, wasLoading]) => {
+    if (isOpen || !wasOpen || !wasLoading || !select.value?.isOpen) return
+
+    nextTick(() => {
+      if (document.activeElement && document.activeElement !== document.body) return
+
+      select.value?.moveFocusToDropdown(false)
+    })
+  },
+)
 
 const showChildOptions = (option: AutoCompleteOption) => {
-  if (!option.children) return
-  childOptions.value = option.children
+  if (!option.hasChildren) return
+
+  childPage?.open(option)
 }
 
 const clearChildOptions = () => {
-  if (!childOptions.value.length) return
-  childOptions.value = []
+  childPage?.close()
 }
 
+const loadMoreChildOptions = async () => childPage?.loadMore()
+
 const displayOptions = computed(() => {
-  if (childOptions.value.length) return childOptions.value
+  if (childPage && isChildPageOpen.value) return childPage.options.value
   return availableOptionsWithMatches.value
 })
 
@@ -474,13 +495,16 @@ useFormBlock(
       :grid-layout="context.gridLayout"
       :empty-initial-label-text="contextReactive.emptyInitialLabelText"
       :actions="context.actions"
-      :is-child-page="childOptions.length > 0"
+      :is-child-page="isChildPageOpen"
+      :has-more-options="childPage?.hasMore.value"
+      :is-loading-more-options="childPage?.isLoadingMore.value"
       no-options-label-translation
-      :is-loading="isLoading || isUserTyping"
+      :is-loading="isLoading || isUserTyping || childPage?.isLoading.value"
       :is-target-visible="isInputVisible"
       no-close
       passive
       initially-empty
+      :on-load-more="loadMoreChildOptions"
       @select="selectOption"
       @push="showChildOptions"
       @pop="clearChildOptions"

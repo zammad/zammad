@@ -118,4 +118,142 @@ RSpec.describe Gql::Queries::AutocompleteSearch::Generic, authenticated_as: :age
 
     it_behaves_like 'graphql responds with error if unauthenticated'
   end
+
+  context 'when searching for customers' do
+    let(:agent)                  { create(:agent) }
+    let(:organization)           { create(:organization, name: 'CustomerSearch') }
+    let(:secondary_organization) { create(:organization) }
+
+    let(:query) do
+      <<~QUERY
+        query autocompleteSearchGeneric($input: AutocompleteSearchGenericInput!) {
+          autocompleteSearchGeneric(input: $input) {
+            heading
+            object {
+              ... on User {
+                id
+                hasSecondaryOrganizations
+                organization { id }
+              }
+              ... on Organization {
+                id
+                allMembers(first: 10) {
+                  edges {
+                    node {
+                      id
+                      hasSecondaryOrganizations
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      QUERY
+    end
+    let(:variables) { { input: { query: 'CustomerSearch', onlyIn: %w[User Organization] } } }
+
+    def create_customers(secondary:, plain:)
+      [
+        create_list(:customer, secondary, lastname: 'CustomerSearch', organization:, organizations: [secondary_organization]),
+        create_list(:customer, plain, lastname: 'CustomerSearch', organization:),
+      ]
+    end
+
+    def count_queries(&)
+      count    = 0
+      callback = ->(*, payload) { count += 1 if payload[:name] != 'SCHEMA' }
+
+      ActiveSupport::Notifications.subscribed(callback, 'sql.active_record', &)
+
+      count
+    end
+
+    def secondary_organization_flags(users)
+      users.to_h { |user| [user['id'], user['hasSecondaryOrganizations']] }
+    end
+
+    it 'tells which users and members have secondary organizations', :aggregate_failures do
+      secondary, plain = create_customers(secondary: 1, plain: 1)
+      gql.execute(query, variables:)
+
+      objects  = gql.result.data.pluck('object')
+      users    = objects.select { |object| object.key?('hasSecondaryOrganizations') }
+      members  = objects.flat_map { |object| object.dig('allMembers', 'edges')&.pluck('node') || [] }
+      expected = { gql.id(secondary.first) => true, gql.id(plain.first) => false }
+
+      expect(secondary_organization_flags(users)).to eq(expected)
+      expect(secondary_organization_flags(members)).to eq(expected)
+    end
+
+    it 'shows the organization of a user as heading' do
+      create_customers(secondary: 0, plain: 1)
+      gql.execute(query, variables:)
+
+      expect(gql.result.data.pluck('heading')).to include(organization.name)
+    end
+
+    it 'does not query the database once per found user' do
+      create_customers(secondary: 1, plain: 1)
+      few = count_queries { gql.execute(query, variables:) }
+
+      create_customers(secondary: 3, plain: 3)
+      many = count_queries { gql.execute(query, variables:) }
+
+      expect(many).to eq(few)
+    end
+
+    context 'with organizations' do
+      let(:query) do
+        <<~QUERY
+          query autocompleteSearchGeneric($input: AutocompleteSearchGenericInput!) {
+            autocompleteSearchGeneric(input: $input) {
+              headingPlaceholder
+              object {
+                ... on Organization { id }
+              }
+            }
+          }
+        QUERY
+      end
+      let(:variables) { { input: { query: 'MemberCount', onlyIn: ['Organization'] } } }
+
+      def create_organizations_with_member(count)
+        Array.new(count) do
+          create(:customer, organization: create(:organization, name: "MemberCount #{SecureRandom.hex(4)}"))
+        end
+      end
+
+      def member_counts
+        gql.execute(query, variables:)
+
+        gql.result.data.to_h { |entry| [entry['object']['id'], entry['headingPlaceholder']] }
+      end
+
+      it 'counts the primary and secondary members of each organization' do
+        first  = create(:organization, name: 'MemberCount First')
+        second = create(:organization, name: 'MemberCount Second')
+        empty  = create(:organization, name: 'MemberCount Empty')
+
+        create_list(:customer, 2, organization: first)
+        create(:customer, organization: second, organizations: [first])
+
+        expect(member_counts).to eq(
+          gql.id(first)  => ['3'],
+          gql.id(second) => ['1'],
+          gql.id(empty)  => ['0'],
+        )
+      end
+
+      it 'does not query the database once per found organization' do
+        create_organizations_with_member(2)
+        few = count_queries { gql.execute(query, variables:) }
+
+        create_organizations_with_member(4)
+        many = count_queries { gql.execute(query, variables:) }
+
+        expect(many).to eq(few)
+      end
+    end
+  end
 end

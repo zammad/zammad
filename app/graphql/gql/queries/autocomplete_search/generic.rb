@@ -70,7 +70,7 @@ module Gql::Queries
     def heading(object)
       case object
       when ::User
-        object.organization&.name
+        organization_name(object)
       when ::Organization
         __('%s people')
       when ::Ticket
@@ -78,10 +78,17 @@ module Gql::Queries
       end
     end
 
+    # Shares the batch with the 'organization' field of the found users.
+    def organization_name(user)
+      return if user.organization_id.nil?
+
+      Gql::RecordLoader.for(::Organization).load(user.organization_id).then { it&.name }
+    end
+
     def heading_placeholder(object)
       case object
       when ::Organization
-        [object.all_members.size]
+        Gql::Loaders::Organization::MemberCountLoader.load(object.id).then { [it] }
       else
         []
       end

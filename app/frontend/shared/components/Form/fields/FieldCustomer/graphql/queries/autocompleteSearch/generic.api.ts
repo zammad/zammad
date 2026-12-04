@@ -4,7 +4,7 @@ import gql from 'graphql-tag';
 import * as VueApolloComposable from '@vue/apollo-composable';
 
 export const AutocompleteSearchGenericDocument = gql`
-    query autocompleteSearchGeneric($input: AutocompleteSearchGenericInput!, $membersCount: Int = 10) {
+    query autocompleteSearchGeneric($input: AutocompleteSearchGenericInput!) {
   autocompleteSearchGeneric(input: $input) {
     value
     label
@@ -36,10 +36,6 @@ export const AutocompleteSearchGenericDocument = gql`
           name
           active
           vip
-          ticketsCount {
-            open
-            closed
-          }
         }
         hasSecondaryOrganizations
       }
@@ -49,28 +45,6 @@ export const AutocompleteSearchGenericDocument = gql`
         name
         active
         vip
-        allMembers(first: $membersCount) {
-          edges {
-            node {
-              __typename
-              id
-              internalId
-              login
-              image
-              firstname
-              lastname
-              fullname
-              email
-              phone
-              outOfOffice
-              outOfOfficeStartAt
-              outOfOfficeEndAt
-              active
-              vip
-              hasSecondaryOrganizations
-            }
-          }
-        }
       }
     }
   }

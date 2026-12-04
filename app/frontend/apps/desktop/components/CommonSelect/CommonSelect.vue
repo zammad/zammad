@@ -3,7 +3,16 @@
 <script setup lang="ts">
 import { type UseElementBoundingReturn, onClickOutside, onKeyDown, useVModel } from '@vueuse/core'
 import { useTemplateRef } from 'vue'
-import { computed, type ConcreteComponent, nextTick, onUnmounted, ref, type Ref, toRef } from 'vue'
+import {
+  computed,
+  type ConcreteComponent,
+  nextTick,
+  onUnmounted,
+  ref,
+  type Ref,
+  toRef,
+  watch,
+} from 'vue'
 
 import type { SelectOption, SelectValue } from '#shared/components/CommonSelect/types.ts'
 import type { AutoCompleteOption } from '#shared/components/Form/fields/FieldAutocomplete/types.ts'
@@ -20,8 +29,10 @@ import { useTransitionCollapse } from '#desktop/composables/useTransitionCollaps
 import { useTransitionConfig } from '#desktop/composables/useTransitionConfig.ts'
 
 import CommonSelectItem from './CommonSelectItem.vue'
+import CommonSelectLoadingRows from './CommonSelectLoadingRows.vue'
 import { useAcceptSelection } from './useAcceptSelection.ts'
 import { useCommonSelect } from './useCommonSelect.ts'
+import { useSelectLoadMore } from './useSelectLoadMore.ts'
 
 import type { CommonSelectInternalInstance, DropdownOptionsAction } from './types.ts'
 import type { Component } from 'vue'
@@ -67,6 +78,13 @@ export interface Props {
   isChildPage?: boolean
   isLoading?: boolean
   isTargetVisible?: boolean
+  /**
+   * More options can be appended to the current ones, `onLoadMore` is called for them as soon
+   *   as the end of the list comes close.
+   */
+  hasMoreOptions?: boolean
+  isLoadingMoreOptions?: boolean
+  onLoadMore?: () => Promise<void>
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -83,6 +101,7 @@ const emit = defineEmits<{
 }>()
 
 const dropdownElement = useTemplateRef('dropdown')
+const listboxElement = useTemplateRef('listbox')
 const localValue = useVModel(props, 'modelValue', emit)
 
 // TODO: do we really want this initial transforming of the value, when it's null?
@@ -214,6 +233,22 @@ defineExpose(exposedInstance)
 
 const OptionComponent = computed<Component>(() => props.optionComponent ?? CommonSelectItem)
 
+const { showsLoadingMore, continueAfterLastOption } = useSelectLoadMore(listboxElement, {
+  optionCount: () => props.options.length,
+  hasMore: () => Boolean(props.hasMoreOptions),
+  isLoadingMore: () => Boolean(props.isLoadingMoreOptions),
+  loadMore: () => props.onLoadMore,
+})
+
+// Another page starts at its top, also when its options are shown at once.
+watch(
+  () => props.isChildPage,
+  () => {
+    if (listboxElement.value) listboxElement.value.scrollTop = 0
+  },
+  { flush: 'post' },
+)
+
 // https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/listbox_role#keyboard_interactions
 useTraverseOptions(dropdownElement, {
   // In grid layout the options are traversed along their rows, wrapping around at the end.
@@ -221,6 +256,7 @@ useTraverseOptions(dropdownElement, {
   // Wrapping around must not land on the actions in the header or on any footer content,
   //   they are not options.
   filterOption: (element) => !props.gridLayout || element.getAttribute('role') === 'option',
+  onNext: continueAfterLastOption,
 })
 
 // - Type-ahead is recommended for all listboxes, especially those with more than seven options
@@ -385,7 +421,7 @@ const goToParentPage = (noFocus?: boolean) => {
 }
 
 const childPageCallback = (option?: AutoCompleteOption, noFocus?: boolean) => {
-  if (option?.children) {
+  if (option?.hasChildren) {
     emit('push', option)
 
     if (noFocus) return
@@ -399,6 +435,10 @@ const childPageCallback = (option?: AutoCompleteOption, noFocus?: boolean) => {
 const goToChildPage = ({ option, noFocus }: { option: AutoCompleteOption; noFocus?: boolean }) => {
   childPageCallback(option, noFocus)
 }
+
+const roundsLastOption = computed(
+  () => !props.gridLayout && !hasDirectionUp.value && !showsLoadingMore.value,
+)
 </script>
 
 <template>
@@ -473,9 +513,11 @@ const goToChildPage = ({ option, noFocus }: { option: AutoCompleteOption; noFocu
               </div>
             </div>
             <div
+              ref="listbox"
               :aria-label="$t('Select…')"
               role="listbox"
               :aria-multiselectable="multiple"
+              :aria-busy="isLoadingMoreOptions || undefined"
               tabindex="-1"
               class="w-full overflow-y-auto"
             >
@@ -492,7 +534,7 @@ const goToChildPage = ({ option, noFocus }: { option: AutoCompleteOption; noFocu
                         !isChildPage &&
                         !dropdownActions.length &&
                         (!multiple || !hasMoreSelectableOptions),
-                      'last:rounded-b-lg': !gridLayout && !hasDirectionUp,
+                      'last:rounded-b-lg': roundsLastOption,
                     }"
                     :selected="isCurrentValue(option.value)"
                     :multiple="multiple"
@@ -519,6 +561,8 @@ const goToChildPage = ({ option, noFocus }: { option: AutoCompleteOption; noFocu
                   no-interaction
                 />
               </Transition>
+
+              <CommonSelectLoadingRows v-if="showsLoadingMore" />
 
               <slot name="footer" />
             </div>
