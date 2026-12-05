@@ -15,22 +15,29 @@ class EmailReply extends App.Controller
 
       # check if reply all needs to be shown
       recipients = []
-      if article.sender.name is 'Customer'
-        if article.from
-          localRecipients = emailAddresses.parseAddressList(article.from)
-          if localRecipients
-            recipients = recipients.concat localRecipients
+      localAddresses = App.EmailAddress.all()
+      recipientIsLocal = false
       if article.to
         localRecipients = emailAddresses.parseAddressList(article.to)
         if localRecipients
           recipients = recipients.concat localRecipients
+          recipientIsLocal = _.some localRecipients, (recipient) ->
+            return false if _.isEmpty(recipient.address)
+            _.some localAddresses, (address) ->
+              recipient.address.toString().toLowerCase() is address.email.toString().toLowerCase()
+
+      # an agent who wrote to a system address gets the reply like a customer
+      if article.sender.name is 'Customer' || recipientIsLocal
+        if article.from
+          localRecipients = emailAddresses.parseAddressList(article.from)
+          if localRecipients
+            recipients = recipients.concat localRecipients
       if article.cc
         localRecipients = emailAddresses.parseAddressList(article.cc)
         if localRecipients
           recipients = recipients.concat localRecipients
 
       # remove system addresses
-      localAddresses = App.EmailAddress.all()
       foreignRecipients = []
       recipientUsed = {}
       for recipient in recipients
@@ -172,7 +179,8 @@ class EmailReply extends App.Controller
 
   @cleanUpHtmlSelection: (selected) ->
     if selected
-      cleaned_up = App.Utils.htmlCleanup(selected).html()
+      # A selection of a single element would otherwise be cleaned up as the root and lose its own tag.
+      cleaned_up = App.Utils.htmlCleanup($('<div>').html(selected)).html()
 
       return cleaned_up if cleaned_up
 
@@ -494,7 +502,7 @@ class EmailReply extends App.Controller
       return ''
 
     date = @date_format(article.created_at)
-    name = article.recipientName()
+    name = article.recipientName() or ''
 
     App.i18n.translateInline('On %s, %s wrote:', date, name) + '<br><br>'
 

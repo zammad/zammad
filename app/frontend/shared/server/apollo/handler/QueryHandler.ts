@@ -1,8 +1,8 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
-import { ApolloError, isApolloError } from '@apollo/client/errors'
-import { getOperationName } from '@apollo/client/utilities'
+import { toErrorLike } from '@apollo/client/errors'
 import { useApolloClient } from '@vue/apollo-composable'
-import { watch, computed } from 'vue'
+import { getOperationAST } from 'graphql'
+import { watch, computed, getCurrentScope, onScopeDispose } from 'vue'
 
 import { useOnEmitter } from '#shared/composables/useOnEmitter.ts'
 import { BaseHandler } from '#shared/server/apollo/handler/BaseHandler.ts'
@@ -10,29 +10,28 @@ import type {
   OperationQueryOptionsReturn,
   OperationQueryResult,
   QueryHandlerOptions,
+  QueryHandlerResult,
+  QueryOperationReturn,
+  SubscribeToMoreOptions,
+  SubscribeToMoreUpdateQueryOptions,
   WatchResultCallback,
 } from '#shared/types/server/apollo/handler.ts'
 import type { ReactiveFunction } from '#shared/types/utils.ts'
 
-import type {
-  ApolloQueryResult,
-  FetchMoreOptions,
-  FetchMoreQueryOptions,
-  ObservableQuery,
-  OperationVariables,
-  QueryOptions,
-  SubscribeToMoreOptions,
-  Unmasked,
-} from '@apollo/client/core'
-import type { UseQueryOptions, UseQueryReturn } from '@vue/apollo-composable'
+import type { ApolloClient, ErrorLike, ObservableQuery, OperationVariables } from '@apollo/client'
+import type { useQuery } from '@vue/apollo-composable'
 import type { ComputedRef, Ref, WatchStopHandle } from 'vue'
+
+type SettledResult<TResult> = { data: Maybe<TResult>; error?: ErrorLike }
 
 export default class QueryHandler<
   TResult = OperationQueryResult,
   TVariables extends OperationVariables = OperationVariables,
   TOptions extends QueryHandlerOptions = QueryHandlerOptions,
-> extends BaseHandler<TResult, TVariables, UseQueryReturn<TResult, TVariables>, TOptions> {
+> extends BaseHandler<TResult, TVariables, QueryOperationReturn<TResult, TVariables>, TOptions> {
   private lastCancel: (() => void) | null = null
+
+  private loadCalled = false
 
   protected initialize(): void {
     super.initialize()
@@ -49,27 +48,23 @@ export default class QueryHandler<
           this.handlerOptions.triggerRefetchOnConnectionReconnect()) ||
         this.handlerOptions.triggerRefetchOnConnectionReconnect
       ) {
-        this.refetch().catch(() => {})
+        this.refetch()
       }
     })
   }
 
   /**
-   * Like `loading()`, but returns false when the Apollo cache already holds
-   * data for this exact query + variables. Use this instead of `loading()`
-   * in places where showing a spinner on the initial render would cause a
-   * visible flicker (e.g. page-level skeleton states with `cache-and-network`).
+   * Like `loading()`, but false while there is a result to show: one from the
+   * cache, or one kept by `keepPreviousResult`. Equals `loading` with the
+   * `resultState` `empty`. Use it for skeleton states, where a loader over a
+   * result would flicker (e.g. with `cache-and-network`).
    *
    * For explicit refetch / fetchMore operations, use `loading()` as usual.
    */
   public loadingWithoutCachedResult(): ComputedRef<boolean> {
-    return computed(() => {
-      if (!this.operationResult.loading.value) return false
-
-      // vue-apollo may briefly yield undefined result even when the cache is
-      // complete — keep showing the loader until the result ref is populated.
-      return this.operationResult.result.value === undefined
-    })
+    return computed(
+      () => this.operationResult.loading.value && this.operationResult.result.value === undefined,
+    )
   }
 
   /**
@@ -113,7 +108,9 @@ export default class QueryHandler<
    *
    * If an error was throws, `data` is `null`, and `error` is the thrown error.
    */
-  public async query(options: Omit<QueryOptions<TVariables, TResult>, 'query'> = {}) {
+  public async query(
+    options: Partial<Omit<ApolloClient.QueryOptions<TResult, TVariables>, 'query'>> = {},
+  ) {
     const {
       options: defaultOptions,
       document: { value: node },
@@ -122,9 +119,7 @@ export default class QueryHandler<
       throw new Error(`No query document available.`)
     }
     if (import.meta.env.DEV && !('load' in this.operationResult)) {
-      let error = `${getOperationName(
-        node!,
-      )} is initialized with "useQuery" instead of "useLazyQuery". `
+      let error = `${getOperationAST(node!)?.name?.value} is initialized with "useQuery" instead of "useLazyQuery". `
       error += `If you need to get the value immediately with ".query()", use "useLazyQuery" instead to not start extra network requests. `
       error += `"useQuery" should be used inside components to dynamically react to changed data.`
       throw new Error(error)
@@ -133,14 +128,20 @@ export default class QueryHandler<
     const { client } = useApolloClient()
     const aborter = typeof AbortController !== 'undefined' ? new AbortController() : null
     this.lastCancel = () => aborter?.abort()
-    const { fetchPolicy: defaultFetchPolicy, ...defaultOptionsValue } =
-      'value' in defaultOptions ? defaultOptions.value : defaultOptions
+    // The options carry the (possibly still reactive) `variables` — strip them
+    // and default to the resolved ones instead.
+    const {
+      fetchPolicy: defaultFetchPolicy,
+      variables: _,
+      ...defaultOptionsValue
+    } = (defaultOptions.value ?? {}) as useQuery.Options<TResult, TVariables>
     const fetchPolicy =
       options.fetchPolicy ||
       (defaultFetchPolicy !== 'cache-and-network' ? defaultFetchPolicy : undefined)
     try {
       return await client.query<TResult, TVariables>({
         ...defaultOptionsValue,
+        variables: this.operationResult.variables.value,
         ...options,
         fetchPolicy,
         query: node!,
@@ -151,13 +152,13 @@ export default class QueryHandler<
             signal: aborter?.signal,
           },
         },
-      })
+      } as ApolloClient.QueryOptions<TResult, TVariables>)
     } catch (error) {
       // TODO: do we need to handleError here also in a genric way?
 
       return {
         data: null,
-        error: error as ApolloError,
+        error: error as ErrorLike,
       }
     } finally {
       this.lastCancel = null
@@ -168,14 +169,35 @@ export default class QueryHandler<
     return this.operationResult.options
   }
 
-  public result(): Ref<TResult | undefined> {
-    return this.operationResult.result
+  public result(): Readonly<Ref<TResult | undefined>> {
+    // The native ref is typed with partial results too; `returnPartialData` is
+    // never enabled here.
+    return this.operationResult.result as Readonly<Ref<TResult | undefined>>
   }
 
-  public watchQuery(): Ref<ObservableQuery<TResult, TVariables> | null | undefined> {
+  /**
+   * True while `result()` holds data that `keepPreviousResult` kept in place of
+   * an empty result - e.g. while a query for new variables has not answered yet,
+   * or after it failed. It stays set until a result with data arrives.
+   */
+  public isPreviousResult(): Readonly<Ref<boolean>> {
+    return this.operationResult.isPreviousResult
+  }
+
+  public watchQuery(): Readonly<Ref<ObservableQuery<TResult, TVariables> | null | undefined>> {
     return this.operationResult.query
   }
 
+  /**
+   * Subscribes to a related subscription and merges its data into the query result.
+   *
+   * Unlike the raw composable, the options may be reactive: whenever the getter
+   * yields new options or the underlying query is (re)created, the previous
+   * subscription is closed and a new one is opened.
+   *
+   * Returns a function which stops the subscription; it is also stopped
+   * automatically when the current effect scope is disposed.
+   */
   public subscribeToMore<
     TSubscriptionVariables extends OperationVariables = TVariables,
     TSubscriptionData = TResult,
@@ -185,106 +207,140 @@ export default class QueryHandler<
       | ReactiveFunction<
           SubscribeToMoreOptions<TResult, TSubscriptionVariables, TSubscriptionData>
         >,
-  ): void {
+  ): () => void {
     type Options = SubscribeToMoreOptions<TResult, TSubscriptionVariables, TSubscriptionData>
+    type ApolloOptions = ObservableQuery.SubscribeToMoreOptions<
+      TResult,
+      TSubscriptionVariables,
+      TSubscriptionData,
+      TVariables
+    >
+
+    const getOptions = typeof options === 'function' ? options : () => options
 
     // Without an 'onError' callback, Apollo logs an unhandled subscription error
     //  to the console itself. Route it through the handler instead, so that an
     //  expected authentication error during logout stays quiet, while any other
     //  failure is still reported like the error of the query itself.
-    const withDefaultErrorHandling = (subscribeToMoreOptions: Options): Options => {
-      if (subscribeToMoreOptions.onError) return subscribeToMoreOptions
+    //
+    // The 'updateQuery' callback keeps the shape Zammad always used: the
+    //  previous result as a whole and `null` or `undefined` for "no change".
+    const toApolloOptions = ({ updateQuery, onError, ...rest }: Options): ApolloOptions =>
+      ({
+        ...rest,
+        onError: (error: unknown) => {
+          if (onError) return onError(toErrorLike(error))
 
-      return {
-        ...subscribeToMoreOptions,
-        onError: (error) => {
-          // A subscription can also fail with a plain network error, which the
-          //  handler expects in its Apollo shape.
-          this.handleError(isApolloError(error) ? error : new ApolloError({ networkError: error }))
+          this.handleError(toErrorLike(error))
         },
-      }
-    }
+        updateQuery: updateQuery
+          ? (previousData: unknown, updateOptions: unknown) =>
+              updateQuery(
+                previousData as TResult | null,
+                updateOptions as SubscribeToMoreUpdateQueryOptions<
+                  TResult,
+                  TSubscriptionVariables,
+                  TSubscriptionData
+                >,
+              ) ?? undefined
+          : undefined,
+      }) as ApolloOptions
 
-    if (typeof options === 'function') {
-      return this.operationResult.subscribeToMore(() => withDefaultErrorHandling(options()))
-    }
+    let unsubscribe: (() => void) | undefined
 
-    return this.operationResult.subscribeToMore(withDefaultErrorHandling(options))
-  }
+    // vue-apollo ignores 'subscribeToMore' while the observable query does not
+    //  exist yet (a lazy query before 'load()', a disabled query), so wait for it.
+    const stopWatching = watch(
+      [this.watchQuery(), getOptions] as const,
+      ([query, resolvedOptions]) => {
+        unsubscribe?.()
+        unsubscribe = undefined
 
-  public fetchMore(
-    options: FetchMoreQueryOptions<TVariables, TResult> &
-      FetchMoreOptions<TResult, TVariables> & {
-        updateQuery?: (
-          previousQueryResult: Unmasked<TResult>,
-          options: {
-            fetchMoreResult: Unmasked<TResult>
-            variables: TVariables
-          },
-        ) => Unmasked<TResult>
+        if (!query) return
+
+        unsubscribe = this.operationResult.subscribeToMore(toApolloOptions(resolvedOptions))
       },
-  ): Promise<Maybe<TResult>> {
-    return new Promise((resolve, reject) => {
-      const fetchMore = this.operationResult.fetchMore(options)
+      { immediate: true },
+    )
 
-      if (!fetchMore) {
-        resolve(null)
-        return
-      }
-
-      fetchMore
-        .then((result) => {
-          resolve(result.data)
-        })
-        .catch(() => {
-          reject(this.operationError().value)
-        })
-    })
-  }
-
-  public refetch(
-    variables?: Partial<TVariables>,
-  ): Promise<{ data: Maybe<TResult>; error?: unknown }> {
-    return new Promise((resolve, reject) => {
-      const refetch = this.operationResult.refetch(variables as TVariables)
-
-      if (!refetch) {
-        resolve({ data: null })
-        return
-      }
-
-      refetch
-        .then((result) => {
-          resolve({ data: result.data })
-        })
-        .catch(() => {
-          reject(this.operationError().value)
-        })
-    })
-  }
-
-  public load(variables?: TVariables, options?: UseQueryOptions<TResult, TVariables>): void {
-    const operation = this.operationResult as unknown as {
-      load?: (
-        document?: unknown,
-        variables?: TVariables,
-        options?: UseQueryOptions<TResult, TVariables>,
-      ) => false | Promise<TResult>
+    const stop = () => {
+      unsubscribe?.()
+      unsubscribe = undefined
+      stopWatching()
     }
 
-    if (typeof operation.load !== 'function') {
+    if (getCurrentScope()) onScopeDispose(stop)
+
+    return stop
+  }
+
+  /**
+   * Never rejects: a failure is reported once through the error handling and resolves with its
+   * error, since most callers neither await nor catch it and a rejection would go uncaught.
+   */
+  public async fetchMore(
+    options: ObservableQuery.FetchMoreOptions<TResult, TVariables>,
+  ): Promise<SettledResult<TResult>> {
+    const fetchMore = this.operationResult.fetchMore(options)
+    if (!fetchMore) return { data: null }
+
+    try {
+      const result = await fetchMore
+
+      // Apollo hands the merged page to the query from a timeout set before this resolves, and
+      //   drops it if another `fetchMore` starts first - callers read `result()` right after.
+      await new Promise((delivered) => setTimeout(delivered))
+
+      return { data: (result.result ?? null) as Maybe<TResult> }
+    } catch (error) {
+      const errorLike = toErrorLike(error)
+
+      // A failed page leaves the query itself untouched, so `onError` never hears of it.
+      if (errorLike.name !== 'AbortError') this.handleError(errorLike)
+
+      return { data: null, error: errorLike }
+    }
+  }
+
+  /**
+   * Never rejects: a failure is reported once through the error handling and resolves with its
+   * error, since most callers neither await nor catch it and a rejection would go uncaught.
+   */
+  public async refetch(variables?: Partial<TVariables>): Promise<SettledResult<TResult>> {
+    const refetch = this.operationResult.refetch(variables as TVariables)
+    if (!refetch) return { data: null }
+
+    try {
+      const result = await refetch
+
+      return { data: (result?.result ?? null) as Maybe<TResult> }
+    } catch (error) {
+      // A failed refetch is the query's own error, `onError` already reported it.
+      return { data: null, error: this.operationError().value ?? toErrorLike(error) }
+    }
+  }
+
+  /**
+   * Starts a lazy query. Does nothing for a query created with "useQuery".
+   */
+  public load(variables?: TVariables): void {
+    const operation = this.operationResult
+
+    if (!('load' in operation) || typeof operation.load !== 'function') {
       return
     }
 
-    const result = operation.load(undefined, variables, options)
-    if (result instanceof Promise) {
-      // error is handled in BaseHandler
-      result.catch(() => {})
-    }
+    this.loadCalled = true
+
+    // error is handled in BaseHandler
+    operation.load(variables).catch(() => {})
   }
 
+  /**
+   * True for a lazy query which was not loaded yet.
+   */
   public isFirstRun(): boolean {
-    return this.operationResult.forceDisabled.value
+    return 'load' in this.operationResult && !this.loadCalled
   }
 
   public start(): void {
@@ -338,7 +394,44 @@ export default class QueryHandler<
     )
   }
 
-  public onResult(callback: (result: ApolloQueryResult<TResult | undefined>) => void) {
-    return this.operationResult.onResult(callback)
+  /**
+   * Calls back with every new result, like vue-apollo v4 did: the state changes
+   * which v5 reports in addition - no data yet, or the previous data repeated
+   * while a refetch is loading - are left out.
+   */
+  public onResult(callback: (result: QueryHandlerResult<TResult>) => void) {
+    let lastData: TResult | undefined
+
+    const filteredCallback = (result: QueryHandlerResult<TResult>) => {
+      if (result.data === undefined) return
+      if (result.loading && result.data === lastData) return
+
+      lastData = result.data
+
+      callback(result)
+    }
+
+    // Cast: vueuse's `Callback<TResult>` is a conditional type that stays
+    // unresolved on the open generic and accepts no callback at all.
+    const onNextState = this.operationResult.onNextState as (
+      fn: (state: {
+        result: TResult | undefined
+        loading: boolean
+        networkStatus: number
+        error?: ErrorLike
+      }) => void,
+    ) => { off: () => void }
+
+    return onNextState((state) => {
+      // An error state is reported through `onError` only (the error policy is
+      // never changed from 'none' here).
+      if (state.error) return
+
+      filteredCallback({
+        data: state.result,
+        loading: state.loading,
+        networkStatus: state.networkStatus,
+      })
+    })
   }
 }

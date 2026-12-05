@@ -23,7 +23,7 @@ describe('CommonTicketStateIndicator.vue', () => {
       label: 'open',
     })
 
-    expect(view.getByRole('group')).toHaveClass('common-badge-warning')
+    expect(view.getByRole('group')).toHaveClass('common-badge-open')
     expect(view.getByRole('group')).toHaveTextContent('open')
   })
 
@@ -35,6 +35,16 @@ describe('CommonTicketStateIndicator.vue', () => {
 
     expect(view.getByRole('group')).toHaveClass('common-badge-tertiary')
     expect(view.getByRole('group')).toHaveTextContent('pending reminder')
+  })
+
+  it('renders pending reached state correctly', () => {
+    const view = renderCommonTicketStateIndicator({
+      colorCode: EnumTicketStateColorCode.PendingReached,
+      label: 'pending reminder',
+    })
+
+    expect(view.getByRole('group')).toHaveTextContent('pending reminder')
+    expect(view.getByIconName('clock-fill')).toBeInTheDocument()
   })
 
   it('renders escalated state correctly', () => {

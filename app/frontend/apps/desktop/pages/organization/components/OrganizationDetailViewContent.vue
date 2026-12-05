@@ -4,7 +4,7 @@
 import { computed, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
 
-import ObjectAttributes from '#shared/components/ObjectAttributes/ObjectAttributes.vue'
+import EntityAttributes from '#shared/components/EntityAttributes/EntityAttributes.vue'
 import { useReducedMotion } from '#shared/composables/useReducedMotion.ts'
 import { useOrganizationDetail } from '#shared/entities/organization/composables/useOrganizationDetail.ts'
 import { useOrganizationEntity } from '#shared/entities/organization/composables/useOrganizationEntity.ts'
@@ -27,6 +27,7 @@ import CommonSimpleEntityList from '#desktop/components/CommonSimpleEntityList/C
 import { EntityType } from '#desktop/components/CommonSimpleEntityList/types.ts'
 import LayoutContent from '#desktop/components/layout/LayoutContent.vue'
 import OrganizationTicketBarChart from '#desktop/components/Ticket/TicketBarChart/OrganizationTicketBarChart.vue'
+import { useObjectReferenceShortcut } from '#desktop/composables/useObjectReferenceShortcut.ts'
 import { usePage } from '#desktop/composables/usePage.ts'
 import { useScrollPosition } from '#desktop/composables/useScrollPosition.ts'
 import { useTicketByOrganizationUpdatesSubscription } from '#desktop/entities/ticket/graphql/subscriptions/ticketByOrganizationUpdates.api.ts'
@@ -48,7 +49,7 @@ const organizationId = computed(() => convertToGraphQLId('Organization', props.i
 const {
   organization,
   loadingWithoutCachedResult,
-  objectAttributes,
+  entityAttributes,
   organizationMembers,
   fetchMoreMembers,
 } = useOrganizationDetail(
@@ -63,6 +64,11 @@ const {
 )
 
 const { organizationDisplayName } = useOrganizationEntity(organization)
+
+useObjectReferenceShortcut(() => ({
+  title: organizationDisplayName.value,
+  path: organization.value && `/organizations/${organization.value.internalId}`,
+}))
 
 usePage({
   metaTitle: organizationDisplayName,
@@ -85,14 +91,10 @@ const { hasPermission } = useSessionStore()
 const chartInstance = useTemplateRef('chart')
 
 const organizationTicketsSubscription = new SubscriptionHandler(
-  useTicketByOrganizationUpdatesSubscription(
-    () => ({
-      organizationId: organizationId.value,
-    }),
-    {
-      enabled: hasPermission('ticket.agent'),
-    },
-  ),
+  useTicketByOrganizationUpdatesSubscription({
+    variables: { organizationId },
+    enabled: hasPermission('ticket.agent'),
+  }),
 )
 
 organizationTicketsSubscription.onResult(({ data }) => {
@@ -178,8 +180,8 @@ const scrollTo = (position: 'start' | 'end' = 'end') => {
                 </template>
               </CommonSimpleEntityList>
             </CommonSectionContainer>
-            <ObjectAttributes
-              :attributes="objectAttributes"
+            <EntityAttributes
+              :attributes="entityAttributes"
               :object="organization"
               :skip-attributes="['name']"
               :inline-editable="{ note: useOrganizationNoteUpdateMutation }"

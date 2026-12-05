@@ -126,7 +126,7 @@ class KnowledgeBase::CategoriesController < KnowledgeBase::BaseController
   end
 
   def load_knowledge_base
-    @knowledge_base = KnowledgeBase.find params[:knowledge_base_id]
-    @category = @knowledge_base.categories.find params[:id] if params.key? :id
+    @knowledge_base = KnowledgeBase.find params.expect(:knowledge_base_id)
+    @category = @knowledge_base.categories.find params.expect(:id) if params.key? :id
   end
 end

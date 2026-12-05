@@ -55,6 +55,8 @@ describe('Translations Store', () => {
   const translations = useTranslationsStore()
   mockClient()
 
+  const load = async (locale: string) => (await translations.fetch(locale))()
+
   beforeEach(() => {
     localStorage.clear()
   })
@@ -66,7 +68,7 @@ describe('Translations Store', () => {
   })
 
   it('loads translations without cache', async () => {
-    await translations.load('de-de')
+    await load('de-de')
 
     expect(lastQueryResult.isCacheStillValid).toBe(false)
     expect(translations.cacheKey.length).toBeGreaterThan(5)
@@ -75,11 +77,25 @@ describe('Translations Store', () => {
   })
 
   it('switch to en-us translations', async () => {
-    await translations.load('en-us')
+    await load('en-us')
 
     expect(lastQueryResult.isCacheStillValid).toBe(false)
     expect(translations.cacheKey.length).toBeGreaterThan(5)
     expect(translations.translationData).toHaveProperty('Login', 'Login (translated)')
+  })
+
+  it('applies the fetched translations only when asked to', async () => {
+    await load('en-us')
+    localStorage.clear()
+
+    const applyTranslations = await translations.fetch('de-de')
+
+    expect(i18n.t('Login')).toBe('Login (translated)')
+    expect(localStorage.getItem(LOCAL_STORAGE_KEY)).toBeNull()
+
+    applyTranslations()
+
+    expect(i18n.t('Login')).toBe('Anmeldung')
   })
 
   it('loads translations from a warm cache', async () => {
@@ -94,7 +110,7 @@ describe('Translations Store', () => {
       }),
     )
 
-    await translations.load('de-de')
+    await load('de-de')
 
     expect(lastQueryResult.isCacheStillValid).toBe(true)
     expect(lastQueryResult.translations).toStrictEqual({})

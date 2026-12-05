@@ -9,10 +9,12 @@ import { useFocusWhenTyping } from '#shared/composables/useFocusWhenTyping.ts'
 import { useOnEmitter } from '#shared/composables/useOnEmitter.ts'
 import { useTrapTab } from '#shared/composables/useTrapTab.ts'
 import { useTraverseOptions } from '#shared/composables/useTraverseOptions.ts'
+import { i18n } from '#shared/i18n.ts'
 import { useLocaleStore } from '#shared/stores/locale.ts'
 import stopEvent from '#shared/utils/events.ts'
 import testFlags from '#shared/utils/testFlags.ts'
 
+import { useAcceptSelection } from '#desktop/components/CommonSelect/useAcceptSelection.ts'
 import { useCommonSelect } from '#desktop/components/CommonSelect/useCommonSelect.ts'
 import { useTransitionCollapse } from '#desktop/composables/useTransitionCollapse.ts'
 import { useTransitionConfig } from '#desktop/composables/useTransitionConfig.ts'
@@ -74,7 +76,7 @@ let inputElementBounds: UseElementBoundingReturn
 let windowHeight: Ref<number>
 
 const hasDirectionUp = computed(() => {
-  if (!inputElementBounds || !windowHeight) return false
+  if (!inputElementBounds) return false
   return inputElementBounds.y.value > windowHeight.value / 2
 })
 
@@ -346,8 +348,19 @@ const getParentLabels = (option: FlatSelectOption) =>
 const { transitions } = useTransitionConfig()
 const { collapseEnter, collapseAfterEnter, collapseLeave } = useTransitionCollapse()
 
+const { hasSelection, acceptSelectionAction } = useAcceptSelection(() => props.multiple, localValue)
+
+const selectAllLabel = computed(() =>
+  props.currentPath.length ? i18n.t('select visible options') : i18n.t('select all options'),
+)
+
 const hasTopElement = computed(
-  () => !!(props.currentPath.length || (props.multiple && hasMoreSelectableOptions)),
+  () =>
+    !!(
+      props.currentPath.length ||
+      hasSelection.value ||
+      (props.multiple && hasMoreSelectableOptions.value)
+    ),
 )
 </script>
 
@@ -397,19 +410,37 @@ const hasTopElement = computed(
               >
                 {{ $t('Back') }}
               </CommonLabel>
-              <CommonLabel
-                v-if="multiple && hasMoreSelectableOptions"
-                class="ms-auto text-blue-800! focus-visible-app-default hover:text-contrast! focus-visible:rounded-xs"
-                prefix-icon="check-all"
-                size="small"
-                role="button"
-                tabindex="0"
-                @click.stop="selectAll(true)"
-                @keypress.enter.prevent.stop="selectAll()"
-                @keypress.space.prevent.stop="selectAll()"
-              >
-                {{ currentPath.length ? $t('select visible options') : $t('select all options') }}
-              </CommonLabel>
+              <!-- A narrow dropdown cuts the actions off rather than wrapping them; the tooltip has the rest. -->
+              <div class="ms-auto flex min-w-0 gap-2">
+                <CommonLabel
+                  v-if="hasSelection"
+                  v-tooltip="$t(acceptSelectionAction.label)"
+                  class="min-w-0 text-blue-800! focus-visible-app-default hover:text-contrast! focus-visible:rounded-xs"
+                  :prefix-icon="acceptSelectionAction.icon"
+                  size="small"
+                  role="button"
+                  tabindex="0"
+                  @click.stop="closeDropdown()"
+                  @keypress.enter.prevent.stop="closeDropdown()"
+                  @keypress.space.prevent.stop="closeDropdown()"
+                >
+                  <span class="truncate">{{ $t(acceptSelectionAction.label) }}</span>
+                </CommonLabel>
+                <CommonLabel
+                  v-if="multiple && hasMoreSelectableOptions"
+                  v-tooltip="selectAllLabel"
+                  class="min-w-0 text-blue-800! focus-visible-app-default hover:text-contrast! focus-visible:rounded-xs"
+                  prefix-icon="check-all"
+                  size="small"
+                  role="button"
+                  tabindex="0"
+                  @click.stop="selectAll(true)"
+                  @keypress.enter.prevent.stop="selectAll()"
+                  @keypress.space.prevent.stop="selectAll()"
+                >
+                  <span class="truncate">{{ selectAllLabel }}</span>
+                </CommonLabel>
+              </div>
             </div>
             <div
               :aria-label="$t('Select…')"

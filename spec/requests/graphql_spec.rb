@@ -17,13 +17,21 @@ RSpec.describe 'GraphQL', type: :request do
     let(:private_key_string) { 'private string to be redacted' }
     let(:password_string)    { 'testpassword' }
     let(:idp_cert_string)    { 'idp_cert_value' }
+    let(:otp_secret_string)  { 'OTPSECRETVALUE' }
 
     let(:variables) do
       {
-        testing:     testing_string,
-        privateKey:  private_key_string,
-        newPassword: password_string,
-        idpCert:     idp_cert_string
+        testing:        testing_string,
+        privateKey:     private_key_string,
+        newPassword:    password_string,
+        idpCert:        idp_cert_string,
+        configuration:  {
+          secret:           otp_secret_string,
+          provisioning_uri: "otpauth://totp/Zammad:agent?secret=#{otp_secret_string}&issuer=Zammad",
+        },
+        twoFactorSetup: {
+          provisioningUri: "otpauth://totp/Zammad:agent?secret=#{otp_secret_string}&issuer=Zammad",
+        },
       }
     end
 
@@ -38,6 +46,7 @@ RSpec.describe 'GraphQL', type: :request do
           .and(not_include(private_key_string))
           .and(not_include(password_string))
           .and(not_include(idp_cert_string))
+          .and(not_include(otp_secret_string))
       end
     end
   end
@@ -104,10 +113,11 @@ RSpec.describe 'GraphQL', type: :request do
       authenticated_as(user, via: :browser)
     end
 
-    it 'accepts a session of an active user' do
+    it 'accepts a session of an active user', :aggregate_failures do
       post '/graphql', params: { query: '{ currentUser { id } }' }, as: :json
 
       expect(response).to have_http_status(:ok)
+      expect(json_response.dig('data', 'currentUser', 'id')).to eq(user.to_global_id.to_s)
     end
 
     # Bypasses the callback that drops the user's sessions (see User::TerminatesSessions), so
@@ -144,10 +154,11 @@ RSpec.describe 'GraphQL', type: :request do
         get "/api/v1/sessions/switch/#{agent.id}", as: :json
       end
 
-      it 'accepts it while the admin is active' do
+      it 'accepts it while the admin is active', :aggregate_failures do
         post '/graphql', params: { query: '{ currentUser { id } }' }, as: :json
 
         expect(response).to have_http_status(:ok)
+        expect(json_response.dig('data', 'currentUser', 'id')).to eq(agent.to_global_id.to_s)
       end
 
       # Bypasses the callback that drops the admin's sessions, as above.

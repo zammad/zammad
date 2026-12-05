@@ -66,7 +66,8 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
         end
       end
     end
-    let!(:workflow) do
+    let(:module_matches) { [] }
+    let(:workflow) do
       create(:core_workflow,
              object:             'Ticket',
              condition_selected: {
@@ -77,14 +78,17 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
              })
     end
 
-    describe 'with "match all modules" false' do
-      let(:operator) { 'match all modules' }
-
-      before do
-        stub_const 'CoreWorkflow::Custom::Testa', custom_class_false
-        stub_const 'CoreWorkflow::Custom::Testb', custom_class_false
-        stub_const 'CoreWorkflow::Custom::Testc', custom_class_false
+    before do
+      module_matches.zip(modules).each do |module_match, module_path|
+        stub_const module_path, module_match ? custom_class_true : custom_class_false
       end
+
+      workflow
+    end
+
+    describe 'with "match all modules" false' do
+      let(:operator)       { 'match all modules' }
+      let(:module_matches) { [false, false, false] }
 
       it 'does not match' do
         expect(result[:matched_workflows]).not_to include(workflow.id)
@@ -92,13 +96,8 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
     end
 
     describe 'with "match all modules" true' do
-      let(:operator) { 'match all modules' }
-
-      before do
-        stub_const 'CoreWorkflow::Custom::Testa', custom_class_true
-        stub_const 'CoreWorkflow::Custom::Testb', custom_class_true
-        stub_const 'CoreWorkflow::Custom::Testc', custom_class_true
-      end
+      let(:operator)       { 'match all modules' }
+      let(:module_matches) { [true, true, true] }
 
       it 'does match' do
         expect(result[:matched_workflows]).to include(workflow.id)
@@ -115,13 +114,8 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
     end
 
     describe 'with "match one module" true' do
-      let(:operator) { 'match one module' }
-
-      before do
-        stub_const 'CoreWorkflow::Custom::Testa', custom_class_false
-        stub_const 'CoreWorkflow::Custom::Testb', custom_class_false
-        stub_const 'CoreWorkflow::Custom::Testc', custom_class_true
-      end
+      let(:operator)       { 'match one module' }
+      let(:module_matches) { [false, false, true] }
 
       it 'does match' do
         expect(result[:matched_workflows]).to include(workflow.id)
@@ -129,13 +123,8 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
     end
 
     describe 'with "match one module" false' do
-      let(:operator) { 'match one module' }
-
-      before do
-        stub_const 'CoreWorkflow::Custom::Testa', custom_class_false
-        stub_const 'CoreWorkflow::Custom::Testb', custom_class_false
-        stub_const 'CoreWorkflow::Custom::Testc', custom_class_false
-      end
+      let(:operator)       { 'match one module' }
+      let(:module_matches) { [false, false, false] }
 
       it 'does not match' do
         expect(result[:matched_workflows]).not_to include(workflow.id)
@@ -152,13 +141,8 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
     end
 
     describe 'with "match no modules" true' do
-      let(:operator) { 'match no modules' }
-
-      before do
-        stub_const 'CoreWorkflow::Custom::Testa', custom_class_false
-        stub_const 'CoreWorkflow::Custom::Testb', custom_class_false
-        stub_const 'CoreWorkflow::Custom::Testc', custom_class_false
-      end
+      let(:operator)       { 'match no modules' }
+      let(:module_matches) { [false, false, false] }
 
       it 'does match' do
         expect(result[:matched_workflows]).to include(workflow.id)
@@ -166,13 +150,8 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
     end
 
     describe 'with "match no modules" false' do
-      let(:operator) { 'match no modules' }
-
-      before do
-        stub_const 'CoreWorkflow::Custom::Testa', custom_class_true
-        stub_const 'CoreWorkflow::Custom::Testb', custom_class_true
-        stub_const 'CoreWorkflow::Custom::Testc', custom_class_true
-      end
+      let(:operator)       { 'match no modules' }
+      let(:module_matches) { [true, true, true] }
 
       it 'does not match' do
         expect(result[:matched_workflows]).not_to include(workflow.id)
@@ -185,6 +164,121 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
 
       it 'does match' do
         expect(result[:matched_workflows]).to include(workflow.id)
+      end
+    end
+
+    describe 'with an unregistered module' do
+      let(:modules) { ['CoreWorkflow::Custom::Testa', 'UnregisteredModule'] }
+      let(:module_matches) { [true] }
+      let(:unregistered_class) do
+        Class.new do
+          def initialize(*); end
+
+          def selected_attribute_match?
+            true
+          end
+        end
+      end
+      let(:workflow) do
+        build(:core_workflow,
+              object:             'Ticket',
+              condition_selected: {
+                'custom.module': {
+                  operator: operator,
+                  value:    modules,
+                },
+              }).tap { |core_workflow| core_workflow.save!(validate: false) }
+      end
+
+      before do
+        stub_const 'UnregisteredModule', unregistered_class
+        allow(unregistered_class).to receive(:new)
+      end
+
+      describe 'with "match all modules"' do
+        let(:operator) { 'match all modules' }
+
+        it 'does not match and does not instantiate the module', :aggregate_failures do
+          expect(result[:matched_workflows]).not_to include(workflow.id)
+          expect(unregistered_class).not_to have_received(:new)
+        end
+      end
+
+      describe 'with "match one module"' do
+        let(:operator)       { 'match one module' }
+        let(:module_matches) { [false] }
+
+        it 'does not match and does not instantiate the module', :aggregate_failures do
+          expect(result[:matched_workflows]).not_to include(workflow.id)
+          expect(unregistered_class).not_to have_received(:new)
+        end
+      end
+
+      describe 'with "match no modules"' do
+        let(:operator)       { 'match no modules' }
+        let(:module_matches) { [false] }
+
+        it 'does match and does not instantiate the module', :aggregate_failures do
+          expect(result[:matched_workflows]).to include(workflow.id)
+          expect(unregistered_class).not_to have_received(:new)
+        end
+      end
+    end
+  end
+
+  describe '.perform - Perform - Custom module' do
+    let(:custom_class) do
+      Class.new(CoreWorkflow::Custom::Backend) do
+        def perform
+          result('hide', 'priority_id')
+        end
+      end
+    end
+    let(:workflow) do
+      create(:core_workflow,
+             object:  'Ticket',
+             perform: {
+               'custom.module': {
+                 execute: ['CoreWorkflow::Custom::Testa'],
+               },
+             })
+    end
+
+    before do
+      stub_const 'CoreWorkflow::Custom::Testa', custom_class
+      workflow
+    end
+
+    it 'does perform the module' do
+      expect(result[:visibility]['priority_id']).to eq('hide')
+    end
+
+    describe 'with an unregistered module' do
+      let(:unregistered_class) do
+        Class.new do
+          def initialize(*); end
+
+          def perform; end
+        end
+      end
+      let(:workflow) do
+        build(:core_workflow,
+              object:  'Ticket',
+              perform: {
+                'custom.module': {
+                  execute: ['UnregisteredModule'],
+                },
+              }).tap { |core_workflow| core_workflow.save!(validate: false) }
+      end
+
+      before do
+        stub_const 'UnregisteredModule', unregistered_class
+        allow(unregistered_class).to receive(:new)
+      end
+
+      it 'does not instantiate the module', :aggregate_failures do
+        expect(result[:matched_workflows]).to include(workflow.id)
+        expect(unregistered_class).not_to have_received(:new)
       end
     end
   end
@@ -756,6 +850,143 @@ RSpec.describe 'CoreWorkflow > Action', type: :model do
         expect(field2_values)
           .to include('Incident::Hardware::Mouse')
           .and not_include('Incident::Hardware')
+      end
+    end
+  end
+
+  describe '.perform - Option actions on a field missing from the screen' do
+    let(:result) { CoreWorkflow.perform(payload: payload, user: ticket_customer) }
+
+    {
+      'auto_select' => [true,   []],
+      'select'      => ['3',    []],
+      'add_option'  => [['3'],  ['3']],
+    }.each do |operator, (value, expected_values)|
+      it "does not fail for #{operator}" do
+        create(:core_workflow,
+               object:  'Ticket',
+               perform: {
+                 'ticket.owner_id': {
+                   'operator' => operator,
+                   operator   => value
+                 },
+               })
+
+        expect(result[:restrict_values]['owner_id'].to_a).to eq(expected_values)
+      end
+    end
+  end
+
+  describe '.perform - Saved value of a field missing from the params after option restriction' do
+    let(:priority_low)                 { Ticket::Priority.find_by(name: '1 low') }
+    let(:priority_normal)              { Ticket::Priority.find_by(name: '2 normal') }
+    let(:priority_high)                { Ticket::Priority.find_by(name: '3 high') }
+    let(:additional_ticket_attributes) { { priority: priority_high } }
+    let(:payload) do
+      base_payload.merge('screen' => 'edit', 'params' => { 'id' => ticket.id })
+    end
+
+    before do
+      create(:core_workflow,
+             object:             'Ticket',
+             condition_selected: {
+               'ticket.priority_id': {
+                 operator: 'is',
+                 value:    [priority_high.id.to_s],
+               },
+             },
+             perform:            {
+               'ticket.owner_id': {
+                 operator: 'hide',
+                 hide:     'true'
+               },
+             })
+    end
+
+    it 'matches the selected condition with the saved value' do
+      expect(result[:visibility]['owner_id']).to eq('hide')
+    end
+
+    context 'with remove_option on the missing field' do
+      before do
+        create(:core_workflow,
+               object:  'Ticket',
+               perform: {
+                 'ticket.priority_id': {
+                   operator:      'remove_option',
+                   remove_option: [priority_low.id.to_s]
+                 },
+               })
+      end
+
+      it 'matches the selected condition with the saved value' do
+        expect(result[:visibility]['owner_id']).to eq('hide')
+      end
+    end
+
+    context 'with set_fixed_to on the missing field' do
+      before do
+        create(:core_workflow,
+               object:  'Ticket',
+               perform: {
+                 'ticket.priority_id': {
+                   operator:     'set_fixed_to',
+                   set_fixed_to: [priority_normal.id.to_s, priority_high.id.to_s]
+                 },
+               })
+      end
+
+      it 'matches the selected condition with the saved value' do
+        expect(result[:visibility]['owner_id']).to eq('hide')
+      end
+    end
+
+    context 'with a saved owner' do
+      let(:owner)                        { create(:agent, groups: [group]) }
+      let(:additional_ticket_attributes) { { owner: owner } }
+      let(:payload) do
+        base_payload.merge('screen' => 'edit', 'params' => { 'id' => ticket.id, 'group_id' => ticket.group_id.to_s })
+      end
+
+      before do
+        create(:core_workflow,
+               object:             'Ticket',
+               condition_selected: {
+                 'ticket.owner_id': {
+                   operator: 'is',
+                   value:    [owner.id.to_s],
+                 },
+               },
+               perform:            {
+                 'ticket.priority_id': {
+                   operator: 'hide',
+                   hide:     'true'
+                 },
+               })
+      end
+
+      it 'matches the selected condition with the saved owner' do
+        expect(result[:visibility]['priority_id']).to eq('hide')
+      end
+
+      context 'with set_fixed_to on the missing owner field' do
+        let(:owners) { create_list(:agent, 2, groups: [group]) }
+        let(:owner)  { owners.last }
+
+        before do
+          create(:core_workflow,
+                 object:  'Ticket',
+                 perform: {
+                   'ticket.owner_id': {
+                     operator:     'set_fixed_to',
+                     set_fixed_to: owners.map { |user| user.id.to_s }
+                   },
+                 })
+        end
+
+        it 'matches the selected condition with the saved owner' do
+          expect(result[:visibility]['priority_id']).to eq('hide')
+        end
       end
     end
   end

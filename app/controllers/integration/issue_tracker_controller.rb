@@ -22,7 +22,7 @@ class Integration::IssueTrackerController < ApplicationController
 
   def query
     response = if params[:ticket_id]
-                 ticket = Ticket.find(params[:ticket_id])
+                 ticket = Ticket.find(params.expect(:ticket_id))
                  authorize!(ticket, :agent_read_access?)
                  Service::Ticket::ExternalReferences::IssueTracker::TicketList.execute(
                    type:   integration_type,
@@ -39,7 +39,7 @@ class Integration::IssueTrackerController < ApplicationController
       result:   'ok',
       response: response,
     }
-  rescue Pundit::NotAuthorizedError, ActiveRecord::RecordNotFound
+  rescue Pundit::NotAuthorizedError, ActiveRecord::RecordNotFound, ActionController::ParameterMissing
     raise
   rescue => e
     logger.error e
@@ -51,7 +51,7 @@ class Integration::IssueTrackerController < ApplicationController
   end
 
   def update
-    ticket = Ticket.find(params[:ticket_id])
+    ticket = Ticket.find(params.expect(:ticket_id))
     authorize!(ticket, :agent_read_access?)
     ticket.with_lock do
       ticket.preferences[integration_type.to_sym] ||= {}

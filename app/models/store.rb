@@ -2,6 +2,8 @@
 
 class Store < ApplicationModel
   PREFERENCES_SIZE_MAX = 2400
+  RESIZE_PIXELS_MAX    = 50_000_000
+  RESIZABLE_SIGNATURES = ["\x89PNG".b, "\xFF\xD8\xFF".b].freeze
 
   belongs_to :created_by,   class_name: 'User', optional: true
   belongs_to :store_object, class_name: 'Store::Object', optional: true
@@ -169,26 +171,6 @@ returns
     image_resize(file.content, 1800)
   end
 
-=begin
-
-get content of file in OCR size
-
-  store = Store.find(store_id)
-  content_as_string = store.content_ocr
-
-returns
-
-  content_as_string
-
-=end
-
-  def content_ocr
-    file = Store::File.find_by(id: store_file_id)
-    raise "No such file #{store_file_id}!" if !file
-
-    image_resize(file.content, 2000, no_cache: true) || file.content
-  end
-
   def attributes_for_display
     slice :id, :store_file_id, :filename, :size, :preferences
   end
@@ -201,6 +183,11 @@ returns
 
   def inline?
     preferences['Content-Disposition'] == 'inline'
+  end
+
+  # @return [String] the type the file was stored with, without its parameters, empty where it has none
+  def mime_type
+    preferences.values_at('Content-Type', 'Mime-Type').filter_map { it.to_s.split(';').first.to_s.strip.downcase.presence }.first.to_s
   end
 
   private
@@ -235,31 +222,29 @@ returns
   end
 
   def image_resize_via_temp_file(content, width)
-    temp_file = ::Tempfile.new
-    temp_file.binmode
-    temp_file.write(content)
-    temp_file.close
-    image = Rszr::Image.load(temp_file.path)
+    Service::ImageProcessing::ValidateDecodable.execute(content:, signatures: RESIZABLE_SIGNATURES, pixels_max: RESIZE_PIXELS_MAX) do |path|
+      image = Rszr::Image.load(path)
 
-    # do not resize image if image is smaller or already same size
-    return if image.width <= width
+      # do not resize image if image is smaller or already same size
+      next if image.width <= width
 
-    # do not resize image if new height is smaller then 7px (images
-    # with small height are usually useful to resize)
-    ratio = image.width / width
-    return if image.height / ratio <= 6
+      # do not resize image if new height is smaller then 7px (images
+      # with small height are usually useful to resize)
+      ratio = image.width / width
+      next if image.height / ratio <= 6
 
-    original_format = image.format
+      original_format = image.format
 
-    image.resize!(width, :auto)
-    temp_file_resize = ::Tempfile.new.path
-    image.save(temp_file_resize, format: original_format)
-    ::File.binread(temp_file_resize)
+      image.resize!(width, :auto)
+      temp_file_resize = ::Tempfile.new.path
+      image.save(temp_file_resize, format: original_format)
+      ::File.binread(temp_file_resize)
+    end
+  rescue Service::ImageProcessing::ValidateDecodable::EmptyImageError
+    nil
   end
 
-  def image_resize(content, width, no_cache: false)
-    return image_resize_via_temp_file(content, width) if no_cache
-
+  def image_resize(content, width)
     local_sha = Digest::SHA256.hexdigest(content)
 
     Rails.cache.fetch("#{self.class}/image-resize-#{local_sha}_#{width}", expires_in: 6.months) do

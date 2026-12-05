@@ -107,6 +107,7 @@ class App.KeyboardShortcutPlugin extends App.Controller
 
                 $(document).on('keydown.shortcuts', {keys: modifier}, (e) =>
                   return if App.KeyboardShortcutPlugin.isDisabled()
+                  return if shortcut.setting && !App.Config.get(shortcut.setting)
                   return if shortcut.onlyOutsideInputs && App.KeyboardShortcutPlugin.isInput()
                   return if shortcut.onlyWithoutSelection && App.KeyboardShortcutPlugin.hasSelection()
                   e.preventDefault()
@@ -125,6 +126,7 @@ class App.KeyboardShortcutPlugin extends App.Controller
       for area in areas
         for item in area.content
           for shortcut in item.shortcuts
+            continue if shortcut.setting && !App.Config.get(shortcut.setting)
             if shortcut.globalEvent is e
               shortcut.callback(shortcut)
     )
@@ -145,6 +147,7 @@ App.Config.set(
               hotkeys: [true, false]
               onlyOutsideInputs: true
               description: __('Dashboard')
+              setting: 'dashboard'
               globalEvent: 'dashboard'
               callback: ->
                 $('#global-search').trigger('blur')
@@ -480,7 +483,7 @@ App.Config.set(
               callback: ->
                 App.Event.trigger('keyboard_shortcuts_close')
                 lastArticleWithReply = $('.active.content .ticket-article .icon-reply').last()
-                lastArticleWithReplyAll = lastArticleWithReply.parent().find('.icon-reply-all')
+                lastArticleWithReplyAll = lastArticleWithReply.closest('.article-actions').find('.icon-reply-all')
                 if lastArticleWithReplyAll.get(0)
                   lastArticleWithReplyAll.trigger('click')
                   return
@@ -650,19 +653,19 @@ App.Config.set(
             {
               key: '1'
               hotkeys: true,
-              description: __('Format as h1 heading')
+              description: __('Format as H1 heading')
               globalEvent: 'richtext-h1'
             }
             {
               key: '2'
               hotkeys: true,
-              description: __('Format as h2 heading')
+              description: __('Format as H2 heading')
               globalEvent: 'richtext-h2'
             }
             {
               key: '3'
               hotkeys: true,
-              description: __('Format as h3 heading')
+              description: __('Format as H3 heading')
               globalEvent: 'richtext-h3'
             }
             {

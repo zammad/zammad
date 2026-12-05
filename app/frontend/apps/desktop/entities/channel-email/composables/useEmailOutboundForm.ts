@@ -8,7 +8,12 @@ import { useForm } from '#shared/components/Form/useForm.ts'
 import type { EmailOutboundData } from '../types/email-inbound-outbound.ts'
 import type { ShallowRef } from 'vue'
 
-export const useEmailOutboundForm = () => {
+interface EmailOutboundFormOptions {
+  // Only for a form which opts in, the other forms built from this schema stay as they are.
+  smtpFieldsAfterHost?: FormSchemaField[]
+}
+
+export const useEmailOutboundForm = (options: EmailOutboundFormOptions = {}) => {
   const formEmailOutbound: ShallowRef<FormRef | undefined> = shallowRef()
 
   const { updateFieldValues, values, formSetErrors, onChangedField } =
@@ -55,7 +60,7 @@ export const useEmailOutboundForm = () => {
               isLayout: true,
               element: 'div',
               attrs: {
-                class: 'grid grid-cols-2 gap-y-2.5 gap-x-3 col-span-2',
+                class: '@container grid grid-cols-2 gap-y-2.5 gap-x-3 col-span-2',
               },
               children: [
                 {
@@ -68,6 +73,7 @@ export const useEmailOutboundForm = () => {
                   },
                   required: true,
                 },
+                ...(options.smtpFieldsAfterHost ?? []),
                 {
                   name: 'user',
                   label: __('User'),
@@ -92,7 +98,7 @@ export const useEmailOutboundForm = () => {
                   name: 'port',
                   label: __('Port'),
                   type: 'text',
-                  outerClass: 'col-span-1',
+                  outerClass: 'col-span-full @md:col-span-1',
                   validation: 'number',
                   props: {
                     maxLength: 6,
@@ -103,8 +109,8 @@ export const useEmailOutboundForm = () => {
                   name: 'sslVerify',
                   label: __('SSL verification'),
                   type: 'toggle',
-                  outerClass: 'col-span-1',
-                  wrapperClass: 'mt-6',
+                  outerClass: 'col-span-full @md:col-span-1',
+                  wrapperClass: '@md:mt-6',
                   value: true,
                   props: {
                     variants: {
@@ -125,6 +131,7 @@ export const useEmailOutboundForm = () => {
     formEmailOutbound,
     emailOutboundSchema,
     emailOutboundFormChangeFields,
+    onEmailOutboundChangedField: onChangedField,
     updateEmailOutboundFieldValues: updateFieldValues,
     formEmailOutboundSetErrors: formSetErrors,
     formEmailOutboundValues: values,

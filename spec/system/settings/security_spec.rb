@@ -1,6 +1,7 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 require 'rails_helper'
+require 'system/examples/settings_tabs_routing_examples'
 
 RSpec.describe 'Manage > Settings > Security', type: :system do
   describe 'Manage Two-Factor Authentication' do
@@ -21,10 +22,12 @@ RSpec.describe 'Manage > Settings > Security', type: :system do
 
         click "label[for='#{method_checkbox}']"
 
+        wait_for_setting(method_setting, true)
         expect(Setting.find_by(name: method_setting).state_current['value']).to be(true)
 
         click "label[for='#{method_checkbox}']"
 
+        wait_for_setting(method_setting, false)
         expect(Setting.find_by(name: method_setting).state_current['value']).to be(false)
       end
     end
@@ -36,6 +39,7 @@ RSpec.describe 'Manage > Settings > Security', type: :system do
         click "[data-attribute-name='#{setting_name}'] .columnSelect-column--sidebar .columnSelect-option", exact_text: 'Customer'
         click "##{setting_name} .btn--primary"
 
+        wait.until { Setting.get(setting_name).include?(Role.find_by(name: 'Customer').id.to_s) }
         expect(Setting.find_by(name: setting_name).state_current['value']).to include(
           Role.find_by(name: 'Customer').id.to_s
         )
@@ -43,6 +47,7 @@ RSpec.describe 'Manage > Settings > Security', type: :system do
         click "[data-attribute-name='#{setting_name}'] .columnSelect-column--selected .columnSelect-option", exact_text: 'Customer'
         click "##{setting_name} .btn--primary"
 
+        wait.until { Setting.get(setting_name).exclude?(Role.find_by(name: 'Customer').id.to_s) }
         expect(Setting.find_by(name: setting_name).state_current['value']).not_to include(
           Role.find_by(name: 'Customer').id.to_s
         )
@@ -103,6 +108,7 @@ RSpec.describe 'Manage > Settings > Security', type: :system do
 
           it 'does not have authentication button in login page' do
             visit 'login'
+            expect(page).to have_css('#login')
             expect(page).to have_no_button(display_name)
           end
         end
@@ -240,6 +246,113 @@ RSpec.describe 'Manage > Settings > Security', type: :system do
 
       include_examples 'for third-party applications button in login page'
       include_examples 'for third-party applications settings'
+
+      context 'with the trusted IPs warning', authenticated_as: true do
+        let(:warning) { 'The list of allowed SSO IP addresses is empty' }
+        let(:sso_enabled) { true }
+        let(:trusted_ips) { '' }
+
+        before do
+          Setting.set('auth_sso', sso_enabled)
+          Setting.set('auth_sso_trusted_ips', trusted_ips)
+
+          visit '/#settings/security'
+
+          within :active_content do
+            click 'a[href="#third_party_auth"]'
+          end
+        end
+
+        it 'shows the warning while the list is empty and hides it once the list is saved' do
+          within :active_content do
+            expect(page).to have_text(warning)
+
+            within 'form[data-name="auth_sso"]' do
+              fill_in 'auth_sso_trusted_ips', with: '10.0.0.0/8'
+              click_on 'Submit'
+            end
+
+            expect(page).to have_no_text(warning)
+          end
+
+          wait.until { Setting.get('auth_sso_trusted_ips') == '10.0.0.0/8' }
+          expect(Setting.get('auth_sso_trusted_ips')).to eq('10.0.0.0/8')
+        end
+
+        it 'keeps the warning when the list is rejected' do
+          within :active_content do
+            within 'form[data-name="auth_sso"]' do
+              fill_in 'auth_sso_trusted_ips', with: 'not-an-ip'
+              click_on 'Submit'
+            end
+          end
+
+          expect(page).to have_text("'not-an-ip' is not a valid IP address or CIDR range.")
+
+          within :active_content do
+            expect(page).to have_text(warning)
+          end
+        end
+
+        context 'when the list is filled' do
+          let(:trusted_ips) { '10.0.0.0/8' }
+
+          it 'does not show the warning' do
+            within :active_content do
+              expect(page).to have_field('auth_sso_trusted_ips')
+              expect(page).to have_no_text(warning)
+            end
+          end
+        end
+
+        context 'when SSO is disabled' do
+          let(:sso_enabled) { false }
+
+          it 'shows the warning only after SSO is switched on' do
+            within :active_content do
+              expect(page).to have_field('auth_sso_trusted_ips')
+              expect(page).to have_no_text(warning)
+
+              check 'setting-auth_sso', allow_label_click: true
+
+              expect(page).to have_text(warning)
+            end
+          end
+        end
+      end
+
+      context 'with the login source', authenticated_as: true do
+        before do
+          visit '/#settings/security'
+
+          within :active_content do
+            click 'a[href="#third_party_auth"]'
+          end
+        end
+
+        it 'shows the login source below the allowed IP addresses in the same form', :aggregate_failures do
+          within :active_content do
+            within 'form[data-name="auth_sso"]' do
+              expect(page).to have_css('[data-attribute-name="auth_sso_trusted_ips"] ~ [data-attribute-name="auth_sso_login_source"]')
+              expect(page).to have_button('Submit', count: 1)
+            end
+          end
+        end
+
+        it 'saves the allowed IP addresses and the login source with one submit', :aggregate_failures do
+          within :active_content do
+            within 'form[data-name="auth_sso"]' do
+              fill_in 'auth_sso_trusted_ips', with: '10.0.0.0/8'
+              select 'X-Forwarded-User header', from: 'auth_sso_login_source'
+              click_on 'Submit'
+            end
+          end
+
+          wait.until { Setting.get('auth_sso_login_source') == 'x_forwarded_user_header' }
+          expect(Setting.get('auth_sso_trusted_ips')).to eq('10.0.0.0/8')
+          expect(Setting.get('auth_sso_login_source')).to eq('x_forwarded_user_header')
+        end
+      end
     end
 
     describe 'Authentication via Twitter' do
@@ -259,5 +372,9 @@ RSpec.describe 'Manage > Settings > Security', type: :system do
       include_examples 'for third-party applications settings'
       include_examples 'Display callback urls for third-party applications #3622'
     end
+  end
+
+  describe 'tab routing' do
+    it_behaves_like 'routing settings page tabs', 'security', %w[base password two_factor_auth]
   end
 end

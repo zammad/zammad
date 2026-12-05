@@ -10,8 +10,11 @@ import StarterKit from '@tiptap/starter-kit'
 import { common, createLowlight } from 'lowlight'
 
 import AiAssistantTextTools from '#shared/components/Form/fields/FieldEditor/extensions/AiAssistantTextTools.ts'
+import FormSubmitKeys from '#shared/components/Form/fields/FieldEditor/extensions/FormSubmitKeys.ts'
 import HardBreakPlain from '#shared/components/Form/fields/FieldEditor/extensions/HardBreakPlain.ts'
-import Image from '#shared/components/Form/fields/FieldEditor/extensions/Image.ts'
+import Image, {
+  EmbeddedImage,
+} from '#shared/components/Form/fields/FieldEditor/extensions/Image.ts'
 import { IndentExtension } from '#shared/components/Form/fields/FieldEditor/extensions/Indent.ts'
 import KnowledgeBaseSuggestion from '#shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts'
 import Link from '#shared/components/Form/fields/FieldEditor/extensions/Link.ts'
@@ -23,6 +26,7 @@ import {
   MarginLeft,
   MarginRight,
 } from '#shared/components/Form/fields/FieldEditor/extensions/Styles.ts'
+import TextEditingKeys from '#shared/components/Form/fields/FieldEditor/extensions/TextEditingKeys.ts'
 import TextModuleSuggestion from '#shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts'
 import UserMention, {
   UserLink,
@@ -35,6 +39,7 @@ import type {
   EditorExtensionSet,
   FieldEditorProps,
 } from '#shared/components/Form/fields/FieldEditor/types.ts'
+import { getFieldEditorClasses } from '#shared/components/Form/initializeFieldEditor.ts'
 import type { FormFieldContext } from '#shared/components/Form/types/field.ts'
 
 import { HtmlCharacterCount } from './extensions/CharacterCount/HtmlCharacterCount.ts'
@@ -80,7 +85,16 @@ export const getDisabledExtensionNames = (
   return [...new Set([...disabled, ...optedOut])]
 }
 
-export const lowlight = createLowlight(common)
+const lowlight = createLowlight(common)
+
+// The line that shows where dragged content or files land, in the colour of the drop zones where the
+//   app has them.
+const getDropcursorOptions = () => {
+  const { dropCursor } = getFieldEditorClasses()
+  if (!dropCursor) return {}
+
+  return { class: dropCursor, color: false as const, width: 2 }
+}
 
 export const getPlainExtensions = (
   placeholder = '',
@@ -112,6 +126,45 @@ export const getPlainExtensions = (
       : {},
   ),
   HardBreakPlain,
+  FormSubmitKeys,
+  Placeholder.configure({
+    placeholder,
+  }),
+]
+
+// HTML without formatting: paragraphs, line breaks and the links that come with inserted content,
+//   as their address is part of what is said. The limit counts the text, not the HTML, as an
+//   embedded image would use it up on its own.
+export const getReducedExtensions = (
+  placeholder = '',
+  meta: FieldEditorProps['meta'],
+): Extensions => [
+  StarterKit.configure({
+    blockquote: false,
+    bold: false,
+    bulletList: false,
+    code: false,
+    codeBlock: false,
+    dropcursor: getDropcursorOptions(),
+    heading: false,
+    horizontalRule: false,
+    italic: false,
+    link: {
+      openOnClick: false,
+      autolink: false,
+    },
+    listItem: false,
+    listKeymap: false,
+    orderedList: false,
+    strike: false,
+    underline: false,
+  }),
+  FormSubmitKeys,
+  PlainCharacterCount.configure(
+    meta?.footer?.maxlength && !meta?.footer?.allowExceedMaxLength
+      ? { limit: meta.footer.maxlength }
+      : {},
+  ),
   Placeholder.configure({
     placeholder,
   }),
@@ -122,6 +175,7 @@ export const getHtmlExtensions = (placeholder = '', meta: FieldEditorProps['meta
     blockquote: false,
     paragraph: false,
     codeBlock: false,
+    dropcursor: getDropcursorOptions(),
     link: false,
     orderedList: false,
   }),
@@ -181,12 +235,14 @@ export const getHtmlExtensions = (placeholder = '', meta: FieldEditorProps['meta
       allowTableNodeSelection: true,
     },
   }),
+  TextEditingKeys,
+  FormSubmitKeys,
 ]
 
 export const getCustomExtensions = (
   context: Ref<FormFieldContext<FieldEditorProps>>,
 ): Extensions => [
-  Image,
+  context.value.extensionSet === 'reduced' ? EmbeddedImage : Image,
   Signature,
   UserMention(context),
   KnowledgeBaseSuggestion(context),

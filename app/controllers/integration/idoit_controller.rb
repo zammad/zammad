@@ -41,7 +41,7 @@ class Integration::IdoitController < ApplicationController
 
   def update
     params[:object_ids] ||= []
-    ticket = Ticket.find(params[:ticket_id])
+    ticket = Ticket.find(params.expect(:ticket_id))
     ticket.with_lock do
       authorize!(ticket, :show?)
       ticket.preferences[:idoit] ||= {}

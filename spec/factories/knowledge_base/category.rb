@@ -26,7 +26,9 @@ FactoryBot.define do
     %i[published internal draft archived].each do |state|
       trait "containing_#{state}" do
         after(:create) do |obj|
-          create(:knowledge_base_answer, state, parent: obj)
+          # `category`, not its alias `parent`: FactoryBot builds the default association unless it is
+          #   overridden by name, and that one comes with a second knowledge base.
+          create(:knowledge_base_answer, state, category: obj)
 
           obj.reload
         end

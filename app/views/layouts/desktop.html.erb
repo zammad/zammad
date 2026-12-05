@@ -9,6 +9,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <%= stylesheet_link_tag '/assets/frontend/fonts.css', nonce: true %>
     <%= csrf_meta_tags %>
+    <%= user_locale_meta_tag(local_assigns[:locale]) %>
     <%= csp_meta_tag %>
     <%= action_cable_meta_tag %>
 

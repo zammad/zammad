@@ -98,6 +98,30 @@ FactoryBot.define do
       end
     end
 
+    # The flagged article of an error ticket, with the raw email and the processing log attached.
+    trait :email_unprocessable do
+      system_note
+
+      internal    { true }
+      preferences { { email_unprocessable: true } }
+
+      after(:create) do |article|
+        create(:store,
+               object:      'Ticket::Article',
+               o_id:        article.id,
+               filename:    'unprocessable_email.eml',
+               data:        "From: foo@bar@example.com\nSubject: Foo\n\nLorem ipsum dolor",
+               preferences: { 'Content-Type' => 'message/rfc822', 'Mime-Type' => 'message/rfc822', 'email_unprocessable' => 'raw' })
+
+        create(:store,
+               object:      'Ticket::Article',
+               o_id:        article.id,
+               filename:    'processing_log.txt',
+               data:        "Failed at: 2026-10-27T10:00:00Z\nException: RuntimeError\nMessage: Lorem ipsum\n",
+               preferences: { 'Content-Type' => 'text/plain', 'Mime-Type' => 'text/plain', 'email_unprocessable' => 'log' })
+      end
+    end
+
     trait :system_delivery_message do
       transient do
         type_name   { 'note' }
@@ -326,6 +350,7 @@ FactoryBot.define do
         channel            { Channel.find(ticket.preferences[:channel_id]) }
         from_phone_number  { Faker::PhoneNumber.cell_phone_in_e164 }
         from_user_id       { nil }
+        from_username      { nil }
         from_name          { Faker::Name.unique.name }
         timestamp_incoming { Time.zone.now.to_i.to_s }
       end
@@ -344,6 +369,7 @@ FactoryBot.define do
             from:               {
               phone_number: context.from_phone_number&.delete('+'),
               user_id:      context.from_user_id,
+              username:     context.from_username,
               display_name: context.from_name,
             },
             timestamp_incoming: context.timestamp_incoming,

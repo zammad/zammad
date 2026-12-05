@@ -11,7 +11,7 @@ import { GraphQLErrorTypes } from '#shared/types/error.ts'
 import CommonTicketStateIndicatorIcon from '#desktop/components/CommonTicketStateIndicator/CommonTicketStateIndicatorIcon.vue'
 import CommonUpdateIndicator from '#desktop/components/CommonUpdateIndicator/CommonUpdateIndicator.vue'
 import { useUserTaskbarTab } from '#desktop/composables/useUserTaskbarTab.ts'
-import { useTicketNumber } from '#desktop/pages/ticket/composables/useTicketNumber.ts'
+import { useTicketNumber } from '#desktop/entities/ticket/composables/useTicketNumber.ts'
 
 import type { UserTaskbarTabEntityProps } from '../types.ts'
 
@@ -21,8 +21,10 @@ const { ticketNumberWithTicketHook } = useTicketNumber(toRef(props.taskbarTab, '
 
 new SubscriptionHandler(
   useTicketUpdatesSubscription({
-    ticketId: props.taskbarTab.entity!.id,
-    initial: true,
+    variables: {
+      ticketId: props.taskbarTab.entity!.id,
+      initial: true,
+    },
   }),
   {
     // NB: Silence toast notifications for particular errors, these will be handled by the layout taskbar tab component.
@@ -59,6 +61,7 @@ const activeBackgroundColor = computed(() => {
     case EnumTicketStateColorCode.Escalating:
       return '!bg-red-300 text-white dark:text-white'
     case EnumTicketStateColorCode.Open:
+    case EnumTicketStateColorCode.PendingReached:
     default:
       return '!bg-yellow-500 text-white dark:text-white'
   }

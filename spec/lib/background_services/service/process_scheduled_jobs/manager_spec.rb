@@ -103,6 +103,7 @@ RSpec.describe BackgroundServices::Service::ProcessScheduledJobs::Manager do
 
     it 'not skip if dead thread', ensure_threads_exited: true do
       thread = Thread.new { 'do nothing' }
+      thread.join
       container[job.id] = thread
       expect(instance.send(:skip_already_running?)).to be_falsey
     end

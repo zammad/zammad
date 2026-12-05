@@ -20,11 +20,11 @@ class KnowledgeBase::AnswersController < KnowledgeBase::BaseController
 
   # overrides show method to return KnowledgeBase::Answer::Translation::Content when needed
   def show
-    object = klass.find(params[:id])
+    object = klass.find(params.expect(:id))
     assets = object.assets({})
 
     if params[:include_contents].present?
-      content_ids = params[:include_contents].split(',')
+      content_ids = params.expect(:include_contents).split(',')
 
       contents = KnowledgeBase::Answer::Translation::Content
         .joins(:translation)
@@ -61,7 +61,7 @@ class KnowledgeBase::AnswersController < KnowledgeBase::BaseController
 
   # overrides show method to return KnowledgeBase::Answer::Translation::Content that was just saved
   def update
-    object = klass.find(params[:id])
+    object = klass.find(params.expect(:id))
 
     clean_params = klass.association_name_to_id_convert(params)
     clean_params = klass.param_cleanup(clean_params, true)

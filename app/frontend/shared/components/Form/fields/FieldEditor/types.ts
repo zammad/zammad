@@ -13,7 +13,7 @@ import type { ImageFileData } from '#shared/utils/files.ts'
 
 import type { FormKitEvent } from '@formkit/core'
 import type { Except } from 'type-fest'
-import type { Component } from 'vue'
+import type { Component, Ref } from 'vue'
 
 export interface PossibleSignature {
   position?: number
@@ -36,9 +36,11 @@ declare module '@tiptap/core' {
       openUserMention: () => ReturnType
       openTextMention: () => ReturnType
       openKnowledgeBaseMention: () => ReturnType
+      insertKnowledgeBaseAnswer: (translationId: ID) => ReturnType
     }
     images: {
-      setImages(images: ImageFileData[]): ReturnType
+      /** Inserts at `position` when given, e.g. where a file was dropped, else at the selection. */
+      setImages(images: ImageFileData[], position?: number): ReturnType
     }
     aiAssistantTextTools: {
       modifyTextWithAi: (textToolId: ID) => ReturnType
@@ -90,11 +92,28 @@ export interface FieldEditorContext {
   removeSignature(): void
   focus(): void
   getEditorValue(type: EditorContentType): string
+  // Hands over the images that were pasted or dropped but are still being read, in the content as it
+  //   would have been with them, which they no longer reach. Nothing when none is on its way; not
+  //   offered before the editor is loaded.
+  takeContentWithImagesOnTheirWay?(): Promise<string> | undefined
+  // Only offered by editors with the knowledge base mention (`??`).
+  insertKnowledgeBaseAnswer?(translationId: ID): void
   signature?: Pick<PossibleSignature, 'internalId' | 'renderedBody'> | null
   signatureEnabled?: boolean
 }
 
-export type EditorExtensionSet = 'basic'
+// `reduced`: paragraphs, line breaks, links and images that stay embedded in the HTML, with text
+//   modules as the only suggestions.
+export type EditorExtensionSet = 'basic' | 'reduced'
+
+export interface FieldEditorNotice {
+  // Tells one notice from the next: a notice the user dismissed is shown again under another key.
+  key: string
+  // A source string, translated where it is shown.
+  text: string
+  // Values for the `%s` placeholders of `text`, inserted as they are.
+  textPlaceholder?: string[]
+}
 
 export interface FieldEditorProps {
   placeholder?: string
@@ -121,6 +140,11 @@ export interface FieldEditorProps {
    */
   contentType?: EditorContentType
   /**
+   * Shown below the toolbar for as long as it is set, unless the user dismisses it. Only the
+   * desktop editor renders it.
+   */
+  notice?: FieldEditorNotice
+  /**
    * "meta" represents an object, where the key is a plugin, and the value is an object with plugin-specific options
    */
   meta?: {
@@ -143,6 +167,8 @@ export interface FieldEditorProps {
     }
     mentionKnowledgeBase?: {
       disabled?: boolean
+      // who gets the list in this editor, instead of agents with ticket access
+      permission?: string[]
       // where to put attachments from knowledge base, if any are available
       attachmentsNodeName?: string
       // answers related to the record being edited, offered before a search term is typed;
@@ -178,6 +204,10 @@ export type EditorCustomExtensions = keyof ConfidentTake<FieldEditorProps, 'meta
 declare module '@tiptap/vue-3' {
   interface EditorEvents {
     'cancel-ai-assistant-text-tools-updates': void
+    'inline-images-replaced': void
+    'resize-image': {
+      position: number
+    }
     'toggle-visibility': {
       name: string
       active: boolean
@@ -187,7 +217,9 @@ declare module '@tiptap/vue-3' {
 
 declare module '@tiptap/core' {
   interface Storage {
-    showAiTextLoader: boolean
+    [TEXT_TOOL_EXTENSION_NAME]: {
+      showAiTextLoader: Ref<boolean>
+    }
   }
 }
 
@@ -238,4 +270,10 @@ export type EditorChangeCallback = (event: FormKitEvent) => void
 
 export interface EditorChangeEvent extends FormKitEvent {
   payload: EditChangePayload
+}
+
+export interface LoadImagesOptions {
+  attachNonInlineFiles: boolean
+  /** Where the images go, e.g. where the files were dropped. Without it, they go to the selection. */
+  position?: number
 }

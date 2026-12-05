@@ -43,7 +43,7 @@ class TicketsController < ApplicationController
 
   # GET /api/v1/tickets/1
   def show
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket)
 
     auto_assign_ticket(ticket)
@@ -92,7 +92,11 @@ class TicketsController < ApplicationController
           raise Exceptions::UnprocessableContent, __('Shared draft cannot be selected for this ticket.')
         end
 
-        shared_draft&.destroy
+        if shared_draft
+          authorize!(shared_draft, :destroy?)
+
+          shared_draft.destroy
+        end
       end
 
       # Prevent direct access to checklist via API
@@ -146,7 +150,7 @@ class TicketsController < ApplicationController
           local_customer = User.find_by(email: clean_customer[:email].downcase)
         end
         if !local_customer && clean_customer[:login].present?
-          local_customer = User.find_by(login: clean_customer[:login].downcase)
+          local_customer = User.by_login(clean_customer[:login]).take
         end
         if !local_customer
           role_ids = Role.signup_role_ids
@@ -167,7 +171,7 @@ class TicketsController < ApplicationController
 
       # create tags if given
       if params[:tags].present?
-        tags = params[:tags].split(',').map(&:strip)
+        tags = params.expect(:tags).split(',').map(&:strip)
         tags.each do |tag|
           next if !::Tag.tag_allowed?(name: tag, user_id: UserInfo.current_user_id)
 
@@ -187,7 +191,7 @@ class TicketsController < ApplicationController
 
       # create article if given
       if params[:article]
-        article_create(ticket, params[:article])
+        article_create(ticket, params[:article], agent_access: TicketPolicy.new(current_user, ticket).agent_create_access?)
       end
 
       # create links (e. g. in case of ticket split)
@@ -201,7 +205,7 @@ class TicketsController < ApplicationController
       if params[:links].present?
         authorize!(ticket, :agent_create_access?)
 
-        links = params[:links].permit!.to_h
+        links = params.expect(links: {}).to_h
         raise Exceptions::UnprocessableContent, __('Invalid link structure') if !links.is_a? Hash
 
         links.each do |target_object, link_types_with_object_ids|
@@ -236,7 +240,7 @@ class TicketsController < ApplicationController
 
   # PUT /api/v1/tickets/1
   def update
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket, :follow_up?)
 
     # Prevent direct access to checklist via API
@@ -254,18 +258,18 @@ class TicketsController < ApplicationController
     # disable changes on ticket number
     clean_params.delete('number')
 
+    agent_access = TicketPolicy.new(current_user, ticket).agent_update_access?
+
     # overwrite params
-    if !current_user.permissions?('ticket.agent')
-      %i[group group_id owner owner_id customer customer_id organization organization_id preferences].each do |key|
-        clean_params.delete(key)
-      end
+    if !agent_access
+      clean_params.slice!(:screen, *customer_editable_attribute_names)
     end
 
     Transaction.execute do
       ticket.with_lock do
         handle_shared_draft(ticket, params[:article])
 
-        macro = handle_macro_perform_changes(params['macro.id'], params['macro.perform_changes'])
+        macro = handle_macro_perform_changes(ticket, params['macro.id'], params['macro.perform_changes'])
 
         # NB: Perform optional macro actions, but only after the ticket changes were made.
         #   This is needed because macros in the legacy app are applied in the frontend, just before the submission.
@@ -274,11 +278,11 @@ class TicketsController < ApplicationController
           ticket.assign_attributes(clean_params)
           ticket.perform_changes(macro, 'macro', nil, current_user.id) do |object, _save_needed|
             object.save!
-            article_create(ticket, params[:article]) if params[:article].present?
+            article_create(ticket, params[:article], agent_access:) if params[:article].present?
           end
         else
           ticket.update!(clean_params)
-          article_create(ticket, params[:article]) if params[:article].present?
+          article_create(ticket, params[:article], agent_access:) if params[:article].present?
         end
       end
     end
@@ -288,7 +292,7 @@ class TicketsController < ApplicationController
 
   # DELETE /api/v1/tickets/1
   def destroy
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket)
 
     ticket.destroy!
@@ -313,7 +317,7 @@ class TicketsController < ApplicationController
   def ticket_history
 
     # get ticket data
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket, :show?)
 
     # get history of ticket
@@ -323,7 +327,7 @@ class TicketsController < ApplicationController
   # GET /api/v1/ticket_related/1
   def ticket_related
 
-    ticket = Ticket.find(params[:ticket_id])
+    ticket = Ticket.find(params.expect(:ticket_id))
     authorize!(ticket, :show?)
 
     assets = ticket.assets({})
@@ -419,11 +423,11 @@ class TicketsController < ApplicationController
 
   # GET /api/v1/ticket_split
   def ticket_split
-    ticket = Ticket.find(params[:ticket_id])
+    ticket = Ticket.find(params.expect(:ticket_id))
     authorize!(ticket, :show?)
     assets = ticket.assets({})
 
-    article = Ticket::Article.find(params[:article_id])
+    article = Ticket::Article.find(params.expect(:article_id))
     authorize!(article.ticket, :show?)
     assets = article.assets(assets)
 
@@ -498,7 +502,7 @@ class TicketsController < ApplicationController
 
     string = params[:data]
     if string.blank? && params[:file].present?
-      string = params[:file].read.force_encoding('utf-8')
+      string = params.expect(:file).read.force_encoding('utf-8')
     end
     raise Exceptions::UnprocessableContent, __('No source data submitted!') if string.blank?
 
@@ -514,7 +518,7 @@ class TicketsController < ApplicationController
 
   # PUT /api/v1/tickets/1/update_title
   def update_title
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket, :update?)
 
     Service::Ticket::ForcedUpdate
@@ -526,7 +530,7 @@ class TicketsController < ApplicationController
 
   # PUT /api/v1/tickets/1/update_customer
   def update_customer
-    ticket = Ticket.find(params[:id])
+    ticket = Ticket.find(params.expect(:id))
     authorize!(ticket, :agent_update_access?)
 
     Service::Ticket::ForcedUpdate
@@ -578,11 +582,19 @@ class TicketsController < ApplicationController
       raise Exceptions::UnprocessableContent, __('Shared draft cannot be selected for this ticket.')
     end
 
-    shared_draft&.destroy
+    return if !shared_draft
+
+    authorize!(shared_draft, :destroy?)
+
+    shared_draft.destroy
   end
 
-  def handle_macro_perform_changes(id, perform_changes)
-    return if id.blank? || perform_changes.blank? || !current_user.permissions?('ticket.agent')
+  def customer_editable_attribute_names
+    %w[title state_id] + ObjectManager::Attribute.for_object('Ticket').active.where(internal: false).pluck(:name)
+  end
+
+  def handle_macro_perform_changes(ticket, id, perform_changes)
+    return if id.blank? || perform_changes.blank? || !TicketPolicy.new(current_user, ticket).agent_update_access?
 
     macro = Macro.lookup(id:)
     return if !macro

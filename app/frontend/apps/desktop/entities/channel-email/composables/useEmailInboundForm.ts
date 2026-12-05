@@ -87,7 +87,7 @@ export const useEmailInboundForm = () => {
       isLayout: true,
       element: 'div',
       attrs: {
-        class: 'grid grid-cols-2 gap-y-2.5 gap-x-3',
+        class: '@container grid grid-cols-2 gap-y-2.5 gap-x-3',
       },
       children: [
         {
@@ -136,7 +136,7 @@ export const useEmailInboundForm = () => {
               name: 'ssl',
               label: __('SSL/STARTTLS'),
               type: 'select',
-              outerClass: 'col-span-1',
+              outerClass: 'col-span-full @md:col-span-1',
               value: 'ssl',
               options: inboundSSLOptions,
             },
@@ -144,8 +144,8 @@ export const useEmailInboundForm = () => {
               name: 'sslVerify',
               label: __('SSL verification'),
               type: 'toggle',
-              outerClass: 'col-span-1',
-              wrapperClass: 'mt-6',
+              outerClass: 'col-span-full @md:col-span-1',
+              wrapperClass: '@md:mt-6',
               value: true,
               props: {
                 variants: {
@@ -158,7 +158,7 @@ export const useEmailInboundForm = () => {
               name: 'port',
               label: __('Port'),
               type: 'text',
-              outerClass: 'col-span-1',
+              outerClass: 'col-span-full @md:col-span-1',
               validation: 'number',
               props: {
                 maxLength: 6,
@@ -171,7 +171,7 @@ export const useEmailInboundForm = () => {
               name: 'folder',
               label: __('Folder'),
               type: 'text',
-              outerClass: 'col-span-1',
+              outerClass: 'col-span-full @md:col-span-1',
               props: {
                 maxLength: 120,
               },

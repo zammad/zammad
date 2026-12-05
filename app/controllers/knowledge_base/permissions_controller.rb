@@ -20,10 +20,10 @@ class KnowledgeBase::PermissionsController < ApplicationController
 
   def fetch_object
     if params[:knowledge_base_id]
-      @object = KnowledgeBase::Category.includes(:permissions).find params[:id]
+      @object = KnowledgeBase::Category.includes(:permissions).find params.expect(:id)
       authorize @object, :permissions?
     else
-      @object = KnowledgeBase.includes(:permissions).find params[:id]
+      @object = KnowledgeBase.includes(:permissions).find params.expect(:id)
       authorize @object, :update?
     end
   end

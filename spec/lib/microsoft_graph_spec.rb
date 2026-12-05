@@ -259,6 +259,60 @@ RSpec.describe MicrosoftGraph, :aggregate_failures, integration: true, required_
     end
   end
 
+  describe '#get_message_sender_details', required_envs: [], use_vcr: false do
+    let(:client) { described_class.new(access_token: 'token', mailbox: 'me') }
+    let(:body) do
+      {
+        id:                'graph-id',
+        subject:           'Oversized',
+        internetMessageId: '<oversized@example.com>',
+        from:              { emailAddress: { name: 'Max Mustermann', address: 'max@example.com' } },
+      }.to_json
+    end
+
+    before do
+      stub_const("#{described_class}::BASE_URL", 'http://localhost/')
+      stub_request(:get, 'http://localhost/users/me/messages/graph-id')
+        .with(query: { '$select' => 'from,subject,internetMessageId' })
+        .to_return(status: 200, body:, headers: { 'Content-Type' => 'application/json' })
+    end
+
+    it 'returns the sender, subject and message ID of the message' do
+      expect(client.get_message_sender_details('graph-id')).to eq(
+        from_name:    'Max Mustermann',
+        from_address: 'max@example.com',
+        subject:      'Oversized',
+        message_id:   '<oversized@example.com>',
+      )
+    end
+  end
+
+  describe '#get_message_basic_details', required_envs: [], use_vcr: false do
+    let(:client) { described_class.new(access_token: 'token', mailbox: 'me') }
+
+    before do
+      stub_const("#{described_class}::BASE_URL", 'http://localhost/')
+      stub_request(:get, %r{\Ahttp://localhost/users/me/messages/graph-id/\?})
+        .to_return(status: 200, body: body.to_json, headers: { 'Content-Type' => 'application/json' })
+    end
+
+    context 'with the message size property' do
+      let(:body) { { id: 'graph-id', singleValueExtendedProperties: [{ id: 'Long 0xe08', value: '2630' }] } }
+
+      it 'returns the size' do
+        expect(client.get_message_basic_details('graph-id')).to include(size: 2630)
+      end
+    end
+
+    context 'without the message size property' do
+      let(:body) { { id: 'graph-id' } }
+
+      it 'returns no size' do
+        expect(client.get_message_basic_details('graph-id')).to include(size: nil)
+      end
+    end
+  end
+
   describe 'retry-after handling', required_envs: [], use_vcr: false do
     let(:client) { described_class.new(access_token: 'token', mailbox: 'me') }
     let(:body) do

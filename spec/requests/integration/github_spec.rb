@@ -119,6 +119,13 @@ RSpec.describe 'GitHub', authenticated_as: :agent, required_envs: %w[GITHUB_ENDP
       end
     end
 
+    context 'when ticket id is empty', required_envs: nil do
+      it 'does not query ticket issues' do
+        post '/api/v1/integration/github', params: { ticket_id: '' }, as: :json
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+    end
+
     it 'does save ticket issues' do
       ticket = create(:ticket, group: Group.first)
 

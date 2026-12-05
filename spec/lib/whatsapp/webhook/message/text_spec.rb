@@ -49,6 +49,11 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
 
     let(:data) { JSON.parse(json).deep_symbolize_keys }
 
+    # A message with an ID that was processed before is skipped as a repeated delivery.
+    def next_message_id
+      "wamid.#{SecureRandom.hex(16)}"
+    end
+
     context 'when all data is valid' do
       it 'creates a user' do
         expect { described_class.new(data:, channel:).process }.to change(User, :count).by(1)
@@ -94,6 +99,7 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
         )
       end
     end
+
     context 'when only a BSUID is available' do
       let(:bsuid)    { "MY.#{Faker::Number.unique.number(digits: 15)}" }
       let(:username) { Faker::Internet.unique.username }
@@ -123,6 +129,7 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
           value = payload['entry'][0]['changes'][0]['value']
           value['contacts'][0] = { 'profile' => { 'name' => name, 'username' => user }, 'user_id' => user_id }
           value['messages'][0]['from_user_id'] = user_id
+          value['messages'][0]['id'] = next_message_id
         end.to_json.then { |j| JSON.parse(j).deep_symbolize_keys }
       end
 
@@ -131,7 +138,8 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
 
         user = Authorization.find_by(provider: 'whatsapp', uid: bsuid).user
 
-        expect(user).to have_attributes(mobile: be_blank, login: bsuid)
+        # Zammad stores logins in lowercase, the original BSUID is kept on the authorization.
+        expect(user).to have_attributes(mobile: be_blank, login: bsuid.downcase)
         expect(user.fullname).to eq(from[:name])
       end
 
@@ -148,10 +156,10 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
         expect(Ticket.last.title).to eq("#{from[:name]} (#{username}) via WhatsApp")
       end
 
-      it 'resolves repeated messages of the same BSUID to the same user and ticket' do
+      it 'resolves further messages of the same BSUID to the same user and ticket' do
         process
 
-        expect { process }.to not_change(User, :count).and not_change(Ticket, :count)
+        expect { process(payload_for(user_id: bsuid)) }.to not_change(User, :count).and not_change(Ticket, :count)
       end
 
       it 'treats the username as display information only' do
@@ -176,11 +184,50 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
         phone_user = User.by_mobile(number: "+#{from[:phone]}")
 
         payload = JSON.parse(json).tap do |p|
-          p['entry'][0]['changes'][0]['value']['messages'][0]['from_user_id'] = bsuid
+          message = p['entry'][0]['changes'][0]['value']['messages'][0]
+
+          message['from_user_id'] = bsuid
+          message['id'] = next_message_id
         end
 
         expect { process(JSON.parse(payload.to_json).deep_symbolize_keys) }.to not_change(User, :count)
         expect(Authorization.find_by(provider: 'whatsapp', uid: bsuid).user).to eq(phone_user)
+      end
+    end
+
+    context 'when a customer known by the BSUID shares the phone number later on' do
+      let(:bsuid) { "MY.#{Faker::Number.unique.number(digits: 15)}" }
+
+      def payload(phone:)
+        JSON.parse(json).tap do |payload|
+          value   = payload['entry'][0]['changes'][0]['value']
+          message = value['messages'][0]
+
+          value['contacts'][0] = { 'profile' => { 'name' => from[:name] }, 'user_id' => bsuid }
+          message['from_user_id'] = bsuid
+          message['id'] = next_message_id
+          phone ? value['contacts'][0]['wa_id'] = from[:phone] : message.delete('from')
+        end.to_json.then { |j| JSON.parse(j).deep_symbolize_keys }
+      end
+
+      before do
+        described_class.new(data: payload(phone: false), channel:).process
+      end
+
+      it 'adds the phone number to the existing user' do
+        expect { described_class.new(data: payload(phone: true), channel:).process }.to not_change(User, :count)
+
+        expect(Authorization.find_by(provider: 'whatsapp', uid: bsuid).user).to have_attributes(mobile: "+#{from[:phone]}")
+      end
+
+      context 'when the phone number belongs to another user' do
+        before { create(:customer, mobile: "+#{from[:phone]}") }
+
+        it 'keeps the BSUID user without phone number' do
+          expect { described_class.new(data: payload(phone: true), channel:).process }.to not_change(User, :count)
+
+          expect(Authorization.find_by(provider: 'whatsapp', uid: bsuid).user).to have_attributes(mobile: be_blank)
+        end
       end
     end
 
@@ -189,6 +236,25 @@ RSpec.describe Whatsapp::Webhook::Message::Text, :aggregate_failures, current_us
         expect { described_class.new(data:, channel:).process }.to not_change(Authorization, :count)
 
         expect(User.by_mobile(number: "+#{from[:phone]}")).to have_attributes(login: from[:phone])
+      end
+    end
+
+    context 'when the message was delivered before' do
+      let(:ticket) { Ticket.last }
+
+      before { described_class.new(data:, channel:).process }
+
+      it 'adds no article and does not follow up the ticket again' do
+        ticket.update!(state: Ticket::State.find_by(name: 'pending reminder'), pending_time: 1.day.from_now)
+
+        expect { described_class.new(data:, channel:).process }.not_to change(Ticket::Article, :count)
+        expect(ticket.reload.state.name).to eq('pending reminder')
+      end
+
+      it 'creates no new ticket after the first one was closed' do
+        ticket.update!(state: Ticket::State.find_by(name: 'closed'))
+
+        expect { described_class.new(data:, channel:).process }.not_to change(Ticket, :count)
       end
     end
   end

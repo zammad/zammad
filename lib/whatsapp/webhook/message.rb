@@ -13,6 +13,9 @@ class Whatsapp::Webhook::Message
   end
 
   def process
+    # Meta delivers a message again when it gets no answer in time.
+    return if processed?
+
     @user = create_or_update_user
 
     UserInfo.current_user_id = user.id
@@ -23,6 +26,14 @@ class Whatsapp::Webhook::Message
   end
 
   private
+
+  def processed?
+    Ticket::Article.exists?(message_id_md5: Digest::MD5.hexdigest(message_id))
+  end
+
+  def message_id
+    data[:entry].first[:changes].first[:value][:messages].first[:id]
+  end
 
   def attachment?
     false
@@ -43,8 +54,24 @@ class Whatsapp::Webhook::Message
   def create_or_update_user
     user = user_by_bsuid || (phone.present? && User.by_mobile(number: "+#{phone}")) || create_user
     link_bsuid(user:)
+    add_phone(user:)
 
     user
+  end
+
+  # A customer first known by the BSUID only may share the phone number later on.
+  #   It is added if the customer has none yet and no other user owns it.
+  def add_phone(user:)
+    return if phone.blank? || user.mobile.present? || !user.persisted?
+
+    mobile = "+#{phone}"
+
+    if User.by_mobile(number: mobile).present?
+      Rails.logger.info { "WhatsApp: the phone number of user #{user.id} is not added, it already belongs to another user." }
+      return
+    end
+
+    user.update!(mobile:)
   end
 
   def user_by_bsuid
@@ -165,16 +192,19 @@ class Whatsapp::Webhook::Message
         'Mime-Type' => mime_type,
       },
     )
-  rescue Whatsapp::Client::CloudAPIError
-    preferences = article.preferences
-    preferences[:whatsapp] ||= {}
-    preferences[:whatsapp][:media_error] = true
-    article.update!(preferences:)
   rescue Whatsapp::Incoming::Media::InvalidMediaTypeError => e
     article.update!(
       body:     e.message,
       internal: true,
     )
+  rescue => e
+    # Any failure, as Meta's retry of the message finds the article and downloads nothing. An agent can download again.
+    Rails.logger.error "WhatsApp media download for article #{article.id} failed: #{e.class}: #{e.message}"
+
+    preferences = article.preferences
+    preferences[:whatsapp] ||= {}
+    preferences[:whatsapp][:media_error] = true
+    article.update!(preferences:)
   end
 
   def create_welcome_article
@@ -247,12 +277,11 @@ class Whatsapp::Webhook::Message
 
   def ticket_preferences
     {
+      # The BSUID and the username are only stored if WhatsApp provided them.
       from:               {
         phone_number: phone,
-        user_id:      bsuid,
-        username:     username,
         display_name: profile_name,
-      },
+      }.merge({ user_id: bsuid, username: username }.compact),
       timestamp_incoming: @data[:entry].first[:changes].first[:value][:messages].first[:timestamp],
     }
   end
@@ -260,7 +289,7 @@ class Whatsapp::Webhook::Message
   def article_preferences
     {
       entry_id:   @data[:entry].first[:id],
-      message_id: @data[:entry].first[:changes].first[:value][:messages].first[:id],
+      message_id: message_id,
       type:       @data[:entry].first[:changes].first[:value][:messages].first[:type],
     }
   end

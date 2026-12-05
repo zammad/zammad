@@ -30,7 +30,7 @@ class ChecklistTemplatesController < ApplicationController
   end
 
   def update
-    checklist_template = ChecklistTemplate.find(params[:id])
+    checklist_template = ChecklistTemplate.find(params.expect(:id))
 
     checklist_template.update!(checklist_template_params)
     checklist_template.replace_items!(checklist_template_items_params) if checklist_template_items_params.present?

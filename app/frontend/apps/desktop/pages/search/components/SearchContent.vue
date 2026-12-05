@@ -4,16 +4,7 @@
 import { watchThrottled } from '@vueuse/core'
 import { debounce, isEqual } from 'lodash-es'
 import { storeToRefs } from 'pinia'
-import {
-  computed,
-  ref,
-  useTemplateRef,
-  watch,
-  type Ref,
-  nextTick,
-  shallowRef,
-  onBeforeMount,
-} from 'vue'
+import { computed, ref, useTemplateRef, watch, type Ref, nextTick } from 'vue'
 import { stringifyQuery, useRoute, useRouter } from 'vue-router'
 
 import { useSorting } from '#shared/composables/list/useSorting.ts'
@@ -21,6 +12,7 @@ import {
   type DetailSearchQueryVariables,
   type EnumOrderDirection,
   EnumSearchableModels,
+  type SearchCountsQueryVariables,
 } from '#shared/graphql/types.ts'
 import { QueryHandler } from '#shared/server/apollo/handler/index.ts'
 import SubscriptionHandler from '#shared/server/apollo/handler/SubscriptionHandler.ts'
@@ -38,6 +30,8 @@ import { useDragAndDropBulk } from '#desktop/components/Ticket/DragAndDropBulk/u
 import TicketBulkEditButton from '#desktop/components/Ticket/TicketBulkEditButton.vue'
 import { useTicketBulkEdit } from '#desktop/components/Ticket/TicketBulkEditFlyout/useTicketBulkEdit.ts'
 import { useElementScroll } from '#desktop/composables/useElementScroll.ts'
+import { useListKeyboardNavigation } from '#desktop/composables/useListKeyboardNavigation.ts'
+import { useObjectReferenceShortcut } from '#desktop/composables/useObjectReferenceShortcut.ts'
 import { usePage } from '#desktop/composables/usePage.ts'
 import { useTaskbarTab } from '#desktop/entities/user/current/composables/useTaskbarTab.ts'
 import { useTaskbarTabContext } from '#desktop/entities/user/current/composables/useTaskbarTabContext.ts'
@@ -99,6 +93,30 @@ const offset = ref(0)
 const scrollContainerElement = useTemplateRef('scroll-container')
 const searchControlsInstance = useTemplateRef('search-controls')
 
+const { focusList } = useListKeyboardNavigation({
+  list: scrollContainerElement,
+  onLeave: (key) => {
+    if (key !== 'ArrowUp') return false
+
+    searchControlsInstance.value?.focusSearch()
+
+    return true
+  },
+})
+
+// The results are below the search field and the entity tabs, `▼` goes down to them.
+const onSearchControlsKeydown = (event: KeyboardEvent) => {
+  if (event.key !== 'ArrowDown' || event.defaultPrevented) return
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  if (
+    !(event.target instanceof Element) ||
+    !event.target.matches('[role="searchbox"], [role="tab"]')
+  )
+    return
+
+  if (focusList()) event.preventDefault()
+}
+
 // Single place that writes to the URL — fires on entity switch or filter
 // value change. vue-router itself no-ops a replace to the same URL
 watch([selectedEntity, currentFiltersQueryParams], ([entity]) => {
@@ -138,12 +156,13 @@ const syncFiltersFromRoute = () => {
   setEntityFilters(queryEntity, queryFilters)
 }
 
-// First mount only — reactivation is handled by usePage's onReactivate below.
-onBeforeMount(syncFiltersFromRoute)
+// First mount only — reactivation is handled by usePage's onReactivate below. Before the queries
+//   below are created, so a deep link's first request already carries its filters.
+syncFiltersFromRoute()
 
-// On a fresh deep-link the object-attribute schema may still be loading, so
-// onBeforeMount's decode runs against an incomplete schema — re-sync once it's
-// ready. Later reactivations already see a populated schema.
+// On a fresh deep-link the entity attributes may still be loading, so
+// the setup-time decode above ran against an incomplete schema — re-sync once
+// it's ready. Later reactivations already see a populated schema.
 const initialQueryEntity = routeEntity()
 if (entityFieldsLoadingByEntity.value[initialQueryEntity]) {
   watch(
@@ -207,6 +226,12 @@ const modelSearchTerm = computed({
 
 const currentSearchTerm = computed(() => props.searchTerm ?? '')
 
+// The full route keeps the selected entity and the filters in the copied link.
+useObjectReferenceShortcut(() => ({
+  title: currentSearchTerm.value,
+  path: route.fullPath,
+}))
+
 const notVisibleSearchEntities = computed(() =>
   searchPluginNames.value.filter(
     (name) =>
@@ -267,12 +292,10 @@ const applyForeignSearchEntity = (
 const searchTaskbarSubscriptionActive = ref(true)
 
 const taskbarStateUpdatesSubscription = new SubscriptionHandler(
-  useSearchTaskbarItemStateUpdatesSubscription(
-    () => ({ taskbarItemId: currentTaskbarTabId.value! }),
-    () => ({
-      enabled: !!currentTaskbarTabId.value && searchTaskbarSubscriptionActive.value,
-    }),
-  ),
+  useSearchTaskbarItemStateUpdatesSubscription({
+    variables: () => ({ taskbarItemId: currentTaskbarTabId.value! }),
+    enabled: () => !!currentTaskbarTabId.value && searchTaskbarSubscriptionActive.value,
+  }),
 )
 
 taskbarStateUpdatesSubscription.onResult((result) => {
@@ -326,15 +349,60 @@ const { pageActive } = usePage({
   },
 })
 
-const searchQueryVariables = computed(() => ({
-  search: currentSearchTerm.value,
-  limit: PAGE_SIZE,
-  onlyIn: selectedEntity.value,
-  filter: currentFilterSelector.value,
-}))
+// Conditions under which each query needs to be running. Detail looks at
+// the visible entity only; counts looks at every other entity that has a
+// filter, or at every other entity whenever a search term is present.
+const shouldDetailRun = computed(() => currentSearchTerm.value.length > 0 || filterCount.value > 0)
+
+const shouldCountsRun = computed(
+  () =>
+    searchPluginNames.value.length > 1 &&
+    (entityFiltersSelector.value.length > 0 || currentSearchTerm.value.length > 0),
+)
+
+// Both sets of variables stand still while their query is not to run: a term cleared to '' would
+//   otherwise reach the query as a change of variables and cost a round trip, before the watchers
+//   below get to stop it.
+const searchQueryVariables = computed<DetailSearchQueryVariables>((previous) => {
+  if (previous && !shouldDetailRun.value) return previous
+
+  return {
+    search: currentSearchTerm.value,
+    limit: PAGE_SIZE,
+    onlyIn: selectedEntity.value,
+    filter: currentFilterSelector.value,
+  }
+})
+
+const searchCountsVariables = computed<SearchCountsQueryVariables>((previous) => {
+  if (previous && !shouldCountsRun.value) return previous
+
+  return {
+    search: currentSearchTerm.value,
+    onlyIn: notVisibleSearchEntities.value,
+    filters: entityFiltersSelector.value,
+  }
+})
 
 const detailSearchQuery = new QueryHandler(
-  useDetailSearchLazyQuery(searchQueryVariables, {
+  useDetailSearchLazyQuery({
+    variables: searchQueryVariables,
+    context: {
+      batch: {
+        active: false,
+      },
+    },
+    fetchPolicy: 'cache-and-network', // TODO: for now until the cache handling is implemented
+    keepPreviousResult: true,
+  }),
+  {
+    triggerRefetchOnConnectionReconnect: () => pageActive.value,
+  },
+)
+
+const searchCountsQuery = new QueryHandler(
+  useSearchCountsLazyQuery({
+    variables: searchCountsVariables,
     context: {
       batch: {
         active: false,
@@ -347,34 +415,33 @@ const detailSearchQuery = new QueryHandler(
   },
 )
 
-const searchCountsQuery = new QueryHandler(
-  useSearchCountsLazyQuery(
-    () => ({
-      search: currentSearchTerm.value,
-      onlyIn: notVisibleSearchEntities.value,
-      filters: entityFiltersSelector.value,
-    }),
-    {
-      context: {
-        batch: {
-          active: false,
-        },
-      },
-      fetchPolicy: 'cache-and-network', // TODO: for now until the cache handling is implemented
-    },
-  ),
-  {
-    triggerRefetchOnConnectionReconnect: () => pageActive.value,
-  },
-)
-
 const searchResult = detailSearchQuery.result()
+const isPreviousSearchResult = detailSearchQuery.isPreviousResult()
 const currentSearchCountsResult = searchCountsQuery.result()
 
-// We store the search result to be able to overwrite it
-// On entity switch, the result of the previous entity might be reflect and breaks theUI
-// Local state can be overwritten so we always clear the result on entity switch
-const currentSearchResult = shallowRef(searchResult.value)
+// The entity of the last answered search. A result of another entity is not shown, kept or not: its
+//   rows can't render under the new entity's columns, and a stopped query still holds it unmarked
+//   until it restarts.
+const searchResultEntity = ref<EnumSearchableModels>()
+
+// A result kept across a visit to another entity belongs to criteria the agent has left: its rows
+//   could be selected for a bulk action that the next result no longer lists.
+const isSearchResultRetainable = ref(false)
+
+watch(
+  selectedEntity,
+  () => {
+    isSearchResultRetainable.value = false
+  },
+  { flush: 'sync' },
+)
+
+const currentSearchResult = computed(() => {
+  if (searchResultEntity.value !== selectedEntity.value) return undefined
+  if (isPreviousSearchResult.value && !isSearchResultRetainable.value) return undefined
+
+  return searchResult.value
+})
 
 const refetchQueries = () => {
   detailSearchQuery.refetch({
@@ -406,14 +473,12 @@ const detailSearchHeaders = computed(() => {
 // flickering to '-' while the next response is in flight.
 const searchEntityCurrentCounts = ref<Partial<Record<EnumSearchableModels, number>>>({})
 
-watch(searchResult, (result) => {
-  // Keep the previous result while the next response is in flight: under
-  // cache-and-network Apollo can momentarily yield `undefined`, and copying that
-  // through would flash the list empty until the new result arrives.
-  if (!result) return
+watch([searchResult, isPreviousSearchResult], ([result, isPrevious]) => {
+  if (!result || isPrevious) return
 
   searchEntityCurrentCounts.value[selectedEntity.value] = result.search.totalCount
-  currentSearchResult.value = result
+  searchResultEntity.value = selectedEntity.value
+  isSearchResultRetainable.value = true
 })
 
 watch(currentSearchCountsResult, (countsResult) => {
@@ -425,12 +490,12 @@ watch(currentSearchCountsResult, (countsResult) => {
 })
 
 // Show the loading state only when there is nothing to display yet (first
-// search, entity switch). While a previous result is remembered we keep it on
-// screen instead of swapping in the skeleton — otherwise the list would flash
-// hidden on every search-term / filter change while the next response loads.
-const detailSearchLoading = detailSearchQuery.loadingWithoutCachedResult()
+// search, entity switch). A query stopped mid-flight keeps reporting `loading`,
+// so an idle search is never loading.
+const detailSearchLoading = detailSearchQuery.loading()
 const isLoading = computed(
-  () => currentSearchResult.value === undefined && detailSearchLoading.value,
+  () =>
+    shouldDetailRun.value && currentSearchResult.value === undefined && detailSearchLoading.value,
 )
 
 // Real total for the visible entity — not just the items loaded into the table.
@@ -479,22 +544,26 @@ const fetchNextPage = async () => {
   // Don't paginate a retained (stale) result while the new first page is still
   // loading — it would fetch page 2 of the new query before page 1, mixing or
   // skipping results.
-  if (detailSearchLoading.value) return
+  if (isPreviousSearchResult.value) return
 
-  offset.value += PAGE_SIZE
+  const requestedOffset = offset.value + PAGE_SIZE
+
+  offset.value = requestedOffset
 
   loadingNewPage.value = true
 
-  try {
-    await detailSearchQuery.fetchMore({
-      variables: {
-        limit: PAGE_SIZE,
-        offset: offset.value,
-      },
-    })
-  } finally {
-    loadingNewPage.value = false
-  }
+  const { error } = await detailSearchQuery.fetchMore({
+    variables: {
+      limit: PAGE_SIZE,
+      offset: requestedOffset,
+    },
+  })
+
+  // Let the next attempt request the same page again - unless the search changed in the
+  //   meantime and `resetPagination()` already restarted at the first page.
+  if (error && offset.value === requestedOffset) offset.value -= PAGE_SIZE
+
+  loadingNewPage.value = false
 }
 
 const {
@@ -543,26 +612,10 @@ const setNewSearchState = (searchTerm: string) => {
   bulkContext.value = { searchQuery: searchTerm, searchFilter: currentFilterSelector.value }
 }
 
-// Conditions under which each query needs to be running. Detail looks at
-// the visible entity only; counts looks at every other entity that has a
-// filter, or at every other entity whenever a search term is present.
-const shouldDetailRun = computed(() => currentSearchTerm.value.length > 0 || filterCount.value > 0)
-const shouldCountsRun = computed(
-  () =>
-    searchPluginNames.value.length > 1 &&
-    (entityFiltersSelector.value.length > 0 || currentSearchTerm.value.length > 0),
-)
-
 watch(
   detailCriteria,
   (current, previous) => {
     setNewSearchState(current.search)
-
-    // Clear the displayed result only on entity switch — the previous entity's
-    // rows can't render under the new entity's columns. For search-term / filter
-    // changes we keep the previous result so the list doesn't flash empty while
-    // the next response is in flight.
-    if (previous && previous.onlyIn !== current.onlyIn) currentSearchResult.value = undefined
 
     if (!previous) return
 
@@ -673,6 +726,7 @@ setOnSuccessCallback(() => {
         class="px-4"
         @entity-filters-changed="(entity, value) => setEntityFilters(entity, value)"
         @clear-filters="clearCurrentFilters"
+        @keydown="onSearchControlsKeydown"
       />
       <div
         :id="`tab-panel-${selectedEntity}`"

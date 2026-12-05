@@ -275,6 +275,30 @@ RSpec.describe Store, type: :model do
           end
         end
 
+        context 'and GIF content declared as image/png' do
+          let(:content_type) { 'image/png' }
+          let(:data)         { "GIF89a\x20\x4E\x20\x4E\x00\x00\x00;".b }
+
+          before do
+            allow(Rszr::Image).to receive(:load).and_call_original
+          end
+
+          it 'cannot be resized (neither inlined nor previewed) without loading the image' do
+            expect { store.content_inline }
+              .to raise_error('Inline content could not be generated.')
+
+            expect { store.content_preview }
+              .to raise_error('Content preview could not be generated.')
+
+            expect(store.preferences)
+              .to not_include(resizable: true)
+              .and not_include(content_inline: true)
+              .and not_include(content_preview: true)
+
+            expect(Rszr::Image).not_to have_received(:load)
+          end
+        end
+
         context 'with image content (width > 1800px)' do
           context 'width <= 200px' do
             let(:content_type) { 'image/png' }
@@ -308,6 +332,45 @@ RSpec.describe Store, type: :model do
                 .to include(resizable: true)
                 .and not_include(content_inline: true)
                 .and include(content_preview: true)
+            end
+          end
+
+          context 'with content without dimensions' do
+            let(:content_type) { 'image/png' }
+            let(:data) { Rails.root.join('test/data/image/1000x1000.png').binread }
+
+            before do
+              allow(Rszr::Image).to receive(:load).and_return(instance_double(Rszr::Image, width: 0, height: 0))
+            end
+
+            it 'cannot be resized' do
+              expect(store.preferences).not_to include(:resizable)
+            end
+          end
+
+          context 'with more pixels than Store::RESIZE_PIXELS_MAX' do
+            let(:content_type) { 'image/png' }
+            let(:data) { Rails.root.join('test/data/image/1000x1000.png').binread }
+
+            before do
+              stub_const('Store::RESIZE_PIXELS_MAX', 999_999)
+              allow(Rszr::Image).to receive(:load).and_call_original
+            end
+
+            it 'cannot be resized (neither inlined nor previewed)' do
+              expect { store.content_inline }
+                .to raise_error('Inline content could not be generated.')
+
+              expect { store.content_preview }
+                .to raise_error('Content preview could not be generated.')
+
+              expect(store.preferences)
+                .to not_include(resizable: true)
+                .and not_include(content_inline: true)
+                .and not_include(content_preview: true)
+
+              expect(Rszr::Image).to have_received(:load).with(kind_of(String), autorotate: false).at_least(:once)
+              expect(Rszr::Image).not_to have_received(:load).with(kind_of(String))
             end
           end
 
@@ -388,22 +451,10 @@ RSpec.describe Store, type: :model do
         allow(Rails.cache).to receive(:fetch).and_call_original
       end
 
-      it 'caches by default' do
+      it 'caches the resized image' do
         result = store_instance.send(:image_resize, content, width)
 
         expect(Rails.cache).to have_received(:fetch)
-
-        File.binwrite(temp_file, result)
-
-        expect(Rszr::Image.load(temp_file).width).to eq(width)
-      end
-
-      it 'skips caching when asked not to' do
-        allow(Rails.cache).to receive(:fetch).and_call_original
-
-        result = store_instance.send(:image_resize, content, width, no_cache: true)
-
-        expect(Rails.cache).not_to have_received(:fetch)
 
         File.binwrite(temp_file, result)
 
@@ -420,6 +471,46 @@ RSpec.describe Store, type: :model do
 
       context 'when Content-Disposition not inline' do
         it { is_expected.not_to be_inline }
+      end
+    end
+
+    describe '#mime_type' do
+      context 'when Content-Type and Mime-Type differ' do
+        let(:preferences) { { 'Content-Type' => 'Image/PNG; name=noname', 'Mime-Type' => 'image/jpeg' } }
+
+        it 'returns Content-Type without its parameters' do
+          expect(store.mime_type).to eq('image/png')
+        end
+      end
+
+      context 'when only Mime-Type is present' do
+        let(:preferences) { { 'Mime-Type' => 'image/jpeg' } }
+
+        it 'returns Mime-Type' do
+          expect(store.mime_type).to eq('image/jpeg')
+        end
+      end
+
+      context 'when Content-Type is blank' do
+        let(:preferences) { { 'Content-Type' => '', 'Mime-Type' => 'image/jpeg' } }
+
+        it 'returns Mime-Type' do
+          expect(store.mime_type).to eq('image/jpeg')
+        end
+      end
+
+      context 'when Content-Type has parameters only' do
+        let(:preferences) { { 'Content-Type' => '; name=noname', 'Mime-Type' => 'image/jpeg' } }
+
+        it 'returns Mime-Type' do
+          expect(store.mime_type).to eq('image/jpeg')
+        end
+      end
+
+      context 'when no type is present' do
+        it 'returns an empty string' do
+          expect(store.mime_type).to eq('')
+        end
       end
     end
   end

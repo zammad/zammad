@@ -6,10 +6,10 @@ import { isEqual, merge } from 'lodash-es'
 import { computed, nextTick, ref, shallowRef, toRef, useTemplateRef, watch } from 'vue'
 import { onBeforeRouteUpdate } from 'vue-router'
 
-import ObjectAttribute from '#shared/components/ObjectAttributes/ObjectAttribute.vue'
-import { useObjectAttributes } from '#shared/entities/object-attributes/composables/useObjectAttributes.ts'
-import type { ObjectAttribute as ObjectAttributeType } from '#shared/entities/object-attributes/types/store.ts'
-import { flattenObjectAttributeValues } from '#shared/entities/object-attributes/utils.ts'
+import EntityAttributeContent from '#shared/components/EntityAttributes/EntityAttribute.vue'
+import { useEntityAttributes } from '#shared/entities/core/attributes/composables/useEntityAttributes.ts'
+import type { EntityAttribute } from '#shared/entities/core/attributes/types/store.ts'
+import { flattenObjectAttributeValues } from '#shared/entities/core/attributes/utils.ts'
 import type { TicketById } from '#shared/entities/ticket/types.ts'
 import { EnumObjectManagerObjects, EnumOrderDirection } from '#shared/graphql/types.ts'
 import { i18n } from '#shared/i18n.ts'
@@ -25,6 +25,8 @@ import TableHeader from './TableHeader.vue'
 import TableRow from './TableRow.vue'
 import TableRowGroupBy from './TableRowGroupBy.vue'
 import { type AdvancedTableProps, type TableAdvancedItem, type TableAttribute } from './types.ts'
+import { CURRENT_ROW_ATTRIBUTE, useTableRowNavigation } from './useTableRowNavigation.ts'
+import { getTicketPriorityLinkColorClasses } from './utils.ts'
 
 const props = withDefaults(defineProps<AdvancedTableProps>(), {
   maxItems: 1000,
@@ -43,8 +45,8 @@ const cellAlignmentClasses = {
   left: 'justify-start text-left',
 }
 
-const { attributesLookup: objectAttributesLookup } = props.object
-  ? useObjectAttributes(props.object)
+const { attributesLookup: entityAttributesLookup } = props.entity
+  ? useEntityAttributes(props.entity)
   : { attributesLookup: null }
 
 const localAttributesLookup = computed(() => {
@@ -68,8 +70,8 @@ const addLocalHeaders = (table: TableAttribute[]) =>
   localHeaders.value.forEach((headerName) => {
     // Try to find matching attribute from both sources
     const localAttribute = findAttribute(headerName, localAttributesLookup.value)
-    const objectAttribute = objectAttributesLookup?.value
-      ? findAttribute(headerName, objectAttributesLookup.value)
+    const objectAttribute = entityAttributesLookup?.value
+      ? findAttribute(headerName, entityAttributesLookup.value)
       : null
 
     // Skip if no attribute definition found
@@ -77,7 +79,7 @@ const addLocalHeaders = (table: TableAttribute[]) =>
 
     const attributeExtension = props.attributeExtensions?.[headerName]
 
-    // Convert ObjectAttribute to TableAttribute structure if it exists
+    // Convert EntityAttribute to TableAttribute structure if it exists
     const mergedAttribute = objectAttribute
       ? (merge(
           {
@@ -239,6 +241,30 @@ const loadedItems = computed<TableAdvancedItem[]>((currentItems) => {
   return newItems
 })
 
+const tableBody = useTemplateRef('table-body')
+
+const { currentRowId } = useTableRowNavigation(tableBody, (itemId) => {
+  const item = loadedItems.value.find((loadedItem) => loadedItem.id === itemId)
+  if (!item || !props.hasBulkAction) return false
+
+  updateCheckedItem(item)
+
+  return true
+})
+
+// Rows nothing can be done with have no current row of their own.
+const currentSelectedRowId = computed(
+  () => ((props.onClickRow || props.hasBulkAction) && currentRowId.value) || props.selectedRowId,
+)
+
+// Another list in the same table, e.g. another overview, starts at its first row.
+watch(
+  () => props.storageKeyId,
+  () => {
+    currentRowId.value = undefined
+  },
+)
+
 const remainingItems = computed(() => {
   const itemCount = props.totalItemsCount >= props.maxItems ? props.maxItems : props.totalItemsCount
 
@@ -278,8 +304,8 @@ const groupByAttribute = computed(() => {
 
   // Try to find matching attribute from both sources
   const localAttribute = findAttribute(props.groupBy, localAttributesLookup.value)
-  const objectAttribute = objectAttributesLookup?.value
-    ? findAttribute(props.groupBy, objectAttributesLookup.value)
+  const objectAttribute = entityAttributesLookup?.value
+    ? findAttribute(props.groupBy, entityAttributesLookup.value)
     : null
 
   return (localAttribute || objectAttribute) as TableAttribute
@@ -440,16 +466,9 @@ const endOfListMessage = computed(() => {
 })
 
 const getLinkColorClasses = (item: TableAdvancedItem) => {
-  if (props.object !== EnumObjectManagerObjects.Ticket) return ''
+  if (props.entity !== EnumObjectManagerObjects.Ticket) return ''
 
-  switch ((item as TicketById).priority?.uiColor) {
-    case 'high-priority':
-      return 'text-red-500'
-    case 'low-priority':
-      return 'text-muted'
-    default:
-      return ''
-  }
+  return getTicketPriorityLinkColorClasses((item as TicketById).priority?.uiColor)
 }
 
 const selectAllLoadedItems = () => {
@@ -543,6 +562,7 @@ watch(
     <!-- :TODO tabindex should be -1 re-evaluate when we work on bulk action with checkbox  -->
     <!-- SR should not be able to focus the row but each action node  -->
     <tbody
+      ref="table-body"
       class="relative"
       :inert="isSorting"
       :class="{
@@ -562,7 +582,8 @@ watch(
         <TableRow
           :item="item"
           :class="rowClass?.(item)"
-          :is-row-selected="!hasBulkAction && item.id === selectedRowId"
+          :is-row-selected="!hasBulkAction && item.id === currentSelectedRowId"
+          v-bind="{ [CURRENT_ROW_ATTRIBUTE]: item.id === currentSelectedRowId || undefined }"
           tabindex="-1"
           :has-checkbox="hasBulkAction"
           :no-auto-striping="!!groupByAttribute"
@@ -621,11 +642,11 @@ watch(
                     ]"
                     class="block! truncate text-sm group-hover:text-contrast! group-focus-visible:text-white group-active:text-white! hover:no-underline! group-active:dark:text-white!"
                     @click.stop
-                    @keydown.stop
+                    @keydown.enter.stop
                   >
-                    <ObjectAttribute
+                    <EntityAttributeContent
                       mode="table"
-                      :attribute="tableAttribute as unknown as ObjectAttributeType"
+                      :attribute="tableAttribute as unknown as EntityAttribute"
                       :object="item"
                     />
                   </CommonLink>
@@ -639,9 +660,9 @@ watch(
                       },
                     ]"
                   >
-                    <ObjectAttribute
+                    <EntityAttributeContent
                       mode="table"
-                      :attribute="tableAttribute as unknown as ObjectAttributeType"
+                      :attribute="tableAttribute as unknown as EntityAttribute"
                       :object="item"
                     />
                   </CommonLabel>

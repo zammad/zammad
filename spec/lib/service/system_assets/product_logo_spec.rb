@@ -117,6 +117,118 @@ RSpec.describe Service::SystemAssets::ProductLogo do
         .to have_attributes(width: 100, height: 100)
     end
 
+    context 'with more pixels than the limit' do
+      before do
+        stub_const('Store::RESIZE_PIXELS_MAX', 999_999)
+        allow(Rszr::Image).to receive(:load_data).and_call_original
+      end
+
+      it 'does not store the original logo' do
+        expect(described_class.store(data)).to be_nil
+        expect(Rszr::Image).not_to have_received(:load_data)
+        expect(Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RAW)).to be_blank
+      end
+
+      it 'does not store the resized logo' do
+        expect(described_class.store(nil, data)).to be_nil
+        expect(Rszr::Image).not_to have_received(:load_data)
+        expect(Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RESIZED)).to be_blank
+      end
+
+      it 'keeps the existing logos' do
+        raw_logo
+        resized_logo
+
+        expect { described_class.store(data) }
+          .to not_change { Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RAW).first.id }
+          .and not_change { Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RESIZED).first.id }
+      end
+    end
+
+    context 'with a resized logo above the limit' do
+      let(:resized) { Rails.root.join('test/data/image/4000x1.jpg').binread }
+
+      before do
+        stub_const('Store::RESIZE_PIXELS_MAX', 3_999)
+        allow(Rszr::Image).to receive(:load_data).and_call_original
+      end
+
+      it 'does not store any logo' do
+        expect(described_class.store(Rails.root.join('test/data/image/1x1.png').binread, resized)).to be_nil
+        expect(Rszr::Image).not_to have_received(:load_data)
+      end
+    end
+
+    context 'with content which is not an image' do
+      let(:data) { "%PDF-1.4\n" }
+
+      before { allow(Rszr::Image).to receive(:load_data).and_call_original }
+
+      it 'does not store the logo' do
+        expect(described_class.store(data)).to be_nil
+        expect(Rszr::Image).not_to have_received(:load_data)
+      end
+    end
+
+    context 'with unreadable content in a supported format' do
+      let(:data) { "\x89PNG\r\n\x1a\n".b + ('0' * 64) }
+
+      it 'does not store the logo' do
+        expect(described_class.store(data)).to be_nil
+      end
+    end
+
+    context 'with GIF logo' do
+      let(:gif) { Base64.decode64('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7') }
+
+      before { allow(Rszr::Image).to receive(:load_data).and_call_original }
+
+      it 'stores the logo as it is', :aggregate_failures do
+        expect(described_class.store(gif)).to be_present
+
+        stored = Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RAW).first
+
+        expect(stored).to have_attributes(content: gif, preferences: include('Content-Type' => 'image/gif'))
+        expect(Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RESIZED)).to be_blank
+        expect(Rszr::Image).not_to have_received(:load_data)
+      end
+
+      it 'stores a given resized logo next to it' do
+        described_class.store(gif, data)
+
+        expect(Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RESIZED).first)
+          .to have_attributes(content: data, preferences: include('Content-Type' => 'image/png'))
+      end
+    end
+
+    context 'with an image type which is not kept' do
+      let(:tiff) { "II*\x00".b + ("\x00".b * 64) }
+
+      before do
+        raw_logo
+        resized_logo
+        allow(Rszr::Image).to receive(:load_data).and_call_original
+      end
+
+      it 'does not store the logo and keeps the existing logos', :aggregate_failures do
+        expect { expect(described_class.store(tiff)).to be_nil }
+          .to not_change { Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RAW).first.id }
+          .and not_change { Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RESIZED).first.id }
+        expect(Rszr::Image).not_to have_received(:load_data)
+      end
+    end
+
+    context 'with WebP logo' do
+      let(:webp) { "RIFF\x24\x00\x00\x00WEBPVP8 ".b + ("\x00".b * 24) }
+
+      it 'stores the logo as it is' do
+        described_class.store(webp)
+
+        expect(Store.list(object: 'System::Logo', o_id: described_class::PRODUCT_LOGO_RAW).first)
+          .to have_attributes(content: webp, preferences: include('Content-Type' => 'image/webp'))
+      end
+    end
+
     context 'with SVG logo' do
       let(:data) { Rails.public_path.join('assets/images/icons/rss.svg').binread }
 

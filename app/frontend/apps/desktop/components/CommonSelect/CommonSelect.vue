@@ -20,6 +20,7 @@ import { useTransitionCollapse } from '#desktop/composables/useTransitionCollaps
 import { useTransitionConfig } from '#desktop/composables/useTransitionConfig.ts'
 
 import CommonSelectItem from './CommonSelectItem.vue'
+import { useAcceptSelection } from './useAcceptSelection.ts'
 import { useCommonSelect } from './useCommonSelect.ts'
 
 import type { CommonSelectInternalInstance, DropdownOptionsAction } from './types.ts'
@@ -99,7 +100,7 @@ let inputElementBounds: UseElementBoundingReturn
 let windowHeight: Ref<number>
 
 const hasDirectionUp = computed(() => {
-  if (!inputElementBounds || !windowHeight) return false
+  if (!inputElementBounds) return false
   return inputElementBounds.y.value > windowHeight.value / 2
 })
 
@@ -340,9 +341,20 @@ const emptyLabelText = computed(() => {
 const { transitions } = useTransitionConfig()
 const { collapseEnter, collapseAfterEnter, collapseLeave } = useTransitionCollapse()
 
+const { hasSelection, acceptSelectionAction } = useAcceptSelection(() => props.multiple, localValue)
+
 const dropdownActions = computed(() => {
   return [
     ...(props.actions || []),
+    ...(hasSelection.value
+      ? [
+          {
+            key: 'acceptSelection',
+            ...acceptSelectionAction,
+            onClick: () => closeDropdown(true),
+          },
+        ]
+      : []),
     ...(props.multiple && hasMoreSelectableOptions.value
       ? [
           {
@@ -441,12 +453,14 @@ const goToChildPage = ({ option, noFocus }: { option: AutoCompleteOption; noFocu
               >
                 {{ $t('Back') }}
               </CommonLabel>
-              <div v-if="dropdownActions.length" class="flex grow justify-end gap-2">
+              <!-- A narrow dropdown cuts the actions off rather than wrapping them; the tooltip has the rest. -->
+              <div v-if="dropdownActions.length" class="flex min-w-0 grow justify-end gap-2">
                 <CommonLabel
                   v-for="action of dropdownActions"
                   :key="action.key"
+                  v-tooltip="$t(action.label)"
                   :prefix-icon="action.icon"
-                  class="text-blue-800! focus-visible-app-default hover:text-black! focus-visible:rounded-xs dark:text-blue-800! dark:hover:text-white!"
+                  class="min-w-0 text-blue-800! focus-visible-app-default hover:text-black! focus-visible:rounded-xs dark:text-blue-800! dark:hover:text-white!"
                   size="small"
                   role="button"
                   tabindex="0"
@@ -454,7 +468,7 @@ const goToChildPage = ({ option, noFocus }: { option: AutoCompleteOption; noFocu
                   @keypress.enter.prevent.stop="action.onClick"
                   @keypress.space.prevent.stop="action.onClick"
                 >
-                  {{ $t(action.label) }}
+                  <span class="truncate">{{ $t(action.label) }}</span>
                 </CommonLabel>
               </div>
             </div>

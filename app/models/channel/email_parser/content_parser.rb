@@ -121,6 +121,10 @@ class Channel::EmailParser::ContentParser
   end
 
   def part_in_visible_parts?(part)
-    [mail.text_part, mail.html_part].any? { |subpart| subpart&.body&.encoded == part.body.encoded }
+    visible_part_bodies.include?(part.body.encoded)
+  end
+
+  def visible_part_bodies
+    @visible_part_bodies ||= [mail.text_part, mail.html_part].compact.map { |subpart| subpart.body.encoded }
   end
 end

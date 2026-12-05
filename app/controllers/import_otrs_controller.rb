@@ -6,7 +6,7 @@ class ImportOtrsController < ApplicationController
     return if setup_done_response
 
     # validate
-    if !params[:url] || params[:url] !~ %r{^(http|https)://.+?$}
+    if params[:url].blank? || params.expect(:url) !~ %r{^(http|https)://.+?$}
       render json: {
         result:  'invalid',
         message: __('The provided URL is invalid.'),
@@ -51,9 +51,9 @@ class ImportOtrsController < ApplicationController
 
         # get first part url, used for import_otrs_endpoint
         if !url || !key
-          url_parts = params[:url].split(';')
+          url_parts = params.expect(:url).split(';')
           if !url_parts[1] # in case of & instead of ;
-            url_parts = params[:url].split('&')
+            url_parts = params.expect(:url).split('&')
           end
           key_parts = url_parts[1].split('=')
 

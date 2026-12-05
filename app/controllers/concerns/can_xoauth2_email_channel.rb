@@ -116,11 +116,11 @@ module CanXoauth2EmailChannel
     return if !handle_group_email_address?
 
     if params[:group_email_address_id]
-      email_address = EmailAddress.find(params[:group_email_address_id])
+      email_address = EmailAddress.find(params.expect(:group_email_address_id))
     end
 
     Service::Channel::Email::UpdateDestinationGroupEmail.execute(
-      group:         Group.find(params[:group_id]),
+      group:         Group.find(params.expect(:group_id)),
       channel:       channel,
       email_address:,
     )

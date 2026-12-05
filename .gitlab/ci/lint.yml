@@ -23,7 +23,7 @@
 'lint: shellcheck':
   extends:
     - .template_lint
-  timeout: 2 minutes
+  timeout: 4 minutes
   image: koalaman/shellcheck-alpine:stable
   script:
     - find . \( -name vendor -o -name node_modules \) -prune -o \( -name '*.sh' -o -name functions \) -print0 | xargs -0 shellcheck -S warning
@@ -46,7 +46,7 @@
     - bundle exec rails zeitwerk:check
     - .gitlab/check_graphql_api_consistency.sh
 
-'lint: ruby & security':
+'lint: ruby & brakeman':
   extends:
     - .template_lint
     - .template_ruby
@@ -64,9 +64,6 @@
     - echo "Rubocop check…"
     - bundle exec .dev/rubocop/validate_todos.rb
     - bundle exec rubocop --parallel
-    - echo "bundler-audit security check…"
-    - gem exec bundle-audit update
-    - gem exec bundle-audit
     - echo "Native gem platforms check…"
     - .gitlab/check_native_gem_platforms.rb
     - echo "Brakeman security check…"
@@ -79,10 +76,39 @@
     - echo "Finally, ensure cleanup.sh passes…"
     - script/build/cleanup.sh
 
+# The advisory database is fetched at runtime, so a newly published advisory fails this
+#   job without any change in the commit. It therefore blocks only where that is the
+#   point: merge requests that change the gems, and the scheduled pipelines. Everywhere
+#   else it only warns, and the test jobs do not wait for it (see job_needs.yml).
+# Advisories that cannot be fixed yet are ignored in .bundler-audit.yml.
+'lint: bundle-audit':
+  extends:
+    - .template_lint
+    - .template_ruby
+  timeout: 6 minutes
+  rules:
+    - !reference [.rule_fragments, variable_filters]
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - .bundler-audit.yml
+        - Gemfile
+        - Gemfile.lock
+      when: on_success
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: on_success
+    - when: on_success
+      allow_failure: true
+  before_script:
+    - !reference [.scripts, source_rvm]
+    - !reference [.scripts, bundle_install]
+  after_script: []
+  script:
+    - bundle exec bundle-audit check --update
+
 'lint: markdown, coffee & css':
   extends:
     - .template_lint
-  timeout: 5 minutes
+  timeout: 6 minutes
   cache: !reference [.cache, read_only_nodejs]
   before_script:
     - !reference [.scripts, pnpm_install]
@@ -104,6 +130,9 @@
   before_script:
     - !reference [.scripts, pnpm_install]
     - !reference [.scripts, source_rvm]
+  variables:
+    # V8 derives its default heap limit from host RAM (~1.9 GB on 4 GB runners), too small for vue-tsc.
+    NODE_OPTIONS: '--max-old-space-size=2560'
   script:
     - echo "TypeScript compiler check…"
     - pnpm lint:ts
@@ -120,6 +149,38 @@
     paths:
       - tmp/vite-bundle-stats.yml
 
+# Advisory while fallow is evaluated: reports only the dead code, duplication and
+#   complexity a merge request introduces, never the findings it inherits. No Code
+#   Quality report: GitLab needs one from the target branch to compare against, and
+#   the audit only covers the files a merge request changes.
+'lint: fallow audit':
+  extends:
+    - .template_lint
+  timeout: 6 minutes
+  cache: !reference [.cache, read_only_nodejs]
+  rules:
+    - !reference [.rule_fragments, variable_filters_without_force]
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: on_success
+      allow_failure: true
+    - when: never
+  before_script:
+    - !reference [.scripts, pnpm_install]
+  script:
+    # audit diffs `base...HEAD`, which needs the merge base in the checkout. The MR diff
+    #   base is that merge base, so deepen HEAD's history (depth 1 at checkout, GIT_DEPTH
+    #   has no effect here) until the base commit is an ancestor.
+    # Without --depth, fetching the base into the shallow checkout pulls its whole history.
+    - git fetch --quiet --depth=1 origin "$CI_MERGE_REQUEST_DIFF_BASE_SHA"
+    - |
+      for _ in 1 2 3 4 5 6 7 8 9 10; do
+        git merge-base --is-ancestor "$CI_MERGE_REQUEST_DIFF_BASE_SHA" HEAD && break
+        git fetch --quiet --deepen=200 origin "$CI_COMMIT_SHA"
+      done
+      git merge-base --is-ancestor "$CI_MERGE_REQUEST_DIFF_BASE_SHA" HEAD || { echo "MR base $CI_MERGE_REQUEST_DIFF_BASE_SHA not reachable from HEAD after deepening"; exit 1; }
+    - pnpm exec fallow audit --base "$CI_MERGE_REQUEST_DIFF_BASE_SHA"
+  after_script: []
+
 # Must be a separate job because it may fail and is only executed manually.
 'lint: orphaned ruby gems':
   extends:
@@ -135,7 +196,7 @@
 'update CI variables':
   extends:
     - .template_lint_rails
-  timeout: 4 minutes
+  timeout: 6 minutes
   rules:
     - !reference [.rule_fragments, variable_filters]
     - !reference [.rule_fragments, then_manual_unless_scheduled]
@@ -147,7 +208,7 @@
   image:
     name: 'zricethezav/gitleaks:latest'
     entrypoint: ['']
-  timeout: 2 minutes
+  timeout: 4 minutes
   variables:
     # Go uses all CPUs by default.
     GOMAXPROCS: 1
@@ -167,3 +228,40 @@
   # artifacts:
   #   reports:
   #     secret_detection: secret-detection-report.json
+
+# The scanned dependencies are configured in the `repository` profile of .syft.yaml.
+#   Neither lockfile marks development dependencies in a way syft understands, so these
+#   are listed as well.
+# The image without the -debug suffix has no shell.
+'lint: sbom':
+  extends: .template_lint
+  image:
+    name: 'anchore/syft:debug'  # Use -debug because it brings the shell GitLab needs.
+    entrypoint: ['']
+  timeout: 6 minutes
+  rules:
+    - !reference [.rule_fragments, variable_filters]
+    - if: $CI_COMMIT_TAG
+      when: on_success
+    - if: $CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH =~ /^stable/
+      when: on_success
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: on_success
+    - when: never
+  script:
+    - >
+      /syft scan dir:.
+      --profile repository
+      --source-name zammad
+      --source-version "${CI_COMMIT_TAG:-$CI_COMMIT_SHA}"
+      --output cyclonedx-json=sbom.cdx.json
+    # Development dependencies are listed here (see above), so their absence cannot be checked.
+    # The image has its shell in /busybox, not in /bin where the shebang looks.
+    - sh .gitlab/sbom/verify.sh sbom.cdx.json pkg:gem/rails pkg:npm/vue
+  after_script: []
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - sbom.cdx.json
+    reports:
+      cyclonedx: sbom.cdx.json

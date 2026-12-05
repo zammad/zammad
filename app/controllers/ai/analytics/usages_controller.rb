@@ -4,7 +4,7 @@ class AI::Analytics::UsagesController < ApplicationController
   prepend_before_action :authentication_check
 
   def update
-    ai_analytics_run = AI::Analytics::Run.find(params[:ai_analytics_run_id])
+    ai_analytics_run = AI::Analytics::Run.find(params.expect(:ai_analytics_run_id))
 
     authorize! ai_analytics_run, :show?
 

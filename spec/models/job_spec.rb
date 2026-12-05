@@ -238,13 +238,13 @@ RSpec.describe Job, type: :model do
               let!(:rejecting_ticket) { create(:ticket, state: Ticket::State.lookup(name: 'new'), created_at: 3.days.ago) }
 
               before do
-                allow(Checklist).to receive(:add_from_template!).and_wrap_original do |original, ticket, template|
+                allow(Checklist).to receive(:add_from_template!).and_wrap_original do |original, ticket, template, **options|
                   if ticket == rejecting_ticket
                     ticket.errors.add(:base, 'rejected the checklist')
                     raise ActiveRecord::RecordInvalid, ticket
                   end
 
-                  original.call(ticket, template)
+                  original.call(ticket, template, **options)
                 end
               end
 
@@ -366,6 +366,26 @@ RSpec.describe Job, type: :model do
         it 'updates last_run_at after execution' do
           expect { job.run(true) }.to change { job.reload.last_run_at }
         end
+      end
+    end
+
+    describe '#runnable_on_demand?' do
+      subject(:job) { create(:job, active: false) }
+
+      it 'is true for an inactive job without time slots' do
+        expect(job).to be_runnable_on_demand
+      end
+
+      it 'is false while the job is running' do
+        job.update_columns(running: true, last_run_at: 1.minute.ago)
+
+        expect(job).not_to be_runnable_on_demand
+      end
+
+      it 'is true again when the running flag is stuck for over a day' do
+        job.update_columns(running: true, last_run_at: 2.days.ago)
+
+        expect(job).to be_runnable_on_demand
       end
     end
 

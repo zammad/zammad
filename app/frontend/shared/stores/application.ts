@@ -25,7 +25,10 @@ const getApplicationConfigQuery = () => {
   const scope = effectScope()
   scope.run(() => {
     applicationConfigQuery = new QueryHandler(
-      useApplicationConfigQuery({ fetchPolicy: 'no-cache' }),
+      useApplicationConfigQuery({
+        fetchPolicy: 'no-cache',
+        context: { batch: { active: false } },
+      }),
     )
   })
 
@@ -103,7 +106,10 @@ export const useApplicationStore = defineStore(
     const getConfig = async (): Promise<void> => {
       const configQuery = getApplicationConfigQuery()
 
-      const { data: result } = await configQuery.refetch()
+      // Without the config the application cannot start, so a failure has to stop the caller.
+      const { data: result, error } = await configQuery.refetch()
+      if (error) throw error
+
       if (result?.applicationConfig) {
         result.applicationConfig.forEach((item) => {
           config.value[item.key] = item.value

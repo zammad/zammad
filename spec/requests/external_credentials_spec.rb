@@ -221,4 +221,85 @@ RSpec.describe 'External Credentials', type: :request do
       end
     end
   end
+
+  describe '#app_verify without a submitted secret' do
+    shared_examples 'not returning the stored secret' do |provider:, permission:, secret_key:|
+      let(:user)          { create(:user, roles: [create(:role, permission_names: [permission])]) }
+      let(:stored_secret) { external_credential.credentials[secret_key] }
+
+      before { authenticated_as(user) }
+
+      it 'responds without the stored secret', :aggregate_failures do
+        post "/api/v1/external_credentials/#{provider}/app_verify", as: :json
+
+        expect(response).to have_http_status(:ok)
+        expect(json_response).to include('attributes')
+        expect(json_response['attributes']).not_to have_key(secret_key)
+        expect(response.body).not_to include(stored_secret)
+      end
+
+      it 'responds without the stored secret when a blank secret is submitted', :aggregate_failures do
+        post "/api/v1/external_credentials/#{provider}/app_verify", params: { secret_key => '' }, as: :json
+
+        expect(response).to have_http_status(:ok)
+        expect(json_response['attributes']).to include(secret_key => '')
+        expect(response.body).not_to include(stored_secret)
+      end
+    end
+
+    context 'with Google' do
+      let!(:external_credential) { create(:google_credential) }
+
+      include_examples 'not returning the stored secret', provider: 'google', permission: 'admin.channel_google', secret_key: 'client_secret'
+    end
+
+    context 'with Microsoft 365' do
+      let!(:external_credential) { create(:microsoft365_credential) }
+
+      include_examples 'not returning the stored secret', provider: 'microsoft365', permission: 'admin.channel_microsoft365', secret_key: 'client_secret'
+
+      context 'with a stored multi-tenant app' do
+        let(:user) { create(:user, roles: [create(:role, permission_names: ['admin.channel_microsoft365'])]) }
+
+        before do
+          external_credential.update!(credentials: external_credential.credentials.merge('multi_tenant_app' => true))
+          authenticated_as(user)
+        end
+
+        it 'responds with the stored non-secret app settings', :aggregate_failures do
+          post '/api/v1/external_credentials/microsoft365/app_verify', params: { client_id: 'submitted', client_secret: 'submitted' }, as: :json
+
+          expect(json_response['attributes']).to include(
+            'client_id'        => 'submitted',
+            'client_secret'    => 'submitted',
+            'client_tenant'    => external_credential.credentials['client_tenant'],
+            'multi_tenant_app' => true,
+          )
+        end
+      end
+    end
+
+    context 'with Microsoft Graph' do
+      let!(:external_credential) { create(:microsoft_graph_credential) }
+
+      include_examples 'not returning the stored secret', provider: 'microsoft_graph', permission: 'admin.channel_microsoft_graph', secret_key: 'client_secret'
+    end
+
+    context 'with Facebook' do
+      let!(:external_credential) { create(:facebook_credential, credentials: { application_id: SecureRandom.uuid, application_secret: SecureRandom.urlsafe_base64(40) }) }
+
+      before do
+        allow(Koala::Facebook::OAuth).to receive(:new)
+          .and_return(instance_double(Koala::Facebook::OAuth, get_app_access_token: 'token', url_for_oauth_code: 'https://www.facebook.com/dialog/oauth'))
+      end
+
+      include_examples 'not returning the stored secret', provider: 'facebook', permission: 'admin.channel_facebook', secret_key: 'application_secret'
+    end
+
+    context 'with Exchange' do
+      let!(:external_credential) { create(:external_credential, name: 'exchange', credentials: { client_id: SecureRandom.uuid, client_secret: SecureRandom.urlsafe_base64(40) }) }
+
+      include_examples 'not returning the stored secret', provider: 'exchange', permission: 'admin', secret_key: 'client_secret'
+    end
+  end
 end

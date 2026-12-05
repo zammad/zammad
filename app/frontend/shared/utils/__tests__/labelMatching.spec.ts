@@ -1,6 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import { deaccent, splitLabelByMatch } from '#shared/utils/labelMatching.ts'
+import { createKeywordMatcher, deaccent, splitLabelByMatch } from '#shared/utils/labelMatching.ts'
 
 describe('deaccent', () => {
   it('strips every combining mark, not only the first one', () => {
@@ -87,5 +87,48 @@ describe('splitLabelByMatch', () => {
       matched: '(net)',
       after: '',
     })
+  })
+})
+
+describe('createKeywordMatcher', () => {
+  const option = { value: 7, label: 'Émilie Müller', email: 'emilie@zammad.org', phone: 4930 }
+
+  it('matches the label, ignoring case and combining marks', () => {
+    expect(createKeywordMatcher('MULLER')(option)).toBe(true)
+    expect(createKeywordMatcher('meier')(option)).toBe(false)
+  })
+
+  it('matches every option for an empty keyword', () => {
+    expect(createKeywordMatcher('  ')(option)).toBe(true)
+  })
+
+  it('matches the value when there is no label', () => {
+    expect(createKeywordMatcher('7')({ value: 7 })).toBe(true)
+  })
+
+  it('matches only the attributes it is given', () => {
+    expect(createKeywordMatcher('zammad.org')(option)).toBe(false)
+    expect(createKeywordMatcher('zammad.org', ['email'])(option)).toBe(true)
+    expect(createKeywordMatcher('493', ['phone'])(option)).toBe(true)
+  })
+
+  it('matches an attribute of a nested record by its path', () => {
+    const entry = {
+      value: 3,
+      label: 'Erika Mustermann',
+      user: { login: 'erika', email: 'em@example.com' },
+    }
+
+    expect(createKeywordMatcher('example.com', ['user.email'])(entry)).toBe(true)
+    expect(createKeywordMatcher('example.com', ['user.login'])(entry)).toBe(false)
+    expect(createKeywordMatcher('x', ['user.missing', 'missing.email'])(entry)).toBe(false)
+  })
+
+  it('skips attributes the option does not have', () => {
+    expect(createKeywordMatcher('x', ['missing'])(option)).toBe(false)
+  })
+
+  it('treats the keyword as literal text rather than a pattern', () => {
+    expect(createKeywordMatcher('(net)')({ value: 1, label: 'Costs (net)' })).toBe(true)
   })
 })

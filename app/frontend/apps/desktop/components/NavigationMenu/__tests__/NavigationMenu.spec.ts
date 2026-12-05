@@ -47,6 +47,10 @@ const renderMenu = () => {
             label: 'Sessions',
             route: { name: '' },
           },
+          {
+            label: 'Password',
+            route: { name: '' },
+          },
         ],
       },
     },

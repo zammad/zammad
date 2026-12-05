@@ -2,8 +2,16 @@
 
 import {
   getDisabledExtensionNames,
+  getHtmlExtensions,
+  getReducedExtensions,
   optInExtensionNames,
 } from '#shared/components/Form/fields/FieldEditor/extensions.ts'
+import {
+  getFieldEditorClasses,
+  initializeFieldEditorClasses,
+} from '#shared/components/Form/initializeFieldEditor.ts'
+
+import type { Extensions } from '@tiptap/core'
 
 describe('getDisabledExtensionNames', () => {
   describe('opt-in tools', () => {
@@ -64,5 +72,33 @@ describe('getDisabledExtensionNames', () => {
     it('leaves a tool on in the basic set, which is handled by the extension list instead', () => {
       expect(getDisabledExtensionNames({}, 'basic')).not.toContain('mentionUser')
     })
+  })
+})
+
+describe('drop cursor', () => {
+  const originalClasses = getFieldEditorClasses()
+
+  afterEach(() => {
+    initializeFieldEditorClasses(originalClasses)
+  })
+
+  const dropcursorOptions = (extensions: Extensions) =>
+    extensions.find(({ name }) => name === 'starterKit')?.options.dropcursor
+
+  it.each([
+    ['full', getHtmlExtensions],
+    ['reduced', getReducedExtensions],
+  ])('takes the colour of the drop zones in the %s set', (_, getExtensions) => {
+    initializeFieldEditorClasses({ ...originalClasses, dropCursor: 'bg-blue-800' })
+
+    expect(dropcursorOptions(getExtensions('', {}))).toEqual({
+      class: 'bg-blue-800',
+      color: false,
+      width: 2,
+    })
+  })
+
+  it('keeps the text colour where the app sets none', () => {
+    expect(dropcursorOptions(getHtmlExtensions('', {}))).toEqual({})
   })
 })

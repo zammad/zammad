@@ -5,9 +5,10 @@ module Gql::Types::Input::FormUpdater
 
     description 'Represents the relation field information.'
 
-    argument :name, String, description: 'Field name of the relation field'
-    # TODO: Add enum type for relation
-    argument :relation, String, description: 'Relation name for the current field (e.g. group)'
-    argument :filter_ids, [Integer], required: false, description: 'Optional filter ids from the frontend'
+    argument :name, String, description: 'Field name of the relation field, which the form updater lists as it defines it'
+
+    # Still sent by a form loaded before the update, until it is reloaded.
+    argument :relation, String, required: false, description: 'Ignored, the form updater defines the relation of a field itself', deprecation_reason: 'The form updater defines the relation of a field itself.'
+    argument :filter_ids, [Integer], required: false, description: 'Ignored, the form updater narrows the records of a field itself', deprecation_reason: 'The form updater narrows the records of a field itself.'
   end
 end

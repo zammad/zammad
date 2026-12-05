@@ -1,8 +1,8 @@
 <!-- Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/ -->
 
 <script setup lang="ts">
-import { onKeyStroke, useLocalStorage, useScroll, whenever } from '@vueuse/core'
-import { cloneDeep } from 'lodash-es'
+import { useLocalStorage, useScroll, whenever } from '@vueuse/core'
+import { cloneDeep, unionBy } from 'lodash-es'
 import {
   computed,
   toRef,
@@ -18,6 +18,7 @@ import {
   effectScope,
   onUnmounted,
 } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 import {
   NotificationTypes,
@@ -51,8 +52,8 @@ import { useTicketArticleTranslation } from '#shared/entities/ticket-article/com
 import UserError from '#shared/errors/UserError.ts'
 import { EnumFormUpdaterId, EnumTaskbarApp, EnumUserErrorException } from '#shared/graphql/types.ts'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
-import { QueryHandler } from '#shared/server/apollo/handler/index.ts'
 import { GraphQLErrorTypes, type GraphQLHandlerError } from '#shared/types/error.ts'
+import { edgesToArray } from '#shared/utils/helpers.ts'
 
 import { useFlyout } from '#desktop/components/CommonFlyout/useFlyout.ts'
 import CommonIndicator from '#desktop/components/CommonIndicator/CommonIndicator.vue'
@@ -69,14 +70,17 @@ import TicketDetailBottomBar from '#desktop/pages/ticket/components/TicketDetail
 import { items as highlightMenuItems } from '#desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/composables/useHighlightMenuState.ts'
 import { useTicketScreenBehavior } from '#desktop/pages/ticket/components/TicketDetailView/TicketScreenBehavior/useTicketScreenBehavior.ts'
 
+import { useAnsweredArticleTranslationNotice } from '../../composables/useAnsweredArticleTranslationNotice.ts'
 import { ARTICLES_INFORMATION_KEY } from '../../composables/useArticleContext.ts'
+import { useProvideTicketSidebar } from '../../composables/useProvideTicketSidebar.ts'
 import { useTicketArticleReply } from '../../composables/useTicketArticleReply.ts'
+import { useTicketDetailViewShortcuts } from '../../composables/useTicketDetailViewShortcuts.ts'
 import {
   initializeTicketInformation,
   provideTicketInformation,
 } from '../../composables/useTicketInformation.ts'
 import { useTicketRelatedKnowledge } from '../../composables/useTicketRelatedKnowledge.ts'
-import { useTicketSidebar, useProvideTicketSidebar } from '../../composables/useTicketSidebar.ts'
+import { useTicketSidebar } from '../../composables/useTicketSidebar.ts'
 import { type TicketSidebarContext, TicketSidebarScreenType } from '../../types/sidebar.ts'
 import TicketSidebar from '../TicketSidebar.vue'
 
@@ -105,18 +109,23 @@ const { articleCount, addUnreadArticle, unreadArticleIds, clearUnreadArticles } 
   cleanupDependency: isReachingBottom,
 })
 
-const onAddArticleCallback = ({ articlesQuery, updates }: AddArticleCallbackArgs) => {
+const onAddArticleCallback = ({ refetchLoadedArticles, updates }: AddArticleCallbackArgs) => {
   // When we are at the end user is aware of the new article
   if (!isReachingBottom.value) addUnreadArticle(updates?.addArticle?.id as string)
 
-  return (articlesQuery as QueryHandler).refetch()
+  refetchLoadedArticles()
 }
 
-const { articleResult, articlesQuery, isLoadingArticles, loadedArticleSelections } =
-  useArticleDataHandler(ticketId, {
-    pageSize: 20,
-    onAddArticleCallback,
-  })
+const {
+  articleResult,
+  articlesQuery,
+  isLoadingArticles,
+  loadedArticleSelections,
+  loadPreviousArticles,
+} = useArticleDataHandler(ticketId, {
+  pageSize: 20,
+  onAddArticleCallback,
+})
 
 // The translations of this tab's articles live as long as the tab does.
 const articleTranslation = useTicketArticleTranslation(ticketId, {
@@ -126,6 +135,7 @@ const articleTranslation = useTicketArticleTranslation(ticketId, {
 provide(ARTICLES_INFORMATION_KEY, {
   articles: computed(() => articleResult.value),
   articlesQuery,
+  loadPreviousArticles,
 })
 
 const {
@@ -180,23 +190,6 @@ const handleScrollToUnreadArticle = () => {
   clearUnreadArticles()
 }
 
-// Keyboard shortcuts
-onKeyStroke('ArrowLeft', (event) => {
-  // Prevent reacting when the target is on any other element e.g inputs
-  const target = event.target as HTMLElement
-  if (target !== document.body) return
-
-  handleScrollToArticle('previous')
-})
-
-onKeyStroke('ArrowRight', (event) => {
-  // Prevent reacting when the target is on any other element e.g inputs
-  const target = event.target as HTMLElement
-  if (target !== document.body) return
-
-  handleScrollToArticle('next')
-})
-
 const isReplyActive = computed(() => !isLoadingArticles.value && isInitialSettled.value)
 
 let scrollTimeout: NodeJS.Timeout | undefined
@@ -244,6 +237,12 @@ const groupId = computed(() =>
 
 const relatedKnowledge = useTicketRelatedKnowledge(ticket, ticketId)
 
+const { notice: answeredArticleTranslationNotice } = useAnsweredArticleTranslationNotice(
+  values,
+  articleResult,
+  articleTranslation,
+)
+
 const {
   ticketSchema,
   articleSchema,
@@ -260,6 +259,7 @@ const {
   additionalAddArticleNotes,
 } = useTicketEditForm(ticket, form, {
   knowledgeBaseRelatedAnswers: relatedKnowledge.editorRelatedAnswers,
+  articleBodyNotice: () => answeredArticleTranslationNotice.value,
 })
 
 const {
@@ -301,6 +301,24 @@ const sidebarContext = computed<TicketSidebarContext>(() => ({
 
 useProvideTicketSidebar(sidebarContext)
 const { hasSidebar, activeSidebar, switchSidebar } = useTicketSidebar()
+
+// Deep link, e.g. from the checklist badge in the overview popover. The view is kept
+//   alive per taskbar tab, so the query has to be watched, and only the instance of
+//   the routed ticket may react. Consuming the parameter lets a later link switch again.
+const route = useRoute()
+const router = useRouter()
+
+watch(
+  () => route.query.sidebar,
+  (requestedSidebar) => {
+    if (typeof requestedSidebar !== 'string') return
+    if (route.params.internalId !== internalId.value) return
+
+    switchSidebar(requestedSidebar)
+    router.replace({ query: { ...route.query, sidebar: undefined } })
+  },
+  { immediate: true },
+)
 
 const hasInternalArticle = computed(() => (values.value as TicketUpdateFormData).article?.internal)
 
@@ -371,7 +389,7 @@ const ticketEditSchema = [
         isLayout: true,
         component: 'FormGroup',
         props: {
-          class: '@sm:*:col-span-1',
+          halfSizeFields: true,
           showDirtyMark: true,
         },
         children: [ticketSchema],
@@ -443,7 +461,10 @@ const errorCallback = (errorHandler: GraphQLHandlerError) =>
 const { isTicketFormGroupValid, initialTicketValue, editTicket, buildTicketResetValues } =
   useTicketEdit(ticket, form, errorCallback)
 
-const { openReplyForm } = useTicketArticleReplyAction(form, showTicketArticleReplyForm)
+const { openReplyForm, getNewArticleBody } = useTicketArticleReplyAction(
+  form,
+  showTicketArticleReplyForm,
+)
 
 const isFormValid = computed(() => {
   if (!newTicketArticlePresent.value) return isTicketFormGroupValid.value
@@ -669,7 +690,31 @@ const onEditFormSettled = () => {
 const handleShowArticleForm = (
   articleType: string,
   performReply: AppSpecificTicketArticleType['performReply'],
-) => openReplyForm({ articleType, ...performReply?.(ticket.value!) })
+) =>
+  // Not opened from an article: `null`, as an absent value would keep the one of an earlier reply.
+  openReplyForm({ articleType, answeredArticleId: null, ...performReply?.(ticket.value!) })
+
+useTicketDetailViewShortcuts({
+  ticket,
+  articles: computed(() =>
+    unionBy(
+      edgesToArray(articleResult.value?.firstArticles),
+      edgesToArray(articleResult.value?.articles),
+      'id',
+    ),
+  ),
+  form,
+  isReady: computed(() => !!ticket.value && isReplyActive.value),
+  isTicketEditable,
+  newTicketArticlePresent,
+  ticketArticleTypes,
+  articleTranslation,
+  showArticleForm: handleShowArticleForm,
+  openReplyForm,
+  getNewArticleBody,
+  submit: checkSubmitEditTicket,
+  scrollToArticle: handleScrollToArticle,
+})
 </script>
 
 <template>
@@ -779,7 +824,7 @@ const handleShowArticleForm = (
           :initial-entity-object="ticket"
           :form-updater-id="EnumFormUpdaterId.FormUpdaterUpdaterTicketEdit"
           :form-updater-additional-params="formUpdaterAdditionalParams"
-          use-object-attributes
+          use-entity-attributes
           :schema-component-library="{
             Teleport: markRaw(Teleport) as unknown as Component,
           }"

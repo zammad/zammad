@@ -6,14 +6,14 @@ export const useSignupForm = () => {
       isLayout: true,
       element: 'div',
       attrs: {
-        class: 'grid grid-cols-2 gap-y-2.5 gap-x-3',
+        class: '@container grid grid-cols-2 gap-y-2.5 gap-x-3',
       },
       children: [
         {
           name: 'firstname',
           label: __('First name'),
           type: 'text',
-          outerClass: 'col-span-1',
+          outerClass: 'col-span-full @md:col-span-1',
           props: {
             maxLength: 150,
           },
@@ -22,7 +22,7 @@ export const useSignupForm = () => {
           name: 'lastname',
           label: __('Last name'),
           type: 'text',
-          outerClass: 'col-span-1',
+          outerClass: 'col-span-full @md:col-span-1',
           props: {
             maxLength: 150,
           },
@@ -42,7 +42,7 @@ export const useSignupForm = () => {
           name: 'password',
           label: __('Password'),
           type: 'password',
-          outerClass: 'col-span-1',
+          outerClass: 'col-span-full @md:col-span-1',
           props: {
             maxLength: 1001,
           },
@@ -53,7 +53,7 @@ export const useSignupForm = () => {
           label: __('Confirm password'),
           type: 'password',
           validation: 'confirm',
-          outerClass: 'col-span-1',
+          outerClass: 'col-span-full @md:col-span-1',
           props: {
             maxLength: 1001,
           },

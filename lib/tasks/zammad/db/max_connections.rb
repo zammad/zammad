@@ -29,9 +29,16 @@ module Zammad
       def calculate_web
         web_servers     = ask('How many web server instances/pods do you have? (DEFAULT=1)',
                               default: 1, env_var: 'ZAMMAD_MAX_CONNECTIONS_WEB_SERVERS')
-        web_concurrency = (ENV['ZAMMAD_WEB_CONCURRENCY'] || ENV['WEB_CONCURRENCY'] || 0).to_i
+        web_concurrency = (ENV['ZAMMAD_WEB_CONCURRENCY'].presence || ENV['WEB_CONCURRENCY']).to_s.strip
 
-        puts "WEB_CONCURRENCY=#{web_concurrency}"
+        if web_concurrency == 'auto'
+          # Puma resolves this in the railsserver, which may see other processors than this task.
+          web_concurrency = Concurrent.available_processor_count.to_i
+          puts "WEB_CONCURRENCY=auto (#{web_concurrency} available processors)"
+        else
+          web_concurrency = web_concurrency.to_i
+          puts "WEB_CONCURRENCY=#{web_concurrency}"
+        end
 
         web_concurrency = 1 if !web_concurrency.positive?
 

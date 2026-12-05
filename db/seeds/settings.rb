@@ -20,7 +20,10 @@ Setting.create_if_not_exists(
   description: __('Defines if application is in init mode.'),
   options:     {},
   state:       false,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    true
 )
 Setting.create_if_not_exists(
@@ -30,7 +33,10 @@ Setting.create_if_not_exists(
   description: __('Only used internally to propagate current web app version to clients.'),
   options:     {},
   state:       '',
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -77,7 +83,10 @@ Setting.create_if_not_exists(
   description: __('Defines if the application is in developer mode (all users have the same password and password reset will work without email delivery).'),
   options:     {},
   state:       Rails.env.development?,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    true
 )
 Setting.create_if_not_exists(
@@ -87,7 +96,10 @@ Setting.create_if_not_exists(
   description: __('Defines if application is used as online service.'),
   options:     {},
   state:       false,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    true
 )
 Setting.create_if_not_exists(
@@ -181,9 +193,9 @@ Setting.create_if_not_exists(
   frontend:    true
 )
 Setting.create_if_not_exists(
-  title:       __('Language Detection Service'),
+  title:       __('Article - language detection service'),
   name:        'language_detection_article',
-  area:        'Ticket::LanguageDetection',
+  area:        'Ticket::Articles',
   description: __('Defines the backend service for ticket article language detection.'),
   options:     {
     form: [
@@ -200,7 +212,11 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '',
-  preferences: { authentication: true },
+  preferences: {
+    prio:           150,
+    authentication: true,
+    permission:     ['admin.ticket'],
+  },
   frontend:    true
 )
 Setting.create_if_not_exists(
@@ -345,7 +361,7 @@ Setting.create_if_not_exists(
     online_service_disable: true,
     permission:             ['admin.system'],
   },
-  frontend:    false
+  frontend:    true
 )
 Setting.create_if_not_exists(
   title:       __('WebSocket backend'),
@@ -353,6 +369,9 @@ Setting.create_if_not_exists(
   area:        'System::WebSocket',
   description: __('Defines how to reach WebSocket server. "websocket" is default on production, "websocketPort" is for CI.'),
   state:       Rails.env.production? ? 'websocket' : 'websocketPort',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    true
 )
 Setting.create_if_not_exists(
@@ -371,7 +390,10 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '6042',
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    true
 )
 Setting.create_if_not_exists(
@@ -454,8 +476,9 @@ Setting.create_if_not_exists(
   },
   state:       'Service::Image::Zammad',
   preferences: {
-    prio:       1,
-    permission: ['admin.system'],
+    prio:        1,
+    permission:  ['admin.system'],
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -481,8 +504,9 @@ Setting.create_if_not_exists(
   },
   state:       'Service::GeoIp::Zammad',
   preferences: {
-    prio:       2,
-    permission: ['admin.system'],
+    prio:        2,
+    permission:  ['admin.system'],
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -508,8 +532,9 @@ Setting.create_if_not_exists(
   },
   state:       'Service::GeoLocation::Osm',
   preferences: {
-    prio:       3,
-    permission: ['admin.system'],
+    prio:        3,
+    permission:  ['admin.system'],
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -535,8 +560,9 @@ Setting.create_if_not_exists(
   },
   state:       'Service::GeoCalendar::Zammad',
   preferences: {
-    prio:       2,
-    permission: ['admin.system'],
+    prio:        2,
+    permission:  ['admin.system'],
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -695,7 +721,7 @@ Setting.create_if_not_exists(
 Setting.create_if_not_exists(
   title:       __('Note - default visibility'),
   name:        'ui_ticket_zoom_article_note_new_internal',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Defines the default visibility for new notes.'),
   options:     {
     form: [
@@ -715,7 +741,7 @@ Setting.create_if_not_exists(
   state:       true,
   preferences: {
     prio:       100,
-    permission: ['admin.ui'],
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )
@@ -723,7 +749,7 @@ Setting.create_if_not_exists(
 Setting.create_if_not_exists(
   title:       __('Article - visibility confirmation dialog'),
   name:        'ui_ticket_zoom_article_visibility_confirmation_dialog',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Defines if the agent has to accept a confirmation dialog when changing the article visibility to "public".'),
   options:     {
     form: [
@@ -741,8 +767,8 @@ Setting.create_if_not_exists(
   },
   state:       false,
   preferences: {
-    prio:       100,
-    permission: ['admin.ui'],
+    prio:       110,
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )
@@ -750,7 +776,7 @@ Setting.create_if_not_exists(
 Setting.create_if_not_exists(
   title:       __('Email - subject field'),
   name:        'ui_ticket_zoom_article_email_subject',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Use subject field for emails. If disabled, the ticket title will be used as subject.'),
   options:     {
     form: [
@@ -770,14 +796,14 @@ Setting.create_if_not_exists(
   state:       false,
   preferences: {
     prio:       200,
-    permission: ['admin.ui'],
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )
 Setting.create_if_not_exists(
   title:       __('Email - full quote'),
   name:        'ui_ticket_zoom_article_email_full_quote',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Enable if you want to quote the full email in your answer. The quoted email will be put at the end of your answer. If you just want to quote a certain phrase, just mark the text and press reply (this feature is always available).'),
   options:     {
     form: [
@@ -797,14 +823,14 @@ Setting.create_if_not_exists(
   state:       false,
   preferences: {
     prio:       220,
-    permission: ['admin.ui'],
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )
 Setting.create_if_not_exists(
   title:       __('Email - quote header'),
   name:        'ui_ticket_zoom_article_email_full_quote_header',
-  area:        'UI::TicketZoom',
+  area:        'Ticket::Articles',
   description: __('Enable if you want a timestamped reply header to be automatically inserted in front of quoted messages.'),
   options:     {
     form: [
@@ -824,7 +850,7 @@ Setting.create_if_not_exists(
   state:       true,
   preferences: {
     prio:       240,
-    permission: ['admin.ui'],
+    permission: ['admin.ticket'],
   },
   frontend:    true
 )
@@ -1092,6 +1118,33 @@ Setting.create_if_not_exists(
 )
 
 Setting.create_if_not_exists(
+  title:       __('Automatic Third-party Login'),
+  name:        'third_party_login_auto_redirect',
+  area:        'Security::Base',
+  description: __('Redirect users from the login page directly to the third-party sign-in. Takes effect only if password login is disabled and exactly one third-party authentication is enabled.'),
+  options:     {
+    form: [
+      {
+        display: '',
+        null:    true,
+        name:    'third_party_login_auto_redirect',
+        tag:     'boolean',
+        options: {
+          true  => 'yes',
+          false => 'no',
+        },
+      },
+    ],
+  },
+  state:       false,
+  preferences: {
+    prio:       6,
+    permission: ['admin.security'],
+  },
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
   title:       __('New User Accounts'),
   name:        'user_create_account',
   area:        'Security::Base',
@@ -1190,7 +1243,8 @@ Setting.create_if_not_exists(
     ],
   },
   preferences: {
-    prio: 30,
+    prio:       30,
+    permission: ['admin.security'],
   },
   state:       {
     'default'         => 4.weeks.seconds.to_s,
@@ -1234,6 +1288,7 @@ Setting.create_if_not_exists(
     title_i18n:       [__('internal database')],
     description_i18n: [__('internal database')],
     permission:       ['admin.security'],
+    validations:      ['Setting::Validation::BackendClass'],
   },
   state:       {
     priority: 1,
@@ -1250,6 +1305,7 @@ Setting.create_if_not_exists(
     title_i18n:       [__('developer password')],
     description_i18n: [__('developer password')],
     permission:       ['admin.security'],
+    validations:      ['Setting::Validation::BackendClass'],
   },
   state:       {
     priority: 2,
@@ -1266,6 +1322,7 @@ Setting.create_if_not_exists(
     title_i18n:       [__('LDAP')],
     description_i18n: [__('LDAP')],
     permission:       ['admin.security'],
+    validations:      ['Setting::Validation::BackendClass'],
   },
   state:       {
     priority:      3,
@@ -1292,7 +1349,7 @@ Setting.create_if_not_exists(
   title:       __('Automatic account link on initial logon'),
   name:        'auth_third_party_auto_link_at_inital_login',
   area:        'Security::ThirdPartyAuthentication',
-  description: __('Enables the automatic linking of an existing account on initial login via a third party application. If this is disabled, an existing user must first log into Zammad and then link his "Third Party" account to his Zammad account via Profile -> Linked Accounts.'),
+  description: __('Enables the automatic linking of an existing account on initial login via a third party application. If this is disabled, an existing user must first log into Zammad and then link his "Third Party" account to his Zammad account via Profile -> Linked Accounts. The email address sent by the identity provider is trusted as is, so only enable this if all configured identity providers verify email addresses.'),
   options:     {
     form: [
       {
@@ -1341,10 +1398,10 @@ Setting.create_if_not_exists(
   frontend:    false
 )
 Setting.create_if_not_exists(
-  title:       __('No user creation on logon'),
+  title:       __('Skip user creation on logon'),
   name:        'auth_third_party_no_create_user',
   area:        'Security::ThirdPartyAuthentication',
-  description: __('Disables user creation on logon with a third-party application.'),
+  description: __('Skips creating users when they sign in via a third-party application.'),
   options:     {
     form: [
       {
@@ -2516,6 +2573,7 @@ Setting.create_if_not_exists(
     settings_included: %w[ticket_number_increment ticket_number_date],
     controller:        'SettingsAreaTicketNumber',
     permission:        ['admin.ticket'],
+    validations:       ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -3270,6 +3328,9 @@ Setting.create_if_not_exists(
   area:        'Form::API',
   description: __('Defines which parameters are allowed to be submitted via the form API.'),
   state:       [],
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -3601,7 +3662,10 @@ Setting.create_if_not_exists(
   description: __('To archive all outgoing emails from Zammad to external, you can store a BCC email address here.'),
   options:     {},
   state:       '',
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 
@@ -3734,6 +3798,9 @@ Setting.create_if_not_exists(
   description: __('Defines the default screen.'),
   options:     {},
   state:       '#dashboard',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    true
 )
 
@@ -3743,7 +3810,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Defines endpoint of Elasticsearch.'),
   state:       '',
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3752,7 +3822,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Defines HTTP basic auth user of Elasticsearch.'),
   state:       '',
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3761,7 +3834,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Defines HTTP basic auth password of Elasticsearch.'),
   state:       '',
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3770,7 +3846,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Defines Elasticsearch index name.'),
   state:       'zammad',
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3779,7 +3858,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Defines Elasticsearch SSL verification.'),
   state:       true,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3788,7 +3870,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Defines attachment extensions which will be ignored by Elasticsearch.'),
   state:       [ '.png', '.jpg', '.jpeg', '.mpeg', '.mpg', '.mov', '.bin', '.exe', '.box', '.mbox' ],
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3797,7 +3882,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Define max. attachment size for Elasticsearch.'),
   state:       10,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3806,7 +3894,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Define max. payload size for Elasticsearch.'),
   state:       300,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3815,7 +3906,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Define pipeline name for Elasticsearch.'),
   state:       '',
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3824,7 +3918,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Define model configuration for Elasticsearch.'),
   state:       {},
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3833,7 +3930,10 @@ Setting.create_if_not_exists(
   area:        'SearchIndex::Elasticsearch',
   description: __('Define if asciifolding analyzer should be used in Elasticsearch.'),
   state:       true,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 
@@ -3857,6 +3957,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       false,
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    true
 )
 Setting.create_if_not_exists(
@@ -3866,6 +3969,9 @@ Setting.create_if_not_exists(
   description: __('Set backend which is being used for import.'),
   options:     {},
   state:       '',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    true
 )
 Setting.create_if_not_exists(
@@ -3888,6 +3994,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       false,
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -3907,6 +4016,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       'http://otrs_host/otrs',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -3925,6 +4037,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -3944,6 +4059,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -3963,6 +4081,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -3982,6 +4103,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       'https://yours.zendesk.com/api/v2',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4000,6 +4124,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -4019,6 +4146,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -4038,6 +4168,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       'https://yours.freshdesk.com/api/v2',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4056,6 +4189,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -4075,6 +4211,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       'https://yours.kayako.com/api/v1',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4093,6 +4232,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4111,6 +4253,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       '',
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -4122,7 +4267,8 @@ Setting.create_if_not_exists(
   options:     {},
   state:       ['Import::Ldap', 'Import::Exchange'],
   preferences: {
-    permission: ['admin'],
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -4158,6 +4304,9 @@ Setting.create_if_not_exists(
         remove:       :debug,
       }
     }
+  },
+  preferences: {
+    permission: ['admin'],
   },
   frontend:    false,
 )
@@ -4328,6 +4477,7 @@ Setting.create_if_not_exists(
   },
   preferences: {
     authentication: true,
+    permission:     ['admin'],
   },
   frontend:    true
 )
@@ -4339,6 +4489,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to remove X-Zammad headers from untrustworthy sources.'),
   options:     {},
   state:       'Channel::Filter::Trusted',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4348,6 +4502,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify auto responses to prevent auto replies from Zammad.'),
   options:     {},
   state:       'Channel::Filter::AutoResponseCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4357,6 +4515,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify follow-ups (based on admin settings).'),
   options:     {},
   state:       'Channel::Filter::FollowUpCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4366,6 +4528,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify follow-up ticket for merged tickets.'),
   options:     {},
   state:       'Channel::Filter::FollowUpMerged',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4375,6 +4541,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to set the owner (based on group follow up assignment).'),
   options:     {},
   state:       'Channel::Filter::FollowUpAssignment',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4384,6 +4554,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to set the sender/from of emails based on reply-to header.'),
   options:     {},
   state:       'Channel::Filter::ReplyToBasedSender',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4393,6 +4567,10 @@ Setting.create_if_not_exists(
   description: __('Define postmaster filter to import archive mailboxes.'),
   options:     {},
   state:       'Channel::Filter::ImportArchive',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4402,6 +4580,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to check if email has been created by Zammad itself and will set the article sender.'),
   options:     {},
   state:       'Channel::Filter::SenderIsSystemAddress',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4411,6 +4593,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to check if the email is a self-created notification email, then ignore it to prevent email loops.'),
   options:     {},
   state:       'Channel::Filter::OwnNotificationLoopDetection',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4420,6 +4606,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify session user.'),
   options:     {},
   state:       'Channel::Filter::IdentifySessionUser',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4429,6 +4619,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify sender user.'),
   options:     {},
   state:       'Channel::Filter::IdentifySender',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4438,6 +4632,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to handle secure mailing.'),
   options:     {},
   state:       'Channel::Filter::SecureMailing',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4447,6 +4645,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to remove references to local attachments from incoming emails.'),
   options:     {},
   state:       'Channel::Filter::AttachmentReferenceRemove',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4456,6 +4658,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify out-of-office emails for follow-up detection and keeping current ticket state.'),
   options:     {},
   state:       'Channel::Filter::OutOfOfficeCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4465,6 +4671,10 @@ Setting.create_if_not_exists(
   description: __('Define postmaster filter to check if follow-ups get created (based on admin settings).'),
   options:     {},
   state:       'Channel::Filter::FollowUpPossibleCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4474,6 +4684,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify postmaster bounces; and handles them as follow-up of the original tickets.'),
   options:     {},
   state:       'Channel::Filter::BounceFollowUpCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4483,6 +4697,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify postmaster bounces; and disables sending notification if delivery fails permanently.'),
   options:     {},
   state:       'Channel::Filter::BounceDeliveryPermanentFailed',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4492,6 +4710,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify postmaster bounces; and reopens tickets if delivery fails permanently.'),
   options:     {},
   state:       'Channel::Filter::BounceDeliveryTemporaryFailed',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4501,6 +4723,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter for filters managed via admin interface.'),
   options:     {},
   state:       'Channel::Filter::Database',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4510,6 +4736,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to manage Icinga (http://www.icinga.org) emails.'),
   options:     {},
   state:       'Channel::Filter::Icinga',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4519,6 +4749,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to manage Nagios (http://www.nagios.org) emails.'),
   options:     {},
   state:       'Channel::Filter::Nagios',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4528,6 +4762,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to manage Checkmk (http://mathias-kettner.com/check_mk.html) emails.'),
   options:     {},
   state:       'Channel::Filter::CheckMk',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4537,6 +4775,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to manage Monit (https://mmonit.com/monit/) emails.'),
   options:     {},
   state:       'Channel::Filter::Monit',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4546,6 +4788,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify ServiceNow mails for correct follow-ups.'),
   options:     {},
   state:       'Channel::Filter::ServiceNowCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4555,6 +4801,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify ServiceNow mails for correct follow-ups.'),
   options:     {},
   state:       'Channel::Filter::ServiceNowCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4564,6 +4814,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify Jira mails for correct follow-ups.'),
   options:     {},
   state:       'Channel::Filter::JiraCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4573,6 +4827,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter to identify Jira mails for correct follow-ups.'),
   options:     {},
   state:       'Channel::Filter::JiraCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -4582,6 +4840,10 @@ Setting.create_if_not_exists(
   description: __('Defines postmaster filter which sets the articles visibility to internal if it is a rely to an internal article or the last outgoing email is internal.'),
   options:     {},
   state:       'Channel::Filter::InternalArticleCheck',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create!(
@@ -4591,6 +4853,10 @@ Setting.create!(
   description: __('Defines postmaster filter to identify ticket group.'),
   options:     {},
   state:       'Channel::Filter::IdentifyGroup',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -5234,6 +5500,10 @@ Setting.create_if_not_exists(
   description: __('Defines the transaction backend to execute triggers.'),
   options:     {},
   state:       'Transaction::Trigger',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -5243,6 +5513,10 @@ Setting.create_if_not_exists(
   description: __('Defines the transaction backend to send agent notifications.'),
   options:     {},
   state:       'Transaction::Notification',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -5252,6 +5526,10 @@ Setting.create_if_not_exists(
   description: __('Defines the transaction backend to detect customer signatures in emails.'),
   options:     {},
   state:       'Transaction::SignatureDetection',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -5521,6 +5799,10 @@ Setting.create_if_not_exists(
   description: __('Defines the transaction backend which will enrich customer and organization information from Clearbit (http://www.clearbit.com).'),
   options:     {},
   state:       'Transaction::ClearbitEnrichment',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -5530,6 +5812,10 @@ Setting.create_if_not_exists(
   description: __('Defines the transaction backend which detects caller IDs in objects and stores them for CTI lookups.'),
   options:     {},
   state:       'Transaction::CtiCallerIdDetection',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 Setting.create_if_not_exists(
@@ -5539,6 +5825,10 @@ Setting.create_if_not_exists(
   description: __('Defines the transaction backend which executes time based triggers.'),
   options:     {},
   state:       'Transaction::TimeBasedTrigger',
+  preferences: {
+    permission:  ['admin'],
+    validations: ['Setting::Validation::BackendClass'],
+  },
   frontend:    false
 )
 
@@ -5549,7 +5839,10 @@ Setting.create_if_not_exists(
   description: __('Defines the agent limit.'),
   options:     {},
   state:       false,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 
@@ -5572,7 +5865,9 @@ Setting.create_if_not_exists(
   description: __('Defines processing timeout for the html sanitizer.'),
   options:     {},
   state:       20,
-  preferences: {},
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false
 )
 
@@ -5585,8 +5880,9 @@ Setting.create_if_not_exists(
   options:     {},
   state:       'Stats::TicketWaitingTime',
   preferences: {
-    permission: ['ticket.agent'],
-    prio:       1,
+    permission:  ['ticket.agent'],
+    prio:        1,
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -5600,8 +5896,9 @@ Setting.create_if_not_exists(
   options:     {},
   state:       'Stats::TicketEscalation',
   preferences: {
-    permission: ['ticket.agent'],
-    prio:       2,
+    permission:  ['ticket.agent'],
+    prio:        2,
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -5615,8 +5912,9 @@ Setting.create_if_not_exists(
   options:     {},
   state:       'Stats::TicketChannelDistribution',
   preferences: {
-    permission: ['ticket.agent'],
-    prio:       3,
+    permission:  ['ticket.agent'],
+    prio:        3,
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -5630,8 +5928,9 @@ Setting.create_if_not_exists(
   options:     {},
   state:       'Stats::TicketLoadMeasure',
   preferences: {
-    permission: ['ticket.agent'],
-    prio:       4,
+    permission:  ['ticket.agent'],
+    prio:        4,
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -5645,8 +5944,9 @@ Setting.create_if_not_exists(
   options:     {},
   state:       'Stats::TicketInProcess',
   preferences: {
-    permission: ['ticket.agent'],
-    prio:       5,
+    permission:  ['ticket.agent'],
+    prio:        5,
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -5660,8 +5960,9 @@ Setting.create_if_not_exists(
   options:     {},
   state:       'Stats::TicketReopen',
   preferences: {
-    permission: ['ticket.agent'],
-    prio:       6,
+    permission:  ['ticket.agent'],
+    prio:        6,
+    validations: ['Setting::Validation::BackendClass'],
   },
   frontend:    false
 )
@@ -5673,7 +5974,10 @@ Setting.create_if_not_exists(
   description: __('Support of multilingual Knowledge Base.'),
   options:     {},
   state:       true,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    true
 )
 
@@ -5702,7 +6006,8 @@ Setting.create_if_not_exists(
     prio:           1,
     trigger:        ['menu:render'],
     authentication: true,
-    permission:     [],
+    permission:     ['admin'],
+    protected:      true,
   },
   frontend:    true
 )
@@ -5952,7 +6257,10 @@ Setting.create_if_not_exists(
   description: __('Defines if the PGP recipient alias configuration is enabled or not.'),
   options:     {},
   state:       false,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    true
 )
 
@@ -5965,23 +6273,53 @@ Setting.create_if_not_exists(
   state:       false,
   preferences: {
     authentication: true,
-    permission:     ['admin.integration'],
+    permission:     ['admin.integration', 'admin.ai_assistance_translation'],
     validations:    ['Setting::Validation::ContentTranslationService'],
   },
   frontend:    true,
 )
 
 Setting.create_if_not_exists(
-  title:       __('Translation Service Config'),
-  name:        'content_translation_service_config',
+  title:       __('Translation Provider'),
+  name:        'content_translation_provider',
   area:        'Integration::Translation',
-  description: __('Stores the translation service configuration.'),
+  description: __('Defines which translation provider is active.'),
+  options:     {},
+  state:       '',
+  preferences: {
+    authentication: true,
+    permission:     ['admin.integration', 'admin.ai_assistance_translation'],
+    validations:    ['Setting::Validation::ContentTranslationProvider'],
+  },
+  frontend:    false,
+)
+
+Setting.create_if_not_exists(
+  title:       __('DeepL Config'),
+  name:        'content_translation_deepl_config',
+  area:        'Integration::Translation',
+  description: __('Stores the DeepL configuration.'),
   options:     {},
   state:       {},
   preferences: {
     authentication: true,
     permission:     ['admin.integration'],
-    validations:    ['Setting::Validation::ContentTranslationServiceConfig'],
+    validations:    ['Setting::Validation::ContentTranslationDeepLConfig'],
+  },
+  frontend:    false,
+)
+
+Setting.create_if_not_exists(
+  title:       __('LibreTranslate Config'),
+  name:        'content_translation_libre_translate_config',
+  area:        'Integration::Translation',
+  description: __('Stores the LibreTranslate configuration.'),
+  options:     {},
+  state:       {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.integration'],
+    validations:    ['Setting::Validation::ContentTranslationLibreTranslateConfig'],
   },
   frontend:    false,
 )
@@ -5995,7 +6333,7 @@ Setting.create_if_not_exists(
   state:       false,
   preferences: {
     authentication: true,
-    permission:     ['admin.integration'],
+    permission:     ['admin.integration', 'admin.ai_assistance_translation'],
   },
   frontend:    true,
 )
@@ -6009,7 +6347,7 @@ Setting.create_if_not_exists(
   state:       false,
   preferences: {
     authentication: true,
-    permission:     ['admin.integration'],
+    permission:     ['admin.integration', 'admin.ai_assistance_translation'],
   },
   frontend:    true,
 )
@@ -6023,7 +6361,7 @@ Setting.create_if_not_exists(
   state:       [],
   preferences: {
     authentication: true,
-    permission:     ['admin.integration'],
+    permission:     ['admin.integration', 'admin.ai_assistance_translation'],
   },
   frontend:    false,
 )
@@ -6032,7 +6370,7 @@ Setting.create_if_not_exists(
   title:       __('Authentication via %s'),
   name:        'auth_sso',
   area:        'Security::ThirdPartyAuthentication',
-  description: __('Enables button for user authentication via %s. The button will redirect to /auth/sso on user interaction. Configure trusted proxy IP addresses or CIDR ranges from which authentication headers (%s, %s, %s) are accepted. Leave empty to accept from any IP (not recommended for production).'),
+  description: __('Enables button for user authentication via %s. The button will redirect to /auth/sso on user interaction. The allowed IP addresses are matched against the client address of each SSO request. The login source defines where Zammad reads the user login from; all other sources are ignored.'),
   options:     {
     form: [
       {
@@ -6048,37 +6386,71 @@ Setting.create_if_not_exists(
     ],
   },
   preferences: {
-    controller:       'SettingsAreaSwitch',
-    sub:              ['auth_sso_trusted_ips'],
-    title_i18n:       [__('SSO')],
-    description_i18n: [__('SSO'), 'REMOTE_USER', 'HTTP_REMOTE_USER', 'X-Forwarded-User'],
-    permission:       ['admin.security'],
+    controller:             'SettingsAreaSwitchSso',
+    sub:                    %w[auth_sso_trusted_ips auth_sso_login_source],
+    title_i18n:             [__('SSO')],
+    description_i18n:       [__('SSO')],
+    permission:             ['admin.security'],
+    online_service_disable: true,
   },
   state:       false,
   frontend:    true
 )
 
 Setting.create_if_not_exists(
-  title:       __('Trusted SSO Proxy IPs'),
+  title:       __('Allowed SSO IP addresses'),
   name:        'auth_sso_trusted_ips',
   area:        'Security::ThirdPartyAuthentication::SSO',
-  description: __('Comma-separated list of trusted proxy IP addresses or CIDR ranges for SSO header acceptance.'),
+  description: __('Comma-separated list of IP addresses or CIDR ranges that may sign in via SSO.'),
   options:     {
     form: [
       {
-        display:     __('Trusted SSO Proxy IPs'),
+        display:     __('Allowed SSO IP addresses'),
         null:        true,
         name:        'auth_sso_trusted_ips',
         tag:         'input',
         placeholder: '192.168.1.1, 10.0.0.0/8',
+        help:        __('IP addresses or CIDR ranges that may sign in via SSO, separated by commas. Matched against the client address Zammad determines for the request, so /auth/sso must only be reachable through the authenticating proxy.'),
       },
     ],
   },
   preferences: {
-    permission:  ['admin.security'],
-    validations: ['Setting::Validation::SsoTrustedIps'],
+    permission:             ['admin.security'],
+    validations:            ['Setting::Validation::SsoTrustedIps'],
+    online_service_disable: true,
   },
   state:       '',
+  frontend:    false
+)
+
+Setting.create_if_not_exists(
+  title:       __('SSO login source'),
+  name:        'auth_sso_login_source',
+  area:        'Security::ThirdPartyAuthentication::SSO',
+  description: __('Defines which source Zammad reads the user login of an SSO request from. Any other source is ignored.'),
+  options:     {
+    form: [
+      {
+        display:   __('SSO login source'),
+        null:      false,
+        name:      'auth_sso_login_source',
+        tag:       'select',
+        options:   {
+          'any'                     => __('Any (REMOTE_USER, Remote-User, X-Forwarded-User)'),
+          'remote_user_variable'    => __('REMOTE_USER variable'),
+          'remote_user_header'      => __('Remote-User header'),
+          'x_forwarded_user_header' => __('X-Forwarded-User header'),
+        },
+        translate: true,
+      },
+    ],
+  },
+  preferences: {
+    permission:             ['admin.security'],
+    validations:            ['Setting::Validation::SsoLoginSource'],
+    online_service_disable: true,
+  },
+  state:       'any',
   frontend:    false
 )
 
@@ -6282,13 +6654,156 @@ Setting.create_if_not_exists(
 )
 
 Setting.create_if_not_exists(
+  title:       __('Dashboard'),
+  name:        'dashboard',
+  area:        'Dashboard::Base',
+  description: __('Enable the dashboard.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       true,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
+  title:       __('Dashboard activity stream'),
+  name:        'dashboard_activity_stream',
+  area:        'Dashboard::Base',
+  description: __('Enable the activity stream on the dashboard.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       true,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
+  title:       __('Dashboard activity stream own activities'),
+  name:        'dashboard_activity_stream_own',
+  area:        'Dashboard::Base',
+  description: __('Show agents only their own activities in the activity stream.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       false,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
+  title:       __('Dashboard first steps'),
+  name:        'dashboard_first_steps',
+  area:        'Dashboard::Base',
+  description: __('Enable the first steps tab on the dashboard.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       true,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
+  title:       __('Dashboard waiting time widget'),
+  name:        'dashboard_stats_ticket_waiting_time',
+  area:        'Dashboard::Base',
+  description: __('Enable the waiting time widget on the dashboard.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       true,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
+  title:       __('Dashboard mood widget'),
+  name:        'dashboard_stats_ticket_escalation',
+  area:        'Dashboard::Base',
+  description: __('Enable the mood widget on the dashboard.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       true,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
+  title:       __('Dashboard channel distribution widget'),
+  name:        'dashboard_stats_ticket_channel_distribution',
+  area:        'Dashboard::Base',
+  description: __('Enable the channel distribution widget on the dashboard.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       true,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
+  title:       __('Dashboard assigned tickets widget'),
+  name:        'dashboard_stats_ticket_load_measure',
+  area:        'Dashboard::Base',
+  description: __('Enable the assigned tickets widget on the dashboard.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       true,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
+  title:       __('Dashboard tickets in process widget'),
+  name:        'dashboard_stats_ticket_in_process',
+  area:        'Dashboard::Base',
+  description: __('Enable the tickets in process widget on the dashboard.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       true,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
+  title:       __('Dashboard reopening rate widget'),
+  name:        'dashboard_stats_ticket_reopen',
+  area:        'Dashboard::Base',
+  description: __('Enable the reopening rate widget on the dashboard.'),
+  options:     {},
+  preferences: {
+    authentication: true,
+    permission:     ['admin.dashboard'],
+  },
+  state:       true,
+  frontend:    true
+)
+
+Setting.create_if_not_exists(
   title:       __('Auto Shutdown'),
   name:        'auto_shutdown',
   area:        'Core::WebApp',
   description: __('Enable or disable self-shutdown of Zammad processes after significant configuration changes. This should only be used if the controlling process manager like systemd or docker supports an automatic restart policy.'),
   options:     {},
   state:       !Rails.env.test?,
-  preferences: { online_service_disable: true },
+  preferences: {
+    online_service_disable: true,
+    permission:             ['admin'],
+  },
   frontend:    false
 )
 
@@ -6298,6 +6813,9 @@ Setting.create_if_not_exists(
   area:        'UI::Desktop',
   description: __('Allow users to switch automatically to the new desktop UI.'),
   state:       false,
+  preferences: {
+    permission: ['admin.beta_ui'],
+  },
   frontend:    true,
 )
 
@@ -6307,6 +6825,9 @@ Setting.create_if_not_exists(
   area:        'UI::Desktop',
   description: __('Allow admins to manage availability and access to the desktop BETA UI switch.'),
   state:       false,
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    true,
 )
 
@@ -6316,6 +6837,9 @@ Setting.create_if_not_exists(
   area:        'UI::Desktop',
   description: __('Defines which roles are allowed to access the desktop BETA UI switch.'),
   state:       [],
+  preferences: {
+    permission: ['admin.beta_ui'],
+  },
   frontend:    true,
 )
 
@@ -6472,6 +6996,32 @@ Setting.create_if_not_exists(
 )
 
 Setting.create_if_not_exists(
+  title:       __('MCP server'),
+  name:        'api_mcp_access',
+  area:        'API::Base',
+  description: __('Enable the MCP server, so that AI clients can use Zammad with personal access tokens.'),
+  options:     {
+    form: [
+      {
+        display: '',
+        null:    true,
+        name:    'api_mcp_access',
+        tag:     'boolean',
+        options: {
+          true  => 'yes',
+          false => 'no',
+        },
+      },
+    ],
+  },
+  state:       false,
+  preferences: {
+    permission: ['admin.api'],
+  },
+  frontend:    false,
+)
+
+Setting.create_if_not_exists(
   title:       __('Knowledge base self-hosted video servers'),
   name:        'kb_self_hosted_video_servers',
   area:        'Kb::Core',
@@ -6495,6 +7045,7 @@ Setting.create_if_not_exists(
   preferences: {
     authentication: true,
     validations:    ['Setting::Validation::VectorDB'],
+    permission:     ['admin.ai_knowledge_base'],
   },
   frontend:    true,
 )
@@ -6505,6 +7056,9 @@ Setting.create_if_not_exists(
   area:        'VectorDB',
   description: __('Internal record of the embedding model and vector size the knowledge base index was last built with. Used to detect a stale index by comparison, without probing Elasticsearch.'),
   state:       {},
+  preferences: {
+    permission: ['admin'],
+  },
   frontend:    false,
 )
 
@@ -6514,6 +7068,9 @@ Setting.create_if_not_exists(
   area:        'VectorDB::KnowledgeBase',
   description: __('Defines which knowledge base categories are excluded from the vector database. Sub-categories of an excluded category are excluded as well. Note that the vector database has to be rebuilt after removing a category from this list, so that its answers get indexed.'),
   state:       [],
+  preferences: {
+    permission: ['admin.ai_knowledge_base'],
+  },
   frontend:    false,
 )
 
@@ -6537,6 +7094,9 @@ Setting.create_if_not_exists(
     ],
   },
   state:       'sentence',
+  preferences: {
+    permission: ['admin.ai_knowledge_base'],
+  },
   frontend:    false,
 )
 
@@ -6577,4 +7137,33 @@ Setting.create_if_not_exists(
   state:       '',
   preferences: { online_service_disable: true, permission: ['admin.package'] },
   frontend:    false,
+)
+
+web_push_vapid_key = WebPush.generate_key
+
+Setting.create_if_not_exists(
+  title:       __('Web Push VAPID Private Key'),
+  name:        'web_push_vapid_private_key',
+  area:        'Core::WebPush',
+  description: __('Defines the private key used to sign web push notifications.'),
+  options:     {},
+  state:       web_push_vapid_key.private_key,
+  preferences: {
+    permission: ['admin'],
+    protected:  true,
+  },
+  frontend:    false
+)
+Setting.create_if_not_exists(
+  title:       __('Web Push VAPID Public Key'),
+  name:        'web_push_vapid_public_key',
+  area:        'Core::WebPush',
+  description: __('Defines the public key browsers use to subscribe to web push notifications.'),
+  options:     {},
+  state:       web_push_vapid_key.public_key,
+  preferences: {
+    permission: ['admin'],
+    protected:  true,
+  },
+  frontend:    true
 )

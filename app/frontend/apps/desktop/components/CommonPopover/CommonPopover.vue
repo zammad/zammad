@@ -14,6 +14,7 @@ import {
   type MaybeElementRef,
   type VueInstance,
   unrefElement,
+  useMutationObserver,
 } from '@vueuse/core'
 import {
   type ComponentPublicInstance,
@@ -25,6 +26,7 @@ import {
   toRef,
   type UnwrapRef,
   useTemplateRef,
+  watch,
 } from 'vue'
 
 import { useOnEmitter } from '#shared/composables/useOnEmitter.ts'
@@ -33,6 +35,7 @@ import { EnumTextDirection } from '#shared/graphql/types.ts'
 import { getPopoverClasses } from '#shared/initializer/initializePopover.ts'
 import { useLocaleStore } from '#shared/stores/locale.ts'
 import stopEvent from '#shared/utils/events.ts'
+import getUuid from '#shared/utils/getUuid.ts'
 import testFlags from '#shared/utils/testFlags.ts'
 
 import { useAppBreakpoints } from '#desktop/composables/responsiveness/useAppBreakpoints.ts'
@@ -40,8 +43,14 @@ import { useDelayTimings } from '#desktop/composables/useDelayTimings.ts'
 import { useTransitionConfig } from '#desktop/composables/useTransitionConfig.ts'
 
 import { usePopoverInstances } from './usePopoverInstances.ts'
+import { useWidePopoverShift } from './useWidePopoverShift.ts'
 
-import type { Placement, CommonPopoverInternalInstance, Orientation } from './types.ts'
+import type {
+  Placement,
+  CommonPopoverInternalInstance,
+  Orientation,
+  TargetElementBounds,
+} from './types.ts'
 
 export interface Props {
   owner: HTMLElement | ComponentPublicInstance | undefined
@@ -52,6 +61,12 @@ export interface Props {
   persistent?: boolean
   noCloseOnClickOutside?: boolean
   noFullWidth?: boolean
+  /**
+   * Allows a wider popover, limited to the space the popover has next to its owner. Above or below
+   * its owner it is limited to the main content, and moves back into it where it fits on neither
+   * side.
+   */
+  wide?: boolean
   zIndex?: string
 }
 
@@ -153,64 +168,101 @@ const PLACEMENT_OFFSET_WITH_ARROW = 30
 const ORIENTATION_OFFSET_WO_ARROW = 6
 const ORIENTATION_OFFSET_WITH_ARROW = 16
 
+const orientationOffset = computed(() =>
+  props.hideArrow ? ORIENTATION_OFFSET_WO_ARROW : ORIENTATION_OFFSET_WITH_ARROW,
+)
+
+const { horizontalShift, maxWidth, arrowStyle, measureLimits, place } = useWidePopoverShift({
+  popoverElement,
+  ownerBounds: targetElementBounds,
+  windowSize,
+  isOpen: showPopover,
+  isWide: computed(() => !!props.wide),
+  isVertical: verticalOrientation,
+  orientation: autoOrientation,
+  orientationOffset,
+  placement: currentPlacement,
+})
+
+// Positions the popover along the owner's edge, across the orientation axis.
+const getPlacementStyle = (
+  bounds: TargetElementBounds,
+  arrowOffset: number,
+): Record<string, string> => {
+  const placementOffset = bounds.width / 2 - arrowOffset
+
+  if (verticalOrientation.value) {
+    switch (currentPlacement.value) {
+      case 'start':
+        return { left: `${bounds.left - BORDER_OFFSET + horizontalShift.value}px` }
+      case 'arrowStart':
+        return {
+          left: `${bounds.left + placementOffset + BORDER_OFFSET + horizontalShift.value}px`,
+        }
+      case 'arrowEnd':
+        return {
+          right: `${windowSize.width.value - bounds.left + placementOffset - bounds.width - BORDER_OFFSET - horizontalShift.value}px`,
+        }
+      case 'end':
+        return {
+          right: `${windowSize.width.value - bounds.left - bounds.width - BORDER_OFFSET - horizontalShift.value}px`,
+        }
+      default:
+        return {}
+    }
+  }
+
+  switch (currentPlacement.value) {
+    case 'start':
+      return { top: `${bounds.top - BORDER_OFFSET}px` }
+    case 'arrowStart':
+      return { top: `${bounds.bottom - bounds.height / 2 - arrowOffset + BORDER_OFFSET}px` }
+    case 'arrowEnd':
+      return {
+        bottom: `${windowSize.height.value - bounds.bottom + bounds.height / 2 - arrowOffset - BORDER_OFFSET}px`,
+      }
+    case 'end':
+      return { bottom: `${windowSize.height.value - bounds.bottom - BORDER_OFFSET}px` }
+    default:
+      return {}
+  }
+}
+
+// Pushes the popover off the owner, on the side the available space picked.
+const getOrientationStyle = (
+  bounds: TargetElementBounds,
+  orientationOffset: number,
+): Record<string, string> => {
+  switch (autoOrientation.value) {
+    case 'top':
+      return { bottom: `${windowSize.height.value - bounds.top + orientationOffset}px` }
+    case 'bottom':
+      return { top: `${bounds.top + bounds.height + orientationOffset}px` }
+    case 'left':
+      return { right: `${windowSize.width.value - bounds.left + orientationOffset}px` }
+    case 'right':
+      return { left: `${bounds.right + orientationOffset}px` }
+    default:
+      return {}
+  }
+}
+
 const popoverStyle = computed(() => {
   if (!targetElementBounds.value) return { top: 0, left: 0, maxHeight: 0 }
 
-  const maxHeight = hasDirectionUp.value
-    ? targetElementBounds.value.top
-    : windowSize.height.value - targetElementBounds.value.bottom
+  const bounds = targetElementBounds.value
 
-  const style: Record<string, string> = {
-    maxHeight: `${verticalOrientation.value ? maxHeight - 24 : maxHeight + 34}px`,
-  }
+  const maxHeight = hasDirectionUp.value ? bounds.top : windowSize.height.value - bounds.bottom
 
   const arrowOffset = props.hideArrow ? PLACEMENT_OFFSET_WO_ARROW : PLACEMENT_OFFSET_WITH_ARROW
 
-  const placementOffset = targetElementBounds.value.width / 2 - arrowOffset
-
-  if (verticalOrientation.value) {
-    if (currentPlacement.value === 'start') {
-      style.left = `${targetElementBounds.value.left - BORDER_OFFSET}px`
-    } else if (currentPlacement.value === 'arrowStart') {
-      style.left = `${targetElementBounds.value.left + placementOffset + BORDER_OFFSET}px`
-    } else if (currentPlacement.value === 'arrowEnd') {
-      style.right = `${windowSize.width.value - targetElementBounds.value.left + placementOffset - targetElementBounds.value.width - BORDER_OFFSET}px`
-    } else if (currentPlacement.value === 'end') {
-      style.right = `${windowSize.width.value - targetElementBounds.value.left - targetElementBounds.value.width - BORDER_OFFSET}px`
-    }
-  } else if (!verticalOrientation.value) {
-    if (currentPlacement.value === 'start') {
-      style.top = `${targetElementBounds.value.top - BORDER_OFFSET}px`
-    } else if (currentPlacement.value === 'arrowStart') {
-      style.top = `${targetElementBounds.value.bottom - targetElementBounds.value.height / 2 - arrowOffset + BORDER_OFFSET}px`
-    } else if (currentPlacement.value === 'arrowEnd') {
-      style.bottom = `${windowSize.height.value - targetElementBounds.value.bottom + targetElementBounds.value.height / 2 - arrowOffset - BORDER_OFFSET}px`
-    } else if (currentPlacement.value === 'end') {
-      style.bottom = `${windowSize.height.value - targetElementBounds.value.bottom - BORDER_OFFSET}px`
-    }
+  const style: Record<string, string> = {
+    maxHeight: `${verticalOrientation.value ? maxHeight - 24 : maxHeight + 34}px`,
+    ...getPlacementStyle(bounds, arrowOffset),
+    ...getOrientationStyle(bounds, orientationOffset.value),
   }
 
-  const orientationOffset = props.hideArrow
-    ? ORIENTATION_OFFSET_WO_ARROW
-    : ORIENTATION_OFFSET_WITH_ARROW
-
-  switch (autoOrientation.value) {
-    case 'top':
-      style.bottom = `${windowSize.height.value - targetElementBounds.value.top + orientationOffset}px`
-      break
-    case 'bottom':
-      style.top = `${
-        targetElementBounds.value.top + targetElementBounds.value.height + orientationOffset
-      }px`
-      break
-    case 'left':
-      style.right = `${windowSize.width.value - targetElementBounds.value.left + orientationOffset}px`
-      break
-    case 'right':
-      style.left = `${targetElementBounds.value.right + orientationOffset}px`
-      break
-    default:
-  }
+  if (maxWidth.value) style.maxWidth = `${maxWidth.value}px`
 
   style.zIndex = props.zIndex
 
@@ -277,6 +329,36 @@ const { moveNextFocusToTrap } = useTrapTab(popoverElement)
 
 const { instances } = usePopoverInstances()
 
+// The popover is named after its owner, so an owner without an id gets one.
+const ensureOwnerId = () => {
+  const element = unrefElement(props.owner)
+
+  if (element && !element.id) element.id = `popover-owner-${getUuid()}`
+}
+
+// The name computation does not follow the owner's own aria-labelledby, so the popover takes it over.
+const ownerLabelledBy = () => {
+  const element = unrefElement(props.owner)
+  const labelledBy = element?.getAttribute('aria-labelledby')
+
+  if (labelledBy?.split(/\s+/).some((id) => document.getElementById(id))) return labelledBy
+
+  return element?.id
+}
+
+const popoverLabelledBy = ref<string>()
+
+const updatePopoverLabelledBy = () => {
+  popoverLabelledBy.value = ownerLabelledBy()
+}
+
+// Watched only while open, the owner may change its label in the meantime.
+useMutationObserver(
+  () => (showPopover.value ? unrefElement(props.owner) : undefined),
+  updatePopoverLabelledBy,
+  { attributeFilter: ['aria-labelledby'] },
+)
+
 const updateOwnerAriaExpandedState = () => {
   const element = unrefElement(props.owner)
 
@@ -291,6 +373,13 @@ let removeOnKeyUpEscapeHandler: () => void
 
 const lastActiveElement = ref<HTMLElement>()
 const ownerElement = useCurrentElement(toRef(props, 'owner') as MaybeElementRef<VueInstance>)
+
+watch(ownerElement, () => {
+  if (!showPopover.value) return
+
+  ensureOwnerId()
+  updatePopoverLabelledBy()
+})
 
 const isLastActiveElementOwner = computed(() => lastActiveElement.value === ownerElement.value)
 
@@ -312,6 +401,8 @@ const closePopover = (isInteractive = false) => {
 
 const checkHorizontalOverflow = () => {
   if (!popoverElement.value || !showPopover.value) return
+
+  measureLimits()
 
   nextTick(() => {
     const popoverElementReference = popoverElement.value as HTMLElement
@@ -345,6 +436,9 @@ const checkHorizontalOverflow = () => {
         overflowOrientation.value = 'left'
       }
     }
+
+    // After the other side had its turn.
+    nextTick(place)
   })
 }
 
@@ -363,6 +457,8 @@ const openPopoverImmediate = () => {
     if (instance.isOpen.value) instance.closePopover()
   })
 
+  ensureOwnerId()
+  updatePopoverLabelledBy()
   showPopover.value = true
   emit('open')
 
@@ -464,44 +560,28 @@ useOnEmitter('resize-layout', () => {
   <Teleport to="body">
     <Transition :name="transitions.fade">
       <div
-        v-if="persistent"
-        v-show="showPopover"
+        v-if="persistent || showPopover"
+        v-show="!persistent || showPopover"
         :id="id"
         ref="popover"
         role="region"
         class="popover fixed flex print:hidden"
-        :class="[classes.base]"
+        :class="[classes.base, { 'max-w-[calc(100vw-1rem)]': wide }]"
         :style="popoverStyle"
-        :aria-labelledby="owner && '$el' in owner ? owner.$el?.id : owner?.id"
+        :aria-labelledby="popoverLabelledBy"
         v-bind="$attrs"
       >
-        <div class="max-w-md overflow-y-auto" :class="{ 'w-full': !noFullWidth }">
+        <div
+          class="overflow-y-auto"
+          :class="{ 'w-full': !noFullWidth, 'max-w-md': !wide, 'max-w-3xl': wide }"
+        >
           <slot />
         </div>
         <div
           v-if="!hideArrow"
           class="absolute -z-10 -rotate-45 transform"
           :class="[arrowPlacementClasses, classes.arrow]"
-        />
-      </div>
-      <div
-        v-else-if="showPopover"
-        :id="id"
-        ref="popover"
-        role="region"
-        class="popover fixed flex print:hidden"
-        :class="[classes.base]"
-        :style="popoverStyle"
-        :aria-labelledby="owner && '$el' in owner ? owner.$el?.id : owner?.id"
-        v-bind="$attrs"
-      >
-        <div class="max-w-md overflow-y-auto" :class="{ 'w-full': !noFullWidth }">
-          <slot />
-        </div>
-        <div
-          v-if="!hideArrow"
-          class="absolute -z-10 -rotate-45 transform"
-          :class="[arrowPlacementClasses, classes.arrow]"
+          :style="arrowStyle"
         />
       </div>
     </Transition>

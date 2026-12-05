@@ -1,6 +1,7 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 require 'rails_helper'
+require 'system/examples/settings_tabs_routing_examples'
 
 RSpec.describe 'Manage > Settings > Ticket', type: :system do
 
@@ -188,5 +189,52 @@ RSpec.describe 'Manage > Settings > Ticket', type: :system do
 
       expect(page).to have_no_css('.modal')
     end
+  end
+
+  describe 'Articles' do
+    let(:setting_titles) do
+      [
+        'Note - default visibility',
+        'Article - visibility confirmation dialog',
+        'Article - language detection service',
+        'Email - subject field',
+        'Email - full quote',
+        'Email - quote header',
+      ]
+    end
+
+    before do
+      within :active_content do
+        click(:href, '#articles')
+      end
+    end
+
+    it 'shows the article settings in the last tab' do
+      within :active_content do
+        expect(page).to have_css('.nav-tabs li:last-child a[href="#articles"]')
+        expect(page).to have_css('#articles .settings-entry h2', count: setting_titles.size)
+        expect(all('#articles .settings-entry h2').map { |title| title.text(normalize_ws: true) }).to eq(setting_titles)
+      end
+    end
+
+    context 'with a role that only grants the ticket settings', authenticated_as: :ticket_admin do
+      let(:ticket_admin) { create(:user, roles: [create(:role, permission_names: %w[admin.ticket])]) }
+
+      it 'changes a composer setting' do
+        within :active_content do
+          within '#ui_ticket_zoom_article_email_subject' do
+            select 'yes', from: 'ui_ticket_zoom_article_email_subject'
+            click_on 'Submit'
+          end
+        end
+
+        wait_for_setting('ui_ticket_zoom_article_email_subject', true)
+        expect(Setting.get('ui_ticket_zoom_article_email_subject')).to be(true)
+      end
+    end
+  end
+
+  describe 'tab routing' do
+    it_behaves_like 'routing settings page tabs', 'ticket', %w[base number notification]
   end
 end

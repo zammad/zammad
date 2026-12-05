@@ -3,6 +3,8 @@
 class User::TwoFactorsController < ApplicationController
   prepend_before_action :authenticate_and_authorize!
 
+  # The default method is only preselected in the login form, login accepts every configured method,
+  #   so changing it needs no password re-authentication.
   before_action :validate_token!, except: %i[personal_configuration default_authentication_method]
 
   def remove_authentication_method
@@ -29,9 +31,10 @@ class User::TwoFactorsController < ApplicationController
   end
 
   def verify_configuration
+    # An empty configuration hash is a valid value here, which expect would reject.
     verify_method_configuration = Service::User::TwoFactor::VerifyMethodConfiguration
       .with_current_user(current_user)
-      .execute(method_name: params_method_name, payload: params_payload, configuration: params[:configuration].permit!.to_h)
+      .execute(method_name: params_method_name, payload: params_payload, configuration: params[:configuration].permit!.to_h) # rubocop:disable Rails/StrongParametersExpect
 
     render json: verify_method_configuration.merge({ verified: true })
 

@@ -36,7 +36,7 @@ class Ticket::KnowledgeBaseAnswersController < ApplicationController
   end
 
   def ticket
-    @ticket ||= Ticket.find(params[:id])
+    @ticket ||= Ticket.find(params.expect(:id))
   end
 
   def enqueue_job

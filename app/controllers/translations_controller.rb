@@ -30,7 +30,7 @@ class TranslationsController < ApplicationController
 
   # PUT /translations/reset/:id
   def reset_item
-    translation = Translation.find(params[:id])
+    translation = Translation.find(params.expect(:id))
 
     render json: translation.reset, status: :ok
   end

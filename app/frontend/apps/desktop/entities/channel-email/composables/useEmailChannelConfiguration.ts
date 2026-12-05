@@ -1,5 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import { omit } from 'lodash-es'
 import { computed, ref, watch } from 'vue'
 
 import type { FormSubmitData } from '#shared/components/Form/types.ts'
@@ -28,7 +29,7 @@ import type {
   EmailInboundData,
   EmailInboundMessagesData,
 } from '../types/email-inbound-outbound.ts'
-import type { SetNonNullable, SetOptional } from 'type-fest'
+import type { SetNonNullable } from 'type-fest'
 import type { Ref } from 'vue'
 
 export const useEmailChannelConfiguration = (
@@ -83,6 +84,36 @@ export const useEmailChannelConfiguration = (
     }
   })
 
+  const showRoundtripErrors = (errors: unknown) => {
+    if (errors instanceof UserError && Object.keys(errors.getFieldErrorList()).length > 0) {
+      if (Object.keys(errors.getFieldErrorList()).some((key) => key.startsWith('outbound'))) {
+        setActiveStep('outbound')
+        emailChannelForms.emailOutbound.setErrors(errors as MutationSendError)
+      } else {
+        setActiveStep('inbound')
+        emailChannelForms.emailInbound.setErrors(errors as MutationSendError)
+      }
+      return
+    }
+
+    if (errors instanceof UserError && errors.generalErrors.some((message) => message?.trim())) {
+      emailChannelForms.emailAccount.setErrors(errors as MutationSendError)
+      setActiveStep('account')
+      return
+    }
+
+    emailChannelForms.emailAccount.setErrors(
+      new UserError([
+        {
+          message: __(
+            'Email sending and receiving could not be verified. Please check your settings.',
+          ),
+        },
+      ]),
+    )
+    setActiveStep('account')
+  }
+
   const validateConfigurationRoundtripAndChannelAdd = async (
     account: EmailAccountData,
     inboundConfiguration: EmailInboundData,
@@ -134,27 +165,7 @@ export const useEmailChannelConfiguration = (
         }
       }
     } catch (errors) {
-      if (errors instanceof UserError && Object.keys(errors.getFieldErrorList()).length > 0) {
-        if (Object.keys(errors.getFieldErrorList()).some((key) => key.startsWith('outbound'))) {
-          setActiveStep('outbound')
-          emailChannelForms.emailOutbound.setErrors(errors as MutationSendError)
-        } else {
-          setActiveStep('inbound')
-          emailChannelForms.emailInbound.setErrors(errors as MutationSendError)
-        }
-        return
-      }
-
-      emailChannelForms.emailAccount.setErrors(
-        new UserError([
-          {
-            message: __(
-              'Email sending and receiving could not be verified. Please check your settings.',
-            ),
-          },
-        ]),
-      )
-      setActiveStep('account')
+      showRoundtripErrors(errors)
     }
   }
 
@@ -175,19 +186,16 @@ export const useEmailChannelConfiguration = (
           result?.channelEmailGuessConfiguration?.result.inboundConfiguration &&
           result?.channelEmailGuessConfiguration?.result.outboundConfiguration
         ) {
-          const inboundConfiguration = result.channelEmailGuessConfiguration.result
-            .inboundConfiguration as SetOptional<
-            SetNonNullable<Required<ChannelEmailInboundConfiguration>>,
-            '__typename'
-          >
-          delete inboundConfiguration.__typename
+          // Apollo hands out frozen result objects, so the configurations are copied.
+          const inboundConfiguration = omit(
+            result.channelEmailGuessConfiguration.result.inboundConfiguration,
+            '__typename',
+          ) as SetNonNullable<Required<Omit<ChannelEmailInboundConfiguration, '__typename'>>>
 
-          const outboundConfiguration = result.channelEmailGuessConfiguration.result
-            .outboundConfiguration as SetOptional<
-            SetNonNullable<Required<ChannelEmailOutboundConfiguration>>,
-            '__typename'
-          >
-          delete outboundConfiguration.__typename
+          const outboundConfiguration = omit(
+            result.channelEmailGuessConfiguration.result.outboundConfiguration,
+            '__typename',
+          ) as SetNonNullable<Required<Omit<ChannelEmailOutboundConfiguration, '__typename'>>>
 
           emailChannelForms.emailInbound.updateFieldValues(inboundConfiguration)
           emailChannelForms.emailOutbound.updateFieldValues(outboundConfiguration)
@@ -218,9 +226,11 @@ export const useEmailChannelConfiguration = (
           emailChannelForms.emailInbound.setErrors(
             new UserError([
               {
-                message: __(
-                  'The server settings could not be automatically detected. Please configure them manually.',
-                ),
+                message:
+                  result?.channelEmailGuessConfiguration?.result.inboundErrorMessage ||
+                  __(
+                    'The server settings could not be automatically detected. Please configure them manually.',
+                  ),
               },
             ]),
           )

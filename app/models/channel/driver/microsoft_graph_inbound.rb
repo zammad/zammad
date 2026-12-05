@@ -61,7 +61,7 @@ class Channel::Driver::MicrosoftGraphInbound < Channel::Driver::BaseEmailInbound
     raise 'Microsoft Graph email channel is never verified. Thus this method is not implemented.' # rubocop:disable Zammad/DetectTranslatableString
   end
 
-  def fetch_single_message(message_id, count, count_all) # rubocop:disable Metrics/AbcSize, Metrics/PerceivedComplexity
+  def fetch_single_message(message_id, count, count_all) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
     message_meta = @graph.get_message_basic_details(message_id)
 
     message_validator = MessageValidator.new(message_meta[:headers], message_meta[:size])
@@ -86,30 +86,24 @@ class Channel::Driver::MicrosoftGraphInbound < Channel::Driver::BaseEmailInbound
       return MessageResult.new(success: false)
     end
 
-    # delete email from server after article was created
-    begin
-      msg = @graph.get_raw_message(message_id)
-    rescue MicrosoftGraph::ApiError => e
-      Rails.logger.error "Unable to fetch email #{count}/#{count_all} from Microsoft Graph server (#{@options[:user]}). Graph API Message ID: #{message_id}. #{e.inspect}"
-      raise e
+    # The message size is a property some message stores do not provide, the downloaded message always has one.
+    raw_message    = fetch_raw_message(message_id, count, count_all) if message_meta[:size].nil?
+    too_large_info = MessageValidator.new(message_meta[:headers], message_meta[:size] || raw_message.bytesize).too_large?
+    if too_large_info && Setting.get('postmaster_send_reject_if_mail_too_large') != true
+      info = "  - ignore message #{count}/#{count_all} - because message is too large (is:#{too_large_info[0]} MB/max:#{too_large_info[1]} MB) - Graph API Message ID: #{message_id}"
+      Rails.logger.info info
+
+      return MessageResult.new(success: false, after_action: [:too_large_ignored, "#{info}\n"])
     end
 
-    # do not process too big messages, instead download & send postmaster reply
-    too_large_info = message_validator.too_large?
+    # do not process too big messages, instead send a postmaster reply composed from the headers fetched above
     if too_large_info
-      if Setting.get('postmaster_send_reject_if_mail_too_large') == true
-        info = "  - download message #{count}/#{count_all} - ignore message because it's too large (is:#{too_large_info[0]} MB/max:#{too_large_info[1]} MB) - Graph API Message ID: #{message_id}"
-        Rails.logger.info info
-        after_action = [:notice, "#{info}\n"]
-        process_oversized_mail(@channel, msg)
-      else
-        info = "  - ignore message #{count}/#{count_all} - because message is too large (is:#{too_large_info[0]} MB/max:#{too_large_info[1]} MB) - Graph API Message ID: #{message_id}"
-        Rails.logger.info info
-
-        return MessageResult.new(success: false, after_action: [:too_large_ignored, "#{info}\n"])
-      end
-    else
-      process(@channel, msg, false)
+      info = "  - ignore message #{count}/#{count_all} - because message is too large, replying as postmaster (is:#{too_large_info[0]} MB/max:#{too_large_info[1]} MB) - Graph API Message ID: #{message_id}"
+      Rails.logger.info info
+      after_action = [:notice, "#{info}\n"]
+      process_oversized_mail(@channel, *oversized_message_headers_and_size(message_id, message_meta, raw_message, count, count_all))
+    elsif (unprocessed = process_message(raw_message || fetch_raw_message(message_id, count, count_all), count, count_all))
+      return unprocessed
     end
 
     if @keep_on_server
@@ -150,6 +144,45 @@ class Channel::Driver::MicrosoftGraphInbound < Channel::Driver::BaseEmailInbound
   end
 
   private
+
+  def fetch_raw_message(message_id, count, count_all)
+    @graph.get_raw_message(message_id)
+  rescue MicrosoftGraph::ApiError => e
+    Rails.logger.error "Unable to fetch email #{count}/#{count_all} from Microsoft Graph server (#{@options[:user]}). Graph API Message ID: #{message_id}. #{e.inspect}"
+    raise e
+  end
+
+  def oversized_message_headers_and_size(message_id, message_meta, raw_message, count, count_all)
+    return [raw_message] if raw_message
+
+    headers = message_meta[:headers].presence || oversized_message_sender_headers(message_id, count, count_all)
+
+    # The values may hold line breaks, which would start further headers.
+    [headers.map { |name, value| "#{name}: #{value.to_s.gsub(%r{[\r\n]+}, ' ')}" }.join("\r\n"), message_meta[:size]]
+  end
+
+  # A message that never passed SMTP, e.g. one sent within the tenant, has no internet message headers.
+  def oversized_message_sender_headers(message_id, count, count_all)
+    details = @graph.get_message_sender_details(message_id)
+
+    {
+      'From'       => oversized_message_sender(details),
+      'Subject'    => details[:subject],
+      'Message-ID' => details[:message_id],
+    }.compact_blank
+  rescue MicrosoftGraph::ApiError => e
+    Rails.logger.error "Unable to fetch sender of email #{count}/#{count_all} from Microsoft Graph server (#{@options[:user]}). Graph API Message ID: #{message_id}. #{e.inspect}"
+    raise e
+  end
+
+  # The sender address of a message from within the tenant may be an Exchange legacy DN, which is no email address to reply to.
+  def oversized_message_sender(details)
+    return if details[:from_address].blank?
+
+    Channel::EmailBuild.recipient_line(details[:from_name], details[:from_address])
+  rescue Mail::Field::ParseError
+    nil
+  end
 
   def setup_connection(options)
     access_token = options[:password]

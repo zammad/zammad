@@ -12,39 +12,34 @@ RSpec.describe Gql::Queries::FormUpdater, authenticated_as: :agent, type: :graph
           formUpdater(formUpdaterId: $formUpdaterId, relationFields: $relationFields, meta: $meta, data: $data, id: $id) {
             fields
             flags
+            optionSignatures
           }
         }
       QUERY
     end
-    let(:variables) { { formUpdaterId: 'FormUpdater__Updater__Ticket__Create', meta: { formId: '5570fac8-8868-40b7-89e7-1cdabbd954ba' }, data: {}, relationFields: relation_fields } }
-    let(:relation_fields) do
-      [
-        {
-          name:     'state_id',
-          relation: 'TicketState',
-        }
-      ]
-    end
+    let(:variables) { { formUpdaterId: 'FormUpdater__Updater__Ticket__Create', meta: { formId: '5570fac8-8868-40b7-89e7-1cdabbd954ba', knownOptionSignatures: { state_id: 'unknown' } }, data: {}, relationFields: relation_fields } }
+    let(:relation_fields) { [{ name: 'state_id' }] }
     let(:expected) do
       {
-        'fields' => include({
-                              'state_id' => {
-                                options:                 Ticket::State.by_category(:viewable_agent_new).reorder(name: :asc).map { |state| { value: state.id, label: state.name } },
-                                rejectNonExistentValues: true,
-                                clearable:               true,
-                                disabled:                false,
-                                hidden:                  false,
-                                required:                true,
-                                show:                    true,
-                              },
-                              'title'    => {
-                                disabled: false,
-                                hidden:   false,
-                                required: true,
-                                show:     true,
-                              }
-                            }),
-        'flags'  => {}
+        'fields'           => include({
+                                        'state_id' => {
+                                          options:                 Ticket::State.by_category(:viewable_agent_new).reorder(name: :asc).map { |state| { value: state.id, label: state.name } },
+                                          rejectNonExistentValues: true,
+                                          clearable:               true,
+                                          disabled:                false,
+                                          hidden:                  false,
+                                          required:                true,
+                                          show:                    true,
+                                        },
+                                        'title'    => {
+                                          disabled: false,
+                                          hidden:   false,
+                                          required: true,
+                                          show:     true,
+                                        }
+                                      }),
+        'flags'            => {},
+        'optionSignatures' => { 'state_id' => be_present },
       }
     end
 
@@ -54,6 +49,34 @@ RSpec.describe Gql::Queries::FormUpdater, authenticated_as: :agent, type: :graph
 
     it 'returns form updater data' do
       expect(gql.result.data).to include(expected)
+    end
+
+    context 'with the relation and filter ids a form loaded before the update still sends' do
+      let(:relation_fields) { [{ name: 'state_id', relation: 'Owner', filterIds: [Ticket::State.find_by(name: 'merged').id] }] }
+
+      it 'returns the options the server defines' do
+        expect(gql.result.data).to include(expected)
+      end
+    end
+
+    context 'with something else than a map of signatures' do
+      let(:variables) { super().deep_merge(meta: { knownOptionSignatures: 'unknown' }) }
+
+      it 'returns every option list' do
+        expect(gql.result.data).to include(expected)
+      end
+    end
+
+    context 'with the signature of a list the form holds' do
+      let(:variables) do
+        known = gql.execute(query, variables: super()).data[:optionSignatures]
+
+        super().deep_merge(meta: { knownOptionSignatures: known })
+      end
+
+      it 'returns the signature without the list' do
+        expect(gql.result.data).to include('fields' => include('state_id' => not_include(:options)), 'optionSignatures' => include('state_id' => be_present))
+      end
     end
   end
 end

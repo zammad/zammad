@@ -105,6 +105,8 @@ RSpec.describe 'Ticket Summary', authenticated_as: :authenticate, type: :system 
     context 'when ai_provider is set' do
       before do
         click '.tabsSidebar-tab[data-tab=summary]'
+
+        wait_for_authenticated_session(user: agent)
       end
 
       it 'displays and updates summary in sidebar', performs_jobs: true do
@@ -294,7 +296,12 @@ RSpec.describe 'Ticket Summary', authenticated_as: :authenticate, type: :system 
   end
 
   describe 'Indicator', performs_jobs: true do
-    before { visit "ticket/zoom/#{ticket.id}" }
+    before do
+      visit "ticket/zoom/#{ticket.id}"
+
+      # The examples rely on the push of the new article, which is dropped until the websocket has logged in.
+      wait_for_authenticated_session(user: agent)
+    end
 
     context 'when summary was updated before opening the tab' do
       it 'dot is visible but gone after looking at the sidebar' do
@@ -306,7 +313,8 @@ RSpec.describe 'Ticket Summary', authenticated_as: :authenticate, type: :system 
 
         refresh
 
-        expect(page).to have_no_css('.tabsSidebar-tab[data-tab=summary] .tabsSidebar-tab-dot')
+        expect(page).to have_css('.tabsSidebar-tab[data-tab=summary]')
+          .and have_no_css('.tabsSidebar-tab[data-tab=summary] .tabsSidebar-tab-dot')
       end
 
       it 'dot is visible when summary is updated while looking at other tab' do
@@ -360,6 +368,8 @@ RSpec.describe 'Ticket Summary', authenticated_as: :authenticate, type: :system 
 
         perform_enqueued_jobs(only: TicketAIAssistanceSummarizeJob)
 
+        # The update re-renders the tab badge, and a click during that re-render is lost.
+        expect(page).to have_css('.sidebar[data-tab="summary"]', text: updated_summary, visible: :hidden)
         expect(page).to have_no_css('.tabsSidebar-tab[data-tab=summary] .tabsSidebar-tab-dot')
 
         click '.tabsSidebar-tab[data-tab=summary]'
@@ -515,7 +525,11 @@ RSpec.describe 'Ticket Summary', authenticated_as: :authenticate, type: :system 
       let(:ai_analytics_usage) { create(:ai_analytics_usage, ai_analytics_run:, user: agent, rating: nil) }
 
       it 'does not record usage again when switching to summary tab', do_not_click_summary_tab: true do
-        expect { click '.tabsSidebar-tab[data-tab=summary]' }.not_to change(ai_analytics_usage, :updated_at)
+        expect do
+          click '.tabsSidebar-tab[data-tab=summary]'
+          expect(page).to have_css('.sidebar[data-tab="summary"] .js-aiFeedbackButtons')
+          await_empty_ajax_queue
+        end.not_to change { ai_analytics_usage.reload.updated_at }
       end
 
       it 'renders feedback buttons' do

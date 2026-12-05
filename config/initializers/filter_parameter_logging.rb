@@ -13,10 +13,12 @@ Rails.application.config.filter_parameters += %i[
 Rails.application.config.filter_parameters += %i[
   bind_pw credentials passphrase
   state.body state.article.body article.body article.attachments.data attachments.data body
+  state_current.value
 ]
 Rails.application.config.filter_parameters += [
   %r{.+key}i,  # privateKey, apiKey, ...
   %r{.+cert}i, # idp_cert, idpCert, …
+  %r{provisioning_?uri}i, # otpauth:// URI carrying the authenticator app secret
 ]
 
 # NOTE: Besides this global logging filter, Zammad also masks/unmasks sensitive parameters in controllers,

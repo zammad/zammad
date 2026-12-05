@@ -3,7 +3,7 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from 'vue'
 
-import ObjectAttributes from '#shared/components/ObjectAttributes/ObjectAttributes.vue'
+import EntityAttributes from '#shared/components/EntityAttributes/EntityAttributes.vue'
 import { useReducedMotion } from '#shared/composables/useReducedMotion.ts'
 import { useUserDetail } from '#shared/entities/user/composables/useUserDetail.ts'
 import { useUserEntity } from '#shared/entities/user/composables/useUserEntity.ts'
@@ -25,6 +25,7 @@ import { EntityType } from '#desktop/components/CommonSimpleEntityList/types.ts'
 import CommonTabGroup from '#desktop/components/CommonTabs/CommonTabGroup/CommonTabGroup.vue'
 import LayoutContent from '#desktop/components/layout/LayoutContent.vue'
 import UserTicketBarChart from '#desktop/components/Ticket/TicketBarChart/UserTicketBarChart.vue'
+import { useObjectReferenceShortcut } from '#desktop/composables/useObjectReferenceShortcut.ts'
 import { usePage } from '#desktop/composables/usePage.ts'
 import { useScrollPosition } from '#desktop/composables/useScrollPosition.ts'
 import { useTicketByCustomerUpdatesSubscription } from '#desktop/entities/ticket/graphql/subscriptions/ticketByCustomerUpdates.api.ts'
@@ -46,7 +47,7 @@ const chartInstance = useTemplateRef('chart')
 const {
   user,
   loadingWithoutCachedResult,
-  objectAttributes,
+  entityAttributes,
   secondaryOrganizations,
   fetchMoreSecondaryOrganizations,
 } = useUserDetail(
@@ -66,6 +67,11 @@ const { userDisplayName } = useUserEntity(user)
 usePage({
   metaTitle: userDisplayName,
 })
+
+useObjectReferenceShortcut(() => ({
+  title: userDisplayName.value,
+  path: user.value && `/users/${user.value.internalId}`,
+}))
 
 const contentContainerElement = useTemplateRef('content-container')
 
@@ -91,14 +97,10 @@ const customerTicketsTabs = computed(() => [
 const activeCustomerTicketsTab = ref<'user' | 'organization'>('user')
 
 const customerTicketsSubscription = new SubscriptionHandler(
-  useTicketByCustomerUpdatesSubscription(
-    () => ({
-      customerId: userId.value,
-    }),
-    {
-      enabled: hasPermission('ticket.agent'),
-    },
-  ),
+  useTicketByCustomerUpdatesSubscription({
+    variables: { customerId: userId },
+    enabled: hasPermission('ticket.agent'),
+  }),
 )
 
 customerTicketsSubscription.onResult(({ data }) => {
@@ -164,8 +166,8 @@ const scrollTo = (position: 'start' | 'end' = 'end') => {
                 @load-more="fetchMoreSecondaryOrganizations"
               />
             </CommonSectionContainer>
-            <ObjectAttributes
-              :attributes="objectAttributes"
+            <EntityAttributes
+              :attributes="entityAttributes"
               :object="user"
               :skip-attributes="['firstname', 'lastname', 'organization_id', 'organization_ids']"
               :inline-editable="{ note: useUserNoteUpdateMutation }"

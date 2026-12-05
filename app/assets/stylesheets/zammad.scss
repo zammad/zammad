@@ -2182,9 +2182,11 @@ fieldset > .form-group {
     pointer-events: none;
     cursor: not-allowed !important;
 
-    input:read-only.form-control:not(.js-input, .js-objectSelect) {
+    input:read-only.form-control:not(.js-input, .js-objectSelect),
+    textarea:read-only.form-control {
       pointer-events: auto;
       cursor: auto;
+      caret-color: transparent;
     }
   }
 
@@ -3914,6 +3916,21 @@ ol.tabs li {
 
   @include phone {
     width: auto;
+  }
+}
+
+.dashboard-empty-state {
+  width: 350px;
+  max-width: 100%;
+  gap: 40px;
+  text-align: center;
+
+  img {
+    width: 200px;
+  }
+
+  p {
+    margin: 0;
   }
 }
 
@@ -6125,6 +6142,11 @@ a.list-group-item.active > .badge,
   max-width: 400px;
 }
 
+// A tip shown from inside a popover. Both live in 'body', so the later tooltip stacks on top.
+.tooltip--abovePopover {
+  @extend .zIndex-12;
+}
+
 .popover {
   @extend .zIndex-12;
 
@@ -6297,6 +6319,189 @@ a.list-group-item.active > .badge,
 
 .popover .column {
   margin-top: 8px;
+}
+
+// The design gives this popover more room than the shared width of 372px.
+.popover:has(.ticket-overview-popover-content) {
+  width: 575px;
+}
+
+.ticket-overview-popover-headline {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+
+    @extend .u-textTruncate;
+  }
+
+  // Laid out as a row so that the icon sits on the number's center, instead of on the
+  //   top edge its 'vertical-align' puts it on.
+  .ticket-number-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+}
+
+.ticket-overview-popover-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+// The count carries the badge, its label and icon stay in the back - as in the checklist
+//   line of the ticket zoom.
+.ticket-overview-popover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--header-primary);
+  font-size: 13px;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: var(--header-primary);
+    text-decoration: none;
+  }
+
+  // Sized as in the checklist line of the ticket zoom, instead of the icon's own 16x14.
+  .icon {
+    width: 14px;
+    height: 12.25px;
+    fill: var(--text-muted);
+  }
+}
+
+.ticket-overview-popover-badge-label {
+  color: var(--text-muted);
+}
+
+// The one-pixel padding lets the AI gradient show as the badge's border.
+.ticket-overview-popover-badge--sentiment {
+  padding: 1px;
+  background: linear-gradient(to right, var(--ai-assist-blue), var(--ai-assist-pink));
+
+  .ticket-overview-popover-badge-label {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+// The explicit line height keeps the badge at the 24 pixels of the design, whatever
+//   line height the popover's font settles on.
+.ticket-overview-popover-badge-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  line-height: 16px;
+  background: var(--background-popover);
+}
+
+.ticket-overview-popover-section {
+  margin-top: 10px;
+
+  label {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ticket-overview-popover-note {
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: right;
+  }
+}
+
+.ticket-overview-popover-ai-divider {
+  height: 1px;
+  margin-top: 8px;
+  background-image: linear-gradient(to right, var(--ai-assist-blue), var(--ai-assist-pink));
+}
+
+// The article bubble of the ticket zoom, scaled down to the popover: its colors, the avatar
+//   beside it and the side that tells the customer from the agent.
+.ticket-overview-popover-article {
+  display: flex;
+  align-items: flex-start;
+  // 5px of the gap are eaten by the negative margin of the internal border.
+  gap: 13px;
+
+  .avatar {
+    flex-shrink: 0;
+    cursor: default;
+  }
+
+  .internal-border {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .textBubble {
+    padding: 14px 20px;
+  }
+
+  p {
+    overflow-wrap: anywhere;
+  }
+
+  // The striped frame of an internal note bleeds past the bubble and would touch the label.
+  &.is-internal {
+    margin-top: 10px;
+  }
+}
+
+// The dark customer color barely stands out from the popover, and the side of the avatar
+//   already tells the direction, so there the bubble keeps the colors of an agent's article.
+.ticket-overview-popover-article--right {
+  flex-direction: row-reverse;
+
+  .textBubble {
+    background: var(--background-article-customer);
+    border-color: var(--border-article-customer);
+    box-shadow: none;
+
+    @include dark {
+      background: var(--background-secondary);
+      border-color: var(--border-alt);
+    }
+  }
+
+  .bubble-arrow {
+    left: auto;
+    right: -6px;
+  }
+
+  .bubble-arrow::after {
+    left: auto;
+    right: 2px;
+    background: var(--background-article-customer);
+    border-color: var(--border-article-customer);
+    box-shadow: none;
+
+    @include dark {
+      background: var(--background-secondary);
+      border-color: var(--border-alt);
+    }
+  }
 }
 
 .popover--notifications {
@@ -7151,6 +7356,44 @@ a.list-group-item.active > .badge,
 
   @include phone {
     margin-top: 40px;
+  }
+}
+
+.ticketZoom-emailUnprocessable {
+  max-width: 1080px;
+  margin: 40px auto 0;
+  padding: 0 76px;
+
+  @include phone {
+    margin-top: 30px;
+    padding: 0 10px;
+  }
+
+  .alert {
+    margin-bottom: 0;
+    padding: 10px 20px;
+    border: 1px solid var(--border-alt);
+    border-radius: 2px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .alert-row {
+    margin: 0;
+  }
+
+  .alert-row + .alert-row {
+    margin-top: 10px;
+  }
+
+  &-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .ticketZoom &:not(.hide) + .ticket-article {
+    margin-top: 30px;
   }
 }
 
@@ -9050,6 +9293,17 @@ a.list-group-item.active > .badge,
       margin-top: 3px;
     }
   }
+
+  .alert-link {
+    align-self: flex-end;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
 }
 
 .tags,
@@ -9105,6 +9359,7 @@ a.list-group-item.active > .badge,
 }
 
 .list-item-add,
+.list-item-insert,
 .list-item-delete {
   padding: 0 10px;
 
@@ -9136,7 +9391,16 @@ a.list-group-item.active > .badge,
   }
 }
 
-// Separate the "Suggested knowledge" section from the "+ Link" / "+ AI draft" controls above it.
+.list-item-insert .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.list-item-insert:hover .icon {
+  fill: var(--highlight);
+}
+
+// Separate the "Suggested" section from the "+ Link" / "+ AI draft" controls above it.
 .kb-suggestions-title {
   margin-top: 20px;
 }
@@ -10168,6 +10432,10 @@ li.list-item-none {
   &:hover,
   &.is-active {
     background: none;
+    cursor: default;
+  }
+
+  > a {
     cursor: default;
   }
 }
@@ -11800,6 +12068,7 @@ label + .wizard-buttonList {
   border: 1px solid var(--border-alt);
   border-radius: 5px;
   margin: 0 5px;
+  min-width: 0;
 
   > .form-group:last-child {
     margin-bottom: 0;
@@ -13023,24 +13292,39 @@ output {
     margin: 0 auto 10px;
 
     .noty_message {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 500px;
       pointer-events: auto;
-      display: inline-block;
       background: rgba(0, 0, 0, 0.75);
       padding: 10px 15px 8px;
       border-radius: 3px;
       color: var(--text-inverted);
     }
 
-    .icon {
-      vertical-align: middle;
-      margin-top: -3px;
+    .noty_close {
+      @include bidi-style(margin-left, auto, margin-right, 0);
 
-      @include bidi-style(margin-right, 5px, margin-left, 0);
+      .icon-diagonal-cross {
+        width: 10px;
+        height: 10px;
+        color: var(--text-muted);
+      }
+
+      &:hover .icon-diagonal-cross {
+        color: var(--text-active);
+      }
+    }
+
+    .icon {
+      flex-shrink: 0;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+      display: block;
     }
   }
 }
@@ -13866,9 +14150,10 @@ output {
     }
   }
 
+  // One line of text. A rem is 10px here, so 1.25rem would fall short of it.
   p {
-    margin: 8px 0;
-    min-height: 1.25rem;
+    margin: 0;
+    min-height: 20px;
   }
 
   & > table,
@@ -13998,7 +14283,7 @@ output {
       [style*='color:rgb(246, 211, 102)'], [style*='color: rgb(246, 211, 102)'], /* orange 4 */
       [style*='color:rgb(170, 214, 164)'], [style*='color: rgb(170, 214, 164)'], /* green 4 */
       [style*='color:rgb(122, 202, 247)'], [style*='color: rgb(122, 202, 247)'], /* blue 4 */
-      [style*='color:rgb(201, 135, 236)'] [style*='color: rgb(201, 135, 236)'] /* purple 4 */
+      [style*='color:rgb(201, 135, 236)'], [style*='color: rgb(201, 135, 236)'] /* purple 4 */
     ) {
       color: inherit !important;
     }
@@ -15631,6 +15916,11 @@ span.is-disabled {
     @include phone {
       margin-bottom: 10px;
     }
+
+    // Answers keep the space between paragraphs that .richtext-content drops for articles.
+    p {
+      margin: 8px 0;
+    }
   }
 
   &-attachments,
@@ -16051,15 +16341,24 @@ div.accounted-time-value {
     padding-right: 4px;
     padding-top: 10px;
     padding-bottom: 5px; // make sure the value is aligned vertically with the checkbox and the dropdown menu
-    overflow-wrap: break-word;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere; // unlike break-word, also lets a long word shrink the flex item instead of overflowing the row
 
     &.edit-widget-active {
       padding-top: 5px;
       padding-bottom: 3px;
-
-      @include bidi-style(padding-left, 0, padding-right, 4px);
+      padding-left: 0;
+      padding-right: 0;
     }
+  }
+
+  // Not while editing, else the indentation of the edit widget template shows.
+  .checklistItemValue:not(.edit-widget-active) {
+    white-space: pre-wrap;
+  }
+
+  // The edit buttons take the place of the action menu, but are wider, so the text keeps the rest free.
+  .checklistItemValue--editable:not(.edit-widget-active) {
+    @include bidi-style(padding-right, 32px, padding-left, 4px);
   }
 
   .checkbox-replacement-readonly,
@@ -16101,6 +16400,16 @@ div.accounted-time-value {
 
   .dropdown-container {
     flex-shrink: 0;
+
+    // As large as the edit buttons taking its place, and inside the row, so its focus ring is not cut off.
+    .dropdown--actions > .btn {
+      width: 30px;
+      height: 30px;
+      min-height: 0;
+      margin: 5px;
+      padding: 0;
+      justify-content: center;
+    }
 
     .icon-checkmark {
       fill: white;
@@ -16181,6 +16490,41 @@ div.accounted-time-value {
 .checklistItemEdit,
 .checklistTitleEdit {
   flex-grow: 1;
+}
+
+// Matches the display value, so the text does not move when editing starts.
+.checklistItemEdit {
+  display: flex;
+  align-items: flex-start;
+  height: auto;
+
+  .form-control {
+    padding: 4px 3px 1px;
+    overflow: hidden;
+    resize: none;
+  }
+
+  .form-control:first-child {
+    border-radius: 3px;
+  }
+
+  // Next to the last line, where typing ends. Apart from the field, so its focus ring stays visible, and
+  //   with the confirm button under the action menu it replaces.
+  .input-group-btn {
+    flex-shrink: 0;
+    align-self: flex-end;
+    width: auto;
+
+    @include ltr(margin, 0 5px 0 4px);
+    @include rtl(margin, 0 4px 0 5px);
+
+    > .btn:first-child {
+      margin-left: 0;
+
+      @include bidi-style(border-top-left-radius, 4px, border-top-right-radius, 0);
+      @include bidi-style(border-bottom-left-radius, 4px, border-bottom-right-radius, 0);
+    }
+  }
 }
 
 .checklistStart {

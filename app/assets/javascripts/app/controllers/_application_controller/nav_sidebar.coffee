@@ -7,15 +7,18 @@ class App.ControllerNavSidebar extends App.Controller
 
     @render(true)
 
+    @lastParams = params
+
     @controllerBind('ui:rerender',
       =>
         @render(true)
-        @updateNavigation(true, params)
+        @updateNavigation(true, @lastParams)
     )
 
   show: (params = {}) =>
     @navupdate ''
     @shown = true
+    @lastParams = params
     if params
       for key, value of params
         if key isnt 'el' && key isnt 'shown' && key isnt 'match'

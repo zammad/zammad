@@ -164,6 +164,29 @@ RSpec.describe UserInfo do
 
   end
 
+  describe '.with_token' do
+    let(:agent) { create(:agent) }
+    let(:token) { create(:token, user: agent, preferences: { permission: %w[user_preferences.calendar] }) }
+
+    after { described_class.current_token = nil }
+
+    it 'narrows the permissions of the token\'s user in the given block' do
+      described_class.with_token(token) do
+        expect(agent.permissions?('ticket.agent')).to be(false)
+      end
+
+      expect(agent.permissions?('ticket.agent')).to be(true)
+    end
+
+    it 'resets to the surrounding token, also after an exception' do
+      surrounding = create(:token, user: agent)
+      described_class.current_token = surrounding
+
+      expect { described_class.with_token(token) { raise 'error' } }.to raise_error('error')
+      expect(described_class.current_token).to eq(surrounding)
+    end
+  end
+
   describe '#assets' do
 
     it 'is unprivileged without any user context', :aggregate_failures do
@@ -179,14 +202,6 @@ RSpec.describe UserInfo do
       described_class.with_system_context do
         expect(described_class.assets.agent?).to be(true)
         expect(described_class.assets.admin?).to be(true)
-      end
-    end
-
-    it 'survives a reset, it marks the unit of work and not the user' do
-      described_class.with_system_context do
-        described_class.reset
-
-        expect(described_class).to be_system_context
       end
     end
 
@@ -207,6 +222,14 @@ RSpec.describe UserInfo do
 
     it 'marks the given block as system context' do
       described_class.with_system_context do
+        expect(described_class).to be_system_context
+      end
+    end
+
+    it 'survives a reset, it marks the unit of work and not the user' do
+      described_class.with_system_context do
+        described_class.reset
+
         expect(described_class).to be_system_context
       end
     end

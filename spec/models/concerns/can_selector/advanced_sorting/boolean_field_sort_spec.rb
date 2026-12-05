@@ -97,4 +97,48 @@ RSpec.describe CanSelector::AdvancedSorting::BooleanFieldSort, db_strategy: :res
       end
     end
   end
+
+  context 'when sorting tickets' do
+    let(:titles) do
+      Ticket
+        .raw_selectors({}, order_by: [{ column: object_manager_attribute.name, direction: }], locale:, access: 'ignore')
+        .where(title: %w[yes no empty])
+        .map(&:title)
+    end
+
+    before do
+      create(:ticket, title: 'empty', object_manager_attribute.name => nil)
+      create(:ticket, title: 'yes', object_manager_attribute.name => true)
+      create(:ticket, title: 'no', object_manager_attribute.name => false)
+    end
+
+    context 'with ascending direction' do
+      let(:direction) { 'ASC' }
+
+      context 'when locale is de-de' do
+        let(:locale) { 'de-de' }
+
+        it 'sorts by the translated option (Ja, Nein)' do
+          expect(titles).to eq(%w[yes no empty])
+        end
+      end
+
+      context 'when locale is en-us' do
+        let(:locale) { 'en-us' }
+
+        it 'sorts by the option (No, Yes)' do
+          expect(titles).to eq(%w[no yes empty])
+        end
+      end
+    end
+
+    context 'with descending direction' do
+      let(:direction) { 'DESC' }
+      let(:locale)    { 'en-us' }
+
+      it 'sorts by the option in reverse (Yes, No)' do
+        expect(titles).to eq(%w[empty yes no])
+      end
+    end
+  end
 end

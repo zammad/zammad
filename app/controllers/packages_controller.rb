@@ -18,13 +18,13 @@ class PackagesController < ApplicationController
 
   # POST /api/v1/packages
   def install
-    Package.install(string: params[:file_upload].read)
+    Package.install(string: params.expect(:file_upload).read)
     redirect_to '/#system/package'
   end
 
   # DELETE /api/v1/packages
   def uninstall
-    package = Package.find(params[:id])
+    package = Package.find(params.expect(:id))
     Package.uninstall(name: package.name, version: package.version)
     render json: {
       success: true
@@ -44,7 +44,7 @@ class PackagesController < ApplicationController
 
   # PUT /api/v1/packages/api
   def update_api
-    package = Package.find(params[:id])
+    package = Package.find(params.expect(:id))
 
     api_package = api_packages[package.name]
     raise "Can not find package '#{package.name}'!" if api_package.blank?

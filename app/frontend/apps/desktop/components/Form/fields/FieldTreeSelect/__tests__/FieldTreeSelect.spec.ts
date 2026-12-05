@@ -2,7 +2,14 @@
 
 import { getNode } from '@formkit/core'
 import { FormKit } from '@formkit/vue'
-import { getAllByRole, getByRole, getByText, queryByRole, waitFor } from '@testing-library/vue'
+import {
+  findByRole,
+  getAllByRole,
+  getByRole,
+  getByText,
+  queryByRole,
+  waitFor,
+} from '@testing-library/vue'
 import { cloneDeep, keyBy } from 'lodash-es'
 
 import {
@@ -16,6 +23,7 @@ import { waitForNextTick } from '#tests/support/utils.ts'
 
 import useFlatSelectOptions from '#shared/components/Form/fields/FieldTreeSelect/composables/useFlatSelectOptions.ts'
 import type { TreeSelectOption } from '#shared/components/Form/fields/FieldTreeSelect/types.ts'
+import { autofocusFormField } from '#shared/components/Form/utils.ts'
 import { EnumTextDirection } from '#shared/graphql/types.ts'
 import { i18n } from '#shared/i18n.ts'
 import { useLocaleStore } from '#shared/stores/locale.ts'
@@ -275,6 +283,29 @@ describe('Form - Field - TreeSelect - Dropdown', () => {
     selectOptions.forEach((selectOption, index) => {
       expect(selectOption).toHaveTextContent(testOptions[index].label!)
     })
+  })
+
+  it('opens the dropdown only when autofocused', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...commonProps,
+        id: 'autofocused-field',
+        clearable: true,
+        options: testOptions,
+      },
+    })
+
+    const field = wrapper.getByLabelText('Treeselect')
+
+    field.focus()
+    await waitForNextTick()
+
+    expect(wrapper.queryByRole('menu')).not.toBeInTheDocument()
+
+    autofocusFormField(field)
+
+    expect(await wrapper.findByRole('menu')).toBeInTheDocument()
   })
 })
 
@@ -668,6 +699,37 @@ describe('Form - Field - TreeSelect - Features', () => {
     expect(clearSelectionButton).not.toBeInTheDocument()
   })
 
+  it('offers to accept the selection of a multiple treeselect once something is selected', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...commonProps,
+        id: 'treeselect',
+        options: testOptions,
+        multiple: true,
+      },
+    })
+
+    await wrapper.events.click(wrapper.getByLabelText('Treeselect'))
+
+    const menu = wrapper.getByRole('menu')
+
+    expect(queryByRole(menu, 'button', { name: 'accept selection' })).not.toBeInTheDocument()
+
+    await wrapper.events.click(getByRole(menu, 'option', { name: 'Item B' }).firstChild as Element)
+
+    const accept = await findByRole(menu, 'button', { name: 'accept selection' })
+
+    expect(
+      accept.compareDocumentPosition(getByRole(menu, 'button', { name: 'select all options' })),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+
+    await wrapper.events.click(accept)
+
+    expect(wrapper.queryByRole('menu')).not.toBeInTheDocument()
+    expect(getNode('treeselect')?.value).toEqual([8])
+  })
+
   it('supports multiple selection', async () => {
     const wrapper = renderComponent(FormKit, {
       ...wrapperParameters,
@@ -850,13 +912,13 @@ describe('Form - Field - TreeSelect - Features', () => {
       expect(selectOption).toHaveTextContent(testOptions[index].label!)
     })
 
-    vi.spyOn(console, 'warn')
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
     await wrapper.rerender({
       sorting: 'foobar',
     })
 
-    expect(console.warn).toHaveBeenCalledWith('Unsupported sorting option "foobar"')
+    expect(warn).toHaveBeenCalledWith('Unsupported sorting option "foobar"')
   })
 
   it('supports label translation', async () => {

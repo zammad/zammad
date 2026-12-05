@@ -47,7 +47,7 @@ const formSchema: FormSchemaNode[] = [
     type: 'password',
     label: __('Password'),
     name: 'password',
-    outerClass: 'col-span-1',
+    outerClass: 'col-span-full @md:col-span-1',
     required: true,
     props: {
       maxLength: 1001,
@@ -57,7 +57,7 @@ const formSchema: FormSchemaNode[] = [
     type: 'password',
     label: __('Confirm password'),
     name: 'password_confirm',
-    outerClass: 'col-span-1',
+    outerClass: 'col-span-full @md:col-span-1',
     validation: 'confirm',
     props: {
       maxLength: 1001,
@@ -137,7 +137,7 @@ const goToLogin = () => {
       v-if="canResetPassword"
       id="password-reset-verify"
       ref="form"
-      form-class="mb-2.5 grid grid-cols-2 gap-y-2.5 gap-x-3"
+      form-class="@container mb-2.5 grid grid-cols-2 gap-y-2.5 gap-x-3"
       :schema="formSchema"
       @submit="updatePassword($event as FormSubmitData<FormValues>)"
     />

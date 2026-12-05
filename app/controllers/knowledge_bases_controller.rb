@@ -20,7 +20,7 @@ class KnowledgeBasesController < KnowledgeBase::BaseController
            when 'KnowledgeBaseCategory'
              help_category_path params[:locale], params[:id], preview_token: token
            when 'KnowledgeBaseAnswer'
-             category_id = KnowledgeBase::Answer.find(params[:id]).category_id
+             category_id = KnowledgeBase::Answer.find(params.expect(:id)).category_id
              help_answer_path params[:locale], category_id, params[:id], preview_token: token
            end
 

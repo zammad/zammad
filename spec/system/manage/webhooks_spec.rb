@@ -5,7 +5,8 @@ require 'system/examples/pagination_examples'
 
 RSpec.describe 'Manage > Webhook', type: :system do
   context 'when ajax pagination' do
-    include_examples 'pagination', model: :webhook, klass: Webhook, path: 'manage/webhook'
+    # An IP address needs no DNS lookup - with a hostname, each of the 500 records resolves it on validation.
+    include_examples 'pagination', model: :webhook, klass: Webhook, path: 'manage/webhook', create_params: { endpoint: 'http://203.0.113.10/endpoint' }
   end
 
   context 'when showing the example payload' do
@@ -35,7 +36,7 @@ RSpec.describe 'Manage > Webhook', type: :system do
     end
 
     it 'provides pre-defined webhooks' do
-      in_modal do
+      in_modal disappears: true do
         find('[name="pre_defined_webhook_id"]').select 'Mattermost Notifications'
 
         click_on 'Next'
@@ -76,7 +77,7 @@ RSpec.describe 'Manage > Webhook', type: :system do
       let(:custom_payload) { JSON.pretty_generate(Webhook::PreDefined::RocketChat.new.custom_payload) }
 
       it 'overrides pre-defined payload' do
-        in_modal do
+        in_modal disappears: true do
           find('[name="pre_defined_webhook_id"]').select 'Rocket Chat Notifications'
 
           click_on 'Next'
@@ -112,7 +113,7 @@ RSpec.describe 'Manage > Webhook', type: :system do
     end
 
     it 'supports pre-defined webhooks' do
-      in_modal do
+      in_modal disappears: true do
         expect(page).to have_select('Pre-defined Webhook', text: 'Mattermost Notifications', disabled: :all)
         expect(page).to have_field('Messaging Username', with: webhook.preferences['pre_defined_webhook']['messaging_username'])
         expect(page).to have_field('Messaging Channel', with: webhook.preferences['pre_defined_webhook']['messaging_channel'])
@@ -142,7 +143,7 @@ RSpec.describe 'Manage > Webhook', type: :system do
       let!(:webhook) { create(:rocketchat_webhook, customized_payload: true, custom_payload: '{}') }
 
       it 'resets custom payload' do
-        in_modal do
+        in_modal disappears: true do
           expect(page).to have_field('Custom Payload', checked: true, visible: :all)
           expect(page).to have_field('custom_payload', with: webhook.custom_payload, disabled: :all, visible: :all)
 
@@ -174,7 +175,7 @@ RSpec.describe 'Manage > Webhook', type: :system do
     end
 
     it 'supports pre-defined webhooks (#5524)' do
-      in_modal do
+      in_modal disappears: true do
         expect(page).to have_field('Name', with: 'Clone: Mattermost Notifications')
         expect(page).to have_select('Pre-defined Webhook', text: 'Mattermost Notifications', disabled: :all)
         expect(page).to have_field('Messaging Username', with: webhook.preferences['pre_defined_webhook']['messaging_username'])

@@ -42,8 +42,8 @@ RSpec.describe Gql::Types::TicketType do
       context 'with pending time in past' do
         let(:pending_time) { 1.day.ago }
 
-        it "returns 'open'" do
-          expect(instance.state_color_code).to eq('open')
+        it "returns 'pending_reached'" do
+          expect(instance.state_color_code).to eq('pending_reached')
         end
       end
 
@@ -111,11 +111,11 @@ RSpec.describe Gql::Types::TicketType do
   end
 
   describe 'field :external_references :idoit' do
-    context 'when ticket has a shared draft' do
+    context 'when ticket has idoit objects' do
       let(:ticket) { create(:ticket, preferences: { idoit: { object_ids: ['42'] } }) }
 
       context 'when idoit integration is inactive' do
-        it 'returns the ids' do
+        it 'returns nothing' do
           expect(instance.external_references).to be_nil
         end
       end

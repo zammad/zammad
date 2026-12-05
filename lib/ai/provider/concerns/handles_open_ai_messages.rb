@@ -29,6 +29,8 @@ class AI::Provider
     def content_for(prompt_user:, prompt_image:)
       return prompt_user if !prompt_image.is_a?(::Store)
 
+      image = AI::PromptImage.from_store(prompt_image)
+
       # https://platform.openai.com/docs/guides/vision-fine-tuning#data-format
       [
         {
@@ -38,7 +40,7 @@ class AI::Provider
         {
           type:      'image_url',
           image_url: {
-            url: "data:#{prompt_image.preferences['Content-Type'].to_s.split(';').first.strip};base64,#{Base64.strict_encode64(prompt_image.content_ocr)}",
+            url: "data:#{image.media_type};base64,#{image.base64}",
           },
         },
       ]

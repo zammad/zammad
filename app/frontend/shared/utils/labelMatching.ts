@@ -1,6 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import { escapeRegExp } from 'lodash-es'
+import { escapeRegExp, get } from 'lodash-es'
 
 export interface LabelMatchFragments {
   before: string
@@ -59,5 +59,32 @@ export const splitLabelByMatch = (text: string, keyword?: string): LabelMatchFra
     before: text.slice(0, matchStart),
     matched: text.slice(matchStart, matchEnd),
     after: text.slice(matchEnd),
+  }
+}
+
+interface KeywordMatchable {
+  label?: string
+  value: unknown
+}
+
+/**
+ * Builds a test whether an option contains a keyword in its label or in one of the given attributes,
+ * ignoring case and combining marks. An empty keyword matches every option. An attribute can be a
+ * path into a nested record, such as `user.email`.
+ */
+export const createKeywordMatcher = (keyword: string, attributes: string[] = []) => {
+  const regex = new RegExp(escapeRegExp(deaccent(keyword.trim())), 'i')
+
+  return <T extends KeywordMatchable>(option: T) => {
+    const texts = [
+      option.label || String(option.value),
+      ...attributes.map((attribute) => get(option, attribute) as unknown),
+    ]
+
+    return texts.some(
+      (text) =>
+        (typeof text === 'string' || typeof text === 'number') &&
+        regex.test(deaccent(String(text))),
+    )
   }
 }

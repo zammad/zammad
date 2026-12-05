@@ -142,9 +142,9 @@ export const useTicketBulkUpdateStore = defineStore('ticketBulkUpdate', () => {
   // Subscribe to live updates pushed by the backend as the bulk operation progresses.
   // Only active for agents, as bulk update is an agent-only feature.
   const statusSubscription = new SubscriptionHandler(
-    useUserCurrentTicketBulkUpdateStatusUpdatesSubscription(() => ({
-      enabled: hasAgentPermission.value,
-    })),
+    useUserCurrentTicketBulkUpdateStatusUpdatesSubscription({
+      enabled: hasAgentPermission,
+    }),
   )
 
   statusSubscription.onResult((result) => {
@@ -186,7 +186,6 @@ export const useTicketBulkUpdateStore = defineStore('ticketBulkUpdate', () => {
 
   return {
     setTicketBulkUpdateStatus: setStatus,
-    status,
     isRunning,
     confirmationPending,
     requestBulkConfirmation,

@@ -65,7 +65,7 @@ class AI::Provider::ZammadAI < AI::Provider
     end
 
     if prompt_image.is_a?(::Store)
-      request_body[:images] = [Base64.strict_encode64(prompt_image.content_ocr)]
+      request_body[:images] = [AI::PromptImage.from_store(prompt_image).base64]
     end
 
     response = UserAgent.post(

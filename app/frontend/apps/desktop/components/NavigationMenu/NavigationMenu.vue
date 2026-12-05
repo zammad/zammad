@@ -7,8 +7,8 @@ import { computed, ref } from 'vue'
 import { i18n } from '#shared/i18n.ts'
 import { useSessionStore } from '#shared/stores/session.ts'
 
+import CommonFilter from '#desktop/components/CommonFilter/CommonFilter.vue'
 import CommonSectionCollapse from '#desktop/components/CommonSectionCollapse/CommonSectionCollapse.vue'
-import NavigationMenuFilter from '#desktop/components/NavigationMenu/NavigationMenuFilter.vue'
 import NavigationMenuList from '#desktop/components/NavigationMenu/NavigationMenuList.vue'
 
 import type { NavigationMenuCategory, NavigationMenuEntry } from './types'
@@ -71,6 +71,8 @@ const isMatchingFilter = (entry: NavigationMenuEntry) => {
   return isMatchingFilterLabel(entry) || isMatchingFilterKeywords(entry)
 }
 
+const permittedEntryCount = computed(() => Object.values(permittedEntries.value).flat().length)
+
 const allFilteredEntries = computed<NavigationMenuEntry[]>(() => {
   return Object.values(permittedEntries.value)
     .flat()
@@ -79,7 +81,12 @@ const allFilteredEntries = computed<NavigationMenuEntry[]>(() => {
 </script>
 
 <template>
-  <NavigationMenuFilter v-model.trim="searchText" />
+  <CommonFilter
+    v-model.trim="searchText"
+    :label="__('Navigation filter')"
+    :item-count="permittedEntryCount"
+    class="mb-2 h-10"
+  />
   <NavigationMenuList
     v-if="searchText && allFilteredEntries.length > 0"
     :items="allFilteredEntries"

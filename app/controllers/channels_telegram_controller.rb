@@ -68,6 +68,9 @@ class ChannelsTelegramController < ApplicationController
       raise Exceptions::UnprocessableContent, 'invalid callback token'
     end
 
+    # Acknowledge the update, otherwise Telegram keeps retrying it.
+    return render json: {}, status: :ok if !channel.active
+
     telegram = TelegramHelper.new(channel.options[:api_token])
     begin
       telegram.to_group(params, channel.group_id, channel)

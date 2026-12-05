@@ -11,11 +11,11 @@ read and how to turn a violation into a useful comment. When a convention change
 
 ## Consumers
 
-| Consumer                        | Lives in    | Uses these rules for                        |
-| ------------------------------- | ----------- | ------------------------------------------- |
-| `.dev/agents/code-reviewer.md`  | core repo   | Reviewing changes in a fresh context        |
-| `code-review` skill             | skills repo | Local review, delegates to the agent above  |
-| `review-mr` skill               | skills repo | Reviewing a GitLab MR interactively         |
+| Consumer                       | Lives in    | Uses these rules for                       |
+| ------------------------------ | ----------- | ------------------------------------------ |
+| `.dev/agents/code-reviewer.md` | core repo   | Reviewing changes in a fresh context       |
+| `zammad-code-review` skill     | skills repo | Local review, delegates to the agent above |
+| `zammad-review-mr` skill       | skills repo | Reviewing a GitLab MR interactively        |
 
 When a rule changes, it changes **here** and every consumer picks it up. Do not copy rule text into
 a consumer.
@@ -33,19 +33,23 @@ authority, and they change.
 | GraphQL types, mutations, queries, subscriptions      | `graphql_patterns.md`             |
 | Knowledge base code in the new stack                  | `knowledge_base_patterns.md`      |
 | Vue components, composables, routing, the form system | `frontend_patterns.md`            |
+| GraphQL operation calls in the Vue frontend           | `frontend_patterns.md`            |
 | Addon extensions to the Vue frontend                  | `frontend_addon_layer.md`         |
 | New models used by the legacy CoffeeScript stack      | `legacy_model_patterns.md`        |
 | Specs, test setup, test helpers                       | `testing.md`                      |
 | Specs for a service or its GraphQL caller             | `testing_services_and_graphql.md` |
 | Service objects (`app/services/service/`)             | `service_patterns.md`             |
+| Any Ruby class or module in `app/` or `lib/`          | `ruby_patterns.md`                |
 | Migrations or seeds                                   | `database_migrations.md`          |
+| Core Workflow engine, custom modules, form code using its result | `core_workflow.md`     |
 
 A convention violation is a finding. "The surrounding code doesn't follow it either" is not a
 defence — if the doc says it, the change should do it.
 
 `.dev/ai-agent-instructions.md` carries the repo-wide rules that apply regardless of area:
 
-- Every new file except Markdown files (`*.md`) needs the Zammad copyright header.
+- Follow the copyright-header rule and exceptions in `.dev/ai-agent-instructions.md`; check lint
+  configuration and comparable files before reporting a missing header.
 - `i18n/*.po` is never edited directly — translations come from translations.zammad.org.
 - New features target Vue 3 + GraphQL. A new feature built on REST + CoffeeScript is worth
   questioning unless it is extending existing legacy behaviour.
@@ -159,7 +163,8 @@ knows.
 Report it separately from the findings: **at most three items**, each naming a place and the
 question a human should answer there. Draw only on what the review actually produced:
 
-- An `Unverifiable` acceptance criterion.
+- An `Unverifiable` acceptance criterion, or an `Unverifiable` row of a security fix's verification
+  table.
 - A specific uncertainty with a named file — not "this might break something elsewhere".
 - Something the change cannot show on its own: migration timing on a large installation, a rendered
   result, `i18n/*.po` content, binary assets.
@@ -199,6 +204,81 @@ OWASP-style issues **introduced by the change**:
 - Weak or missing input validation at trust boundaries
 - Unsafe use of `eval`, `system`, raw SQL, `send`/`public_send`, `constantize`/`safe_constantize`
   on user-influenced input
+
+#### Security fix pass
+
+Only when the change fixes a reported vulnerability. How the reviewer knows is the caller's business
+— a linked security tracking issue, a branch name, a label. A security fix is held to a stricter bar
+than other changes, because an advisory will later call it the fix: a path it missed ships as
+patched while it is not, and a weakness it adds reaches everyone who upgraded because of it.
+
+Run all five parts, in this order, in addition to the rest of the review.
+
+1. **Fix completeness — a closed checklist.** Like the acceptance-criteria pass, and exempt from the
+   flagging threshold in the same way. The list is what the tracking issue says about the weakness:
+   every reproduction it gives and every affected path it lists, including paths added later in its
+   comments. Write each one as the expectation the fix has to meet — "a customer can no longer read
+   another organization's tickets via `GET /api/v1/tickets/search`" — and give it one verdict, in
+   the vocabulary of the acceptance-criteria pass:
+   - **Met** — the path is closed. Cite the `file:line` that closes it.
+   - **Not met** — the path is still open, or closed for only part of its input. A `[security] P0`
+     finding.
+   - **Unverifiable** — the code alone cannot settle it. State why.
+
+   Report it as a table every time, labelled as fix verification so nobody reads it as acceptance
+   criteria. Without the tracking issue there is no list: say that the pass could not be run, and do
+   not call the change a fix.
+
+2. **Variants.** Search for the same weakness on a path the tracking issue does not list — the same
+   data or action reached through another entry point (REST and GraphQL, the legacy and the new
+   frontend, websocket and session events, background jobs, the search index, exports and reports,
+   attachment and asset delivery, imports, triggers and macros, API tokens), and the same shape of
+   code elsewhere, found by grepping for the pattern the fix corrects. Rule 4 of Step 2 does not
+   apply here: a sibling path the fix leaves open is a finding against the fix, because the fix is
+   what the advisory will describe as complete. Rules 6 and 7 still do — name the code and show that
+   the weakness reaches it. A variant is a `[security] P0` finding and a row of its own in the
+   table.
+
+3. **Bypasses of the fix itself.** Read the new check the way an attacker would:
+   - a denylist where an allowlist is possible, or input filtering where the output has to be
+     encoded
+   - case, encoding, Unicode normalisation, whitespace and path variants of a blocked value
+   - an array or a hash where a scalar is expected, `nil`, an empty value, the ID of another record
+   - a check in the frontend or in a form that the API does not repeat
+   - a check before a lookup that a later lookup, a redirect, a retry or a race undoes
+   - a fallback, default or error path that skips the check
+
+   A bypass is a `[security] P0` finding.
+
+4. **No new weakness, no lost access.** Go through every input, query, rendered output and
+   permission check the change adds, one by one, against the list above — not as a general
+   impression of the diff. Then check the opposite direction: a fix that also denies a role or a
+   path that is entitled to it is broken functionality, a P0 under `[backend]` or `[issue]`.
+
+5. **A regression test that runs the attack.** Each closed path needs a test that performs the
+   attack and asserts that it is refused or neutralised — the unauthorised role denied, the payload
+   rendered inert. A test that only shows the entitled role still succeeds proves nothing about the
+   fix. Paths behind one entry point may share a test. A missing or happy-path-only test is a
+   `[test] P0` in a security fix. The strongest evidence that a test runs the attack is that it
+   fails with the fix reverted; whether that is run is the caller's business.
+
+**Disclosure.** A merged change is public before the release that ships it and before its advisory.
+Check what the change makes public — commit messages, code comments, test descriptions — and flag
+as `[security] P1`:
+
+- a reference to a private tracking issue or repository, or to an advisory or CVE ID that is not
+  published yet
+- a description of how to exploit the weakness, step by step or with a working payload in prose
+- a code comment that marks the change as a security fix or names the weakness it closes — the
+  code-comment rules in `.dev/ai-agent-instructions.md` forbid it, because the comment points at
+  the vulnerable code in installations that are not updated yet
+
+A commit message may name the weakness in one plain sentence — "Missing authorization of the link
+source when removing a link." — and a test may contain the attack input it needs. Neither is a
+finding.
+
+A security fix with no findings is **not** clean while a row of the fix verification table is
+`Unverifiable`. Never call the weakness fixed; say which paths were verified closed.
 
 ### Issue alignment — `[issue]`
 

@@ -4,6 +4,7 @@
 import { computed } from 'vue'
 
 import { EnumTicketStateColorCode } from '#shared/graphql/types.ts'
+import { i18n } from '#shared/i18n.ts'
 
 export interface Props {
   colorCode: EnumTicketStateColorCode
@@ -15,6 +16,17 @@ const props = withDefaults(defineProps<Props>(), {
   pill: false,
 })
 
+const iconName = computed(() => {
+  switch (props.colorCode) {
+    case EnumTicketStateColorCode.Pending:
+      return 'clock-history'
+    case EnumTicketStateColorCode.PendingReached:
+      return 'clock-fill'
+    default:
+      return 'ticket-state-circle'
+  }
+})
+
 const textClass = computed(() => {
   switch (props.colorCode) {
     case EnumTicketStateColorCode.Closed:
@@ -24,6 +36,7 @@ const textClass = computed(() => {
     case EnumTicketStateColorCode.Escalating:
       return 'text-red-bright'
     case EnumTicketStateColorCode.Open:
+    case EnumTicketStateColorCode.PendingReached:
     default:
       return 'text-yellow'
   }
@@ -40,9 +53,18 @@ const backgroundClass = computed(() => {
     case EnumTicketStateColorCode.Escalating:
       return 'bg-red-dark'
     case EnumTicketStateColorCode.Open:
+    case EnumTicketStateColorCode.PendingReached:
     default:
       return 'bg-yellow-highlight'
   }
+})
+
+const stateLabel = computed(() => {
+  const label = i18n.t(props.label)
+
+  if (props.colorCode !== EnumTicketStateColorCode.PendingReached) return label
+
+  return i18n.t('%s - reached', label)
 })
 </script>
 
@@ -60,8 +82,8 @@ const backgroundClass = computed(() => {
   >
     <CommonIcon
       :size="pill ? 'tiny' : 'base'"
-      :label="$t('(state: %s)', $t(label))"
-      name="ticket-state-circle"
+      :label="$t('(state: %s)', stateLabel)"
+      :name="iconName"
     />
     <div
       v-if="pill"

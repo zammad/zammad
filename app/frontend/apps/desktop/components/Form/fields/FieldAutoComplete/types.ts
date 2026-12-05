@@ -11,6 +11,7 @@ import type { Dictionary } from 'ts-essentials'
 
 export interface AutoCompleteProps extends DefaultAutoCompleteProps {
   actions?: DropdownOptionsAction[]
+  autoOpenDropdown?: boolean
   stripFilter?: (filter: string) => string
 }
 

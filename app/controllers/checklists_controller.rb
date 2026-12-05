@@ -8,10 +8,10 @@ class ChecklistsController < ApplicationController
   end
 
   def create
-    ticket = Ticket.find params[:ticket_id]
+    ticket = Ticket.find params.expect(:ticket_id)
 
     checklist = if params[:template_id].present?
-                  template = ChecklistTemplate.find(params[:template_id])
+                  template = ChecklistTemplate.find(params.expect(:template_id))
                   Checklist.create_from_template!(ticket, template)
                 elsif params[:create_first_item]
                   Checklist.create_fresh!(ticket)

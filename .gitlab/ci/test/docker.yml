@@ -6,7 +6,6 @@
   needs:
     - !reference [.needs, lint]
   timeout: 30 minutes
-  interruptible: false
   rules:
     - !reference [.rule_fragments, main_repository_only]
     - !reference [.rule_fragments, variable_filters]
@@ -35,15 +34,19 @@
         zammad-nginx:
           ports: !reset []
       COMPOSE_OVERRIDE_FILE
+  # Also runs for a canceled job, so a new commit can stop these jobs without leaving
+  #   their stack or image behind on the runner host.
   after_script:
     - cd zammad-docker-compose
-    - docker compose down --timeout 0 --volumes
+    - docker compose -p "zammad-docker-ci-${ZAMMAD_IMAGE_TAG}" down --timeout 0 --volumes
     - docker image rm ${ZAMMAD_IMAGE}
 
 docker base tests:
   extends: .template_docker
   script:
     - docker build --build-arg COMMIT_SHA=${CI_COMMIT_SHORT_SHA} --pull -t $ZAMMAD_IMAGE .
+    - docker run --rm --entrypoint cat $ZAMMAD_IMAGE /opt/zammad/sbom.cdx.json > sbom.cdx.json
+    - .gitlab/sbom/verify.sh sbom.cdx.json pkg:deb/debian/nginx pkg:generic/ruby pkg:gem/rails pkg:npm/vue '!pkg:gem/rspec-rails' '!pkg:npm/vitest'
     - cd zammad-docker-compose
     - .github/tests/setup/default.sh
     - DISABLE_EXTERNAL_TESTS=1 .github/tests/default.sh

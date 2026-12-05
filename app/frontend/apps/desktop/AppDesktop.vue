@@ -12,7 +12,8 @@ import useAppMaintenanceCheck from '#shared/composables/useAppMaintenanceCheck.t
 import useMetaTitle from '#shared/composables/useMetaTitle.ts'
 import { useOnEmitter } from '#shared/composables/useOnEmitter.ts'
 import usePushMessages from '#shared/composables/usePushMessages.ts'
-import { initializeDefaultObjectAttributes } from '#shared/entities/object-attributes/composables/useObjectAttributes.ts'
+import { useUnknownAddressDetection } from '#shared/composables/useUnknownAddressDetection.ts'
+import { initializeDefaultEntityAttributes } from '#shared/entities/core/attributes/composables/useEntityAttributes.ts'
 import { useApplicationStore } from '#shared/stores/application.ts'
 import { useAuthenticationStore } from '#shared/stores/authentication.ts'
 import { useLocaleStore } from '#shared/stores/locale.ts'
@@ -25,8 +26,12 @@ import {
 } from '#desktop/components/BetaUi/composables/useBetaUiFeedbackConsent.ts'
 import { initializeConfirmationDialog } from '#desktop/components/CommonConfirmationDialog/initializeConfirmationDialog.ts'
 import CommonImageViewer from '#desktop/components/CommonImageViewer/CommonImageViewer.vue'
+import { initializeKeyboardShortcutsDialog } from '#desktop/components/KeyboardShortcutsDialog/useKeyboardShortcutsDialog.ts'
+import { useFileDragOverWindowListeners } from '#desktop/composables/dragAndDrop/useFileDragOverWindow.ts'
 import { useBrowserNotificationPermissionRequest } from '#desktop/composables/useBrowserNotification.ts'
 import { useConnection } from '#desktop/composables/useConnection.ts'
+import { useFormSubmitShortcut } from '#desktop/composables/useFormSubmitShortcut.ts'
+import { useChatSessionStores } from '#desktop/entities/chat/composables/useChatSessionStores.ts'
 import { useCtiCallNotification } from '#desktop/entities/cti/composables/useCtiCallNotification.ts'
 import { useCtiCallPickup } from '#desktop/entities/cti/composables/useCtiCallPickup.ts'
 import { useTicketOverviewsStore } from '#desktop/entities/ticket/stores/ticketOverviews.ts'
@@ -56,7 +61,10 @@ onBeforeMount(() => {
 })
 
 useAppMaintenanceCheck()
+useUnknownAddressDetection()
 usePushMessages()
+useFormSubmitShortcut()
+useFileDragOverWindowListeners()
 
 // Add a check for authenticated changes (e.g. login/logout in a other
 // browser tab or maintenance mode switch).
@@ -103,6 +111,7 @@ useOnEmitter('session-invalid', async () => {
 })
 
 initializeConfirmationDialog()
+initializeKeyboardShortcutsDialog()
 
 // Initialize the user taskbar tabs store after a valid session is present on
 // the app level, so that the query keeps alive.
@@ -113,7 +122,7 @@ watch(
 
     useUserCurrentTaskbarTabsStore()
     useTicketOverviewsStore()
-    initializeDefaultObjectAttributes()
+    initializeDefaultEntityAttributes()
     useAppUsageStore()
     useTicketBulkUpdateStore()
     useMobileDetection()
@@ -137,6 +146,9 @@ useCtiCallPickup()
 
 // Also at the app level: the agent is on any screen, or none, when a call rings.
 useCtiCallNotification()
+
+// Likewise for a waiting customer, an unanswered chat and a customer's message.
+useChatSessionStores()
 
 useBrowserNotificationPermissionRequest()
 </script>

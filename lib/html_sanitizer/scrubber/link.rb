@@ -173,21 +173,6 @@ class HtmlSanitizer
         sanitize_attachment_disposition(cleaned_string)
       end
 
-      def sanitize_attachment_disposition(url)
-        @fqdn ||= Setting.get('fqdn')
-        uri = URI(url)
-
-        if uri.host == @fqdn && uri.query.present?
-          params = CGI.parse(uri.query || '')
-                      .tap { |p| p.merge!('disposition' => 'attachment') if p.include?('disposition') }
-          uri.query = URI.encode_www_form(params)
-        end
-
-        uri.to_s
-      rescue
-        url
-      end
-
       def url_same?(url_new, url_old)
         url_new = url_same_build(url_new)
         url_old = url_same_build(url_old)

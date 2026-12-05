@@ -181,6 +181,7 @@ RSpec.describe Gql::Mutations::KnowledgeBase::Answer::Update, type: :graphql do
   end
 
   it_behaves_like 'graphql responds with error if unauthenticated'
+
   # Saving replays the form's upload cache and deletes what is not in it, so a cache seeded before
   #   somebody else added a file would delete their file. The mutation reports that as a recognisable
   #   exception rather than going ahead, and the caller may resubmit with it skipped.

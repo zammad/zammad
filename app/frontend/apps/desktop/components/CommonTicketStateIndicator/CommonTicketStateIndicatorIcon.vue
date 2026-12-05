@@ -21,7 +21,9 @@ const iconName = computed(() => {
     case EnumTicketStateColorCode.Closed:
       return 'check-circle-outline'
     case EnumTicketStateColorCode.Pending:
-      return 'check-circle-outline-dashed'
+      return 'clock-pending'
+    case EnumTicketStateColorCode.PendingReached:
+      return 'clock-fill'
     case EnumTicketStateColorCode.Escalating:
       return 'warning-triangle'
     case EnumTicketStateColorCode.Open:
@@ -39,10 +41,15 @@ const iconColor = computed(() => {
     case EnumTicketStateColorCode.Escalating:
       return 'text-red-300'
     case EnumTicketStateColorCode.Open:
+    case EnumTicketStateColorCode.PendingReached:
     default:
-      return 'text-yellow-700 dark:text-yellow-300'
+      return 'text-yellow-500'
   }
 })
+
+const statusText = computed(() =>
+  props.colorCode === EnumTicketStateColorCode.PendingReached ? __('reached') : props.colorCode,
+)
 
 const isEscalating = computed(
   () => props.colorCode === EnumTicketStateColorCode.Escalating,
@@ -55,7 +62,7 @@ const isEscalating = computed(
   <CommonIcon
     role="status"
     :aria-live="isEscalating ? 'assertive' : 'polite'"
-    :aria-roledescription="$t('(ticket status: %s)', $t(colorCode))"
+    :aria-roledescription="$t('(ticket status: %s)', $t(statusText))"
     :class="iconColor"
     :name="iconName"
     :size="iconSize"

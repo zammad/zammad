@@ -9,6 +9,9 @@ module Service
       PRODUCT_LOGO_FIT_WIDTH  = 200
       PRODUCT_LOGO_FIT_HEIGHT = 100
 
+      # Image types which browsers render, kept as they are without decoding them.
+      PRODUCT_LOGO_KEPT_TYPES = %w[image/avif image/bmp image/gif image/svg+xml image/vnd.microsoft.icon image/webp].freeze
+
       def self.sendable_asset
         if (asset = custom_logo)
           return SendableAsset.new(
@@ -33,7 +36,7 @@ module Service
         Time.current.to_i
       end
 
-      def self.store(logo, logo_resize = nil) # rubocop:disable Metrics/CyclomaticComplexity,Metrics/PerceivedComplexity
+      def self.store(logo, logo_resize = nil)
         return if !logo && !logo_resize
 
         if logo&.match?(%r{<svg}i)
@@ -41,17 +44,9 @@ module Service
         end
 
         begin
-          original_image = Rszr::Image.load_data logo if logo
-
-          resized_image = if logo_resize
-                            Rszr::Image.load_data logo_resize
-                          else
-                            original_image.resize(PRODUCT_LOGO_FIT_WIDTH, PRODUCT_LOGO_FIT_HEIGHT)
-                          end
-
-          raw_preprocessed     = { content: logo, mime_type: "image/#{original_image.format}" } if logo
-          resized_preprocessed = { content: logo_resize || resized_image.save_data, mime_type: "image/#{resized_image.format}" } if resized_image
-        rescue Rszr::LoadError, Rszr::TransformationError
+          raw_preprocessed     = preprocess_image(logo) if logo
+          resized_preprocessed = logo_resize ? preprocess_image(logo_resize) : resize_image(raw_preprocessed)
+        rescue Rszr::LoadError, Rszr::TransformationError, Service::ImageProcessing::ValidateDecodable::Error
           return
         end
 
@@ -62,6 +57,29 @@ module Service
 
         Time.current.to_i if resized || raw
       end
+
+      # Only PNG and JPEG images are decoded, the other accepted image types are kept as they are.
+      def self.preprocess_image(content)
+        mime_type = ImageHelper.mime_type(content)
+
+        if Store.resizable_mime?(mime_type)
+          Service::ImageProcessing::ValidateDecodable.execute(content:, signatures: Store::RESIZABLE_SIGNATURES, pixels_max: Store::RESIZE_PIXELS_MAX)
+        elsif PRODUCT_LOGO_KEPT_TYPES.exclude?(mime_type)
+          raise Service::ImageProcessing::ValidateDecodable::UnsupportedFormatError
+        end
+
+        { content:, mime_type: }
+      end
+      private_class_method :preprocess_image
+
+      def self.resize_image(file)
+        return if !Store.resizable_mime?(file[:mime_type])
+
+        image = Rszr::Image.load_data(file[:content]).resize(PRODUCT_LOGO_FIT_WIDTH, PRODUCT_LOGO_FIT_HEIGHT)
+
+        { content: image.save_data, mime_type: "image/#{image.format}" }
+      end
+      private_class_method :resize_image
 
       def self.custom_logo
         [PRODUCT_LOGO_RESIZED, PRODUCT_LOGO_RAW]

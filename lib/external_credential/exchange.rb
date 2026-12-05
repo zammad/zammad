@@ -8,6 +8,7 @@ class ExternalCredential::Exchange
   end
 
   def self.request_account_to_link(credentials = {}, app_required = true)
+    credentials = credentials.dup
     external_credential = ExternalCredential.find_by(name: 'exchange')
     raise Exceptions::UnprocessableContent, __('No Exchange app configured!') if !external_credential && app_required
 

@@ -197,7 +197,7 @@ class GettingStartedChannelEmail extends App.ControllerWizardFullScreen
           @showAlert('js-intro', __('Account already exists!') )
         else
           @showSlide('js-inbound')
-          @showAlert('js-inbound', __('The server settings could not be automatically detected. Please configure them manually.') )
+          @showAlert('js-inbound', data.message_human || data.message || __('The server settings could not be automatically detected. Please configure them manually.') )
           @$('.js-inbound [name="options::user"]').val( @account['meta']['email'] )
           @$('.js-inbound [name="options::password"]').val( @account['meta']['password'] )
 

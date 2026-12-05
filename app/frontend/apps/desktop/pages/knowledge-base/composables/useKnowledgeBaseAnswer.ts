@@ -1,6 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import { computed, shallowRef, watchEffect, type Ref } from 'vue'
+import { useFragment } from '@vue/apollo-composable'
+import { computed, shallowRef, type Ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { useReactivate } from '#shared/composables/useReactivate.ts'
@@ -11,7 +12,6 @@ import type {
   KnowledgeBaseCategoryBreadcrumbFragment,
 } from '#shared/graphql/types.ts'
 import { redirectToError, ErrorRouteType } from '#shared/router/error.ts'
-import { getApolloClient } from '#shared/server/apollo/client.ts'
 import QueryHandler from '#shared/server/apollo/handler/QueryHandler.ts'
 import { ErrorStatusCodes, GraphQLErrorTypes } from '#shared/types/error.ts'
 
@@ -59,15 +59,15 @@ export const useKnowledgeBaseAnswer = (
   const onScreen = shallowRef(true)
 
   const knowledgeBaseAnswerQuery = new QueryHandler(
-    useKnowledgeBaseAnswerQuery(
-      () => ({
+    useKnowledgeBaseAnswerQuery({
+      variables: () => ({
         answerId: answerId?.value as string,
         locale: locale?.value,
         withBodyForEditing,
         withNavigation,
       }),
-      () => ({ enabled: Boolean(answerId?.value) }),
-    ),
+      enabled: () => Boolean(answerId?.value),
+    }),
     {
       // Opening an answer the user may not read (stale link, revoked access, an
       //   unpublished answer, a permission change) is answered with a 403 — route
@@ -114,12 +114,10 @@ export const useKnowledgeBaseAnswer = (
       //   flush, while this runs in the current one. The section keeps a single reader alive
       //   across answers, so an unpinned refetch would ask for the one being navigated away from -
       //   and a 404 for *that* answer would redirect away from the one being opened.
-      knowledgeBaseAnswerQuery
-        .refetch({
-          answerId: answerId?.value as string,
-          locale: locale?.value,
-        })
-        .catch(() => {})
+      knowledgeBaseAnswerQuery.refetch({
+        answerId: answerId?.value as string,
+        locale: locale?.value,
+      })
     },
     () => {
       onScreen.value = false
@@ -134,84 +132,35 @@ export const useKnowledgeBaseAnswer = (
   //   answer that was listed is already normalized under its id, and the category it names carries
   //   the breadcrumb. Two reads rather than one, because a breadcrumb is the *category's* data -
   //   the answer only says which category it is in.
-  const cachedAnswer = shallowRef<KnowledgeBaseAnswerPreInfoFragment>()
-  const cachedCategory = shallowRef<KnowledgeBaseCategoryBreadcrumbFragment>()
+  const { current: answerState } = useFragment<
+    KnowledgeBaseAnswerPreInfoFragment,
+    { locale?: string }
+  >({
+    fragment: KnowledgeBaseAnswerPreInfoFragmentDoc,
+    from: () => (answerId?.value ? `KnowledgeBaseAnswer:${answerId.value}` : null),
+    variables: { locale },
+  })
 
-  // `readFragment` is a snapshot, so make both halves of the header reactive to cache writes. The
-  // category watcher follows the answer watcher because the answer tells it which category to read.
-  watchEffect(
-    (onCleanup) => {
-      const currentAnswerId = answerId?.value
-      const currentLocale = locale?.value
-      const { cache } = getApolloClient()
+  // `from: null` keeps the last state in vue-apollo 5, so `complete` alone is no gate.
+  const cachedAnswer = computed(() =>
+    answerId?.value && answerState.value.complete ? answerState.value.result : undefined,
+  )
 
-      cachedAnswer.value = undefined
-      cachedCategory.value = undefined
+  // The breadcrumb alone, not the browse page's `knowledgeBaseCategoryPreInfo`: that one also
+  //   carries the two counts that size the category grid, and a fragment read is all-or-nothing -
+  //   so asking for them here would miss categories written by an answer listing.
+  const { current: categoryState } = useFragment<
+    KnowledgeBaseCategoryBreadcrumbFragment,
+    { locale?: string }
+  >({
+    fragment: KnowledgeBaseCategoryBreadcrumbFragmentDoc,
+    from: () =>
+      cachedAnswer.value ? `KnowledgeBaseCategory:${cachedAnswer.value.category.id}` : null,
+    variables: () => ({ locale: locale?.value }),
+  })
 
-      if (!currentAnswerId) return
-
-      let categorySubscription: { unsubscribe: () => void } | undefined
-
-      const watchCategory = (categoryId?: string) => {
-        categorySubscription?.unsubscribe()
-        cachedCategory.value = undefined
-
-        if (!categoryId) return
-
-        // Keep the existing cached-header path synchronous. `watchFragment` reports its initial
-        // value asynchronously, but navigation must be able to render a complete cached header in
-        // the same tick that opens the answer.
-        cachedCategory.value =
-          cache.readFragment<KnowledgeBaseCategoryBreadcrumbFragment>({
-            id: `KnowledgeBaseCategory:${categoryId}`,
-            fragment: KnowledgeBaseCategoryBreadcrumbFragmentDoc,
-            variables: { locale: currentLocale },
-          }) ?? undefined
-
-        // The breadcrumb alone, not the browse page's `knowledgeBaseCategoryPreInfo`: that one
-        // also carries the two counts that size the category grid, and a fragment read is
-        // all-or-nothing - so asking for them here would miss categories written by an answer
-        // listing, which has no reason to carry those counts.
-        categorySubscription = cache
-          .watchFragment<KnowledgeBaseCategoryBreadcrumbFragment>({
-            from: `KnowledgeBaseCategory:${categoryId}`,
-            fragment: KnowledgeBaseCategoryBreadcrumbFragmentDoc,
-            variables: { locale: currentLocale },
-          })
-          .subscribe(({ data, complete }) => {
-            cachedCategory.value = complete ? data : undefined
-          })
-      }
-
-      const updateAnswer = (answer?: KnowledgeBaseAnswerPreInfoFragment) => {
-        cachedAnswer.value = answer
-        watchCategory(answer?.category.id)
-      }
-
-      updateAnswer(
-        cache.readFragment<KnowledgeBaseAnswerPreInfoFragment>({
-          id: `KnowledgeBaseAnswer:${currentAnswerId}`,
-          fragment: KnowledgeBaseAnswerPreInfoFragmentDoc,
-          variables: { locale: currentLocale },
-        }) ?? undefined,
-      )
-
-      const answerSubscription = cache
-        .watchFragment<KnowledgeBaseAnswerPreInfoFragment>({
-          from: `KnowledgeBaseAnswer:${currentAnswerId}`,
-          fragment: KnowledgeBaseAnswerPreInfoFragmentDoc,
-          variables: { locale: currentLocale },
-        })
-        .subscribe(({ data, complete }) => {
-          updateAnswer(complete ? data : undefined)
-        })
-
-      onCleanup(() => {
-        answerSubscription.unsubscribe()
-        categorySubscription?.unsubscribe()
-      })
-    },
-    { flush: 'sync' },
+  const cachedCategory = computed(() =>
+    cachedAnswer.value && categoryState.value.complete ? categoryState.value.result : undefined,
   )
 
   const cachedHeader = computed(() => {
@@ -316,8 +265,8 @@ export const useKnowledgeBaseAnswer = (
   //   which would navigate away from the answer the user is currently reading just
   //   because a neighbour is out of reach.
   const prefetchNeighbourAnswer = (answerId: Ref<string | undefined>) => {
-    useKnowledgeBaseAnswerQuery(
-      () => ({
+    useKnowledgeBaseAnswerQuery({
+      variables: () => ({
         answerId: answerId.value as string,
         locale: locale?.value,
         // Inherited, not hardcoded: the identity that makes this a cache hit includes the
@@ -325,13 +274,11 @@ export const useKnowledgeBaseAnswer = (
         withBodyForEditing,
         withNavigation,
       }),
-      () => ({
-        enabled: Boolean(answerId.value),
-        // Only a neighbour that is genuinely new costs a request; stepping back
-        //   through already visited answers stays entirely in the cache.
-        fetchPolicy: 'cache-first',
-      }),
-    )
+      enabled: () => Boolean(answerId.value),
+      // Only a neighbour that is genuinely new costs a request; stepping back
+      //   through already visited answers stays entirely in the cache.
+      fetchPolicy: 'cache-first',
+    })
   }
 
   prefetchNeighbourAnswer(neighbourAnswerId('previousAnswer'))
@@ -359,16 +306,10 @@ export const useKnowledgeBaseAnswer = (
       //   a changed `answerId`/`locale` into the underlying query on its next
       //   reactivity flush, so a ping arriving in the same tick as a locale
       //   switch would otherwise refetch with the args being navigated away from.
-      // Caught, because QueryHandler.refetch *rejects* on failure: nothing awaits this one, and a
-      //   failed refresh is already handled by the handler itself (`operationError`, which
-      //   `answerConfirmed` above reads). Without it a ping arriving offline raises an unhandled
-      //   rejection - the same reason the handler's own reconnect refetch catches (QueryHandler).
-      knowledgeBaseAnswerQuery
-        .refetch({
-          answerId: answerId?.value as string,
-          locale: locale?.value,
-        })
-        .catch(() => {})
+      knowledgeBaseAnswerQuery.refetch({
+        answerId: answerId?.value as string,
+        locale: locale?.value,
+      })
     }
   })
 
