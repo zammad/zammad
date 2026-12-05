@@ -36,11 +36,18 @@ module Ticket::Article::AddsMetadataWhatsapp
     "#{channel.options[:name]} (#{channel.options[:phone_number]})"
   end
 
+  # Customers without a phone number are shown with their username or BSUID.
   def whatsapp_to_name
     phone_number = ticket.preferences.dig('whatsapp', 'from', 'phone_number')
     display_name = ticket.preferences.dig('whatsapp', 'from', 'display_name')
 
-    "#{display_name} (+#{phone_number})"
+    identifier = if phone_number.present?
+                   "+#{phone_number}"
+                 else
+                   ticket.preferences.dig('whatsapp', 'from', 'username').presence || ticket.preferences.dig('whatsapp', 'from', 'user_id')
+                 end
+
+    "#{display_name} (#{identifier})"
   end
 
   def metadata_whatsapp_process_from_and_to
