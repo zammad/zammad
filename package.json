@@ -183,7 +183,7 @@
     "vue-drag-resize-kit": "1.4.0",
     "vue-easy-lightbox": "1.19.0",
     "vue-echarts": "^8.3.2",
-    "vue-router": "^5.6.0",
+    "vue-router": "^5.6.1",
     "workbox-core": "^7.4.1",
     "workbox-window": "^7.4.1"
   },
