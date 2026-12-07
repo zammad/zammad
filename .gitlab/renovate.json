@@ -91,6 +91,27 @@
       "postUpdateOptions": ["bundlerConservative"]
     },
     {
+      "description": "Stable branches take no devDependency updates: they only touch build and test tooling, and patch releases there have broken CI. matchUpdateTypes keeps the dependencies looked up, so the security rule below can still let their fixes through. Keep this rule before it.",
+      "matchBaseBranches": ["stable", "stable-7.2"],
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["patch", "minor", "major"],
+      "enabled": false
+    },
+    {
+      "description": "Stable branches take no Playwright updates. Its version is set in package.json, PLAYWRIGHT_VERSION in the CI config and the playwright-ruby-client gem, and the driver checks at startup that all three match. Updating only some of them breaks the Playwright jobs. matchUpdateTypes keeps them looked up, so the security rule below can still let their fixes through. Keep this rule before it.",
+      "matchBaseBranches": ["stable", "stable-7.2"],
+      "matchPackageNames": ["playwright", "playwright-ruby-client", "capybara-playwright-driver"],
+      "matchUpdateTypes": ["patch", "minor", "major"],
+      "enabled": false
+    },
+    {
+      "description": "Security fixes pass the stable rules above, whatever their update type. Renovate appends its own vulnerability rules after these, and they set allowedVersions but never enabled.",
+      "matchBaseBranches": ["stable", "stable-7.2"],
+      "matchJsonata": ["isVulnerabilityAlert = true"],
+      "enabled": true
+    },
+    {
       "matchCategories": ["ruby"],
       "addLabels": ["ruby"],
       "rangeStrategy": "in-range-only"
@@ -99,6 +120,12 @@
       "matchCategories": ["js"],
       "addLabels": ["javascript"],
       "rangeStrategy": "bump"
+    },
+    {
+      "description": "On stable branches, a bumped caret range makes pnpm resolve it to the newest minor release. update-lockfile keeps the range and asks pnpm for the patch release itself. Keep this rule after the bump rule above.",
+      "matchBaseBranches": ["stable", "stable-7.2"],
+      "matchManagers": ["npm"],
+      "rangeStrategy": "update-lockfile"
     },
     {
       "matchCategories": ["js"],
