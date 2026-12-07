@@ -1,0 +1,38 @@
+name: github-release
+
+# Tag pushes run the workflow file of the tagged commit, so it has to exist on every
+#   stable branch that still gets releases.
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing stable version tag to (re)publish the release for, e.g. 7.3.1'
+        required: true
+
+permissions:
+  contents: write
+
+# Releases decide about the "Latest" badge based on each other, so they must not run in parallel.
+#   Without `queue: max`, a third run cancels the pending one, and its tag gets no release.
+concurrency:
+  group: github-release
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  publish:
+    if: github.repository == 'zammad/zammad'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Publish release
+        run: .github/workflows/github-release/publish.sh "$TAG"
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
