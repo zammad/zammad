@@ -61,6 +61,9 @@ module ZammadSpecSupportSAML
     expect(page).to have_current_path(%r{/realms/zammad/protocol/saml\?SAMLRequest=.+})
     expect(page).to have_css('#kc-form-login')
 
+    # Firefox drops a submit while the login page is still loading.
+    page.driver.with_playwright_page(&:wait_for_load_state)
+
     within '#kc-form-login' do
       fill_in 'username', with: 'john.doe'
       fill_in 'password', with: 'test'
@@ -68,7 +71,8 @@ module ZammadSpecSupportSAML
       click_on 'Sign In'
     end
 
-    expect(page).to have_no_text('Sign In')
+    # The browser leaves Keycloak only once Zammad answered the SAML callback, a visit before that cuts it off.
+    expect(page).to have_no_current_path(%r{/realms/zammad/}, url: true)
   end
 
 end
