@@ -222,7 +222,7 @@ GEM
     crass (1.0.9)
     csv (3.3.7)
     daemons (1.4.1)
-    dalli (5.4.0)
+    dalli (5.5.0)
       logger
     dartsass-rails (0.5.1)
       railties (>= 6.0.0)
