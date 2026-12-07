@@ -85,6 +85,11 @@ returns
 
   private
 
+  # A copy, so that building the search index document never changes the record (#6647).
+  def search_index_attributes
+    attributes.deep_dup
+  end
+
   def search_index_store_value_text_tokens(data)
     case data
     when Hash
