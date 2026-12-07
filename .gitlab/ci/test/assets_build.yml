@@ -5,11 +5,25 @@ assets:build:
     - !reference [.needs, nodejs]
     - !reference [.needs, lint]
   timeout: 15 minutes
-  # Without the variable filters on purpose: the browser jobs of a filtered pipeline
-  #   ($JOB_FILTER, $BROWSER_TEST_FILTER) still need the assets built here, as the
-  #   specs themselves skip the compilation ($CI_SKIP_ASSETS_PRECOMPILE).
+  # Only the browser jobs use these assets, the specs skip the compilation
+  #   ($CI_SKIP_ASSETS_PRECOMPILE). So this job follows their rules, but without the
+  #   variable filters: a filtered pipeline ($JOB_FILTER, $BROWSER_TEST_FILTER) still
+  #   needs the assets for its browser jobs. It must stay in every pipeline that has
+  #   browser jobs, as they need it without `optional`.
   rules:
-    - !reference [.rule_fragments, then_unless_vitest_browser_test_filter_only]
+    - !reference [.rule_fragments, vitest_browser_test_filter_only]
+    - if: $JOB_FILTER || $BROWSER_TEST_FILTER
+      when: on_success
+    - !reference [.rule_fragments, backend_changes_in_mr]
+    - !reference [.rule_fragments, frontend_changes_in_mr]
+    - !reference [.rule_fragments, legacy_frontend_changes_in_mr]
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - .gitlab/ci/browser.yml
+        - .gitlab/ci/browser/**/*
+        - .gitlab/ci/test/assets_build.yml
+      when: on_success
+    - !reference [.rule_fragments, then_manual_in_mr]
   extends:
     - .template_ruby
     - .no_artifact_dependencies

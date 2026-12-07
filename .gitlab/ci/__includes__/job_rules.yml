@@ -172,12 +172,17 @@
       when: always
     - when: never
 
-  # Closing entry for the jobs every pipeline needs, except one that only loops Vitest
-  #   browser specs: those need neither the Ruby cache nor the built assets. A schedule
-  #   is exempt: its variables are set by hand, and must not strip the jobs it needs.
-  then_unless_vitest_browser_test_filter_only:
+  # Leave out a job from a pipeline that only loops Vitest browser specs: those need
+  #   neither the Ruby cache nor the built assets. A schedule is exempt: its variables
+  #   are set by hand, and must not strip the jobs it needs.
+  vitest_browser_test_filter_only:
     - if: $VITEST_BROWSER_TEST_FILTER && ($BROWSER_TEST_FILTER == null || $BROWSER_TEST_FILTER == "") && $CI_PIPELINE_SOURCE != "schedule"
       when: never
+
+  # Closing entry for the jobs every pipeline needs, except one that only loops Vitest
+  #   browser specs (see `vitest_browser_test_filter_only`).
+  then_unless_vitest_browser_test_filter_only:
+    - !reference [.rule_fragments, vitest_browser_test_filter_only]
     - when: on_success
 
 # The one and only rule set: for jobs that just have to honour the pipeline filters.
