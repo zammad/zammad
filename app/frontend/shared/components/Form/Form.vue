@@ -339,13 +339,21 @@ const afterSubmitReset = (values: FormSubmitData) => {
   }
 }
 
+// Kept as false rather than removed: a form updater answer still on its way would otherwise turn
+//   an absent flag into false, and watchers would take that for a change.
+const clearFlags = () => {
+  Object.keys(schemaData.flags).forEach((key) => {
+    schemaData.flags[key] = false
+  })
+}
+
 const afterSubmitHandling = (
   submitReturn: void | (() => void) | FormOnSubmitFunctionCallbacks,
   values: FormSubmitData,
 ) => {
   if (!formNode.value) return
 
-  schemaData.flags = {}
+  clearFlags()
 
   if (isObject(submitReturn) && ('reset' in submitReturn || 'finally' in submitReturn)) {
     if (submitReturn.reset) {
@@ -597,12 +605,7 @@ const resetForm = (data: FormResetData = {}, options: FormResetOptions = {}) => 
 
   formResetRunning.value = true
 
-  if (resetFlags) {
-    // Preserve flags as false instead of setting to empty hash
-    Object.keys(schemaData.flags).forEach((key) => {
-      schemaData.flags[key] = false
-    })
-  }
+  if (resetFlags) clearFlags()
 
   const rootNode = formNode.value
 

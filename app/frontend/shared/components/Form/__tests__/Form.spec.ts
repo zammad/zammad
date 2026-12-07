@@ -1272,6 +1272,25 @@ describe('Form.vue - Reset', () => {
     expect(form.value.formNode.context?.state.dirty).toBe(false)
   })
 
+  it('keeps the flags as false after a submit, so a later form updater answer changes none', async () => {
+    mockGraphQLApi(FormUpdaterDocument).willResolve({
+      formUpdater: { fields: {}, flags: { newArticlePresent: true } },
+    })
+
+    const onSubmit = vi.fn().mockResolvedValue(true)
+    const { view, form } = await renderTicketCreateForm({
+      formUpdaterId: EnumFormUpdaterId.FormUpdaterUpdaterTicketCreate,
+      onSubmit,
+    })
+
+    await waitUntil(() => form.value.flags.newArticlePresent)
+
+    await view.events.click(view.getByRole('button', { name: 'Submit' }))
+
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(form.value.flags).toEqual({ newArticlePresent: false })
+  })
+
   it('clear values after submit (instead of remembering existing values)', async () => {
     const onSubmit = vi.fn().mockResolvedValue(true)
     const { view } = await renderTicketCreateForm({
