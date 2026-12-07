@@ -127,4 +127,32 @@ RSpec.describe 'Manage > Channels > Email > Filters', type: :system do
       end
     end
   end
+
+  context 'when setting a text attribute with a short max length from regex captures', db_strategy: :reset do
+    it 'saves the complete placeholder' do
+      attribute = create_attribute(:object_manager_attribute_text, name: 'regexp_short', display: 'Regexp short',
+                                   data_option: { 'type' => 'text', 'maxlength' => 8, 'null' => true })
+      placeholder = '#{regexp.num}' # rubocop:disable Lint/InterpolationCheck
+
+      visit '/#channels/email'
+      click 'a[href="#c-filter"]'
+      click '.content.active a[data-type="new"]'
+
+      in_modal do
+        fill_in 'name', with: 'Short filter'
+        fill_in 'match::from::value', with: 'target'
+
+        within '.postmaster_set' do
+          find("select option[value='x-zammad-ticket-#{attribute.name}']").select_option
+        end
+
+        fill_in "perform::x-zammad-ticket-#{attribute.name}::value", with: placeholder
+        click '.js-submit'
+      end
+
+      expect(page).to have_no_css('.modal')
+      expect(PostmasterFilter.find_by(name: 'Short filter').perform)
+        .to include("x-zammad-ticket-#{attribute.name}" => include('value' => placeholder))
+    end
+  end
 end
