@@ -118,7 +118,7 @@
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
-    "@apollo/client": "^4.3.8",
+    "@apollo/client": "^4.3.9",
     "@floating-ui/dom": "^1.8.0",
     "@formkit/core": "^2.10.0",
     "@formkit/dev": "^2.10.0",
