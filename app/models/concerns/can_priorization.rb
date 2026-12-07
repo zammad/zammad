@@ -14,21 +14,23 @@ module CanPriorization
     # rearrange only in case of changed prio
     return true if !changes['prio']
 
-    rearranged_prio = 0
-    rearrangement_previous_ordered_ids.each do |entry_id|
+    # an empty prio is rejected by the database on save
+    return true if prio.nil?
 
-      # don't process currently updated entry
-      next if id == entry_id
+    # Entries in the way move one step towards the old prio, which just became free.
+    step        = prio > prio_was ? -1 : 1
+    others      = self.class.where.not(id: id)
+    other_prios = others.pluck(:prio)
 
-      rearranged_prio += 1
+    prios_in_the_way = []
+    next_prio        = prio
+    while other_prios.include?(next_prio)
+      prios_in_the_way << next_prio
+      next_prio += step
+    end
 
-      # increase rearranged prio by one to avoid a collition
-      # with the changed prio of current instance
-      if rearranged_prio == prio
-        rearranged_prio += 1
-      end
-
-      rearrange_entry(entry_id, rearranged_prio)
+    others.where(prio: prios_in_the_way).pluck(:id, :prio).each do |entry_id, entry_prio|
+      rearrange_entry(entry_id, entry_prio + step)
     end
   end
 
@@ -37,13 +39,6 @@ module CanPriorization
 
     self.prio = self.class.calculate_prio
     true
-  end
-
-  def rearrangement_previous_ordered_ids
-    self.class.reorder(
-      prio:       :asc,
-      updated_at: :desc
-    ).pluck(:id)
   end
 
   def rearrange_entry(id, prio)

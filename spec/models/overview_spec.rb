@@ -99,6 +99,32 @@ RSpec.describe Overview, type: :model do
       expect(overviews.second).to eq(overview3.id)
       expect(overviews.third).to eq(overview2.id)
     end
+
+    context 'when the prios have gaps' do
+      let!(:overviews) { [20, 84, 85, 90, 120].map { |prio| create(:overview, prio: prio) } }
+
+      def prios
+        overviews.map { |overview| overview.reload.prio }
+      end
+
+      it 'keeps the prio of all other overviews if the new prio is free' do
+        overviews.fourth.update!(prio: 105)
+
+        expect(prios).to eq([20, 84, 85, 105, 120])
+      end
+
+      it 'moves only the overview that has the new prio' do
+        overviews.fourth.update!(prio: 120)
+
+        expect(prios).to eq([20, 84, 85, 120, 119])
+      end
+
+      it 'moves the following overviews until a free prio is reached' do
+        overviews.fifth.update!(prio: 84)
+
+        expect(prios).to eq([20, 85, 86, 90, 84])
+      end
+    end
   end
 
   describe '#fill_prio' do
