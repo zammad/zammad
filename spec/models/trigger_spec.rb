@@ -81,6 +81,21 @@ RSpec.describe Trigger, type: :model do
         expect(trigger.search_index_attribute_lookup['condition_text']).to include('group_id')
       end
     end
+
+    context 'with a long formatted email body (#6647)' do
+      let(:body) { "<div>Hello,</div><div><br></div>#{'<div>Some <b>formatted</b> line.</div>' * 100}" }
+      let(:perform) do
+        { 'notification.email' => { 'recipient' => ['ticket_customer'], 'subject' => 'Some subject', 'body' => body } }
+      end
+
+      it 'shortens the body for the search index only', :aggregate_failures do
+        attributes = trigger.search_index_attribute_lookup
+
+        expect(attributes['perform']['notification.email']['body']).to start_with('Hello,').and(have_attributes(length: 1001))
+        expect(trigger.perform['notification.email']['body']).to eq(body)
+        expect(trigger).not_to be_changed
+      end
+    end
   end
 
   describe 'Send-email triggers' do

@@ -24,4 +24,14 @@ RSpec.shared_examples 'CanLookupSearchIndexAttributes' do
       expect(ignored).to be true
     end
   end
+
+  describe '#search_index_attribute_lookup' do
+    it 'does not change the record (#6647)', :aggregate_failures do
+      user = create(:agent, preferences: { signature_detection: 'some signature' })
+
+      expect(user.search_index_attribute_lookup['preferences']).not_to have_key('signature_detection')
+      expect(user.preferences).to include(signature_detection: 'some signature')
+      expect(user).not_to be_changed
+    end
+  end
 end

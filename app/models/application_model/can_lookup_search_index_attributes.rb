@@ -22,7 +22,7 @@ returns
 =end
 
   def search_index_attribute_lookup(include_references: true)
-    attributes = self.attributes
+    attributes = search_index_attributes
     self.attributes.each do |key, value|
       break if !include_references
 
