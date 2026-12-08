@@ -14,7 +14,7 @@ class Service::ContentTranslation::StoredTranslation
 
   # The AI backend translates HTML in an intermediate format (ContentTranslation::Html). Changing it
   # is a new version, so translations of the previous format are not served anymore.
-  AI_HTML_FORMAT = 'hybrid-1'.freeze
+  AI_HTML_FORMAT = 'hybrid-2'.freeze
 
   # Where a row keeps the translations of the extra texts, in its metadata.
   EXTRA_TEXTS_KEY = 'extra_texts'.freeze

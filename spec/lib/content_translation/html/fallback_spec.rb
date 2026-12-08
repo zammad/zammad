@@ -20,6 +20,54 @@ RSpec.describe ContentTranslation::Html::Fallback do
     end
   end
 
+  context 'with links, strikethrough and underline' do
+    let(:response) { "{s1}\nLies [die **Anleitung**][1], ~~nicht~~ <u>heute</u> \\[x\\]" }
+
+    it 'renders the text without the formatting' do
+      expect(rendered).to eq('<div>Lies die Anleitung, nicht heute [x]</div>')
+    end
+  end
+
+  context 'with links, strikethrough and underline next to a stray brace' do
+    let(:response) { "{s1}\nLies { [die Anleitung][1], ~~nicht~~ <u>heute</u>" }
+
+    it 'renders the text without the formatting' do
+      expect(rendered).to eq('<div>Lies { die Anleitung, nicht heute</div>')
+    end
+  end
+
+  context 'with a link with a space before its number next to a stray brace' do
+    let(:response) { "{s1}\nLies { [die Anleitung] [1], ~~nicht~~ <u>heute</u>" }
+
+    it 'renders the text without the formatting' do
+      expect(rendered).to eq('<div>Lies { die Anleitung, nicht heute</div>')
+    end
+  end
+
+  context 'with a link over two lines next to a stray brace' do
+    let(:response) { "{s1}\nLies { [die\nAnleitung][1]" }
+
+    it 'renders the text without the formatting' do
+      expect(rendered).to eq('<div>Lies { die<br>Anleitung</div>')
+    end
+  end
+
+  context 'with literal brackets inside a link next to a stray brace' do
+    let(:response) { "{s1}\nLies { [die \\[Anleitung\\] jetzt][1]" }
+
+    it 'keeps them and drops only the link formatting' do
+      expect(rendered).to eq('<div>Lies { die [Anleitung] jetzt</div>')
+    end
+  end
+
+  context 'with brackets that are not a link next to a stray brace' do
+    let(:response) { "{s1}\nRetry { after [HTTP 500], see [the guide] [1] and \\[x\\]" }
+
+    it 'keeps them and drops only the link formatting' do
+      expect(rendered).to eq('<div>Retry { after [HTTP 500], see the guide and [x]</div>')
+    end
+  end
+
   context 'with a stray brace in the answer' do
     let(:response) { "{s1}\nHallo { **Welt** 2 * 3" }
 
@@ -105,6 +153,14 @@ RSpec.describe ContentTranslation::Html::Fallback do
 
     it 'leaves out a section without text' do
       expect(described_class.texts("{s1}\n{1/} **\n{s2}\nHallo")).to eq(['Hallo'])
+    end
+
+    it 'takes a damaged section marker on its own line for a marker' do
+      expect(described_class.texts("{salli}\nHallo\n{s 대해서 2}\nWelt")).to eq(%w[Hallo Welt])
+    end
+
+    it 'takes such a line for text when the answer has all of its markers without it' do
+      expect(described_class.texts("{s1}\nHallo\n{s2}\n{status}", sections: 2)).to eq(%w[Hallo {status}])
     end
   end
 end

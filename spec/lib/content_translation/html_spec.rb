@@ -12,8 +12,8 @@ RSpec.describe ContentTranslation::Html do
   end
 
   describe '#to_s' do
-    it 'sends every section with its marker, emphasis as Markdown and other elements as markers' do
-      expect(document.to_s).to eq("{s1}\nHello **John**,\n{s2}\nread {1}the guide{/1} and run {2/}.")
+    it 'sends every section with its marker, emphasis as Markdown, links as reference links and other elements as markers' do
+      expect(document.to_s).to eq("{s1}\nHello **John**,\n{s2}\nread [the guide][1] and run {2/}.")
     end
 
     context 'with nested blocks, lists, tables, quotes and signatures' do
@@ -86,6 +86,18 @@ RSpec.describe ContentTranslation::Html do
       end
     end
 
+    context 'with a span without attributes' do
+      let(:html) { '<p>Hello <span>John <a href="https://example.com">Doe</a></span>!</p>' }
+
+      it 'sends no marker for it' do
+        expect(document.to_s).to eq("{s1}\nHello John [Doe][1]!")
+      end
+
+      it 'rebuilds the text without it' do
+        expect(translation("{s1}\nHallo John [Doe][1]!")).to eq('<p>Hallo John <a href="https://example.com">Doe</a>!</p>')
+      end
+    end
+
     context 'with whitespace and comments of the HTML source' do
       let(:html) { "<p>Hello\n    <!--[if gte mso 9]><xml>x</xml><![endif]-->world\t!</p>" }
 
@@ -95,10 +107,14 @@ RSpec.describe ContentTranslation::Html do
     end
 
     context 'with characters that are Markdown or markers' do
-      let(:html) { '<p>2 * 3 = {s1} {1} snake_case \\ path</p>' }
+      let(:html) { '<p>2 * 3 = {s1} {1} snake_case \\ path [x][1] ~~old~~ &lt;u&gt;tag&lt;/u&gt; a &lt; b</p>' }
 
       it 'escapes them' do
-        expect(document.to_s).to eq("{s1}\n2 \\* 3 = \\{s1\\} \\{1\\} snake_case \\\\ path")
+        expect(document.to_s).to eq("{s1}\n2 \\* 3 = \\{s1\\} \\{1\\} snake_case \\\\ path \\[x\\]\\[1\\] \\~\\~old\\~\\~ \\<u>tag\\</u> a < b")
+      end
+
+      it 'reads them back as text' do
+        expect(translation(document.to_s)).to eq('<p>2 * 3 = {s1} {1} snake_case \\ path [x][1] ~~old~~ &lt;u&gt;tag&lt;/u&gt; a &lt; b</p>')
       end
     end
 
@@ -115,11 +131,16 @@ RSpec.describe ContentTranslation::Html do
         'around the other kind'       => ['<b><i>both</i></b> x', '***both*** x', '<em><strong>both</strong></em> x'],
         'next to the other kind'      => ['<b>a</b><i>b</i> c', '**a***b* c', '<strong>a</strong><em>b</em> c'],
         'next to punctuation'         => ['word<b>"quote"</b> x', 'word**"quote"** x', 'word<strong>"quote"</strong> x'],
-        'around a marker'             => ['word<b><a href="x">link</a></b> x', 'word**{1}link{/1}** x', 'word<strong><a href="x">link</a></strong> x'],
+        'around a marker'             => ['word<b><span style="color:red">red</span></b> x', 'word**{1}red{/1}** x', 'word<strong><span style="color:red">red</span></strong> x'],
+        'around a link'               => ['word<b><a href="x">link</a></b> x', 'word**[link][1]** x', 'word<strong><a href="x">link</a></strong> x'],
+        'struck through'              => ['<s>old</s>, <del>gone</del> and <strike>past</strike>', '~~old~~, ~~gone~~ and ~~past~~', '<s>old</s>, <s>gone</s> and <s>past</s>'],
+        'underlined'                  => ['do <u>not</u> reset', 'do <u>not</u> reset', 'do <u>not</u> reset'],
+        'underlined with attributes'  => ['do <u class="x">not</u> reset', 'do {1}not{/1} reset', 'do <u class="x">not</u> reset'],
+        'mixed with the new kinds'    => ['<b>a <u>b</u></b> <s><i>c</i></s> x', '**a <u>b</u>** ~~*c*~~ x', '<strong>a <u>b</u></strong> <s><em>c</em></s> x'],
         'around a literal asterisk'   => ['2 * 3 and <b>*</b> x', '2 \\* 3 and **\\*** x', '2 * 3 and <strong>*</strong> x'],
         'inside after punctuation'    => ['<b>Please read (<i>carefully</i>)</b> first.', '**Please read (*carefully*)** first.', '<strong>Please read (<em>carefully</em>)</strong> first.'],
-        'inside a link inside bold'   => ['<b><a href="x"><i>Italic</i> link</a></b> x', '**{1}*Italic* link{/1}** x', '<strong><a href="x"><em>Italic</em> link</a></strong> x'],
-        'at the end of a link'        => ['<b>See <a href="x">the <i>guide</i></a></b> x', '**See {1}the *guide*{/1}** x', '<strong>See <a href="x">the <em>guide</em></a></strong> x'],
+        'inside a link inside bold'   => ['<b><a href="x"><i>Italic</i> link</a></b> x', '**[*Italic* link][1]** x', '<strong><a href="x"><em>Italic</em> link</a></strong> x'],
+        'at the end of a link'        => ['<b>See <a href="x">the <i>guide</i></a></b> x', '**See [the *guide*][1]** x', '<strong>See <a href="x">the <em>guide</em></a></strong> x'],
       }.each do |description, (source, sent, rebuilt)|
         context "when #{description}" do
           let(:html) { "<p>#{source}</p>" }
@@ -183,48 +204,137 @@ RSpec.describe ContentTranslation::Html do
 
   describe '#translate' do
     it 'rebuilds the original with the translated text' do
-      expect(translation("{s1}\nHallo **John**,\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}."))
+      expect(translation("{s1}\nHallo **John**,\n{s2}\nlies [die Anleitung][1] und starte {2/}."))
         .to eq('<p>Hallo <strong>John</strong>,</p><p>lies <a href="https://example.com/doc">die Anleitung</a> und starte <code>vpn</code>.</p>')
     end
 
+    it 'accepts whitespace between the text and the number of a link' do
+      expect(translation("{s1}\nHallo **John**,\n{s2}\nlies [die Anleitung] [1] und starte {2/}."))
+        .to end_with('<p>lies <a href="https://example.com/doc">die Anleitung</a> und starte <code>vpn</code>.</p>')
+    end
+
+    it 'accepts a section marker on the line of its text' do
+      expect(translation("{s1} Hallo **John**,\n{s2}  lies [die Anleitung][1] und starte {2/}."))
+        .to eq('<p>Hallo <strong>John</strong>,</p><p>lies <a href="https://example.com/doc">die Anleitung</a> und starte <code>vpn</code>.</p>')
+    end
+
+    {
+      'stray tokens around the number' => "{s1}\nHallo **John**,\n{s 대해서 2}\nlies [die Anleitung][1] und starte {2/}.",
+      'a word instead of the number'   => "{salli}\nHallo **John**,\n{s2}\nlies [die Anleitung][1] und starte {2/}.",
+      'its number in the right place'  => "{s x 1}\nHallo **John**,\n{s x 2}\nlies [die Anleitung][1] und starte {2/}.",
+    }.each do |description, response|
+      it "accepts a section marker with #{description}" do
+        expect(translation(response))
+          .to eq('<p>Hallo <strong>John</strong>,</p><p>lies <a href="https://example.com/doc">die Anleitung</a> und starte <code>vpn</code>.</p>')
+      end
+    end
+
+    it 'keeps brackets that are not a link as text' do
+      expect(translation("{s1}\nHallo [John] ~ ~~x,\n{s2}\nlies [die Anleitung][1] und starte {2/} [."))
+        .to eq('<p>Hallo [John] ~ ~~x,</p><p>lies <a href="https://example.com/doc">die Anleitung</a> und starte <code>vpn</code> [.</p>')
+    end
+
     it 'accepts markers moved with the word order' do
-      expect(translation("{s1}\nHallo **John**,\n{s2}\n{2/} starten und {1}die Anleitung{/1} lesen."))
+      expect(translation("{s1}\nHallo **John**,\n{s2}\n{2/} starten und [die Anleitung][1] lesen."))
         .to include('<p><code>vpn</code> starten und <a href="https://example.com/doc">die Anleitung</a> lesen.</p>')
     end
 
     it 'accepts emphasis moved or added by the model' do
-      expect(translation("{s1}\nHallo *John*,\n{s2}\n**lies** {1}die *Anleitung*{/1} und starte {2/}."))
+      expect(translation("{s1}\nHallo *John*,\n{s2}\n**lies** [die *Anleitung*][1] und starte {2/}."))
         .to include('<p>Hallo <em>John</em>,</p><p><strong>lies</strong> <a href="https://example.com/doc">die <em>Anleitung</em></a>')
     end
 
     it 'accepts blank lines and whitespace around the sections' do
-      expect(translation("\n{s1}\nHallo **John**,\n\n  {s2}  \nlies {1}die Anleitung{/1} und starte {2/}.\n"))
+      expect(translation("\n{s1}\nHallo **John**,\n\n  {s2}  \nlies [die Anleitung][1] und starte {2/}.\n"))
         .to start_with('<p>Hallo <strong>John</strong>,</p>')
     end
 
     it 'restores line breaks' do
-      expect(translation("{s1}\nHallo\nJohn\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}."))
+      expect(translation("{s1}\nHallo\nJohn\n{s2}\nlies [die Anleitung][1] und starte {2/}."))
         .to start_with('<p>Hallo<br>John</p>')
     end
 
     it 'keeps escaped text and Markdown it does not support as text' do
-      expect(translation("{s1}\n\\{s2\\} \\*nicht\\* # `code` [link](x) ![image](y) <b>html</b> &amp;\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}."))
+      expect(translation("{s1}\n\\{s2\\} \\*nicht\\* # `code` [link](x) ![image](y) <b>html</b> &amp;\n{s2}\nlies [die Anleitung][1] und starte {2/}."))
         .to start_with('<p>{s2} *nicht* # `code` [link](x) ![image](y) &lt;b&gt;html&lt;/b&gt; &amp;amp;</p>')
     end
 
     it 'reads emphasis after multibyte characters' do
-      expect(translation("{s1}\nfür die **12 Konten** am *Montag*\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}."))
+      expect(translation("{s1}\nfür die **12 Konten** am *Montag*\n{s2}\nlies [die Anleitung][1] und starte {2/}."))
         .to start_with('<p>für die <strong>12 Konten</strong> am <em>Montag</em></p>')
     end
 
     it 'keeps asterisks that do not enclose a phrase as text' do
-      expect(translation("{s1}\n2 * 3, **offen und *allein _nicht_\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}."))
+      expect(translation("{s1}\n2 * 3, **offen und *allein _nicht_\n{s2}\nlies [die Anleitung][1] und starte {2/}."))
         .to start_with('<p>2 * 3, **offen und *allein _nicht_</p>')
     end
 
     it 'keeps a line that looks like a list or a heading as text' do
-      expect(translation("{s1}\n- Hallo\n# John\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}."))
+      expect(translation("{s1}\n- Hallo\n# John\n{s2}\nlies [die Anleitung][1] und starte {2/}."))
         .to start_with('<p>- Hallo<br># John</p>')
+    end
+
+    context 'with an underline' do
+      let(:html) { '<p>Do <u>not</u> reset it, see &lt;unassigned&gt;.</p>' }
+
+      {
+        'with spaces'               => 'Setzen Sie es < u >nicht</ u > zurück, siehe <unassigned>.',
+        'with attributes'           => 'Setzen Sie es <u style="text-decoration: underline;">nicht</u> zurück, siehe <unassigned>.',
+        'opened as <u/ before word' => 'Setzen Sie es <u/nicht</u> zurück, siehe <unassigned>.',
+      }.each do |description, sentence|
+        it "accepts the tag #{description}" do
+          expect(translation("{s1}\n#{sentence}")).to eq('<p>Setzen Sie es <u>nicht</u> zurück, siehe &lt;unassigned&gt;.</p>')
+        end
+      end
+    end
+
+    context 'with an underline tag the model lost or repeated' do
+      let(:html) { '<p>If the <b>targeted <u>restart</u></b> fails, open <a href="/guide">the <u>guide</u></a> and do <u>not</u> wait.</p>' }
+
+      {
+        'not closed before the bold around it ends' => [
+          'Wenn der **gezielte <u>Neustart** fehlschlägt, öffnen Sie [die <u>Anleitung</u>][1] und warten Sie <u>nicht</u>.',
+          '<p>Wenn der <strong>gezielte <u>Neustart</u></strong> fehlschlägt, öffnen Sie <a href="/guide">die <u>Anleitung</u></a> und warten Sie <u>nicht</u>.</p>',
+        ],
+        'not closed until the section ends'         => [
+          'Wenn der **gezielte <u>Neustart</u>** fehlschlägt, öffnen Sie [die <u>Anleitung</u>][1] und warten Sie <u>nicht.',
+          '<p>Wenn der <strong>gezielte <u>Neustart</u></strong> fehlschlägt, öffnen Sie <a href="/guide">die <u>Anleitung</u></a> und warten Sie nicht.</p>',
+        ],
+        'closed after the bold around it'           => [
+          'Wenn der **gezielte <u>Neustart**</u> fehlschlägt, öffnen Sie [die <u>Anleitung</u>][1] und warten Sie <u>nicht</u>.',
+          '<p>Wenn der <strong>gezielte <u>Neustart</u></strong> fehlschlägt, öffnen Sie <a href="/guide">die <u>Anleitung</u></a> und warten Sie <u>nicht</u>.</p>',
+        ],
+        'closed but not opened'                     => [
+          'Wenn der **gezielte Neustart</u>** fehlschlägt, öffnen Sie [die <u>Anleitung</u>][1] und warten Sie <u>nicht</u>.',
+          '<p>Wenn der <strong>gezielte Neustart</strong> fehlschlägt, öffnen Sie <a href="/guide">die <u>Anleitung</u></a> und warten Sie <u>nicht</u>.</p>',
+        ],
+      }.each do |description, (sentence, rebuilt)|
+        it "rebuilds an underline #{description}" do
+          expect(translation("{s1}\n#{sentence}")).to eq(rebuilt)
+        end
+      end
+    end
+
+    it 'ends emphasis left open with the link around it' do
+      expect(translation("{s1}\nHallo **John**,\n{s2}\nlies [die ~~alte **Anleitung][1]** und~~ starte {2/}."))
+        .to end_with('<p>lies <a href="https://example.com/doc">die <s>alte <strong>Anleitung</strong></s></a> und starte <code>vpn</code>.</p>')
+    end
+
+    it 'leaves out the emphasis of a section where it crosses a link' do
+      expect(translation("{s1}\nHallo **John**,\n{s2}\nlies **die [Anleitung** und][1] starte {2/}."))
+        .to eq('<p>Hallo <strong>John</strong>,</p><p>lies die <a href="https://example.com/doc">Anleitung und</a> starte <code>vpn</code>.</p>')
+    end
+
+    context 'with text that looks like an underline tag' do
+      let(:html) { '<p>Write &lt;u &gt;, &lt;u class="x"&gt; or &lt;/u&gt; here.</p>' }
+
+      it 'escapes it' do
+        expect(document.to_s).to eq("{s1}\nWrite \\<u >, \\<u class=\"x\"> or \\</u> here.")
+      end
+
+      it 'reads it back as text' do
+        expect(translation(document.to_s)).to eq('<p>Write &lt;u &gt;, &lt;u class="x"&gt; or &lt;/u&gt; here.</p>')
+      end
     end
 
     context 'with a block inside inline content' do
@@ -240,40 +350,92 @@ RSpec.describe ContentTranslation::Html do
       let(:html) { '<p>See <a href="https://example.com"><span style="color:red">the</span> guide</a> <i>now</i>.</p>' }
 
       it 'rebuilds them inside each other' do
-        expect(translation("{s1}\nSiehe {1}{2}die{/2} Anleitung{/1} *jetzt*."))
+        expect(translation("{s1}\nSiehe [{2}die{/2} Anleitung][1] *jetzt*."))
           .to eq('<p>Siehe <a href="https://example.com"><span style="color:red">die</span> Anleitung</a> <em>jetzt</em>.</p>')
       end
 
       it 'renders a marker moved out of its parent with simplified formatting' do
-        expect(translation("{s1}\nSiehe {1}Anleitung{/1} {2}die{/2} *jetzt*."))
-          .to eq('<div>Siehe Anleitung die jetzt.</div><div><a href="https://example.com">https://example.com</a></div>')
+        expect(translation("{s1}\nSiehe [Anleitung][1] {2}die{/2} *jetzt*."))
+          .to eq('<p>Siehe Anleitung die jetzt. <a href="https://example.com">https://example.com</a></p>')
       end
     end
 
-    context 'when the answer cannot be rebuilt' do
+    context 'when the sections of the answer cannot be told apart' do
       {
-        'a missing section'           => "{s1}\nHallo **John**,\nlies {1}die Anleitung{/1} und starte {2/}.",
-        'reordered sections'          => "{s2}\nlies {1}die Anleitung{/1} und starte {2/}.\n{s1}\nHallo **John**,",
-        'a duplicate section'         => "{s1}\nHallo **John**,\n{s1}\nHallo\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}.",
-        'text before the first'       => "Sure!\n{s1}\nHallo **John**,\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}.",
-        'a missing marker'            => "{s1}\nHallo **John**,\n{s2}\nlies die Anleitung und starte {2/}.",
-        'a duplicate marker'          => "{s1}\nHallo **John**,\n{s2}\nlies {1}die{/1} {1}Anleitung{/1} und starte {2/}.",
-        'an unknown marker'           => "{s1}\nHallo **John**,\n{s2}\nlies {1}die Anleitung{/1} und starte {2/} {3/}.",
-        'a marker of the wrong type'  => "{s1}\nHallo **John**,\n{s2}\nlies {1/} die Anleitung und starte {2/}.",
-        'an unclosed marker'          => "{s1}\nHallo **John**,\n{s2}\nlies {1}die Anleitung und starte {2/}.",
-        'emphasis crossing a marker'  => "{s1}\nHallo **John**,\n{s2}\nlies **die {1}Anleitung** und{/1} starte {2/}.",
-        'an unescaped brace'          => "{s1}\nHallo **John** {,\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}.",
-        'a section with markers only' => "{s1}\n{1/}\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}.",
+        'a missing section'            => "{s1}\nHallo **John**,\nlies [die Anleitung][1] und starte {2/}.",
+        'reordered sections'           => "{s2}\nlies [die Anleitung][1] und starte {2/}.\n{s1}\nHallo **John**,",
+        'a duplicate section'          => "{s1}\nHallo **John**,\n{s1}\nHallo\n{s2}\nlies [die Anleitung][1] und starte {2/}.",
+        'text before the first'        => "Sure!\n{s1}\nHallo **John**,\n{s2}\nlies [die Anleitung][1] und starte {2/}.",
+        'a section without text'       => "{s1}\n{1/}\n{s2}\nlies [die Anleitung][1] und starte {2/}.",
+        'damaged markers out of order' => "{s x 2}\nlies [die Anleitung][1] und starte {2/}.\n{s x 1}\nHallo **John**,",
       }.each do |description, response|
         context "with #{description}" do
-          it 'renders it with simplified formatting' do
+          it 'renders all of it with simplified formatting' do
             expect(translation(response)).to start_with('<div>')
           end
         end
       end
     end
 
+    context 'when a section cannot be rebuilt' do
+      {
+        'a missing link'                => 'lies die Anleitung und starte {2/}.',
+        'a link with an unknown number' => 'lies [die Anleitung][3] und starte {2/}.',
+        'a link written twice'          => 'lies [die][1] [Anleitung][1] und starte {2/}.',
+        'a marker of the wrong type'    => 'lies {1/}die Anleitung und starte {2/}.',
+      }.each do |description, section|
+        context "with #{description}" do
+          it 'renders that section as prose with its link, and rebuilds the others' do
+            expect(translation("{s1}\nHallo **John**,\n{s2}\n#{section}"))
+              .to eq('<p>Hallo <strong>John</strong>,</p><p>lies die Anleitung und starte <code>vpn</code>. <a href="https://example.com/doc">https://example.com/doc</a></p>')
+          end
+        end
+      end
+
+      it 'adds content the model dropped behind the text' do
+        expect(translation("{s1}\nHallo **John**,\n{s2}\nlies [die Anleitung][1] und starte."))
+          .to end_with('<p>lies die Anleitung und starte. <a href="https://example.com/doc">https://example.com/doc</a> <code>vpn</code></p>')
+      end
+
+      it 'reads a section with an unescaped brace as prose' do
+        expect(translation("{s1}\nHallo **John** {,\n{s2}\nlies [die Anleitung][1] und starte {2/}."))
+          .to eq('<p>Hallo John {,</p><p>lies <a href="https://example.com/doc">die Anleitung</a> und starte <code>vpn</code>.</p>')
+      end
+    end
+
+    context 'with a line that looks like a damaged section marker' do
+      let(:html) { '<p>Line one</p><p>{status}</p><p>Three</p>' }
+
+      it 'keeps it as text when the model dropped its backslash' do
+        expect(translation("{s1}\nZeile eins\n{s2}\n{status}\n{s3}\nDrei")).to eq('<p>Zeile eins</p><p>{status}</p><p>Drei</p>')
+      end
+
+      it 'keeps it when all of the answer is rendered with simplified formatting' do
+        expect(translation("{s1}\nZeile eins\n{s2}\n{status}\n{s3}\n")).to eq('<div>Zeile eins</div><div>{status}</div>')
+      end
+    end
+
+    context 'with damaged section markers' do
+      let(:html) { '<p>Read <a href="/first">one</a></p><p>Read <a href="/second">two</a></p>' }
+
+      # Assigning the texts in their order would put each translation into the other's link.
+      it 'does not assign texts against the numbers that survived' do
+        expect(translation("{s x 2}\nLies [zwei][1]\n{s x 1}\nLies [eins][1]")).not_to include('<a href="/first">zwei</a>')
+      end
+
+      it 'renders nothing for an answer of such a marker alone' do
+        expect(translation('{salli}')).to be_nil
+      end
+
+      it 'leaves the marker out of the text' do
+        expect(translation("{salli}\nLies [eins][1]\n{s2}\nLies [zwei][1]"))
+          .to eq('<p>Lies <a href="/first">eins</a></p><p>Lies <a href="/second">zwei</a></p>')
+      end
+    end
+
     describe 'repairs' do
+      let(:html) { '<p>Hello <b>John</b>,</p><p>read <span style="color:red">the guide</span> and run <code>vpn</code>.</p>' }
+
       {
         'whitespace in a marker'       => 'lies { 1 }die Anleitung{/ 1} und starte {2 /}.',
         'byte tokens in a marker'      => 'lies {<0xA0>1}die Anleitung{/1<0x20>} und starte {2/}.',
@@ -285,21 +447,21 @@ RSpec.describe ContentTranslation::Html do
           let(:response) { section ? "{s1}\nHallo **John**,\n{s2}\n#{section}" : "{ s1 }\nHallo **John**,\n{s2 }\nlies {1}die Anleitung{/1} und starte {2/}." }
 
           it 'rebuilds the original' do
-            expect(translation(response)).to end_with('<p>lies <a href="https://example.com/doc">die Anleitung</a> und starte <code>vpn</code>.</p>')
+            expect(translation(response)).to end_with('<p>lies <span style="color:red">die Anleitung</span> und starte <code>vpn</code>.</p>')
           end
         end
       end
 
       context 'with a span closed twice' do
-        let(:html) { '<p><span style="color:red">Red</span> and <a href="https://example.com">link</a></p>' }
+        let(:html) { '<p><span style="color:red">Red</span> and <font color="blue">blue</font></p>' }
 
         it 'drops the redundant closing' do
-          expect(translation("{s1}\n{1}Rot{/1}{/1} und {2}Link{/2}"))
-            .to eq('<p><span style="color:red">Rot</span> und <a href="https://example.com">Link</a></p>')
+          expect(translation("{s1}\n{1}Rot{/1}{/1} und {2}Blau{/2}"))
+            .to eq('<p><span style="color:red">Rot</span> und <font color="blue">Blau</font></p>')
         end
 
-        it 'does not guess where a link ends' do
-          expect(translation("{s1}\n{1}Rot{/1} und {2}Link{/2} hier{/2}")).to start_with('<div>Rot und Link hier</div>')
+        it 'does not guess where another element ends' do
+          expect(translation("{s1}\n{1}Rot{/1} und {2}Blau{/2} hier{/2}")).to eq('<p>Rot und Blau hier</p>')
         end
       end
 
@@ -307,7 +469,7 @@ RSpec.describe ContentTranslation::Html do
         let(:html) { '<p>Keep { 1 } and a/1} as they are, <a href="https://example.com">link</a>.</p>' }
 
         it 'keeps the escaped text' do
-          expect(translation("{s1}\nBehalte \\{ 1 \\} und a/1\\} so, {1}Link{/1}."))
+          expect(translation("{s1}\nBehalte \\{ 1 \\} und a/1\\} so, [Link][1]."))
             .to eq('<p>Behalte { 1 } und a/1} so, <a href="https://example.com">Link</a>.</p>')
         end
       end
@@ -316,7 +478,7 @@ RSpec.describe ContentTranslation::Html do
     it 'raises a transformation error for an unexpected failure' do
       allow_any_instance_of(ContentTranslation::Html::Section).to receive(:replace).and_raise(ArgumentError)
 
-      expect { translation("{s1}\nHallo **John**,\n{s2}\nlies {1}die Anleitung{/1} und starte {2/}.") }
+      expect { translation("{s1}\nHallo **John**,\n{s2}\nlies [die Anleitung][1] und starte {2/}.") }
         .to raise_error(described_class::TransformationError)
     end
   end
@@ -404,11 +566,11 @@ RSpec.describe ContentTranslation::Html do
       return ['read', 'the', '(guide)', '"quote"', 'word,', 'now.', '2*3', 'über'].sample(random:) if depth.zero? || [true, false, false].sample(random:)
 
       content = Array.new([1, 2, 3].sample(random:)) { nested(depth - 1) }.join([' ', ''].sample(random:))
-      format(['<b>%s</b>', '<i>%s</i>', '<a href="https://example.com">%s</a>', '<span style="color:red">%s</span>', '%s'].sample(random:), content)
+      format(['<b>%s</b>', '<i>%s</i>', '<s>%s</s>', '<u>%s</u>', '<a href="https://example.com">%s</a>', '<span style="color:red">%s</span>', '%s'].sample(random:), content)
     end
 
     def formatting(html)
-      kinds = { 'b' => :bold, 'strong' => :bold, 'i' => :italic, 'em' => :italic, 'a' => :link, 'span' => :span }
+      kinds = { 'b' => :bold, 'strong' => :bold, 'i' => :italic, 'em' => :italic, 's' => :strikethrough, 'u' => :underline, 'a' => :link, 'span' => :span }
       walk  = lambda do |node, active|
         next node.content.gsub(%r{[[:space:]]}, '').chars.map { |character| [character, active] } if node.text?
 

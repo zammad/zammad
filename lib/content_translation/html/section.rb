@@ -6,9 +6,14 @@ class ContentTranslation::Html::Section
   # The element restored tokens are added to, and the innermost marker around it.
   Frame = Struct.new(:node, :marker, :own)
 
-  EMPHASIS = { 'strong' => '**', 'b' => '**', 'em' => '*', 'i' => '*' }.freeze
-  KINDS    = { 'strong' => :bold, 'b' => :bold, 'em' => :italic, 'i' => :italic }.freeze
-  ESCAPED  = %r{[\\*\{\}]}
+  EMPHASIS = {
+    'strong' => '**', 'b' => '**', 'em' => '*', 'i' => '*', 's' => '~~', 'del' => '~~', 'strike' => '~~', 'u' => %w[<u> </u>]
+  }.freeze
+  KINDS = {
+    'strong' => :bold, 'b' => :bold, 'em' => :italic, 'i' => :italic,
+    's' => :strikethrough, 'del' => :strikethrough, 'strike' => :strikethrough, 'u' => :underline
+  }.freeze
+  ESCAPED = %r{[\\*\{\}\[\]~]}
 
   # CSS white-space values that display line breaks of the text.
   PRESERVED_LINE_BREAKS = %w[pre pre-wrap pre-line break-spaces].freeze
@@ -34,11 +39,26 @@ class ContentTranslation::Html::Section
     @translatable
   end
 
+  # Emphasis that crosses a marker has no place in the original, so the last attempt leaves the
+  # emphasis of the section out: links and markers are worth more than bold.
+  #
   # @return [Array<Nokogiri::XML::Node>, NilClass] nil if the translation cannot be rebuilt safely
   def restore(translation)
     repaired = repair(translation)
 
-    build(translation) || build(repaired) || build_without_duplicate_close(repaired)
+    build(translation) || build(repaired) || build_without_duplicate_close(repaired) || build(repaired, emphasis: false)
+  end
+
+  # The translation as plain prose, for a section that cannot be rebuilt. Content the model must not
+  # touch stays where the model put it; the links and the content the prose lost follow the text.
+  #
+  # @return [Array<Nokogiri::XML::Node>, NilClass] nil if the translation has no text
+  def simplify(translation)
+    kept  = []
+    nodes = plain_tokens(translation).filter_map { |type, value| plain_node(type, value, kept) }
+    return if nodes.none? { |node| node.text? && node.content.match?(%r{[^[:space:]]}) }
+
+    nodes + lost_resources(kept)
   end
 
   def replace(restored)
@@ -96,7 +116,9 @@ class ContentTranslation::Html::Section
     @translatable ||= content.match?(%r{[^[:space:]]})
 
     content = preserved_line_breaks?(node) ? content.gsub(%r{\r\n?}, "\n") : content.gsub(%r{[ \t\r\n\f]+}, ' ')
-    content.gsub(ESCAPED) { |character| "\\#{character}" }
+    content
+      .gsub(ESCAPED) { |character| "\\#{character}" }
+      .gsub(ContentTranslation::Html::Markdown::UNDERLINE) { |tag| "\\#{tag}" }
   end
 
   # The line breaks come back as <br>, which displays the same.
@@ -109,19 +131,24 @@ class ContentTranslation::Html::Section
   end
 
   def encode_emphasis(node, parent)
-    delimiter = EMPHASIS[node.name]
+    opening, closing = EMPHASIS[node.name]
+    closing ||= opening
     leading, content, trailing = encode(node.children, parent).match(%r{\A(\s*)(.*?)(\s*)\z}m).captures
 
-    "#{leading}#{delimiter}#{content}#{delimiter}#{trailing}"
+    "#{leading}#{opening}#{content}#{closing}#{trailing}"
   end
 
   def encode_marker(node, parent)
+    # Without attributes a span displays nothing of its own.
+    return encode(node.children, parent) if node.name == 'span' && node.attributes.none?
+
     number = (@markers.size + 1).to_s
     paired = !ContentTranslation::Html.protected?(node) && node.text.match?(%r{[^[:space:]]})
 
     @markers[number] = { node:, paired:, parent: }
 
     return "{#{number}/}" if !paired
+    return "[#{encode(node.children, number)}][#{number}]" if node.name == 'a'
 
     "{#{number}}#{encode(node.children, number)}{/#{number}}"
   end
@@ -163,15 +190,17 @@ class ContentTranslation::Html::Section
     candidates.first if candidates.one?
   end
 
-  def build(translation)
+  def build(translation, emphasis: true)
     root   = document.create_element('div')
     stack  = [Frame.new(root, nil, false)]
     seen   = []
     tokens = ContentTranslation::Html::Markdown.tokens(translation)
+    tokens = tokens.reject { |token| %i[open close].include?(token.first) } if !emphasis
 
     invalid! if tokens.none? { |type, value| type == :text && value.present? }
 
     tokens.each { |type, value| add_token(type, value, stack, seen) }
+    unwrap(stack.pop) while emphasis_frame?(stack.last)
 
     invalid! if stack.size != 1 || seen.size != @markers.size
 
@@ -191,15 +220,65 @@ class ContentTranslation::Html::Section
     when :open
       stack << Frame.new(top.node.add_child(document.create_element(value)), top.marker, false)
     when :close
-      invalid! if stack.size == 1 || top.own || top.node.name != value
-
-      stack.pop
+      close_emphasis(value, stack)
     when :marker_close
-      invalid! if !top.own || top.marker != value
+      stack.pop while emphasis_frame?(stack.last)
+      invalid! if !stack.last.own || stack.last.marker != value
 
       stack.pop
     else
       add_marker(type == :marker_open, value, stack, seen)
+    end
+  end
+
+  # Models lose the closing of emphasis or write closings in the wrong order, mostly where several
+  # meet. Emphasis left open ends with the element around it, and a closing without an opening is
+  # left out.
+  def close_emphasis(tag, stack)
+    return if stack.none? { |frame| emphasis_frame?(frame) && frame.node.name == tag }
+
+    stack.pop while emphasis_frame?(stack.last) && stack.last.node.name != tag
+    invalid! if !emphasis_frame?(stack.last)
+
+    stack.pop
+  end
+
+  def emphasis_frame?(frame)
+    !frame.own && EMPHASIS.key?(frame.node.name)
+  end
+
+  # Without an element around it, emphasis left open has no end to guess.
+  def unwrap(frame)
+    frame.node.replace(frame.node.children)
+  end
+
+  # A stray brace leaves the translation unreadable for the scanner.
+  def plain_tokens(translation)
+    ContentTranslation::Html::Markdown.tokens(repair(translation))
+  rescue ContentTranslation::Html::InvalidTranslation
+    ContentTranslation::Html::Fallback.text(translation).split(%r{(\n)}).map { |part| part == "\n" ? [:break] : [:text, part] }
+  end
+
+  def plain_node(type, value, kept)
+    case type
+    when :text
+      document.create_text_node(value)
+    when :break
+      document.create_element('br')
+    when :placeholder
+      marker = @markers[value]
+      return if !marker || marker[:paired] || kept.include?(value)
+
+      kept << value
+      marker[:node].dup(1)
+    end
+  end
+
+  def lost_resources(kept)
+    elements = @markers.except(*kept).values.flat_map { |marker| marker[:paired] ? [marker[:node]] : [marker[:node], *marker[:node].css('*')] }
+
+    ContentTranslation::Html::Fallback.resources(elements).flat_map do |resource|
+      [document.create_text_node(' '), *document.fragment(resource).children]
     end
   end
 

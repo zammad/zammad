@@ -155,8 +155,13 @@ RSpec.describe 'AI translation result verification', :aggregate_failures, integr
     element_tree(Nokogiri::HTML5.fragment(string))
   end
 
+  # Inline elements move with the word order of the target language, blocks keep theirs.
   def element_tree(node)
-    node.element_children.map { |child| [child.name, element_tree(child)] }
+    blocks, inline = node.element_children
+      .map { |child| [child.name, element_tree(child)] }
+      .partition { |name, _| ContentTranslation::Html::BLOCK_ELEMENTS.include?(name) }
+
+    blocks + inline.sort
   end
 
   def content_lines(string)

@@ -5,22 +5,37 @@
 # of the original, which the prose no longer carries.
 class ContentTranslation::Html::Fallback
   MARKER     = %r{(?<!\\)\{[[:space:]]*(?:/?[1-9]\d*|[1-9]\d*/)[[:space:]]*\}}
-  FORMATTING = %r{\\([[:punct:]])|\*+}
+  LINK_CLOSE = ContentTranslation::Html::Markdown::LINK_CLOSE
+  FORMATTING = %r{\\([[:punct:]])|\*+|~~|#{ContentTranslation::Html::Markdown::UNDERLINE}|#{LINK_CLOSE}|\[(?=(?:\\.|[^\[\]\\])*#{LINK_CLOSE})}
 
   # Also where the model put the marker on the line of its text.
   SECTION = %r{[[:blank:]]*(?<!\\)\{[[:blank:]]*s[1-9]\d*[[:blank:]]*\}[[:blank:]]*\n?}
 
-  # @return [Array<String>] the text of every section of an answer, without markers and formatting
-  def self.texts(response)
-    response.split(SECTION).filter_map do |section|
-      text = plain(section.gsub(MARKER, '')).strip
+  # A marker the model damaged like the reader allows.
+  DAMAGED_SECTION = %r{^[[:blank:]]*#{ContentTranslation::Html::DAMAGED_SECTION_MARKER_TOKEN}[[:blank:]]*(?:\n|\z)}
 
-      text if text.delete('*').present?
+  # A line like {status} can be text whose backslash the model dropped, so it only counts as a
+  # damaged marker when the answer is short of a marker without it.
+  #
+  # @param sections [Integer, NilClass] how many sections the answer has to have, if known
+  # @return [Array<String>] the text of every section of an answer, without markers and formatting
+  def self.texts(response, sections: nil)
+    damaged = sections.nil? || response.scan(SECTION).size < sections
+
+    response.split(damaged ? Regexp.union(SECTION, DAMAGED_SECTION) : SECTION).filter_map do |section|
+      section_text = text(section)
+
+      section_text if section_text.delete('*').present?
     end
   end
 
-  # Bold and italic are dropped, asterisks that are not formatting stay. A stray brace leaves the
-  # text unreadable for the scanner, so then every asterisk goes.
+  # @return [String] the text of one section, without markers and formatting
+  def self.text(section)
+    plain(section.gsub(MARKER, '')).strip
+  end
+
+  # Formatting is dropped, asterisks and brackets that are not formatting stay. A stray brace leaves
+  # the text unreadable for the scanner, so then everything that looks like formatting goes.
   def self.plain(text)
     ContentTranslation::Html::Markdown.tokens(text).filter_map do |type, value|
       next "\n" if type == :break
@@ -32,16 +47,37 @@ class ContentTranslation::Html::Fallback
   end
   private_class_method :plain
 
-  def initialize(response, fragment)
+  # @return [Array<String>] the links, images and protected content among the elements, as HTML
+  def self.resources(elements)
+    elements.filter_map { |node| resource(node) }.uniq
+  end
+
+  def self.resource(node)
+    if node.name == 'a' && node['href']
+      href = ERB::Util.html_escape(node['href'])
+      "<a href=\"#{href}\">#{href}</a>"
+    elsif node.name == 'img' || outermost_protected?(node)
+      node.to_html
+    end
+  end
+
+  def self.outermost_protected?(node)
+    ContentTranslation::Html.protected?(node) &&
+      node.ancestors.none? { |ancestor| ancestor.element? && ContentTranslation::Html.protected?(ancestor) }
+  end
+  private_class_method :resource, :outermost_protected?
+
+  def initialize(response, fragment, sections: nil)
     @response = response
     @fragment = fragment
+    @sections = sections
   end
 
   # @return [String, NilClass] nil if there is no text in the answer
   def render
     return if !@response.is_a?(String)
 
-    paragraphs = self.class.texts(@response).map { |text| prose(text) }
+    paragraphs = self.class.texts(@response, sections: @sections).map { |text| prose(text) }
     return if paragraphs.empty?
 
     (paragraphs.map { |paragraph| "<div>#{paragraph}</div>" } + resources).join
@@ -54,20 +90,6 @@ class ContentTranslation::Html::Fallback
   end
 
   def resources
-    @fragment.css('*').filter_map { |node| resource(node) }.uniq.map { |resource| "<div>#{resource}</div>" }
-  end
-
-  def resource(node)
-    if node.name == 'a' && node['href']
-      href = ERB::Util.html_escape(node['href'])
-      "<a href=\"#{href}\">#{href}</a>"
-    elsif node.name == 'img' || outermost_protected?(node)
-      node.to_html
-    end
-  end
-
-  def outermost_protected?(node)
-    ContentTranslation::Html.protected?(node) &&
-      node.ancestors.none? { |ancestor| ancestor.element? && ContentTranslation::Html.protected?(ancestor) }
+    self.class.resources(@fragment.css('*')).map { |resource| "<div>#{resource}</div>" }
   end
 end

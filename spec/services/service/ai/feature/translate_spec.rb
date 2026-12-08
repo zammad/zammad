@@ -156,7 +156,7 @@ RSpec.describe Service::AI::Feature::Translate do
         {s1}
         Überschrift
         {s2}
-        Ein **fetter** Absatz mit einem {1}Link{/1}.
+        Ein **fetter** Absatz mit einem [Link][1].
         Zweite Zeile.
         {s3}
         Erster Punkt
