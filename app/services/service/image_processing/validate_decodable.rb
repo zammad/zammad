@@ -22,10 +22,9 @@ class Service::ImageProcessing::ValidateDecodable < Service::Base
 
   def execute
     raise_unsupported_format if !supported_format?
-    raise_oversized if declared_gif_pixels.to_i > pixels_max
 
     Tempfile.create(binmode: true) do |file|
-      file.write(content)
+      file.write(decodable_content)
       file.close
 
       pixel_count = pixels(file.path)
@@ -52,12 +51,13 @@ class Service::ImageProcessing::ValidateDecodable < Service::Base
     raise_unsupported_format
   end
 
-  # imlib2 decodes a GIF's frames even when only its size is read, so the sizes its header declares are checked first.
-  def declared_gif_pixels
-    return if !GIFFrameSizes.gif?(content)
+  def decodable_content
+    return content if !GIFFirstFrame.gif?(content)
 
-    GIFFrameSizes.new(content).max_pixels
-  rescue GIFFrameSizes::Error
+    GIFFirstFrame.new(content).extract(pixels_max:)
+  rescue GIFFirstFrame::OversizedError
+    raise_oversized
+  rescue GIFFirstFrame::Error
     raise_unsupported_format
   end
 

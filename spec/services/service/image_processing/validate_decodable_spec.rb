@@ -54,14 +54,43 @@ RSpec.describe Service::ImageProcessing::ValidateDecodable do
       before { allow(Rszr::Image).to receive(:load).and_call_original }
 
       {
-        'on its canvas'    => [30_000, 30_000, []],
-        'in a later frame' => [1, 1, [[0, 0, 1, 1], [0, 0, 30_000, 30_000]]],
+        'on its canvas'      => [30_000, 30_000, []],
+        'in its first frame' => [1, 1, [[0, 0, 30_000, 30_000]]],
       }.each do |where, (width, height, frames)|
         it "raises an error without loading it, when it declares them #{where}", :aggregate_failures do
           expect { described_class.execute(content: declared_gif(width, height, frames:), signatures:, pixels_max:) }
             .to raise_error(described_class::OversizedError, 'Image exceeds the maximum resizable pixel count.')
           expect(Rszr::Image).not_to have_received(:load)
         end
+      end
+    end
+
+    context 'with an animated GIF' do
+      let(:signatures)  { ['GIF8'.b] }
+      let(:frames)      { [[0, 0, 1, 1], [0, 0, 2, 2]] }
+      let(:content)     { declared_gif(2, 2, frames:, global_color_table: true) }
+      let(:first_frame) { declared_gif(2, 2, frames: frames.take(1), global_color_table: true) }
+
+      it 'reads dimensions and yields the same single-frame GIF', :aggregate_failures do
+        allow(Rszr::Image).to receive(:load).and_wrap_original do |load, path, **options|
+          expect(File.binread(path)).to eq(first_frame)
+          load.call(path, **options)
+        end
+
+        expect(described_class.execute(content:, signatures:, pixels_max:) { |path| File.binread(path) }).to eq(first_frame)
+        expect(Rszr::Image).to have_received(:load).once
+      end
+    end
+
+    context 'with unterminated GIF frame data' do
+      let(:signatures) { ['GIF8'.b] }
+      let(:content)    { declared_gif(1, 1, frames: [[0, 0, 1, 1]])[0...-2] }
+
+      before { allow(Rszr::Image).to receive(:load).and_call_original }
+
+      it 'rejects the incomplete image before loading it', :aggregate_failures do
+        expect { service.execute }.to raise_error(described_class::UnsupportedFormatError)
+        expect(Rszr::Image).not_to have_received(:load)
       end
     end
 
