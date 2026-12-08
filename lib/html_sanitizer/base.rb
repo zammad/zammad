@@ -13,18 +13,16 @@ class HtmlSanitizer
       raise e
     end
 
-    def loop_string(string, scrubber)
-      string = ScrubHtml.new(string, scrubber).scrub!.to_html
-      old_string = string
-
+    # Scrubs until the HTML no longer changes, since parsing scrubbed HTML again can create new nodes.
+    # Returns the document of the last pass, so a following scrubber can run on it without another parse.
+    def scrub_until_unchanged(string, scrubber)
       loop do
-        string = ScrubHtml.new(string, scrubber).scrub!.to_html
-        break if string == old_string
+        document = ScrubHtml.new(string, scrubber).scrub!
+        html     = document.to_html
+        return document if html == string
 
-        old_string = string
+        string = html
       end
-
-      string
     end
   end
 end

@@ -32,12 +32,12 @@ class HtmlSanitizer
 
       wipe_scrubber = HtmlSanitizer::Scrubber::Wipe.new
 
-      string = loop_string(scrubbed.to_html, wipe_scrubber)
+      document = scrub_until_unchanged(scrubbed.to_html, wipe_scrubber)
 
       @remote_content_removed = wipe_scrubber.remote_content_removed
 
       link_scrubber = HtmlSanitizer::Scrubber::Link.new(web_app_url_prefix: web_app_url_prefix, external: external)
-      ScrubHtml.new(string, link_scrubber).scrub!.to_html
+      document.scrub!(link_scrubber).to_html
     end
 
     def web_app_url_prefix

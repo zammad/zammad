@@ -17,6 +17,19 @@ RSpec.describe HtmlSanitizer::Scrubber::Link do
       it { is_expected.to eq target }
     end
 
+    context 'when text holds several urls, trailing punctuation and a bare scheme' do
+      let(:input)  { 'See http://zammad.org, https://zammad.com/docs. Or call tel: now.' }
+      let(:target) { 'See <a href="http://zammad.org" rel="nofollow noreferrer noopener" target="_blank">http://zammad.org</a>, <a href="https://zammad.com/docs" rel="nofollow noreferrer noopener" target="_blank">https://zammad.com/docs</a>. Or call tel: now.' }
+
+      it { is_expected.to eq target }
+
+      it 'does not call the obsolete URI.extract' do
+        allow(URI).to receive(:extract).and_call_original
+        actual
+        expect(URI).not_to have_received(:extract)
+      end
+    end
+
     context 'when a has no href' do
       let(:input)  { '<a>link</a>' }
       let(:target) { 'link' }

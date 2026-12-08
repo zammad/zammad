@@ -263,5 +263,14 @@ RSpec.describe HtmlSanitizer::Strict, :aggregate_failures do
           .to eq('<a href="https://example.com/?no={ticket.number}" rel="nofollow noreferrer noopener" target="_blank" title="https://example.com/?no={ticket.number}">example</a>')
       end
     end
+
+    context 'when wiping does not change the HTML' do
+      it 'parses it twice' do
+        allow(ScrubHtml).to receive(:new).and_call_original
+
+        expect(sanitize('<div>Visit https://zammad.org</div>')).to eq('<div>Visit <a href="https://zammad.org" rel="nofollow noreferrer noopener" target="_blank">https://zammad.org</a></div>')
+        expect(ScrubHtml).to have_received(:new).twice
+      end
+    end
   end
 end

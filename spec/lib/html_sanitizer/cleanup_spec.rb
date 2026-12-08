@@ -10,5 +10,12 @@ RSpec.describe HtmlSanitizer::Cleanup do
 
       expect(described_class.new.sanitize(input)).to eq target
     end
+
+    it 'parses the HTML only until it no longer changes', :aggregate_failures do
+      allow(ScrubHtml).to receive(:new).and_call_original
+
+      expect(described_class.new.sanitize('<div>asd</div>')).to eq('<div>asd</div>')
+      expect(ScrubHtml).to have_received(:new).once
+    end
   end
 end

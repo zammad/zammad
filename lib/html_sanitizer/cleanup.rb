@@ -30,9 +30,8 @@ class HtmlSanitizer
 
     def cleanup_structure(string)
       empty_node_scrubber = HtmlSanitizer::Scrubber::RemoveLastEmptyNode.new
-      string = loop_string(string, empty_node_scrubber)
 
-      ScrubHtml.new(string, HtmlSanitizer::Scrubber::Cleanup.new).scrub!.to_html
+      scrub_until_unchanged(string, empty_node_scrubber).scrub!(HtmlSanitizer::Scrubber::Cleanup.new).to_html
     end
   end
 end

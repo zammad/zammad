@@ -4,6 +4,8 @@ class HtmlSanitizer
   module Scrubber
     class Link < Base
       LINKABLE_URL_SCHEMES = URI.scheme_list.keys.map(&:downcase) - ['mailto'] + ['tel']
+      # URI.extract builds this regexp again on every call, which is slow on large HTML bodies.
+      LINKABLE_URL_REGEXP  = URI::RFC2396_PARSER.make_regexp(LINKABLE_URL_SCHEMES)
 
       attr_reader :external, :web_app_url_prefix
 
@@ -85,9 +87,9 @@ class HtmlSanitizer
         return if node.content.exclude?(':')
         return if node.ancestors.map(&:name).intersect?(%w[a pre])
 
-        URI.extract(node.content, LINKABLE_URL_SCHEMES)
-          .map { |u| u.sub(%r{[,.]$}, '') } # URI::extract captures trailing dots/commas
-          .grep_v(%r{^[^:]+:$}) # URI::extract will match, e.g., 'tel:'
+        node.content.to_enum(:scan, LINKABLE_URL_REGEXP).map { Regexp.last_match(0) }
+          .map { |u| u.sub(%r{[,.]$}, '') } # the regexp captures trailing dots/commas
+          .grep_v(%r{^[^:]+:$}) # the regexp also matches a bare scheme, e.g., 'tel:'
       end
 
       def ensure_href_present(node)
