@@ -205,6 +205,30 @@ RSpec.describe CoreWorkflow::Custom::TicketDuplicateDetection, type: :model do
     end
   end
 
+  context 'when restricted to a role of the user' do
+    let(:action_user)    { agent1 }
+    let(:detection_role) { create(:role) }
+
+    before do
+      agent1.roles << detection_role
+      Setting.set('ticket_duplicate_detection_role_ids', [detection_role.id])
+    end
+
+    context 'when the role is active' do
+      it 'does return the duplicates' do
+        expect(result[:fill_in]['ticket_duplicate_detection']).to include(count: 2)
+      end
+    end
+
+    context 'when the role is inactive' do
+      before { detection_role.update!(active: false) }
+
+      it 'does not return anything' do
+        expect(result[:fill_in]['ticket_duplicate_detection']).to be_nil
+      end
+    end
+  end
+
   context 'when customer and duplication attributes contain title and customer #4643' do
     let(:customer) { create(:customer) }
     let(:ticket1) { create(:ticket, title: '123', group: ticket_group, customer: customer) }

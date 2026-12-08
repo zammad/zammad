@@ -83,7 +83,11 @@ class Auth::TwoFactor
   end
 
   def user_setup_required?
-    enabled? && !user_configured? && Setting.get('two_factor_authentication_enforce_role_ids').any? { |role_id| user.role_ids.include? role_id.to_i }
+    return false if !enabled? || user_configured?
+
+    active_role_ids = user.active_role_ids
+
+    Setting.get('two_factor_authentication_enforce_role_ids').any? { |role_id| active_role_ids.include? role_id.to_i }
   end
 
   def user_configured?

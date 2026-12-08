@@ -27,6 +27,8 @@ class Service::ContentTranslation::TicketArticle::AutoAllowed < Service::Base
 
     return true if role_ids.empty?
 
-    role_ids.any? { |role_id| user.role_ids.include?(role_id.to_i) }
+    user_role_ids = user.active_role_ids
+
+    role_ids.any? { |role_id| user_role_ids.include?(role_id.to_i) }
   end
 end

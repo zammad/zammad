@@ -39,6 +39,14 @@ describe RolePolicy do
       include_examples 'does not restrict fields', :show?
     end
 
+    context 'when user has an inactive role' do
+      let(:record) { create(:role, active: false) }
+
+      before { user.roles << record }
+
+      it { is_expected.to forbid_actions(:show) }
+    end
+
     context 'when user does not have access to role' do
       it { is_expected.to forbid_actions(:show) }
     end
@@ -53,6 +61,14 @@ describe RolePolicy do
       it { is_expected.to permit_actions(:show) }
 
       include_examples 'restricts fields', :show?
+    end
+
+    context 'when user has an inactive role' do
+      let(:record) { create(:role, active: false) }
+
+      before { user.roles << record }
+
+      it { is_expected.to forbid_actions(:show) }
     end
 
     context 'when user does not have access to role' do

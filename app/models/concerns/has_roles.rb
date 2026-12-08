@@ -31,6 +31,10 @@ module HasRoles
   # Told of every role added or removed, for the including model to override (see User::TerminatesSessions).
   def note_membership_change(_role); end
 
+  def active_role_ids
+    roles.where(active: true).pluck(:id)
+  end
+
   # Checks a given Group( ID) for given access(es) for the instance associated roles.
   #
   # @example Group ID param

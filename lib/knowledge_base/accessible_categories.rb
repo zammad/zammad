@@ -51,7 +51,7 @@ class KnowledgeBase
     #   the two have to stay in step.
     def self.cache_key(user, categories_filter: nil)
       fingerprint = Digest::MD5.hexdigest({
-        active_role_ids:          user.roles.where(active: true).pluck(:id).sort,
+        active_role_ids:          user.active_role_ids.sort,
         categories_filter:        Array(categories_filter).map(&:id).sort,
         category_cache_version:   KnowledgeBase::Category.all.cache_version,
         permission_cache_version: KnowledgeBase::Permission.all.cache_version,

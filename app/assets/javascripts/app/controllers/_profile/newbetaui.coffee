@@ -61,12 +61,7 @@ App.Config.set('NewBetaUI', {
   controller: ProfileNewBetaUI,
   permission: (controller) ->
     return false if !App.Config.get('ui_desktop_beta_switch')
-
-    role_ids = App.Config.get('ui_desktop_beta_switch_role_ids')
-
-    return false if not _.isEmpty(role_ids) and not _.some(role_ids, (role_id) ->
-      _.contains(App.User.current().role_ids, parseInt(role_id, 10))
-    )
+    return false if !App.DesktopBetaSwitch.isAvailableForUserRoles()
 
     controller.permissionCheck('user_preferences.beta_ui_switch')
 

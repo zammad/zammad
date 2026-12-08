@@ -51,6 +51,17 @@ RSpec.describe Service::ContentTranslation::TicketArticle::AutoAllowed do
       end
     end
 
+    context 'when the user has one of them, but it is inactive' do
+      let(:inactive_role) { create(:role, active: false) }
+      let(:role_ids)      { [inactive_role.id] }
+
+      before { agent.roles << inactive_role }
+
+      it 'refuses the user' do
+        expect(service).to be(false)
+      end
+    end
+
     context 'when the user has none of them' do
       let(:role_ids) { [create(:role).id] }
 

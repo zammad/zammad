@@ -189,6 +189,17 @@ RSpec.describe Auth::TwoFactor, current_user_id: 1 do
         expect(instance.user_setup_required?).to be(false)
       end
     end
+
+    context 'when the enforced role is deactivated' do
+      before do
+        Setting.set('two_factor_authentication_enforce_role_ids', [user_role.id])
+        user_role.update!(active: false)
+      end
+
+      it 'returns expected value' do
+        expect(instance.user_setup_required?).to be(false)
+      end
+    end
   end
 
   describe '#user_configured' do

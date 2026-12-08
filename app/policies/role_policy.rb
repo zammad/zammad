@@ -4,7 +4,7 @@ class RolePolicy < ApplicationPolicy
   def show?
     return true if admin?
 
-    if user.role_ids.include? record.id
+    if user.active_role_ids.include? record.id
       return agent? || customer_field_scope
     end
 

@@ -40,4 +40,52 @@ RSpec.describe Gql::Types::UserType, authenticated_as: :agent, type: :graphql do
       end
     end
   end
+
+  describe 'hasBetaUiSwitchAvailable' do
+    let(:agent)       { create(:agent) }
+    let(:switch_role) { create(:role) }
+    let(:query) do
+      <<~QUERY
+        query currentUser {
+          currentUser {
+            hasBetaUiSwitchAvailable
+          }
+        }
+      QUERY
+    end
+
+    let(:capability) { gql.result.data['hasBetaUiSwitchAvailable'] }
+
+    before do
+      agent.roles << switch_role
+      Setting.set('ui_desktop_beta_switch_role_ids', role_ids)
+
+      gql.execute(query)
+    end
+
+    context 'without configured roles' do
+      let(:role_ids) { [] }
+
+      it 'answers that the switch is available' do
+        expect(capability).to be(true)
+      end
+    end
+
+    context 'with an active configured role of the user' do
+      let(:role_ids) { [switch_role.id] }
+
+      it 'answers that the switch is available' do
+        expect(capability).to be(true)
+      end
+    end
+
+    context 'with an inactive configured role of the user' do
+      let(:switch_role) { create(:role, active: false) }
+      let(:role_ids)    { [switch_role.id] }
+
+      it 'answers that the switch is not available' do
+        expect(capability).to be(false)
+      end
+    end
+  end
 end

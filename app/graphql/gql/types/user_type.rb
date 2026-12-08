@@ -86,9 +86,10 @@ module Gql::Types
 
     def has_beta_ui_switch_available
       role_ids = Setting.get('ui_desktop_beta_switch_role_ids')
+      user_role_ids = @object.active_role_ids
 
       return false if !role_ids.empty? && role_ids.none? do |role_id|
-        @object.role_ids.include? role_id.to_i
+        user_role_ids.include? role_id.to_i
       end
 
       @object.permissions? 'user_preferences.beta_ui_switch'

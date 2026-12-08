@@ -2,15 +2,22 @@ class App.DesktopBetaSwitch
   @isSwitchDismissed: ->
     App.LocalStorage.get('beta-ui-switch-dismiss')
 
-  @isSwitchVisible: =>
-    return false if not App.Config.get('ui_desktop_beta_switch')
-
+  @isAvailableForUserRoles: ->
     role_ids = App.Config.get('ui_desktop_beta_switch_role_ids')
 
-    return false if not _.isEmpty(role_ids) and not _.some(role_ids, (role_id) ->
-      _.contains(App.User.current().role_ids, parseInt(role_id, 10))
+    return true if _.isEmpty(role_ids)
+
+    user_role_ids = App.User.current().role_ids
+
+    _.some(role_ids, (role_id) ->
+      role_id = parseInt(role_id, 10)
+
+      _.contains(user_role_ids, role_id) and App.Role.findNative(role_id)?.active is true
     )
 
+  @isSwitchVisible: =>
+    return false if not App.Config.get('ui_desktop_beta_switch')
+    return false if not @isAvailableForUserRoles()
     return false if not App.User.current()?.permission('user_preferences.beta_ui_switch')
     return false if @isSwitchDismissed()
 

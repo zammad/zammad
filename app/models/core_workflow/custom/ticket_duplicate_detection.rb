@@ -18,8 +18,10 @@ class CoreWorkflow::Custom::TicketDuplicateDetection < CoreWorkflow::Custom::Bac
   end
 
   def available_for_user?
+    user_role_ids = current_user.active_role_ids
+
     Setting.get('ticket_duplicate_detection_role_ids').any? do |role_id|
-      current_user.role_ids.include? role_id.to_i
+      user_role_ids.include? role_id.to_i
     end
   end
 
