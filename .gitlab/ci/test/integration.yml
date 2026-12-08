@@ -1,6 +1,16 @@
 include:
   - '.gitlab/ci/test/integration/*.yml'
 
+# variable_filters forces a selected job without an `allow_failure` of its own, so
+#   outside private branches this entry has to come first to keep it blocking.
+.integration_rule_fragments:
+  job_filter_blocking:
+    - if: $BROWSER_TEST_FILTER || $VITEST_BROWSER_TEST_FILTER
+      when: never
+    - if: $JOB_FILTER == $CI_JOB_NAME && $CI_COMMIT_REF_NAME !~ /^private/
+      when: always
+      allow_failure: false
+
 .template_integration:
   extends:
     - .template_ruby
@@ -10,6 +20,7 @@ include:
   #   below without an `allow_failure` of its own takes the job-level one.
   allow_failure: true
   rules:
+    - !reference [.integration_rule_fragments, job_filter_blocking]
     - !reference [.rule_fragments, variable_filters]
     - if: $CI_COMMIT_REF_NAME !~ /^private/
       when: on_success

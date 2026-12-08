@@ -20,6 +20,7 @@
   extends:
     - .template_integration_otrs
   rules:
+    - !reference [.integration_rule_fragments, job_filter_blocking]
     - !reference [.rule_fragments, variable_filters]
     - !reference [.rule_fragments, then_manual]
 
