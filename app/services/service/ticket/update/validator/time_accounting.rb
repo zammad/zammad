@@ -39,9 +39,24 @@ class Service::Ticket::Update::Validator
     def params
       { 'id' => @ticket.id }.merge(
         map_to_ids(@ticket_data).merge(
-          'article' => map_to_ids(@article_data),
+          'article' => map_to_ids(article_data_with_records),
         )
       )
+    end
+
+    # Core Workflow does not look up the article type and sender by name, as it does for the ticket.
+    #   Callers give them by name or leave them out, so resolve them as Service::Ticket::Article::Create does.
+    def article_data_with_records
+      article_data.merge(
+        type:   article_record(::Ticket::Article::Type, article_data[:type] || 'note'),
+        sender: article_record(::Ticket::Article::Sender, article_data[:sender].presence || 'Agent'),
+      )
+    end
+
+    def article_record(klass, value)
+      return value if value.is_a?(klass)
+
+      klass.lookup(name: value)
     end
 
     def map_to_ids(input)

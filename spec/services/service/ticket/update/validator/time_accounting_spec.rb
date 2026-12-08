@@ -61,6 +61,31 @@ RSpec.describe Service::Ticket::Update::Validator::TimeAccounting do
           it_behaves_like 'raising an error'
         end
 
+        context 'when article type and sender are given by name' do
+          let(:article_sender) { Ticket::Article::Sender.find_by(name: 'Customer') }
+          let(:article_data)   { { body: 'lipsum', type: article_type.name, internal: article_internal, sender: article_sender.name } }
+
+          it_behaves_like 'raising an error'
+        end
+
+        context 'when article type is blank' do
+          let(:article_data) { { body: 'lipsum', type: ' ', internal: article_internal, sender: article_sender.name } }
+
+          it_behaves_like 'not raising an error'
+        end
+
+        context 'when article type and sender are left out' do
+          let(:article_data) { { body: 'lipsum', internal: article_internal } }
+
+          it_behaves_like 'raising an error'
+        end
+
+        context 'when article type given by name does not match' do
+          let(:article_data) { { body: 'lipsum', type: 'phone', internal: article_internal, sender: article_sender.name } }
+
+          it_behaves_like 'not raising an error'
+        end
+
         context 'when article is present with time accounting data' do
           let(:article_data) { { body: 'lipsum', time_unit: 123 } }
 

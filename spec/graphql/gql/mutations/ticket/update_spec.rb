@@ -180,6 +180,28 @@ RSpec.describe Gql::Mutations::Ticket::Update, :aggregate_failures, type: :graph
             end
           end
         end
+
+        context 'when the time accounting condition checks the article type' do
+          let(:article_payload) { { body: 'dummy', type: 'phone' } }
+
+          before do
+            Setting.set('time_accounting', true)
+            Setting.set('time_accounting_selector', {
+                          'condition' => {
+                            'article.type_id' => { 'operator' => 'is', 'value' => [Ticket::Article::Type.lookup(name: 'phone').id.to_s] },
+                          },
+                        })
+          end
+
+          it 'returns the time accounting error' do
+            expect { gql.execute(query, variables: variables) }
+              .not_to change(Ticket::Article, :count)
+
+            expect(gql.result.data[:errors].first).to include(
+              'exception' => Gql::Types::Enum::BaseEnum.graphql_compatible_name('Service::Ticket::Update::Validator::TimeAccounting::Error'),
+            )
+          end
+        end
       end
 
       context 'with custom object_attribute', db_strategy: :reset do
