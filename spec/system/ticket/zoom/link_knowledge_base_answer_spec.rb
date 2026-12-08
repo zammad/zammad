@@ -272,6 +272,9 @@ RSpec.describe 'Ticket zoom > Link knowledge base answer', type: :system do
       wait_for_setting('vectordb_enabled', true)
 
       visit "#ticket/zoom/#{ticket.id}"
+
+      # The setting change below reaches the page only as a push.
+      wait_for_authenticated_session
     end
 
     it 'hides the features once an administrator disables it, without a reload' do
@@ -383,6 +386,9 @@ RSpec.describe 'Ticket zoom > Link knowledge base answer', type: :system do
       wait_for_setting('vectordb_enabled', true)
 
       visit "#ticket/zoom/#{ticket.id}"
+
+      # New articles and the embed job's ping reach the page only as pushes.
+      wait_for_authenticated_session
     end
 
     it 'shows a confirmation modal listing the suggestions before generating a new draft' do
@@ -768,6 +774,9 @@ RSpec.describe 'Ticket zoom > Link knowledge base answer', type: :system do
 
     before do
       visit "#ticket/zoom/#{ticket.id}"
+
+      # A link removed elsewhere reaches the page only as a push.
+      wait_for_authenticated_session
 
       within :active_content, '.link_kb_answers' do
         # A hash route change keeps the pointer where the previous example left it. Sitting still on
