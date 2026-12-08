@@ -435,7 +435,7 @@ importers:
         specifier: ^2.0.2
         version: 2.0.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))
       '@sa11y/vitest':
-        specifier: ^8.4.0
+        specifier: ^8.4.1
         version: 8.4.1(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       '@sinonjs/fake-timers':
         specifier: ^15.5.0
