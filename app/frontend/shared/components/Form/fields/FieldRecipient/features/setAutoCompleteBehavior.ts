@@ -2,9 +2,11 @@
 
 import { print } from 'graphql'
 
+import type { AutoCompleteOption } from '#shared/components/Form/fields/FieldAutocomplete/types.ts'
 import { AutocompleteSearchRecipientDocument } from '#shared/components/Form/fields/FieldRecipient/graphql/queries/autocompleteSearch/recipient.api.ts'
 
 import { emailFilterValueValidator, phoneFilterValueValidator } from './filterValueValidators.ts'
+import { keepSelectedSpelling } from './keepSelectedSpelling.ts'
 
 import type { FormKitNode } from '@formkit/core'
 
@@ -33,6 +35,10 @@ export const setAutoCompleteBehavior = (node: FormKitNode) => {
     props.filterInputPlaceholder = __('Search or enter email address…')
     props.filterValueValidator = emailFilterValueValidator
   }
+
+  // Read through the context, so that the options follow a changed selection.
+  props.autocompleteOptionsPreprocessor = (options: AutoCompleteOption[]) =>
+    keepSelectedSpelling(options, node.context?._value)
 
   props.gqlQuery = gqlQuery
 }

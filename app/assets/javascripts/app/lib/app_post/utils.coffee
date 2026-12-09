@@ -1402,6 +1402,9 @@ class App.Utils
         return false if _.isEmpty(address)
         _.contains(localEmailAddresses, address.toString().toLowerCase())
 
+      # see https://github.com/zammad/zammad/issues/2154
+      unquoteAddress = (address) -> address.replace(/'(\S+@\S+\.\S+)'/, '$1')
+
       article_created_by_email = undefined
       if article_created_by && article_created_by.email
         article_created_by_email = article_created_by.email.toLowerCase()
@@ -1414,6 +1417,8 @@ class App.Utils
           for sender in senders
             if sender && sender.match('@')
               senderIsLocal = isLocalAddress(sender)
+
+      senderIsCreator = _.some(senders, (sender) -> unquoteAddress(sender).toLowerCase() is article_created_by_email)
 
       # check if article recipient is local
       recipientIsLocal = false
@@ -1429,7 +1434,7 @@ class App.Utils
         articleNew.to = article.reply_to || article.to
 
       # sender is agent - sent via system
-      else if article.sender.name is 'Agent' && article_created_by_email && article.from && article.from.toString().toLowerCase().match(article_created_by_email) && !recipientIsLocal
+      else if article.sender.name is 'Agent' && senderIsCreator && !recipientIsLocal
         articleNew.to = article.to
 
       # sender was regular customer
@@ -1449,16 +1454,19 @@ class App.Utils
       addAddresses = (addressLine, line) ->
         recipients = App.Utils.parseAddressListLocal(addressLine)
 
-        recipients = recipients.map((r) -> r.toString().toLowerCase())
+        recipients = recipients.map(unquoteAddress)
+
         recipients = _.reject(recipients, (r) -> _.isEmpty(r))
         recipients = _.reject(recipients, (r) -> isLocalAddress(r))
-        recipients = _.reject(recipients, (r) -> recipientAddresses[r])
-        recipients = _.each(recipients, (r) -> recipientAddresses[r] = true)
+
+        # Compared in lowercase, returned as written: the local part may be case-sensitive.
+        recipients = _.filter(recipients, (r) ->
+          key = r.toString().toLowerCase()
+          return false if recipientAddresses[key]
+          recipientAddresses[key] = true
+        )
 
         recipients.push(line) if !_.isEmpty(line)
-
-        # see https://github.com/zammad/zammad/issues/2154
-        recipients = recipients.map((a) -> a.replace(/'(\S+@\S+\.\S+)'/, '$1'))
 
         recipients.join(', ')
 

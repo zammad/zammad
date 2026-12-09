@@ -181,7 +181,8 @@ class Service::AI::Tool::CreateArticle::Preparation < Service::Base
   def prepare_email_recipients
     data[:to] = email_recipients(:to)
     invalid('Email requires explicit to recipients. Read the ticket customer or selected message first.') if data[:to].empty?
-    data[:cc] = email_recipients(:cc) - data[:to]
+    to = data[:to].map(&:downcase)
+    data[:cc] = email_recipients(:cc).reject { |address| to.include?(address.downcase) }
   end
 
   def prepare_email_subject
@@ -201,9 +202,9 @@ class Service::AI::Tool::CreateArticle::Preparation < Service::Base
       invalid("#{field} contains an invalid email address.") if addresses.empty?
       addresses.map do |address|
         invalid("#{field} contains an invalid email address.") if !EmailAddressValidation.new(address.address).valid?
-        address.address.downcase
+        address.address
       end
-    end.uniq
+    end.uniq(&:downcase)
   rescue Mail::Field::ParseError
     invalid("#{field} contains an invalid email address.")
   end

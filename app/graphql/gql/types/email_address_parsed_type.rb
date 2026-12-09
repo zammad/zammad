@@ -11,7 +11,7 @@ module Gql::Types
     field :is_system_address, Boolean, description: 'Is email added as system EmailAddress?', null: false
 
     def is_system_address
-      EmailAddress.exists? email: @object[:email_address]
+      EmailAddress.exists? email: @object[:email_address]&.downcase
     end
   end
 end

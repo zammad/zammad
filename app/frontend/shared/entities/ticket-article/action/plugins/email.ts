@@ -29,7 +29,7 @@ const canReplyAll = (article: TicketArticle) => {
   const foreignRecipients = addresses
     .flatMap((address) => address?.parsed || [])
     .filter((address) => address.emailAddress && !address.isSystemAddress)
-    .map((address) => address.emailAddress)
+    .map((address) => address.emailAddress?.toLowerCase())
   return uniq(foreignRecipients).length > 1
 }
 

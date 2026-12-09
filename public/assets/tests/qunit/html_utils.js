@@ -2812,6 +2812,60 @@ QUnit.test('check getRecipientArticle format', assert => {
   verify = App.Utils.getRecipientArticle(ticket, article, article.created_by, article.type)
   assert.deepEqual(verify, result)
 
+  // the address of the agent holds characters with a meaning in regular expressions
+  article = {
+    message_id: 'message_id8',
+    created_by: {
+      login: 'login',
+      firstname: 'Jane',
+      lastname: 'Agent',
+      email: 'jane+support@example.com',
+    },
+    type: {
+      name: 'email',
+    },
+    sender: {
+      name: 'Agent',
+    },
+    from: 'Jane Agent <jane+support@example.com>',
+    to: 'customer@example.com',
+  }
+  result = {
+    to:          'customer@example.com',
+    cc:          '',
+    body:        '',
+    in_reply_to: 'message_id8',
+  }
+  verify = App.Utils.getRecipientArticle(ticket, article, article.created_by, article.type)
+  assert.deepEqual(verify, result)
+
+  // the address of the agent is in single quotes
+  article.from = "'Jane+Support@example.com'"
+  verify = App.Utils.getRecipientArticle(ticket, article, article.created_by, article.type)
+  assert.deepEqual(verify, result)
+
+  // the address of the agent is only a part of the sender address
+  article.from = 'Other <otherjane+support@example.com>'
+  result = {
+    to:          'otherjane+support@example.com',
+    cc:          '',
+    body:        '',
+    in_reply_to: 'message_id8',
+  }
+  verify = App.Utils.getRecipientArticle(ticket, article, article.created_by, article.type)
+  assert.deepEqual(verify, result)
+
+  // the address of the agent is only in the name of the sender
+  article.from = '"jane+support@example.com via Portal" <noreply@example.com>'
+  result = {
+    to:          'noreply@example.com',
+    cc:          '',
+    body:        '',
+    in_reply_to: 'message_id8',
+  }
+  verify = App.Utils.getRecipientArticle(ticket, article, article.created_by, article.type)
+  assert.deepEqual(verify, result)
+
   customer = {
     login: 'login',
     firstname: 'firstname',
@@ -2951,7 +3005,7 @@ QUnit.test('check getRecipientArticle format', assert => {
     cc: 'zammad@example.com, customer@example.com',
   }
   result = {
-    to:          'customer@example.com, agent@example.com',
+    to:          'customeR@EXAMPLE.com, agent@example.com',
     cc:          'zammad@example.com',
     body:        '',
     in_reply_to: 'message_id12',
@@ -2988,7 +3042,7 @@ QUnit.test('check getRecipientArticle format', assert => {
     cc: 'zammad@example.com, customer2@example.com',
   }
   result = {
-    to:          'customer@example.com, agent@example.com',
+    to:          'customeR@EXAMPLE.com, Agent@Example.com',
     cc:          'customer2@example.com',
     body:        '',
     in_reply_to: 'message_id13',
@@ -3033,7 +3087,7 @@ QUnit.test('check getRecipientArticle format', assert => {
     cc: 'zammad@example.com, customer2@example.com',
   }
   result = {
-    to:          'customer@example.com, agent@example.com',
+    to:          'customeR@EXAMPLE.com, Agent@Example.com',
     cc:          'customer2@example.com',
     body:        '',
     in_reply_to: 'message_id14',
@@ -3072,7 +3126,7 @@ QUnit.test('check getRecipientArticle format', assert => {
     cc: 'zammad@example.com, customer2@example.com',
   }
   result = {
-    to:          'customer@example.com, agent@example.com',
+    to:          'customeR@EXAMPLE.com, agent@example.com',
     cc:          'customer2@example.com',
     body:        '',
     in_reply_to: 'message_id15',
@@ -3279,7 +3333,7 @@ QUnit.test('check getRecipientArticle format', assert => {
     cc: '',
   }
   result = {
-    to:          'agent@example.com',
+    to:          'Agent@Example.com',
     cc:          '',
     body:        '',
     in_reply_to: 'message_id20',
@@ -3318,7 +3372,7 @@ QUnit.test('check getRecipientArticle format', assert => {
     cc: '',
   }
   result = {
-    to:          'agent@example.com',
+    to:          'Agent@Example.com',
     cc:          '',
     body:        '',
     in_reply_to: 'message_id20',
@@ -3510,6 +3564,73 @@ QUnit.test('check getRecipientArticle format', assert => {
     in_reply_to: 'message_id22',
   }
   verify = App.Utils.getRecipientArticle(ticket, article, article.created_by, article.type, email_addresses)
+  assert.deepEqual(verify, result)
+
+  // Addresses keep their case, duplicates are found regardless of it (#6497)
+
+  article = {
+    type: {
+      name: 'email',
+    },
+    sender: {
+      name: 'Customer',
+    },
+    from: 'Platform <Notify+AbCdEf@Example.com>',
+    to: 'Zammad@example.com, Other+XyZ@example.com',
+    cc: 'notify+abcdef@example.com, Third+QrS@example.com',
+    message_id: 'message_id23',
+    created_by: {
+      login: 'login',
+      firstname: 'firstname',
+      lastname: 'lastname',
+      email: 'notify+abcdef@example.com',
+    },
+  }
+  email_addresses = [{ email: 'zammad@example.com'}]
+  result = {
+    to:          'Notify+AbCdEf@Example.com',
+    cc:          '',
+    body:        '',
+    in_reply_to: 'message_id23',
+  }
+  verify = App.Utils.getRecipientArticle(ticket, article, article.created_by, article.type, email_addresses)
+  assert.deepEqual(verify, result)
+
+  result = {
+    to:          'Other+XyZ@example.com, Notify+AbCdEf@Example.com',
+    cc:          'Third+QrS@example.com',
+    body:        '',
+    in_reply_to: 'message_id23',
+  }
+  verify = App.Utils.getRecipientArticle(ticket, article, article.created_by, article.type, email_addresses, true)
+  assert.deepEqual(verify, result)
+
+  // An address in single quotes is the same recipient as the plain one
+
+  article = {
+    type: {
+      name: 'email',
+    },
+    sender: {
+      name: 'Customer',
+    },
+    from: "'Notify+AbCdEf@Example.com'",
+    to: "'Zammad@example.com', Notify+AbCdEf@Example.com, Other+XyZ@example.com",
+    message_id: 'message_id24',
+    created_by: {
+      login: 'login',
+      firstname: 'firstname',
+      lastname: 'lastname',
+      email: 'notify+abcdef@example.com',
+    },
+  }
+  result = {
+    to:          'Other+XyZ@example.com, Notify+AbCdEf@Example.com',
+    cc:          '',
+    body:        '',
+    in_reply_to: 'message_id24',
+  }
+  verify = App.Utils.getRecipientArticle(ticket, article, article.created_by, article.type, email_addresses, true)
   assert.deepEqual(verify, result)
 
 });

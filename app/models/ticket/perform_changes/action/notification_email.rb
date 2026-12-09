@@ -209,7 +209,12 @@ class Ticket::PerformChanges::Action::NotificationEmail < Ticket::PerformChanges
         recipient_email = valid_recipient_address(recipient_email)
         next if recipient_email.blank?
 
-        next if recipients_checked.include?(recipient_email)
+        duplicate = recipients_checked.index { |checked| checked.downcase == recipient_email.downcase }
+        if duplicate
+          # User records store the address in lowercase, the article keeps it as written.
+          recipients_checked[duplicate] = recipient_email if recipient_email != recipient_email.downcase
+          next
+        end
 
         next if !send_recipient_notification?(recipient_email)
 
@@ -269,7 +274,7 @@ class Ticket::PerformChanges::Action::NotificationEmail < Ticket::PerformChanges
 
   def send_recipient_notification?(recipient_email)
     # do not send notification if system address
-    return false if EmailAddress.exists?(email: recipient_email)
+    return false if EmailAddress.exists?(email: recipient_email.downcase)
 
     return false if trigger_based_notification_blocked?(recipient_email)
 
@@ -283,7 +288,7 @@ class Ticket::PerformChanges::Action::NotificationEmail < Ticket::PerformChanges
   end
 
   def trigger_based_notification_blocked?(recipient_email)
-    users = User.where(email: recipient_email)
+    users = User.where(email: recipient_email.downcase)
 
     users.any? do |user|
       blocked_in_days = user.mail_delivery_failed_blocked_days
@@ -302,13 +307,13 @@ class Ticket::PerformChanges::Action::NotificationEmail < Ticket::PerformChanges
       Mail::AddressList.new(recipient_email).addresses.each do |address|
         recipient_email = address.address
         email_address_validation = EmailAddressValidation.new(recipient_email)
-        return recipient_email.downcase.strip if email_address_validation.valid?
+        return recipient_email.strip if email_address_validation.valid?
       end
     rescue
       if recipient_email.present?
         return if recipient_email !~ %r{^.+?<(.+?@.+?)>$}
 
-        recipient_email = $1.downcase.strip
+        recipient_email = $1.strip
 
         email_address_validation = EmailAddressValidation.new(recipient_email)
         return recipient_email if email_address_validation.valid?
@@ -355,7 +360,7 @@ class Ticket::PerformChanges::Action::NotificationEmail < Ticket::PerformChanges
         ticket_id: id,
         sender:    article_sender_system,
         type:      article_type_email,
-      ).where('ticket_articles.created_at > ? AND ticket_articles.to LIKE ?', Time.zone.now - minutes.minutes, "%#{SqlHelper.quote_like(recipient_email)}%").count
+      ).where('ticket_articles.created_at > ? AND ticket_articles.to ILIKE ?', Time.zone.now - minutes.minutes, "%#{SqlHelper.quote_like(recipient_email)}%").count
 
       next if already_sent < count
 
@@ -376,7 +381,7 @@ class Ticket::PerformChanges::Action::NotificationEmail < Ticket::PerformChanges
       already_sent = Ticket::Article.where(
         sender: article_sender_system,
         type:   article_type_email,
-      ).where('ticket_articles.created_at > ? AND ticket_articles.to LIKE ?', Time.zone.now - minutes.minutes, "%#{SqlHelper.quote_like(recipient_email)}%").count
+      ).where('ticket_articles.created_at > ? AND ticket_articles.to ILIKE ?', Time.zone.now - minutes.minutes, "%#{SqlHelper.quote_like(recipient_email)}%").count
       next if already_sent < count
 
       Rails.logger.error "Send no trigger based notification to #{recipient_email} because already sent #{count} in total within last #{minutes} minutes (loop protection set by setting ticket_trigger_loop_protection_articles_total)"

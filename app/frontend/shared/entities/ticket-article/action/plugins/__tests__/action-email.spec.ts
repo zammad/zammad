@@ -160,6 +160,28 @@ describe('email permissions', () => {
       expect(actions.find((action) => action.name === 'email-reply-all')).toBeUndefined()
     })
 
+    it('reply-all action is not available for agent with email article from customer whose address is repeated in another case', () => {
+      const { ticket, article } = setupAction()
+      article.sender = {
+        __typename: 'TicketArticleSender',
+        name: EnumTicketArticleSenderName.Customer,
+      }
+      article.from = {
+        raw: '',
+        parsed: [{ emailAddress: 'Notify+AbCdEf@Example.com', isSystemAddress: false }],
+      }
+      article.to = {
+        raw: '',
+        parsed: [{ emailAddress: 'zammad@example.com', isSystemAddress: true }],
+      }
+      article.cc = {
+        raw: '',
+        parsed: [{ emailAddress: 'notify+abcdef@example.com', isSystemAddress: false }],
+      }
+      const actions = createTestArticleActions(ticket, article)
+      expect(actions.find((action) => action.name === 'email-reply-all')).toBeUndefined()
+    })
+
     it('reply-all action is available for agent with email article from customer and multiple unique emails', () => {
       const { ticket, article } = setupAction()
       article.sender = {

@@ -112,6 +112,44 @@ describe('Form - Field - Recipient - Features', () => {
 
     expect(await wrapper.findByText('add new phone number')).toBeInTheDocument()
   })
+
+  it('shows a suggestion for a selected address in another case as selected', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...testProps,
+        contact: 'email',
+        debounceInterval: 0,
+        value: ['Notify+AbCdEf@Example.com'],
+        options: [{ value: 'Notify+AbCdEf@Example.com', label: 'Notify+AbCdEf@Example.com' }],
+      },
+    })
+
+    await wrapper.events.click(await wrapper.findByLabelText('Recipient'))
+
+    mockAutocompleteSearchRecipientQuery({
+      autocompleteSearchRecipient: [
+        { value: 'notify+abcdef@example.com', label: 'Nicole Braun', disabled: false },
+      ],
+    })
+
+    await wrapper.events.type(wrapper.getByRole('searchbox'), 'Nicole')
+
+    await waitForAutocompleteSearchRecipientQueryCalls()
+
+    const option = await wrapper.findByRole('option', { name: /Nicole Braun/ })
+
+    expect(option).toHaveAttribute('aria-selected', 'true')
+
+    await wrapper.events.click(option)
+
+    // Picking a selected option unselects it instead of adding the address a second time.
+    await waitFor(() => {
+      const emittedInput = wrapper.emitted().inputRaw as Array<Array<InputEvent>> | undefined
+
+      expect(emittedInput?.at(-1)?.[0]).toEqual([])
+    })
+  })
 })
 
 describe('Form - Field - Recipient - Query', () => {

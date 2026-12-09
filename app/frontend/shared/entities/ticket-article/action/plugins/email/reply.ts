@@ -1,6 +1,5 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import { uniq } from 'lodash-es'
 import { effectScope } from 'vue'
 
 import { claimInlineImages } from '#shared/components/Form/fields/FieldEditor/features/image-handler/inlineImageUploads.ts'
@@ -63,22 +62,23 @@ const areAddressesSystem = (address?: Maybe<AddressesField>) => {
   return address.parsed.some((address) => address.isSystemAddress)
 }
 
+// see https://github.com/zammad/zammad/issues/2154
+const unquoteAddress = (email: string) => email.replace(/'(\S+@\S+\.\S+)'/, '$1')
+
 const prepareEmails = (emailsSeen: Set<string>, emails: string[], newEmail?: string[]) => {
-  const filteredEmails = emails
-    .map((email) => email.toLowerCase())
-    .filter((email) => {
-      if (!email || emailsSeen.has(email)) return false
-      return true
-    })
+  // Compared in lowercase, returned as written: the local part may be case-sensitive.
+  const filteredEmails = emails.map(unquoteAddress).filter((email) => {
+    const key = email.toLowerCase()
+    if (!email || emailsSeen.has(key)) return false
+    emailsSeen.add(key)
+    return true
+  })
 
   if (newEmail) {
     filteredEmails.push(...newEmail)
   }
 
-  filteredEmails.forEach((email) => emailsSeen.add(email))
-
-  // see https://github.com/zammad/zammad/issues/2154
-  return uniq(filteredEmails).map((a) => a.replace(/'(\S+@\S+\.\S+)'/, '$1'))
+  return filteredEmails
 }
 
 const prepareAllEmails = (
@@ -119,8 +119,9 @@ const getRecipientArticle = (ticket: TicketById, article: TicketArticle, all = f
     !recipientIsSystem &&
     sender === EnumTicketArticleSenderName.Agent &&
     senderEmail &&
-    article.from?.parsed?.some((address) =>
-      address.emailAddress?.toLowerCase().includes(senderEmail),
+    article.from?.parsed?.some(
+      (address) =>
+        unquoteAddress(address.emailAddress ?? '').toLowerCase() === senderEmail.toLowerCase(),
     )
 
   if (senderIsSystem) {

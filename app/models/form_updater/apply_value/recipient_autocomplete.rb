@@ -21,34 +21,20 @@ class FormUpdater::ApplyValue::RecipientAutocomplete < FormUpdater::ApplyValue::
 
   private
 
+  # The address stays as stored: user records hold it in lowercase, but the local part may be case-sensitive.
   def user_or_email(recipient)
+    option = { value: recipient, label: recipient }
+
     user = find_user_by_recipient(recipient)
+    option[:heading] = user.fullname if user
 
-    if !user
-      return [
-        recipient,
-        {
-          value: recipient,
-          label: recipient,
-        }
-      ]
-    end
-
-    [
-      user.email,
-      {
-        value:   user.email,
-        label:   user.email,
-        heading: user.fullname,
-      }
-    ]
+    [recipient, option]
   end
 
+  # The search would also match other users whose fields contain the address.
   def find_user_by_recipient(recipient)
-    ::User.search(
-      query:        recipient,
-      limit:        1,
-      current_user: context[:current_user],
-    ).first
+    return if !::User.search_preferences(context[:current_user])
+
+    ::User.where.not(id: 1).find_by(email: recipient.downcase)
   end
 end

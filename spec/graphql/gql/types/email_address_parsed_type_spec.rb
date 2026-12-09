@@ -14,6 +14,14 @@ RSpec.describe Gql::Types::EmailAddressParsedType do
     it 'is system address' do
       expect(instance.is_system_address).to be_truthy
     end
+
+    context 'when the address is written in another case' do
+      let(:instance) { described_class.send(:new, { email_address: 'Test@Zammad.org', name: 'test' }, nil) }
+
+      it 'is system address' do
+        expect(instance.is_system_address).to be_truthy
+      end
+    end
   end
 
   context 'when not added as system email' do

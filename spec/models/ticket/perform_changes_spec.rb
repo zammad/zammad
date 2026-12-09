@@ -467,6 +467,117 @@ RSpec.describe 'Ticket::PerformChanges', :aggregate_failures do
         expect(NotificationFactory::Mailer).not_to have_received(:template)
       end
     end
+
+    context 'when the address of the last sender has uppercase letters' do
+      let(:sender_address) { 'Notify+AbCdEf@Example.com' }
+      let(:recipient)      { 'article_last_sender' }
+      let!(:article)       { create(:ticket_article, ticket: object, from: "Platform <#{sender_address}>") }
+      let(:trigger) do
+        build(:trigger,
+              perform: {
+                'notification.email' => {
+                  body:      'Sample notification',
+                  recipient: recipient,
+                  subject:   'Sample subject'
+                }
+              })
+      end
+
+      before do
+        object.group.update(email_address: create(:email_address))
+      end
+
+      it 'sends the notification to the address as it was written' do
+        expect { object.perform_changes(trigger, 'trigger', { article_id: article.id }, 1) }
+          .to change { object.articles.reload.count }.by(1)
+
+        expect(object.articles.last).to have_attributes(to: sender_address)
+      end
+
+      context 'when the sender line cannot be parsed as an address list' do
+        let!(:article) { create(:ticket_article, ticket: object, from: "invalid sender, realname <#{sender_address}>") }
+
+        it 'sends the notification to the address as it was written' do
+          object.perform_changes(trigger, 'trigger', { article_id: article.id }, 1)
+
+          expect(object.articles.reload.last).to have_attributes(to: sender_address)
+        end
+      end
+
+      context 'when the customer has the same address' do
+        let(:recipient) { %w[article_last_sender ticket_customer] }
+
+        before do
+          object.customer.update!(email: sender_address)
+        end
+
+        it 'sends the notification to the address once' do
+          object.perform_changes(trigger, 'trigger', { article_id: article.id }, 1)
+
+          expect(object.articles.reload.last).to have_attributes(to: sender_address)
+        end
+
+        context 'when the customer comes first in the recipient list' do
+          let(:recipient) { %w[ticket_customer article_last_sender] }
+
+          it 'sends the notification once to the address as it was written' do
+            object.perform_changes(trigger, 'trigger', { article_id: article.id }, 1)
+
+            expect(object.articles.reload.last).to have_attributes(to: sender_address)
+          end
+        end
+      end
+
+      context 'when another recipient has an address that only matches in a Unicode case fold' do
+        let(:sender_address) { 'info@straße.de' }
+        let(:recipient)      { %w[article_last_sender ticket_customer] }
+
+        before do
+          object.customer.update!(email: 'info@strasse.de')
+        end
+
+        it 'sends the notification to both addresses' do
+          object.perform_changes(trigger, 'trigger', { article_id: article.id }, 1)
+
+          expect(object.articles.reload.last).to have_attributes(to: 'info@straße.de, info@strasse.de')
+        end
+      end
+
+      context 'when the address is a system address' do
+        before do
+          create(:email_address, email: sender_address.downcase)
+        end
+
+        it 'sends no notification' do
+          expect { object.perform_changes(trigger, 'trigger', { article_id: article.id }, 1) }
+            .not_to change { object.articles.reload.count }
+        end
+      end
+
+      context 'when mail delivery to the user of the address failed' do
+        before do
+          create(:customer, email: sender_address, preferences: { mail_delivery_failed: true, mail_delivery_failed_data: 1.second.ago })
+        end
+
+        it 'sends no notification' do
+          expect { object.perform_changes(trigger, 'trigger', { article_id: article.id }, 1) }
+            .not_to change { object.articles.reload.count }
+        end
+      end
+
+      context 'when the loop protection limit is reached by notifications to the lowercased address' do
+        before do
+          Setting.set('ticket_trigger_loop_protection_articles_per_ticket', { 10 => 1 })
+
+          create(:ticket_article, ticket: object, sender_name: 'System', type_name: 'email', to: sender_address.downcase)
+        end
+
+        it 'sends no notification' do
+          expect { object.perform_changes(trigger, 'trigger', { article_id: article.id }, 1) }
+            .not_to change { object.articles.reload.count }
+        end
+      end
+    end
   end
 
   context 'with a notification trigger' do

@@ -28,6 +28,7 @@ export const autoCompleteProps = [
   'dialogEmptyMessage',
   'options',
   'initialOptionBuilder',
+  'autocompleteOptionsPreprocessor',
   'sorting',
   'complexValue',
   'clearValue',

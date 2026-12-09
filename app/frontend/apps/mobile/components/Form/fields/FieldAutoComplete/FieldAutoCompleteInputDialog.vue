@@ -126,7 +126,8 @@ const autocompleteQueryResultOptions = computed(
 )
 
 const autocompleteOptions = computed(() => {
-  const result = cloneDeep(autocompleteQueryResultOptions.value) || []
+  const queryOptions = cloneDeep(autocompleteQueryResultOptions.value) || []
+  const result = props.context.autocompleteOptionsPreprocessor?.(queryOptions) ?? queryOptions
 
   if (
     props.context.allowUnknownValues &&

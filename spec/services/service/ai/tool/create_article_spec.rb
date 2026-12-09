@@ -38,9 +38,9 @@ RSpec.describe Service::AI::Tool::CreateArticle, :aggregate_failures, performs_j
     expect(result[:structuredContent]).to include('outcome' => 'saved', 'type' => 'phone')
   end
 
-  it 'normalizes and deduplicates explicit email recipients and CC' do
-    result = call(arguments.merge(to: ['CUSTOMER@example.com', 'Customer <customer@example.com>'], cc: ['customer@example.com', 'Alex <alex@example.com>']))
-    expect(result[:structuredContent]).to include('to' => 'customer@example.com', 'cc' => 'alex@example.com')
+  it 'deduplicates explicit email recipients and CC in any case and keeps the address as written' do
+    result = call(arguments.merge(to: ['Customer+AbC@example.com', 'Customer <customer+abc@example.com>'], cc: ['customer+abc@example.com', 'Alex <alex@example.com>']))
+    expect(result[:structuredContent]).to include('to' => 'Customer+AbC@example.com', 'cc' => 'alex@example.com')
   end
 
   it 'treats plain text as text, not HTML or an inline attachment' do

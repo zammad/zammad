@@ -77,12 +77,12 @@ const mockQueryResult = (query: string, limit: number): AutocompleteSearchRecipi
   }
 }
 
-const mockClient = () => {
+const mockClient = (result?: AutocompleteSearchRecipientQuery) => {
   const mockApolloClient = createMockClient()
 
   mockApolloClient.setRequestHandler(AutocompleteSearchRecipientDocument, (variables) => {
     return Promise.resolve({
-      data: mockQueryResult(variables.query, variables.limit),
+      data: result ?? mockQueryResult(variables.query, variables.limit),
     })
   })
 
@@ -208,5 +208,81 @@ describe('Form - Field - Recipient - Features', () => {
 
     expect(selectOptions).toHaveLength(1)
     expect(selectOptions[0]).toHaveTextContent('+499876543210')
+  })
+})
+
+describe('Form - Field - Recipient - Selected address in another case', () => {
+  beforeAll(() => {
+    mockClient({
+      autocompleteSearchRecipient: [
+        {
+          __typename: 'AutocompleteEntry',
+          value: 'notify+abcdef@example.com',
+          label: 'Nicole Braun',
+          labelPlaceholder: null,
+          heading: null,
+          headingPlaceholder: null,
+          disabled: false,
+          icon: null,
+        },
+      ],
+    })
+  })
+
+  afterAll(() => {
+    mockClient()
+  })
+
+  it('shows a suggestion for a selected address in another case as selected', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...testProps,
+        multiple: true,
+        debounceInterval: 0,
+        value: ['Notify+AbCdEf@Example.com'],
+        options: [{ value: 'Notify+AbCdEf@Example.com', label: 'Notify+AbCdEf@Example.com' }],
+      },
+    })
+
+    await wrapper.events.click(wrapper.getByLabelText('Select…'))
+
+    await wrapper.events.type(wrapper.getByRole('searchbox'), 'Nicole')
+
+    const option = await wrapper.findByRole('option', { name: /Nicole Braun/ })
+
+    expect(option).toHaveAttribute('aria-selected', 'true')
+
+    await wrapper.events.click(option)
+
+    // Picking a selected option unselects it instead of adding the address a second time.
+    await waitFor(() => {
+      const emittedInput = wrapper.emitted().inputRaw as Array<Array<InputEvent>> | undefined
+
+      expect(emittedInput?.at(-1)?.[0]).toEqual([])
+    })
+  })
+
+  it('offers an address typed as selected only once', async () => {
+    const wrapper = renderComponent(FormKit, {
+      ...wrapperParameters,
+      props: {
+        ...testProps,
+        multiple: true,
+        debounceInterval: 0,
+        value: ['Notify+AbCdEf@Example.com'],
+        options: [{ value: 'Notify+AbCdEf@Example.com', label: 'Notify+AbCdEf@Example.com' }],
+      },
+    })
+
+    await wrapper.events.click(wrapper.getByLabelText('Select…'))
+
+    await wrapper.events.type(wrapper.getByRole('searchbox'), 'Notify+AbCdEf@Example.com')
+
+    expect(await wrapper.findByRole('option', { name: /Nicole Braun/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    expect(wrapper.getAllByRole('option')).toHaveLength(1)
   })
 })
