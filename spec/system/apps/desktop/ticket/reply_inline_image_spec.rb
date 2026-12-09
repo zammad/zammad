@@ -85,7 +85,7 @@ RSpec.describe 'Desktop > Ticket > Reply with inline image', app: :desktop_view,
 
       open_desktop('/')
 
-      page.get_by_role('button', name: 'Show notifications').click
+      page.get_by_role('button', name: 'Notifications', exact: true).click
       page.get_by_role('link', name: "#{other_agent.fullname} created ticket").click
 
       wait_for_form_to_settle("form-ticket-edit-#{ticket.id}")

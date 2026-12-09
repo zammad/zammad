@@ -7,9 +7,21 @@ import { nextTick, ref } from 'vue'
 import renderComponent from '#tests/support/components/renderComponent.ts'
 import { mockLocale } from '#tests/support/mock-locale.ts'
 
+import { useKeyboardShortcutHintsEnabled } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHintsEnabled.ts'
+
 vi.mock('#shared/composables/useTouchDevice.ts', () => ({
   useTouchDevice: vi.fn().mockReturnValue({ isTouchDevice: { value: true } }),
 }))
+
+const { platform } = vi.hoisted(() => ({ platform: { isMac: false } }))
+
+vi.mock('#shared/utils/browser.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('#shared/utils/browser.ts')>()),
+  isMac: () => platform.isMac,
+}))
+
+const keysOf = (tooltip: HTMLElement) =>
+  Array.from(tooltip.querySelectorAll('kbd')).map((key) => key.textContent)
 
 describe('TooltipDirective', () => {
   describe('on non-touch device', () => {
@@ -318,6 +330,148 @@ describe('TooltipDirective', () => {
 
       expect(target).not.toHaveAttribute('aria-description')
       expect(target).not.toHaveAttribute('data-tooltip')
+    })
+  })
+
+  describe('keyboard shortcut hints', () => {
+    const { isEnabled: areHintsEnabled } = useKeyboardShortcutHintsEnabled()
+
+    beforeEach(() => {
+      platform.isMac = false
+      areHintsEnabled.value = true
+    })
+
+    afterEach(() => {
+      areHintsEnabled.value = false
+    })
+
+    const showTooltipOf = async (view: ReturnType<typeof renderComponent>, text: string) => {
+      await view.events.hover(view.getByText(text))
+
+      return waitFor(() => view.getByRole('tooltip', { hidden: true }))
+    }
+
+    it('shows the keys after the message', async () => {
+      const view = renderComponent({
+        template: `<button v-tooltip="'Format as bold'" aria-keyshortcuts="Control+B">Bold</button>`,
+      })
+
+      const tooltip = await showTooltipOf(view, 'Bold')
+
+      expect(tooltip).toHaveTextContent(/^Format as bold\s*CtrlB$/)
+      expect(keysOf(tooltip)).toEqual(['Ctrl', 'B'])
+      expect(tooltip).toHaveAttribute('aria-hidden', 'true')
+
+      await view.events.unhover(view.getByText('Bold'))
+    })
+
+    it('draws the symbols of macOS', async () => {
+      platform.isMac = true
+
+      const view = renderComponent({
+        template: `<button v-tooltip="'Format as bold'" aria-keyshortcuts="Meta+B">Bold</button>`,
+      })
+
+      const tooltip = await showTooltipOf(view, 'Bold')
+
+      expect(keysOf(tooltip)).toEqual(['Command', 'B'])
+      expect(tooltip.querySelector('kbd svg')).toHaveAttribute('aria-hidden', 'true')
+
+      await view.events.unhover(view.getByText('Bold'))
+    })
+
+    it('joins the steps of a sequence with "then"', async () => {
+      const view = renderComponent({
+        template: `<button v-tooltip="'Mention a user'" aria-keyshortcuts="@ @">Mention</button>`,
+      })
+
+      const tooltip = await showTooltipOf(view, 'Mention')
+
+      expect(keysOf(tooltip)).toEqual(['@', '@'])
+      expect(tooltip).toHaveTextContent(/^Mention a user\s*@\s*then\s*@$/)
+
+      await view.events.unhover(view.getByText('Mention'))
+    })
+
+    it('shows the keys with the supportive modifier', async () => {
+      const view = renderComponent({
+        template: `<button v-tooltip.supportive="'Open the note'" aria-keyshortcuts="X">Note</button>`,
+      })
+
+      const tooltip = await showTooltipOf(view, 'Note')
+
+      expect(tooltip).toHaveTextContent('Open the note')
+      expect(keysOf(tooltip)).toEqual(['X'])
+
+      await view.events.unhover(view.getByText('Note'))
+    })
+
+    it('shows no keys while the hints are off', async () => {
+      areHintsEnabled.value = false
+
+      const view = renderComponent({
+        template: `<button v-tooltip="'Format as bold'" aria-keyshortcuts="Control+B">Bold</button>`,
+      })
+
+      const tooltip = await showTooltipOf(view, 'Bold')
+
+      expect(tooltip).toHaveTextContent(/^Format as bold$/)
+      expect(keysOf(tooltip)).toEqual([])
+
+      await view.events.unhover(view.getByText('Bold'))
+    })
+
+    it('shows no keys without the attribute', async () => {
+      const view = renderComponent({
+        template: `<button v-tooltip="'Format as bold'">Bold</button>`,
+      })
+
+      const tooltip = await showTooltipOf(view, 'Bold')
+
+      expect(keysOf(tooltip)).toEqual([])
+
+      await view.events.unhover(view.getByText('Bold'))
+    })
+
+    it('reads the attribute again on every hover', async () => {
+      const keyboardShortcuts = ref<string | undefined>('Control+B')
+
+      const view = renderComponent({
+        template: `<button v-tooltip="'Format as bold'" :aria-keyshortcuts="keyboardShortcuts">Bold</button>`,
+        setup: () => ({ keyboardShortcuts }),
+      })
+
+      expect(keysOf(await showTooltipOf(view, 'Bold'))).toEqual(['Ctrl', 'B'])
+
+      await view.events.unhover(view.getByText('Bold'))
+
+      keyboardShortcuts.value = undefined
+      await nextTick()
+
+      expect(keysOf(await showTooltipOf(view, 'Bold'))).toEqual([])
+
+      await view.events.unhover(view.getByText('Bold'))
+    })
+
+    it('leaves no keys behind for the next tooltip', async () => {
+      const view = renderComponent({
+        template: `
+          <button v-tooltip="'Format as bold'" aria-keyshortcuts="Control+B">Bold</button>
+          <button v-tooltip="'Plain message'">Plain</button>
+        `,
+      })
+
+      expect(keysOf(await showTooltipOf(view, 'Bold'))).toEqual(['Ctrl', 'B'])
+
+      await view.events.unhover(view.getByText('Bold'))
+      await waitFor(() => expect(view.queryByRole('tooltip', { hidden: true })).toBeNull())
+
+      const tooltip = await showTooltipOf(view, 'Plain')
+
+      expect(tooltip).toHaveTextContent(/^Plain message$/)
+      expect(keysOf(tooltip)).toEqual([])
+
+      await view.events.unhover(view.getByText('Plain'))
     })
   })
 })

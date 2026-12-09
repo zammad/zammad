@@ -5,6 +5,7 @@ import { computed, toRefs } from 'vue'
 import { useRouter } from 'vue-router'
 
 import type { Sizes } from '#shared/components/CommonIcon/types.ts'
+import { useKeyboardShortcutHint } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHint.ts'
 import type { ObjectLike } from '#shared/types/utils.ts'
 import getUuid from '#shared/utils/getUuid.ts'
 
@@ -57,6 +58,10 @@ const { filteredMenuItems, singleMenuItemPresent, singleMenuItem } = usePopoverM
 const instanceId = getUuid()
 const menuId = computed(() => `popover-${instanceId}`)
 
+const { attribute: singleActionKeyboardShortcutAttribute } = useKeyboardShortcutHint(
+  () => singleMenuItem.value?.keyboardShortcut,
+)
+
 const singleActionAriaLabel = computed(() => {
   if (typeof singleMenuItem.value?.ariaLabel === 'function') {
     return singleMenuItem.value.ariaLabel(props.entity)
@@ -101,6 +106,7 @@ const router = useRouter()
         v-tooltip="$t(singleActionAriaLabel)"
         class="flex focus-visible-app-default"
         :aria-label="$t(singleActionAriaLabel)"
+        :aria-keyshortcuts="singleActionKeyboardShortcutAttribute"
         :disabled="disabled"
         :link="singleMenuItem.link"
       >
@@ -119,6 +125,7 @@ const router = useRouter()
         :size="buttonSize"
         :disabled="disabled"
         :aria-label="$t(singleActionAriaLabel)"
+        :aria-keyshortcuts="singleActionKeyboardShortcutAttribute"
         :icon="singleMenuItem?.icon"
         :icon-class="singleMenuItem?.iconClass"
         @click="singleMenuItem?.onClick?.(props.entity as ObjectLike, router)"

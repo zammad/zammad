@@ -46,7 +46,6 @@ const slotActionsConfig = computed(() =>
   (props.actions as ActionItem[]).map((action) => ({
     key: action.key,
     hasSubmenu: !!action.subMenu,
-    // keyboardShortcut: action.shortcut :TODO
   })),
 )
 

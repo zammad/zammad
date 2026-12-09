@@ -11,5 +11,6 @@ export default <AvatarMenuPlugin>{
   noCloseOnClick: true,
   order: 100,
   component: AvatarMenuAppearanceItem,
+  keyboardShortcut: 'toggle-dark-mode',
   permission: 'user_preferences.appearance',
 }

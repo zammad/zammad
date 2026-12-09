@@ -2,6 +2,7 @@
 
 import { EXTENSION_NAME as TEXT_TOOL_EXTENSION_NAME } from '#shared/components/Form/fields/FieldEditor/extensions/AiAssistantTextTools.ts'
 import type { LinkFormVariant } from '#shared/components/Form/fields/FieldEditor/features/link/types.ts'
+import type { KeyboardShortcutKey } from '#shared/composables/useKeyboardShortcut/types.ts'
 import type {
   KnowledgeBaseAnswerSuggestionsQuery,
   MentionSuggestionsQuery,
@@ -250,6 +251,8 @@ export interface EditorButton {
   attributes?: Record<string, unknown>
   command?: (e: MouseEvent) => void
   disabled?: boolean
+  /** The catalogue row of the key that runs the same command, named on the button and menu entry. */
+  keyboardShortcut?: KeyboardShortcutKey
   showDivider?: boolean
   dividerClass?: string
   permission?: string

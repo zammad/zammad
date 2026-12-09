@@ -3,6 +3,7 @@
 import { renderComponent } from '#tests/support/components/index.ts'
 import { mockPermissions } from '#tests/support/mock-permissions.ts'
 
+import { changeStoredFlag } from '#shared/composables/useKeyboardShortcut/__tests__/support/changeStoredFlag.ts'
 import { createDummyTicket } from '#shared/entities/ticket-article/__tests__/mocks/ticket.ts'
 import type { AppSpecificTicketArticleType } from '#shared/entities/ticket-article/action/plugins/types.ts'
 
@@ -174,6 +175,64 @@ describe('FloatingToolbar', () => {
       })
 
       expect(wrapper.queryByRole('toolbar')).not.toBeInTheDocument()
+    })
+  })
+
+  describe('keyboard shortcut of the note button', () => {
+    beforeEach(async () => {
+      await changeStoredFlag(null)
+    })
+
+    it('names it for an agent on an editable ticket', () => {
+      mockPermissions(['ticket.agent'])
+
+      const wrapper = renderToolbar()
+
+      expect(wrapper.getByRole('button', { name: 'Add internal note' })).toHaveAttribute(
+        'aria-keyshortcuts',
+        'X',
+      )
+    })
+
+    it('names nothing on a ticket that is not editable', () => {
+      mockPermissions(['ticket.agent'])
+
+      const wrapper = renderToolbar({
+        ticket: createDummyTicket({ defaultPolicy: { update: false, agentReadAccess: true } }),
+      })
+
+      expect(wrapper.getByRole('button', { name: 'Add internal note' })).not.toHaveAttribute(
+        'aria-keyshortcuts',
+      )
+    })
+
+    it('names nothing for an agent who is the customer of the ticket', () => {
+      mockPermissions(['ticket.agent', 'ticket.customer'])
+
+      const wrapper = renderToolbar({
+        ticket: customerTicket(),
+        ticketArticleTypes: [...agentTicketArticleTypes, ...customerTicketArticleTypes],
+      })
+
+      wrapper.getByRole('button', { name: 'Add internal note' }).click()
+
+      expect(wrapper.emitted('show-article-form')).toEqual([['web', expect.any(Function)]])
+      expect(wrapper.getByRole('button', { name: 'Add internal note' })).not.toHaveAttribute(
+        'aria-keyshortcuts',
+      )
+    })
+
+    it('names nothing for a customer', () => {
+      mockPermissions(['ticket.customer'])
+
+      const wrapper = renderToolbar({
+        ticket: customerTicket(),
+        ticketArticleTypes: customerTicketArticleTypes,
+      })
+
+      expect(wrapper.getByRole('button', { name: 'Add reply' })).not.toHaveAttribute(
+        'aria-keyshortcuts',
+      )
     })
   })
 })

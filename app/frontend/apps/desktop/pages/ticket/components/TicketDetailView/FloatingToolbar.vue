@@ -3,6 +3,7 @@
 <script setup lang="ts">
 import { computed, toRef } from 'vue'
 
+import { useKeyboardShortcutHint } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHint.ts'
 import type { TicketById } from '#shared/entities/ticket/types.ts'
 import type { AppSpecificTicketArticleType } from '#shared/entities/ticket-article/action/plugins/types.ts'
 import { useSessionStore } from '#shared/stores/session.ts'
@@ -36,9 +37,17 @@ const emit = defineEmits<{
 const { hasPermission } = useSessionStore()
 const isAgentUser = computed(() => hasPermission('ticket.agent'))
 
-const { defaultArticleType } = useArticleReply(
+const { defaultArticleType, isTicketEditable } = useArticleReply(
   toRef(props, 'ticket'),
   toRef(props, 'ticketArticleTypes'),
+)
+
+// The button opens the note box like the shortcut only where it adds a note, which it does not for
+//   the customer of the ticket, also when they are an agent.
+const { attribute: keyboardShortcutAttribute } = useKeyboardShortcutHint(() =>
+  isTicketEditable.value && defaultArticleType.value?.articleType === 'note'
+    ? 'open-note-box'
+    : undefined,
 )
 
 const hidePrimaryAction = computed(
@@ -71,6 +80,7 @@ const handleShowArticleForm = () => {
     <template v-if="defaultArticleType" #primary-action>
       <CommonButton
         v-tooltip="isAgentUser ? $t('Add internal note') : $t('Add reply')"
+        :aria-keyshortcuts="keyboardShortcutAttribute"
         size="medium"
         :variant="isAgentUser ? 'tertiary' : 'primary'"
         :icon="isAgentUser ? 'pencil-square' : 'web'"

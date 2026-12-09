@@ -73,7 +73,7 @@ RSpec.describe 'Desktop > Ticket > Shared Drafts', app: :desktop_view, authentic
     perform_enqueued_jobs
 
     as_user(agent2) do
-      page.get_by_role('button', name: 'Show notifications').click
+      page.get_by_role('button', name: 'Notifications', exact: true).click
       page.get_by_role('link', name: "#{agent1.fullname} updated ticket").click
 
       expect(page).to have_url(%r{/tickets/#{ticket.id}$})

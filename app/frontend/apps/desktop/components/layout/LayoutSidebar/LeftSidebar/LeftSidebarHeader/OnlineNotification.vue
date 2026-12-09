@@ -6,6 +6,7 @@ import { useRouter } from 'vue-router'
 
 import { useActivityMessage } from '#shared/composables/activity-message/useActivityMessage.ts'
 import { useConfirmation } from '#shared/composables/useConfirmation.ts'
+import { useKeyboardShortcutHint } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHint.ts'
 import { useOnlineNotificationSound } from '#shared/composables/useOnlineNotification/useOnlineNotificationSound.ts'
 import { useOnlineNotificationActions } from '#shared/entities/online-notification/composables/useOnlineNotificationActions.ts'
 import { useOnlineNotificationCount } from '#shared/entities/online-notification/composables/useOnlineNotificationCount.ts'
@@ -32,6 +33,8 @@ const { unseenCount, notificationsCountSubscription } = useOnlineNotificationCou
 const { popover, popoverTarget, toggle, open, close } = usePopover()
 
 useSidebarPopoverShortcut('notifications', () => toggle(true))
+
+const { attribute: keyboardShortcutAttribute } = useKeyboardShortcutHint('notifications')
 
 const { play, isEnabled } = useOnlineNotificationSound()
 
@@ -206,6 +209,7 @@ defineOptions({
       id="app-online-notification"
       ref="popoverTarget"
       v-bind="$attrs"
+      :aria-keyshortcuts="keyboardShortcutAttribute"
       @show="toggle(true)"
     >
       <slot />

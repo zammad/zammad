@@ -14,6 +14,9 @@ import {
   getEditorComponents,
   initializeEditorComponents,
 } from '#shared/components/Form/initializeFieldEditor.ts'
+import { changeStoredFlag } from '#shared/composables/useKeyboardShortcut/__tests__/support/changeStoredFlag.ts'
+import { enableKeyboardShortcutHints } from '#shared/composables/useKeyboardShortcut/__tests__/support/enableKeyboardShortcutHints.ts'
+import { KEYBOARD_SHORTCUT_HINTS_STORAGE_KEY } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHintsEnabled.ts'
 import { i18n } from '#shared/i18n.ts'
 import getUuid from '#shared/utils/getUuid.ts'
 
@@ -21,6 +24,14 @@ import FieldEditorActionMenu from '#desktop/components/Form/fields/FieldEditor/F
 import { FIELD_EDITOR_OPTIONS } from '#desktop/components/Form/fields/FieldEditor/useFieldEditorOptions.ts'
 
 import FieldEditorActionBar from '../FieldEditorActionBar.vue'
+
+const { platform } = vi.hoisted(() => ({ platform: { isMac: false } }))
+
+vi.mock('#shared/utils/browser.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('#shared/utils/browser.ts')>()),
+  isMac: () => platform.isMac,
+}))
+
 // not actually executed in a unit test, should speed up tests
 vi.mock('@tiptap/vue-3', () => {
   return {
@@ -530,5 +541,105 @@ describe('overflow menu', () => {
     await nextTick()
 
     expect(view.queryByIconName('three-dots-vertical')).not.toBeInTheDocument()
+  })
+})
+
+describe('keyboard shortcuts of the actions', () => {
+  const openHeadings = async () => {
+    const view = renderActionBar(undefined, {
+      ...editorStub(),
+      state: { selection: { empty: true } },
+    })
+
+    await view.events.click(view.getByRole('button', { name: 'Add heading' }))
+
+    return { view, headings: await view.findAllByRole('button', { name: /^Heading [1-3]$/ }) }
+  }
+
+  beforeEach(async () => {
+    platform.isMac = false
+    mockPermissions(['ticket.agent'])
+    await changeStoredFlag(null)
+    await changeStoredFlag(null, KEYBOARD_SHORTCUT_HINTS_STORAGE_KEY)
+  })
+
+  afterEach(async () => {
+    await changeStoredFlag(null)
+    await changeStoredFlag(null, KEYBOARD_SHORTCUT_HINTS_STORAGE_KEY)
+  })
+
+  it.each([
+    ['Format as bold', 'Meta+B', 'Control+B'],
+    ['Format as italic', 'Meta+I', 'Control+I'],
+    ['Format as underlined', 'Meta+U', 'Control+U'],
+    ['Format as strikethrough', 'Meta+S', 'Control+S'],
+    ['Remove formatting', 'Control+Alt+F', 'Control+Shift+F'],
+    ['Insert divider', 'Control+Alt+Z', 'Control+Shift+Z'],
+    ['Add ordered list', 'Control+Alt+K', 'Control+Shift+K'],
+    ['Add bullet list', 'Control+Alt+L', 'Control+Shift+L'],
+    ['Mention user', '@ @', '@ @'],
+    ['Insert knowledge base answer', '? ?', '? ?'],
+    ['Insert text from text module', ': :', ': :'],
+  ])('names the keys of %s on macOS and elsewhere', (name, mac, other) => {
+    platform.isMac = true
+
+    const macView = renderActionBar()
+
+    expect(macView.getByRole('button', { name })).toHaveAttribute('aria-keyshortcuts', mac)
+
+    macView.unmount()
+    platform.isMac = false
+
+    const view = renderActionBar()
+
+    expect(view.getByRole('button', { name })).toHaveAttribute('aria-keyshortcuts', other)
+  })
+
+  it.each(['Format as quoted text', 'Insert inline code', 'Insert code block', 'Add heading'])(
+    'names no keys for %s',
+    (name) => {
+      const view = renderActionBar()
+
+      expect(view.getByRole('button', { name })).not.toHaveAttribute('aria-keyshortcuts')
+    },
+  )
+
+  it('keeps the keys while keyboard shortcuts are switched off', async () => {
+    await changeStoredFlag('false')
+
+    const view = renderActionBar()
+
+    expect(view.getByRole('button', { name: 'Format as bold' })).toHaveAttribute(
+      'aria-keyshortcuts',
+      'Control+B',
+    )
+  })
+
+  it('names the keys of the headings in the sub-menu, and shows them with the hints on', async () => {
+    await enableKeyboardShortcutHints()
+
+    const { headings } = await openHeadings()
+
+    expect(
+      headings.map((heading) => [
+        heading.getAttribute('aria-keyshortcuts'),
+        [...heading.querySelectorAll('kbd')].map((key) => key.textContent),
+      ]),
+    ).toEqual([
+      ['Control+Shift+1', ['Ctrl', 'Shift', '1']],
+      ['Control+Shift+2', ['Ctrl', 'Shift', '2']],
+      ['Control+Shift+3', ['Ctrl', 'Shift', '3']],
+    ])
+  })
+
+  it('names every catalogue row on one action at most', async () => {
+    const { view } = await openHeadings()
+
+    const attributes = [...view.baseElement.querySelectorAll('[aria-keyshortcuts]')].map(
+      (element) => element.getAttribute('aria-keyshortcuts'),
+    )
+
+    expect(attributes).toHaveLength(14)
+    expect(new Set(attributes).size).toBe(attributes.length)
   })
 })

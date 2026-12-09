@@ -8,7 +8,7 @@ defineEmits<{
 
 <template>
   <button
-    :aria-label="$t('Show notifications')"
+    v-tooltip="$t('Notifications')"
     class="rounded-full outline-blue-800 focus-visible:outline"
     @click="$emit('show', $event)"
   >

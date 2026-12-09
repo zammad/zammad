@@ -2,6 +2,7 @@
 
 import renderComponent from '#tests/support/components/renderComponent.ts'
 
+import { enableKeyboardShortcutHints } from '#shared/composables/useKeyboardShortcut/__tests__/support/enableKeyboardShortcutHints.ts'
 import type { ObjectLike } from '#shared/types/utils.ts'
 
 import CommonActionMenu from '#desktop/components/CommonActionMenu/CommonActionMenu.vue'
@@ -106,6 +107,45 @@ describe('CommonActionMenu', () => {
       })
 
       expect(view.getByLabelText('Custom Action Menu Label')).toBeInTheDocument()
+    })
+  })
+
+  describe('keyboard shortcut of an action', () => {
+    beforeEach(enableKeyboardShortcutHints)
+
+    it('names and shows the keys of an action in the menu', async () => {
+      const view = await renderActionMenu([
+        ...actions,
+        { key: 'logout', label: 'Sign out', keyboardShortcut: 'logout', show: () => true },
+      ])
+
+      await view.events.click(view.getByIconName('three-dots-vertical'))
+
+      const control = view.getByRole('button', { name: 'Sign out' })
+
+      expect(control).toHaveAttribute('aria-keyshortcuts', 'Shift+L')
+      expect(control.querySelectorAll('kbd')).toHaveLength(2)
+    })
+
+    it.each([
+      ['button', 'button', {}],
+      ['link', 'link', { link: '/logout' }],
+    ] as const)('names it on a single action %s', async (_, role, item) => {
+      const view = await renderActionMenu([
+        {
+          key: 'logout',
+          label: 'Sign out',
+          icon: 'box-arrow-in-right',
+          keyboardShortcut: 'logout',
+          show: () => true,
+          ...item,
+        },
+      ])
+
+      expect(view.getByRole(role, { name: 'Sign out' })).toHaveAttribute(
+        'aria-keyshortcuts',
+        'Shift+L',
+      )
     })
   })
 

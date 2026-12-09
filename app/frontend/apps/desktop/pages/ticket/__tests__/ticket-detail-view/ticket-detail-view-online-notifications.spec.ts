@@ -53,7 +53,7 @@ describe('Ticket detail: sidebar - online notifications', () => {
         },
       })
 
-      const notificationsButton = await view.findByLabelText('Show notifications')
+      const notificationsButton = await view.findByLabelText('Notifications')
 
       await view.events.click(notificationsButton)
 
@@ -85,11 +85,11 @@ describe('Ticket detail: sidebar - online notifications', () => {
         },
       })
 
-      const notificationsButton = await view.findByLabelText('Show notifications')
+      const notificationsButton = await view.findByLabelText('Notifications')
 
       await view.events.click(notificationsButton)
 
-      const list = await view.findByRole('region', { name: 'Show notifications' })
+      const list = await view.findByRole('region', { name: 'Notifications' })
 
       expect(within(list).getByText('No unread notifications.')).toBeInTheDocument()
 

@@ -7,7 +7,10 @@ import { renderComponent } from '#tests/support/components/index.ts'
 import { mockApplicationConfig } from '#tests/support/mock-applicationConfig.ts'
 import { mockPermissions } from '#tests/support/mock-permissions.ts'
 
+import { changeStoredFlag } from '#shared/composables/useKeyboardShortcut/__tests__/support/changeStoredFlag.ts'
 import { keyboardShortcutCatalogue } from '#shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts'
+import { getKeyboardShortcutKeyDisplay } from '#shared/composables/useKeyboardShortcut/keyboardShortcutKeys.ts'
+import { KEYBOARD_SHORTCUT_HINTS_STORAGE_KEY } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHintsEnabled.ts'
 import { KEYBOARD_SHORTCUTS_STORAGE_KEY } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutsEnabled.ts'
 import { cleanupMarkup } from '#shared/utils/markup.ts'
 
@@ -27,20 +30,14 @@ const renderDialog = () =>
     router: true,
   })
 
-const ARROW_LABELS: Record<string, string> = {
-  arrowup: '▲',
-  arrowdown: '▼',
-  arrowleft: '◀',
-  arrowright: '▶',
-}
-
 const keysOfRow = (row: HTMLElement) =>
   Array.from(row.querySelectorAll('kbd')).map((key) => key.textContent)
 
 describe('KeyboardShortcutsDialog.vue', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     platform.isMac = false
-    localStorage.removeItem(KEYBOARD_SHORTCUTS_STORAGE_KEY)
+    await changeStoredFlag(null)
+    await changeStoredFlag(null, KEYBOARD_SHORTCUT_HINTS_STORAGE_KEY)
     mockApplicationConfig({ dashboard: true })
     mockPermissions(['ticket.agent', 'user_preferences.appearance'])
   })
@@ -74,7 +71,9 @@ describe('KeyboardShortcutsDialog.vue', () => {
         subGroup.entries.forEach((entry, index) => {
           expect(rows[index]).toHaveTextContent(cleanupMarkup(entry.description))
           expect(keysOfRow(rows[index])).toEqual(
-            entry.displayKeys.other.flat().map((key) => ARROW_LABELS[key] ?? key),
+            entry.displayKeys.other
+              .flat()
+              .map((key) => getKeyboardShortcutKeyDisplay(key, 'other').label),
           )
         })
       })
@@ -153,8 +152,8 @@ describe('KeyboardShortcutsDialog.vue', () => {
   })
 
   it.each([
-    ['macOS', true, ['cmd', 'b'], ['ctrl', 'option', 'f']],
-    ['the other operating systems', false, ['ctrl', 'b'], ['ctrl', 'shift', 'f']],
+    ['macOS', true, ['Command', 'B'], ['Control', 'Option', 'F']],
+    ['the other operating systems', false, ['Ctrl', 'B'], ['Ctrl', 'Shift', 'F']],
   ])('shows the keys of %s', (_, isMac, boldKeys, removeFormattingKeys) => {
     platform.isMac = isMac
 
@@ -167,6 +166,32 @@ describe('KeyboardShortcutsDialog.vue', () => {
     expect(
       keysOfRow(rows.find((row) => row.textContent?.includes('Removes the formatting'))!),
     ).toEqual(removeFormattingKeys)
+  })
+
+  it('draws the modifier keys of macOS as symbols named for screen readers', () => {
+    platform.isMac = true
+
+    const view = renderDialog()
+
+    const row = view.getByText('Removes the formatting').closest('li')!
+
+    expect(getByIconName(row, 'ctrl')).toHaveAttribute('aria-hidden', 'true')
+    expect(getByIconName(row, 'option')).toHaveAttribute('aria-hidden', 'true')
+    expect(keysOfRow(row)).toEqual(['Control', 'Option', 'F'])
+
+    const submit = view.getByText('Confirm/submit dialog').closest('li')!
+
+    expect(getByIconName(submit, 'command')).toBeInTheDocument()
+    expect(keysOfRow(submit)).toEqual(['Command', 'Enter'])
+  })
+
+  it('names the modifier keys elsewhere and shows Enter by name', () => {
+    const view = renderDialog()
+
+    const submit = view.getByText('Confirm/submit dialog').closest('li')!
+
+    expect(keysOfRow(submit)).toEqual(['Ctrl', 'Enter'])
+    expect(submit.querySelector('svg')).toBeNull()
   })
 
   it('draws the arrow keys as icons', () => {
@@ -207,7 +232,7 @@ describe('KeyboardShortcutsDialog.vue', () => {
     expect(localStorage.getItem(KEYBOARD_SHORTCUTS_STORAGE_KEY)).toBeNull()
   })
 
-  it('keeps the list and the switch usable while the shortcuts are off', async () => {
+  it('keeps the list and the shortcut switch usable while the shortcuts are off', async () => {
     const view = renderDialog()
 
     const list = view.getByTestId('keyboard-shortcuts-list')
@@ -219,5 +244,55 @@ describe('KeyboardShortcutsDialog.vue', () => {
     expect(list).not.toContainElement(
       view.getByRole('switch', { name: 'Enable keyboard shortcuts' }),
     )
+  })
+
+  it.each([
+    ['an agent', ['ticket.agent', 'user_preferences.appearance']],
+    ['a customer', ['ticket.customer', 'user_preferences.appearance']],
+  ])('offers the hint switch to %s, off by default', (_, permissions) => {
+    mockPermissions(permissions)
+
+    const view = renderDialog()
+
+    const hintSwitch = view.getByRole('switch', { name: 'Show shortcut hints when possible' })
+
+    expect(hintSwitch).toBeEnabled()
+    expect(hintSwitch).not.toBeChecked()
+  })
+
+  it('turns the hints on and off', async () => {
+    const view = renderDialog()
+
+    const hintSwitch = view.getByRole('switch', { name: 'Show shortcut hints when possible' })
+
+    await view.events.click(hintSwitch)
+
+    expect(hintSwitch).toBeChecked()
+    expect(localStorage.getItem(KEYBOARD_SHORTCUT_HINTS_STORAGE_KEY)).toBe('true')
+
+    await view.events.click(hintSwitch)
+
+    expect(hintSwitch).not.toBeChecked()
+    expect(localStorage.getItem(KEYBOARD_SHORTCUT_HINTS_STORAGE_KEY)).toBe('false')
+    expect(localStorage.getItem(KEYBOARD_SHORTCUTS_STORAGE_KEY)).toBeNull()
+  })
+
+  it('disables the hint switch with its state kept while the shortcuts are off', async () => {
+    const view = renderDialog()
+
+    const shortcutSwitch = view.getByRole('switch', { name: 'Enable keyboard shortcuts' })
+    const hintSwitch = view.getByRole('switch', { name: 'Show shortcut hints when possible' })
+
+    await view.events.click(hintSwitch)
+    await view.events.click(shortcutSwitch)
+
+    expect(hintSwitch).toBeDisabled()
+    expect(hintSwitch).toBeChecked()
+    expect(localStorage.getItem(KEYBOARD_SHORTCUT_HINTS_STORAGE_KEY)).toBe('true')
+
+    await view.events.click(shortcutSwitch)
+
+    expect(hintSwitch).toBeEnabled()
+    expect(hintSwitch).toBeChecked()
   })
 })

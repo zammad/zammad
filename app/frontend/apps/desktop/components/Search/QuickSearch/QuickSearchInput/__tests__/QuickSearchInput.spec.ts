@@ -5,6 +5,7 @@ import { ref } from 'vue'
 import renderComponent, { getTestRouter } from '#tests/support/components/renderComponent.ts'
 import { waitForNextTick } from '#tests/support/utils.ts'
 
+import { changeStoredFlag } from '#shared/composables/useKeyboardShortcut/__tests__/support/changeStoredFlag.ts'
 import emitter from '#shared/utils/emitter.ts'
 
 import { consumeSearchFieldFocusRequest } from '#desktop/components/Search/searchFieldFocus.ts'
@@ -128,5 +129,22 @@ describe('QuickSearchInput', () => {
     expect(modelValue.value).toBe('preferences.idoit.object_ids:26')
     expect(searchActive.value).toBe(true)
     expect(wrapper.getByRole('searchbox', { name: 'Search…' })).toHaveFocus()
+  })
+
+  it('names the search shortcut on the field without a tooltip', async () => {
+    await changeStoredFlag(null)
+
+    const { wrapper } = renderQuickSearchInput()
+
+    const field = wrapper.getByRole('searchbox', { name: 'Search…' })
+
+    expect(field).toHaveAttribute('aria-keyshortcuts', 'S')
+    expect(field).not.toHaveAttribute('data-tooltip')
+
+    await changeStoredFlag('false')
+
+    expect(field).not.toHaveAttribute('aria-keyshortcuts')
+
+    await changeStoredFlag(null)
   })
 })

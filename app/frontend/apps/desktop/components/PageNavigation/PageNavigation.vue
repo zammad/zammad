@@ -4,6 +4,7 @@
 import { nextTick, computed } from 'vue'
 import { useRouter } from 'vue-router'
 
+import { useKeyboardShortcutHints } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHint.ts'
 import { useSessionStore } from '#shared/stores/session.ts'
 import emitter from '#shared/utils/emitter.ts'
 
@@ -35,6 +36,8 @@ const router = useRouter()
 const { hasPermission } = useSessionStore()
 
 const { toggleSidebar } = useSidebarDisplay(SidebarName.Primary)
+
+const { attributeOf: keyboardShortcutAttributeOf } = useKeyboardShortcutHints()
 
 const openSearch = () => {
   toggleSidebar(false)
@@ -76,6 +79,7 @@ const isRouteActive = (name: string) =>
               <CommonButton
                 v-if="collapsed"
                 v-tooltip="$t('Open quick search')"
+                :aria-keyshortcuts="keyboardShortcutAttributeOf('search')"
                 class="shrink-0 text-neutral-400! hover:outline-blue-900"
                 size="large"
                 variant="neutral"
@@ -105,6 +109,7 @@ const isRouteActive = (name: string) =>
               <CommonButton
                 v-else-if="collapsed"
                 v-tooltip="$t(item.route.meta.title)"
+                :aria-keyshortcuts="keyboardShortcutAttributeOf(item.route.meta.keyboardShortcut)"
                 :class="navigationIconButtonClass"
                 size="large"
                 variant="neutral"
@@ -119,6 +124,7 @@ const isRouteActive = (name: string) =>
                   { [navigationItemHighlightClass]: isRouteActive(item.route.name) },
                 ]"
                 :link="item.route.path.replace(/\/:\w+/, '')"
+                :aria-keyshortcuts="keyboardShortcutAttributeOf(item.route.meta.keyboardShortcut)"
                 :exact-active-class="`w-full ${navigationItemHighlightClass}`"
                 internal
               >

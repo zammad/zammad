@@ -3,6 +3,9 @@
 import { useEventListener } from '@vueuse/core'
 import { effectScope, h, render, type AppContext, type FunctionDirective, type VNode } from 'vue'
 
+import CommonKeyboardShortcutKeys from '#shared/components/CommonKeyboardShortcutKeys/CommonKeyboardShortcutKeys.vue'
+import { parseKeyboardShortcutAttribute } from '#shared/composables/useKeyboardShortcut/keyboardShortcutKeys.ts'
+import { useKeyboardShortcutHintsEnabled } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHintsEnabled.ts'
 import { useLocaleStore } from '#shared/stores/locale.ts'
 
 import type { TooltipModifiers } from './types'
@@ -27,10 +30,12 @@ const tooltipScope = effectScope(true)
 let appContext: AppContext | null = null
 let tooltipVNode: VNode | null = null
 let tooltipMessageVNode: VNode | null = null
+let tooltipKeysVNode: VNode | null = null
 
 const ensureTooltipNode = () => {
   if (!tooltipVNode) {
     tooltipMessageVNode = h('p')
+    tooltipKeysVNode = h('span', { class: 'tooltip-keys' })
     tooltipVNode = h(
       'div',
       {
@@ -38,7 +43,7 @@ const ensureTooltipNode = () => {
         class: 'tooltip',
         style: { display: 'none', pointerEvents: 'none' },
       },
-      [tooltipMessageVNode],
+      [tooltipMessageVNode, tooltipKeysVNode],
     )
     tooltipVNode.appContext = appContext
 
@@ -48,7 +53,17 @@ const ensureTooltipNode = () => {
   return {
     tooltip: tooltipVNode.el as HTMLElement,
     message: tooltipMessageVNode!.el as HTMLElement,
+    keys: tooltipKeysVNode!.el as HTMLElement,
   }
+}
+
+// The attribute separates alternatives and steps alike, and every entry is shown as a step here.
+//   Only the rows with keys side by side have alternatives, and none of them is hinted.
+const renderKeys = (container: HTMLElement, steps: string[][]) => {
+  const vnode = h(CommonKeyboardShortcutKeys, { steps })
+  vnode.appContext = appContext
+
+  render(vnode, container)
 }
 
 const hideTooltip = () => {
@@ -67,6 +82,7 @@ const hideTooltip = () => {
   tooltip.removeAttribute('role')
   tooltip.removeAttribute('aria-hidden')
   if (tooltipMessageVNode?.el) (tooltipMessageVNode.el as HTMLElement).textContent = ''
+  if (tooltipKeysVNode?.el) render(null, tooltipKeysVNode.el as HTMLElement)
 }
 
 const getLeftBasedOnLanguage = (clientX: number, tooltipRectangle: DOMRect) => {
@@ -119,12 +135,17 @@ const getTooltipPosition = (event: MouseEvent | TouchEvent, tooltipRectangle: DO
   return { top, left: getLeftBasedOnLanguage(clientX, tooltipRectangle) }
 }
 
-const showTooltip = (message: string, event: MouseEvent | TouchEvent | null) => {
+const showTooltip = (
+  message: string,
+  keyboardShortcuts: string | null,
+  event: MouseEvent | TouchEvent | null,
+) => {
   if (!event) return
 
-  const { tooltip, message: messageNode } = ensureTooltipNode()
+  const { tooltip, message: messageNode, keys } = ensureTooltipNode()
 
   messageNode.textContent = message
+  if (keyboardShortcuts) renderKeys(keys, parseKeyboardShortcutAttribute(keyboardShortcuts))
   tooltip.setAttribute('role', 'tooltip')
   tooltip.setAttribute('aria-hidden', 'true')
 
@@ -177,6 +198,11 @@ const handleTooltipAddEvent = (event: MouseEvent | TouchEvent) => {
     tooltipTargetNode.getAttribute('aria-description')
   if (!message) return
 
+  // The attribute stays for screen readers while the hints are off.
+  const keyboardShortcuts = useKeyboardShortcutHintsEnabled().isEnabled.value
+    ? tooltipTargetNode.getAttribute('aria-keyshortcuts')
+    : null
+
   // Do not show the tooltip if it was temporarily suspended.
   //   This is signaled by any ancestors having a special CSS class assigned.
   if (tooltipTargetNode.closest('.no-tooltip')) return
@@ -195,7 +221,7 @@ const handleTooltipAddEvent = (event: MouseEvent | TouchEvent) => {
   if (tooltipTimeout) clearTimeout(tooltipTimeout)
 
   tooltipTimeout = setTimeout(() => {
-    showTooltip(message, currentEvent)
+    showTooltip(message, keyboardShortcuts, currentEvent)
   }, 300) // Sets a delay before showing tooltip as native
 }
 

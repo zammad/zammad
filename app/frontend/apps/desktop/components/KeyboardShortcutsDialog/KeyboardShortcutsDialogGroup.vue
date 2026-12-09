@@ -1,11 +1,10 @@
 <!-- Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/ -->
 
 <script setup lang="ts">
-import { getKeyboardShortcutPlatform } from '#shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts'
+import CommonKeyboardShortcutKeys from '#shared/components/CommonKeyboardShortcutKeys/CommonKeyboardShortcutKeys.vue'
+import { getKeyboardShortcutPlatform } from '#shared/composables/useKeyboardShortcut/keyboardShortcutKeys.ts'
 import type { KeyboardShortcutGroup } from '#shared/composables/useKeyboardShortcut/types.ts'
 import { markup } from '#shared/utils/markup.ts'
-
-import KeyboardShortcutsDialogKey from './KeyboardShortcutsDialogKey.vue'
 
 defineProps<{
   group: KeyboardShortcutGroup
@@ -28,16 +27,7 @@ const platform = getKeyboardShortcutPlatform()
         :aria-labelledby="`keyboard-shortcuts-${group.key}-${subGroup.key}`"
       >
         <li v-for="entry in subGroup.entries" :key="entry.key" class="flex items-center gap-1.5">
-          <span class="flex shrink-0 items-center gap-1">
-            <template v-for="(step, stepIndex) in entry.displayKeys[platform]" :key="stepIndex">
-              <CommonLabel v-if="stepIndex > 0" size="small">{{ $t('then') }}</CommonLabel>
-              <KeyboardShortcutsDialogKey
-                v-for="displayKey in step"
-                :key="displayKey"
-                :display-key="displayKey"
-              />
-            </template>
-          </span>
+          <CommonKeyboardShortcutKeys :steps="entry.displayKeys[platform]" />
           <CommonLabel class="min-w-0" size="small">
             <!-- eslint-disable-next-line vue/no-v-html -->
             <span v-html="markup($t(entry.description))" />

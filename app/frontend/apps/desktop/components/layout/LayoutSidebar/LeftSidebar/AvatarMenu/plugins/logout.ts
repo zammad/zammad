@@ -6,6 +6,7 @@ export default <AvatarMenuPlugin>{
   key: 'sign-out',
   label: __('Sign out'),
   link: '/logout',
+  keyboardShortcut: 'logout',
   icon: 'box-arrow-in-right',
   separatorTop: true,
   order: 600,

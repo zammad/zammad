@@ -9,6 +9,7 @@ import {
   type OrderKeyHandlerConfig,
 } from '#shared/composables/useKeyboardEventBus/types.ts'
 import { useKeyboardEventBus } from '#shared/composables/useKeyboardEventBus/useKeyboardEventBus.ts'
+import { useKeyboardShortcutHint } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHint.ts'
 import { useOnEmitter } from '#shared/composables/useOnEmitter.ts'
 
 import CommonButton from '#desktop/components/CommonButton/CommonButton.vue'
@@ -64,6 +65,8 @@ useOnEmitter('set-quick-search-field', (value) => {
   inputSearchInstance.value?.focus()
 })
 useOnEmitter('reset-quick-search-field', () => resetInput())
+
+const { attribute: keyboardShortcutAttribute } = useKeyboardShortcutHint('search')
 </script>
 
 <template>
@@ -71,6 +74,7 @@ useOnEmitter('reset-quick-search-field', () => resetInput())
     <CommonInputSearch
       ref="input-search"
       v-model="searchValue"
+      :aria-keyshortcuts="keyboardShortcutAttribute"
       wrapper-class="rounded-lg bg-blue-200 px-2.5 py-2 outline-blue-800 focus-within:outline dark:bg-gray-700"
       @focus-input="isSearchActive = true"
       @keydown.enter="goToSearchView"

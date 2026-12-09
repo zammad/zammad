@@ -3,6 +3,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 
+import { useKeyboardShortcutHint } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHint.ts'
 import { useApplicationStore } from '#shared/stores/application.ts'
 
 import CommonButton from '#desktop/components/CommonButton/CommonButton.vue'
@@ -13,11 +14,15 @@ import {
 } from '#desktop/components/PageNavigation/navigationItemClasses.ts'
 import type { NavigationItemComponentProps } from '#desktop/components/PageNavigation/types.ts'
 
-defineProps<NavigationItemComponentProps>()
+const props = defineProps<NavigationItemComponentProps>()
 
 const router = useRouter()
 
 const application = useApplicationStore()
+
+const { attribute: keyboardShortcutAttribute } = useKeyboardShortcutHint(
+  () => props.route.meta.keyboardShortcut,
+)
 </script>
 
 <template>
@@ -25,6 +30,7 @@ const application = useApplicationStore()
     <CommonButton
       v-if="collapsed"
       v-tooltip="$t(route.meta.title)"
+      :aria-keyshortcuts="keyboardShortcutAttribute"
       :class="navigationIconButtonClass"
       size="large"
       variant="neutral"
@@ -36,6 +42,7 @@ const application = useApplicationStore()
       class="hover:no-underline! focus-visible:rounded-lg!"
       :class="[navigationItemClass, { [navigationItemHighlightClass]: active }]"
       :link="route.path"
+      :aria-keyshortcuts="keyboardShortcutAttribute"
       :exact-active-class="`w-full ${navigationItemHighlightClass}`"
       internal
     >

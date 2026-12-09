@@ -21,6 +21,7 @@ const route: RouteRecordRaw[] = [
       mainNavigation: true,
       order: 200,
       pageKey: 'ticket-overviews',
+      keyboardShortcut: 'overviews',
       permanentItem: true,
     },
   },

@@ -126,4 +126,12 @@ export default {
   'avatar-indicator-desktop': 'avatar-indicator-desktop',
   'avatar-indicator-mobile': 'phone',
   'avatar-indicator-idle': 'user-idle-2',
+  'keyboard-shortcut-key-meta': 'command',
+  'keyboard-shortcut-key-control': 'ctrl',
+  'keyboard-shortcut-key-alt': 'option',
+  'keyboard-shortcut-key-shift': 'shift',
+  'keyboard-shortcut-key-arrowup': 'caret-up-fill',
+  'keyboard-shortcut-key-arrowdown': 'caret-down-fill',
+  'keyboard-shortcut-key-arrowleft': 'caret-left-fill',
+  'keyboard-shortcut-key-arrowright': 'caret-right-fill',
 }

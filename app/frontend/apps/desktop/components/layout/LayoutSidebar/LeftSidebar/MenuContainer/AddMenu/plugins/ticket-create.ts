@@ -13,4 +13,5 @@ export default {
   show: canCreateTicket,
   icon: 'plus-square-fill',
   link: '/tickets/create',
+  keyboardShortcut: 'new-ticket',
 } as AddMenuItem

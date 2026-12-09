@@ -4,6 +4,9 @@ import { isMac } from '#shared/utils/browser.ts'
 
 const MODIFIERS = ['control', 'alt', 'shift', 'meta'] as const
 
+// `mod` is the old view's magic key: `cmd` on macOS, `ctrl` everywhere else.
+export const MOD_KEY = { mac: 'meta', other: 'control' } as const
+
 const KEY_ALIASES: Record<string, string> = {
   ctrl: 'control',
   cmd: 'meta',
@@ -18,11 +21,10 @@ const KEY_ALIASES: Record<string, string> = {
   ' ': 'space',
 }
 
-const isModifier = (key: string) => (MODIFIERS as readonly string[]).includes(key)
+export const isModifier = (key: string) => (MODIFIERS as readonly string[]).includes(key)
 
 const resolveAlias = (key: string) => {
-  // `mod` is the old view's magic key: `cmd` on macOS, `ctrl` everywhere else.
-  if (key === 'mod') return isMac() ? 'meta' : 'control'
+  if (key === 'mod') return isMac() ? MOD_KEY.mac : MOD_KEY.other
 
   return KEY_ALIASES[key] ?? key
 }

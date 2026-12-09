@@ -6,7 +6,6 @@ import { mockPermissions } from '#tests/support/mock-permissions.ts'
 import { normalizeKeyboardCombination } from '#shared/composables/useKeyboardEventBus/keyboardCombination.ts'
 
 import {
-  getKeyboardShortcutPlatform,
   isKeyboardShortcutAvailable,
   keyboardShortcutCatalogue,
 } from '../keyboardShortcutCatalogue.ts'
@@ -142,15 +141,15 @@ describe('keyboardShortcutCatalogue', () => {
     })
   })
 
-  it('shows the magic key as cmd on macOS and as ctrl elsewhere', () => {
+  it('shows the magic key as meta on macOS and as control elsewhere', () => {
     expect(findEntry('format-bold').displayKeys).toEqual({
-      mac: [['cmd', 'b']],
-      other: [['ctrl', 'b']],
+      mac: [['meta', 'b']],
+      other: [['control', 'b']],
     })
 
     expect(findEntry('paste-plain-text').displayKeys).toEqual({
-      mac: [['cmd', 'shift', 'v']],
-      other: [['ctrl', 'shift', 'v']],
+      mac: [['meta', 'shift', 'v']],
+      other: [['control', 'shift', 'v']],
     })
   })
 
@@ -160,12 +159,12 @@ describe('keyboardShortcutCatalogue', () => {
     expect(entry.combinations).toEqual({ mac: ['control+alt+f'], other: ['control+shift+f'] })
 
     expect(entry.displayKeys).toEqual({
-      mac: [['ctrl', 'option', 'f']],
-      other: [['ctrl', 'shift', 'f']],
+      mac: [['control', 'alt', 'f']],
+      other: [['control', 'shift', 'f']],
     })
   })
 
-  it('shows the form submit as cmd+enter on macOS, although ctrl+enter submits there as well', () => {
+  it('shows the form submit as meta+enter on macOS, although control+enter submits there as well', () => {
     const entry = findEntry('submit-form')
 
     expect(entry.combinations).toEqual({
@@ -173,7 +172,10 @@ describe('keyboardShortcutCatalogue', () => {
       other: ['control+enter'],
     })
 
-    expect(entry.displayKeys).toEqual({ mac: [['cmd', 'enter']], other: [['ctrl', 'enter']] })
+    expect(entry.displayKeys).toEqual({
+      mac: [['meta', 'enter']],
+      other: [['control', 'enter']],
+    })
   })
 
   it.each([
@@ -398,16 +400,5 @@ describe('isKeyboardShortcutAvailable', () => {
     mockPermissions(['ticket.agent'])
 
     expect(availableKeys()).toContain('new-ticket')
-  })
-})
-
-describe('getKeyboardShortcutPlatform', () => {
-  it.each([
-    ['macOS', true, 'mac'],
-    ['Windows and Linux', false, 'other'],
-  ])('resolves %s', (_, isMac, expected) => {
-    platform.isMac = isMac
-
-    expect(getKeyboardShortcutPlatform()).toBe(expected)
   })
 })

@@ -42,13 +42,13 @@ describe('LeftSidebarHeader', () => {
   it('displays notification button if collapsed', async () => {
     const { wrapper } = renderLeftSidebarHeader()
 
-    expect(wrapper.getByRole('button', { name: 'Show notifications' })).toBeInTheDocument()
+    expect(wrapper.getByRole('button', { name: 'Notifications' })).toBeInTheDocument()
   })
 
   it('displays notification button if not collapsed', async () => {
     const { wrapper } = renderLeftSidebarHeader(false)
 
-    expect(wrapper.getByRole('button', { name: 'Show notifications' })).toBeInTheDocument()
+    expect(wrapper.getByRole('button', { name: 'Notifications' })).toBeInTheDocument()
   })
 
   it('hides Online Notification when search is active', async () => {
@@ -56,7 +56,7 @@ describe('LeftSidebarHeader', () => {
     wrapper.getByRole('searchbox', { name: 'Search…' }).focus()
     await waitForNextTick()
 
-    expect(wrapper.queryByRole('button', { name: 'Show notifications' })).not.toBeInTheDocument()
+    expect(wrapper.queryByRole('button', { name: 'Notifications' })).not.toBeInTheDocument()
   })
 
   it('hides search field if collapsed is true', async () => {
@@ -68,7 +68,7 @@ describe('LeftSidebarHeader', () => {
   it('shows dummy logo when user has no agent permission (#5835)', async () => {
     const { wrapper } = renderLeftSidebarHeader(true, true)
 
-    expect(wrapper.queryByRole('button', { name: 'Show notifications' })).not.toBeInTheDocument()
+    expect(wrapper.queryByRole('button', { name: 'Notifications' })).not.toBeInTheDocument()
     expect(wrapper.getByIconName('logo')).toBeInTheDocument()
   })
 })

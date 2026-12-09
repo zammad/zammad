@@ -1,8 +1,17 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import { renderComponent } from '#tests/support/components/index.ts'
+import { mockPermissions } from '#tests/support/mock-permissions.ts'
+
+import { enableKeyboardShortcutHints } from '#shared/composables/useKeyboardShortcut/__tests__/support/enableKeyboardShortcutHints.ts'
 
 import CommonDropdown from '#desktop/components/CommonDropdown/CommonDropdown.vue'
+import type { DropdownItem } from '#desktop/components/CommonDropdown/types.ts'
+
+vi.mock('#shared/utils/browser.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('#shared/utils/browser.ts')>()),
+  isMac: () => false,
+}))
 
 const dropdownItems = [
   {
@@ -74,6 +83,31 @@ describe('CommonDropdown', () => {
     await wrapper.events.click(wrapper.getByText(dropdownItems[1].label))
 
     expect(await wrapper.findByRole('button', { name: dropdownItems[1].label })).toBeInTheDocument()
+  })
+
+  it('shows the keyboard shortcut of a select item', async () => {
+    await enableKeyboardShortcutHints()
+    mockPermissions(['ticket.agent'])
+
+    const items: DropdownItem[] = [
+      ...dropdownItems,
+      { label: 'Sign out', key: 'logout', keyboardShortcut: 'logout' },
+    ]
+
+    const wrapper = renderComponent(CommonDropdown, {
+      props: { items },
+      router: true,
+      vModel: {
+        modelValue: items[0],
+      },
+    })
+
+    await wrapper.events.click(wrapper.getByRole('button', { name: items[0].label }))
+
+    const item = await wrapper.findByRole('checkbox', { name: /Sign out/ })
+
+    expect(item).toHaveAttribute('aria-keyshortcuts', 'Shift+L')
+    expect([...item.querySelectorAll('kbd')].map((key) => key.textContent)).toEqual(['Shift', 'L'])
   })
 
   it('supports setting custom trigger', async () => {

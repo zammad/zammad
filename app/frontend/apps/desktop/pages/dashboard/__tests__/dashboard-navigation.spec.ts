@@ -94,4 +94,15 @@ describe('dashboard navigation entry', () => {
 
     expect(view.queryByRole('link', { name: 'Dashboard' })).not.toBeInTheDocument()
   })
+
+  it.each([
+    ['link', false],
+    ['button', true],
+  ] as const)('names the dashboard shortcut on the %s', (role, collapsed) => {
+    mockApplicationConfig({ dashboard: true })
+
+    const view = renderNavigation(collapsed)
+
+    expect(view.getByRole(role, { name: 'Dashboard' })).toHaveAttribute('aria-keyshortcuts', 'H')
+  })
 })

@@ -8,6 +8,7 @@ export default <AvatarMenuPlugin>{
   key: 'keyboard-shortcuts',
   label: __('Keyboard shortcuts'),
   onClick: openKeyboardShortcutsDialog,
+  keyboardShortcut: 'list-of-shortcuts',
   icon: 'keyboard',
   order: 200,
 }

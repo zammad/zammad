@@ -1144,7 +1144,7 @@ msgstr ""
 msgid "Action execution"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonActionMenu/CommonActionMenu.vue:132
+#: app/frontend/apps/desktop/components/CommonActionMenu/CommonActionMenu.vue:139
 msgid "Action menu button"
 msgstr ""
 
@@ -1428,7 +1428,7 @@ msgstr ""
 msgid "Add attachment option to upload."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:257
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:270
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:248
 msgid "Add bullet list"
 msgstr ""
@@ -1471,22 +1471,22 @@ msgstr ""
 msgid "Add from a template"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:115
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:118
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:109
 msgid "Add heading"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:287
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:301
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:278
 msgid "Add image"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:73
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:331
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:345
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:297
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
@@ -1502,7 +1502,7 @@ msgid "Add note"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:151
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:244
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:256
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:235
 msgid "Add ordered list"
 msgstr ""
@@ -1511,7 +1511,7 @@ msgstr ""
 msgid "Add phone call"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:73
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
@@ -1814,7 +1814,7 @@ msgid "All groups will be considered for dispatching tickets."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/online_notification.coffee:165
-#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification.vue:106
+#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification.vue:114
 #: app/frontend/apps/mobile/pages/online-notification/views/NotificationsList.vue:60
 msgid "All notifications will be deleted. This action cannot be undone."
 msgstr ""
@@ -2130,7 +2130,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/profile/appearance.jst.eco:3
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/plugins/appearance.ts:9
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/appearance.ts:6
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:304
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:293
 #: db/seeds/permissions.rb:461
 msgid "Appearance"
 msgstr ""
@@ -3557,7 +3557,7 @@ msgstr ""
 msgid "Change personal account password."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:192
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:202
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:183
 msgid "Change text color"
 msgstr ""
@@ -3936,7 +3936,7 @@ msgid "Clear all filters"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/online_notification.coffee:164
-#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification.vue:109
+#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification.vue:117
 #: app/frontend/apps/mobile/pages/online-notification/views/NotificationsList.vue:62
 msgid "Clear all notifications"
 msgstr ""
@@ -4063,7 +4063,7 @@ msgid "Close chat sessions where participants are offline."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:243
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:219
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:208
 msgid "Close current tab"
 msgstr ""
 
@@ -4328,7 +4328,7 @@ msgid "Confirm your #{config.product_name} account, #{user.firstname} #{user.las
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:305
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:242
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:231
 msgid "Confirm/submit dialog"
 msgstr ""
 
@@ -4595,7 +4595,7 @@ msgid "Copy codes"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:359
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:282
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:271
 msgid "Copy current object number (e. g. Ticket#) to clipboard"
 msgstr ""
 
@@ -5264,7 +5264,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/dashboard.coffee:52
 #: app/assets/javascripts/app/controllers/package.coffee:61
 #: app/frontend/apps/desktop/pages/dashboard/routes.ts:31
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:161
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:150
 #: db/seeds/permissions.rb:203
 #: db/seeds/settings.rb:5876
 msgid "Dashboard"
@@ -6353,7 +6353,7 @@ msgid "Delete User"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/online_notification.coffee:166
-#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification.vue:110
+#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification.vue:118
 #: app/frontend/apps/mobile/pages/online-notification/views/NotificationsList.vue:63
 msgid "Delete all"
 msgstr ""
@@ -7429,7 +7429,7 @@ msgstr ""
 msgid "Emails before the cut-off time are imported as archived tickets. Emails after the cut-off time are imported as regular tickets."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:310
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:324
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/video-embed/VideoEmbedForm.vue:89
 msgid "Embed video"
 msgstr ""
@@ -7538,7 +7538,7 @@ msgstr ""
 msgid "Enable it in the chat channel settings."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:59
+#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:62
 msgid "Enable keyboard shortcuts"
 msgstr ""
 
@@ -8695,76 +8695,76 @@ msgid "Format"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:607
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:420
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:409
 msgid "Format as //strikethrough//"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:656
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:460
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:449
 msgid "Format as H1 heading"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:662
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:465
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:454
 msgid "Format as H2 heading"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:668
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:470
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:459
 msgid "Format as H3 heading"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:589
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:405
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:394
 msgid "Format as _underlined_"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:93
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:160
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:166
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:151
 msgid "Format as bold"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:100
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:168
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:175
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:159
 msgid "Format as italic"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:650
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:455
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:444
 msgid "Format as ordered list"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:200
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:210
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:191
 msgid "Format as quoted text"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:114
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:184
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:175
 msgid "Format as strikethrough"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:107
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:176
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:184
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:167
 msgid "Format as underlined"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:644
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:450
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:439
 msgid "Format as unordered list"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:595
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:410
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:399
 msgid "Format as |bold|"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:601
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:415
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:404
 msgid "Format as ||italic||"
 msgstr ""
 
@@ -9369,19 +9369,19 @@ msgid "Header Menu"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:129
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:122
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:125
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:116
 msgid "Heading 1"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:136
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:134
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:138
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:127
 msgid "Heading 2"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:143
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:146
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:151
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:138
 msgid "Heading 3"
 msgstr ""
@@ -10096,7 +10096,7 @@ msgstr ""
 msgid "Increment minutes value"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:270
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:284
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:261
 msgid "Indent text"
 msgstr ""
@@ -10138,7 +10138,7 @@ msgstr ""
 msgid "Input field must be text, password, tel, fax, email or url type."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:238
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:218
 msgid "Insert code block"
 msgstr ""
@@ -10151,7 +10151,7 @@ msgstr ""
 msgid "Insert column before"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:235
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:246
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:226
 msgid "Insert divider"
 msgstr ""
@@ -10161,12 +10161,12 @@ msgstr ""
 msgid "Insert element"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:216
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:227
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:207
 msgid "Insert inline code"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:96
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:97
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketRelatedKnowledge/TicketKnowledgeBaseAiSuggested.vue:71
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketRelatedKnowledge/TicketKnowledgeBaseLinks.vue:40
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:90
@@ -10181,12 +10181,12 @@ msgstr ""
 msgid "Insert row below"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:342
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:356
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:329
 msgid "Insert table"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:105
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:107
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:99
 msgid "Insert text from text module"
 msgstr ""
@@ -10200,22 +10200,22 @@ msgid "Inserting image not possible due to source restrictions"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:638
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:445
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:434
 msgid "Inserts a horizontal rule"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:571
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:387
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:376
 msgid "Inserts a mention for a user"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:565
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:380
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:369
 msgid "Inserts knowledge base answer"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:559
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:373
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:362
 msgid "Inserts text module"
 msgstr ""
 
@@ -10661,7 +10661,7 @@ msgstr ""
 msgid "Keyboard Shortcuts Enabled"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:49
+#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:51
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/plugins/keyboard-shortcuts.ts:9
 msgid "Keyboard shortcuts"
 msgstr ""
@@ -11146,7 +11146,7 @@ msgid "Link already exists"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldEditor/features/knowledge-base-answer-link/KnowledgeBaseAnswerLinkForm.vue:161
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:321
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:335
 msgid "Link answer"
 msgstr ""
 
@@ -11244,7 +11244,7 @@ msgid "List of self-hosted video servers. This list is used for content security
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:215
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:205
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:194
 msgid "List of shortcuts"
 msgstr ""
 
@@ -11376,7 +11376,7 @@ msgid "Logo"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:232
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:212
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:201
 msgid "Logout"
 msgstr ""
 
@@ -12300,7 +12300,7 @@ msgid "Move down"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:344
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:261
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:250
 msgid "Move left and right"
 msgstr ""
 
@@ -12309,7 +12309,7 @@ msgid "Move up"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:340
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:254
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:243
 msgid "Move up and down"
 msgstr ""
 
@@ -12481,7 +12481,7 @@ msgid "Name of form submit button"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:549
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:360
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:349
 msgid "Navigate through article"
 msgstr ""
 
@@ -12491,8 +12491,8 @@ msgid "Navigate to %s"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:139
-#: app/frontend/apps/desktop/components/PageNavigation/PageNavigation.vue:71
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:152
+#: app/frontend/apps/desktop/components/PageNavigation/PageNavigation.vue:74
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:141
 msgid "Navigation"
 msgstr ""
 
@@ -12680,7 +12680,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:71
 #: app/assets/javascripts/app/views/customer_ticket_create.jst.eco:6
 #: app/assets/javascripts/app/views/navigation/menu_cti_ringing.jst.eco:25
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:190
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:179
 msgid "New Ticket"
 msgstr ""
 
@@ -13085,7 +13085,7 @@ msgstr ""
 msgid "No import in progress."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonPopoverMenu/CommonPopoverMenu.vue:180
+#: app/frontend/apps/desktop/components/CommonPopoverMenu/CommonPopoverMenu.vue:182
 msgid "No items available"
 msgstr ""
 
@@ -13533,11 +13533,12 @@ msgstr ""
 #: app/assets/javascripts/app/views/profile/notification.jst.eco:2
 #: app/assets/javascripts/app/views/widget/mention.jst.eco:1
 #: app/assets/javascripts/app/views/widget/online_notification.jst.eco:3
+#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationButton.vue:11
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover.vue:44
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/notifications.ts:6
 #: app/frontend/apps/mobile/pages/account/components/AccountPushNotifications.vue:48
 #: app/frontend/apps/mobile/pages/online-notification/routes.ts:8
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:183
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:172
 #: db/seeds/permissions.rb:527
 msgid "Notifications"
 msgstr ""
@@ -13901,7 +13902,7 @@ msgid "Open macro selection"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:466
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:332
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:321
 msgid "Open note box"
 msgstr ""
 
@@ -13909,7 +13910,7 @@ msgstr ""
 msgid "Open questions"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/PageNavigation/PageNavigation.vue:78
+#: app/frontend/apps/desktop/components/PageNavigation/PageNavigation.vue:81
 msgid "Open quick search"
 msgstr ""
 
@@ -14234,7 +14235,7 @@ msgstr ""
 msgid "Outdated Browser"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:278
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:292
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:269
 msgid "Outdent text"
 msgstr ""
@@ -14274,7 +14275,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/ticketOverviews.ts:6
 #: app/frontend/apps/desktop/pages/ticket-overviews/routes.ts:17
 #: app/frontend/apps/desktop/pages/ticket-overviews/views/TicketOverviews.vue:98
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:169
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:158
 #: db/seeds/permissions.rb:35
 msgid "Overviews"
 msgstr ""
@@ -14509,12 +14510,12 @@ msgid "Paste Private Key"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:613
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:425
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:414
 msgid "Paste from clipboard"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:620
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:430
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:419
 msgid "Paste from clipboard (plain text)"
 msgstr ""
 
@@ -15713,7 +15714,7 @@ msgid "Remove filter"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:121
-#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:208
+#: app/frontend/apps/desktop/components/Form/fields/FieldEditor/useEditorActions.ts:218
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:199
 msgid "Remove formatting"
 msgstr ""
@@ -15789,12 +15790,12 @@ msgid "Removed reaction from message %s from %s"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:674
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:475
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:464
 msgid "Removes any hyperlink"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:626
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:435
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:424
 msgid "Removes the formatting"
 msgstr ""
 
@@ -15877,7 +15878,7 @@ msgid "Reply allowed only for open tickets"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:481
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:339
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:328
 msgid "Reply to last article"
 msgstr ""
 
@@ -15998,7 +15999,7 @@ msgstr ""
 msgid "Reset overview order"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchInput/QuickSearchInput.vue:80
+#: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchInput/QuickSearchInput.vue:84
 msgid "Reset search"
 msgstr ""
 
@@ -16574,7 +16575,7 @@ msgstr ""
 msgid "Scroll to start"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:66
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
 msgid "Scroll to unread article"
 msgstr ""
 
@@ -16599,7 +16600,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:676
 #: app/frontend/apps/mobile/pages/search/routes.ts:8
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:216
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:176
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:165
 msgid "Search"
 msgstr ""
 
@@ -17022,7 +17023,7 @@ msgid "Select default ticket type"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:348
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:268
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:257
 msgid "Select item"
 msgstr ""
 
@@ -17335,7 +17336,7 @@ msgid "Set agent limit"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:496
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:346
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:335
 msgid "Set article to internal/public"
 msgstr ""
 
@@ -17646,12 +17647,8 @@ msgid "Show more tabs"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:255
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:226
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:215
 msgid "Show next tab"
-msgstr ""
-
-#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationButton.vue:11
-msgid "Show notifications"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleActionList.vue:57
@@ -17663,8 +17660,12 @@ msgid "Show password login for users on login page. Disabling only takes effect 
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:281
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:233
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:222
 msgid "Show previous tab"
+msgstr ""
+
+#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:69
+msgid "Show shortcut hints when possible"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:69
@@ -18791,7 +18792,7 @@ msgid "Text Modules"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:580
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:397
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:386
 msgid "Text editing"
 msgstr ""
 
@@ -21388,7 +21389,7 @@ msgstr ""
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:61
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr ""
@@ -21592,7 +21593,7 @@ msgstr ""
 #: app/frontend/apps/mobile/pages/search/plugins/ticket.ts:9
 #: app/frontend/apps/mobile/pages/ticket/routes.ts:50
 #: app/frontend/apps/mobile/pages/ticket/views/TicketOverview.vue:158
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:323
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:312
 msgid "Tickets"
 msgstr ""
 
@@ -21863,7 +21864,7 @@ msgid "Toggle article meta information"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:446
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:313
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:302
 msgid "Toggle dark mode"
 msgstr ""
 
@@ -22454,7 +22455,7 @@ msgstr ""
 msgid "Unsaved changes"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification.vue:213
+#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification.vue:222
 msgid "Unseen notifications count"
 msgstr ""
 
@@ -22565,7 +22566,7 @@ msgid "Update Time"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:516
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:353
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:342
 msgid "Update as closed"
 msgstr ""
 
@@ -22845,7 +22846,7 @@ msgid "Use this switch to start synchronization of your LDAP sources."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:143
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:156
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:145
 msgid "Used anywhere"
 msgstr ""
 
@@ -22862,12 +22863,12 @@ msgid "Used in"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:336
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:250
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:239
 msgid "Used in lists (views and results)"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:353
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:275
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:264
 msgid "Used in object views"
 msgstr ""
 
@@ -22880,11 +22881,11 @@ msgid "Used when composing a Ticket article"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:584
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:401
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:390
 msgid "Used when composing a text"
 msgstr ""
 
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:369
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:358
 msgid "Used when composing a ticket article"
 msgstr ""
 
@@ -22892,7 +22893,7 @@ msgstr ""
 msgid "Used when viewing a Ticket"
 msgstr ""
 
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:327
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:316
 msgid "Used when viewing a ticket"
 msgstr ""
 
@@ -23056,8 +23057,8 @@ msgid "User mailbox"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:204
-#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/AvatarMenu.vue:48
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:198
+#: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/AvatarMenu.vue:51
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:187
 msgid "User menu"
 msgstr ""
 
@@ -25864,7 +25865,7 @@ msgstr ""
 msgid "theme,color,style,dark mode,night mode,light mode"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialogGroup.vue:33
+#: app/frontend/shared/components/CommonKeyboardShortcutKeys/CommonKeyboardShortcutKeys.vue:16
 msgid "then"
 msgstr ""
 
@@ -26082,17 +26083,17 @@ msgid "|Right| means |Some Subject [Ticket#12345]|"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:410
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:294
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:283
 msgid "…add object link URL"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:403
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:288
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:277
 msgid "…add object title"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:632
-#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:440
+#: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:429
 msgid "…of whole text area"
 msgstr ""
 

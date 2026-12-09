@@ -46,6 +46,7 @@ if (import.meta.env.DEV || VITE_TEST_MODE) {
       order: 0,
       mainNavigation: true,
       navigationItemComponent: markRaw(DashboardNavigationItem),
+      keyboardShortcut: 'dashboard',
       permanentItem: true,
     },
   })

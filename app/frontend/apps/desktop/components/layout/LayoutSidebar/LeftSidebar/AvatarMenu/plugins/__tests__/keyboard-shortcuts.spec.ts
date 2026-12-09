@@ -5,6 +5,7 @@ import { mockPermissions } from '#tests/support/mock-permissions.ts'
 import { mockUserCurrent } from '#tests/support/mock-userCurrent.ts'
 import { waitFor } from '#tests/support/vitest-wrapper.ts'
 
+import { enableKeyboardShortcutHints } from '#shared/composables/useKeyboardShortcut/__tests__/support/enableKeyboardShortcutHints.ts'
 import { useAuthenticationStore } from '#shared/stores/authentication.ts'
 
 import { initializeKeyboardShortcutsDialog } from '#desktop/components/KeyboardShortcutsDialog/useKeyboardShortcutsDialog.ts'
@@ -86,5 +87,16 @@ describe('avatar menu keyboard-shortcuts plugin', () => {
         view.queryByRole('heading', { level: 3, name: 'Keyboard shortcuts' }),
       ).not.toBeInTheDocument(),
     )
+  })
+
+  it('names and shows the shortcut of the cheat sheet on its entry', async () => {
+    await enableKeyboardShortcutHints()
+
+    const view = await renderAvatarMenu(['ticket.agent'])
+
+    const entry = view.getByRole('button', { name: 'Keyboard shortcuts' })
+
+    expect(entry).toHaveAttribute('aria-keyshortcuts', '?')
+    expect(entry.querySelector('kbd')).toHaveTextContent('?')
   })
 })

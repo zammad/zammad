@@ -1,5 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import { MOD_KEY } from '#shared/composables/useKeyboardEventBus/keyboardCombination.ts'
 import {
   canBrowseKnowledgeBase,
   canEditKnowledgeBase,
@@ -8,8 +9,8 @@ import { canCreateTicket } from '#shared/entities/ticket/composables/useTicketCr
 import { useApplicationStore } from '#shared/stores/application.ts'
 import { useSessionStore } from '#shared/stores/session.ts'
 import type { RequiredPermission } from '#shared/types/permission.ts'
-import { isMac } from '#shared/utils/browser.ts'
 
+import { getKeyboardShortcutPlatform } from './keyboardShortcutKeys.ts'
 import { EVERY_USER } from './types.ts'
 
 import type {
@@ -25,22 +26,13 @@ import type {
   UnboundEntryOptions,
 } from './types.ts'
 
-const KEY_LABELS: Record<string, string> = {
-  control: 'ctrl',
-}
-
-const PLATFORM_KEY_LABELS: Record<KeyboardShortcutPlatform, Record<string, string>> = {
-  mac: { mod: 'cmd', alt: 'option' },
-  other: { mod: 'ctrl' },
-}
-
 const onEveryPlatform = <T>(value: T): KeyboardShortcutPlatformValue<T> => ({
   mac: value,
   other: value,
 })
 
 const displayStep = (combination: string, platform: KeyboardShortcutPlatform) =>
-  combination.split('+').map((key) => PLATFORM_KEY_LABELS[platform][key] ?? KEY_LABELS[key] ?? key)
+  combination.split('+').map((key) => (key === 'mod' ? MOD_KEY[platform] : key))
 
 const buildEntry = <GovernedBySwitch extends boolean>(governedBySwitch: GovernedBySwitch) => {
   function build<Key extends string>(
@@ -107,9 +99,6 @@ const editorHotkey = (key: string): KeyboardShortcutPlatformValue<Combinations> 
   mac: [`control+alt+${key}`],
   other: [`control+shift+${key}`],
 })
-
-export const getKeyboardShortcutPlatform = (): KeyboardShortcutPlatform =>
-  isMac() ? 'mac' : 'other'
 
 const hasPermission = (permission: RequiredPermission) =>
   useSessionStore().hasPermission(permission)

@@ -1,5 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import type { KeyboardShortcutKey } from '#shared/composables/useKeyboardShortcut/types.ts'
 import type { EnumTaskbarEntity } from '#shared/graphql/types.ts'
 
 import type { RequiredPermission } from './permission.ts'
@@ -42,6 +43,8 @@ export interface RouteRecordMeta {
   //   this route, e.g. an entry that carries a counter or an inline control.
   //   It may render nothing to hide the entry while the route stays reachable.
   navigationItemComponent?: Component
+  // Desktop only: the shortcut that opens the route, named on its main navigation entry.
+  keyboardShortcut?: KeyboardShortcutKey
   pageKey?: string
   permanentItem?: boolean
   skipRedirect?: (toRoute: RouteLocationNormalizedGeneric) => boolean

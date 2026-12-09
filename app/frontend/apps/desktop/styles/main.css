@@ -266,6 +266,21 @@
     @apply fixed z-60 w-fit -translate-y-2 rounded-md border border-neutral-100 bg-blue-200 px-2 py-1 text-xs leading-snug text-wrap text-normal opacity-0 transition-all select-none dark:border-gray-900 dark:bg-gray-700;
   }
 
+  /* A highlighted menu row turns all its text white with `!important`, which an important
+     declaration of an earlier layer outranks: a key stays readable on its own background. */
+  .keyboard-shortcut-key {
+    color: var(--color-normal) !important;
+  }
+
+  .tooltip:has(> .tooltip-keys:not(:empty)) {
+    @apply flex items-center gap-1.5 py-0.5;
+  }
+
+  /* A box shadow takes no space: the bottom padding keeps the key's 1px shadow inside, as in the design. */
+  .tooltip-keys {
+    @apply flex shrink-0 pb-px;
+  }
+
   .tooltip-animate {
     @apply translate-y-0 opacity-100;
   }
@@ -766,6 +781,18 @@
 
 @utility group-block {
   @apply rounded-3xl bg-neutral-50 p-5 text-contrast dark:bg-gray-500;
+}
+
+/* The look of the shared key component, which only the desktop view draws. */
+@utility keyboard-shortcut-key {
+  @apply flex h-5 min-w-5 shrink-0 items-center justify-center rounded-sm border border-green-200 bg-blue-200 px-1 text-[13px]/[1.35] font-medium text-normal shadow-[0_1px_0_var(--color-green-200)] dark:border-gray-200 dark:bg-gray-700 dark:shadow-[0_1px_0_var(--color-gray-200)];
+
+  /* `kbd` defaults to a monospace font, the design draws keys in the app font. */
+  font-family: inherit;
+
+  &:has(> svg) {
+    @apply px-px;
+  }
 }
 
 @utility backface-hidden {

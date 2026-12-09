@@ -56,7 +56,7 @@ RSpec.describe 'Desktop > Ticket > Split, Link and Subscribe', app: :desktop_vie
 
     perform_enqueued_jobs
 
-    page.get_by_role('button', name: 'Show notifications').click
+    page.get_by_role('button', name: 'Notifications', exact: true).click
 
     expect(page.get_by_text("#{agent2.fullname} updated ticket")).to be_visible
   end

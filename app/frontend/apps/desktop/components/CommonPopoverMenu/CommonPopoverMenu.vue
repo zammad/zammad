@@ -130,6 +130,7 @@ const getHoverFocusStyles = (variant?: Variant) => {
                     :icon-class="getIconClass(subItem)"
                     :label-class="getLabelClass(subItem)"
                     :label-placeholder="subItem.labelPlaceholder"
+                    :keyboard-shortcut="subItem.keyboardShortcut"
                     @click="onClickItem($event, subItem)"
                   />
                   <slot :name="`itemRight-${subItem.key}`" v-bind="subItem" />
@@ -168,6 +169,7 @@ const getHoverFocusStyles = (variant?: Variant) => {
                   :icon-class="getIconClass(item)"
                   :label-class="getLabelClass(item)"
                   :label-placeholder="item.labelPlaceholder"
+                  :keyboard-shortcut="item.keyboardShortcut"
                   @click="onClickItem($event, item)"
                 />
                 <slot :name="`itemRight-${item.key}`" v-bind="item" />

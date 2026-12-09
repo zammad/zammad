@@ -8,6 +8,7 @@ import {
   isKeyboardShortcutAvailable,
   keyboardShortcutCatalogue,
 } from '#shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts'
+import { useKeyboardShortcutHintsEnabled } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHintsEnabled.ts'
 import { useKeyboardShortcutsEnabled } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutsEnabled.ts'
 
 import CommonDialog from '#desktop/components/CommonDialog/CommonDialog.vue'
@@ -16,6 +17,7 @@ import KeyboardShortcutsDialogGroup from './KeyboardShortcutsDialogGroup.vue'
 import { KEYBOARD_SHORTCUTS_DIALOG_NAME } from './useKeyboardShortcutsDialog.ts'
 
 const { isEnabled } = useKeyboardShortcutsEnabled()
+const { isEnabled: areHintsEnabled } = useKeyboardShortcutHintsEnabled()
 
 const SECOND_COLUMN_GROUPS = new Set(['tickets', 'text-editing'])
 
@@ -53,12 +55,22 @@ const columns = computed(() =>
     global
     fullscreen
   >
-    <FormKit
-      v-model="isEnabled"
-      type="toggle"
-      :label="__('Enable keyboard shortcuts')"
-      :variants="{ true: 'True', false: 'False' }"
-    />
+    <div class="grid grid-cols-1 gap-x-4 @lg:grid-cols-2">
+      <FormKit
+        v-model="isEnabled"
+        type="toggle"
+        :label="__('Enable keyboard shortcuts')"
+        :variants="{ true: 'True', false: 'False' }"
+      />
+      <!-- Only the control is disabled: the editor hints keep following the stored choice. -->
+      <FormKit
+        v-model="areHintsEnabled"
+        type="toggle"
+        :label="__('Show shortcut hints when possible')"
+        :variants="{ true: 'True', false: 'False' }"
+        :disabled="!isEnabled"
+      />
+    </div>
     <!-- The switch does not reach the keys of the editor and the lists, the design mutes them all the same. -->
     <div
       class="grid grid-cols-1 gap-x-4 gap-y-6"

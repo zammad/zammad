@@ -138,6 +138,44 @@ RSpec.describe 'Desktop > Keyboard shortcuts', app: :desktop_view, type: :playwr
         expect(shortcut_switch).not_to be_checked
       end
 
+      it 'shows the key of the avatar button in its tooltip while the hints are on, also after a reload' do
+        avatar_button = main_sidebar.get_by_role('button', name: agent.fullname, exact: true)
+        tooltip_key   = page.locator('[role="tooltip"] kbd')
+
+        hover_avatar_button = lambda do
+          page.mouse.move(0, 0)
+          avatar_button.hover
+          expect(page.locator('[role="tooltip"]')).to contain_text(agent.fullname)
+        end
+
+        open_cheat_sheet
+        cheat_sheet.get_by_role('switch', name: 'Show shortcut hints when possible', exact: true).click
+        page.wait_for_function("() => localStorage.getItem('keyboard-shortcut-hints') === 'true'")
+        press('Escape')
+        expect(cheat_sheet).to be_hidden
+
+        expect(avatar_button).to have_attribute('aria-keyshortcuts', 'U')
+
+        hover_avatar_button.call
+        expect(tooltip_key).to have_text('U')
+
+        reload_start_page
+
+        hover_avatar_button.call
+        expect(tooltip_key).to have_text('U')
+
+        open_cheat_sheet
+        shortcut_switch.click
+        page.wait_for_function("() => localStorage.getItem('keyboardShortcuts') === 'false'")
+        press('Escape')
+        expect(cheat_sheet).to be_hidden
+
+        expect(avatar_button).not_to have_attribute('aria-keyshortcuts')
+
+        hover_avatar_button.call
+        expect(tooltip_key).to have_count(0)
+      end
+
       it 'opens with ? and closes with a second ? or with Escape' do
         press('?')
         expect_cheat_sheet_open

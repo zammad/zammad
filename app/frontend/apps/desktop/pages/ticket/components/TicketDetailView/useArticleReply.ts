@@ -10,7 +10,7 @@ export const useArticleReply = (
   ticket: Ref<TicketById>,
   ticketArticleTypes: Ref<AppSpecificTicketArticleType[]>,
 ) => {
-  const { isTicketCustomer } = useTicketView(ticket)
+  const { isTicketCustomer, isTicketEditable } = useTicketView(ticket)
 
   const createArticleType = computed(() => ticket.value.createArticleType?.name)
 
@@ -51,5 +51,5 @@ export const useArticleReply = (
     isTicketCustomer.value ? customerReplyArticleType.value : noteArticleType.value,
   )
 
-  return { noteArticleType, customerReplyArticleType, defaultArticleType }
+  return { noteArticleType, customerReplyArticleType, defaultArticleType, isTicketEditable }
 }

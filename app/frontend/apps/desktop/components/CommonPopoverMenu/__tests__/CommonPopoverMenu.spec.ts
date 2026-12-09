@@ -1,8 +1,11 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import { waitFor } from '@testing-library/vue'
 import { h } from 'vue'
 
 import { renderComponent } from '#tests/support/components/index.ts'
+
+import { enableKeyboardShortcutHints } from '#shared/composables/useKeyboardShortcut/__tests__/support/enableKeyboardShortcutHints.ts'
 
 import CommonPopover from '#desktop/components/CommonPopover/CommonPopover.vue'
 import { usePopover } from '#desktop/components/CommonPopover/usePopover.ts'
@@ -147,6 +150,38 @@ describe('rendering section', () => {
     await view.events.click(item)
 
     expect(clickHandler).not.toHaveBeenCalled()
+  })
+
+  it('explains an unavailable item also over its truncated label', async () => {
+    const items: MenuItem[] = [
+      {
+        key: 'example',
+        label: 'Example',
+        disabled: () => true,
+        disabledText: 'Not available right now.',
+      },
+    ]
+
+    const view = renderComponent(CommonPopoverMenu, {
+      shallow: false,
+      props: {
+        popover: null,
+        items,
+      },
+      router: true,
+    })
+
+    const label = view.getByText('Example', { selector: 'span' })
+    Object.defineProperty(label, 'offsetWidth', { configurable: true, value: 50 })
+    Object.defineProperty(label, 'scrollWidth', { configurable: true, value: 200 })
+
+    await view.events.hover(label)
+
+    await waitFor(() =>
+      expect(view.getByRole('tooltip', { hidden: true })).toHaveTextContent(
+        'Not available right now.',
+      ),
+    )
   })
 
   it('renders a grouped item as unavailable and does not invoke its click handler', async () => {
@@ -333,5 +368,31 @@ describe('rendering section', () => {
     })
 
     expect(view.baseElement).toHaveTextContent('No items available')
+  })
+})
+
+describe('keyboard shortcut of an item', () => {
+  beforeEach(enableKeyboardShortcutHints)
+
+  it.each([
+    ['a list', [{ key: 'logout', label: 'Sign out', keyboardShortcut: 'logout' }]],
+    [
+      'a group',
+      [{ key: 'logout', label: 'Sign out', keyboardShortcut: 'logout', groupLabel: 'Session' }],
+    ],
+  ])('names and shows the keys of an item in %s', (_, items) => {
+    const view = renderComponent(CommonPopoverMenu, {
+      shallow: false,
+      props: {
+        popover: null,
+        items: items as MenuItem[],
+      },
+      router: true,
+    })
+
+    const control = view.getByRole('button', { name: 'Sign out' })
+
+    expect(control).toHaveAttribute('aria-keyshortcuts', 'Shift+L')
+    expect(control.querySelectorAll('kbd')).toHaveLength(2)
   })
 })

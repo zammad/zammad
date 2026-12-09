@@ -204,6 +204,7 @@ watch(
             :label-class="action.labelClass"
             :label="action.label"
             :icon="action.icon"
+            :keyboard-shortcut="action.keyboardShortcut"
             variant="neutral"
             @click="
               (event: MouseEvent) => {

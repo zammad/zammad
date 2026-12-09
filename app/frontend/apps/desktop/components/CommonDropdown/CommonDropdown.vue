@@ -87,7 +87,7 @@ const actionItems = computed(() =>
   >
     <CommonPopoverMenu v-if="modelValue" :popover="popover" :items="items">
       <template v-for="(item, index) in items" :key="item.key" #[`item-${item.key}`]>
-        <div class="group flex grow cursor-pointer items-center">
+        <div class="group flex min-w-0 grow cursor-pointer items-center">
           <CommonPopoverMenuItem
             class="flex grow items-center gap-2 p-2.5 focus-visible-app-default focus-visible:-outline-offset-1!"
             :class="{
@@ -99,6 +99,7 @@ const actionItems = computed(() =>
             :link="item.link"
             :icon="item.icon"
             :label-placeholder="item.labelPlaceholder"
+            :keyboard-shortcut="item.keyboardShortcut"
             role="checkbox"
             :aria-checked="modelValue.key === item.key"
             @click="handleSelectRadio(item)"

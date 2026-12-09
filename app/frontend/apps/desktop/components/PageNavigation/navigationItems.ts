@@ -1,5 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import type { KeyboardShortcutKey } from '#shared/composables/useKeyboardShortcut/types.ts'
+
 import {
   navigationGroups,
   type NavigationGroup,
@@ -25,6 +27,7 @@ export interface PageRoute {
     canAccess?: () => boolean
     navigationGroup?: string
     navigationItemComponent?: Component
+    keyboardShortcut?: KeyboardShortcutKey
     [key: string]: unknown
   }
 }

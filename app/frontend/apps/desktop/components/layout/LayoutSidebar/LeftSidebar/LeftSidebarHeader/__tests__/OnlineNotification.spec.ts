@@ -14,6 +14,7 @@ import {
 } from '#tests/support/mock-webLocks.ts'
 import { waitForNextTick, waitUntil, waitUntilSpyCalled } from '#tests/support/utils.ts'
 
+import { changeStoredFlag } from '#shared/composables/useKeyboardShortcut/__tests__/support/changeStoredFlag.ts'
 import { waitForOnlineNotificationDeleteMutationCalls } from '#shared/entities/online-notification/graphql/mutations/delete.mocks.ts'
 import { OnlineNotificationDeleteAllDocument } from '#shared/entities/online-notification/graphql/mutations/deleteAll.api.ts'
 import {
@@ -190,7 +191,7 @@ describe('OnlineNotification', () => {
 
     await triggerUnseenCount(0)
 
-    expect(wrapper.getByRole('button', { name: 'Show notifications' })).toBeInTheDocument()
+    expect(wrapper.getByRole('button', { name: 'Notifications' })).toBeInTheDocument()
 
     expect(wrapper.getByIconName('logo')).toBeInTheDocument()
 
@@ -512,7 +513,7 @@ describe('OnlineNotification', () => {
       router: true,
     })
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     await wrapper.events.click(await wrapper.findByRole('button', { name: 'mark all as read' }))
 
@@ -533,7 +534,7 @@ describe('OnlineNotification', () => {
       router: true,
     })
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     expect(await wrapper.findByRole('button', { name: 'mark all as read' })).toBeInTheDocument()
 
@@ -545,7 +546,7 @@ describe('OnlineNotification', () => {
 
     expect(calls.at(-1)?.variables).toEqual({ objectId: ticketNode.metaObject.id })
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     expect(await wrapper.findAllByRole('link', { name: /Bunch of articles/ })).toHaveLength(2)
 
@@ -578,7 +579,7 @@ describe('OnlineNotification', () => {
       router: true,
     })
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     await wrapper.events.click(await wrapper.findByText(/Bulk action completed/))
 
@@ -621,7 +622,7 @@ describe('OnlineNotification', () => {
       router: true,
     })
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     await wrapper.events.click(await wrapper.findByRole('button', { name: 'mark all as read' }))
 
@@ -651,7 +652,7 @@ describe('OnlineNotification', () => {
       router: true,
     })
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     await wrapper.events.click(await wrapper.findByRole('button', { name: 'clear all' }))
 
@@ -683,7 +684,7 @@ describe('OnlineNotification', () => {
       router: true,
     })
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     await wrapper.events.click(await wrapper.findByRole('button', { name: 'clear all' }))
 
@@ -713,7 +714,7 @@ describe('OnlineNotification', () => {
       router: true,
     })
 
-    const notificationButton = wrapper.getByRole('button', { name: 'Show notifications' })
+    const notificationButton = wrapper.getByRole('button', { name: 'Notifications' })
 
     notificationButton.focus()
     await wrapper.events.keyboard('{Enter}')
@@ -755,7 +756,7 @@ describe('OnlineNotification', () => {
       router: true,
     })
 
-    const notificationButton = wrapper.getByRole('button', { name: 'Show notifications' })
+    const notificationButton = wrapper.getByRole('button', { name: 'Notifications' })
 
     notificationButton.focus()
     await wrapper.events.keyboard('{Enter}')
@@ -793,7 +794,7 @@ describe('OnlineNotification', () => {
 
     await waitUntilSpyCalled(showWebNotificationSpy)
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     await wrapper.events.click(await wrapper.findByRole('button', { name: 'clear all' }))
 
@@ -820,7 +821,7 @@ describe('OnlineNotification', () => {
 
     await waitUntilSpyCalled(showWebNotificationSpy)
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     await wrapper.events.click(await wrapper.findByRole('button', { name: 'clear all' }))
 
@@ -850,7 +851,7 @@ describe('OnlineNotification', () => {
       router: true,
     })
 
-    await wrapper.events.click(wrapper.getByRole('button', { name: 'Show notifications' }))
+    await wrapper.events.click(wrapper.getByRole('button', { name: 'Notifications' }))
 
     const list = await wrapper.findByRole('list')
 
@@ -861,5 +862,17 @@ describe('OnlineNotification', () => {
     expect(calls.at(-1)?.variables).toEqual({
       onlineNotificationId: node.id,
     })
+  })
+
+  it('names its shortcut on the button that carries the tooltip', async () => {
+    mockPermissions(['ticket.agent'])
+    await changeStoredFlag(null)
+
+    const wrapper = renderComponent(OnlineNotification, { router: true })
+
+    const button = wrapper.getByRole('button', { name: 'Notifications' })
+
+    expect(button).toHaveAttribute('aria-keyshortcuts', 'A')
+    expect(button).toHaveAttribute('data-tooltip', 'true')
   })
 })

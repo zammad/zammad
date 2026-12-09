@@ -7,9 +7,10 @@ import {
   findEditor,
   mountEditor,
 } from '#shared/components/Form/fields/FieldEditor/__tests__/browser-utils.ts'
+import { enableKeyboardShortcutHints } from '#shared/composables/useKeyboardShortcut/__tests__/support/enableKeyboardShortcutHints.ts'
 
-const mountToolbar = async (width: number) => {
-  const { container } = await mountEditor()
+const mountToolbar = async (width: number, permissions?: string[]) => {
+  const { container } = await mountEditor({}, { permissions })
 
   container.style.width = `${width}px`
 
@@ -85,5 +86,26 @@ describe('editor toolbar overflow menu', () => {
 
     await expect.element(overflowMenuButton()).toBeVisible()
     await expect.element(insertTableButton()).toBeDisabled()
+  })
+
+  it('shows the keys of an action that does not fit the toolbar in the overflow menu', async () => {
+    await enableKeyboardShortcutHints()
+
+    await mountToolbar(400, ['ticket.agent'])
+
+    await expect
+      .element(toolbar().getByRole('button', { name: 'Add ordered list', exact: true }))
+      .toBeDisabled()
+
+    await overflowMenuButton().click()
+
+    const orderedList = page
+      .getByRole('menuitem', { name: 'Add ordered list', exact: true })
+      .getByRole('button')
+
+    await expect.element(orderedList).toHaveAttribute('aria-keyshortcuts', 'Control+Shift+K')
+    expect(
+      [...orderedList.element().querySelectorAll('kbd')].map((key) => key.textContent),
+    ).toEqual(['Ctrl', 'Shift', 'K'])
   })
 })

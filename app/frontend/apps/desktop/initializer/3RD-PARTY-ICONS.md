@@ -46,8 +46,10 @@
 - `assets/code-slash.svg`
 - `assets/code-square.svg`
 - `assets/code.svg`
+- `assets/command.svg`
 - `assets/crown-right.svg`
 - `assets/crown-silver.svg`
+- `assets/ctrl.svg`
 - `assets/dash-circle.svg`
 - `assets/dash-square.svg`
 - `assets/download.svg`
@@ -76,6 +78,7 @@
 - `assets/lock.svg`
 - `assets/lock-fill.svg`
 - `assets/mic.svg`
+- `assets/option.svg`
 - `assets/paperclip.svg`
 - `assets/patch-check.svg`
 - `assets/pencil-square.svg`
@@ -99,6 +102,7 @@
 - `assets/rss.svg`
 - `assets/search.svg`
 - `assets/shield-lock.svg`
+- `assets/shift.svg`
 - `assets/sms.svg`
 - `assets/sort-alpha-down.svg`
 - `assets/speedometer2.svg`

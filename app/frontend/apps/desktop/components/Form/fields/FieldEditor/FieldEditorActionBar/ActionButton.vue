@@ -5,6 +5,7 @@ import { useIntersectionObserver } from '@vueuse/core'
 import { useTemplateRef } from 'vue'
 
 import type { EditorButton } from '#shared/components/Form/fields/FieldEditor/types.ts'
+import { useKeyboardShortcutHint } from '#shared/composables/useKeyboardShortcut/useKeyboardShortcutHint.ts'
 
 import type { Editor } from '@tiptap/core'
 
@@ -23,6 +24,10 @@ const emit = defineEmits<{
 }>()
 
 const button = useTemplateRef('button')
+
+const { attribute: keyboardShortcutAttribute } = useKeyboardShortcutHint(
+  () => props.action.keyboardShortcut,
+)
 
 const { pause: pauseIntersectionObserver, resume: resumeIntersectionObserver } =
   useIntersectionObserver(
@@ -57,6 +62,7 @@ defineExpose({
     ]"
     :disabled="action.disabled"
     :aria-label="$t(action.label || action.name)"
+    :aria-keyshortcuts="keyboardShortcutAttribute"
     :aria-pressed="isActive?.(action.activeName || action.name, action.attributes)"
     tabindex="-1"
     @click="$emit('click', $event)"

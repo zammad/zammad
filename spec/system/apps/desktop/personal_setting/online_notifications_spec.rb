@@ -26,7 +26,7 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
     it 'receives an online notification' do
       expect(find('[aria-label="Unseen notifications count"]')).to have_text('1')
 
-      find('button[aria-label="Show notifications"]').click
+      find('button[aria-label="Notifications"]').click
 
       within('[role="region"]') do
         expect(page).to have_text("#{agent_b.fullname} updated ticket")
@@ -40,7 +40,7 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
 
       click_on 'Personal settings'
 
-      click_on 'Notifications'
+      click_link 'Notifications'
 
       find('label', text: 'New ticket - All tickets').click
       find('label', text: 'Ticket update - All tickets').click
@@ -74,7 +74,7 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
 
       expect(find('[aria-label="Unseen notifications count"]')).to have_text('1')
 
-      find('button[aria-label="Show notifications"]').click
+      find('button[aria-label="Notifications"]').click
 
       within('[role="region"]') do
         click_on "#{agent_b.fullname} created ticket"
@@ -82,7 +82,7 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
 
       expect(page).to have_current_path("/desktop/tickets/#{ticket_b.id}")
 
-      find('button[aria-label="Show notifications"]').click
+      find('button[aria-label="Notifications"]').click
 
       within('[role="region"]') do
         expect(page).to have_css('a', text: "#{agent_b.fullname} created ticket", style: { opacity: '0.3' })

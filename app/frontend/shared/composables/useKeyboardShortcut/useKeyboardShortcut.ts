@@ -15,10 +15,10 @@ import {
 import {
   getKeyboardShortcut,
   getKeyboardShortcutCombinations,
-  isKeyboardShortcutAvailable,
 } from './keyboardShortcutCatalogue.ts'
 import { KEYBOARD_SHORTCUT_REACH_GUARD } from './keyboardShortcutReach.ts'
 import { useKeyboardShortcutsEnabled } from './useKeyboardShortcutsEnabled.ts'
+import { useKeyboardShortcutUsable } from './useKeyboardShortcutUsable.ts'
 
 import type {
   KeyboardShortcutHandler,
@@ -75,6 +75,7 @@ export const useKeyboardShortcut = (
   options: KeyboardShortcutOptions = {},
 ) => {
   const { isEnabled } = useKeyboardShortcutsEnabled()
+  const isUsable = useKeyboardShortcutUsable()
 
   activateGuardListeners()
 
@@ -87,8 +88,7 @@ export const useKeyboardShortcut = (
   const { reach } = entry
 
   const isActive = () => {
-    if (!isEnabled.value) return false
-    if (!isKeyboardShortcutAvailable(entry)) return false
+    if (!isUsable(entry)) return false
     if (reachGuard && reach && !reachGuard.isReachable(reach)) return false
     if (options.onlyOutsideInputs && isTextEntry()) return false
     if (options.onlyWithoutSelection && hasSelection()) return false
