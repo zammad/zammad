@@ -40,7 +40,8 @@ but base files are the canonical schema source for new installs):
 
 Conventions:
 
-- Use `limit: 3` for timestamp precision
+- Always use `precision: 3` for `datetime`, `timestamp` and `timestamps` columns.
+  Rails ignores `limit: 3` on `datetime` and `timestamps` and creates them with a precision of 6
 - Specify `type: :integer` for polymorphic references
 - Use `id: :integer` in `create_table` calls (Zammad uses integer primary keys, not bigint)
 - Add indexes for frequently queried columns

@@ -17,9 +17,9 @@ class AddMCPServer < ActiveRecord::Migration[8.1]
     create_table :ai_mcp_confirmations, id: :integer, if_not_exists: true do |t|
       t.string :request_id, limit: 36, null: false
       t.string :action_digest, limit: 64, null: false
-      t.datetime :expires_at, limit: 3, null: false
-      t.datetime :consumed_at, limit: 3
-      t.timestamps limit: 3, null: false
+      t.datetime :expires_at, precision: 3, null: false
+      t.datetime :consumed_at, precision: 3
+      t.timestamps precision: 3, null: false
 
       t.index :request_id, unique: true
       t.index :expires_at

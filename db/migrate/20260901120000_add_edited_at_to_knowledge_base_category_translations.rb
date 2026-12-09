@@ -13,7 +13,7 @@ class AddEditedAtToKnowledgeBaseCategoryTranslations < ActiveRecord::Migration[8
   private
 
   def add_edited_at
-    add_column :knowledge_base_category_translations, :edited_at, :timestamp, limit: 3, null: true
+    add_column :knowledge_base_category_translations, :edited_at, :timestamp, precision: 3, null: true
 
     KnowledgeBase::Category::Translation.reset_column_information
   end

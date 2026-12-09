@@ -7,7 +7,7 @@ class CreateOnlineNotificationStandalones < ActiveRecord::Migration[7.2]
     create_table :online_notification_standalones, id: :integer do |t|
       t.jsonb 'data', null: false, default: {}
       t.string 'kind', null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
   end
 end

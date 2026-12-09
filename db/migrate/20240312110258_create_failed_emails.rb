@@ -12,7 +12,7 @@ class CreateFailedEmails < ActiveRecord::Migration[7.0]
       t.integer :retries,      null: false, default: 1
       t.text    :parsing_error
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     return if !Dir.exist?(OLD_FAILED_EMAIL_DIRECTORY)

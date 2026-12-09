@@ -7,8 +7,7 @@ RSpec.describe AddMCPServer, :aggregate_failures, db_strategy: :reset, type: :db
     connection = ActiveRecord::Base.connection
 
     {
-      # Timestamps get precision 3 in create_base.rb (Migration[4.2]) only; `limit: 3` is ignored by newer migrations.
-      columns: connection.columns(:ai_mcp_confirmations).map { |column| [column.name, column.sql_type.sub(%r{^timestamp\(\d\)}, 'timestamp'), column.null, column.default] },
+      columns: connection.columns(:ai_mcp_confirmations).map { |column| [column.name, column.sql_type, column.null, column.default] },
       indexes: connection.indexes(:ai_mcp_confirmations).map { |index| [index.columns, index.unique] }.sort_by(&:to_s),
     }
   end

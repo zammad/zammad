@@ -27,7 +27,7 @@ class InitCoreWorkflow < ActiveRecord::Migration[5.2]
       t.integer :priority,                null: false, default: 0
       t.integer :updated_by_id,           null: false
       t.integer :created_by_id,           null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :core_workflows, 'LOWER(name)', unique: true, name: 'index_core_workflows_on_name'
     add_foreign_key :core_workflows, :users, column: :created_by_id

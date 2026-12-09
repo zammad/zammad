@@ -18,7 +18,7 @@ class Issue3141MultiLdap < ActiveRecord::Migration[6.1]
       t.integer :prio,                    null: false
       t.integer :updated_by_id,           null: false
       t.integer :created_by_id,           null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ldap_sources, 'LOWER(name)', unique: true, name: 'index_ldap_sources_on_name'
     add_foreign_key :ldap_sources, :users, column: :created_by_id

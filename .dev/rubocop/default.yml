@@ -447,6 +447,8 @@ Zammad/PreferNegatedIfOverUnless:
     - "bin/rspec"
 
 Zammad/ExistsDateTimePrecision:
+  # The correction changes what a released migration creates, without a repair for existing systems.
+  SafeAutoCorrect: false
   Include:
     - "db/migrate/*.rb"
     - "**/db/addon/**/*.rb"

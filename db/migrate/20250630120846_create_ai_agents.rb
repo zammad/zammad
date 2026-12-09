@@ -17,7 +17,7 @@ class CreateAIAgents < ActiveRecord::Migration[7.2]
       t.references :created_by, type: :integer, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, type: :integer, null: false, foreign_key: { to_table: :users }
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
 
       t.index 'LOWER(name)', unique: true, name: 'index_ai_agents_on_name'
       t.index :active

@@ -19,7 +19,7 @@ class TimeAccountingEnhancements < ActiveRecord::Migration[5.0]
       t.column :active,               :boolean,            null: false, default: true
       t.column :updated_by_id,        :integer,            null: false
       t.column :created_by_id,        :integer,            null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     add_index :ticket_time_accounting_types, 'LOWER(name)', unique: true, name: 'index_ticket_time_accounting_types_on_name'

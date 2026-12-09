@@ -16,7 +16,7 @@ class CreateTicketDailyEventLocks < ActiveRecord::Migration[7.2]
               name:   'index_daily_event_locks_on_unique_fields',
               unique: true
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
 
     Scheduler.create_if_not_exists(

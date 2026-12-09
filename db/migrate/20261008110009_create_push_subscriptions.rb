@@ -10,7 +10,7 @@ class CreatePushSubscriptions < ActiveRecord::Migration[8.0]
       t.string :endpoint,   limit: 2000, null: false
       t.string :p256dh,     limit: 200,  null: false
       t.string :auth,       limit: 100,  null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
 
       t.index :endpoint, unique: true
     end

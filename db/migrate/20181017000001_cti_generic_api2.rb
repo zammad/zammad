@@ -8,7 +8,7 @@ class CtiGenericApi2 < ActiveRecord::Migration[5.1]
     return if !column_exists?(:cti_logs, :initialized_at)
     return if column_exists?(:cti_logs, :initialized_at_cleanup)
 
-    add_column :cti_logs, :initialized_at_cleanup, :timestamp, limit: 3, null: true
+    add_column :cti_logs, :initialized_at_cleanup, :timestamp, precision: 3, null: true
 
     Cti::Log.connection.schema_cache.clear!
     Cti::Log.reset_column_information

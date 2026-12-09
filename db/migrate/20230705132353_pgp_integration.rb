@@ -19,14 +19,14 @@ class PGPIntegration < ActiveRecord::Migration[6.1]
     create_table :pgp_keys do |t|
       t.string   :fingerprint, limit: 40, null: false
       t.text     :key,         limit: 500.kilobytes + 1, null: false
-      t.datetime :expires_at, null: true, limit: 3
+      t.datetime :expires_at, null: true, precision: 3
       t.string   :uids, limit: 3000, null: false
       t.boolean  :secret, null: false, default: false
       t.string   :passphrase, limit: 500, null: true
       t.string   :domain_alias, limit: 255, null: true, default: ''
       t.integer  :updated_by_id,            null: false
       t.integer  :created_by_id,            null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
   end
 

@@ -27,13 +27,13 @@ and check if there are reset_column_information function calls existing for the 
 
   good:
 
-    change_column :smime_certificates, :not_after_at, :datetime, limit: 3
+    change_column :smime_certificates, :not_after_at, :datetime, precision: 3
 
     SMIMECertificate.reset_column_information
 
   bad:
 
-    change_column :smime_certificates, :not_after_at, :datetime, limit: 3
+    change_column :smime_certificates, :not_after_at, :datetime, precision: 3
 
 =end
 

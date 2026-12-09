@@ -27,7 +27,7 @@ class CreatePublicLinks < ActiveRecord::Migration[6.1]
       t.integer :prio,                    null: false
       t.column  :updated_by_id, :integer, null: false
       t.column  :created_by_id, :integer, null: false
-      t.timestamps limit: 3,              null: false
+      t.timestamps precision: 3, null: false
     end
   end
 

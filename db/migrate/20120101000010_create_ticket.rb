@@ -7,7 +7,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :note,                 :string, limit: 250, null: true
       t.column :updated_by_id,        :integer,            null: false
       t.column :created_by_id,        :integer,            null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ticket_state_types, 'LOWER(name)', unique: true, name: 'index_ticket_state_types_on_name'
     add_foreign_key :ticket_state_types, :users, column: :created_by_id
@@ -25,7 +25,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,               :boolean,             null: false, default: true
       t.column :updated_by_id,        :integer,             null: false
       t.column :created_by_id,        :integer,             null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ticket_states, 'LOWER(name)', unique: true, name: 'index_ticket_states_on_name'
     add_index :ticket_states, [:default_create]
@@ -45,7 +45,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,               :boolean,            null: false, default: true
       t.column :updated_by_id,        :integer,            null: false
       t.column :created_by_id,        :integer,            null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ticket_priorities, 'LOWER(name)', unique: true, name: 'index_ticket_priorities_on_name'
     add_index :ticket_priorities, [:default_create]
@@ -62,34 +62,34 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :owner_id,                         :integer,               null: false
       t.column :customer_id,                      :integer,               null: false
       t.column :note,                             :string,    limit: 250, null: true
-      t.column :first_response_at,                :timestamp, limit: 3,   null: true
-      t.column :first_response_escalation_at,     :timestamp, limit: 3,   null: true
+      t.column :first_response_at,                :timestamp, precision: 3,   null: true
+      t.column :first_response_escalation_at,     :timestamp, precision: 3,   null: true
       t.column :first_response_in_min,            :integer,               null: true
       t.column :first_response_diff_in_min,       :integer,               null: true
-      t.column :close_at,                         :timestamp, limit: 3,   null: true
-      t.column :close_escalation_at,              :timestamp, limit: 3,   null: true
+      t.column :close_at,                         :timestamp, precision: 3,   null: true
+      t.column :close_escalation_at,              :timestamp, precision: 3,   null: true
       t.column :close_in_min,                     :integer,               null: true
       t.column :close_diff_in_min,                :integer,               null: true
-      t.column :update_escalation_at,             :timestamp, limit: 3,   null: true
+      t.column :update_escalation_at,             :timestamp, precision: 3,   null: true
       t.column :update_in_min,                    :integer,               null: true
       t.column :update_diff_in_min,               :integer,               null: true
-      t.column :last_close_at,                    :timestamp, limit: 3,   null: true
-      t.column :last_contact_at,                  :timestamp, limit: 3,   null: true
-      t.column :last_contact_agent_at,            :timestamp, limit: 3,   null: true
-      t.column :last_contact_customer_at,         :timestamp, limit: 3,   null: true
-      t.column :last_owner_update_at,             :timestamp, limit: 3,   null: true
+      t.column :last_close_at,                    :timestamp, precision: 3,   null: true
+      t.column :last_contact_at,                  :timestamp, precision: 3,   null: true
+      t.column :last_contact_agent_at,            :timestamp, precision: 3,   null: true
+      t.column :last_contact_customer_at,         :timestamp, precision: 3,   null: true
+      t.column :last_owner_update_at,             :timestamp, precision: 3,   null: true
       t.column :create_article_type_id,           :integer,               null: true
       t.column :create_article_sender_id,         :integer,               null: true
       t.column :article_count,                    :integer,               null: true
-      t.column :escalation_at,                    :timestamp, limit: 3,   null: true
-      t.column :pending_time,                     :timestamp, limit: 3,   null: true
+      t.column :escalation_at,                    :timestamp, precision: 3,   null: true
+      t.column :pending_time,                     :timestamp, precision: 3,   null: true
       t.column :type,                             :string,    limit: 100, null: true
       t.column :time_unit,                        :decimal, precision: 6, scale: 2, null: true
       t.column :preferences,                      :text, limit: 500.kilobytes + 1, null: true
       t.column :ai_agent_running,                 :boolean, default: false, null: false
       t.column :updated_by_id,                    :integer,               null: false
       t.column :created_by_id,                    :integer,               null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :tickets, [:state_id]
     add_index :tickets, [:priority_id]
@@ -149,7 +149,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,               :boolean,            null: false, default: true
       t.column :updated_by_id,        :integer,            null: false
       t.column :created_by_id,        :integer,            null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ticket_article_types, [:name], unique: true
     add_foreign_key :ticket_article_types, :users, column: :created_by_id
@@ -160,7 +160,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :note,                 :string, limit: 250, null: true
       t.column :updated_by_id,        :integer,            null: false
       t.column :created_by_id,        :integer,            null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ticket_article_senders, [:name], unique: true
     add_foreign_key :ticket_article_senders, :users, column: :created_by_id
@@ -186,7 +186,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :updated_by_id,        :integer,                null: false
       t.column :created_by_id,        :integer,                null: false
       t.column :origin_by_id,         :integer
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ticket_articles, [:ticket_id]
     add_index :ticket_articles, [:message_id_md5]
@@ -208,7 +208,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :key,                 :string, limit: 50, null: false
       t.column :value,               :string, limit: 50, null: true
       t.column :created_by_id,       :integer,           null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ticket_article_flags, %i[ticket_article_id created_by_id], name: 'index_ticket_article_flags_on_articles_id_and_created_by_id'
     add_index :ticket_article_flags, %i[ticket_article_id key]
@@ -223,7 +223,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,               :boolean,            null: false, default: true
       t.column :updated_by_id,        :integer,            null: false
       t.column :created_by_id,        :integer,            null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     add_index :ticket_time_accounting_types, 'LOWER(name)', unique: true, name: 'index_ticket_time_accounting_types_on_name'
@@ -237,7 +237,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :time_unit,      :decimal, precision: 6, scale: 2, null: false
       t.column :type_id,        :integer,                         null: true
       t.column :created_by_id,  :integer,                         null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ticket_time_accountings, [:ticket_id]
     add_index :ticket_time_accountings, [:ticket_article_id]
@@ -269,7 +269,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,               :boolean,                null: false, default: true
       t.column :updated_by_id,        :integer,                null: false
       t.column :created_by_id,        :integer,                null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :overviews, [:name]
     add_foreign_key :overviews, :users, column: :created_by_id
@@ -315,7 +315,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,                   :boolean,               null: false, default: true
       t.column :updated_by_id,            :integer,               null: false
       t.column :created_by_id,            :integer,               null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :triggers, 'LOWER(name)', unique: true, name: 'index_triggers_on_name'
     add_index :triggers, %i[active activator]
@@ -326,7 +326,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :name,         :string, limit: 250,   null: false
       t.column :note,         :string, limit: 250,   null: true
       t.column :active,       :boolean,              null: false, default: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :link_types, [:name], unique: true
 
@@ -334,7 +334,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :name,         :string, limit: 250,   null: false
       t.column :note,         :string, limit: 250,   null: true
       t.column :active,       :boolean,              null: false, default: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :link_objects, [:name], unique: true
 
@@ -344,7 +344,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :link_object_source_value,     :integer,   null: false
       t.column :link_object_target_id,        :integer,   null: false
       t.column :link_object_target_value,     :integer,   null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :links, %i[link_object_source_id link_object_source_value link_object_target_id link_object_target_value link_type_id], unique: true, name: 'links_uniq_total'
     add_foreign_key :links, :link_types
@@ -358,7 +358,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :note,           :string, limit: 250,    null: true
       t.column :updated_by_id,  :integer,               null: false
       t.column :created_by_id,  :integer,               null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :postmaster_filters, [:channel]
     add_foreign_key :postmaster_filters, :users, column: :created_by_id
@@ -372,7 +372,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,               :boolean,              null: false, default: true
       t.column :updated_by_id,        :integer,              null: false
       t.column :created_by_id,        :integer,              null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :text_modules, [:name]
     add_foreign_key :text_modules, :users, column: :created_by_id
@@ -393,7 +393,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,               :boolean, null: false, default: true
       t.column :updated_by_id,        :integer, null: false
       t.column :created_by_id,        :integer, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :templates, [:name]
     add_foreign_key :templates, :users, column: :created_by_id
@@ -411,7 +411,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :status_out,     :string, limit: 100,   null: true
       t.column :updated_by_id,  :integer,              null: false
       t.column :created_by_id,  :integer,              null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :channels, [:area]
     add_index :channels, [:group_id]
@@ -429,7 +429,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :condition,            :text, limit: 500.kilobytes + 1, null: true
       t.column :updated_by_id,        :integer,                 null: false
       t.column :created_by_id,        :integer,                 null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :slas, 'LOWER(name)', unique: true, name: 'index_slas_on_name'
     add_foreign_key :slas, :users, column: :created_by_id
@@ -443,7 +443,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.string  :note, limit: 250, null: true
       t.integer :updated_by_id,                         null: false
       t.integer :created_by_id,                         null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :macros, 'LOWER(name)', unique: true, name: 'index_macros_on_name'
     add_foreign_key :macros, :users, column: :created_by_id
@@ -461,7 +461,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.string  :preferences,            limit: 5000, null: true
       t.integer :updated_by_id,                       null: false
       t.integer :created_by_id,                       null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :chats, 'LOWER(name)', unique: true, name: 'index_chats_on_name'
     add_foreign_key :chats, :users, column: :created_by_id
@@ -476,7 +476,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.text    :preferences, limit: 100.kilobytes + 1, null: true
       t.integer :updated_by_id,                       null: true
       t.integer :created_by_id,                       null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :chat_sessions, [:session_id]
     add_index :chat_sessions, [:state]
@@ -491,7 +491,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.references :chat_session, null: false
       t.text    :content, limit: 20.megabytes + 1, null: false
       t.integer :created_by_id, null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :chat_messages, [:chat_session_id]
     add_foreign_key :chat_messages, :chat_sessions
@@ -502,7 +502,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.integer :concurrent,                          null: false, default: 5
       t.integer :updated_by_id,                       null: false
       t.integer :created_by_id,                       null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :chat_agents, [:active]
     add_index :chat_agents, [:updated_by_id], unique: true
@@ -516,7 +516,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,         :boolean,               null: false, default: true
       t.column :updated_by_id,  :integer,               null: false
       t.column :created_by_id,  :integer,               null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :report_profiles, 'LOWER(name)', unique: true, name: 'index_report_profiles_on_name'
     add_foreign_key :report_profiles, :users, column: :created_by_id
@@ -544,7 +544,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.column :active,                     :boolean,                         null: false, default: true
       t.column :updated_by_id,              :integer,                         null: false
       t.column :created_by_id,              :integer,                         null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :ticket_shared_draft_zooms do |t|
@@ -553,7 +553,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.text       :ticket_attributes
       t.column :created_by_id, :integer, null: false
       t.column :updated_by_id, :integer, null: false
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
     add_index :ticket_shared_draft_zooms, [:ticket_id]
 
@@ -563,7 +563,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.text       :content
       t.column :created_by_id, :integer, null: false
       t.column :updated_by_id, :integer, null: false
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
     add_index :ticket_shared_draft_starts, [:group_id]
 
@@ -572,7 +572,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.string :sorted_item_ids, null: false, array: true, default: []
       t.references :created_by, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, null: false, foreign_key: { to_table: :users }
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     change_table :tickets do |t|
@@ -586,7 +586,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.references :created_by, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, null: false, foreign_key: { to_table: :users }
       t.references :ticket,     null: true,  foreign_key: true
-      t.timestamps limit: 3,    null: false
+      t.timestamps precision: 3,    null: false
     end
     add_index :checklist_items, [:checked]
     add_index :checklist_items, [:checklist_id]
@@ -598,7 +598,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.string :sorted_item_ids, null: false, array: true, default: []
       t.references :created_by, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, null: false, foreign_key: { to_table: :users }
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :checklist_templates, [:active]
 
@@ -607,7 +607,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.references :checklist_template,  null: false, foreign_key: true
       t.references :created_by, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, null: false, foreign_key: { to_table: :users }
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :checklist_template_items, [:checklist_template_id]
 
@@ -623,7 +623,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
               unique: true
       t.index [:ticket_id]
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
   end
 

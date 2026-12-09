@@ -16,7 +16,7 @@ class CreateAuditLogs < ActiveRecord::Migration[8.0]
       t.string :source_ip, limit: 50, null: true
       t.jsonb :preferences, null: false, default: {}
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
 
       t.index :action_type
       t.index :created_at

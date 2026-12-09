@@ -11,7 +11,7 @@ class ChangeTokenExpirationHandling < ActiveRecord::Migration[7.0]
 
   def migrate_table_column
     change_table :tokens do |t|
-      t.change :expires_at, :datetime, null: true, limit: 3
+      t.change :expires_at, :datetime, null: true, precision: 3
     end
 
     Token.reset_column_information

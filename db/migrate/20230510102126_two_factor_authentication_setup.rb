@@ -16,7 +16,7 @@ class TwoFactorAuthenticationSetup < ActiveRecord::Migration[6.1]
       t.integer :user_id,                                 null: false
       t.integer :updated_by_id,                           null: false
       t.integer :created_by_id,                           null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index       :user_two_factor_preferences, %i[method user_id], unique: true
     add_foreign_key :user_two_factor_preferences, :users, column: :user_id

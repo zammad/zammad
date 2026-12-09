@@ -57,7 +57,7 @@ class AddChecklists < ActiveRecord::Migration[5.0]
       t.references :created_by, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, null: false, foreign_key: { to_table: :users }
       t.references :ticket, null: true, foreign_key: true, index: { unique: true }
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :checklist_items do |t|
@@ -66,7 +66,7 @@ class AddChecklists < ActiveRecord::Migration[5.0]
       t.references :checklist,  null: false, foreign_key: true
       t.references :created_by, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, null: false, foreign_key: { to_table: :users }
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
   end
 
@@ -77,7 +77,7 @@ class AddChecklists < ActiveRecord::Migration[5.0]
       t.string :sorted_item_ids, null: false, array: true, default: []
       t.references :created_by, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, null: false, foreign_key: { to_table: :users }
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :checklist_template_items do |t|
@@ -85,7 +85,7 @@ class AddChecklists < ActiveRecord::Migration[5.0]
       t.references :checklist_template, null: false, foreign_key: true
       t.references :created_by, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, null: false, foreign_key: { to_table: :users }
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
   end
 end

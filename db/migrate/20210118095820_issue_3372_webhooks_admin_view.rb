@@ -28,7 +28,7 @@ class Issue3372WebhooksAdminView < ActiveRecord::Migration[5.2]
       t.column :active,                     :boolean,             null: false, default: true
       t.column :updated_by_id,              :integer,             null: false
       t.column :created_by_id,              :integer,             null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
   end
 

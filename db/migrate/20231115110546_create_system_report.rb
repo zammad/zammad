@@ -14,7 +14,7 @@ class CreateSystemReport < ActiveRecord::Migration[7.0]
       t.string :uuid, limit: 50, null: false
 
       t.integer :created_by_id, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
 
     end
     add_index :system_reports, [:uuid], unique: true

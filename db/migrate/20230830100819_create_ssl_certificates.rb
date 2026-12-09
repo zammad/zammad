@@ -9,11 +9,11 @@ class CreateSSLCertificates < ActiveRecord::Migration[6.1]
       t.string   :fingerprint,  limit: 250,          null: false
       t.binary   :certificate,  limit: 10.megabytes, null: false
       t.string   :subject,      limit: 250,          null: false
-      t.datetime :not_before,   limit: 3,            null: false
-      t.datetime :not_after,    limit: 3,            null: false
-      t.boolean  :ca,           default: false,      null: false
+      t.datetime :not_before,   precision: 3,            null: false
+      t.datetime :not_after,    precision: 3,            null: false
+      t.boolean  :ca,           default: false, null: false
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
   end
 end

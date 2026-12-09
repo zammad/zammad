@@ -10,7 +10,7 @@ class Issue4229OverviewUserSortings < ActiveRecord::Migration[6.1]
       t.column :prio, :integer, null: false
       t.integer :updated_by_id, null: false
       t.integer :created_by_id, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :user_overview_sortings, :user_id
     add_index :user_overview_sortings, :overview_id

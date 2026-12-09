@@ -6,7 +6,7 @@ class CreateTicketReopenTime < ActiveRecord::Migration[5.0]
     return if !Setting.exists?(name: 'system_init_done')
 
     change_table :tickets do |t|
-      t.timestamp :last_close_at, limit: 3, null: true
+      t.timestamp :last_close_at, precision: 3, null: true
     end
 
     Ticket.reset_column_information

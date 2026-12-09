@@ -14,7 +14,7 @@ class CreateKnowledgeBasePermissions < ActiveRecord::Migration[5.0]
 
       t.index %i[role_id permissionable_id permissionable_type], unique: true, name: 'knowledge_base_permissions_uniqueness'
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
 
     Permission.where(name: 'knowledge_base.reader').update_all(allow_signup: true) # rubocop:disable Rails/SkipsModelValidations

@@ -19,7 +19,7 @@ class DataPrivacyInit < ActiveRecord::Migration[4.2]
       t.string :preferences,          limit: 8000,                                null: true
       t.column :updated_by_id,        :integer,                                   null: false
       t.column :created_by_id,        :integer,                                   null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :data_privacy_tasks, [:name]
     add_index :data_privacy_tasks, [:state]

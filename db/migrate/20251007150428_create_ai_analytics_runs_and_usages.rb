@@ -21,7 +21,7 @@ class CreateAIAnalyticsRunsAndUsages < ActiveRecord::Migration[7.2]
       t.jsonb :context, null: false, default: {}
       t.jsonb :error,   null: false, default: {}
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
 
     change_table :ai_stored_results do |t|
@@ -39,7 +39,7 @@ class CreateAIAnalyticsRunsAndUsages < ActiveRecord::Migration[7.2]
 
       t.jsonb :context, null: false, default: {}
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
 
       t.index %i[ai_analytics_run_id user_id], unique: true
     end

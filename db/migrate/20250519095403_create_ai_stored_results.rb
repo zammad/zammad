@@ -16,7 +16,7 @@ class CreateAIStoredResults < ActiveRecord::Migration[7.2]
       t.references :related_object, polymorphic: true, null: true,
         index: { name: 'index_ai_stored_results_on_related_object' }, type: :integer
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
 
       t.index %i[identifier locale_id related_object_id related_object_type],
               unique: true,

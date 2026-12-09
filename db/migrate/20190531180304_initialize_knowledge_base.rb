@@ -25,7 +25,7 @@ class InitializeKnowledgeBase < ActiveRecord::Migration[5.0]
 
       t.string :custom_address
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :knowledge_base_locales do |t|
@@ -33,7 +33,7 @@ class InitializeKnowledgeBase < ActiveRecord::Migration[5.0]
       t.belongs_to :system_locale,  null: false, foreign_key: { to_table: :locales }
       t.boolean    :primary, null: false, default: false
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :knowledge_base_locales, %i[system_locale_id knowledge_base_id], name: 'index_kb_locale_on_kb_system_locale_kb', unique: true
 
@@ -44,7 +44,7 @@ class InitializeKnowledgeBase < ActiveRecord::Migration[5.0]
       t.references :kb_locale,      null: false, foreign_key: { to_table: :knowledge_base_locales }
       t.references :knowledge_base, null: false, foreign_key: { to_table: :knowledge_bases, on_delete: :cascade }
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :knowledge_base_translations, %i[kb_locale_id knowledge_base_id], name: 'index_kb_t_on_kb_locale_kb', unique: true
 
@@ -57,7 +57,7 @@ class InitializeKnowledgeBase < ActiveRecord::Migration[5.0]
       t.string  :category_sorting_mode, null: false, limit: 30, default: 'alphabetical'
       t.string  :answer_sorting_mode,   null: false, limit: 30, default: 'alphabetical'
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :knowledge_base_category_translations do |t|
@@ -66,9 +66,9 @@ class InitializeKnowledgeBase < ActiveRecord::Migration[5.0]
       t.references :kb_locale, null: false, foreign_key: { to_table: :knowledge_base_locales }
       t.references :category,  null: false, foreign_key: { to_table: :knowledge_base_categories, on_delete: :cascade }
 
-      t.timestamp :edited_at, limit: 3, null: false
+      t.timestamp :edited_at, precision: 3, null: false
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :knowledge_base_category_translations, %i[kb_locale_id category_id], name: 'index_kb_c_t_on_kb_locale_category', unique: true
 
@@ -79,14 +79,14 @@ class InitializeKnowledgeBase < ActiveRecord::Migration[5.0]
       t.text    :internal_note, null: true,  limit: 1.megabyte
       t.integer :position,      null: false, index: true
 
-      t.timestamp  :archived_at,  limit: 3, null: true
+      t.timestamp  :archived_at,  precision: 3, null: true
       t.references :archived_by,  foreign_key: { to_table: :users }
-      t.timestamp  :internal_at,  limit: 3, null: true
+      t.timestamp  :internal_at,  precision: 3, null: true
       t.references :internal_by,  foreign_key: { to_table: :users }
-      t.timestamp  :published_at, limit: 3, null: true
+      t.timestamp  :published_at, precision: 3, null: true
       t.references :published_by, foreign_key: { to_table: :users }
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
 
       # Covers published (published+internal) and internal (published+internal+archived) scopes
       t.index %i[published_at archived_at internal_at], name: 'index_kb_answers_publishing_dates'
@@ -108,9 +108,9 @@ class InitializeKnowledgeBase < ActiveRecord::Migration[5.0]
       t.references :created_by, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, null: false, foreign_key: { to_table: :users }
 
-      t.timestamp :edited_at, limit: 3, null: false
+      t.timestamp :edited_at, precision: 3, null: false
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :knowledge_base_answer_translations, %i[kb_locale_id answer_id], name: 'index_kb_a_t_on_kb_locale_answer', unique: true
 
@@ -122,7 +122,7 @@ class InitializeKnowledgeBase < ActiveRecord::Migration[5.0]
       t.string     :url,       null: false, limit: 500
       t.boolean    :new_tab,   null: false, default: false
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :knowledge_base_permissions do |t|
@@ -134,7 +134,7 @@ class InitializeKnowledgeBase < ActiveRecord::Migration[5.0]
 
       t.index %i[role_id permissionable_id permissionable_type], unique: true, name: 'knowledge_base_permissions_uniqueness'
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     Setting.create_if_not_exists(

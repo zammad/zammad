@@ -4,7 +4,7 @@ class Issue5762AddAnalyticsStatsResetAtToAITextTools < ActiveRecord::Migration[8
   def change
     return if !Setting.exists?(name: 'system_init_done')
 
-    add_column :ai_text_tools, :analytics_stats_reset_at, :timestamp, limit: 3, null: true
+    add_column :ai_text_tools, :analytics_stats_reset_at, :timestamp, precision: 3, null: true
 
     add_index :ai_analytics_runs, %i[triggered_by_type triggered_by_id],
               name:          'index_ai_analytics_runs_on_triggered_by',

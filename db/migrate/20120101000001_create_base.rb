@@ -12,7 +12,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :session_id,  null: false
       t.boolean :persistent, null: true # rubocop:disable Rails/ThreeStateBooleanColumn
       t.text :data
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :sessions, :session_id
     add_index :sessions, :updated_at
@@ -41,7 +41,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.boolean :verified,                        null: false, default: false
       t.boolean :active,                          null: false, default: true
       t.string :note,                 limit: 5000, null: true, default: ''
-      t.timestamp :last_login,        limit: 3,   null: true
+      t.timestamp :last_login,        precision: 3,   null: true
       t.string :source,               limit: 200, null: true
       t.integer :login_failed,                    null: false, default: 0
       t.boolean :out_of_office,                   null: false, default: false
@@ -51,7 +51,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :preferences,          limit: 8000, null: true
       t.integer :updated_by_id,                   null: false
       t.integer :created_by_id,                   null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :users, 'LOWER(login)', unique: true, name: 'index_users_on_login'
     add_index :users, [:email]
@@ -76,7 +76,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.column :prio, :integer, null: false
       t.integer :updated_by_id, null: false
       t.integer :created_by_id, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :user_overview_sortings, :user_id
     add_index :user_overview_sortings, :overview_id
@@ -91,7 +91,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :note,                 limit: 250,  null: true
       t.integer :updated_by_id,                    null: false
       t.integer :created_by_id,                    null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :signatures, 'LOWER(name)', unique: true, name: 'index_signatures_on_name'
     add_foreign_key :signatures, :users, column: :created_by_id
@@ -106,7 +106,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :preferences,          limit: 2000, null: true
       t.integer :updated_by_id,                     null: false
       t.integer :created_by_id,                     null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :email_addresses, [:email], unique: true
     add_foreign_key :email_addresses, :users, column: :created_by_id
@@ -130,7 +130,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :note,                   limit: 250, null: true
       t.integer :updated_by_id,                     null: false
       t.integer :created_by_id,                     null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :groups, 'LOWER(name)', unique: true, name: 'index_groups_on_name'
     add_index :groups, :parent_id
@@ -150,7 +150,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :note,                   limit: 250, null: true
       t.integer :updated_by_id,                     null: false
       t.integer :created_by_id,                     null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :roles, 'LOWER(name)', unique: true, name: 'index_roles_on_name'
     add_foreign_key :roles, :users, column: :created_by_id
@@ -163,7 +163,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :preferences,   limit: 10_000, null: true
       t.boolean :active,       null: false, default: true
       t.boolean :allow_signup, null: false, default: false
-      t.timestamps limit: 3,   null: false
+      t.timestamps precision: 3,   null: false
     end
     add_index :permissions, [:name], unique: true
 
@@ -182,7 +182,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :note,                   limit: 5000, null: true,  default: ''
       t.integer :updated_by_id,                     null: false
       t.integer :created_by_id,                     null: false
-      t.timestamps limit: 3,   null: false
+      t.timestamps precision: 3,   null: false
     end
     add_index :organizations, 'LOWER(name)', unique: true, name: 'index_organizations_on_name'
     add_index :organizations, [:domain]
@@ -238,7 +238,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :secret,               limit: 250, null: true
       t.string :username,             limit: 250, null: true
       t.references :user, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :authorizations, %i[uid provider], unique: true
     add_index :authorizations, [:user_id]
@@ -252,7 +252,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :dir,                 limit: 9,   null: false, default: 'ltr'
       t.boolean :active,                          null: false, default: true
       t.string  :translation_files_checksum, limit: 64, null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :locales, [:locale], unique: true
     add_index :locales, [:name], unique: true
@@ -266,7 +266,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :synchronized_from_translation_file, limit: 255
       t.integer :updated_by_id,                      null: false
       t.integer :created_by_id,                      null: false
-      t.timestamps limit: 3,                         null: false
+      t.timestamps precision: 3,                         null: false
     end
     add_index :translations, [:source], length: 255
     add_index :translations, [:locale]
@@ -275,13 +275,13 @@ class CreateBase < ActiveRecord::Migration[4.2]
 
     create_table :object_lookups do |t|
       t.string :name,                 limit: 250, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :object_lookups, [:name], unique: true
 
     create_table :type_lookups do |t|
       t.string :name,                 limit: 250, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :type_lookups, [:name],   unique: true
 
@@ -292,9 +292,9 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :token,               limit: 100, null: false
       t.string  :action,              limit: 40,  null: false
       t.text    :preferences,         limit: 500.kilobytes + 1, null: true
-      t.timestamp :last_used_at,      limit: 3,   null: true
-      t.datetime :expires_at,                     null: true, limit: 3
-      t.timestamps limit: 3, null: false
+      t.timestamp :last_used_at,      precision: 3,   null: true
+      t.datetime :expires_at,                     null: true, precision: 3
+      t.timestamps precision: 3, null: false
     end
     add_index :tokens, :user_id
     add_index :tokens, %i[token action], unique: true
@@ -310,7 +310,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :url,                  limit: 512,  null: true
       t.integer :updated_by_id,                   null: false
       t.integer :created_by_id,                   null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_foreign_key :packages, :users, column: :created_by_id
     add_foreign_key :packages, :users, column: :updated_by_id
@@ -318,12 +318,12 @@ class CreateBase < ActiveRecord::Migration[4.2]
     create_table :package_migrations do |t|
       t.string :name,                 limit: 250, null: false
       t.string :version,              limit: 250, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :taskbars do |t|
       t.references :user,                           null: false
-      t.datetime :last_contact,                     null: false, limit: 3
+      t.datetime :last_contact,                     null: false, precision: 3
       t.string :key,                   limit: 100,  null: false
       t.string :callback,              limit: 100,  null: false
       t.text :state,                   limit: 20.megabytes + 1, null: true
@@ -333,7 +333,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.boolean :notify,                            null: false, default: false
       t.boolean :active,                            null: false, default: false
       t.string :app,                                null: false, default: 'desktop'
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :taskbars, %i[user_id key app], unique: true
     add_index :taskbars, [:user_id]
@@ -342,14 +342,14 @@ class CreateBase < ActiveRecord::Migration[4.2]
 
     create_table :tag_objects do |t|
       t.string :name,                   limit: 250, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :tag_objects, [:name], unique: true
 
     create_table :tag_items do |t|
       t.string :name,                   limit: 250, null: false
       t.string :name_downcase,          limit: 250, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :tag_items, [:name_downcase]
     add_index :tag_items, [:name], unique: true, name: 'index_tag_items_on_name'
@@ -359,7 +359,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.references :tag_object,                     null: false
       t.integer :o_id,                              null: false
       t.integer :created_by_id,                     null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :tags, [:o_id]
     add_index :tags, [:tag_object_id]
@@ -372,7 +372,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.references :recent_view_object,             null: false
       t.integer :o_id,                              null: false
       t.integer :created_by_id,                     null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :recent_views, [:o_id]
     add_index :recent_views, [:created_by_id]
@@ -389,7 +389,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.references :group,                          null: true
       t.integer :o_id,                              null: false
       t.integer :created_by_id,                     null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :activity_streams, [:o_id]
     add_index :activity_streams, [:created_by_id]
@@ -408,20 +408,20 @@ class CreateBase < ActiveRecord::Migration[4.2]
 
     create_table :history_types do |t|
       t.string :name,                   limit: 250, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :history_types, [:name], unique: true
 
     create_table :history_objects do |t|
       t.string :name,                   limit: 250, null: false
       t.string :note,                   limit: 250, null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :history_objects, [:name], unique: true
 
     create_table :history_attributes do |t|
       t.string :name,                   limit: 250, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :history_attributes, [:name], unique: true
 
@@ -439,7 +439,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :value_from,            limit: 500,  null: true
       t.string :value_to,              limit: 500,  null: true
       t.integer :created_by_id,                     null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :histories, [:o_id]
     add_index :histories, [:created_by_id]
@@ -469,7 +469,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :state_initial,          limit: 2000, null: true
       t.boolean :frontend,                           null: false, default: false
       t.text :preferences,              limit: 200.kilobytes + 1, null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :settings, [:name], unique: true
     add_index :settings, [:area]
@@ -478,14 +478,14 @@ class CreateBase < ActiveRecord::Migration[4.2]
     create_table :store_objects do |t|
       t.string :name,               limit: 250, null: false
       t.string :note,               limit: 250, null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :store_objects, [:name], unique: true
 
     create_table :store_files do |t|
       t.string :sha,                limit: 128, null: false
       t.string :provider,           limit: 20,  null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :store_files, [:sha], unique: true
     add_index :store_files, [:provider]
@@ -498,7 +498,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :size,               limit: 50,  null: true
       t.string :filename,           limit: 250, null: false
       t.integer :created_by_id,                 null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :stores, %i[store_object_id o_id]
     add_index :stores, %i[store_file_id]
@@ -509,7 +509,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
     create_table :store_provider_dbs do |t|
       t.string :sha,                limit: 128,            null: false
       t.binary :data,               limit: 200.megabytes,  null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :store_provider_dbs, [:sha], unique: true
 
@@ -526,7 +526,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :source_url,         limit: 512, null: true
       t.integer :updated_by_id,                 null: false
       t.integer :created_by_id,                 null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :avatars, %i[o_id object_lookup_id]
     add_index :avatars, [:store_hash]
@@ -544,7 +544,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.jsonb   :meta,                          null: false, default: {}
       t.integer :updated_by_id,                 null: false
       t.integer :created_by_id,                 null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :online_notifications, [:user_id]
     add_index :online_notifications, [:seen]
@@ -558,7 +558,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
     create_table :online_notification_standalones do |t|
       t.jsonb 'data', null: false, default: {}
       t.string 'kind', null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :schedulers do |t|
@@ -566,7 +566,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :method,                   limit: 250,   null: false
       t.integer :period,                                null: true
       t.integer :running,                               null: false, default: false
-      t.timestamp :last_run,              limit: 3,     null: true
+      t.timestamp :last_run,              precision: 3,     null: true
       t.integer :prio,                                  null: false
       t.string :pid,                      limit: 250,   null: true
       t.string :note,                     limit: 250,   null: true
@@ -576,7 +576,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :timeplan,                 limit: 2500,  null: true
       t.integer :updated_by_id,                         null: false
       t.integer :created_by_id,                         null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :schedulers, 'LOWER(name)', unique: true, name: 'index_schedulers_on_name'
     add_foreign_key :schedulers, :users, column: :created_by_id
@@ -590,10 +590,10 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :ical_url,               limit: 500,  null: true
       t.text    :public_holidays,        limit: 500.kilobytes + 1, null: true
       t.text    :last_log,               limit: 500.kilobytes + 1, null: true
-      t.timestamp :last_sync,            limit: 3,    null: true
+      t.timestamp :last_sync,            precision: 3,    null: true
       t.integer :updated_by_id,                       null: false
       t.integer :created_by_id,                       null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :calendars, 'LOWER(name)', unique: true, name: 'index_calendars_on_name'
     add_foreign_key :calendars, :users, column: :created_by_id
@@ -610,7 +610,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :fingerprint,          limit: 160, null: true
       t.string  :user_agent,           limit: 250, null: true
       t.string  :ip,                   limit: 160, null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :user_devices, [:user_id]
     add_index :user_devices, %i[os browser location]
@@ -624,7 +624,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :endpoint,             limit: 2000, null: false
       t.string  :p256dh,               limit: 200, null: false
       t.string  :auth,                 limit: 100, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :push_subscriptions, [:user_id]
     add_index :push_subscriptions, [:endpoint], unique: true
@@ -633,7 +633,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
     create_table :external_credentials do |t|
       t.string :name
       t.string :credentials, limit: 2500, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :object_manager_attributes do |t|
@@ -654,7 +654,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.integer :position,                                  null: false
       t.integer :created_by_id,                             null: false
       t.integer :updated_by_id,                             null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :object_manager_attributes, %i[object_lookup_id name],   unique: true
     add_index :object_manager_attributes, [:object_lookup_id]
@@ -667,13 +667,13 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.integer  :attempts, default: 0         # Provides for retries, but still fail eventually.
       t.text     :handler                      # YAML-encoded string of the object that will do work
       t.text     :last_error                   # reason for last failure (See Note below)
-      t.datetime :run_at, limit: 3             # When to run. Could be Time.zone.now for immediately, or sometime in the future.
-      t.datetime :locked_at, limit: 3          # Set when a client is working on this object
-      t.datetime :failed_at, limit: 3          # Set when all retries have failed (actually, by default, the record is deleted instead)
+      t.datetime :run_at, precision: 3             # When to run. Could be Time.zone.now for immediately, or sometime in the future.
+      t.datetime :locked_at, precision: 3          # Set when a client is working on this object
+      t.datetime :failed_at, precision: 3          # Set when all retries have failed (actually, by default, the record is deleted instead)
       t.string   :locked_by                    # Who is working on this object (if locked)
       t.string   :queue                        # The name of the queue this job is in
       t.string   :active_job_id                # The ActiveJob job_id extracted from handler, used for lookups instead of `handler LIKE`
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     add_index :delayed_jobs, %i[priority run_at], name: 'delayed_jobs_priority'
@@ -685,7 +685,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :object,                 limit: 100,  null: false
       t.integer :o_id,                                null: false
       t.text    :last_payload,           limit: 500.kilobytes + 1, null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :external_syncs, %i[source source_id], unique: true
     add_index :external_syncs, %i[source source_id object o_id], name: 'index_external_syncs_on_source_and_source_id_and_object_o_id'
@@ -699,10 +699,10 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.text :payload, limit: 80_000
       t.text :result, limit: 80_000
 
-      t.datetime :started_at, limit: 3
-      t.datetime :finished_at, limit: 3
+      t.datetime :started_at, precision: 3
+      t.datetime :finished_at, precision: 3
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :cti_logs do |t|
@@ -715,14 +715,14 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :queue,                  limit: 250,  null: true
       t.string  :call_id,                limit: 250,  null: false
       t.string  :comment,                limit: 500,  null: true
-      t.timestamp :initialized_at,       limit: 3,    null: true
-      t.timestamp :start_at,             limit: 3,    null: true
-      t.timestamp :end_at,               limit: 3,    null: true
+      t.timestamp :initialized_at,       precision: 3,    null: true
+      t.timestamp :start_at,             precision: 3,    null: true
+      t.timestamp :end_at,               precision: 3,    null: true
       t.integer   :duration_waiting_time,             null: true
       t.integer   :duration_talking_time,             null: true
       t.boolean   :done,                              null: false, default: true
       t.text :preferences,            limit: 500.kilobytes + 1, null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :cti_logs, [:call_id], unique: true
     add_index :cti_logs, [:direction]
@@ -738,7 +738,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.integer    :o_id,                               null: false
       t.references :user,                            null: true
       t.text       :preferences,            limit: 500.kilobytes + 1, null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :cti_caller_ids, [:caller_id]
     add_index :cti_caller_ids, %i[caller_id level]
@@ -753,7 +753,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string  :key,                   limit: 250, null: true
       t.string  :data,                 limit: 5000, null: true
       t.integer :created_by_id,                     null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :stats_stores, [:key]
     add_index :stats_stores, [:created_by_id]
@@ -773,7 +773,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.column :related_object_id,    :integer,              null: true
       t.column :updated_by_id,        :integer,              null: true
       t.column :created_by_id,        :integer,              null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :http_logs, [:facility]
     add_index :http_logs, %i[related_object_type related_object_id]
@@ -786,7 +786,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :lock_key
       t.string :active_job_id
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
     add_index :active_job_locks, :lock_key, unique: true
     add_index :active_job_locks, :active_job_id, unique: true
@@ -800,7 +800,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :private_key_secret, limit: 500,           null: true
       t.string :issuer_hash,        limit: 128,           null: true
       t.string :subject_hash,       limit: 128,           null: true
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :smime_certificates, [:fingerprint], unique: true
     add_index :smime_certificates, [:uid]
@@ -811,7 +811,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.text :preferences
       t.column :updated_by_id,        :integer,                                   null: false
       t.column :created_by_id,        :integer,                                   null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :data_privacy_tasks, [:state]
 
@@ -820,7 +820,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.column :user_id,              :integer, null: false
       t.column :updated_by_id,        :integer, null: false
       t.column :created_by_id,        :integer, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :mentions, %i[mentionable_id mentionable_type user_id], unique: true, name: 'index_mentions_mentionable_user'
     add_index :mentions, [:user_id]
@@ -835,8 +835,8 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.column :condition,            :text, limit: 500.kilobytes + 1, null: false
       t.column :perform,              :text, limit: 500.kilobytes + 1, null: false
       t.column :disable_notification, :boolean,                null: false, default: true
-      t.column :last_run_at,          :timestamp, limit: 3,    null: true
-      t.column :next_run_at,          :timestamp, limit: 3,    null: true
+      t.column :last_run_at,          :timestamp, precision: 3,    null: true
+      t.column :next_run_at,          :timestamp, precision: 3,    null: true
       t.column :running,              :boolean,                null: false, default: false
       t.column :processed,            :integer,                null: false, default: 0
       t.column :matching,             :integer,                null: false
@@ -847,7 +847,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.column :active,               :boolean,                null: false, default: false
       t.column :updated_by_id,        :integer,                null: false
       t.column :created_by_id,        :integer,                null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :jobs, 'LOWER(name)', unique: true, name: 'index_jobs_on_name'
     add_foreign_key :jobs, :users, column: :created_by_id
@@ -866,7 +866,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.integer :priority,                null: false, default: 0
       t.integer :updated_by_id,           null: false
       t.integer :created_by_id,           null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :core_workflows, 'LOWER(name)', unique: true, name: 'index_core_workflows_on_name'
     add_foreign_key :core_workflows, :users, column: :created_by_id
@@ -879,7 +879,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.boolean :active,                  null: false, default: true
       t.integer :updated_by_id,           null: false
       t.integer :created_by_id,           null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :ldap_sources, 'LOWER(name)', unique: true, name: 'index_ldap_sources_on_name'
     add_foreign_key :ldap_sources, :users, column: :created_by_id
@@ -896,7 +896,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.integer :prio,                    null: false
       t.column  :updated_by_id, :integer, null: false
       t.column  :created_by_id, :integer, null: false
-      t.timestamps limit: 3,              null: false
+      t.timestamps precision: 3,              null: false
     end
     add_index :public_links, [:link], unique: true
     add_foreign_key :public_links, :users, column: :created_by_id
@@ -908,7 +908,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.integer :user_id,                                 null: false
       t.integer :updated_by_id,                           null: false
       t.integer :created_by_id,                           null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index       :user_two_factor_preferences, %i[method user_id], unique: true
     add_index       :user_two_factor_preferences, [:user_id]
@@ -920,7 +920,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string   :name, limit: 3000, null: false
       t.string   :fingerprint, limit: 40, null: false
       t.text     :key,         limit: 500.kilobytes + 1, null: false
-      t.datetime :expires_at, null: true, limit: 3
+      t.datetime :expires_at, null: true, precision: 3
 
       t.string :email_addresses, null: true, array: true
 
@@ -929,7 +929,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string   :domain_alias,       limit: 255,  null: true, default: ''
       t.integer  :updated_by_id,            null: false
       t.integer  :created_by_id,            null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :pgp_keys, [:fingerprint], unique: true
     add_index :pgp_keys, [:domain_alias]
@@ -940,24 +940,26 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string   :fingerprint,  limit: 250,          null: false
       t.binary   :certificate,  limit: 10.megabytes, null: false
       t.string   :subject,      limit: 250,          null: false
-      t.datetime :not_before,   limit: 3,            null: false
-      t.datetime :not_after,    limit: 3,            null: false
+      t.datetime :not_before,   precision: 3,            null: false
+      t.datetime :not_after,    precision: 3,            null: false
       t.boolean  :ca,           default: false,      null: false
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
 
     create_table :failed_emails do |t|
       t.binary  :data,         null: false
       t.integer :retries,      null: false, default: 1
       t.text    :parsing_error
+
+      t.timestamps precision: 3, null: false
     end
 
     create_table :system_reports do |t|
       t.text :data
       t.string :uuid, limit: 50, null: false
       t.integer :created_by_id, null: false
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
     end
     add_index :system_reports, [:uuid], unique: true
 
@@ -977,7 +979,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.jsonb :context, null: false, default: {}
       t.jsonb :error,   null: false, default: {}
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
     add_index :ai_analytics_runs, %i[triggered_by_type triggered_by_id], name: 'index_ai_analytics_runs_on_triggered_by'
     add_index :ai_analytics_runs, [:locale_id]
@@ -996,7 +998,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
 
       t.references :ai_analytics_run, null: true, foreign_key: { to_table: :ai_analytics_runs }
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
 
       t.index %i[identifier locale_id related_object_id related_object_type],
               unique: true,
@@ -1020,7 +1022,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.references :created_by, type: :integer, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, type: :integer, null: false, foreign_key: { to_table: :users }
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
 
       t.index 'LOWER(name)', unique: true, name: 'index_ai_agents_on_name'
       t.index :active
@@ -1038,9 +1040,9 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.references :created_by, type: :integer, null: false, foreign_key: { to_table: :users }
       t.references :updated_by, type: :integer, null: false, foreign_key: { to_table: :users }
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
 
-      t.timestamp :analytics_stats_reset_at, limit: 3, null: true
+      t.timestamp :analytics_stats_reset_at, precision: 3, null: true
 
       t.index 'LOWER(name)', unique: true, name: 'index_ai_text_tools_on_name'
       t.index :active
@@ -1063,7 +1065,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
 
       t.jsonb :context, null: false, default: {}
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
 
       t.index %i[ai_analytics_run_id user_id], unique: true
       t.index %i[ai_analytics_run_id created_at], name: 'index_ai_analytics_usages_on_run_id_and_created_at'
@@ -1079,7 +1081,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.boolean :default_ocr,                   null: false, default: false
       t.jsonb   :status,                        null: false, default: {}
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
 
       t.index 'LOWER(name)', unique: true, name: 'index_ai_provider_connections_on_name'
       t.index :default_chat
@@ -1094,7 +1096,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
 
       t.jsonb :options, null: false, default: {}
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
 
       t.index :identifier, unique: true
     end
@@ -1102,9 +1104,9 @@ class CreateBase < ActiveRecord::Migration[4.2]
     create_table :ai_mcp_confirmations do |t|
       t.string :request_id, limit: 36, null: false
       t.string :action_digest, limit: 64, null: false
-      t.datetime :expires_at, limit: 3, null: false
-      t.datetime :consumed_at, limit: 3
-      t.timestamps limit: 3, null: false
+      t.datetime :expires_at, precision: 3, null: false
+      t.datetime :consumed_at, precision: 3
+      t.timestamps precision: 3, null: false
 
       t.index :request_id, unique: true
       t.index :expires_at
@@ -1114,7 +1116,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.references :recently_closed_object, polymorphic: true, null: false, type: :integer
       t.references :user, null: false, foreign_key: true, type: :integer
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
 
       t.index %i[recently_closed_object_type recently_closed_object_id user_id],
               name:   'index_recent_closed_user_object',
@@ -1135,7 +1137,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
       t.string :source_ip, limit: 50, null: true
       t.jsonb :preferences, null: false, default: {}
 
-      t.timestamps limit: 3, null: false
+      t.timestamps precision: 3, null: false
 
       t.index :action_type
       t.index :created_at

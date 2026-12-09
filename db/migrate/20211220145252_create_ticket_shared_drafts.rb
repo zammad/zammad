@@ -13,7 +13,7 @@ class CreateTicketSharedDrafts < ActiveRecord::Migration[5.0]
       t.column :created_by_id, :integer, null: true
       t.column :updated_by_id, :integer, null: true
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
 
     create_table :ticket_shared_draft_starts do |t|
@@ -24,7 +24,7 @@ class CreateTicketSharedDrafts < ActiveRecord::Migration[5.0]
       t.column :created_by_id, :integer, null: true
       t.column :updated_by_id, :integer, null: true
 
-      t.timestamps limit: 3
+      t.timestamps precision: 3
     end
 
     change_table :groups do |t|

@@ -11,10 +11,10 @@ class UpdateTimestamps < ActiveRecord::Migration[4.2]
       next if !value[:attributes]
 
       if value[:attributes].include?('updated_at')
-        ActiveRecord::Migration.change_column value[:table].to_sym, :updated_at, :datetime, limit: 3, null: false
+        ActiveRecord::Migration.change_column value[:table].to_sym, :updated_at, :datetime, precision: 3, null: false
       end
       if value[:attributes].include?('created_at')
-        ActiveRecord::Migration.change_column value[:table].to_sym, :created_at, :datetime, limit: 3, null: false
+        ActiveRecord::Migration.change_column value[:table].to_sym, :created_at, :datetime, precision: 3, null: false
       end
     end
   end
