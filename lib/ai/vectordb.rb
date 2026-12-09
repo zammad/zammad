@@ -281,6 +281,7 @@ class AI::VectorDB
       client.search(
         index: index_name,
         body:  {
+          size:  k,
           query: {
             knn: knn,
           }
