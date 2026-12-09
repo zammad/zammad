@@ -155,6 +155,32 @@ RSpec.describe ExternalCredential::Google do
       end
     end
 
+    context 'when signing in for notification delivery' do
+      before do
+        stub_request(:post, token_url).to_return(status: 200, body: token_response_payload.to_json, headers: {})
+        allow(EmailHelper::Probe).to receive(:outbound).and_return({ result: 'ok' })
+
+        create(:external_credential, name: provider, credentials: { client_id: client_id, client_secret: client_secret })
+      end
+
+      it 'creates the notification channel only', :aggregate_failures do
+        channel = nil
+
+        expect { channel = described_class.link_account(request_token, authorization_payload.merge(notification: true)) }
+          .to not_change(Channel.in_area('Google::Account'), :count)
+          .and not_change(EmailAddress, :count)
+
+        expect(channel).to have_attributes(area: 'Email::Notification', active: true)
+        expect(channel.options).to include(
+          'outbound' => include(
+            'adapter' => 'smtp',
+            'options' => include('host' => 'smtp.gmail.com', 'user' => primary_email, 'authentication' => 'xoauth2', 'password' => access_token),
+          ),
+          'auth'     => include('provider' => 'google', 'refresh_token' => refresh_token),
+        )
+      end
+    end
+
     context 'when OAuth state is invalid' do
       it 'raises an error' do
         expect do
@@ -165,8 +191,10 @@ RSpec.describe ExternalCredential::Google do
 
     context 'API errors' do
 
+      let(:response_body) { response_payload&.to_json }
+
       before do
-        stub_request(:post, token_url).to_return(status: response_status, body: response_payload&.to_json, headers: {})
+        stub_request(:post, token_url).to_return(status: response_status, body: response_body, headers: {})
 
         create(:external_credential, name: provider, credentials: { client_id: client_id, client_secret: client_secret })
       end
@@ -175,7 +203,7 @@ RSpec.describe ExternalCredential::Google do
         it 'raises an exception' do
           expect do
             described_class.link_account(request_token, authorization_payload)
-          end.to raise_error(RuntimeError, exception_message)
+          end.to raise_error(Exceptions::UnprocessableContent, exception_message)
         end
       end
 
@@ -193,9 +221,17 @@ RSpec.describe ExternalCredential::Google do
       end
 
       context '500 Internal Server Error' do
-        let(:response_status) { 500 }
+        let(:response_status)   { 500 }
         let(:response_payload)  { nil }
         let(:exception_message) { 'Request failed! (code: 500)' }
+
+        include_examples 'failed attempt'
+      end
+
+      context '502 with the error page of a gateway' do
+        let(:response_status)   { 502 }
+        let(:response_body)     { '<html>Bad Gateway</html>' }
+        let(:exception_message) { 'Request failed! (code: 502)' }
 
         include_examples 'failed attempt'
       end
@@ -472,6 +508,46 @@ RSpec.describe ExternalCredential::Google do
     it 'extracts user information from id_token' do
       info = described_class.user_info(id_token)
       expect(info[:email]).to eq(primary_email)
+    end
+  end
+
+  describe '.update_client_secret' do
+    let(:external_credential) { create(:external_credential, name: provider, credentials: { client_id: client_id, client_secret: client_secret }) }
+
+    context 'with a notification channel' do
+      let(:channel_provider) { provider }
+      let(:channel_secret)   { client_secret }
+      let(:notification_channel) do
+        create(:email_notification_channel, options: {
+                 outbound: { adapter: 'smtp', options: {} },
+                 auth:     { provider: channel_provider, client_secret: channel_secret },
+               })
+      end
+
+      before do
+        notification_channel
+        external_credential.update!(credentials: { client_id: client_id, client_secret: 'dummy-new' })
+      end
+
+      it 'updates the client secret of the channel' do
+        expect(notification_channel.reload.options[:auth][:client_secret]).to eq('dummy-new')
+      end
+
+      context 'when secret is different' do
+        let(:channel_secret) { 'dummy-other' }
+
+        it 'does not update the channel' do
+          expect(notification_channel.reload.options[:auth][:client_secret]).to eq('dummy-other')
+        end
+      end
+
+      context 'when the channel was signed in at another provider' do
+        let(:channel_provider) { 'microsoft365' }
+
+        it 'does not update the channel' do
+          expect(notification_channel.reload.options[:auth][:client_secret]).to eq(channel_secret)
+        end
+      end
     end
   end
 end

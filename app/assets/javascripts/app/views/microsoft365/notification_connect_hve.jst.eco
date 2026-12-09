@@ -1,0 +1,7 @@
+<p><%- @T('Zammad will send its notifications, such as ticket assignments, password resets and invitations, through a High Volume Email (HVE) account of your Microsoft 365 tenant.') %></p>
+<div class="alert alert--info" role="alert">
+  <%- @T('Please note that an internal-only email server may fail to deliver password reset, new device and similar system emails to recipients outside the organization.') %>
+</div>
+<p><%- @T('You can find a tutorial on how to manage a %s in our online documentation %l.', 'Microsoft 365 HVE account', 'https://admin-docs.zammad.org/en/latest/channels/microsoft365/hve.html') %></p>
+<div class="js-form"></div>
+<div class="alert alert--danger hide" role="alert"></div>

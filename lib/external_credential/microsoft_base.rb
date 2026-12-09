@@ -1,15 +1,16 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 class ExternalCredential::MicrosoftBase < ExternalCredential::Base::ChannelXoauth2
-  def self.provider_name
-    name.demodulize.underscore
-  end
-
   def self.error_missing_app_configuration
     raise NotImplementedError
   end
 
   def self.authorize_scope
+    raise NotImplementedError
+  end
+
+  # A notification channel only sends, so its sign-in does not ask for access to the mailbox.
+  def self.notification_scope
     raise NotImplementedError
   end
 
@@ -63,7 +64,8 @@ class ExternalCredential::MicrosoftBase < ExternalCredential::Base::ChannelXoaut
     end
 
     state         = generate_state(credentials)
-    authorize_url = generate_authorize_url(credentials, state: state, code_challenge: code_challenge)
+    scope         = credentials[:notification] ? notification_scope : authorize_scope
+    authorize_url = generate_authorize_url(credentials, scope: scope, state: state, code_challenge: code_challenge)
 
     {
       authorize_url: authorize_url,
@@ -97,18 +99,29 @@ class ExternalCredential::MicrosoftBase < ExternalCredential::Base::ChannelXoaut
       account_data[:shared_mailbox] = params[:shared_mailbox]
     end
 
+    auth = response.merge(
+      {
+        provider:      provider_name,
+        type:          'XOAUTH2',
+        client_id:     external_credential.credentials[:client_id],
+        client_secret: external_credential.credentials[:client_secret],
+        client_tenant: external_credential.credentials[:client_tenant],
+      }.compact,
+    )
+
+    # A sign-in of its own: it never reads or changes an email account channel.
+    if params[:notification]
+      return Service::System::ConnectEmailNotificationProvider.execute(
+        provider: provider_name,
+        outbound: channel_options_outbound(user_data, account_data),
+        auth:,
+      )
+    end
+
     channel_options = {
       inbound:  channel_options_inbound(user_data, account_data),
       outbound: channel_options_outbound(user_data, account_data),
-      auth:     response.merge(
-        {
-          provider:      provider_name,
-          type:          'XOAUTH2',
-          client_id:     external_credential.credentials[:client_id],
-          client_secret: external_credential.credentials[:client_secret],
-          client_tenant: external_credential.credentials[:client_tenant],
-        }.compact,
-      ),
+      auth:,
     }
 
     if params[:channel_id]
@@ -226,15 +239,10 @@ class ExternalCredential::MicrosoftBase < ExternalCredential::Base::ChannelXoaut
     uri    = authorize_tokens_uri(credentials[:client_tenant])
     params = authorize_tokens_params(credentials, authorization_code, code_verifier: code_verifier)
 
-    response = UserAgent.post(uri.to_s, params)
-    if response.code != 200 && response.body.blank?
-      raise "Request failed! (code: #{response.code})"
-    end
-
-    result = JSON.parse(response.body)
-    if result['error'] && response.code != 200
+    result = authorize_tokens_result(UserAgent.post(uri.to_s, params))
+    if result['error']
       Rails.logger.error "Request failed! ERROR: #{result['error']} (#{result['error_description']}, params: #{params.except(:client_secret, :code, :code_verifier).to_json})"
-      raise "Request failed! ERROR: #{result['error']} (#{result['error_description']})"
+      raise Exceptions::UnprocessableContent, "Request failed! ERROR: #{result['error']} (#{result['error_description']})"
     end
 
     result[:created_at] = Time.zone.now

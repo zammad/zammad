@@ -21,11 +21,7 @@ class Service::System::SetEmailNotificationConfiguration < Service::Base
   end
 
   def execute
-    # There're two instances of Email::Notification for historical easons
-    # One for SMTP and one for Sendmail.
-    # However, this feature is not used anywhere.
-    # At some point it may be good to clean this up to simply use a single instance
-    # and set adapter as needed.
+    # Every delivery method has an Email::Notification channel of its own, which keeps its setup while another one is active.
     ActiveRecord::Base.transaction do
       Channel
         .where(area: 'Email::Notification')
@@ -38,7 +34,8 @@ class Service::System::SetEmailNotificationConfiguration < Service::Base
   private
 
   def update_single_channel(channel)
-    is_matching_adapter = adapter.casecmp? channel.options.dig(:outbound, :adapter)
+    # A channel signed in at a provider also sends over SMTP, but it is a delivery method of its own.
+    is_matching_adapter = channel.options.dig(:auth, :provider).blank? && adapter.casecmp?(channel.options.dig(:outbound, :adapter))
 
     channel.active = is_matching_adapter
 

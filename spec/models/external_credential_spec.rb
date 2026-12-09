@@ -3,6 +3,26 @@
 require 'rails_helper'
 
 RSpec.describe ExternalCredential, :aggregate_failures, current_user_id: 1, type: :model do
+  describe '.notification_delivery?' do
+    %w[google microsoft365 microsoft_graph].each do |provider|
+      it "is true for the email channel backend #{provider}" do
+        expect(described_class.notification_delivery?(provider)).to be(true)
+      end
+    end
+
+    %w[facebook exchange microsoft365_hve].each do |provider|
+      it "is false for the backend #{provider}" do
+        expect(described_class.notification_delivery?(provider)).to be(false)
+      end
+    end
+  end
+
+  describe '.load_backend' do
+    it 'refuses a provider without a backend' do
+      expect { described_class.load_backend('unknown') }.to raise_error(Exceptions::UnprocessableContent, 'Unknown provider')
+    end
+  end
+
   describe '#update_client_secret' do
     let(:external_credential) { create(:external_credential, name: 'google', credentials:) }
 

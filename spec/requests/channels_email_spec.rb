@@ -568,6 +568,25 @@ RSpec.describe 'Email channel API endpoints', type: :request do
             include(new_configuration: include('password' => 'stored_password')),
           )
         end
+
+        context 'when a channel signed in at a provider sends over SMTP too' do
+          before do
+            create(:email_notification_channel, :google, active: false)
+
+            # Behind the provider channel, so that a lookup by adapter alone meets that one first.
+            smtp_channel.dup.save!
+            smtp_channel.destroy!
+          end
+
+          it 'uses the stored password and not the token of that channel' do
+            post '/api/v1/channels_email_notification',
+                 params: params.deep_merge(options: { password: SensitiveParamsHelper::SENSITIVE_MASK }), as: :json
+
+            expect(Service::System::CheckAndSetEmailNotificationConfiguration).to have_received(:execute).with(
+              include(new_configuration: include('password' => 'stored_password')),
+            )
+          end
+        end
       end
 
       context 'when user is not an admin' do
@@ -607,6 +626,88 @@ RSpec.describe 'Email channel API endpoints', type: :request do
           active:  true,
           options: include(outbound: include(internal_only: false)),
         )
+      end
+    end
+  end
+
+  describe 'GET /api/v1/channels_email_notification', aggregate_failures: true, authenticated_as: :user do
+    let(:user)             { create(:admin) }
+    let(:notification_ids) { Channel.in_area('Email::Notification').reorder(:id).ids }
+
+    before { create(:email_notification_channel, :google, active: false) }
+
+    it 'lists the notification channels and the sender' do
+      get '/api/v1/channels_email_notification', as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(json_response).to include(
+        'notification_channel_ids' => notification_ids,
+        'config'                   => { 'notification_sender' => Setting.get('notification_sender') },
+      )
+      expect(json_response.dig('assets', 'Channel').keys).to match_array(notification_ids.map(&:to_s))
+    end
+
+    it 'leaves the tokens of a signed-in channel out' do
+      get '/api/v1/channels_email_notification', as: :json
+
+      auth = json_response.dig('assets', 'Channel').values.filter_map { it.dig('options', 'auth') }.sole
+      expect(auth.values).not_to include('access_token', 'refresh_token', 'id_token', 'client_secret')
+    end
+
+    context 'with only the permission of the Google channel' do
+      let(:user) { create(:user, roles: [create(:role, permission_names: ['admin.channel_google'])]) }
+
+      it 'may load the notification channels' do
+        get '/api/v1/channels_email_notification', as: :json
+
+        expect(response).to have_http_status(:ok)
+        expect(json_response).to include('notification_channel_ids' => notification_ids)
+      end
+
+      it 'may not set up SMTP or Sendmail' do
+        allow(Service::System::CheckAndSetEmailNotificationConfiguration).to receive(:execute).and_return({ result: 'ok' })
+
+        post '/api/v1/channels_email_notification',
+             params: { adapter: 'smtp', options: { host: 'smtp.example.com', password: SensitiveParamsHelper::SENSITIVE_MASK } }, as: :json
+
+        expect(response).to have_http_status(:forbidden)
+        expect(Service::System::CheckAndSetEmailNotificationConfiguration).not_to have_received(:execute)
+      end
+
+      it 'may not read the email accounts' do
+        get '/api/v1/channels_email', as: :json
+
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
+    context 'with the permission of another channel' do
+      let(:user) { create(:user, roles: [create(:role, permission_names: ['admin.channel_sms'])]) }
+
+      it 'is forbidden' do
+        get '/api/v1/channels_email_notification', as: :json
+
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
+    context 'when user is not an admin' do
+      let(:user) { create(:agent) }
+
+      it 'is forbidden' do
+        get '/api/v1/channels_email_notification', as: :json
+
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
+    context 'when the system is a hosted one' do
+      before { Setting.set('system_online_service', true) }
+
+      it 'is forbidden' do
+        get '/api/v1/channels_email_notification', as: :json
+
+        expect(response).to have_http_status(:forbidden)
       end
     end
   end

@@ -172,5 +172,111 @@ RSpec.describe 'Manage > Channels > Microsoft 365 IMAP Email', time_zone: 'Europ
         end
       end
     end
+
+    context 'with Microsoft 365 notification delivery from a shared mailbox' do
+      let(:notification_channel) do
+        create(:email_notification_channel,
+               active:  false,
+               options: {
+                 outbound: {
+                   adapter: 'smtp',
+                   options: { host: 'smtp.office365.com', port: 587, user: 'delegate@example.com', authentication: 'xoauth2', ssl_verify: true, shared_mailbox: 'shared@example.com' },
+                 },
+                 auth:     { provider: 'microsoft365', type: 'XOAUTH2', access_token: 'token', refresh_token: 'refresh', client_id: 'id', client_secret: 'secret' },
+               })
+      end
+
+      before do
+        Service::System::ActivateEmailNotificationChannel.execute(channel: notification_channel)
+
+        visit '#channels/microsoft365'
+      end
+
+      it 'shows the shared mailbox and offers it again for the sign-in' do
+        within :active_content do
+          expect(page).to have_css('h2', text: 'Email Notification')
+            .and have_text('delegate@example.com')
+            .and have_text('shared@example.com')
+            .and have_css('.js-notificationConnect', text: 'Reauthenticate IMAP notifications')
+            .and have_css('.js-notificationConnectHve', text: 'Add HVE notifications')
+
+          click '.js-notificationConnect'
+        end
+
+        in_modal do
+          check_select_field_value('mailbox_type', 'shared')
+          check_input_field_value('shared_mailbox', 'shared@example.com')
+
+          set_select_field_value('mailbox_type', 'user')
+
+          expect(page).to have_no_css('[name="shared_mailbox"]')
+        end
+      end
+    end
+
+    context 'with Microsoft 365 HVE notification delivery' do
+      let(:admin_email) { User.find_by(login: 'admin@example.com').email }
+      let(:auth)        { { provider: 'microsoft365_hve', type: 'XOAUTH2', client_tenant: 'example.com', access_token: 'hve_token', expires_in: 3599, created_at: Time.zone.now } }
+
+      before do
+        allow(ExternalCredential::Microsoft365HVE).to receive(:request_token).and_return(auth)
+        allow(EmailHelper::Probe).to receive(:outbound).and_return({ result: 'ok' })
+
+        visit '#channels/microsoft365'
+      end
+
+      it 'connects an HVE account with an internal test recipient', :aggregate_failures do
+        within :active_content do
+          click '.js-notificationConnectHve'
+        end
+
+        in_modal do
+          expect(page).to have_text('internal-only email server')
+            .and have_link(href: 'https://admin-docs.zammad.org/en/latest/channels/microsoft365/hve.html')
+          expect(page).to have_no_text('sending limits')
+
+          check_input_field_value('test_address', admin_email)
+          fill_in 'address', with: 'hve@example.com'
+
+          click_on 'Connect'
+        end
+
+        in_modal do
+          expect(page).to have_text('Microsoft may reject notifications from another address than the address of the HVE account.')
+
+          click_on 'Cancel & Go Back'
+        end
+
+        within :active_content do
+          expect(page).to have_text('smtp.hve.mx.microsoft')
+            .and have_text('Internal email server')
+            .and have_css('.js-notificationConnect', text: 'Add IMAP notifications')
+            .and have_css('.js-notificationConnectHve', text: 'Reauthenticate HVE notifications')
+        end
+
+        expect(EmailHelper::Probe).to have_received(:outbound).with(anything, Setting.get('notification_sender'), system_bcc: false, recipient: admin_email)
+      end
+
+      it 'stays usable after a reply without a JSON body' do
+        within :active_content do
+          click '.js-notificationConnectHve'
+        end
+
+        in_modal do
+          fill_in 'address', with: 'hve@example.com'
+
+          # A dropped connection answers with status 0 and an empty body.
+          page.execute_script(<<~JS)
+            const request = App.Ajax.request
+            App.Ajax.request = (args) => args.url.endsWith('/channels_microsoft365_notification_hve') ? args.error({ status: 0, responseText: '' }) : request(args)
+          JS
+
+          click_on 'Connect'
+
+          expect(page).to have_css('.alert--danger', text: 'The changes could not be saved.')
+            .and have_button('Connect')
+        end
+      end
+    end
   end
 end

@@ -1,0 +1,10 @@
+<p><%- @T('Zammad will send its notifications, such as ticket assignments, password resets and invitations, from the Microsoft 365 mailbox you sign in to, or from a shared mailbox the account may send from.') %></p>
+<div class="alert alert--warning" role="alert">
+  <p><%- @T('For mail sent by applications, Microsoft recommends High Volume Email (HVE) or Azure Communication Services (ACS) and advises against regular mailboxes. A mailbox has sending limits, and Microsoft can delay or reject notifications once a busy system reaches them. Notifications sent from a mailbox may also be filtered more often.') %></p>
+  <p><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#sending-limits" target="_blank" rel="noopener"><%- @T('Current sending limits of Exchange Online') %></a></p>
+</div>
+<p><%- @T('Authenticated SMTP has to be enabled for this mailbox in Microsoft 365.') %></p>
+<p><%- @T('We recommend a different mailbox than the one that sends ticket emails to your customers.') %></p>
+<p><%- App.EmailNotificationSender.hint('microsoft365') %></p>
+<p><%- @T('Your current notification delivery stays in place until the sign-in has succeeded.') %></p>
+<div class="js-mailbox"></div>

@@ -38,8 +38,14 @@ class ExternalCredential < ApplicationModel
     backend.refresh_token(params)
   end
 
+  def self.notification_delivery?(provider)
+    backend = load_backend(provider)
+
+    backend.respond_to?(:notification_delivery?) && backend.notification_delivery?
+  end
+
   def self.load_backend(provider)
-    "ExternalCredential::#{provider.camelcase}".constantize
+    "ExternalCredential::#{provider.camelcase}".safe_constantize || raise(Exceptions::UnprocessableContent, __('Unknown provider'))
   end
 
   private

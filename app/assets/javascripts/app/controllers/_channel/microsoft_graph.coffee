@@ -28,6 +28,7 @@ class App.ChannelMicrosoftGraph extends App.ControllerTabs
           groupEditClass:         ChannelGroupEdit
           inboundEditClass:       ChannelInboundEdit
           inboundNewClass:        ChannelInboundNew
+          notificationConnectClass: NotificationConnect
           emailAddressNewStickyAlerts: [
             [
               'warning',
@@ -165,6 +166,13 @@ class AppConfig extends App.ControllerModal
         @formEnable(e)
         @el.find('.alert--danger').removeClass('hide').text((data && data.error) || __('App could not be verified.'))
     )
+
+class NotificationConnect extends App.ChannelNotificationConnect
+  head: __('Add Graph notifications')
+  reauthenticateLabel: __('Reauthenticate Graph notifications')
+  buttonSubmit: __('Sign in with Microsoft')
+  view: 'microsoft_graph/notification_connect'
+  sharedMailbox: true
 
 class ChannelInboundNew extends App.ControllerModal
   buttonClose: true

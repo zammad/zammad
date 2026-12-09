@@ -35,4 +35,5 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   inflect.acronym 'DeepL'
   inflect.acronym 'MCP'
   inflect.acronym 'GIF'
+  inflect.acronym 'HVE'
 end

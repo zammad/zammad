@@ -227,6 +227,38 @@ RSpec.describe Transaction::Notification, type: :model do
     end
   end
 
+  describe 'sign-in of the notification channel that cannot be renewed' do
+    let(:group)      { create(:group) }
+    let(:user)       { create(:agent, groups: [group]) }
+    let(:other_user) { create(:agent, groups: [ticket.group]) }
+    let(:ticket)     { create(:ticket, owner: user, state_name: 'open', pending_time: Time.current) }
+    let(:channel)    { create(:email_notification_channel, :google) }
+
+    before do
+      other_user.preferences[:notification_config][:matrix][:reminder_reached][:criteria] = {
+        'owned_by_me' => false, 'owned_by_nobody' => false, 'subscribed' => false, 'no' => true
+      }
+      other_user.save!
+
+      Service::System::ActivateEmailNotificationChannel.execute(channel:)
+
+      allow(ExternalCredential).to receive(:refresh_token).and_raise('invalid_grant')
+    end
+
+    it 'asks the provider only once for all recipients' do
+      run(ticket, user, 'reminder_reached')
+
+      expect(ExternalCredential).to have_received(:refresh_token).once
+    end
+
+    it 'delivers the online notification to all recipients and reports the sign-in on the channel', :aggregate_failures do
+      expect { run(ticket, user, 'reminder_reached') }
+        .to change(OnlineNotification, :count).by(2)
+
+      expect(channel.reload).to have_attributes(status_out: 'error', last_log_out: include('invalid_grant'))
+    end
+  end
+
   describe 'recipient with a failed email delivery' do
     let(:group)       { create(:group) }
     let(:preferences) { { mail_delivery_failed: true, mail_delivery_failed_data: Time.current } }

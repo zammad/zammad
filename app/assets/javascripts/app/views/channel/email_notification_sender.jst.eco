@@ -1,0 +1,5 @@
+<p><%- @T('Zammad suggests the address of the mailbox you signed in to. Notifications are sent from this sender.') %></p>
+<div class="js-sender"></div>
+<% if @hint: %>
+  <div class="alert alert--warning" role="alert"><%- @hint %></div>
+<% end %>

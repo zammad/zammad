@@ -3627,6 +3627,7 @@ Setting.create_if_not_exists(
   state:       '#{config.product_name} <noreply@#{config.fqdn}>', # rubocop:disable Lint/InterpolationCheck
   preferences: {
     online_service_disable: true,
+    controller:             'SettingsAreaItemNotificationSender',
     permission:             ['admin.channel_email', 'admin.channel_google', 'admin.channel_microsoft365', 'admin.channel_microsoft_graph'],
   },
   frontend:    false

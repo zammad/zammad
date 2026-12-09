@@ -31,6 +31,35 @@ FactoryBot.define do
         end
       end
 
+      trait :google do
+        options do
+          {
+            outbound: {
+              'adapter' => 'smtp',
+              'options' => {
+                'host'           => 'smtp.gmail.com',
+                'port'           => 465,
+                'ssl'            => true,
+                'ssl_verify'     => true,
+                'user'           => 'notifications@example.com',
+                'password'       => 'access_token',
+                'authentication' => 'xoauth2',
+              }
+            },
+            auth:     {
+              'provider'      => 'google',
+              'type'          => 'XOAUTH2',
+              'access_token'  => 'access_token',
+              'refresh_token' => 'refresh_token',
+              'id_token'      => 'id_token',
+              'client_id'     => 'client_id',
+              'client_secret' => 'client_secret',
+              'created_at'    => Time.zone.now,
+            },
+          }
+        end
+      end
+
       trait :smtp do
         transient do
           outbound_port { 465 }

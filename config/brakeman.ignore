@@ -116,11 +116,11 @@
     {
       "warning_type": "Redirect",
       "warning_code": 18,
-      "fingerprint": "6216939d05868ade4fcfe94a5b4f44268d7f239fe4e1fcd830919fea2cdf5bbb",
+      "fingerprint": "9b22630bd21e4170bad4b2972f9fe3c1557f67befa1f3c1e1b1e31764afb6c80",
       "check_name": "Redirect",
       "message": "Possible unprotected redirect",
       "file": "app/controllers/external_credentials_controller.rb",
-      "line": 42,
+      "line": 45,
       "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
       "code": "redirect_to(ExternalCredential.request_account_to_link(params.expect(:provider).downcase, params)[:authorize_url], :allow_other_host => true)",
       "render_path": null,

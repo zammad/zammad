@@ -13,6 +13,10 @@ class ExternalCredential::Microsoft365 < ExternalCredential::MicrosoftBase
     'https://outlook.office.com/IMAP.AccessAsUser.All https://outlook.office.com/SMTP.Send offline_access openid profile email'
   end
 
+  def self.notification_scope
+    'https://outlook.office.com/SMTP.Send offline_access openid profile'
+  end
+
   def self.channel_migration_possible?
     true
   end
@@ -30,7 +34,8 @@ class ExternalCredential::Microsoft365 < ExternalCredential::MicrosoftBase
     }
   end
 
-  def self.channel_options_outbound(user_data, _account_data)
+  # A shared mailbox is the sender only: the signed-in delegate logs in, and needs Send As on it.
+  def self.channel_options_outbound(user_data, account_data)
     {
       adapter: 'smtp',
       options: {
@@ -38,8 +43,9 @@ class ExternalCredential::Microsoft365 < ExternalCredential::MicrosoftBase
         port:           587,
         user:           user_data[:preferred_username],
         authentication: 'xoauth2',
-        ssl_verify:     true
-      },
+        ssl_verify:     true,
+        shared_mailbox: account_data[:shared_mailbox].presence,
+      }.compact,
     }
   end
 

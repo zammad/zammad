@@ -51,6 +51,22 @@ class ExternalCredential::Google < ExternalCredential::Base::ChannelXoauth2
     user_data = user_info(response[:id_token])
     raise Exceptions::UnprocessableContent, __("User email could not be extracted from 'id_token'.") if user_data[:email].blank?
 
+    auth = response.merge(
+      provider:      'google',
+      type:          'XOAUTH2',
+      client_id:     external_credential.credentials[:client_id],
+      client_secret: external_credential.credentials[:client_secret],
+    )
+
+    # A sign-in of its own: it never reads or changes an email account channel.
+    if params[:notification]
+      return Service::System::ConnectEmailNotificationProvider.execute(
+        provider: 'google',
+        outbound: channel_options_outbound(user_data),
+        auth:,
+      )
+    end
+
     channel_options = {
       inbound:  {
         adapter: 'imap',
@@ -62,23 +78,8 @@ class ExternalCredential::Google < ExternalCredential::Base::ChannelXoauth2
           user:       user_data[:email],
         },
       },
-      outbound: {
-        adapter: 'smtp',
-        options: {
-          host:           'smtp.gmail.com',
-          port:           465,
-          ssl:            true,
-          ssl_verify:     true,
-          user:           user_data[:email],
-          authentication: 'xoauth2',
-        },
-      },
-      auth:     response.merge(
-        provider:      'google',
-        type:          'XOAUTH2',
-        client_id:     external_credential.credentials[:client_id],
-        client_secret: external_credential.credentials[:client_secret],
-      ),
+      outbound: channel_options_outbound(user_data),
+      auth:     auth,
     }
 
     if params[:channel_id]
@@ -169,6 +170,20 @@ class ExternalCredential::Google < ExternalCredential::Base::ChannelXoauth2
     channel
   end
 
+  def self.channel_options_outbound(user_data)
+    {
+      adapter: 'smtp',
+      options: {
+        host:           'smtp.gmail.com',
+        port:           465,
+        ssl:            true,
+        ssl_verify:     true,
+        user:           user_data[:email],
+        authentication: 'xoauth2',
+      },
+    }
+  end
+
   def self.generate_authorize_url(client_id, scope: 'openid email profile https://mail.google.com/', state: nil)
     params = {
       'client_id'     => client_id,
@@ -203,15 +218,8 @@ class ExternalCredential::Google < ExternalCredential::Base::ChannelXoauth2
       path: '/o/oauth2/token',
     )
 
-    response = UserAgent.post(uri.to_s, params)
-    if response.code != 200 && response.body.blank?
-      raise "Request failed! (code: #{response.code})"
-    end
-
-    result = JSON.parse(response.body)
-    if result['error'] && response.code != 200
-      raise "Request failed! ERROR: #{result['error']} (#{result['error_description']})"
-    end
+    result = authorize_tokens_result(UserAgent.post(uri.to_s, params))
+    raise Exceptions::UnprocessableContent, "Request failed! ERROR: #{result['error']} (#{result['error_description']})" if result['error']
 
     result[:created_at] = Time.zone.now
 

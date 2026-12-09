@@ -1,0 +1,8 @@
+<p><%- @T('Zammad will send its notifications, such as ticket assignments, password resets and invitations, from the Google mailbox you sign in to.') %></p>
+<div class="alert alert--warning" role="alert">
+  <p><%- @T('For mail sent by applications, Google offers the Workspace SMTP relay service instead. A mailbox has sending limits, and Google can delay or reject notifications once a busy system reaches them. Notifications sent from a mailbox may also be filtered more often.') %></p>
+  <p><a href="https://knowledge.workspace.google.com/admin/gmail/gmail-sending-limits-in-google-workspace" target="_blank" rel="noopener"><%- @T('Current sending limits of Google Workspace') %></a></p>
+</div>
+<p><%- @T('We recommend a different mailbox than the one that sends ticket emails to your customers.') %></p>
+<p><%- App.EmailNotificationSender.hint('google') %></p>
+<p><%- @T('Your current notification delivery stays in place until the sign-in has succeeded.') %></p>

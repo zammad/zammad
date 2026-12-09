@@ -13,6 +13,10 @@ class ExternalCredential::MicrosoftGraph < ExternalCredential::MicrosoftBase
     'offline_access openid profile email mail.readwrite mail.readwrite.shared mail.send mail.send.shared'
   end
 
+  def self.notification_scope
+    'offline_access openid profile mail.send mail.send.shared'
+  end
+
   def self.channel_options_inbound(user_data, account_data)
     {
       adapter: 'microsoft_graph_inbound',

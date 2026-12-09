@@ -245,7 +245,7 @@ msgstr ""
 msgid "%s deselected."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:695
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:699
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:260
 #: app/assets/javascripts/app/views/channel/email_archive.jst.eco:7
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundMessagesForm.ts:27
@@ -763,15 +763,15 @@ msgstr ""
 msgid "AI Knowledge Base"
 msgstr ""
 
-#: db/seeds/settings.rb:6950
+#: db/seeds/settings.rb:6951
 msgid "AI Knowledge Base Answer Suggestions"
 msgstr ""
 
-#: db/seeds/settings.rb:6964
+#: db/seeds/settings.rb:6965
 msgid "AI Knowledge Base Answer Suggestions Relevance Score"
 msgstr ""
 
-#: db/seeds/settings.rb:6936
+#: db/seeds/settings.rb:6937
 msgid "AI Knowledge Base Answer from Ticket"
 msgstr ""
 
@@ -844,7 +844,7 @@ msgid "AI error log"
 msgstr ""
 
 #: app/models/audit_log/object_type_labels.rb:6
-#: db/seeds/settings.rb:6840
+#: db/seeds/settings.rb:6841
 msgid "AI provider"
 msgstr ""
 
@@ -1053,9 +1053,9 @@ msgstr ""
 msgid "Account Time"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:610
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:614
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:197
-#: app/controllers/channels_email_controller.rb:232
+#: app/controllers/channels_email_controller.rb:254
 msgid "Account already exists!"
 msgstr ""
 
@@ -1337,6 +1337,22 @@ msgstr ""
 msgid "Add Certificate"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:209
+msgid "Add Google notifications"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:171
+msgid "Add Graph notifications"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:229
+msgid "Add HVE notifications"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:220
+msgid "Add IMAP notifications"
+msgstr ""
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:5
 msgid "Add Key"
 msgstr ""
@@ -1595,7 +1611,7 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:318
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:425
 msgid "Admin Consent"
 msgstr ""
 
@@ -1828,7 +1844,7 @@ msgstr ""
 msgid "Allow AI Agent to select multiple categories from all possible values."
 msgstr ""
 
-#: db/seeds/settings.rb:6819
+#: db/seeds/settings.rb:6820
 msgid "Allow admins to manage availability and access to the desktop BETA UI switch."
 msgstr ""
 
@@ -1876,7 +1892,7 @@ msgstr ""
 msgid "Allow users to create new tags."
 msgstr ""
 
-#: db/seeds/settings.rb:6807
+#: db/seeds/settings.rb:6808
 msgid "Allow users to switch automatically to the new desktop UI."
 msgstr ""
 
@@ -2090,9 +2106,9 @@ msgid "App Version"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/facebook.coffee:187
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:254
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:264
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:166
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:261
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:325
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:167
 #: app/assets/javascripts/app/controllers/_integration/exchange.coffee:726
 msgid "App could not be verified."
 msgstr ""
@@ -2186,14 +2202,14 @@ msgstr ""
 msgid "Archive Emails"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:724
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:728
 #: app/assets/javascripts/app/controllers/_channel/email_archive.coffee:43
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:289
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundMessagesForm.ts:57
 msgid "Archive cut-off time"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:723
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:727
 #: app/assets/javascripts/app/controllers/_channel/email_archive.coffee:42
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:288
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailChannelConfiguration.ts:66
@@ -2205,7 +2221,7 @@ msgstr ""
 msgid "Archive this answer"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:725
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:729
 #: app/assets/javascripts/app/controllers/_channel/email_archive.coffee:44
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:290
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundMessagesForm.ts:66
@@ -2269,7 +2285,7 @@ msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:6
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:185
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:292
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:145
 #: app/assets/javascripts/app/controllers/_channel/facebook.coffee:99
 #: app/assets/javascripts/app/controllers/_channel/telegram.coffee:67
@@ -2596,11 +2612,16 @@ msgstr ""
 msgid "August"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:172
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:180
 msgid "Authenticate"
 msgstr ""
 
+#: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:6
+msgid "Authenticated SMTP has to be enabled for this mailbox in Microsoft 365."
+msgstr ""
+
 #: app/assets/javascripts/app/models/webhook.coffee:11
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:50
 #: app/assets/javascripts/app/views/integration/exchange.jst.eco:4
 msgid "Authentication"
 msgstr ""
@@ -2639,7 +2660,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/authenticator_app.coffee:4
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/authenticator_app.coffee:5
-#: db/seeds/settings.rb:6511
+#: db/seeds/settings.rb:6512
 msgid "Authenticator App"
 msgstr ""
 
@@ -2688,7 +2709,7 @@ msgstr ""
 msgid "Auto Assignment Selector"
 msgstr ""
 
-#: db/seeds/settings.rb:6790
+#: db/seeds/settings.rb:6791
 msgid "Auto Shutdown"
 msgstr ""
 
@@ -3606,10 +3627,10 @@ msgstr ""
 msgid "Changes were made that require a database update."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:259
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:55
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:60
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:263
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:56
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:69
 #: app/assets/javascripts/app/models/email_address.coffee:34
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:11
 #: app/assets/javascripts/app/views/ticket_zoom/article_view.jst.eco:164
@@ -3759,7 +3780,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/checklist_template.coffee:3
 #: app/assets/javascripts/app/views/checklist_template/index.jst.eco:7
 #: db/seeds/permissions.rb:365
-#: db/seeds/settings.rb:6623
+#: db/seeds/settings.rb:6624
 msgid "Checklists"
 msgstr ""
 
@@ -4009,7 +4030,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_description.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_error_modal.coffee:4
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:317
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:424
 #: app/assets/javascripts/app/controllers/_plugin/maintenance.coffee:43
 #: app/assets/javascripts/app/controllers/_settings/area_proxy.coffee:55
 #: app/assets/javascripts/app/controllers/translation.coffee:184
@@ -4154,7 +4175,7 @@ msgstr ""
 msgid "Combined subscription URL"
 msgstr ""
 
-#: db/seeds/settings.rb:6397
+#: db/seeds/settings.rb:6398
 msgid "Comma-separated list of IP addresses or CIDR ranges that may sign in via SSO."
 msgstr ""
 
@@ -4181,13 +4202,13 @@ msgstr ""
 msgid "Company Inc."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:51
 msgid "Compared to the Microsoft 365 Graph API Email Channel, this is the traditional implementation using OAuth and IMAP. When setting up new channels, we suggest using the Graph API implementation instead. More information can be found here %l."
 msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/security_keys.coffee:6
 #: app/frontend/shared/entities/two-factor/plugins/security-keys.ts:10
-#: db/seeds/settings.rb:6503
+#: db/seeds/settings.rb:6504
 msgid "Complete the sign-in with your security key."
 msgstr ""
 
@@ -4326,7 +4347,8 @@ msgstr ""
 msgid "Confirmation failed."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:120
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:231
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:121
 #: app/assets/javascripts/app/views/channel/email_account_wizard.jst.eco:21
 #: app/assets/javascripts/app/views/getting_started/email.jst.eco:26
 #: app/assets/javascripts/app/views/integration/exchange_wizard.jst.eco:51
@@ -4351,13 +4373,13 @@ msgstr ""
 msgid "Connect Facebook App"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:208
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:215
 #: app/assets/javascripts/app/views/google/index.jst.eco:8
 msgid "Connect Google App"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:218
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:120
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:279
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:121
 #: app/assets/javascripts/app/views/microsoft365/index.jst.eco:8
 #: app/assets/javascripts/app/views/microsoft_graph/index.jst.eco:9
 msgid "Connect Microsoft 365 App"
@@ -5051,6 +5073,15 @@ msgstr ""
 msgid "Current password"
 msgstr ""
 
+#: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:4
+#: app/assets/javascripts/app/views/microsoft_graph/notification_connect.jst.eco:4
+msgid "Current sending limits of Exchange Online"
+msgstr ""
+
+#: app/assets/javascripts/app/views/google/notification_connect.jst.eco:4
+msgid "Current sending limits of Google Workspace"
+msgstr ""
+
 #: app/models/system_report/plugin/setting.rb:4
 msgid "Current state of configured settings (excluding passwords and tokens)"
 msgstr ""
@@ -5117,6 +5148,7 @@ msgstr ""
 msgid "Custom module '%s' is not available."
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:244
 #: app/assets/javascripts/app/lib/mixins/email_notification_internal_only.coffee:30
 #: app/frontend/apps/desktop/pages/guided-setup/views/GuidedSetupManual/GuidedSetupManualEmailNotification.vue:51
 msgid "Custom verification email"
@@ -5238,35 +5270,35 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: db/seeds/settings.rb:6664
+#: db/seeds/settings.rb:6665
 msgid "Dashboard activity stream"
 msgstr ""
 
-#: db/seeds/settings.rb:6678
+#: db/seeds/settings.rb:6679
 msgid "Dashboard activity stream own activities"
 msgstr ""
 
-#: db/seeds/settings.rb:6748
+#: db/seeds/settings.rb:6749
 msgid "Dashboard assigned tickets widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6734
+#: db/seeds/settings.rb:6735
 msgid "Dashboard channel distribution widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6692
+#: db/seeds/settings.rb:6693
 msgid "Dashboard first steps"
 msgstr ""
 
-#: db/seeds/settings.rb:6720
+#: db/seeds/settings.rb:6721
 msgid "Dashboard mood widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6776
+#: db/seeds/settings.rb:6777
 msgid "Dashboard reopening rate widget"
 msgstr ""
 
-#: db/seeds/settings.rb:6762
+#: db/seeds/settings.rb:6763
 msgid "Dashboard tickets in process widget"
 msgstr ""
 
@@ -5274,7 +5306,7 @@ msgstr ""
 msgid "Dashboard views"
 msgstr ""
 
-#: db/seeds/settings.rb:6706
+#: db/seeds/settings.rb:6707
 msgid "Dashboard waiting time widget"
 msgstr ""
 
@@ -5726,7 +5758,7 @@ msgstr ""
 msgid "Defines if application is used as online service."
 msgstr ""
 
-#: db/seeds/settings.rb:6454
+#: db/seeds/settings.rb:6455
 msgid "Defines if calendar weeks are shown in the picker of date/datetime fields to easily select the correct date."
 msgstr ""
 
@@ -5734,7 +5766,7 @@ msgstr ""
 msgid "Defines if generic CTI integration is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6546
+#: db/seeds/settings.rb:6547
 msgid "Defines if recovery codes can be used by users in the event they lose access to other two-factor authentication methods."
 msgstr ""
 
@@ -5750,7 +5782,7 @@ msgstr ""
 msgid "Defines if system notification emails are S/MIME signed."
 msgstr ""
 
-#: db/seeds/settings.rb:6843
+#: db/seeds/settings.rb:6844
 msgid "Defines if the AI provider is configured."
 msgstr ""
 
@@ -5774,11 +5806,11 @@ msgstr ""
 msgid "Defines if the application is in developer mode (all users have the same password and password reset will work without email delivery)."
 msgstr ""
 
-#: db/seeds/settings.rb:7100
+#: db/seeds/settings.rb:7101
 msgid "Defines if the bubble menu feature of the richtext editor is enabled. Note that this setting will be ignored if the writing assistant is turned on."
 msgstr ""
 
-#: db/seeds/settings.rb:6598
+#: db/seeds/settings.rb:6599
 msgid "Defines if the change of the primary organization of a user will update the 100 most recent tickets for this user as well."
 msgstr ""
 
@@ -5806,11 +5838,11 @@ msgstr ""
 msgid "Defines if the time accounting types are enabled."
 msgstr ""
 
-#: db/seeds/settings.rb:6514
+#: db/seeds/settings.rb:6515
 msgid "Defines if the two-factor authentication method authenticator app is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6482
+#: db/seeds/settings.rb:6483
 msgid "Defines if the two-factor authentication method security keys is enabled or not."
 msgstr ""
 
@@ -6006,7 +6038,7 @@ msgstr ""
 msgid "Defines the backend service for ticket article language detection."
 msgstr ""
 
-#: db/seeds/settings.rb:7074
+#: db/seeds/settings.rb:7075
 msgid "Defines the chunking strategy for the knowledge base vector database."
 msgstr ""
 
@@ -6050,7 +6082,7 @@ msgstr ""
 msgid "Defines the duration of customer activity (in seconds) on a call until the user profile dialog is shown."
 msgstr ""
 
-#: db/seeds/settings.rb:6925
+#: db/seeds/settings.rb:6926
 msgid "Defines the fixed instructions that guide the AI Writing Assistant on e.g. how to format its output."
 msgstr ""
 
@@ -6086,7 +6118,7 @@ msgstr ""
 msgid "Defines the maximum number of allowed open tabs before auto cleanup removes surplus tabs when creating new tabs."
 msgstr ""
 
-#: db/seeds/settings.rb:6967
+#: db/seeds/settings.rb:6968
 msgid "Defines the minimum relevance score (in percent) a knowledge base answer must reach to be suggested in the ticket sidebar."
 msgstr ""
 
@@ -6102,11 +6134,11 @@ msgstr ""
 msgid "Defines the port of the WebSocket server."
 msgstr ""
 
-#: db/seeds/settings.rb:7140
+#: db/seeds/settings.rb:7141
 msgid "Defines the private key used to sign web push notifications."
 msgstr ""
 
-#: db/seeds/settings.rb:7153
+#: db/seeds/settings.rb:7154
 msgid "Defines the public key browsers use to subscribe to web push notifications."
 msgstr ""
 
@@ -6211,7 +6243,7 @@ msgstr ""
 msgid "Defines whether the matching tickets are shown in case of already existing tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:7062
+#: db/seeds/settings.rb:7063
 msgid "Defines which knowledge base categories are excluded from the vector database. Sub-categories of an excluded category are excluded as well. Note that the vector database has to be rebuilt after removing a category from this list, so that its answers get indexed."
 msgstr ""
 
@@ -6219,7 +6251,7 @@ msgstr ""
 msgid "Defines which parameters are allowed to be submitted via the form API."
 msgstr ""
 
-#: db/seeds/settings.rb:6831
+#: db/seeds/settings.rb:6832
 msgid "Defines which roles are allowed to access the desktop BETA UI switch."
 msgstr ""
 
@@ -6527,22 +6559,22 @@ msgstr ""
 msgid "Desktop"
 msgstr ""
 
-#: db/seeds/settings.rb:6804
+#: db/seeds/settings.rb:6805
 msgid "Desktop BETA UI Switch"
 msgstr ""
 
-#: db/seeds/settings.rb:6816
+#: db/seeds/settings.rb:6817
 msgid "Desktop BETA UI Switch Admin Menu"
 msgstr ""
 
-#: db/seeds/settings.rb:6828
+#: db/seeds/settings.rb:6829
 msgid "Desktop BETA UI Switch Roles"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:263
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:59
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:64
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:72
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:267
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:60
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:66
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:73
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:88
 #: app/assets/javascripts/app/views/channel_account/list.jst.eco:73
 #: app/models/channel/driver/sms/message_bird.rb:93
@@ -6560,10 +6592,10 @@ msgstr ""
 msgid "Destination caller ID or queue"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:264
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:60
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:65
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:73
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:268
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:61
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:67
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:74
 msgid "Destination group > Sending email address"
 msgstr ""
 
@@ -6609,11 +6641,11 @@ msgstr ""
 msgid "Dialog window with selections"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:261
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:269
 msgid "Did you check the validity of the configured mailbox? Or consider removing this channel and switch to using a different mailbox type. %l"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:259
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:267
 msgid "Did you confirm that the user has delegation permissions for the mailbox? Or consider removing this channel and switch to using a different mailbox type. %l"
 msgstr ""
 
@@ -6634,7 +6666,7 @@ msgstr ""
 msgid "Did you plan to include attachments with this message?"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:257
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:265
 msgid "Did you verify that the user has access to the mailbox? Or consider removing this channel and switch to using a different mailbox type. %l"
 msgstr ""
 
@@ -6779,7 +6811,7 @@ msgstr ""
 msgid "Do not sign email"
 msgstr ""
 
-#: db/seeds/settings.rb:6608
+#: db/seeds/settings.rb:6609
 msgid "Do not update any tickets."
 msgstr ""
 
@@ -7028,7 +7060,7 @@ msgstr ""
 msgid "Duplicate Detection"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:352
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:459
 msgid "Duplicate Email Address"
 msgstr ""
 
@@ -7053,6 +7085,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:78
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:85
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:62
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:7
 #: app/assets/javascripts/app/views/channel/sms_account_overview.jst.eco:68
 #: app/assets/javascripts/app/views/channel_account/list.jst.eco:51
 #: app/assets/javascripts/app/views/facebook/list.jst.eco:35
@@ -7291,9 +7324,10 @@ msgstr ""
 msgid "Email Accounts"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:282
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:389
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:201
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:126
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:68
 #: app/assets/javascripts/app/views/channel_account/list.jst.eco:96
 msgid "Email Address"
 msgstr ""
@@ -7305,6 +7339,8 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:162
 #: app/assets/javascripts/app/views/channel/email_notification_wizard.jst.eco:8
+#: app/assets/javascripts/app/views/channel_account/list.jst.eco:134
+#: app/assets/javascripts/app/views/channel_account/notification.jst.eco:1
 #: app/assets/javascripts/app/views/getting_started/email_notification.jst.eco:6
 msgid "Email Notification"
 msgstr ""
@@ -7357,7 +7393,7 @@ msgstr ""
 msgid "Email outbound"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:891
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:895
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:405
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailChannelConfiguration.ts:109
 msgid "Email sending and receiving could not be verified. Please check your settings."
@@ -7386,7 +7422,7 @@ msgstr ""
 msgid "Email verification"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:724
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:728
 #: app/assets/javascripts/app/controllers/_channel/email_archive.coffee:43
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:289
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundMessagesForm.ts:60
@@ -7458,7 +7494,7 @@ msgstr ""
 msgid "Enable REST API using tokens (not username/email address and password). Each user needs to create its own access tokens in user profile."
 msgstr ""
 
-#: db/seeds/settings.rb:6543
+#: db/seeds/settings.rb:6544
 msgid "Enable Recovery Codes"
 msgstr ""
 
@@ -7478,7 +7514,7 @@ msgstr ""
 msgid "Enable automatic assignment the first time an agent opens a ticket."
 msgstr ""
 
-#: db/seeds/settings.rb:6626
+#: db/seeds/settings.rb:6627
 msgid "Enable checklists."
 msgstr ""
 
@@ -7506,11 +7542,11 @@ msgstr ""
 msgid "Enable keyboard shortcuts"
 msgstr ""
 
-#: db/seeds/settings.rb:6939
+#: db/seeds/settings.rb:6940
 msgid "Enable or disable AI generation of knowledge base answers from ticket content."
 msgstr ""
 
-#: db/seeds/settings.rb:6793
+#: db/seeds/settings.rb:6794
 msgid "Enable or disable self-shutdown of Zammad processes after significant configuration changes. This should only be used if the controlling process manager like systemd or docker supports an automatic restart policy."
 msgstr ""
 
@@ -7518,7 +7554,7 @@ msgstr ""
 msgid "Enable or disable the automatic translation of ticket articles when an agent opens a ticket."
 msgstr ""
 
-#: db/seeds/settings.rb:6953
+#: db/seeds/settings.rb:6954
 msgid "Enable or disable the display of AI suggested knowledge base answers in the ticket sidebar."
 msgstr ""
 
@@ -7530,7 +7566,7 @@ msgstr ""
 msgid "Enable or disable the maintenance mode of Zammad. If enabled, all non-administrators get logged out and only administrators can start a new session."
 msgstr ""
 
-#: db/seeds/settings.rb:6860
+#: db/seeds/settings.rb:6861
 msgid "Enable or disable the ticket summary."
 msgstr ""
 
@@ -7538,24 +7574,24 @@ msgstr ""
 msgid "Enable or disable the translation of ticket articles."
 msgstr ""
 
-#: db/seeds/settings.rb:7035
+#: db/seeds/settings.rb:7036
 msgid "Enable or disable the vector database, which is used for storing and retrieving vectorized data. Elasticsearch is used as the vector database backend."
 msgstr ""
 
-#: db/seeds/settings.rb:6911
+#: db/seeds/settings.rb:6912
 msgid "Enable or disable the writing assistant text tools."
 msgstr ""
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:45
-#: db/seeds/settings.rb:6995
+#: db/seeds/settings.rb:6996
 msgid "Enable the MCP server, so that AI clients can use Zammad with personal access tokens."
 msgstr ""
 
-#: db/seeds/settings.rb:6667
+#: db/seeds/settings.rb:6668
 msgid "Enable the activity stream on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6751
+#: db/seeds/settings.rb:6752
 msgid "Enable the assigned tickets widget on the dashboard."
 msgstr ""
 
@@ -7563,31 +7599,31 @@ msgstr ""
 msgid "Enable the banner for the BETA switch"
 msgstr ""
 
-#: db/seeds/settings.rb:6737
+#: db/seeds/settings.rb:6738
 msgid "Enable the channel distribution widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6653
+#: db/seeds/settings.rb:6654
 msgid "Enable the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6695
+#: db/seeds/settings.rb:6696
 msgid "Enable the first steps tab on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6723
+#: db/seeds/settings.rb:6724
 msgid "Enable the mood widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6779
+#: db/seeds/settings.rb:6780
 msgid "Enable the reopening rate widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6765
+#: db/seeds/settings.rb:6766
 msgid "Enable the tickets in process widget on the dashboard."
 msgstr ""
 
-#: db/seeds/settings.rb:6709
+#: db/seeds/settings.rb:6710
 msgid "Enable the waiting time widget on the dashboard."
 msgstr ""
 
@@ -7595,7 +7631,7 @@ msgstr ""
 msgid "Enable ticket auto assignment."
 msgstr ""
 
-#: db/seeds/settings.rb:6893
+#: db/seeds/settings.rb:6894
 msgid "Enable ticket summary for following matching tickets."
 msgstr ""
 
@@ -7624,7 +7660,7 @@ msgstr ""
 msgid "Enables a warning to users during ticket creation if there is an existing ticket with the same attributes."
 msgstr ""
 
-#: db/seeds/settings.rb:6366
+#: db/seeds/settings.rb:6367
 msgid "Enables button for user authentication via %s. The button will redirect to /auth/sso on user interaction. The allowed IP addresses are matched against the client address of each SSO request. The login source defines where Zammad reads the user login from; all other sources are ignored."
 msgstr ""
 
@@ -7764,11 +7800,11 @@ msgstr ""
 msgid "Endpoint Settings"
 msgstr ""
 
-#: db/seeds/settings.rb:6570
+#: db/seeds/settings.rb:6571
 msgid "Enforce the setup of the two-factor authentication"
 msgstr ""
 
-#: db/seeds/settings.rb:6577
+#: db/seeds/settings.rb:6578
 msgid "Enforced for user roles"
 msgstr ""
 
@@ -8255,7 +8291,7 @@ msgid "Failed to delete checklist item."
 msgstr ""
 
 #: app/controllers/channels_google_controller.rb:40
-#: app/controllers/channels_microsoft365_controller.rb:40
+#: app/controllers/channels_microsoft365_controller.rb:56
 msgid "Failed to find backup on channel!"
 msgstr ""
 
@@ -8269,7 +8305,7 @@ msgstr ""
 msgid "Failed to load content."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:264
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:371
 msgid "Failed to roll back the migration of the channel!"
 msgstr ""
 
@@ -8378,9 +8414,9 @@ msgid "Filesystem"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:16
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:30
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:30
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:42
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:31
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:32
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:43
 #: app/assets/javascripts/app/models/report_profile.js.coffee:7
 #: app/assets/javascripts/app/views/sla/index.jst.eco:28
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoit/IdoitFlyout.vue:121
@@ -8516,10 +8552,10 @@ msgstr ""
 msgid "Focus on %s"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:422
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:61
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:66
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:273
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:426
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:281
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:86
 #: app/assets/javascripts/app/views/integration/exchange.jst.eco:62
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundForm.ts:172
@@ -8584,6 +8620,15 @@ msgstr ""
 
 #: app/models/ai/agent/type/custom_ai_agent.rb:21
 msgid "For examples, please refer to the built-in AI agent types or our documentation. This is a highly advanced feature and should be used with caution."
+msgstr ""
+
+#: app/assets/javascripts/app/views/google/notification_connect.jst.eco:3
+msgid "For mail sent by applications, Google offers the Workspace SMTP relay service instead. A mailbox has sending limits, and Google can delay or reject notifications once a busy system reaches them. Notifications sent from a mailbox may also be filtered more often."
+msgstr ""
+
+#: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:3
+#: app/assets/javascripts/app/views/microsoft_graph/notification_connect.jst.eco:3
+msgid "For mail sent by applications, Microsoft recommends High Volume Email (HVE) or Azure Communication Services (ACS) and advises against regular mailboxes. A mailbox has sending limits, and Microsoft can delay or reject notifications once a busy system reaches them. Notifications sent from a mailbox may also be filtered more often."
 msgstr ""
 
 #: app/assets/javascripts/app/views/settings/storage_provider.jst.eco:10
@@ -8904,7 +8949,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/authenticator_app.coffee:6
 #: app/frontend/shared/entities/two-factor/plugins/authenticator-app.ts:10
-#: db/seeds/settings.rb:6535
+#: db/seeds/settings.rb:6536
 msgid "Get the security code from the authenticator app on your device."
 msgstr ""
 
@@ -9253,6 +9298,10 @@ msgstr ""
 msgid "HTTP type"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:241
+msgid "HVE account"
+msgstr ""
+
 #: db/seeds/schedulers.rb:232
 msgid "Handle data privacy tasks."
 msgstr ""
@@ -9534,12 +9583,13 @@ msgstr ""
 msgid "Honeypot spam protection"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:416
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:420
 #: app/assets/javascripts/app/controllers/_integration/ldap.coffee:334
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:80
 #: app/assets/javascripts/app/controllers/getting_started/email_notification.coffee:74
 #: app/assets/javascripts/app/controllers/knowledge_base/video_servers_manager.coffee:80
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:73
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:27
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:29
 #: app/assets/javascripts/app/views/knowledge_base_video_servers/index.jst.eco:11
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundForm.ts:107
@@ -10235,7 +10285,7 @@ msgstr ""
 msgid "Internal attributes cannot be deleted"
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:186
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:55
 msgid "Internal email server"
 msgstr ""
 
@@ -10243,7 +10293,7 @@ msgstr ""
 msgid "Internal error"
 msgstr ""
 
-#: db/seeds/settings.rb:7050
+#: db/seeds/settings.rb:7051
 msgid "Internal record of the embedding model and vector size the knowledge base index was last built with. Used to detect a stale index by comparison, without probing Elasticsearch."
 msgstr ""
 
@@ -10582,10 +10632,10 @@ msgstr ""
 msgid "Kayako"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:423
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:62
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:67
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:274
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:427
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:63
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:69
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:282
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:87
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundForm.ts:182
 msgid "Keep messages on server"
@@ -10747,7 +10797,7 @@ msgstr ""
 msgid "Knowledge base navigation"
 msgstr ""
 
-#: db/seeds/settings.rb:7018
+#: db/seeds/settings.rb:7019
 msgid "Knowledge base self-hosted video servers"
 msgstr ""
 
@@ -11189,7 +11239,7 @@ msgstr ""
 msgid "List of issue labels"
 msgstr ""
 
-#: db/seeds/settings.rb:7021
+#: db/seeds/settings.rb:7022
 msgid "List of self-hosted video servers. This list is used for content security policy."
 msgstr ""
 
@@ -11355,7 +11405,7 @@ msgid "MAC address (unique identifier of the report)"
 msgstr ""
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:42
-#: db/seeds/settings.rb:6992
+#: db/seeds/settings.rb:6993
 msgid "MCP server"
 msgstr ""
 
@@ -11390,7 +11440,8 @@ msgstr ""
 msgid "Macros make it easy to automate common, multi-step tasks within Zammad.\n\nYou can use macros in Zammad to automate recurring sequences, saving time (and nerves). This allows a combined sequence of actions on the ticket to be executed with just one click."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:177
+#: app/assets/javascripts/app/controllers/_channel/_notification_connect.coffee:17
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:185
 msgid "Mailbox type"
 msgstr ""
 
@@ -12060,6 +12111,10 @@ msgstr ""
 
 #: app/models/webhook/pre_defined/microsoft_teams.rb:5
 msgid "Microsoft Teams Notifications"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:29
+msgid "Microsoft may reject notifications from another address than the address of the HVE account."
 msgstr ""
 
 #: app/assets/javascripts/app/views/import/freshdesk.jst.eco:56
@@ -12863,6 +12918,7 @@ msgid "No Facebook app configured!"
 msgstr ""
 
 #: lib/external_credential/microsoft365.rb:9
+#: lib/external_credential/microsoft365_hve.rb:63
 msgid "No Microsoft 365 app configured!"
 msgstr ""
 
@@ -12874,7 +12930,7 @@ msgstr ""
 msgid "No Proxy"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:419
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:423
 #: app/assets/javascripts/app/controllers/_integration/ldap.coffee:204
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:83
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundForm.ts:43
@@ -13426,6 +13482,7 @@ msgstr ""
 msgid "Notification"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:34
 #: db/seeds/settings.rb:3612
 msgid "Notification Sender"
 msgstr ""
@@ -13460,6 +13517,10 @@ msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNotifications.vue:142
 msgid "Notification settings have been saved successfully."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:475
+msgid "Notification sign-in failed"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNotifications.vue:73
@@ -14008,7 +14069,7 @@ msgstr ""
 msgid "Organization"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:379
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:383
 msgid "Organization & Department Name"
 msgstr ""
 
@@ -14016,7 +14077,7 @@ msgstr ""
 msgid "Organization Name"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:379
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:383
 #: app/assets/javascripts/app/views/getting_started/email.jst.eco:12
 msgid "Organization Support"
 msgstr ""
@@ -14141,6 +14202,7 @@ msgid "Out of office settings have been saved successfully"
 msgstr ""
 
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:99
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:5
 #: app/assets/javascripts/app/views/channel/sms_account_overview.jst.eco:24
 #: app/assets/javascripts/app/views/channel_account/list.jst.eco:85
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:56
@@ -14305,7 +14367,7 @@ msgstr ""
 msgid "Packages"
 msgstr ""
 
-#: db/seeds/settings.rb:7124
+#: db/seeds/settings.rb:7125
 msgid "Packages Token"
 msgstr ""
 
@@ -14343,7 +14405,7 @@ msgstr ""
 msgid "Parent group"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:381
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:385
 #: app/assets/javascripts/app/controllers/_manage/security.coffee:11
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:82
 #: app/assets/javascripts/app/controllers/getting_started/email_notification.coffee:76
@@ -14690,8 +14752,10 @@ msgstr ""
 msgid "Please enter a valid JSON string."
 msgstr ""
 
+#: app/controllers/channels_microsoft365_controller.rb:42
 #: app/frontend/shared/form/i18n/locales.ts:342
 #: app/services/service/system/check_and_set_email_notification_configuration.rb:52
+#: app/services/service/system/connect_email_notification_provider.rb:39
 msgid "Please enter a valid email address."
 msgstr ""
 
@@ -14725,11 +14789,13 @@ msgid "Please install the OTRS migrator plugin and provide a valid URL."
 msgstr ""
 
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:6
+#: app/assets/javascripts/app/views/microsoft365/notification_connect_hve.jst.eco:3
 #: app/frontend/apps/desktop/pages/guided-setup/views/GuidedSetupManual/GuidedSetupManualEmailNotification.vue:176
 msgid "Please note that an internal-only email server may fail to deliver password reset, new device and similar system emails to recipients outside the organization."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:35
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:31
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:36
 msgid "Please note that email aliases have to be configured on the Microsoft 365 side beforehand. %l"
 msgstr ""
 
@@ -14813,7 +14879,7 @@ msgstr ""
 msgid "Please wait…"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:421
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:425
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:85
 #: app/assets/javascripts/app/controllers/getting_started/email_notification.coffee:77
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundForm.ts:159
@@ -15075,6 +15141,7 @@ msgid "Proof Key for Code Exchange is currently only supporting SHA256 as code c
 msgstr ""
 
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:76
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:46
 msgid "Protocol"
 msgstr ""
 
@@ -15323,6 +15390,22 @@ msgstr ""
 msgid "Reauthenticate"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:210
+msgid "Reauthenticate Google notifications"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:172
+msgid "Reauthenticate Graph notifications"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:230
+msgid "Reauthenticate HVE notifications"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:221
+msgid "Reauthenticate IMAP notifications"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/agent_ticket_create.coffee:40
 msgid "Received Call"
 msgstr ""
@@ -15416,7 +15499,7 @@ msgstr ""
 msgid "Recursive Ticket Triggers"
 msgstr ""
 
-#: db/seeds/settings.rb:7083
+#: db/seeds/settings.rb:7084
 msgid "Recursive hierarchical chunking"
 msgstr ""
 
@@ -15875,7 +15958,7 @@ msgstr ""
 msgid "Requires the \"xms_edov\" ID token claim to be true, and the \"email\" claim to match the incoming email address, before trusting that address for account auto-linking. Both claims must first be configured as optional claims on the Azure app registration. Until that is done, enabling this blocks all Microsoft 365 account auto-linking by email."
 msgstr ""
 
-#: db/seeds/settings.rb:6573
+#: db/seeds/settings.rb:6574
 msgid "Requires the setup of the two-factor authentication for certain user roles."
 msgstr ""
 
@@ -16042,7 +16125,7 @@ msgstr ""
 msgid "Rewrite complex section and make it easy to understand"
 msgstr ""
 
-#: db/seeds/settings.rb:7097
+#: db/seeds/settings.rb:7098
 msgid "Richtext Bubble Menu"
 msgstr ""
 
@@ -16102,7 +16185,7 @@ msgstr ""
 msgid "Rollback migration"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:260
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:367
 msgid "Rollback of channel migration succeeded!"
 msgstr ""
 
@@ -16240,7 +16323,7 @@ msgstr ""
 msgid "SMTP - configure your own outgoing SMTP settings"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:419
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:423
 #: app/assets/javascripts/app/controllers/_integration/ldap.coffee:208
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:83
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundForm.ts:47
@@ -16253,7 +16336,7 @@ msgstr ""
 msgid "SSL Certificates"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:420
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:424
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:733
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:84
 #: app/assets/javascripts/app/controllers/getting_started/email_notification.coffee:78
@@ -16273,7 +16356,7 @@ msgstr ""
 msgid "SSL verification disabled"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:419
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:423
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:83
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:27
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:33
@@ -16295,7 +16378,7 @@ msgstr ""
 msgid "SSO request from untrusted IP address."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:419
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:423
 #: app/assets/javascripts/app/controllers/_integration/ldap.coffee:206
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:83
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundForm.ts:54
@@ -16313,7 +16396,7 @@ msgstr ""
 msgid "Saturday"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:215
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:223
 #: app/assets/javascripts/app/controllers/_profile/avatar.coffee:155
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:47
 #: app/assets/javascripts/app/views/integration/clearbit.jst.eco:73
@@ -16810,7 +16893,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/security_keys.coffee:4
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/security_keys.coffee:5
-#: db/seeds/settings.rb:6479
+#: db/seeds/settings.rb:6480
 msgid "Security Keys"
 msgstr ""
 
@@ -16947,6 +17030,10 @@ msgstr ""
 msgid "Select locale…"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:966
+msgid "Select notification channel…"
+msgstr ""
+
 #: app/frontend/apps/desktop/components/CommonTable/TableRow.vue:73
 msgid "Select table row"
 msgstr ""
@@ -17065,7 +17152,7 @@ msgstr ""
 msgid "Send Email"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:397
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:401
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:65
 #: app/assets/javascripts/app/controllers/getting_started/email_notification.coffee:56
 msgid "Send Mails via"
@@ -17170,7 +17257,7 @@ msgstr ""
 msgid "Sent successfully!"
 msgstr ""
 
-#: db/seeds/settings.rb:7084
+#: db/seeds/settings.rb:7085
 msgid "Sentence-based chunking"
 msgstr ""
 
@@ -17363,12 +17450,12 @@ msgid "Setting"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:26
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:40
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:40
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:52
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:41
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:42
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:53
 #: app/assets/javascripts/app/controllers/_channel/web.coffee:11
 #: app/assets/javascripts/app/controllers/chat.coffee:878
-#: app/assets/javascripts/app/controllers/manage.coffee:50
+#: app/assets/javascripts/app/controllers/manage.coffee:51
 #: app/assets/javascripts/app/controllers/time_accounting.coffee:18
 #: app/assets/javascripts/app/views/channel/form.jst.eco:13
 #: app/assets/javascripts/app/views/customer_chat/index.jst.eco:8
@@ -17448,7 +17535,9 @@ msgstr ""
 msgid "Shared drafts enabled"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:177
+#: app/assets/javascripts/app/controllers/_channel/_notification_connect.coffee:17
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:185
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:31
 msgid "Shared mailbox"
 msgstr ""
 
@@ -17504,7 +17593,7 @@ msgstr ""
 msgid "Show additional notes for ticket creation depending on the selected type."
 msgstr ""
 
-#: db/seeds/settings.rb:6681
+#: db/seeds/settings.rb:6682
 msgid "Show agents only their own activities in the activity stream."
 msgstr ""
 
@@ -17518,7 +17607,7 @@ msgstr ""
 msgid "Show authenticator app secret"
 msgstr ""
 
-#: db/seeds/settings.rb:6451
+#: db/seeds/settings.rb:6452
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr ""
 
@@ -17695,6 +17784,15 @@ msgstr ""
 msgid "Sign in using"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:211
+msgid "Sign in with Google"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:222
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:173
+msgid "Sign in with Microsoft"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/logout.coffee:6
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/plugins/logout.ts:7
 #: app/frontend/apps/mobile/pages/account/views/AccountOverview.vue:183
@@ -17736,9 +17834,9 @@ msgid "Signature verification failed! %s"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:21
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:35
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:35
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:47
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:36
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:48
 msgid "Signatures"
 msgstr ""
 
@@ -17969,7 +18067,7 @@ msgstr ""
 msgid "Special character required"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:273
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:281
 msgid "Specify which folder to fetch from, or leave empty to fetch from ||inbox||."
 msgstr ""
 
@@ -18231,7 +18329,7 @@ msgstr ""
 msgid "Stores the credentials (e.g. site key and secret) of the selected CAPTCHA provider."
 msgstr ""
 
-#: db/seeds/settings.rb:6874
+#: db/seeds/settings.rb:6875
 msgid "Stores the ticket summarization options (e.g. which content is visible)."
 msgstr ""
 
@@ -19112,11 +19210,11 @@ msgstr ""
 msgid "The certificates for %s were not found."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:309
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:313
 #: app/assets/javascripts/app/controllers/_channel/facebook.coffee:247
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:123
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:128
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:116
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:124
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:130
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:117
 #: app/assets/javascripts/app/controllers/_channel/telegram.coffee:212
 #: app/assets/javascripts/app/controllers/knowledge_base/content_can_be_published_dialog.coffee:36
 #: app/assets/javascripts/app/controllers/knowledge_base/editor_coordinator.coffee:61
@@ -19331,9 +19429,9 @@ msgid "The entered user for reauthentication differs from the user that was used
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/facebook.coffee:183
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:250
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:260
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:162
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:257
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:321
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:163
 #: app/assets/javascripts/app/controllers/_integration/exchange.coffee:721
 msgid "The entry could not be created."
 msgstr ""
@@ -20035,7 +20133,7 @@ msgstr ""
 msgid "The server returned a redirect response, but the current operation does not allow redirects."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:614
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:618
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:200
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailChannelConfiguration.ts:232
 msgid "The server settings could not be automatically detected. Please configure them manually."
@@ -20067,6 +20165,10 @@ msgstr ""
 
 #: app/frontend/apps/desktop/pages/guided-setup/views/GuidedSetupStart.vue:45
 msgid "The setup has already been started. Please wait until it is finished."
+msgstr ""
+
+#: app/assets/javascripts/app/views/channel_account/notification_sign_in_failed.jst.eco:1
+msgid "The sign-in could not be completed. Your current notification delivery stays in place."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/getting_started/admin.coffee:96
@@ -20919,6 +21021,10 @@ msgstr ""
 msgid "This permission level is not available based on the current roles permissions."
 msgstr ""
 
+#: app/controllers/external_credentials_controller.rb:73
+msgid "This provider cannot be used for notification delivery."
+msgstr ""
+
 #: app/controllers/ai/provider_connections_controller.rb:38
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:37
 msgid "This provider does not support embeddings."
@@ -20926,6 +21032,10 @@ msgstr ""
 
 #: app/services/service/ai/provider_connection/list_models.rb:51
 msgid "This provider does not support model listing."
+msgstr ""
+
+#: lib/external_credential/microsoft365_hve.rb:10
+msgid "This provider has no sign-in."
 msgstr ""
 
 #: app/services/service/execute_locked_block.rb:43
@@ -20975,7 +21085,7 @@ msgstr ""
 msgid "This service shows you contacts of incoming calls and a caller list in realtime."
 msgstr ""
 
-#: db/seeds/settings.rb:7127
+#: db/seeds/settings.rb:7128
 msgid "This setting defines the token to access the support.zammad.com instance for package remote commands."
 msgstr ""
 
@@ -21051,10 +21161,10 @@ msgstr ""
 msgid "This user is currently blocked because of too many failed login attempts."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:264
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:60
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:65
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:73
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:268
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:61
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:67
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:74
 msgid "This will adjust the corresponding setting of the destination group within the group management. A group's email address determines which address should be used for outgoing mails, e.g. when an agent is composing an email or a trigger is sending an auto-reply."
 msgstr ""
 
@@ -21177,7 +21287,7 @@ msgstr ""
 msgid "Ticket Number ignore system_id"
 msgstr ""
 
-#: db/seeds/settings.rb:6595
+#: db/seeds/settings.rb:6596
 msgid "Ticket Organization Reassignment"
 msgstr ""
 
@@ -21242,15 +21352,15 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:2
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:7
 #: db/seeds/permissions.rb:245
-#: db/seeds/settings.rb:6857
+#: db/seeds/settings.rb:6858
 msgid "Ticket Summary"
 msgstr ""
 
-#: db/seeds/settings.rb:6871
+#: db/seeds/settings.rb:6872
 msgid "Ticket Summary Config"
 msgstr ""
 
-#: db/seeds/settings.rb:6890
+#: db/seeds/settings.rb:6891
 msgid "Ticket Summary Selector"
 msgstr ""
 
@@ -21712,6 +21822,14 @@ msgstr ""
 msgid "To select placeholders from a list, just enter \"::\"."
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:25
+msgid "To send from another address than the address of this mailbox, add it as a send-as alias in Google first. Otherwise Google sends the notifications from the mailbox address."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:27
+msgid "To send from another address than the address of this mailbox, give the mailbox the Send As permission for it in Microsoft 365 first. Otherwise Microsoft rejects the notifications."
+msgstr ""
+
 #: app/assets/javascripts/app/views/widget/two_factor_configuration/authenticator_app.jst.eco:2
 msgid "To set up Authenticator App for your account, follow the steps below:"
 msgstr ""
@@ -22148,7 +22266,7 @@ msgid "Two-factor method has been configured successfully."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:530
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:415
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:419
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:240
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:79
 #: app/assets/javascripts/app/controllers/translation.coffee:288
@@ -22485,7 +22603,7 @@ msgstr ""
 msgid "Update successful."
 msgstr ""
 
-#: db/seeds/settings.rb:6607
+#: db/seeds/settings.rb:6608
 msgid "Update the most recent tickets."
 msgstr ""
 
@@ -22778,7 +22896,7 @@ msgstr ""
 msgid "Used when viewing a ticket"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:417
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:421
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:179
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:24
@@ -22797,6 +22915,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/mention.coffee:6
 #: app/assets/javascripts/app/models/user_overview_sorting.coffee:2
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:67
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:24
 #: app/assets/javascripts/app/views/integration/exchange.jst.eco:46
 #: app/assets/javascripts/app/views/integration/exchange_wizard.jst.eco:38
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:47
@@ -22832,7 +22951,7 @@ msgstr ""
 msgid "User Mailbox"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:335
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:442
 msgid "User Mismatch"
 msgstr ""
 
@@ -22931,7 +23050,8 @@ msgstr ""
 msgid "User is out of office"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:177
+#: app/assets/javascripts/app/controllers/_channel/_notification_connect.coffee:17
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:185
 msgid "User mailbox"
 msgstr ""
 
@@ -23070,19 +23190,19 @@ msgstr ""
 msgid "Variables"
 msgstr ""
 
-#: db/seeds/settings.rb:7032
+#: db/seeds/settings.rb:7033
 msgid "Vector DB"
 msgstr ""
 
-#: db/seeds/settings.rb:7047
+#: db/seeds/settings.rb:7048
 msgid "Vector DB indexed embedding configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:7071
+#: db/seeds/settings.rb:7072
 msgid "Vector DB knowledge base chunking strategy"
 msgstr ""
 
-#: db/seeds/settings.rb:7059
+#: db/seeds/settings.rb:7060
 msgid "Vector DB knowledge base excluded categories"
 msgstr ""
 
@@ -23297,6 +23417,12 @@ msgstr ""
 msgid "We are sorry, it is taking longer than expected to get a slot. Please try again later or send us an email. Thank you!"
 msgstr ""
 
+#: app/assets/javascripts/app/views/google/notification_connect.jst.eco:6
+#: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:7
+#: app/assets/javascripts/app/views/microsoft_graph/notification_connect.jst.eco:6
+msgid "We recommend a different mailbox than the one that sends ticket emails to your customers."
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/_channel/web.coffee:3
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/article-type/plugins/web.ts:7
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:12
@@ -23309,11 +23435,11 @@ msgstr ""
 msgid "Web (in)"
 msgstr ""
 
-#: db/seeds/settings.rb:7137
+#: db/seeds/settings.rb:7138
 msgid "Web Push VAPID Private Key"
 msgstr ""
 
-#: db/seeds/settings.rb:7150
+#: db/seeds/settings.rb:7151
 msgid "Web Push VAPID Public Key"
 msgstr ""
 
@@ -23573,11 +23699,11 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/text_tool.coffee:30
 #: db/seeds/permissions.rb:251
-#: db/seeds/settings.rb:6908
+#: db/seeds/settings.rb:6909
 msgid "Writing Assistant"
 msgstr ""
 
-#: db/seeds/settings.rb:6922
+#: db/seeds/settings.rb:6923
 msgid "Writing Assistant Fixed Instructions"
 msgstr ""
 
@@ -23722,6 +23848,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/facebook/app_config.jst.eco:3
 #: app/assets/javascripts/app/views/google/app_config.jst.eco:3
 #: app/assets/javascripts/app/views/microsoft365/app_config.jst.eco:3
+#: app/assets/javascripts/app/views/microsoft365/notification_connect_hve.jst.eco:5
 #: app/assets/javascripts/app/views/microsoft_graph/app_config.jst.eco:3
 #: app/assets/javascripts/app/views/pre_defined_webhook.jst.eco:15
 #: app/assets/javascripts/app/views/telegram/bot_add.jst.eco:3
@@ -24104,6 +24231,12 @@ msgstr ""
 msgid "Your connection is not private"
 msgstr ""
 
+#: app/assets/javascripts/app/views/google/notification_connect.jst.eco:8
+#: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:9
+#: app/assets/javascripts/app/views/microsoft_graph/notification_connect.jst.eco:8
+msgid "Your current notification delivery stays in place until the sign-in has succeeded."
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
 msgid "Your feedback could not be recorded, please try again later."
 msgstr ""
@@ -24186,12 +24319,29 @@ msgstr ""
 msgid "Zammad requires a restart!"
 msgstr ""
 
+#: app/assets/javascripts/app/views/channel/email_notification_sender.jst.eco:1
+msgid "Zammad suggests the address of the mailbox you signed in to. Notifications are sent from this sender."
+msgstr ""
+
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
 msgid "Zammad uses state types to know what it should do with your state. This allows you to have different types like pending actions, pending reminders or closed states. Take a look at our system object documentation for more information."
 msgstr ""
 
 #: app/models/system_report/plugin/version.rb:4
 msgid "Zammad version"
+msgstr ""
+
+#: app/assets/javascripts/app/views/google/notification_connect.jst.eco:1
+msgid "Zammad will send its notifications, such as ticket assignments, password resets and invitations, from the Google mailbox you sign in to."
+msgstr ""
+
+#: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:1
+#: app/assets/javascripts/app/views/microsoft_graph/notification_connect.jst.eco:1
+msgid "Zammad will send its notifications, such as ticket assignments, password resets and invitations, from the Microsoft 365 mailbox you sign in to, or from a shared mailbox the account may send from."
+msgstr ""
+
+#: app/assets/javascripts/app/views/microsoft365/notification_connect_hve.jst.eco:1
+msgid "Zammad will send its notifications, such as ticket assignments, password resets and invitations, through a High Volume Email (HVE) account of your Microsoft 365 tenant."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/import_zendesk.coffee:191
@@ -25400,7 +25550,7 @@ msgstr ""
 msgid "open tickets"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/google.coffee:61
+#: app/assets/javascripts/app/controllers/_channel/google.coffee:62
 msgid "optional"
 msgstr ""
 
@@ -25832,7 +25982,9 @@ msgstr ""
 msgid "updated"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:178
+#: app/assets/javascripts/app/controllers/_channel/_notification_connect.coffee:18
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:241
+#: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:186
 msgid "user@your-organization.tld"
 msgstr ""
 
@@ -25898,7 +26050,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/time_accounting_types.coffee:22
 #: app/assets/javascripts/app/models/group.coffee:9
 #: app/assets/javascripts/app/models/public_link.coffee:10
-#: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:187
+#: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:56
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:32
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:15
 #: app/frontend/apps/desktop/entities/channel-email/composables/useEmailInboundMessagesForm.ts:48

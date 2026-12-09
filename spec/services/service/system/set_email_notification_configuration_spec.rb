@@ -79,6 +79,21 @@ RSpec.describe Service::System::SetEmailNotificationConfiguration do
         )
     end
 
+    context 'when a channel signed in at a provider exists' do
+      let(:google_channel) { create(:email_notification_channel, :google, active: true) }
+
+      before do
+        google_channel
+        described_class.execute(adapter:, new_configuration:)
+      end
+
+      it 'deactivates it and keeps its setup', :aggregate_failures do
+        expect(google_channel.reload).to have_attributes(active: false)
+        expect(google_channel.options[:outbound][:options][:host]).to eq('smtp.gmail.com')
+        expect(google_channel.options[:auth][:refresh_token]).to eq('refresh_token')
+      end
+    end
+
     it 'saves the sender as not internal-only' do
       expect(channel_by_adapter('smtp').options.dig(:outbound, :internal_only)).to be(false)
     end
@@ -102,6 +117,6 @@ RSpec.describe Service::System::SetEmailNotificationConfiguration do
     Channel
       .where(area: 'Email::Notification')
       .to_a
-      .find { it.options.dig(:outbound, :adapter) == adapter }
+      .find { it.options.dig(:outbound, :adapter) == adapter && it.options[:auth].blank? }
   end
 end

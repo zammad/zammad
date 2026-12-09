@@ -211,7 +211,7 @@ class ChannelsEmailController < ApplicationController
 
     channel = Channel
       .where(area: 'Email::Notification')
-      .find { |elem| elem.options.dig(:outbound, :adapter).casecmp?(adapter) }
+      .find { |elem| elem.options.dig(:auth, :provider).blank? && elem.options.dig(:outbound, :adapter).casecmp?(adapter) }
 
     original_options = channel&.options&.dig(:outbound)
     unmasked_params  = unmask_sensitive_params(params.permit!.to_h, original_options)
@@ -224,6 +224,20 @@ class ChannelsEmailController < ApplicationController
       )
 
     render json: mask_sensitive_values(result, nil)
+  end
+
+  def notification_overview
+    check_online_service
+
+    channels = Channel.in_area('Email::Notification').reorder(:id)
+
+    render json: {
+      assets:                   ApplicationModel::CanAssets.reduce(channels),
+      notification_channel_ids: channels.ids,
+      config:                   {
+        notification_sender: Setting.get('notification_sender'),
+      },
+    }
   end
 
   private

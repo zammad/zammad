@@ -1,0 +1,4 @@
+<p><%- @T('The sign-in could not be completed. Your current notification delivery stays in place.') %></p>
+<% if @message: %>
+  <div class="alert alert--danger" role="alert"><%= @message %></div>
+<% end %>

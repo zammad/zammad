@@ -170,5 +170,149 @@ RSpec.describe 'Manage > Channels > Google Email', time_zone: 'Europe/London', t
         end
       end
     end
+
+    context 'with Google notification delivery', authenticated_as: :user do
+      let(:user)                 { create(:user, roles: [create(:role, permission_names: ['admin.channel_google'])]) }
+      let(:notification_channel) { create(:email_notification_channel, :google, active: false) }
+
+      let(:send_as_hint) { 'add it as a send-as alias in Google first' }
+
+      before do
+        Service::System::ActivateEmailNotificationChannel.execute(channel: notification_channel)
+      end
+
+      it 'shows the notification section to an admin of the Google channel only' do
+        visit '#channels/google'
+
+        within :active_content do
+          expect(page).to have_css('h2', text: 'Email Notification')
+            .and have_text('notifications@example.com')
+            .and have_text(Setting.get('notification_sender'))
+            .and have_css('.js-notificationConnect', text: 'Reauthenticate Google notifications')
+        end
+      end
+
+      context 'when the list of accounts reloads' do
+        before { create(:google_channel) }
+
+        it 'keeps the notification section while its own request is pending' do
+          visit '#channels/google'
+
+          within :active_content do
+            expect(page).to have_css('.js-notificationConnect')
+
+            # From here on the request of the section never answers.
+            page.execute_script(<<~JS)
+              const request = App.Ajax.request
+              App.Ajax.request = (args) => { if (!args.url.endsWith('/channels_email_notification')) return request(args) }
+            JS
+
+            click '.js-disable'
+
+            expect(page).to have_css('.js-enable').and have_css('.js-notificationConnect')
+          end
+        end
+      end
+
+      context 'when returning from the sign-in' do
+        let(:suggestion) { '#{config.product_name} <notifications@example.com>' } # rubocop:disable Lint/InterpolationCheck
+
+        before { visit "#channels/google/notification/#{notification_channel.id}" }
+
+        it 'suggests the product name with the address of the mailbox and saves it on confirmation' do
+          in_modal do
+            expect(page).to have_text('Notification Sender').and have_text(send_as_hint)
+            check_input_field_value('notification_sender', suggestion)
+
+            click_on 'Submit'
+          end
+
+          expect(page).to have_no_css('.modal')
+          expect(Setting.find_by(name: 'notification_sender').state_current['value']).to eq(suggestion)
+        end
+
+        it 'keeps the sender in step with a later change of the product name' do
+          in_modal { click_on 'Submit' }
+
+          expect(page).to have_no_css('.modal')
+
+          Setting.set('product_name', 'ACME Support')
+
+          expect(Setting.get('notification_sender')).to eq('"ACME Support" <notifications@example.com>')
+        end
+
+        it 'keeps the sender when the admin cancels' do
+          expect { in_modal { click_on 'Cancel & Go Back' } }.not_to change { Setting.get('notification_sender') }
+        end
+      end
+
+      it 'shows the hint of the provider with the sender setting' do
+        visit '#channels/google'
+        click_on 'Settings'
+
+        within :active_content do
+          expect(page).to have_css('#notification_sender .js-providerHint', text: send_as_hint)
+        end
+      end
+    end
+
+    context 'with SMTP notification delivery' do
+      it 'shows no hint of a provider with the sender setting' do
+        visit '#channels/google'
+        click_on 'Settings'
+
+        within :active_content do
+          expect(page).to have_css('#notification_sender')
+          expect(page).to have_no_css('.js-providerHint')
+        end
+      end
+
+      context 'when returning from a sign-in that could not be used' do
+        let(:reason) { 'Authentication failed. (smtp.gmail.com: 535 5.7.139 see https://example.com/help)' }
+
+        before do
+          visit "#channels/google/error/notification_failed/param/#{CGI.escapeURIComponent(reason)}"
+        end
+
+        it 'shows the reason and returns to the channel page' do
+          in_modal do
+            expect(page).to have_text('Notification sign-in failed').and have_text(reason)
+
+            click_on 'Close'
+          end
+
+          expect(page).to have_no_css('.modal')
+          expect(page).to have_current_route(%r{/#channels/google\z})
+        end
+      end
+
+      context 'when opening the return of a sign-in whose channel does not deliver' do
+        let(:notification_channel) { create(:email_notification_channel, :google, active: false) }
+
+        before do
+          create(:google_channel)
+
+          visit "#channels/google/notification/#{notification_channel.id}"
+        end
+
+        it 'forgets the channel, so no sender dialog opens once it delivers again' do
+          within :active_content do
+            expect(page).to have_css('.js-notificationConnect', text: 'Add Google notifications')
+          end
+
+          expect(page).to have_current_route(%r{/#channels/google\z})
+
+          Service::System::ActivateEmailNotificationChannel.execute(channel: notification_channel)
+
+          within :active_content do
+            click '.js-disable'
+
+            expect(page).to have_css('.js-notificationConnect', text: 'Reauthenticate Google notifications')
+          end
+
+          expect(page).to have_no_css('.modal')
+        end
+      end
+    end
   end
 end

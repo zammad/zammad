@@ -86,6 +86,144 @@ RSpec.describe 'External Credentials', type: :request do
       end
     end
 
+    context 'for Google with the notification target' do
+      before do
+        create(:external_credential, name: 'google', credentials: { client_id: 'id', client_secret: 'secret' })
+      end
+
+      describe '#link_account' do
+        it 'remembers the target in the session', :aggregate_failures do
+          get '/api/v1/external_credentials/google/link_account', params: { target: 'notification' }
+
+          expect(response).to have_http_status(:redirect)
+          expect(session[:notification]).to be(true)
+        end
+
+        it 'refuses a provider without notification delivery' do
+          get '/api/v1/external_credentials/facebook/link_account', params: { target: 'notification' }
+
+          expect(response).to have_http_status(:unprocessable_content)
+        end
+
+        it 'refuses an unknown provider' do
+          get '/api/v1/external_credentials/unknown/link_account', params: { target: 'notification' }
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(response.body).to include('Unknown provider')
+        end
+
+        it 'refuses as online service' do
+          Setting.set('system_online_service', true)
+
+          get '/api/v1/external_credentials/google/link_account', params: { target: 'notification' }
+
+          expect(response).to have_http_status(:forbidden)
+        end
+      end
+
+      describe '#callback' do
+        let(:channel) { create(:email_notification_channel, :google) }
+
+        before do
+          allow(ExternalCredential).to receive(:link_account).and_return(channel)
+        end
+
+        it 'hands the target over from the session and returns to the sender step of the channel page', :aggregate_failures do
+          get '/api/v1/external_credentials/google/link_account', params: { target: 'notification' }
+          get '/api/v1/external_credentials/google/callback', params: { code: 'code' }
+
+          expect(ExternalCredential).to have_received(:link_account).with('google', anything, include('notification' => true))
+          expect(response).to redirect_to(%r{/#channels/google/notification/#{channel.id}\z})
+        end
+
+        it 'ignores a target given to the callback itself' do
+          get '/api/v1/external_credentials/google/link_account'
+          get '/api/v1/external_credentials/google/callback', params: { code: 'code', notification: 'true' }
+
+          expect(ExternalCredential).to have_received(:link_account).with('google', anything, include('notification' => false))
+        end
+
+        context 'when the sign-in cannot be used' do
+          before do
+            allow(ExternalCredential).to receive(:link_account)
+              .and_raise(Exceptions::UnprocessableContent, 'Authentication failed. (smtp.gmail.com: 535 5.7.139 see https://example.com/help)')
+          end
+
+          it 'returns to the channel page with the reason and forgets the target', :aggregate_failures do
+            get '/api/v1/external_credentials/google/link_account', params: { target: 'notification' }
+            get '/api/v1/external_credentials/google/callback', params: { code: 'code' }
+
+            expect(response).to redirect_to(
+              %r{/#channels/google/error/notification_failed/param/Authentication%20failed\.%20%28smtp\.gmail\.com%3A%20535%205\.7\.139%20see%20https%3A%2F%2Fexample\.com%2Fhelp%29\z}
+            )
+            expect(session[:notification]).to be_nil
+          end
+
+          it 'leaves the sign-in of an email account alone' do
+            get '/api/v1/external_credentials/google/link_account'
+            get '/api/v1/external_credentials/google/callback', params: { code: 'code' }
+
+            expect(response).to have_http_status(:unprocessable_content)
+          end
+        end
+      end
+
+      describe '#callback when Google refuses to exchange the code' do
+        before do
+          stub_request(:post, 'https://accounts.google.com/o/oauth2/token')
+            .to_return(status: 401, body: { error: 'invalid_client', error_description: 'Unauthorized' }.to_json)
+        end
+
+        it 'returns to the channel page with the reason' do
+          get '/api/v1/external_credentials/google/link_account', params: { target: 'notification' }
+          get '/api/v1/external_credentials/google/callback', params: { code: 'code', state: session[:request_token] }
+
+          expect(response).to redirect_to(
+            %r{/#channels/google/error/notification_failed/param/Request%20failed%21%20ERROR%3A%20invalid_client%20%28Unauthorized%29\z}
+          )
+        end
+      end
+    end
+
+    context 'for Microsoft 365 with the notification target and a shared mailbox' do
+      let(:channel) { create(:email_notification_channel, :google) }
+
+      before do
+        create(:external_credential, name: 'microsoft365', credentials: { client_id: 'id', client_secret: 'secret', client_tenant: 'tenant' })
+        allow(ExternalCredential).to receive(:link_account).and_return(channel)
+      end
+
+      it 'hands the shared mailbox over from the session' do
+        get '/api/v1/external_credentials/microsoft365/link_account', params: { target: 'notification', shared_mailbox: 'shared@example.com' }
+        get '/api/v1/external_credentials/microsoft365/callback', params: { code: 'code' }
+
+        expect(ExternalCredential).to have_received(:link_account)
+          .with('microsoft365', anything, include('notification' => true, 'shared_mailbox' => 'shared@example.com'))
+      end
+    end
+
+    context 'for Microsoft 365 with and without the notification target' do
+      before do
+        create(:external_credential, name: 'microsoft365', credentials: { client_id: 'id', client_secret: 'secret', client_tenant: 'tenant' })
+      end
+
+      def requested_scope
+        Rack::Utils.parse_query(URI(response.location).query)['scope']
+      end
+
+      it 'asks Microsoft for the scopes of sending only' do
+        get '/api/v1/external_credentials/microsoft365/link_account', params: { target: 'notification' }
+
+        expect(requested_scope).to eq('https://outlook.office.com/SMTP.Send offline_access openid profile')
+      end
+
+      it 'asks for the scopes of an email account without the target, also with a notification parameter' do
+        get '/api/v1/external_credentials/microsoft365/link_account', params: { notification: 'true' }
+
+        expect(requested_scope).to include('IMAP.AccessAsUser.All')
+      end
+    end
+
     context 'for Microsoft 365 in online service mode with a multi_tenant_app credential (PKCE)' do
       let(:client_id)     { 'pkce_client' }
       let(:client_secret) { 'pkce_secret' }

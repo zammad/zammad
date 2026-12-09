@@ -129,4 +129,7 @@
   </div>
 <% end %>
   <a class="btn btn--success js-new"><%- @T('Add Account') %></a>
+
+  <h2 class="js-notificationHeading hide"><%- @T('Email Notification') %></h2>
+  <div class="js-notification"></div>
 </div>

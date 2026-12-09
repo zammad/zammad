@@ -25,6 +25,7 @@ class App.ChannelGoogle extends App.ControllerTabs
           appConfigClass:         AppConfig
           groupEditClass:         ChannelGroupEdit
           inboundEditClass:       ChannelInboundEdit
+          notificationConnectClass: NotificationConnect
       },
       {
         name:       __('Filter'),
@@ -203,6 +204,12 @@ class ChannelGroupEdit extends App.ControllerModal
         @formEnable(e)
         @el.find('.alert').removeClass('hidden').text(data.error || __('The changes could not be saved.'))
     )
+
+class NotificationConnect extends App.ChannelNotificationConnect
+  head: __('Add Google notifications')
+  reauthenticateLabel: __('Reauthenticate Google notifications')
+  buttonSubmit: __('Sign in with Google')
+  view: 'google/notification_connect'
 
 class AppConfig extends App.ControllerModal
   head: __('Connect Google App')

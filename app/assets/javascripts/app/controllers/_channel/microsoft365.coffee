@@ -25,6 +25,8 @@ class App.ChannelMicrosoft365 extends App.ControllerTabs
           appConfigClass:         AppConfig
           groupEditClass:         ChannelGroupEdit
           inboundEditClass:       ChannelInboundEdit
+          notificationConnectClass: NotificationConnect
+          notificationHveConnectClass: NotificationConnectHVE
       },
       {
         name:       __('Filter'),
@@ -212,6 +214,66 @@ class ChannelGroupEdit extends App.ControllerModal
         data = JSON.parse(xhr.responseText)
         @formEnable(e)
         @el.find('.alert--danger').removeClass('hide').text(data.error || __('The changes could not be saved.'))
+    )
+
+class NotificationConnect extends App.ChannelNotificationConnect
+  head: __('Add IMAP notifications')
+  reauthenticateLabel: __('Reauthenticate IMAP notifications')
+  buttonSubmit: __('Sign in with Microsoft')
+  view: 'microsoft365/notification_connect'
+  sharedMailbox: true
+
+# HVE has no browser sign-in: the app of this channel requests the token of the HVE account itself.
+class NotificationConnectHVE extends App.ControllerModal
+  @provider: 'microsoft365_hve'
+  head: __('Add HVE notifications')
+  reauthenticateLabel: __('Reauthenticate HVE notifications')
+  buttonSubmit: __('Connect')
+  buttonCancel: true
+  buttonClose: true
+
+  content: =>
+    content = $('<div>').html(App.view('microsoft365/notification_connect_hve')())
+
+    @form = new App.ControllerForm(
+      model:
+        configure_attributes: [
+          { name: 'address', display: __('HVE account'), tag: 'input', type: 'email', limit: 120, null: false, placeholder: __('user@your-organization.tld'), autocapitalize: false, value: @channel?.options.outbound.options?.user },
+
+          # Type "text", because the pattern of an "email" input refuses an address on a host without a domain, which the server takes.
+          { name: 'test_address', display: __('Custom verification email'), tag: 'input', type: 'text', limit: 120, null: false, autocapitalize: false, autocomplete: 'off', value: App.Session.get('email') },
+        ]
+        className: ''
+    )
+
+    content.find('.js-form').append(@form.form)
+    content
+
+  onSubmit: (e) =>
+    params = @formParam(e.target)
+
+    errors = @form.validate(params)
+    if errors
+      @formValidate(form: e.target, errors: errors)
+      return false
+
+    @formDisable(e)
+    @el.find('.alert--danger').addClass('hide')
+
+    @ajax(
+      id:   'channel_microsoft365_notification_hve'
+      type: 'POST'
+      url:  "#{@apiPath}/channels_microsoft365_notification_hve"
+      data: JSON.stringify(params)
+      processData: true
+      success: (data, status, xhr) =>
+        @close()
+        @callback(data.notification_channel_id)
+      error: (xhr) =>
+        # The reply to an error status may come without a JSON body, for example after a dropped connection.
+        details = xhr.responseJSON || {}
+        @formEnable(e)
+        @el.find('.alert--danger').removeClass('hide').text(details.error_human || details.error || __('The changes could not be saved.'))
     )
 
 class AppConfig extends App.ControllerModal

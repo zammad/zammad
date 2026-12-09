@@ -15,6 +15,8 @@ class App.ChannelAccountOverview extends App.ControllerSubContent
     'click .js-emailAddressNew':    'emailAddressNew'
     'click .js-emailAddressEdit':   'emailAddressEdit'
     'click .js-emailAddressDelete': 'emailAddressDelete'
+    'click .js-notificationConnect': 'notificationConnect'
+    'click .js-notificationConnectHve': 'notificationConnectHve'
 
   constructor: ->
     super
@@ -130,6 +132,10 @@ class App.ChannelAccountOverview extends App.ControllerSubContent
       rollback_button_first: @rollbackButtonFirst
     )
 
+    # Drawn from the last response, so the section does not vanish while the new one loads.
+    @renderNotification()
+    @loadNotification()
+
     # On a channel creation, auto-open the edit dialog so the user can
     # adjust the inbound configuration. Skip for migrated channels — their
     # configuration is assumed to be correct.
@@ -138,6 +144,10 @@ class App.ChannelAccountOverview extends App.ControllerSubContent
       if item && item.area == @channelAreaName && item.options && item.options.backup_imap_classic is undefined && not @error_code
         @editInbound(undefined, @channel_id, true, @hasInboundEditRedirect)
         @channel_id = undefined
+
+    if @error_code is 'notification_failed'
+      @error_code = undefined
+      new App.NotificationSignInFailedInfo(container: @el.closest('.content'), type: @channelKey, message: if @param then decodeURIComponent(@param))
 
     return if !@hasErrorCodeHandling
 
@@ -151,6 +161,102 @@ class App.ChannelAccountOverview extends App.ControllerSubContent
       when 'duplicate_email_address'
         @error_code = undefined
         new App.DuplicateEmailAddressInfo(container: @container, type: @channelKey, emailAddress: if @param then decodeURIComponent(@param))
+
+  loadNotification: =>
+    return if !@notificationConnectClass
+    return if App.Config.get('system_online_service')
+
+    @ajax(
+      id:   "#{@channelKey}_notification"
+      type: 'GET'
+      url:  "#{@apiPath}/channels_email_notification"
+      processData: true
+      success: (data, status, xhr) =>
+        App.Collection.loadAssets(data.assets)
+        @notificationData = data
+        @renderNotification()
+        @notificationSenderAfterSignIn()
+    )
+
+  renderNotification: =>
+    data = @notificationData
+    return if !data
+
+    @notificationChannel    = App.EmailNotificationSender.activeChannel(data)
+    @notificationHveChannel = @findNotificationHveChannel(data)
+
+    @$('.js-notificationHeading').toggleClass('hide', !@notificationChannel)
+
+    if !@notificationChannel
+      @$('.js-notification').empty()
+      return
+
+    @$('.js-notification').html(App.view('channel_account/notification')(
+      channel:         @notificationChannel
+      config:          data.config
+      connectLabel:    @notificationConnectLabel()
+      hveConnectLabel: @notificationHveConnectLabel()
+    ))
+
+  # The sign-in returns here. It replaced only a sender the mailbox may not send from, so the admin is still asked.
+  notificationSenderAfterSignIn: =>
+    return if !@notification_channel_id
+
+    signedIn = parseInt(@notification_channel_id) is @notificationChannel?.id
+
+    # An id of another channel is dropped too, or it would open the dialog once that channel takes over.
+    @notification_channel_id = undefined
+    @navigate "#channels/#{@channelKey}", { hideCurrentLocationFromHistory: true }
+
+    return if !signedIn
+
+    new App.ChannelEmailNotificationSender(
+      container: @el.closest('.content')
+      channel:   @notificationChannel
+      callback:  @loadNotification
+    )
+
+  notificationConnectLabel: ->
+    return if !@notificationChannel
+    return @notificationConnectClass::reauthenticateLabel if @isOwnNotificationChannel()
+
+    @notificationConnectClass::head
+
+  notificationHveConnectLabel: ->
+    return if !@notificationHveConnectClass
+    return @notificationHveConnectClass::reauthenticateLabel if @notificationChannel?.options.auth?.provider is @notificationHveConnectClass.provider
+
+    @notificationHveConnectClass::head
+
+  isOwnNotificationChannel: ->
+    @notificationChannel?.options.auth?.provider is @channelKey
+
+  notificationConnect: (e) =>
+    e.preventDefault()
+    new @notificationConnectClass(
+      container: @el.closest('.content')
+      signInUrl: @linkAccountUrl('?target=notification')
+      channel:   @notificationChannel if @isOwnNotificationChannel()
+    )
+
+  # A kept HVE setup prefills the dialog, also while another delivery method is active.
+  findNotificationHveChannel: (data) ->
+    return if !@notificationHveConnectClass
+
+    _.find(
+      _.map(data.notification_channel_ids, (id) -> App.Channel.find(id))
+      (channel) => channel.options.auth?.provider is @notificationHveConnectClass.provider
+    )
+
+  notificationConnectHve: (e) =>
+    e.preventDefault()
+    new @notificationHveConnectClass(
+      container: @el.closest('.content')
+      channel:   @notificationHveChannel
+      callback:  (notificationChannelId) =>
+        @notification_channel_id = notificationChannelId
+        @loadNotification()
+    )
 
   show: (params) =>
     for key, value of params
@@ -353,6 +459,23 @@ class App.DuplicateEmailAddressInfo extends App.ControllerModal
 
   content: ->
     App.view('channel_account/duplicate_email_address')(emailAddress: @emailAddress)
+
+  onSubmit: =>
+    @close()
+
+  onClosed: =>
+    return if not @type
+
+    @navigate "#channels/#{@type}"
+
+class App.NotificationSignInFailedInfo extends App.ControllerModal
+  buttonClose: true
+  small: true
+  buttonSubmit: __('Close')
+  head: __('Notification sign-in failed')
+
+  content: ->
+    App.view('channel_account/notification_sign_in_failed')(message: @message)
 
   onSubmit: =>
     @close()

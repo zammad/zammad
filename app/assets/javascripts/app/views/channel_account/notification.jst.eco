@@ -1,0 +1,1 @@
+<%- App.view('channel/email_notification_section')(channel: @channel, config: @config, connectLabel: @connectLabel, hveConnectLabel: @hveConnectLabel) %>

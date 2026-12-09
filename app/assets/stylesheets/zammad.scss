@@ -13071,6 +13071,19 @@ output {
     }
   }
 
+  &-heading {
+    margin-bottom: 8px;
+    gap: 8px 10px;
+
+    h3 {
+      margin-bottom: 0;
+    }
+
+    &-buttons {
+      gap: 8px 10px;
+    }
+  }
+
   &-label {
     background: var(--background-primary-alt);
     border: 1px solid var(--border-alt);

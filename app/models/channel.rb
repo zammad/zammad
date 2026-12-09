@@ -14,7 +14,7 @@ class Channel < ApplicationModel
 
     # XOAUTH2 email (Google, Microsoft IMAP&Graph)
     # options.auth.access_token is also used for Facebhook (non-email)
-    'options.auth.access_token', 'options.auth.refresh_token', 'options.auth.client_secret',
+    'options.auth.access_token', 'options.auth.refresh_token', 'options.auth.id_token', 'options.auth.client_secret',
 
     # Facebook page tokens, stored as an array of hashes
     'options.pages[].access_token',
@@ -80,14 +80,12 @@ fetch one account
 =end
 
   def fetch(force = false)
-    adapter         = options[:adapter]
-    adapter_options = options
-    if options[:inbound] && options[:inbound][:adapter]
-      adapter         = options[:inbound][:adapter]
-      adapter_options = options[:inbound][:options]
-    end
+    adapter, = driver_config(:inbound)
 
     refresh_xoauth2!
+
+    # Read after the refresh, which takes over the stored options.
+    adapter, adapter_options = driver_config(:inbound)
 
     driver_class    = self.class.driver_class(adapter)
     driver_instance = driver_class.new
@@ -117,14 +115,13 @@ send via account
 =end
 
   def deliver(params, notification = false)
-    adapter         = options[:adapter]
-    adapter_options = options
-    if options[:outbound] && options[:outbound][:adapter]
-      adapter         = options[:outbound][:adapter]
-      adapter_options = options[:outbound][:options]
-    end
+    adapter, = driver_config(:outbound)
 
-    refresh_xoauth2!
+    # No fetch loop renews the token of a notification channel, and it also sends from web requests.
+    refresh_xoauth2!(force: area == 'Email::Notification')
+
+    # Read after the refresh, which takes over the stored options.
+    adapter, adapter_options = driver_config(:outbound)
 
     driver_class    = self.class.driver_class(adapter)
     driver_instance = driver_class.new
@@ -211,16 +208,19 @@ get instance of channel driver
     return if options.dig(:auth, :type) != 'XOAUTH2'
     return if !force && ApplicationHandleInfo.current == 'application_server'
 
-    result = ExternalCredential.refresh_token(options[:auth][:provider], options[:auth])
+    return renew_xoauth2_token if new_record?
 
-    options[:auth]                          = result
-    options[:inbound][:options][:password]  = result[:access_token] if options[:inbound].present?
-    options[:outbound][:options][:password] = result[:access_token]
+    # Processes that renew at once would each store their own answer, which can carry a new refresh token.
+    #   Behind the row lock the next one finds the token that the first one stored.
+    transaction do
+      # All of them, or a record loaded before a new sign-in stores its old mailbox next to the new token.
+      self.options = self.class.lock.find(id).options
 
-    return if new_record?
+      renew_xoauth2_token
 
-    # the automatic token refresh is not an admin action and must not flood the audit log (#6402)
-    AuditLog.suspend { save! }
+      # the automatic token refresh is not an admin action and must not flood the audit log (#6402)
+      AuditLog.suspend { save! }
+    end
   rescue => e
     logger.error e
     raise XOAuth2RefreshError, "Failed to refresh XOAUTH2 access_token of provider '#{options[:auth][:provider]}': #{e.message}"
@@ -255,6 +255,21 @@ get instance of channel driver
 
   def mark_as_error_message(adapter, e)
     "#{adapter.to_classname}: #{e.message} (#{e.class})"
+  end
+
+  def driver_config(direction)
+    config = options[direction]
+    return [config[:adapter], config[:options]] if config && config[:adapter]
+
+    [options[:adapter], options]
+  end
+
+  def renew_xoauth2_token
+    result = ExternalCredential.refresh_token(options[:auth][:provider], options[:auth])
+
+    options[:auth]                          = result
+    options[:inbound][:options][:password]  = result[:access_token] if options[:inbound].present?
+    options[:outbound][:options][:password] = result[:access_token]
   end
 
   # Raised when the access token of an XOAUTH2 channel can not be renewed,
