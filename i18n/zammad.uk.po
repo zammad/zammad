@@ -3472,7 +3472,7 @@ msgstr ""
 "не міститься Рішення щодо цієї заявки вже в існуючій відповіді."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:107
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:105
 msgid "Before you mention a user, please select a group."
 msgstr "Перш ніж Ви згадаєте користувача, будь ласка, виберіть групу."
 
@@ -3748,7 +3748,7 @@ msgstr "Інтеграція з CTI"
 msgid "Calendar"
 msgstr "Каландар"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
 msgid "Calendar week"
 msgstr "Календарний тиждень"
@@ -4051,7 +4051,7 @@ msgstr "Змінити пароль"
 msgid "Change customer"
 msgstr "Змінити клієнта"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:312
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Змінити дату"
@@ -4311,7 +4311,7 @@ msgstr "Контрольна сума"
 msgid "Child"
 msgstr "Нащадок"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:315
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4527,7 +4527,7 @@ msgstr "Очистити пошук"
 msgid "Clear selection"
 msgstr "Очистити вибір"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:383
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Очистити значення"
@@ -5068,7 +5068,7 @@ msgstr ""
 msgid "Content could not be loaded."
 msgstr "Вміст не вдалося завантажити."
 
-#: app/models/store.rb:162
+#: app/models/store.rb:166
 msgid "Content is not a resizable image."
 msgstr "Цей вміст не є зображенням, розмір якого можна змінювати."
 
@@ -5686,7 +5686,7 @@ msgstr "Створив"
 msgid "Created within last 14 days"
 msgstr "Створено протягом останніх 14 днів"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:53
+#: app/assets/javascripts/app/controllers/audit_log.coffee:54
 msgid "Created within last 24 hours"
 msgstr "Створено протягом останніх 24 годин"
 
@@ -7323,7 +7323,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/knowledge_base/public_menu_form_item.jst.eco:18
 #: app/assets/javascripts/app/views/knowledge_base_video_servers/index.jst.eco:28
 #: app/assets/javascripts/app/views/object_manager/index.jst.eco:29
-#: app/assets/javascripts/app/views/profile/devices.jst.eco:25
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:26
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:21
 #: app/assets/javascripts/app/views/session.jst.eco:24
 #: app/assets/javascripts/app/views/sla/index.jst.eco:59
@@ -7518,7 +7518,7 @@ msgstr "Завдання на видалення"
 msgid "Deletion failed."
 msgstr "Видалення не вдалося."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:51
+#: app/assets/javascripts/app/controllers/audit_log.coffee:52
 msgid "Deletions only"
 msgstr "Тільки видалення"
 
@@ -7930,7 +7930,7 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Не синхронізувати"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:273
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
@@ -10913,7 +10913,7 @@ msgstr "Година(ни)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
 msgid "Hours"
 msgstr "Години"
 
@@ -11197,7 +11197,7 @@ msgstr "Сервіс передачі зображень"
 msgid "Image actions"
 msgstr "Дії з зображеннями"
 
-#: app/models/store.rb:169
+#: app/models/store.rb:173
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr ""
 "Розмір зображення перевищує максимальну кількість пікселів, до якої можна "
@@ -12226,7 +12226,7 @@ msgstr ""
 "Відповідь із зазначеним ідентифікатором у Базі знань не знайдено. Спробуйте "
 "перевірити URL-адресу на наявність помилок."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:154
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 msgid "Knowledge base articles"
 msgstr "Статті бази знань"
 
@@ -13658,7 +13658,7 @@ msgstr "Хвилина(ин)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:253
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
 msgid "Minutes"
 msgstr "Хвилини"
 
@@ -13667,7 +13667,7 @@ msgid "Mismatching phone number id."
 msgstr "Невідповідність ідентифікатора номера."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:288
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
 msgid "Missing embedding model in the provider configuration"
 msgstr "У конфігурації провайдера відсутня модель вбудовування"
 
@@ -18379,7 +18379,7 @@ msgstr "Пошук джерел LDAP"
 msgid "Search for activity types"
 msgstr "Пошук за типами діяльності"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:59
+#: app/assets/javascripts/app/controllers/audit_log.coffee:60
 msgid "Search for audit logs"
 msgstr "Пошук журналів аудиту"
 
@@ -19944,12 +19944,12 @@ msgstr ""
 msgid "Start typing to find the ticket to merge into."
 msgstr "Почніть вводити текст, щоб знайти заявку, з якою потрібно об'єднати."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
 msgid "Start typing to search for text modules…"
 msgstr "Почніть вводити текст для пошуку текстових модулів…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:67
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:65
 msgid "Start typing to search for users…"
 msgstr "Почніть вводити для пошуку користувачів…"
 
@@ -19957,7 +19957,7 @@ msgstr "Почніть вводити для пошуку користувачі
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Почніть набирати текст для пошуку в базі знань…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:155
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
 msgid "Start typing to search in knowledge base…"
 msgstr "Почніть набирати текст для пошуку в базі знань…"
 
@@ -20635,7 +20635,7 @@ msgstr "Текст відсутній"
 msgid "Text module"
 msgstr "Текстовий модуль"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:75
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
 msgid "Text modules"
 msgstr "Текстові модулі"
 
@@ -21681,7 +21681,7 @@ msgstr "Показати хвилини"
 msgid "The model list could not be fetched: %s"
 msgstr "Не вдалося завантажити список моделей: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:213
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
 msgid "The month picker"
 msgstr "Вибір місяця"
@@ -22109,7 +22109,7 @@ msgstr "Відсутня обов'язковий параметр значенн
 msgid "The required value 'group_id' is missing."
 msgstr "Відсутнє значення «Ідентифікатор_групи» (group_id)."
 
-#: lib/ai/provider.rb:255 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "Відповідь не вдалося обробити."
@@ -22592,7 +22592,7 @@ msgstr ""
 "Веб-перехоплювач (webhook) не може бути збережений Telegram, схоже, це "
 "неправильна URL-адреса."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
 msgid "The year picker"
 msgstr "Вибір року"
@@ -22865,6 +22865,7 @@ msgstr ""
 "Цей клас додається до кнопки під час ініціалізації та видаляється після "
 "встановлення з'єднання з чатом."
 
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:21
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:165
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:215
 msgid "This device"
@@ -24365,14 +24366,14 @@ msgstr "Щоб запустити тригер, будь ласка, введі�
 msgid "To work on Tickets."
 msgstr "Працювати над заявками."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:285
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Сьогодні"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:263
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
 msgid "Toggle AM/PM mode"
 msgstr "Перемикання режиму AM/PM"
@@ -25611,7 +25612,7 @@ msgstr "Відбірник організації користувача - ел�
 msgid "User authorization failed."
 msgstr "Не вдалося авторизувати користувача."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:52
+#: app/assets/javascripts/app/controllers/audit_log.coffee:53
 msgid "User changes only"
 msgstr "Тільки зміни користувачами"
 
@@ -25770,7 +25771,7 @@ msgstr "Ім’я користувача для з’єднання з прок�
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:66
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Користувачі"
@@ -26509,13 +26510,13 @@ msgstr "Ви перебуваєте у списку очікування <strong
 msgid "You are part of the BETA UI feedback program."
 msgstr "Ви берете участь у програмі зворотного зв'язку BETA UI."
 
-#: app/models/transaction/notification.rb:124
+#: app/models/transaction/notification.rb:133
 msgid ""
 "You are receiving this because you are a member of the group of this ticket."
 msgstr ""
 "Ви отримали це повідомлення, оскільки ви є учасником групи цієї заявки."
 
-#: app/models/transaction/notification.rb:197
+#: app/models/transaction/notification.rb:202
 msgid ""
 "You are receiving this because you are out-of-office replacement for a "
 "participant of this ticket."
@@ -26523,11 +26524,11 @@ msgstr ""
 "Ви отримали це повідомлення, тому що ви замінюєте учасника цієї заявки, який "
 "зараз поза офісом."
 
-#: app/models/transaction/notification.rb:92
+#: app/models/transaction/notification.rb:101
 msgid "You are receiving this because you are the owner of this ticket."
 msgstr "Ви отримали це повідомлення, тому що ви є власником цієї заявки."
 
-#: app/models/transaction/notification.rb:86
+#: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Ви отримали це повідомлення, тому що ви були згадані в цій заявці."
 

@@ -3627,7 +3627,7 @@ msgid ""
 msgstr ""
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:107
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:105
 msgid "Before you mention a user, please select a group."
 msgstr "사용자를 언급하기 전에 그룹을 선택하세요."
 
@@ -3905,7 +3905,7 @@ msgstr "CTI 통합"
 msgid "Calendar"
 msgstr "달력"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
 #, fuzzy
 #| msgid "Calendar"
@@ -4228,7 +4228,7 @@ msgstr "비밀번호 변경"
 msgid "Change customer"
 msgstr "고객 변경"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:312
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "날짜 변경"
@@ -4491,7 +4491,7 @@ msgstr "체크섬"
 msgid "Child"
 msgstr "하위"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:315
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4717,7 +4717,7 @@ msgstr "검색 지우기"
 msgid "Clear selection"
 msgstr "선택 지우기"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:383
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "값 지우기"
@@ -5259,7 +5259,7 @@ msgstr ""
 msgid "Content could not be loaded."
 msgstr "콘텐츠를 불러올 수 없습니다."
 
-#: app/models/store.rb:162
+#: app/models/store.rb:166
 #, fuzzy
 #| msgid "Content could not be loaded."
 msgid "Content is not a resizable image."
@@ -5894,7 +5894,7 @@ msgstr "생성자"
 msgid "Created within last 14 days"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:53
+#: app/assets/javascripts/app/controllers/audit_log.coffee:54
 msgid "Created within last 24 hours"
 msgstr ""
 
@@ -7478,7 +7478,7 @@ msgstr "일치하는 티켓이 있을 때 경고를 받을 사용자 역할을 �
 #: app/assets/javascripts/app/views/knowledge_base/public_menu_form_item.jst.eco:18
 #: app/assets/javascripts/app/views/knowledge_base_video_servers/index.jst.eco:28
 #: app/assets/javascripts/app/views/object_manager/index.jst.eco:29
-#: app/assets/javascripts/app/views/profile/devices.jst.eco:25
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:26
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:21
 #: app/assets/javascripts/app/views/session.jst.eco:24
 #: app/assets/javascripts/app/views/sla/index.jst.eco:59
@@ -7689,7 +7689,7 @@ msgstr "삭제 작업"
 msgid "Deletion failed."
 msgstr "삭제에 실패했습니다."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:51
+#: app/assets/javascripts/app/controllers/audit_log.coffee:52
 #, fuzzy
 #| msgid "Deletion Task"
 msgid "Deletions only"
@@ -8120,7 +8120,7 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "동기화하지 않음"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:273
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
@@ -11157,7 +11157,7 @@ msgstr "시간"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
 msgid "Hours"
 msgstr "시간"
 
@@ -11423,7 +11423,7 @@ msgstr "이미지 서비스"
 msgid "Image actions"
 msgstr "티켓 작업"
 
-#: app/models/store.rb:169
+#: app/models/store.rb:173
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr ""
 
@@ -12486,7 +12486,7 @@ msgid ""
 msgstr ""
 "지정된 ID의 사용자를 찾을 수 없습니다. URL에 오류가 있는지 확인해보세요."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:154
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 #, fuzzy
 #| msgid "Knowledge Base active"
 msgid "Knowledge base articles"
@@ -13983,7 +13983,7 @@ msgstr "분"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:253
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
 msgid "Minutes"
 msgstr "분"
 
@@ -13992,7 +13992,7 @@ msgid "Mismatching phone number id."
 msgstr "전화번호 ID가 일치하지 않습니다."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:288
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
 #, fuzzy
 #| msgid "Stores the AI provider configuration."
 msgid "Missing embedding model in the provider configuration"
@@ -18900,7 +18900,7 @@ msgstr "LDAP 소스 검색"
 msgid "Search for activity types"
 msgstr "활동 유형 검색"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:59
+#: app/assets/javascripts/app/controllers/audit_log.coffee:60
 #, fuzzy
 #| msgid "Search for macros"
 msgid "Search for audit logs"
@@ -20553,12 +20553,12 @@ msgstr "검색 결과를 보려면 입력을 시작하세요."
 msgid "Start typing to find the ticket to merge into."
 msgstr "병합할 티켓을 찾기 위해 입력을 시작하세요."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
 msgid "Start typing to search for text modules…"
 msgstr "텍스트 모듈을 검색하려면 입력을 시작하세요…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:67
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:65
 msgid "Start typing to search for users…"
 msgstr "사용자 검색을 위해 입력을 시작하세요…"
 
@@ -20566,7 +20566,7 @@ msgstr "사용자 검색을 위해 입력을 시작하세요…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "지식 베이스에서 검색하려면 입력을 시작하세요…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:155
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
 #, fuzzy
 #| msgid "Start typing to search in Knowledge Base…"
 msgid "Start typing to search in knowledge base…"
@@ -21276,7 +21276,7 @@ msgstr "텍스트 누락"
 msgid "Text module"
 msgstr "텍스트 모듈"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:75
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
 msgid "Text modules"
 msgstr "텍스트 모듈"
 
@@ -22277,7 +22277,7 @@ msgstr "분 오버레이"
 msgid "The model list could not be fetched: %s"
 msgstr "아바타를 가져올 수 없습니다."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:213
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
 msgid "The month picker"
 msgstr "월 선택기"
@@ -22709,7 +22709,7 @@ msgstr "필수 매개변수 'value'이(가) 없습니다."
 msgid "The required value 'group_id' is missing."
 msgstr "필수 값 'group_id'이(가) 없습니다."
 
-#: lib/ai/provider.rb:255 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "응답을 처리할 수 없습니다."
@@ -23190,7 +23190,7 @@ msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 "Telegram에서 웹훅을 저장할 수 없습니다. 유효하지 않은 URL인 것 같습니다."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
 msgid "The year picker"
 msgstr "연도 선택기"
@@ -23467,6 +23467,7 @@ msgid ""
 "once the chat connection is established."
 msgstr "이 클래스는 초기화 시 버튼에 추가되며 채팅 연결이 설정되면 제거됩니다."
 
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:21
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:165
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:215
 msgid "This device"
@@ -24953,14 +24954,14 @@ msgstr "미리보기를 실행하려면 위에 검색어를 입력하세요."
 msgid "To work on Tickets."
 msgstr "티켓에서 작업합니다."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:285
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "오늘"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:263
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
 msgid "Toggle AM/PM mode"
 msgstr "AM/PM 모드 전환"
@@ -26299,7 +26300,7 @@ msgstr "사용자 조직 선택기 - 이메일"
 msgid "User authorization failed."
 msgstr "사용자 인증에 실패했습니다."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:52
+#: app/assets/javascripts/app/controllers/audit_log.coffee:53
 #, fuzzy
 #| msgid "Unsaved Changes"
 msgid "User changes only"
@@ -26461,7 +26462,7 @@ msgstr "프록시 연결을위한 사용자 이름."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:66
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "사용자"
@@ -27214,22 +27215,22 @@ msgstr "대기 목록 위치 <strong>%s</strong>에 있습니다."
 msgid "You are part of the BETA UI feedback program."
 msgstr ""
 
-#: app/models/transaction/notification.rb:124
+#: app/models/transaction/notification.rb:133
 msgid ""
 "You are receiving this because you are a member of the group of this ticket."
 msgstr "이 티켓의 그룹 구성원이기 때문에 이 알림을 받고 있습니다."
 
-#: app/models/transaction/notification.rb:197
+#: app/models/transaction/notification.rb:202
 msgid ""
 "You are receiving this because you are out-of-office replacement for a "
 "participant of this ticket."
 msgstr "이 티켓 참가자의 부재 중 대체자이기 때문에 이 알림을 받고 있습니다."
 
-#: app/models/transaction/notification.rb:92
+#: app/models/transaction/notification.rb:101
 msgid "You are receiving this because you are the owner of this ticket."
 msgstr "이 티켓의 소유자이기 때문에 이 알림을 받고 있습니다."
 
-#: app/models/transaction/notification.rb:86
+#: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "이 티켓에서 언급되었기 때문에 이 알림을 받고 있습니다."
 

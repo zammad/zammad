@@ -3671,7 +3671,7 @@ msgid ""
 msgstr ""
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:107
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:105
 msgid "Before you mention a user, please select a group."
 msgstr "Sebelum Anda menyebut pengguna, harap pilih grup."
 
@@ -3950,7 +3950,7 @@ msgstr "Integrasi CTI"
 msgid "Calendar"
 msgstr "Kalender"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
 #, fuzzy
 #| msgid "Calendar"
@@ -4273,7 +4273,7 @@ msgstr "Ubah Kata Sandi Anda"
 msgid "Change customer"
 msgstr "Ubah pelanggan"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:312
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Ubah tanggal"
@@ -4539,7 +4539,7 @@ msgstr "Checksum"
 msgid "Child"
 msgstr "Anak"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:315
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4773,7 +4773,7 @@ msgstr "Hapus pencarian"
 msgid "Clear selection"
 msgstr "Hapus Pilihan"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:383
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Hapus nilai"
@@ -5317,7 +5317,7 @@ msgstr ""
 msgid "Content could not be loaded."
 msgstr "Konten tidak dapat dimuat."
 
-#: app/models/store.rb:162
+#: app/models/store.rb:166
 #, fuzzy
 #| msgid "Content could not be loaded."
 msgid "Content is not a resizable image."
@@ -5959,7 +5959,7 @@ msgstr "Dibuat oleh"
 msgid "Created within last 14 days"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:53
+#: app/assets/javascripts/app/controllers/audit_log.coffee:54
 msgid "Created within last 24 hours"
 msgstr ""
 
@@ -7648,7 +7648,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/knowledge_base/public_menu_form_item.jst.eco:18
 #: app/assets/javascripts/app/views/knowledge_base_video_servers/index.jst.eco:28
 #: app/assets/javascripts/app/views/object_manager/index.jst.eco:29
-#: app/assets/javascripts/app/views/profile/devices.jst.eco:25
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:26
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:21
 #: app/assets/javascripts/app/views/session.jst.eco:24
 #: app/assets/javascripts/app/views/sla/index.jst.eco:59
@@ -7860,7 +7860,7 @@ msgstr "Tugas Penghapusan"
 msgid "Deletion failed."
 msgstr "Penghapusan gagal."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:51
+#: app/assets/javascripts/app/controllers/audit_log.coffee:52
 #, fuzzy
 #| msgid "Deletion Task"
 msgid "Deletions only"
@@ -8297,7 +8297,7 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Jangan sinkronkan"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:273
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
@@ -11382,7 +11382,7 @@ msgstr "Jam"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
 msgid "Hours"
 msgstr "Jam"
 
@@ -11656,7 +11656,7 @@ msgstr "Layanan Gambar"
 msgid "Image actions"
 msgstr "Tindakan tiket"
 
-#: app/models/store.rb:169
+#: app/models/store.rb:173
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr ""
 
@@ -12734,7 +12734,7 @@ msgstr ""
 "Pengguna dengan ID yang ditentukan tidak ditemukan. Coba periksa URL untuk "
 "kesalahan."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:154
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 #, fuzzy
 #| msgid "Knowledge Base active"
 msgid "Knowledge base articles"
@@ -14234,7 +14234,7 @@ msgstr "Menit"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:253
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
 msgid "Minutes"
 msgstr "Menit"
 
@@ -14243,7 +14243,7 @@ msgid "Mismatching phone number id."
 msgstr "ID nomor telepon tidak cocok."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:288
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
 #, fuzzy
 #| msgid "Stores the AI provider configuration."
 msgid "Missing embedding model in the provider configuration"
@@ -19194,7 +19194,7 @@ msgstr "Cari sumber LDAP"
 msgid "Search for activity types"
 msgstr "Cari tipe aktivitas"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:59
+#: app/assets/javascripts/app/controllers/audit_log.coffee:60
 #, fuzzy
 #| msgid "Search for macros"
 msgid "Search for audit logs"
@@ -20874,12 +20874,12 @@ msgstr "Mulai mengetik untuk mendapatkan hasil pencarian."
 msgid "Start typing to find the ticket to merge into."
 msgstr "Mulai mengetik untuk menemukan tiket yang akan digabungkan."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
 msgid "Start typing to search for text modules…"
 msgstr "Mulai mengetik untuk mencari modul teks…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:67
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:65
 msgid "Start typing to search for users…"
 msgstr "Mulai mengetik untuk mencari pengguna…"
 
@@ -20887,7 +20887,7 @@ msgstr "Mulai mengetik untuk mencari pengguna…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Mulai mengetik untuk mencari di Knowledge Base…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:155
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
 #, fuzzy
 #| msgid "Start typing to search in Knowledge Base…"
 msgid "Start typing to search in knowledge base…"
@@ -21602,7 +21602,7 @@ msgstr "Teks tidak ada"
 msgid "Text module"
 msgstr "Modul teks"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:75
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
 msgid "Text modules"
 msgstr "Modul teks"
 
@@ -22629,7 +22629,7 @@ msgstr "Overlay menit"
 msgid "The model list could not be fetched: %s"
 msgstr "Avatar tidak dapat diambil."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:213
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
 msgid "The month picker"
 msgstr "Pemilih bulan"
@@ -23063,7 +23063,7 @@ msgstr "Parameter yang diperlukan 'value' tidak ada."
 msgid "The required value 'group_id' is missing."
 msgstr "Nilai yang diperlukan 'group_id' tidak ada."
 
-#: lib/ai/provider.rb:255 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "Respons tidak dapat diproses."
@@ -23554,7 +23554,7 @@ msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 "Webhook tidak dapat disimpan oleh Telegram, sepertinya URL tidak valid."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
 msgid "The year picker"
 msgstr "Pemilih tahun"
@@ -23843,6 +23843,7 @@ msgstr ""
 "Class ini ditambahkan ke tombol saat inisialisasi dan akan dihapus setelah "
 "koneksi chat terbentuk."
 
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:21
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:165
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:215
 msgid "This device"
@@ -25349,14 +25350,14 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "Untuk mengerjakan Tiket."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:285
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Hari ini"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:263
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
 msgid "Toggle AM/PM mode"
 msgstr "Beralih mode AM/PM"
@@ -26697,7 +26698,7 @@ msgstr "Pemilih Organisasi Pengguna - email"
 msgid "User authorization failed."
 msgstr "Otorisasi pengguna gagal."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:52
+#: app/assets/javascripts/app/controllers/audit_log.coffee:53
 #, fuzzy
 #| msgid "Unsaved Changes"
 msgid "User changes only"
@@ -26861,7 +26862,7 @@ msgstr "Nama pengguna untuk koneksi proksi."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:66
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Pengguna"
@@ -27625,12 +27626,12 @@ msgstr "Anda berada di posisi daftar tunggu <strong>%s</strong>."
 msgid "You are part of the BETA UI feedback program."
 msgstr ""
 
-#: app/models/transaction/notification.rb:124
+#: app/models/transaction/notification.rb:133
 msgid ""
 "You are receiving this because you are a member of the group of this ticket."
 msgstr "Anda menerima ini karena Anda adalah anggota grup dari tiket ini."
 
-#: app/models/transaction/notification.rb:197
+#: app/models/transaction/notification.rb:202
 msgid ""
 "You are receiving this because you are out-of-office replacement for a "
 "participant of this ticket."
@@ -27638,11 +27639,11 @@ msgstr ""
 "Anda menerima ini karena Anda adalah pengganti out-of-office untuk peserta "
 "tiket ini."
 
-#: app/models/transaction/notification.rb:92
+#: app/models/transaction/notification.rb:101
 msgid "You are receiving this because you are the owner of this ticket."
 msgstr "Anda menerima ini karena Anda adalah pemilik tiket ini."
 
-#: app/models/transaction/notification.rb:86
+#: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Anda menerima ini karena Anda disebutkan dalam tiket ini."
 

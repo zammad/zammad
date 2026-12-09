@@ -3442,7 +3442,7 @@ msgstr ""
 "ইতিমধ্যে এই টিকিটের সমাধান কভার করে কিনা।"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:107
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:105
 msgid "Before you mention a user, please select a group."
 msgstr "কোনো ব্যবহারকারীকে উল্লেখ করার আগে, দয়া করে একটি গ্রুপ নির্বাচন করুন।"
 
@@ -3710,7 +3710,7 @@ msgstr "CTI ইন্টিগ্রেশন"
 msgid "Calendar"
 msgstr "ক্যালেন্ডার"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
 #, fuzzy
 #| msgid "Calendar"
@@ -4019,7 +4019,7 @@ msgstr "আপনার পাসওয়ার্ড পরিবর্তন 
 msgid "Change customer"
 msgstr "গ্রাহক পরিবর্তন করুন"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:312
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "তারিখ পরিবর্তন করুন"
@@ -4275,7 +4275,7 @@ msgstr "চেকসাম"
 msgid "Child"
 msgstr "চাইল্ড"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:315
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4489,7 +4489,7 @@ msgstr "সার্চ পরিষ্কার করুন"
 msgid "Clear selection"
 msgstr "নির্বাচন পরিষ্কার করুন"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:383
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "মান পরিষ্কার করুন"
@@ -5026,7 +5026,7 @@ msgstr "সর্টিং মোড ম্যানুয়াল থাকল
 msgid "Content could not be loaded."
 msgstr "কনটেন্ট লোড করা যায়নি।"
 
-#: app/models/store.rb:162
+#: app/models/store.rb:166
 #, fuzzy
 #| msgid "Content could not be loaded."
 msgid "Content is not a resizable image."
@@ -5634,7 +5634,7 @@ msgstr "তৈরিকারী"
 msgid "Created within last 14 days"
 msgstr "গত ১৪ দিনের মধ্যে তৈরি"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:53
+#: app/assets/javascripts/app/controllers/audit_log.coffee:54
 msgid "Created within last 24 hours"
 msgstr "গত ২৪ ঘণ্টার মধ্যে তৈরি"
 
@@ -7218,7 +7218,7 @@ msgstr "মিলে যাওয়া টিকিটের ক্ষেত্
 #: app/assets/javascripts/app/views/knowledge_base/public_menu_form_item.jst.eco:18
 #: app/assets/javascripts/app/views/knowledge_base_video_servers/index.jst.eco:28
 #: app/assets/javascripts/app/views/object_manager/index.jst.eco:29
-#: app/assets/javascripts/app/views/profile/devices.jst.eco:25
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:26
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:21
 #: app/assets/javascripts/app/views/session.jst.eco:24
 #: app/assets/javascripts/app/views/sla/index.jst.eco:59
@@ -7415,7 +7415,7 @@ msgstr "মুছে ফেলার টাস্ক"
 msgid "Deletion failed."
 msgstr "মুছে ফেলা ব্যর্থ হয়েছে।"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:51
+#: app/assets/javascripts/app/controllers/audit_log.coffee:52
 msgid "Deletions only"
 msgstr "শুধুমাত্র মুছে ফেলা"
 
@@ -7825,7 +7825,7 @@ msgstr "ফর্মের জন্য CSS লোড করবেন না। 
 msgid "Don't synchronize"
 msgstr "সিঙ্ক্রোনাইজ করবেন না"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:273
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
@@ -10771,7 +10771,7 @@ msgstr "ঘণ্টা"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
 msgid "Hours"
 msgstr "ঘণ্টা"
 
@@ -11040,7 +11040,7 @@ msgstr "ছবি সার্ভিস"
 msgid "Image actions"
 msgstr "ছবির অ্যাকশন"
 
-#: app/models/store.rb:169
+#: app/models/store.rb:173
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr ""
 
@@ -12045,7 +12045,7 @@ msgid ""
 msgstr ""
 "নির্দিষ্ট ID সহ নলেজ বেস উত্তর পাওয়া যায়নি। URL-এ ত্রুটি আছে কিনা পরীক্ষা করে দেখুন।"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:154
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 msgid "Knowledge base articles"
 msgstr "নলেজ বেস আর্টিকেলসমূহ"
 
@@ -13479,7 +13479,7 @@ msgstr "মিনিট(সমূহ)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:253
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
 msgid "Minutes"
 msgstr "মিনিট"
 
@@ -13488,7 +13488,7 @@ msgid "Mismatching phone number id."
 msgstr "অসামঞ্জস্যপূর্ণ ফোন নম্বর আইডি।"
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:288
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
 msgid "Missing embedding model in the provider configuration"
 msgstr "প্রোভাইডার কনফিগারেশনে এম্বেডিং মডেল অনুপস্থিত"
 
@@ -18192,7 +18192,7 @@ msgstr "LDAP উৎস অনুসন্ধান করুন"
 msgid "Search for activity types"
 msgstr "কার্যকলাপের ধরন অনুসন্ধান করুন"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:59
+#: app/assets/javascripts/app/controllers/audit_log.coffee:60
 msgid "Search for audit logs"
 msgstr "নিরীক্ষার তালিকাসমূহ অনুসন্ধান করুন"
 
@@ -19740,12 +19740,12 @@ msgstr "সার্চ ফলাফল পেতে টাইপ করা শ�
 msgid "Start typing to find the ticket to merge into."
 msgstr "যে টিকিটে মিশিয়ে ফেলতে চান, সেটি খুঁজে পেতে টাইপ করা শুরু করুন।"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
 msgid "Start typing to search for text modules…"
 msgstr "টেক্সট মডিউল সার্চ করতে টাইপ করা শুরু করুন…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:67
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:65
 msgid "Start typing to search for users…"
 msgstr "ব্যবহারকারী সার্চ করতে টাইপ করা শুরু করুন…"
 
@@ -19753,7 +19753,7 @@ msgstr "ব্যবহারকারী সার্চ করতে টাই
 msgid "Start typing to search in Knowledge Base…"
 msgstr "নলেজ বেসে সার্চ করতে টাইপ করা শুরু করুন…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:155
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
 msgid "Start typing to search in knowledge base…"
 msgstr "নলেজ বেসে সার্চ করতে টাইপ করা শুরু করুন…"
 
@@ -20429,7 +20429,7 @@ msgstr "টেক্সট অনুপস্থিত"
 msgid "Text module"
 msgstr "টেক্সট মডিউল"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:75
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
 msgid "Text modules"
 msgstr "টেক্সট মডিউলসমূহ"
 
@@ -21479,7 +21479,7 @@ msgstr "মিনিটের ওভারলে"
 msgid "The model list could not be fetched: %s"
 msgstr "মডেল তালিকা আনা যায়নি: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:213
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
 msgid "The month picker"
 msgstr "মাস নির্বাচক"
@@ -21900,7 +21900,7 @@ msgstr "প্রয়োজনীয় প্যারামিটার 'val
 msgid "The required value 'group_id' is missing."
 msgstr "প্রয়োজনীয় মান 'group_id' অনুপস্থিত।"
 
-#: lib/ai/provider.rb:255 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "প্রতিক্রিয়া প্রক্রিয়া করা যায়নি।"
@@ -22383,7 +22383,7 @@ msgstr "আমাদের সাথে যোগাযোগ করার উ�
 msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr "Telegram দ্বারা ওয়েবহুকটি সংরক্ষণ করা যায়নি, মনে হচ্ছে এটি একটি অবৈধ URL।"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
 msgid "The year picker"
 msgstr "বছর নির্বাচক"
@@ -22656,6 +22656,7 @@ msgstr ""
 "এই ক্লাসটি ইনিশিয়ালাইজেশনের সময় বাটনে যুক্ত হয় এবং চ্যাট সংযোগ স্থাপিত হলে সরিয়ে "
 "ফেলা হবে।"
 
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:21
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:165
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:215
 msgid "This device"
@@ -24120,14 +24121,14 @@ msgstr "প্রিভিউ সক্রিয় করতে, অনুগ�
 msgid "To work on Tickets."
 msgstr "টিকিটসমূহে কাজ করতে।"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:285
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "আজ"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:263
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
 msgid "Toggle AM/PM mode"
 msgstr "AM/PM মোড টগল করুন"
@@ -25387,7 +25388,7 @@ msgstr "ব্যবহারকারী প্রতিষ্ঠান নি�
 msgid "User authorization failed."
 msgstr "ব্যবহারকারী অথোরাইজেশন ব্যর্থ হয়েছে।"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:52
+#: app/assets/javascripts/app/controllers/audit_log.coffee:53
 msgid "User changes only"
 msgstr "শুধুমাত্র ব্যবহারকারীর পরিবর্তনসমূহ"
 
@@ -25547,7 +25548,7 @@ msgstr "প্রক্সি সংযোগের জন্য ব্যবহ
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:66
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "ব্যবহারকারীগণ"
@@ -26274,12 +26275,12 @@ msgstr "আপনি অপেক্ষমাণ তালিকায় <stron
 msgid "You are part of the BETA UI feedback program."
 msgstr "আপনি BETA UI ফিডব্যাক প্রোগ্রামের অংশ।"
 
-#: app/models/transaction/notification.rb:124
+#: app/models/transaction/notification.rb:133
 msgid ""
 "You are receiving this because you are a member of the group of this ticket."
 msgstr "আপনি এটি পাচ্ছেন কারণ আপনি এই টিকিটের গ্রুপের একজন সদস্য।"
 
-#: app/models/transaction/notification.rb:197
+#: app/models/transaction/notification.rb:202
 msgid ""
 "You are receiving this because you are out-of-office replacement for a "
 "participant of this ticket."
@@ -26287,11 +26288,11 @@ msgstr ""
 "আপনি এটি পাচ্ছেন কারণ আপনি এই টিকিটের একজন অংশগ্রহণকারীর জন্য অফিসের বাইরে "
 "থাকাকালীন প্রতিস্থাপনকারী।"
 
-#: app/models/transaction/notification.rb:92
+#: app/models/transaction/notification.rb:101
 msgid "You are receiving this because you are the owner of this ticket."
 msgstr "আপনি এটি পাচ্ছেন কারণ আপনি এই টিকিটের মালিক।"
 
-#: app/models/transaction/notification.rb:86
+#: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "আপনি এটি পাচ্ছেন কারণ এই টিকিটে আপনাকে উল্লেখ করা হয়েছিল।"
 

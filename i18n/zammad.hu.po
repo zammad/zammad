@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-14 12:12+0000\n"
+"PO-Revision-Date: 2026-12-09 22:12+0000\n"
 "Last-Translator: Balázs Úr <balazs@urbalazs.hu>\n"
 "Language-Team: Hungarian <https://translations.zammad.org/projects/zammad/"
 "zammad-stable/hu/>\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Default date format to use for the current locale.
 #. These placeholders are supported:
@@ -3491,7 +3491,7 @@ msgstr ""
 "már tartalmazza-e a jegy megoldását."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:107
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:105
 msgid "Before you mention a user, please select a group."
 msgstr "Mielőtt megemlítene egy felhasználót, válasszon egy csoportot."
 
@@ -3764,7 +3764,7 @@ msgstr "CTI-integráció"
 msgid "Calendar"
 msgstr "Naptár"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
 msgid "Calendar week"
 msgstr "Naptári hét"
@@ -4065,7 +4065,7 @@ msgstr "Változtassa meg a jelszavát"
 msgid "Change customer"
 msgstr "Ügyfél megváltoztatása"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:312
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Dátum megváltoztatása"
@@ -4328,7 +4328,7 @@ msgstr "Ellenőrzőösszeg"
 msgid "Child"
 msgstr "Gyermek"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:315
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4554,7 +4554,7 @@ msgstr "Keresés törlése"
 msgid "Clear selection"
 msgstr "Kijelölés törlése"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:383
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Az érték törlése"
@@ -5096,7 +5096,7 @@ msgstr "A tartalom csak addig rendezhető át, amíg a rendezési módja kézi."
 msgid "Content could not be loaded."
 msgstr "A tartalmat nem sikerült betölteni."
 
-#: app/models/store.rb:162
+#: app/models/store.rb:166
 msgid "Content is not a resizable image."
 msgstr "A tartalom nem átméretezhető kép."
 
@@ -5719,7 +5719,7 @@ msgstr "Létrehozta"
 msgid "Created within last 14 days"
 msgstr "Az elmúlt 14 napon létrehozva"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:53
+#: app/assets/javascripts/app/controllers/audit_log.coffee:54
 msgid "Created within last 24 hours"
 msgstr "Létrehozva az elmúlt 24 órában"
 
@@ -7416,7 +7416,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/knowledge_base/public_menu_form_item.jst.eco:18
 #: app/assets/javascripts/app/views/knowledge_base_video_servers/index.jst.eco:28
 #: app/assets/javascripts/app/views/object_manager/index.jst.eco:29
-#: app/assets/javascripts/app/views/profile/devices.jst.eco:25
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:26
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:21
 #: app/assets/javascripts/app/views/session.jst.eco:24
 #: app/assets/javascripts/app/views/sla/index.jst.eco:59
@@ -7613,7 +7613,7 @@ msgstr "Törlési feladat"
 msgid "Deletion failed."
 msgstr "A törlés nem sikerült."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:51
+#: app/assets/javascripts/app/controllers/audit_log.coffee:52
 msgid "Deletions only"
 msgstr "Csak törlések"
 
@@ -8028,7 +8028,7 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Ne szinkronizáljon"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:273
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
@@ -11017,7 +11017,7 @@ msgstr "Óra"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
 msgid "Hours"
 msgstr "Óra"
 
@@ -11297,7 +11297,7 @@ msgstr "Képszolgáltatás"
 msgid "Image actions"
 msgstr "Képműveletek"
 
-#: app/models/store.rb:169
+#: app/models/store.rb:173
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr "A kép túllépi a legnagyobb átméretezhető képpontszámot."
 
@@ -12321,7 +12321,7 @@ msgstr ""
 "A megadott azonosítóval rendelkező tudásbázisválasz nem található. Próbálja "
 "meg ellenőrizni az URL-t a hibák kiszűrésére."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:154
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 msgid "Knowledge base articles"
 msgstr "Tudásbázis-bejegyzések"
 
@@ -13750,7 +13750,7 @@ msgstr "perc"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:253
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
 msgid "Minutes"
 msgstr "perc"
 
@@ -13759,7 +13759,7 @@ msgid "Mismatching phone number id."
 msgstr "Nem egyező telefonszám-azonosító."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:288
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
 msgid "Missing embedding model in the provider configuration"
 msgstr "Hiányzik a beágyazási modell a szolgáltató beállításában"
 
@@ -18486,7 +18486,7 @@ msgstr "LDAP-források keresése"
 msgid "Search for activity types"
 msgstr "Tevékenységtípusok keresése"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:59
+#: app/assets/javascripts/app/controllers/audit_log.coffee:60
 msgid "Search for audit logs"
 msgstr "Auditálási naplók keresése"
 
@@ -19831,18 +19831,14 @@ msgid "Skip"
 msgstr "Kihagyás"
 
 #: db/seeds/settings.rb:1399
-#, fuzzy
-#| msgid "No user creation on logon"
 msgid "Skip user creation on logon"
-msgstr "Nincs felhasználó-létrehozás bejelentkezéskor"
+msgstr "Felhasználó-létrehozás kihagyása a bejelentkezéskor"
 
 #: db/seeds/settings.rb:1402
-#, fuzzy
-#| msgid "Disables user creation on logon with a third-party application."
 msgid "Skips creating users when they sign in via a third-party application."
 msgstr ""
-"Letiltja a felhasználó-létrehozást harmadik fél alkalmazásával történő "
-"bejelentkezéskor."
+"Kihagyja a felhasználók létrehozását, ha harmadik féltől származó "
+"alkalmazáson keresztül lépnek be."
 
 #: app/models/webhook/pre_defined/slack.rb:5
 msgid "Slack Notifications"
@@ -20067,12 +20063,12 @@ msgstr ""
 "Kezdjen el gépelni, hogy megtalálja azt a jegyet, amelybe egyesíteni "
 "szeretne."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
 msgid "Start typing to search for text modules…"
 msgstr "Kezdjen el gépelni a szövegmodulok kereséséhez…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:67
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:65
 msgid "Start typing to search for users…"
 msgstr "Kezdjen el gépelni a felhasználók kereséséhez…"
 
@@ -20080,7 +20076,7 @@ msgstr "Kezdjen el gépelni a felhasználók kereséséhez…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Kezdjen el gépelni a tudásbázisban való kereséshez…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:155
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
 msgid "Start typing to search in knowledge base…"
 msgstr "Kezdjen el gépelni a tudásbázisban való kereséshez…"
 
@@ -20757,7 +20753,7 @@ msgstr "Hiányzó szöveg"
 msgid "Text module"
 msgstr "Szövegmodul"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:75
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
 msgid "Text modules"
 msgstr "Szövegmodulok"
 
@@ -21811,7 +21807,7 @@ msgstr "A percek átfedés"
 msgid "The model list could not be fetched: %s"
 msgstr "A modell-listát nem sikerült lekérni: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:213
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
 msgid "The month picker"
 msgstr "A hónapválasztó"
@@ -22232,7 +22228,7 @@ msgstr "A szükséges „value” paraméter hiányzik."
 msgid "The required value 'group_id' is missing."
 msgstr "A szükséges „group_id” érték hiányzik."
 
-#: lib/ai/provider.rb:255 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "A választ nem sikerült feldolgozni."
@@ -22718,7 +22714,7 @@ msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 "A webhorgot nem tudta elmenteni a Telegram, úgy tűnik, hogy érvénytelen URL."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
 msgid "The year picker"
 msgstr "Az évválasztó"
@@ -22998,6 +22994,7 @@ msgstr ""
 "Ez az osztály hozzá lesz adva a gombhoz az előkészítéskor, és a csevegési "
 "kapcsolat létrehozása után eltávolításra kerül."
 
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:21
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:165
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:215
 msgid "This device"
@@ -23416,7 +23413,7 @@ msgstr ""
 #: app/controllers/ai/provider_connections_controller.rb:38
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:37
 msgid "This provider does not support embeddings."
-msgstr "A szolgáltató nem támogatja a beágyazásokat."
+msgstr "Ez a szolgáltató nem támogatja a beágyazásokat."
 
 #: app/services/service/ai/provider_connection/list_models.rb:51
 msgid "This provider does not support model listing."
@@ -23435,7 +23432,7 @@ msgstr "Ennek a szerepnek nincs tudásbázis-szerkesztési jogosultsága."
 
 #: app/controllers/jobs_controller.rb:29
 msgid "This scheduler is already running."
-msgstr "Az ütemező már fut."
+msgstr "Ez az ütemező már fut."
 
 #: app/assets/javascripts/app/controllers/_integration/content_translation.coffee:8
 #: app/assets/javascripts/app/views/integration/content_translation_ticket_articles.jst.eco:8
@@ -24508,14 +24505,14 @@ msgstr "Az előnézet aktiválásához adjon meg néhány keresési kifejezést 
 msgid "To work on Tickets."
 msgstr "Jegyekkel való munkavégzéshez."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:285
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Ma"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:263
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
 msgid "Toggle AM/PM mode"
 msgstr "DE/DU mód be- és kikapcsolása"
@@ -25750,7 +25747,7 @@ msgstr "Felhasználó szervezetének választója – e-mail"
 msgid "User authorization failed."
 msgstr "A felhasználó felhatalmazása nem sikerült."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:52
+#: app/assets/javascripts/app/controllers/audit_log.coffee:53
 msgid "User changes only"
 msgstr "Csak felhasználói változtatások"
 
@@ -25910,7 +25907,7 @@ msgstr "Felhasználónév a proxy-kapcsolathoz."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:66
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Felhasználók"
@@ -26642,12 +26639,12 @@ msgstr "Ön a várólista <strong>%s.</strong> helyén szerepel."
 msgid "You are part of the BETA UI feedback program."
 msgstr "Ön része a BÉTA felhasználói felület visszajelzési programnak."
 
-#: app/models/transaction/notification.rb:124
+#: app/models/transaction/notification.rb:133
 msgid ""
 "You are receiving this because you are a member of the group of this ticket."
 msgstr "Ezt azért kapja, mert Ön tagja az ehhez a jegyhez tartozó csoportnak."
 
-#: app/models/transaction/notification.rb:197
+#: app/models/transaction/notification.rb:202
 msgid ""
 "You are receiving this because you are out-of-office replacement for a "
 "participant of this ticket."
@@ -26655,11 +26652,11 @@ msgstr ""
 "Ezt azért kapja, mert Ön a jegy egyik résztvevőjének irodán kívüli "
 "helyettesítője."
 
-#: app/models/transaction/notification.rb:92
+#: app/models/transaction/notification.rb:101
 msgid "You are receiving this because you are the owner of this ticket."
 msgstr "Ezt azért kapja, mert Ön ennek a jegynek a tulajdonosa."
 
-#: app/models/transaction/notification.rb:86
+#: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Ezt azért kapja, mert Önt megemlítették ebben a jegyben."
 

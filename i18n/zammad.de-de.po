@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-18 22:12+0000\n"
+"PO-Revision-Date: 2026-12-01 11:15+0000\n"
 "Last-Translator: Ralf Schmid <rsc@zammad.com>\n"
 "Language-Team: German <https://translations.zammad.org/projects/zammad/"
 "zammad-stable/de/>\n"
@@ -3501,7 +3501,7 @@ msgstr ""
 "bitte, ob bereits eine Antwort für die Lösung dieses Ticket existiert."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:107
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:105
 msgid "Before you mention a user, please select a group."
 msgstr "Bevor Sie einen Benutzer erwähnen, wählen Sie bitte eine Gruppe aus."
 
@@ -3774,7 +3774,7 @@ msgstr "CTI-Integration"
 msgid "Calendar"
 msgstr "Kalender"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
 msgid "Calendar week"
 msgstr "Kalenderwoche"
@@ -4078,7 +4078,7 @@ msgstr "Ändern Sie Ihr Passwort"
 msgid "Change customer"
 msgstr "Kunden ändern"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:312
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Datum ändern"
@@ -4335,7 +4335,7 @@ msgstr "Prüfsumme"
 msgid "Child"
 msgstr "Kinder"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:315
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4558,7 +4558,7 @@ msgstr "Suche löschen"
 msgid "Clear selection"
 msgstr "Auswahl löschen"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:383
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Den Wert löschen"
@@ -5099,7 +5099,7 @@ msgstr ""
 msgid "Content could not be loaded."
 msgstr "Inhalt konnte nicht geladen werden."
 
-#: app/models/store.rb:162
+#: app/models/store.rb:166
 msgid "Content is not a resizable image."
 msgstr "Der Inhalt ist kein Bild, dessen Größe angepasst werden kann."
 
@@ -5721,7 +5721,7 @@ msgstr "Erstellt von"
 msgid "Created within last 14 days"
 msgstr "In den letzten 14 Tagen erstellt"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:53
+#: app/assets/javascripts/app/controllers/audit_log.coffee:54
 msgid "Created within last 24 hours"
 msgstr "In den letzten 24 Stunden erstellt"
 
@@ -7384,7 +7384,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/knowledge_base/public_menu_form_item.jst.eco:18
 #: app/assets/javascripts/app/views/knowledge_base_video_servers/index.jst.eco:28
 #: app/assets/javascripts/app/views/object_manager/index.jst.eco:29
-#: app/assets/javascripts/app/views/profile/devices.jst.eco:25
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:26
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:21
 #: app/assets/javascripts/app/views/session.jst.eco:24
 #: app/assets/javascripts/app/views/sla/index.jst.eco:59
@@ -7582,7 +7582,7 @@ msgstr "Löschaufgabe"
 msgid "Deletion failed."
 msgstr "Die Löschung ist fehlgeschlagen."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:51
+#: app/assets/javascripts/app/controllers/audit_log.coffee:52
 msgid "Deletions only"
 msgstr "Nur Löschungen"
 
@@ -7998,7 +7998,7 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Nicht synchronisieren"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:273
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
@@ -11006,7 +11006,7 @@ msgstr "Stunde(n)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
 msgid "Hours"
 msgstr "Stunden"
 
@@ -11290,7 +11290,7 @@ msgstr "Bilder-Service"
 msgid "Image actions"
 msgstr "Bildaktionen"
 
-#: app/models/store.rb:169
+#: app/models/store.rb:173
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr "Bild überschreitet die maximale Pixelanzahl für die Skalierung."
 
@@ -12320,7 +12320,7 @@ msgstr ""
 "Die Knowledge Base-Antwort mit der angegebenen ID wurde nicht gefunden. "
 "Bitte überprüfen Sie die URL auf Fehler."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:154
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 msgid "Knowledge base articles"
 msgstr "Knowledge Base-Artikel"
 
@@ -13752,7 +13752,7 @@ msgstr "Minute(n)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:253
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
 msgid "Minutes"
 msgstr "Minuten"
 
@@ -13761,7 +13761,7 @@ msgid "Mismatching phone number id."
 msgstr "Nicht übereinstimmende ID der Telefonnummer."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:288
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
 msgid "Missing embedding model in the provider configuration"
 msgstr "Fehlendes Embedding-Modell in der Anbieter-Konfiguration"
 
@@ -18506,7 +18506,7 @@ msgstr "Suche nach LDAP-Quellen"
 msgid "Search for activity types"
 msgstr "Suche nach Aktivitäts-Typen"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:59
+#: app/assets/javascripts/app/controllers/audit_log.coffee:60
 msgid "Search for audit logs"
 msgstr "Nach Audit-Protokollen suchen"
 
@@ -19860,17 +19860,13 @@ msgid "Skip"
 msgstr "Überspringen"
 
 #: db/seeds/settings.rb:1399
-#, fuzzy
-#| msgid "No user creation on logon"
 msgid "Skip user creation on logon"
-msgstr "Keine Erstellung von Benutzern bei der Anmeldung"
+msgstr "Benutzererstellung bei der Anmeldung überspringen"
 
 #: db/seeds/settings.rb:1402
-#, fuzzy
-#| msgid "Disables user creation on logon with a third-party application."
 msgid "Skips creating users when they sign in via a third-party application."
 msgstr ""
-"Deaktiviert die Erstellung von Benutzern bei der Anmeldung über eine "
+"Überspringt die Erstellung von Benutzern bei der Anmeldung über eine "
 "Drittanbieter-Anwendung."
 
 #: app/models/webhook/pre_defined/slack.rb:5
@@ -20096,12 +20092,12 @@ msgstr ""
 msgid "Start typing to find the ticket to merge into."
 msgstr "Tippen Sie, um das Ticket zum Zusammenfassen zu finden."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
 msgid "Start typing to search for text modules…"
 msgstr "Tippen Sie, um nach Textbausteinen zu suchen…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:67
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:65
 msgid "Start typing to search for users…"
 msgstr "Beginnen Sie mit der Eingabe, um nach Benutzern zu suchen…"
 
@@ -20109,7 +20105,7 @@ msgstr "Beginnen Sie mit der Eingabe, um nach Benutzern zu suchen…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Beginnen Sie mit der Eingabe, um in der Knowledge Base zu suchen…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:155
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
 msgid "Start typing to search in knowledge base…"
 msgstr "Beginnen Sie mit der Eingabe, um in der Knowledge Base zu suchen…"
 
@@ -20792,7 +20788,7 @@ msgstr "Text fehlt"
 msgid "Text module"
 msgstr "Textbaustein"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:75
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
 msgid "Text modules"
 msgstr "Textbausteine"
 
@@ -21881,7 +21877,7 @@ msgstr "Das Minuten-Overlay"
 msgid "The model list could not be fetched: %s"
 msgstr "Die Modell-Liste konnte nicht abgerufen werden: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:213
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
 msgid "The month picker"
 msgstr "Die Monatsauswahl"
@@ -22311,7 +22307,7 @@ msgstr "Der erforderliche Parameter 'value' fehlt."
 msgid "The required value 'group_id' is missing."
 msgstr "Der erforderliche Wert 'group_id' fehlt."
 
-#: lib/ai/provider.rb:255 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "Die Antwort konnte nicht verarbeitet werden."
@@ -22810,7 +22806,7 @@ msgstr ""
 "Der Webhook konnte von Telegram nicht gespeichert werden - es scheint eine "
 "ungültige URL zu sein."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
 msgid "The year picker"
 msgstr "Die Jahresauswahl"
@@ -23096,6 +23092,7 @@ msgstr ""
 "Diese Klasse wird der Schaltfläche bei der Initialisierung hinzugefügt und "
 "wieder entfernt, sobald die Chat-Verbindung hergestellt wurde."
 
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:21
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:165
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:215
 msgid "This device"
@@ -24624,14 +24621,14 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "Für die Arbeit an Tickets."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:285
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Heute"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:263
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
 msgid "Toggle AM/PM mode"
 msgstr "AM/PM-Modus umschalten"
@@ -25882,7 +25879,7 @@ msgstr "Benutzer-Organisationsauswahl - E-Mail"
 msgid "User authorization failed."
 msgstr "Benutzer-Autorisierung fehlgeschlagen."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:52
+#: app/assets/javascripts/app/controllers/audit_log.coffee:53
 msgid "User changes only"
 msgstr "Nur Änderungen an Benutzern"
 
@@ -26041,7 +26038,7 @@ msgstr "Benutzername für Verbindung zum Proxy."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:66
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Benutzer"
@@ -26775,12 +26772,12 @@ msgstr "Sie sind in der Warteliste auf Position <strong>%s</strong>."
 msgid "You are part of the BETA UI feedback program."
 msgstr "Sie nehmen Teil am Feedback-Programm zur BETA-Benutzeroberfläche."
 
-#: app/models/transaction/notification.rb:124
+#: app/models/transaction/notification.rb:133
 msgid ""
 "You are receiving this because you are a member of the group of this ticket."
 msgstr "Sie erhalten dies, weil Sie Mitglied der Gruppe dieses Tickets sind."
 
-#: app/models/transaction/notification.rb:197
+#: app/models/transaction/notification.rb:202
 msgid ""
 "You are receiving this because you are out-of-office replacement for a "
 "participant of this ticket."
@@ -26788,11 +26785,11 @@ msgstr ""
 "Sie erhalten dies, weil Sie Abwesenheits-Vertretung für einen Teilnehmer "
 "dieses Tickets sind."
 
-#: app/models/transaction/notification.rb:92
+#: app/models/transaction/notification.rb:101
 msgid "You are receiving this because you are the owner of this ticket."
 msgstr "Sie erhalten dies, weil Sie der Besitzer dieses Tickets sind."
 
-#: app/models/transaction/notification.rb:86
+#: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Sie erhalten dies, weil Sie in diesem Ticket erwähnt wurden."
 

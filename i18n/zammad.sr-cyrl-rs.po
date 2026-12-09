@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-27 22:12+0000\n"
+"PO-Revision-Date: 2026-12-04 13:55+0000\n"
 "Last-Translator: Dusan Vuckovic <dv@zammad.com>\n"
 "Language-Team: Serbian (Cyrillic script) <https://translations.zammad.org/"
 "projects/zammad/zammad-stable/sr_Cyrl/>\n"
@@ -3444,7 +3444,7 @@ msgstr ""
 "чланак који покрива решење за овај тикет."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:107
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:105
 msgid "Before you mention a user, please select a group."
 msgstr "Пре него што поменете корисника, молимо изаберите групу."
 
@@ -3715,7 +3715,7 @@ msgstr "CTI интеграција"
 msgid "Calendar"
 msgstr "Календар"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
 msgid "Calendar week"
 msgstr "Календарска недеља"
@@ -4016,7 +4016,7 @@ msgstr "Измените вашу лозинку"
 msgid "Change customer"
 msgstr "Промени клијента"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:312
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Измени датум"
@@ -4271,7 +4271,7 @@ msgstr "Контролни збир"
 msgid "Child"
 msgstr "Подређени"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:315
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4485,7 +4485,7 @@ msgstr "Очисти претрагу"
 msgid "Clear selection"
 msgstr "Очисти избор"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:383
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Избриши вредност"
@@ -5023,7 +5023,7 @@ msgstr "Садржај се може преуредити само у ручно
 msgid "Content could not be loaded."
 msgstr "Није било могуће учитати садржај."
 
-#: app/models/store.rb:162
+#: app/models/store.rb:166
 msgid "Content is not a resizable image."
 msgstr "Садржај није слика којој се може променити величина."
 
@@ -5641,7 +5641,7 @@ msgstr "Додато од стране"
 msgid "Created within last 14 days"
 msgstr "Додато у последњих 14 дана"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:53
+#: app/assets/javascripts/app/controllers/audit_log.coffee:54
 msgid "Created within last 24 hours"
 msgstr "Додато у последњих 24 часа"
 
@@ -7236,7 +7236,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/knowledge_base/public_menu_form_item.jst.eco:18
 #: app/assets/javascripts/app/views/knowledge_base_video_servers/index.jst.eco:28
 #: app/assets/javascripts/app/views/object_manager/index.jst.eco:29
-#: app/assets/javascripts/app/views/profile/devices.jst.eco:25
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:26
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:21
 #: app/assets/javascripts/app/views/session.jst.eco:24
 #: app/assets/javascripts/app/views/sla/index.jst.eco:59
@@ -7431,7 +7431,7 @@ msgstr "Захтев за брисање"
 msgid "Deletion failed."
 msgstr "Неуспело брисање."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:51
+#: app/assets/javascripts/app/controllers/audit_log.coffee:52
 msgid "Deletions only"
 msgstr "Само брисано"
 
@@ -7845,7 +7845,7 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Без синхронизације"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:273
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
@@ -10797,7 +10797,7 @@ msgstr "Сат(а)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
 msgid "Hours"
 msgstr "Сатима"
 
@@ -11071,7 +11071,7 @@ msgstr "Сервис за слике"
 msgid "Image actions"
 msgstr "Радње слике"
 
-#: app/models/store.rb:169
+#: app/models/store.rb:173
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr "Слика прекорачује максималан број пиксела за промену величине."
 
@@ -12077,7 +12077,7 @@ msgstr ""
 "Није пронађен чланак базе знања под траженим ID. Проверите URL путању на "
 "грешке."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:154
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 msgid "Knowledge base articles"
 msgstr "Чланци базе знања"
 
@@ -13344,7 +13344,7 @@ msgstr "Спојено"
 
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryEventDetails/HistoryEventDetailsMerge.vue:15
 msgid "Merged %s into this ticket"
-msgstr "Спојен %с са овим тикетом"
+msgstr "Спојен %s са овим тикетом"
 
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryEventDetails/HistoryEventDetailsMerge.vue:16
 msgid "Merged this ticket into %s"
@@ -13501,7 +13501,7 @@ msgstr "Минут(а)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:253
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
 msgid "Minutes"
 msgstr "Минутима"
 
@@ -13510,7 +13510,7 @@ msgid "Mismatching phone number id."
 msgstr "Број телефона се не подудара."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:288
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
 msgid "Missing embedding model in the provider configuration"
 msgstr "Недостаје модел векторизације у подешавањима провајдера"
 
@@ -18190,7 +18190,7 @@ msgstr "Претражи LDAP изворе"
 msgid "Search for activity types"
 msgstr "Претражи врсте активности"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:59
+#: app/assets/javascripts/app/controllers/audit_log.coffee:60
 msgid "Search for audit logs"
 msgstr "Претражи дневник ревизија"
 
@@ -19747,12 +19747,12 @@ msgstr "Започните претрагу уносом текста или п�
 msgid "Start typing to find the ticket to merge into."
 msgstr "Унеси текст за претрагу тикета за спајање."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
 msgid "Start typing to search for text modules…"
 msgstr "Унеси текст за претрагу текстуалних исечака…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:67
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:65
 msgid "Start typing to search for users…"
 msgstr "Унеси текст за претрагу корисника…"
 
@@ -19760,7 +19760,7 @@ msgstr "Унеси текст за претрагу корисника…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Унеси текст за претрагу базе знања…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:155
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
 msgid "Start typing to search in knowledge base…"
 msgstr "Унеси текст за претрагу базе знања…"
 
@@ -20429,7 +20429,7 @@ msgstr "Недостаје текст"
 msgid "Text module"
 msgstr "Текстуални исечак"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:75
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
 msgid "Text modules"
 msgstr "Текстуални исечци"
 
@@ -21444,8 +21444,7 @@ msgid ""
 "The limit of displayable suggestions was reached, please narrow down your "
 "search."
 msgstr ""
-"Достигнуто је ограничење од %s предлог(а) за приказ, молимо сузите вашу "
-"претрагу."
+"Достигнуто је ограничење предлога за приказ, молимо сузите вашу претрагу."
 
 #: app/services/service/user/remove_linked_account.rb:19
 msgid "The linked account could not be found."
@@ -21467,7 +21466,7 @@ msgstr "Одабир минута"
 msgid "The model list could not be fetched: %s"
 msgstr "Није било могуће преузети списак модела: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:213
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
 msgid "The month picker"
 msgstr "Одабир месеца"
@@ -21885,7 +21884,7 @@ msgstr "Није пронађен обавезни параметар ’value�
 msgid "The required value 'group_id' is missing."
 msgstr "Није пронађена обавезна вредност ’group_id’."
 
-#: lib/ai/provider.rb:255 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "Није било могуће обрадити одговор."
@@ -22354,7 +22353,7 @@ msgstr ""
 "Telegram није успео да сачува адресу повратног позива, изгледа да је URL "
 "неисправан."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
 msgid "The year picker"
 msgstr "Одабир година"
@@ -22627,6 +22626,7 @@ msgstr ""
 "Ова класа ће бити додата дугмету приликом иницијализације и биће уклоњена "
 "када се веза за ћаскање успостави."
 
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:21
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:165
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:215
 msgid "This device"
@@ -24104,14 +24104,14 @@ msgstr "Да бисте освежили приказ, молимо унесит
 msgid "To work on Tickets."
 msgstr "За рад на тикетима."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:285
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Данас"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:263
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
 msgid "Toggle AM/PM mode"
 msgstr "Укључи/искључи AM/PM индикатор"
@@ -25338,7 +25338,7 @@ msgstr "Избор услова организације корисника - и
 msgid "User authorization failed."
 msgstr "Неуспела ауторизација корисника."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:52
+#: app/assets/javascripts/app/controllers/audit_log.coffee:53
 msgid "User changes only"
 msgstr "Само промене корисника"
 
@@ -25496,7 +25496,7 @@ msgstr "Корисничко име проксија за везу."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:66
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Корисници"
@@ -26222,12 +26222,12 @@ msgstr "Ви сте тренутно <strong>%s.</strong> у реду за че�
 msgid "You are part of the BETA UI feedback program."
 msgstr "Учествујете у програму BETA интерфејса."
 
-#: app/models/transaction/notification.rb:124
+#: app/models/transaction/notification.rb:133
 msgid ""
 "You are receiving this because you are a member of the group of this ticket."
 msgstr "Добијате ово зато што сте члан групе овог тикета."
 
-#: app/models/transaction/notification.rb:197
+#: app/models/transaction/notification.rb:202
 msgid ""
 "You are receiving this because you are out-of-office replacement for a "
 "participant of this ticket."
@@ -26235,11 +26235,11 @@ msgstr ""
 "Добијате ово зато што сте замена за ван канцеларија једног од учесника овог "
 "тикета."
 
-#: app/models/transaction/notification.rb:92
+#: app/models/transaction/notification.rb:101
 msgid "You are receiving this because you are the owner of this ticket."
 msgstr "Добијате ово зато што сте власник овог тикета."
 
-#: app/models/transaction/notification.rb:86
+#: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Добијате ово зато што сте поменути у овом тикету."
 
@@ -26660,7 +26660,7 @@ msgstr "Морате да додате следећи исечак JavaScript к
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:5
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:5
 msgid "You need to configure the Zammad endpoints in the %s web interface:"
-msgstr "Неопходно је подесити Zammad путање у %с веб интерфејсу:"
+msgstr "Неопходно је подесити Zammad путање у %s веб интерфејсу:"
 
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:5
 msgid "You need to configure the Zammad endpoints in the %s:"

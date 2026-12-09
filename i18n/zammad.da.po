@@ -3438,7 +3438,7 @@ msgstr ""
 "svar allerede dækker løsningen på denne sag."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:107
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:105
 msgid "Before you mention a user, please select a group."
 msgstr "Før du nævner en bruger, skal du vælge en gruppe."
 
@@ -3710,7 +3710,7 @@ msgstr "CTI-integration"
 msgid "Calendar"
 msgstr "Kalender"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:197
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
 msgid "Calendar week"
 msgstr "Kalenderuge"
@@ -4011,7 +4011,7 @@ msgstr "Skift Din Adgangskode"
 msgid "Change customer"
 msgstr "Skift kunde"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:312
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Ændr dato"
@@ -4266,7 +4266,7 @@ msgstr "Kontrolsum"
 msgid "Child"
 msgstr "Underordnet"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:315
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4483,7 +4483,7 @@ msgstr "Ryd søgning"
 msgid "Clear selection"
 msgstr "Ryd valg"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:383
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Ryd værdien"
@@ -5020,7 +5020,7 @@ msgstr "Indhold kan kun omarrangeres, mens dets sorteringstilstand er manuel."
 msgid "Content could not be loaded."
 msgstr "Indholdet kunne ikke indlæses."
 
-#: app/models/store.rb:162
+#: app/models/store.rb:166
 msgid "Content is not a resizable image."
 msgstr "Indholdet er ikke et billede, der kan ændre størrelse."
 
@@ -5632,7 +5632,7 @@ msgstr "Oprettet af"
 msgid "Created within last 14 days"
 msgstr "Oprettet inden for de seneste 14 dage"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:53
+#: app/assets/javascripts/app/controllers/audit_log.coffee:54
 msgid "Created within last 24 hours"
 msgstr "Oprettet inden for de seneste 24 timer"
 
@@ -7241,7 +7241,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/knowledge_base/public_menu_form_item.jst.eco:18
 #: app/assets/javascripts/app/views/knowledge_base_video_servers/index.jst.eco:28
 #: app/assets/javascripts/app/views/object_manager/index.jst.eco:29
-#: app/assets/javascripts/app/views/profile/devices.jst.eco:25
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:26
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:21
 #: app/assets/javascripts/app/views/session.jst.eco:24
 #: app/assets/javascripts/app/views/sla/index.jst.eco:59
@@ -7437,7 +7437,7 @@ msgstr "Sletteopgave"
 msgid "Deletion failed."
 msgstr "Sletning mislykkedes."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:51
+#: app/assets/javascripts/app/controllers/audit_log.coffee:52
 msgid "Deletions only"
 msgstr "Kun sletninger"
 
@@ -7849,7 +7849,7 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Synkronisér ikke"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:273
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
@@ -10786,7 +10786,7 @@ msgstr "Time(r)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
 msgid "Hours"
 msgstr "Timer"
 
@@ -11060,7 +11060,7 @@ msgstr "Billedtjeneste"
 msgid "Image actions"
 msgstr "Billedhandlinger"
 
-#: app/models/store.rb:169
+#: app/models/store.rb:173
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr ""
 "Billedet overskrider det maksimale antal pixels, der kan ændres størrelse på."
@@ -12071,7 +12071,7 @@ msgstr ""
 "Vidensbasesvar med det angivne id blev ikke fundet. Prøv at tjekke URL'en "
 "for fejl."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:154
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 msgid "Knowledge base articles"
 msgstr "Vidensbase artikler"
 
@@ -13492,7 +13492,7 @@ msgstr "Minut(ter)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:253
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
 msgid "Minutes"
 msgstr "Minutter"
 
@@ -13501,7 +13501,7 @@ msgid "Mismatching phone number id."
 msgstr "Uoverensstemmende telefonnummer-id."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:288
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
 msgid "Missing embedding model in the provider configuration"
 msgstr "Manglende embedding-model i udbyder-konfigurationen"
 
@@ -18182,7 +18182,7 @@ msgstr "Søg efter LDAP-kilder"
 msgid "Search for activity types"
 msgstr "Søg efter aktivitetstyper"
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:59
+#: app/assets/javascripts/app/controllers/audit_log.coffee:60
 msgid "Search for audit logs"
 msgstr "Søg efter revisionslogge"
 
@@ -19725,12 +19725,12 @@ msgstr "Begynd at skrive eller anvend filtre for at få søgeresultaterne."
 msgid "Start typing to find the ticket to merge into."
 msgstr "Begynd at skrive for at finde den sag der skal flettes med."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
 msgid "Start typing to search for text modules…"
 msgstr "Begynd at skrive for at søge efter tekstmoduler…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:67
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:65
 msgid "Start typing to search for users…"
 msgstr "Begynd at skrive for at søge efter brugere…"
 
@@ -19738,7 +19738,7 @@ msgstr "Begynd at skrive for at søge efter brugere…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Begynd at skrive for at søge i vidensbasen…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:155
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
 msgid "Start typing to search in knowledge base…"
 msgstr "Begynd at skrive for at søge i vidensbasen…"
 
@@ -20414,7 +20414,7 @@ msgstr "Tekst mangler"
 msgid "Text module"
 msgstr "Tekstmodul"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:75
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
 msgid "Text modules"
 msgstr "Tekstmoduler"
 
@@ -21449,7 +21449,7 @@ msgstr "Minutoverlejringen"
 msgid "The model list could not be fetched: %s"
 msgstr "Model-listen kunne ikke hentes: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:213
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
 msgid "The month picker"
 msgstr "Månedsvælgeren"
@@ -21872,7 +21872,7 @@ msgstr "Den påkrævede parameter 'value' mangler."
 msgid "The required value 'group_id' is missing."
 msgstr "Den påkrævede værdi 'group_id' mangler."
 
-#: lib/ai/provider.rb:255 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "Svaret kunne ikke behandles."
@@ -22345,7 +22345,7 @@ msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 "Webhook'en kunne ikke gemmes af Telegram, URL'en ser ud til at være ugyldig."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
 msgid "The year picker"
 msgstr "Årsvælgeren"
@@ -22617,6 +22617,7 @@ msgstr ""
 "Denne klasse tilføjes til knappen ved initialisering og fjernes når "
 "chatforbindelsen er etableret."
 
+#: app/assets/javascripts/app/views/profile/devices.jst.eco:21
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:165
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:215
 msgid "This device"
@@ -24104,14 +24105,14 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "Til at arbejde på sager."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:285
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "I dag"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:263
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
 msgid "Toggle AM/PM mode"
 msgstr "Skift AM/PM-tilstand"
@@ -25340,7 +25341,7 @@ msgstr "Bruger-/organisationsvælger - email"
 msgid "User authorization failed."
 msgstr "Brugergodkendelse mislykkedes."
 
-#: app/assets/javascripts/app/controllers/audit_log.coffee:52
+#: app/assets/javascripts/app/controllers/audit_log.coffee:53
 msgid "User changes only"
 msgstr "Kun brugerændringer"
 
@@ -25498,7 +25499,7 @@ msgstr "Brugernavn til proxy-forbindelse."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:66
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Brugere"
@@ -26227,12 +26228,12 @@ msgstr "Du er i kø som nummer <strong>%s</strong>."
 msgid "You are part of the BETA UI feedback program."
 msgstr "Du er en del af BETA-brugerflade-feedbackprogrammet."
 
-#: app/models/transaction/notification.rb:124
+#: app/models/transaction/notification.rb:133
 msgid ""
 "You are receiving this because you are a member of the group of this ticket."
 msgstr "Du modtager dette fordi du er medlem af denne sags gruppe."
 
-#: app/models/transaction/notification.rb:197
+#: app/models/transaction/notification.rb:202
 msgid ""
 "You are receiving this because you are out-of-office replacement for a "
 "participant of this ticket."
@@ -26240,11 +26241,11 @@ msgstr ""
 "Du modtager denne fordi du er stedfortræder ved fravær for en deltager i "
 "denne sag."
 
-#: app/models/transaction/notification.rb:92
+#: app/models/transaction/notification.rb:101
 msgid "You are receiving this because you are the owner of this ticket."
 msgstr "Du modtager dette fordi du er ejer af denne sag."
 
-#: app/models/transaction/notification.rb:86
+#: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Du modtager dette fordi du blev nævnt i denne sag."
 
