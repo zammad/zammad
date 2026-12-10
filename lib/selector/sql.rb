@@ -468,10 +468,12 @@ class Selector::Sql < Selector::Base
           query << "#{attribute} IS NOT NULL"
         end
       when 'current_user.id'
-        query << "(#{attribute} IS NULL OR #{attribute} NOT IN (?))"
         if attribute_name == 'out_of_office_replacement_id'
-          bind_params.push User.find(current_user_id).out_of_office_agent_of.pluck(:id)
+          sub_query, sub_bind_params = out_of_office_replacement_is_not(attribute, User.find(current_user_id).out_of_office_agent_of.pluck(:id))
+          query << sub_query
+          bind_params.concat sub_bind_params
         else
+          query << "(#{attribute} IS NULL OR #{attribute} NOT IN (?))"
           bind_params.push current_user_id
         end
       when 'current_user.organization_id'
@@ -487,8 +489,9 @@ class Selector::Sql < Selector::Base
             query << "#{attribute} NOT IN (?)"
             bind_params.push(Array.wrap(block_condition[:value]).map { |item| item[:value].to_s })
           elsif attribute_name == 'out_of_office_replacement_id'
-            bind_params.push User.find(block_condition[:value]).out_of_office_agent_of.pluck(:id)
-            query << "(#{attribute} IS NULL OR #{attribute} NOT IN (?))"
+            sub_query, sub_bind_params = out_of_office_replacement_is_not(attribute, User.where(id: Array.wrap(block_condition[:value])).map(&:out_of_office_agent_of).flatten.map(&:id))
+            query << sub_query
+            bind_params.concat sub_bind_params
           else
             block_condition[:value] = Array.wrap(block_condition[:value])
 
@@ -666,6 +669,13 @@ class Selector::Sql < Selector::Base
     query.map! { "(#{it})" }
 
     [query, bind_params, tables]
+  end
+
+  # An empty list would end up as NOT IN (NULL), which matches no ticket at all (#6653).
+  def out_of_office_replacement_is_not(attribute, agent_ids)
+    return ['1 = 1', []] if agent_ids.blank?
+
+    ["(#{attribute} IS NULL OR #{attribute} NOT IN (?))", [agent_ids]]
   end
 
   def relative_bound(is_date_column, &)

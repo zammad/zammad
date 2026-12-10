@@ -1487,6 +1487,90 @@ RSpec.describe Selector::Sql do
     end
   end
 
+  describe 'Error 500 if overview with "out of office replacement" filter is set to "is not" and "specific user" #6653' do
+    let(:group)                 { create(:group) }
+    let(:agent)                 { create(:agent, groups: [group]) }
+    let(:agent_ooo)             { create(:agent, :ooo, groups: [group], ooo_agent: agent_ooo_replacement) }
+    let(:agent_ooo_replacement) { create(:agent, groups: [group]) }
+    let(:ticket_agent)          { create(:ticket, group: group, owner: agent) }
+    let(:ticket_agent_ooo)      { create(:ticket, group: group, owner: agent_ooo) }
+
+    before do
+      ticket_agent
+      ticket_agent_ooo
+    end
+
+    context 'with a specific user' do
+      let(:condition) do
+        {
+          'ticket.out_of_office_replacement_id': {
+            operator:         'is not',
+            pre_condition:    'specific',
+            value:            value,
+            value_completion: ''
+          }
+        }
+      end
+
+      context 'when the user is an out of office replacement' do
+        let(:value) { [agent_ooo_replacement.id.to_s] }
+
+        it 'excludes the tickets of the replaced agent' do
+          _, result = Ticket.selectors(condition, { current_user: agent })
+
+          expect(result).to contain_exactly(ticket_agent)
+        end
+      end
+
+      context 'when multiple users are selected' do
+        let(:value) { [agent.id.to_s, agent_ooo_replacement.id.to_s] }
+
+        it 'excludes the tickets of the replaced agent' do
+          _, result = Ticket.selectors(condition, { current_user: agent })
+
+          expect(result).to contain_exactly(ticket_agent)
+        end
+      end
+
+      context 'when the user is no out of office replacement' do
+        let(:value) { [agent.id.to_s] }
+
+        it 'excludes no tickets' do
+          _, result = Ticket.selectors(condition, { current_user: agent })
+
+          expect(result).to contain_exactly(ticket_agent, ticket_agent_ooo)
+        end
+      end
+    end
+
+    context 'with the current user' do
+      let(:condition) do
+        {
+          'ticket.out_of_office_replacement_id': {
+            operator:      'is not',
+            pre_condition: 'current_user.id',
+          }
+        }
+      end
+
+      context 'when the user is an out of office replacement' do
+        it 'excludes the tickets of the replaced agent' do
+          _, result = Ticket.selectors(condition, { current_user: agent_ooo_replacement })
+
+          expect(result).to contain_exactly(ticket_agent)
+        end
+      end
+
+      context 'when the user is no out of office replacement' do
+        it 'excludes no tickets' do
+          _, result = Ticket.selectors(condition, { current_user: agent })
+
+          expect(result).to contain_exactly(ticket_agent, ticket_agent_ooo)
+        end
+      end
+    end
+  end
+
   describe 'Performance: Improve tags performance when only one tag is used' do
     it 'does optimize the sql when one element is set' do
       sql, = Ticket.selector2sql({
