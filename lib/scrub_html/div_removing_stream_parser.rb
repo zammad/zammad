@@ -35,7 +35,10 @@ class ScrubHtml
     def self.parse(string, chunk: :fragment)
       handler = new(chunk:)
 
-      parser = Nokogiri::HTML::SAX::Parser.new(handler)
+      # Without an encoding libxml2 assumes ISO-8859-1 for documents without a <meta charset>.
+      encoding = string.encoding == ::Encoding::ASCII_8BIT ? 'UTF-8' : string.encoding.name
+
+      parser = Nokogiri::HTML::SAX::Parser.new(handler, encoding)
       parser.parse(string)
 
       handler.out
