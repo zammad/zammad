@@ -423,13 +423,13 @@ importers:
         specifier: ^7.0.1
         version: 7.0.1(graphql@17.1.0)
       '@graphql-codegen/typescript-operations':
-        specifier: ^7.0.3
+        specifier: ^7.0.4
         version: 7.0.4(graphql@17.1.0)
       '@graphql-codegen/typescript-vue-apollo':
         specifier: ^6.0.0
         version: 6.0.0(graphql-tag@2.12.7(graphql@17.1.0))(graphql@17.1.0)
       '@graphql-codegen/visitor-plugin-common':
-        specifier: ^8.0.3
+        specifier: ^8.0.4
         version: 8.0.4(graphql@17.1.0)
       '@pinia/testing':
         specifier: ^2.0.2
