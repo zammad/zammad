@@ -8,7 +8,10 @@ RSpec.describe Service::AI::Tool::UpdateTicket, :aggregate_failures do
   let(:level2) { create(:group, name: '2nd Level') }
   let(:agent)  { create(:agent, firstname: 'Nina', lastname: 'Agent', email: 'nina@example.com', groups: [group, level2]) }
   let(:token)  { create(:token, user: agent, preferences: { permission: %w[ticket.agent] }) }
-  let(:ticket) { create(:ticket, group:, state: Ticket::State.lookup(name: 'open'), priority: Ticket::Priority.lookup(name: '2 normal')) }
+
+  # A generated name could match a user field value by a part, e.g. "Charita" for "Rita".
+  let(:customer) { create(:customer, firstname: 'Carl', lastname: 'Customer', email: 'carl@example.com') }
+  let(:ticket)   { create(:ticket, group:, customer:, state: Ticket::State.lookup(name: 'open'), priority: Ticket::Priority.lookup(name: '2 normal')) }
 
   def call(arguments, user: agent, token: self.token)
     Service::MCPServer::CallTool.execute(tool: described_class, arguments: { 'ticket_number' => ticket.number }.merge(arguments), user:, token:).to_h
