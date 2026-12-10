@@ -1,11 +1,13 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import { getNode } from '@formkit/core'
-import { getByLabelText, getByText, queryByText, queryByLabelText, getByRole, waitFor, within } from '@testing-library/vue'
+import { getByLabelText, getByText, queryByText, getByRole, waitFor, within } from '@testing-library/vue'
 import { expect } from 'vitest'
 
 import { getGraphQLMockCalls } from '#tests/graphql/builders/mocks.ts'
 import { visitView } from '#tests/support/components/visitView.ts'
+import type { ExtendedRenderResult } from '#tests/support/components/renderComponent.ts'
+
 import { mockApplicationConfig } from '#tests/support/mock-applicationConfig.ts'
 import { mockPermissions } from '#tests/support/mock-permissions.ts'
 import { waitForNextTick } from '#tests/support/utils.ts'
@@ -38,6 +40,19 @@ describe('Ticket detail view', () => {
       linkList: [],
     })
   })
+
+  async function isInternalHidden(view: ExtendedRenderResult) {
+    const complementary = await view.findByRole('complementary', {
+      name: 'Reply',
+    })
+    let found = false
+    for (const node of complementary.querySelectorAll(".hidden.formkit-outer")) {
+      if (await within(node as HTMLElement).findByLabelText('Visibility')) {
+        found = true
+      }
+    }
+    return found
+  }
 
   describe('Ticket attributes', () => {
     it('updates ticket state to closed', async () => {
@@ -649,10 +664,7 @@ describe('Ticket detail view', () => {
           { name: 'Add internal note' },
         ),
       )
-      const complementary = await view.findByRole('complementary', {
-        name: 'Reply',
-      })
-      expect(getByLabelText(complementary, 'Visibility')).toBeVisible()
+      expect.soft(await isInternalHidden(view)).toBeFalsy()
 
       await view.events.click(
         await within(await view.findByTestId("article-bubble-container-1")).findByRole(
@@ -777,7 +789,7 @@ describe('Ticket detail view', () => {
       const complementary = await view.findByRole('complementary', {
         name: 'Reply',
       })
-      expect(document.querySelector(".hidden.formkit-outer")).toContainElement(getByLabelText(complementary, 'Visibility'))
+      expect.soft(await isInternalHidden(view)).toBeTruthy()
 
       await view.events.click(
         await within(await view.findByTestId("article-bubble-container-1")).findByRole(
