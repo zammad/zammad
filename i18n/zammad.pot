@@ -932,6 +932,8 @@ msgstr ""
 #: app/assets/javascripts/app/lib/app_post/content_translation_service/deepl.coffee:20
 #: app/assets/javascripts/app/lib/app_post/content_translation_service/libre_translate.coffee:11
 #: app/assets/javascripts/app/views/channel/form.jst.eco:86
+#: app/assets/javascripts/app/views/channel/sms_account_overview.jst.eco:109
+#: app/models/channel/driver/sms/esendex.rb:42
 msgid "API key"
 msgstr ""
 
@@ -1061,6 +1063,11 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/user_signup_check.coffee:34
 msgid "Account not verified"
+msgstr ""
+
+#: app/assets/javascripts/app/views/channel/sms_account_overview.jst.eco:112
+#: app/models/channel/driver/sms/esendex.rb:43
+msgid "Account reference"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TimeAccountingFlyout.vue:63
@@ -17209,6 +17216,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/models/ticket_article.coffee:13
 #: app/assets/javascripts/app/views/channel/sms_account_overview.jst.eco:51
+#: app/models/channel/driver/sms/esendex.rb:44
 #: app/models/channel/driver/sms/massenversand.rb:45
 #: app/models/channel/driver/sms/message_bird.rb:92
 #: app/models/channel/driver/sms/twilio.rb:106

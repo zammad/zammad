@@ -15,6 +15,38 @@ RSpec.describe 'SMS channel API endpoints', :aggregate_failures, authenticated_a
     end
   end
 
+  context 'with an Esendex notification channel' do
+    let(:channel) do
+      create(:channel, area: 'Sms::Notification', options: { adapter: 'sms/esendex', api_key: 'esendex-key', account_reference: 'EXDE0000000' })
+    end
+
+    it 'masks the API key' do
+      get "/api/v1/channels_sms/#{channel.id}", as: :json
+
+      expect(json_response.dig('options', 'api_key')).to eq(SensitiveParamsHelper::SENSITIVE_MASK)
+    end
+  end
+
+  context 'when switching a Massenversand notification channel to Esendex' do
+    let(:channel) do
+      create(:channel, area: 'Sms::Notification', options: { adapter: 'sms/massenversand', gateway: 'https://gate1.goyyamobile.com/sms/sendsms.asp', token: 'massenversand-token', sender: '+491110000000' })
+    end
+    let(:params) do
+      {
+        area:    'Sms::Notification',
+        options: { adapter: 'sms/esendex', api_key: 'esendex-key', account_reference: 'EXDE0000000', sender: '' },
+      }
+    end
+
+    it 'stores the Esendex credentials and drops the Massenversand ones' do
+      put "/api/v1/channels_sms/#{channel.id}", params: params, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(channel.reload.options).to include('adapter' => 'sms/esendex', 'api_key' => 'esendex-key', 'account_reference' => 'EXDE0000000')
+      expect(channel.options).not_to include('token', 'gateway')
+    end
+  end
+
   describe 'POST /api/v1/channels_sms_enable' do
     # inactive on purpose, otherwise the state expectation below could not fail
     let(:channel) { create(:sms_message_bird_channel, active: false) }

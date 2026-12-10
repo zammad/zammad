@@ -19,8 +19,8 @@ class Channel < ApplicationModel
     # Facebook page tokens, stored as an array of hashes
     'options.pages[].access_token',
 
-    # SMS (MessageBird, Masenversand, Twilio)
-    'options.token',
+    # SMS (MessageBird, Massenversand, Twilio, and Esendex)
+    'options.token', 'options.api_key',
 
     # Telegram
     'options.api_token',

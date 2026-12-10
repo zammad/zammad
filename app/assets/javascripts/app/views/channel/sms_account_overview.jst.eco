@@ -104,9 +104,18 @@
             <tr>
               <td><%- @T('Adapter') %>
               <td><%= channel.options.adapter %>
+          <% if channel.options.adapter is 'sms/esendex': %>
+            <tr>
+              <td><%- @T('API key') %>
+              <td><%= @M(channel.options.api_key, 1, 2) %>
+            <tr>
+              <td><%- @T('Account reference') %>
+              <td><%= channel.options.account_reference %>
+          <% else: %>
             <tr>
               <td><%- @T('Token') %>
               <td><%= @M(channel.options.token, 1, 2) %>
+          <% end %>
           <% end %>
             <tr>
               <td><%- @T('Sender') %>

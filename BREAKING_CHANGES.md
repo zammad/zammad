@@ -2,6 +2,22 @@
 
 ## Upcoming releases
 
+### The Massenversand SMS provider will be removed
+
+**Who is affected?** Admins who send SMS notifications through the Massenversand provider.
+
+Commify is moving all Massenversand customers to its Esendex platform and plans to shut down the
+Massenversand platform by the end of 2027. New sign-ups on massenversand.de already receive Esendex
+accounts, which the Massenversand provider cannot use. The Massenversand provider, deprecated since
+Zammad 7.4, will be removed in Zammad 7.5 and keeps working unchanged until then. Zammad 7.4 adds
+Esendex as a separate SMS notification provider.
+
+⚠️ Before updating to Zammad 7.5, edit the SMS notification in the admin interface, switch its provider
+to Esendex and enter the API key and account reference of the Esendex account. Triggers and schedulers
+that send SMS notifications keep working without changes.
+
+**Related issue:** [#6521](https://github.com/zammad/zammad/issues/6521)
+
 ### The organization `shared` attribute will be replaced by a sharing mode
 
 **Who is affected?** API clients, imports, integrations and third-party packages that read or write the
