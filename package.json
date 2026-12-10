@@ -108,7 +108,7 @@
     "svgo": "^4.1.0",
     "tailwindcss": "^4.3.5",
     "timezone-mock": "^1.4.3",
-    "type-fest": "^5.10.0",
+    "type-fest": "^6.0.3",
     "typescript": "^6.0.3",
     "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0",
