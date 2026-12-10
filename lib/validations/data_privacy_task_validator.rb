@@ -17,7 +17,7 @@ class Validations::DataPrivacyTaskValidator < ActiveModel::Validator
   private
 
   def check_for_deletable_type
-    return if !record.deletable_type_changed?
+    return if !record.new_record? && !record.deletable_type_changed?
     return if [User, Ticket].any? { deletable.is_a?(it) }
 
     record.errors.add(:base, __('Data privacy task allows to delete a user or a ticket only.'))
