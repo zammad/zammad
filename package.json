@@ -115,7 +115,7 @@
     "vite-plugin-ruby": "^5.2.6",
     "vitest": "^5.1.2",
     "vitest-browser-vue": "^3.1.0",
-    "vue-tsc": "^3.4.0"
+    "vue-tsc": "^3.4.1"
   },
   "dependencies": {
     "@apollo/client": "^4.3.9",
