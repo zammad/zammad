@@ -257,6 +257,14 @@ RSpec.describe 'Manage > Channels > Microsoft 365 IMAP Email', time_zone: 'Europ
         expect(EmailHelper::Probe).to have_received(:outbound).with(anything, Setting.get('notification_sender'), system_bcc: false, recipient: admin_email)
       end
 
+      # A dropped connection answers with status 0 and an empty body.
+      def drop_hve_request
+        page.execute_script(<<~JS)
+          const request = App.Ajax.request
+          App.Ajax.request = (args) => args.url.endsWith('/channels_microsoft365_notification_hve') ? args.error({ status: 0, responseText: '' }) : request(args)
+        JS
+      end
+
       it 'stays usable after a reply without a JSON body' do
         within :active_content do
           click '.js-notificationConnectHve'
@@ -265,16 +273,31 @@ RSpec.describe 'Manage > Channels > Microsoft 365 IMAP Email', time_zone: 'Europ
         in_modal do
           fill_in 'address', with: 'hve@example.com'
 
-          # A dropped connection answers with status 0 and an empty body.
-          page.execute_script(<<~JS)
-            const request = App.Ajax.request
-            App.Ajax.request = (args) => args.url.endsWith('/channels_microsoft365_notification_hve') ? args.error({ status: 0, responseText: '' }) : request(args)
-          JS
+          drop_hve_request
+          click_on 'Connect'
 
+          expect(page).to have_css('.alert--danger', text: 'The changes could not be saved.', count: 1)
+            .and have_button('Connect')
+        end
+      end
+
+      it 'takes the mark of a missing field away once it is filled' do
+        within :active_content do
+          click '.js-notificationConnectHve'
+        end
+
+        in_modal do
+          click_on 'Connect'
+
+          expect(page).to have_css('.form-group.has-error [name=address]')
+
+          fill_in 'address', with: 'hve@example.com'
+
+          drop_hve_request
           click_on 'Connect'
 
           expect(page).to have_css('.alert--danger', text: 'The changes could not be saved.')
-            .and have_button('Connect')
+            .and have_no_css('.has-error')
         end
       end
     end

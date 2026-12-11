@@ -252,10 +252,10 @@ class NotificationConnectHVE extends App.ControllerModal
   onSubmit: (e) =>
     params = @formParam(e.target)
 
+    # Also without errors, to take the marks of an earlier attempt away: a refused account keeps the dialog open.
     errors = @form.validate(params)
-    if errors
-      @formValidate(form: e.target, errors: errors)
-      return false
+    @formValidate(form: e.target, errors: errors)
+    return false if errors
 
     @formDisable(e)
     @el.find('.alert--danger').addClass('hide')

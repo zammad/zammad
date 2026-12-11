@@ -65,10 +65,13 @@ RSpec.describe 'Manage > Channels > Email > Notification sender settings', type:
 
       in_modal disappears: false do
         expect(page).to have_field('adapter', with: '')
+          .and have_css('[name=adapter] option:first-child', text: 'Select notification channel…')
 
         click_on 'Continue'
 
-        expect(page).to have_css('.form-group.has-error [name=adapter]')
+        # With the empty option first, the browser itself refuses to submit the required select.
+        expect(page).to have_css('[name=adapter]:required:invalid')
+          .and have_no_css('.js-test', visible: :visible)
       end
     end
 

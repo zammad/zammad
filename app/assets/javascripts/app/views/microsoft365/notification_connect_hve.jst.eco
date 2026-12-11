@@ -4,4 +4,3 @@
 </div>
 <p><%- @T('You can find a tutorial on how to manage a %s in our online documentation %l.', 'Microsoft 365 HVE account', 'https://admin-docs.zammad.org/en/latest/channels/microsoft365/hve.html') %></p>
 <div class="js-form"></div>
-<div class="alert alert--danger hide" role="alert"></div>

@@ -963,7 +963,12 @@ class ChannelEmailNotificationWizard extends App.ControllerWizardModal
 
     # outbound
     adapters = @channelDriver.email.outbound
-    adapters = _.extend({ '': __('Select notification channel…') }, adapters) if !@channel
+
+    # An array keeps its order, an object would be sorted by label and move the placeholder between the adapters.
+    if !@channel
+      adapters = [{ value: '', name: __('Select notification channel…') }].concat(
+        _.sortBy(({ value: value, name: name } for value, name of adapters), 'name')
+      )
 
     configureAttributesOutbound = [
       { name: 'adapter', display: __('Send Mails via'), tag: 'select', multiple: false, null: false, options: adapters, translate: true },

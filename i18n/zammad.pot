@@ -17038,7 +17038,7 @@ msgstr ""
 msgid "Select locale…"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:966
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 msgid "Select notification channel…"
 msgstr ""
 
