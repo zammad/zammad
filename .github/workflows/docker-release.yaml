@@ -10,12 +10,20 @@ on:
       - stable
       # Older release lines only, not other branches named stable-* on the mirror.
       - 'stable-[0-9]+.[0-9]+'
-    tags:
-      - '*'
+    # No tag trigger: the build of the branch publishes the release tags, and a separate tag build
+    #   would race with it for the X.Y.Z tag.
   schedule:
     # Build for develop only once per workday to avoid hitting rate limits on docker hub.
     - cron:  '10 6 * * 1-5'
   workflow_dispatch:
+
+# Queue all builds, so a slower build of an older commit does not overwrite a newer image, also across
+#   stable and an older release line during the switch to a new X.Y. Without `queue: max`, a third run
+#   cancels the pending one.
+concurrency:
+  group: docker-release
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   docker-build-image:
@@ -146,7 +154,10 @@ jobs:
         if: github.ref != 'refs/heads/develop'
         # Make sure the number is always present (via --long), and pad it to four digits
         #   for proper alphabetical sorting in tools like updatecli (e.g. 7.0.0-0000, 7.1.0-0215).
-        run: echo ZAMMAD_VERSION="$(git describe --tags --long | awk -F'-' '{printf "%s-%04d\n", $1, $(NF-1)}')" >> $GITHUB_ENV
+        run: |
+          zammad_version="$(git describe --tags --long | awk -F'-' '{printf "%s-%04d\n", $1, $(NF-1)}')"
+          echo ZAMMAD_VERSION="$zammad_version" >> "$GITHUB_ENV"
+          echo ZAMMAD_VERSION_PATCH="${zammad_version%-*}" >> "$GITHUB_ENV"
 
       - name: Get Zammad major.minor version from the most recent tag
         if: github.ref != 'refs/heads/develop'
@@ -169,6 +180,17 @@ jobs:
             echo ZAMMAD_RELEASE_LINE_TAGS=true >> "$GITHUB_ENV"
           fi
 
+      - name: Refuse to publish an outdated re-run
+        # Runs of a branch are queued in push order, but a re-run keeps its original commit and would move
+        #   the rolling tags back to an older image.
+        if: github.run_attempt != '1'
+        run: |
+          branch_head="$(git ls-remote --exit-code origin "refs/heads/$GITHUB_REF_NAME")"
+          if [[ "${branch_head%%[[:space:]]*}" != "$GITHUB_SHA" ]]; then
+            echo "::error::$GITHUB_REF_NAME has moved on, so this re-run would publish an outdated image."
+            exit 1
+          fi
+
       - name: Get tags for final multiarch reference
         id: meta
         uses: docker/metadata-action@v6
@@ -181,10 +203,10 @@ jobs:
           tags: |
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/stable' }}
             type=raw,value=${{ env.ZAMMAD_VERSION }},enable=${{ github.ref == 'refs/heads/stable' || env.ZAMMAD_RELEASE_LINE_TAGS == 'true' }}
+            type=raw,value=${{ env.ZAMMAD_VERSION_PATCH }},enable=${{ github.ref == 'refs/heads/stable' || env.ZAMMAD_RELEASE_LINE_TAGS == 'true' }}
             type=raw,value=${{ env.ZAMMAD_VERSION_MAJOR_MINOR }},enable=${{ github.ref == 'refs/heads/stable' || env.ZAMMAD_RELEASE_LINE_TAGS == 'true' }}
             type=raw,value=${{ env.ZAMMAD_VERSION_MAJOR }},enable=${{ github.ref == 'refs/heads/stable' }}
             type=ref,event=branch,enable=${{ !startsWith(github.ref, 'refs/heads/stable-') }}
-            type=ref,event=tag
             type=sha
         env:
           DOCKER_METADATA_ANNOTATIONS_LEVELS: index
