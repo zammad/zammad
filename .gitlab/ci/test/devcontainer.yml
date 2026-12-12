@@ -1,6 +1,6 @@
 'build: devcontainer':
   stage: test
-  image: node:24-alpine
+  image: node:26-alpine
   tags:
     - docker
   # The job only needs the repository checkout. Without this, it implicitly
