@@ -93,6 +93,17 @@ RSpec.describe Gql::Queries::KnowledgeBase::Answers, type: :graphql do
     end
   end
 
+  # The category opens in any locale for whoever may read it; what it lists is still the answers of
+  #   the browsed one.
+  context 'with an agent (reader) browsing a locale the answers are not translated to', authenticated_as: :agent do
+    let(:agent)  { create(:agent) }
+    let(:locale) { alternative_locale.system_locale.locale }
+
+    it 'lists nothing' do
+      expect(gql.result.data['edges']).to eq([])
+    end
+  end
+
   # The browsed locale reaches the answer type through the query context, which is what lets it
   #   flag a title that falls back from a missing translation.
   context 'with an admin (editor) browsing the alternative locale', authenticated_as: :admin do

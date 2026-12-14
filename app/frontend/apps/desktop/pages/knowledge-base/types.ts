@@ -91,6 +91,9 @@ export type KnowledgeBaseAnswerCachedHeader = {
   translation: KnowledgeBaseAnswerPreInfoFragment['translation']
   visibility: KnowledgeBaseAnswerPreInfoFragment['visibility']
   breadcrumb: KnowledgeBaseCategoryBreadcrumbFragment['breadcrumb']
+  // Whether the user may edit the answer, from its category's cached `policy.updateAnswer`.
+  //   Undefined when nothing has cached that policy.
+  canEdit?: boolean
 }
 
 // One search hit as the result list receives it — likewise derived from the query document.

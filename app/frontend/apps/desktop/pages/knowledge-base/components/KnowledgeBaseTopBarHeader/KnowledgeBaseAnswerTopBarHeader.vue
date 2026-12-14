@@ -54,7 +54,7 @@ const loading = computed(() => baseLoading.value || Boolean(props.loading))
 const { canEdit, canRead } = useKnowledgeBaseAccess()
 
 // The answer as the header renders it: the loaded record once it is there, the cached pre-info
-//   until then. The two carry the same three things this header shows, so everything below reads
+//   until then. The two carry the same things this header shows, so everything below reads
 //   one of them without caring which - and none of it changes when the answer lands, which is the
 //   whole point (the details row is the exception, see `#details` in the template).
 const headerContent = computed(() => {
@@ -67,6 +67,7 @@ const headerContent = computed(() => {
     translation: answer.translation,
     visibility: answer.visibility,
     breadcrumb: answer.category?.breadcrumb,
+    canEdit: answer.policy.update,
   }
 })
 
@@ -93,9 +94,19 @@ const previewUrl = computed(() => {
 //   fallback served for one that has none.
 const translation = computed(() => headerContent.value?.translation)
 
-const translationMissing = computed(
-  () => Boolean(headerContent.value) && isTranslationMissing(translation.value, activeLocale.value),
-)
+// Only an editor can do something about a missing translation, so only they are warned. Everybody
+//   else is told why the answer reads in another language. Nothing while the edit right is unknown:
+//   the cached one docks the alert with the cached header, so the answer landing does not grow it.
+const translationAlert = computed(() => {
+  const canEditAnswer = headerContent.value?.canEdit
+
+  if (canEditAnswer === undefined || !isTranslationMissing(translation.value, activeLocale.value))
+    return undefined
+
+  return canEditAnswer
+    ? ({ message: __('No translation available for this locale'), variant: 'warning' } as const)
+    : ({ message: __('Not available in selected language'), variant: 'info' } as const)
+})
 
 // From the loaded answer only: the stepper describes the answer's place in its category's listing,
 //   which is not something a cached entry written by that listing can say - and it sits in the
@@ -158,7 +169,8 @@ const headerProps = computed<TopBarHeaderProps>((currentProps) => {
   <TopBarHeaderShell
     :content-container-element="contentContainerElement"
     :loading="loading"
-    :alert-message="translationMissing ? $t('No translation available for this locale') : undefined"
+    :alert-message="translationAlert && $t(translationAlert.message)"
+    :alert-variant="translationAlert?.variant"
     content-width="reading"
   >
     <template #compact="{ inert }">

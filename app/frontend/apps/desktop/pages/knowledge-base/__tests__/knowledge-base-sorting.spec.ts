@@ -78,6 +78,8 @@ const mockCategoryContent = ({
           destroy: editor,
           createSubcategory: editor,
           createAnswer: editor,
+          updateAnswer: editor,
+          destroyAnswer: editor,
         },
         directSubcategoryCount: subcategories.length,
         directAnswerCount: answers.length,
@@ -753,6 +755,47 @@ describe('knowledge base sorting', () => {
           categoryId: CATEGORY_ID,
           sortingMode: LastUpdate,
         })
+      })
+    })
+
+    // The preview refetches the category, and with it the policy the answer cards read their
+    //   translate badge from - which is no new listing for the answer list to reset to.
+    it('keeps an answer order staged while a category mode is previewed', async () => {
+      const view = await visitCategory()
+      const sorting = useKnowledgeBaseSorting()
+
+      armKnowledgeBaseSorting()
+      await switchScope(view, 'Answers')
+
+      const answerList = await view.findByRole('list', { name: 'Answer order list' })
+      answerList.focus()
+
+      await view.events.keyboard('{Space}{ArrowDown}{Space}')
+
+      await switchScope(view, 'Categories')
+      await pickMode(view, 'Sort alphabetically')
+
+      await waitFor(() => {
+        expect(lastCallVariables(subcategoriesCalls)).toMatchObject({ sortingMode: Alphabetical })
+      })
+
+      // The previewed listing has landed, and the policy with it.
+      await view.findByText('Hardware')
+
+      await waitFor(() => {
+        expect(sorting.pendingChanges.value).toContainEqual({
+          scope: 'categories',
+          sortingMode: Alphabetical,
+        })
+      })
+
+      expect(sorting.pendingChanges.value).toContainEqual({
+        scope: 'answers',
+        sortingMode: Manual,
+        orderedIds: [
+          convertToGraphQLId('KnowledgeBase::Answer', 2),
+          convertToGraphQLId('KnowledgeBase::Answer', 1),
+        ],
       })
     })
 

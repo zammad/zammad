@@ -77,15 +77,21 @@ describe('KnowledgeBaseAnswerCard', () => {
     expect(wrapper.getByIconName('kb-internal')).toBeInTheDocument()
   })
 
-  it('warns when the answer has no translation in the browsed locale', async () => {
-    const wrapper = await renderCard({ translationMissing: true })
+  it('warns an editor when the answer has no translation in the browsed locale', async () => {
+    const wrapper = await renderCard({ translationMissing: true, canEdit: true })
 
     expect(wrapper.getByIconName('translate')).toBeInTheDocument()
     expect(wrapper.getByLabelText('No translation available for this locale')).toBeInTheDocument()
   })
 
+  it('does not warn a user who may not edit the answer', async () => {
+    const wrapper = await renderCard({ translationMissing: true, canEdit: false })
+
+    expect(wrapper.queryByIconName('translate')).not.toBeInTheDocument()
+  })
+
   it('shows no translation warning when a translation exists', async () => {
-    const wrapper = await renderCard({ translationMissing: false })
+    const wrapper = await renderCard({ translationMissing: false, canEdit: true })
 
     expect(wrapper.queryByIconName('translate')).not.toBeInTheDocument()
   })

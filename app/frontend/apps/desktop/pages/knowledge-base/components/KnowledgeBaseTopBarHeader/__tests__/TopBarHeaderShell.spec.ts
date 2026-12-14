@@ -121,6 +121,33 @@ describe('TopBarHeaderShell', () => {
     })
   })
 
+  it('docks the alert as a warning by default', () => {
+    const view = renderShell({ alertMessage: 'No translation available for this locale' })
+
+    expect(view.getAllByIconName('exclamation-triangle')).toHaveLength(2)
+    expect(view.queryAllByIconName('info-circle')).toHaveLength(0)
+  })
+
+  it('docks an info alert below the full and the compact header alike', () => {
+    const view = renderShell({
+      alertMessage: 'Not available in selected language',
+      alertVariant: 'info',
+    })
+
+    // The alert of the block that is out of view is aria-hidden along with it.
+    const alerts = view.getAllByRole('alert', { hidden: true })
+
+    expect(alerts).toHaveLength(2)
+    expect(view.getAllByRole('alert')).toHaveLength(1)
+
+    alerts.forEach((alert) => {
+      expect(alert).toHaveTextContent('Not available in selected language')
+    })
+
+    expect(view.getAllByIconName('info-circle')).toHaveLength(2)
+    expect(view.queryAllByIconName('exclamation-triangle')).toHaveLength(0)
+  })
+
   it('withholds the alert while loading, when there is nothing settled to warn about', () => {
     const view = renderShell({
       loading: true,
@@ -227,6 +254,8 @@ describe('TopBarHeaderShell', () => {
 
       expect(view.getByTestId('compact-slot')).toHaveAttribute('data-inert', 'false')
       expect(view.getByTestId('full-slot')).toHaveAttribute('data-inert', 'true')
+      expect(view.getByTestId('knowledge-base-header-compact')).not.toHaveAttribute('aria-hidden')
+      expect(view.getByTestId('knowledge-base-header-full')).toHaveAttribute('aria-hidden', 'true')
       expect(view.getByTestId('knowledge-base-header-compact')).toHaveStyle({
         transform: 'translateY(-20px)',
       })
@@ -240,6 +269,11 @@ describe('TopBarHeaderShell', () => {
 
       expect(view.getByTestId('compact-slot')).toHaveAttribute('data-inert', 'true')
       expect(view.getByTestId('full-slot')).toHaveAttribute('data-inert', 'false')
+      expect(view.getByTestId('knowledge-base-header-compact')).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      )
+      expect(view.getByTestId('knowledge-base-header-full')).not.toHaveAttribute('aria-hidden')
       expect(view.getByTestId('knowledge-base-header-compact')).toHaveStyle({
         transform: 'translateY(-40px)',
       })

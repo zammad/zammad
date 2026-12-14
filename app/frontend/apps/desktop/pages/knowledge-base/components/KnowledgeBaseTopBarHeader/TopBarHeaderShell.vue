@@ -5,6 +5,7 @@ import { useElementSize } from '@vueuse/core'
 import { computed, toRef, useTemplateRef, type Ref } from 'vue'
 
 import CommonAlert from '#shared/components/CommonAlert/CommonAlert.vue'
+import type { AlertVariant } from '#shared/components/CommonAlert/types.ts'
 import { getAlertClasses } from '#shared/initializer/initializeAlertClasses.ts'
 
 import CommonLoader from '#desktop/components/CommonLoader/CommonLoader.vue'
@@ -20,16 +21,18 @@ interface Props {
   // The page's content-loading state, so the header can skeleton in lockstep
   //   instead of flashing stale data.
   loading?: boolean
-  // Docks a warning alert below the header. Header and alert form one block that
+  // Docks an alert below the header. Header and alert form one block that
   //   slides and sticks together for the full and the compact header alike, like
   //   the ticket detail top bar's channel alert.
   alertMessage?: string
+  alertVariant?: Extract<AlertVariant, 'warning' | 'info'>
   contentWidth?: HeaderContentWidth
   noTitle?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   contentWidth: 'wide',
+  alertVariant: 'warning',
 })
 
 const contentWidthClass = computed(() => HEADER_CONTENT_WIDTH_CLASSES[props.contentWidth])
@@ -84,7 +87,8 @@ const titleLineBottom = useOffsetBottomWithin(
 // The compact header is stacked above the full header (higher z-index), so it takes over as soon
 // as any of its title line is in view, before it has fully slid into place - content may be too
 // short to scroll that far. Interactivity/a11y exposure switches at the same point, so exactly
-// one header is ever focusable/clickable/announced.
+// one header is ever focusable/clickable/announced. Each block is aria-hidden next to the inert
+// header it holds, as some accessibility tree readers (Playwright's role engine) ignore `inert`.
 const isCompactHeaderVisible = computed(
   () => hasMeasuredHeaderHeights.value && compactHeaderOffset.value + titleLineBottom.value > 0,
 )
@@ -107,7 +111,7 @@ const isFullBlockCovered = computed(
 )
 
 const alertBaseClasses = 'rounded-none bg-transparent! md:grid-cols-none md:justify-center'
-const alertTranslucentClasses = getAlertClasses().translucent?.warning
+const alertTranslucentClasses = computed(() => getAlertClasses().translucent?.[props.alertVariant])
 
 useStickyTopCalculator(compactBlockHeight, { offset: -1 }) // avoid joining with the top bar bottom border
 </script>
@@ -117,6 +121,7 @@ useStickyTopCalculator(compactBlockHeight, { offset: -1 }) // avoid joining with
     ref="compact-wrapper"
     class="absolute inset-x-0 top-0 z-30 print:hidden"
     data-test-id="knowledge-base-header-compact"
+    :aria-hidden="!isCompactHeaderVisible || undefined"
     :style="{
       transform: `translateY(${absoluteContainerOffset})`,
       width: compactHeaderWidth,
@@ -130,7 +135,7 @@ useStickyTopCalculator(compactBlockHeight, { offset: -1 }) // avoid joining with
       class="backdrop-blur-2xs"
       data-test-id="knowledge-base-header-alert-background"
     >
-      <CommonAlert class="px-5.5!" :class="alertBaseClasses" variant="warning">
+      <CommonAlert class="px-5.5!" :class="alertBaseClasses" :variant="alertVariant">
         {{ alertMessage }}
       </CommonAlert>
     </div>
@@ -148,6 +153,7 @@ useStickyTopCalculator(compactBlockHeight, { offset: -1 }) // avoid joining with
       class="sticky inset-x-0 top-0 z-10 w-full print:visible! print:static"
       :class="{ invisible: isFullBlockCovered }"
       data-test-id="knowledge-base-header-full"
+      :aria-hidden="isCompactHeaderVisible || undefined"
       :style="{
         top: stickyContainerTop,
       }"
@@ -163,7 +169,7 @@ useStickyTopCalculator(compactBlockHeight, { offset: -1 }) // avoid joining with
         <CommonAlert
           class="basis-full px-0! print:hidden"
           :class="[alertBaseClasses, contentOuterClass, contentWidthClass]"
-          variant="warning"
+          :variant="alertVariant"
         >
           {{ alertMessage }}
         </CommonAlert>

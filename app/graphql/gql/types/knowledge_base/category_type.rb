@@ -199,10 +199,9 @@ module Gql::Types::KnowledgeBase
       :show_any?
     end
 
-    # The type-level gate is the generic "may this category be exposed at all"
-    #   check. Whether a category may actually be *browsed* in the requested
-    #   locale is enforced per query in `resolve` (it needs the resolved locale,
-    #   which Pundit cannot see at argument-load time).
+    # The type-level gate is the generic "may this category be exposed at all" check. Whether it
+    #   holds anything the user may read, which is what a listing shows it for, is enforced per
+    #   query in `resolve`.
     def self.direct_access_pundit_method
       :show_any?
     end

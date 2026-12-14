@@ -155,9 +155,10 @@ const actions = computed<MenuItem[]>(() => {
         decorative
         class="absolute inset-s-3 top-3 fill-muted"
       />
-      <!-- Steps aside for the drag handle, which takes the corner it normally sits in. -->
+      <!-- Work to do, so only for whoever can do it. Steps aside for the drag handle, which
+           takes the corner it normally sits in. -->
       <CommonBadge
-        v-if="translationMissing"
+        v-if="policy.update && translationMissing"
         v-tooltip="$t('No translation available for this locale')"
         variant="warning"
         size="xs"

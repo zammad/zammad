@@ -21,11 +21,10 @@ module Gql::Types::KnowledgeBase::Answer
     # The listing is the answers visible in this locale, so the position and the neighbours are of
     #   this translation rather than of the answer.
     #
-    # A translation handed out as a fallback therefore reports its own locale's listing, not the
-    #   browsed one - which is the same listing in every case that can happen: only editor access
-    #   to the category hands out a fallback at all (a reader is refused the answer), and an
-    #   editor's listing is not gated by locale (CanBePublished#visible_to_user). Pinned by
-    #   'steps through the listing of the locale being browsed'.
+    # A translation handed out as a fallback reports its own locale's listing, not the browsed one.
+    #   For an editor of the category that is the same listing, since theirs is not gated by locale
+    #   (CanBePublished#visible_to_user). Pinned by 'steps through the listing of the locale being
+    #   browsed'. Anybody else finds the answer in no listing of the browsed locale and gets none.
     field :navigation, Gql::Types::KnowledgeBase::Answer::NavigationType, null: true, description: 'Position and neighbours of this answer within its category listing in this locale'
 
     # Contains all categories of the answer (already translated).
@@ -62,6 +61,8 @@ module Gql::Types::KnowledgeBase::Answer
     end
 
     def navigation
+      return if outside_browsed_listing?
+
       navigation = navigation_result
       return if navigation.nil?
 
@@ -86,6 +87,10 @@ module Gql::Types::KnowledgeBase::Answer
     end
 
     private
+
+    def outside_browsed_listing?
+      context[:knowledge_base_answer_translation_fallback] && !Pundit.policy(context.current_user, object.answer).update?
+    end
 
     def navigation_result
       @navigation_result ||= Service::KnowledgeBase::AnswerNavigation

@@ -79,11 +79,20 @@ describe('KnowledgeBaseCategoryCard', () => {
     expect(wrapper.queryAllByLabelText('Published').length).toBeGreaterThan(0)
   })
 
-  it('warns when the category has no translation in the browsed locale', () => {
+  it('warns an editor when the category has no translation in the browsed locale', () => {
     const wrapper = renderCard({ translationMissing: true })
 
     expect(wrapper.getByIconName('translate')).toBeInTheDocument()
     expect(wrapper.getByLabelText('No translation available for this locale')).toBeInTheDocument()
+  })
+
+  it('does not warn a user who may not edit the category', () => {
+    const wrapper = renderCard({
+      translationMissing: true,
+      policy: { update: false, destroy: false, createSubcategory: false, createAnswer: false },
+    })
+
+    expect(wrapper.queryByIconName('translate')).not.toBeInTheDocument()
   })
 
   it('shows no translation warning when a translation exists', () => {

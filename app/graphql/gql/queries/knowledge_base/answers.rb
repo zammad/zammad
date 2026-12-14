@@ -16,19 +16,8 @@ module Gql::Queries
     type Gql::Types::KnowledgeBase::AnswerType.connection_type, null: false
 
     def resolve(category:, locale: nil, sorting_mode: nil)
-      # Only the active knowledge base is browsable — a category loaded by GID
-      #   must not expose answers from an inactive knowledge base, like it must
-      #   not expose the answer itself or its feeds.
-      knowledge_base = ::KnowledgeBase.active.first!
-
-      store_knowledge_base_locale(knowledge_base, locale)
-
-      # The type-level authorization is locale-agnostic; enforce the browsed
-      #   locale here too, so a category hidden from this locale's listing cannot
-      #   expose its answers directly (non-editors only).
-      if !category.visible_to_user?(context.current_user, context[:knowledge_base_locale])
-        raise Exceptions::Forbidden, "Category #{category.id} is not visible in the requested locale"
-      end
+      store_active_knowledge_base_locale(locale)
+      authorize_browsable_knowledge_base_category!(category)
 
       ::Service::KnowledgeBase::Answers
         .with_current_user(context.current_user)

@@ -368,31 +368,61 @@ describe('knowledge base answer header', () => {
     })
   })
 
-  it('warns when the answer has no translation in the browsed locale', async () => {
-    mockAnswer({
-      translation: {
-        id: convertToGraphQLId('KnowledgeBase::Answer::Translation', 2),
-        kbLocale: {
-          __typename: 'KnowledgeBaseLocale' as const,
-          id: convertToGraphQLId('KnowledgeBase::Locale', 2),
-          systemLocale: { __typename: 'Locale', locale: 'de-de' },
+  describe('an answer without a translation in the browsed locale', () => {
+    // Per record, like the edit action: a missing translation is only a warning to somebody who
+    //   can add it, which is editor access to the answer's category - not the global permission.
+    const mockUntranslatedAnswer = (update: boolean) =>
+      mockAnswer({
+        translation: {
+          id: convertToGraphQLId('KnowledgeBase::Answer::Translation', 2),
+          kbLocale: {
+            __typename: 'KnowledgeBaseLocale' as const,
+            id: convertToGraphQLId('KnowledgeBase::Locale', 2),
+            systemLocale: { __typename: 'Locale', locale: 'de-de' },
+          },
         },
-      },
+        policy: { __typename: 'PolicyDefault', update, destroy: update },
+      })
+
+    it('warns a user who may edit the answer', async () => {
+      mockPermissions(['knowledge_base.editor'])
+      mockUntranslatedAnswer(true)
+
+      const view = await visitView(ANSWER_PATH)
+
+      // One alert per header, so the warning survives the scroll swap.
+      await waitFor(() => {
+        expect(view.getAllByText('No translation available for this locale')).toHaveLength(2)
+      })
+      expect(view.queryAllByText('Not available in selected language')).toHaveLength(0)
     })
 
-    const view = await visitView(ANSWER_PATH)
+    it.each([
+      { user: 'a reader', permissions: ['knowledge_base.reader'] },
+      { user: 'a user without knowledge base permissions', permissions: ['ticket.agent'] },
+      // Granular permissions: editor by permission, reader of this answer's category.
+      { user: 'an editor of another category', permissions: ['knowledge_base.editor'] },
+    ])('shows $user a note instead of the warning', async ({ permissions }) => {
+      mockPermissions(permissions)
+      mockUntranslatedAnswer(false)
 
-    // One alert per header, so the warning survives the scroll swap.
-    await waitFor(() => {
-      expect(view.getAllByText('No translation available for this locale')).toHaveLength(2)
+      const view = await visitView(ANSWER_PATH)
+
+      await waitFor(() => {
+        expect(view.getAllByText('Not available in selected language')).toHaveLength(2)
+      })
+      expect(view.queryAllByText('No translation available for this locale')).toHaveLength(0)
     })
   })
 
-  it('does not warn about a missing translation for a translated answer', async () => {
+  it('docks no translation alert for a translated answer', async () => {
+    mockAnswer({ policy: { __typename: 'PolicyDefault', update: true, destroy: true } })
+
     const view = await visitView(ANSWER_PATH)
 
     // Both headers are mounted, so the answer title appears more than once.
     expect(await view.findAllByText('Some Knowledge Base Answer')).not.toHaveLength(0)
     expect(view.queryAllByText('No translation available for this locale')).toHaveLength(0)
+    expect(view.queryAllByText('Not available in selected language')).toHaveLength(0)
   })
 })

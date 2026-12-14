@@ -17,15 +17,15 @@ module Gql::Subscriptions
     def subscribe(answer:, initial:, locale: nil)
       return {} if !initial
 
-      answer = resolve_browsable_knowledge_base_answer(answer, locale)
+      store_active_knowledge_base_locale(locale)
 
       { answer: }
     end
 
     def update(answer:, initial:, locale: nil)
-      resolved_answer = resolve_browsable_knowledge_base_answer(object, locale)
+      store_active_knowledge_base_locale(locale)
 
-      { answer: resolved_answer }
+      { answer: object }
     end
   end
 end

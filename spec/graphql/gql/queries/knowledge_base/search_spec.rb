@@ -236,6 +236,18 @@ RSpec.describe Gql::Queries::KnowledgeBase::Search, :searchindex, type: :graphql
     end
   end
 
+  # The category opens in any locale for whoever may read it, so it can be a scope there as well.
+  #   What the search finds is still the content of the browsed locale.
+  context 'when the scope category holds nothing in the browsed locale', authenticated_as: :agent do
+    let(:agent)       { create(:agent) }
+    let(:category_id) { gql.id(other_category) }
+    let(:locale)      { alternative_locale.system_locale.locale }
+
+    it 'finds nothing' do
+      expect(item_ids).to eq([])
+    end
+  end
+
   context 'when the knowledge base is inactive', authenticated_as: :admin do
     let(:admin) { create(:admin) }
 

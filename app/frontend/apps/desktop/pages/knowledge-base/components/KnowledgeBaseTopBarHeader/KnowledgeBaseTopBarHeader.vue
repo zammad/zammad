@@ -39,7 +39,8 @@ type Props = {
   //   the header can offer its public-site link while browsing that category.
   categoryVisiblePublicly?: boolean
   // Whether the opened category has no own translation in the browsed locale, so
-  //   the header can dock a warning alert below itself (full and compact alike).
+  //   the header can dock a warning alert below itself (full and compact alike) -
+  //   for those who may edit the category only, see `categoryPolicy`.
   categoryTranslationMissing?: boolean
   // Whether the opened category may be deleted at all — undefined until its query
   //   resolves, which the header outlives: opening from a card renders it straight from
@@ -231,7 +232,9 @@ const headerProps = computed<TopBarHeaderProps>((currentProps) => {
     :content-container-element="contentContainerElement"
     :loading="loading"
     :alert-message="
-      categoryTranslationMissing ? $t('No translation available for this locale') : undefined
+      categoryTranslationMissing && categoryPolicy?.update
+        ? $t('No translation available for this locale')
+        : undefined
     "
   >
     <template #compact="{ inert }">

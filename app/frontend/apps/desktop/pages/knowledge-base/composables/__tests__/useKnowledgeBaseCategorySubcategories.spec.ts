@@ -194,7 +194,7 @@ describe('useKnowledgeBaseCategorySubcategories', () => {
     await view.rerender({ categoryId: undefined })
 
     expect(api.directSubcategoryCount.value).toBeUndefined()
-    expect(api.cachedPolicy.value).toBeNull()
+    expect(api.cachedPolicy.value).toBeUndefined()
   })
 
   it('picks up a cache write for the opened category after it was opened', async () => {

@@ -121,8 +121,8 @@ RSpec.describe Gql::Subscriptions::KnowledgeBase::AnswerUpdates, type: :graphql 
     context 'with an agent (reader)', authenticated_as: :agent do
       let(:agent) { create(:agent) }
 
-      it 'is forbidden' do
-        expect(gql.result.error_type).to eq(Exceptions::Forbidden)
+      it 'subscribes with the fallback translation' do
+        expect(gql.result.data.dig(:answer, :translation, :title)).to eq(answer.translation_primary.title)
       end
     end
   end

@@ -48,36 +48,51 @@ const answer = (id: number, title: string) => ({
   },
 })
 
+const mockEnglishKnowledgeBase = () =>
+  mockKnowledgeBaseQuery({
+    knowledgeBase: {
+      id: convertToGraphQLId('KnowledgeBase', 1),
+      translation: { title: 'My Knowledge Base' },
+      iconset: 'default',
+      isPubliclyAvailable: true,
+      isVisiblePublicly: true,
+      kbLocales: [
+        {
+          id: convertToGraphQLId('KnowledgeBase::Locale', 1),
+          primary: true,
+          systemLocale: { id: '1', locale: 'en-us', name: 'English (United States)' },
+        },
+      ],
+      // Pin the resolved locale to the same system locale as the primary
+      //   kbLocale. Both resolve to Locale id 1, so leaving currentLocale
+      //   unmocked lets the auto-mocker generate a random `locale` for that
+      //   shared id, which then fails the section's known-locale gate.
+      currentLocale: {
+        id: convertToGraphQLId('KnowledgeBase::Locale', 1),
+        systemLocale: { id: '1', locale: 'en-us' },
+      },
+    },
+  })
+
+const mockAnswers = (edges: ReturnType<typeof answer>[]) =>
+  mockKnowledgeBaseAnswersQuery({
+    knowledgeBaseAnswers: {
+      totalCount: edges.length,
+      edges,
+      pageInfo: { endCursor: null, hasNextPage: false },
+    },
+  })
+
+const visitCategory = () =>
+  visitView(`/knowledge-base/locale/en-us/category/${getIdFromGraphQLId(CATEGORY_ID)}`)
+
 describe('knowledge base answers infinite scroll', () => {
   beforeEach(() => {
     triggerLoadMore = undefined
 
     mockApplicationConfig({ kb_active_publicly: true })
 
-    mockKnowledgeBaseQuery({
-      knowledgeBase: {
-        id: convertToGraphQLId('KnowledgeBase', 1),
-        translation: { title: 'My Knowledge Base' },
-        iconset: 'default',
-        isPubliclyAvailable: true,
-        isVisiblePublicly: true,
-        kbLocales: [
-          {
-            id: convertToGraphQLId('KnowledgeBase::Locale', 1),
-            primary: true,
-            systemLocale: { id: '1', locale: 'en-us', name: 'English (United States)' },
-          },
-        ],
-        // Pin the resolved locale to the same system locale as the primary
-        //   kbLocale. Both resolve to Locale id 1, so leaving currentLocale
-        //   unmocked lets the auto-mocker generate a random `locale` for that
-        //   shared id, which then fails the section's known-locale gate.
-        currentLocale: {
-          id: convertToGraphQLId('KnowledgeBase::Locale', 1),
-          systemLocale: { id: '1', locale: 'en-us' },
-        },
-      },
-    })
+    mockEnglishKnowledgeBase()
 
     mockKnowledgeBaseCategorySubcategoriesQuery({
       knowledgeBaseCategorySubcategories: {
@@ -224,41 +239,10 @@ describe('knowledge base add and edit answer entry points', () => {
       },
     })
 
-  const mockAnswers = (edges: ReturnType<typeof answer>[]) =>
-    mockKnowledgeBaseAnswersQuery({
-      knowledgeBaseAnswers: {
-        totalCount: edges.length,
-        edges,
-        pageInfo: { endCursor: null, hasNextPage: false },
-      },
-    })
-
-  const visitCategory = () =>
-    visitView(`/knowledge-base/locale/en-us/category/${getIdFromGraphQLId(CATEGORY_ID)}`)
-
   beforeEach(() => {
     mockApplicationConfig({ kb_active_publicly: true })
 
-    mockKnowledgeBaseQuery({
-      knowledgeBase: {
-        id: convertToGraphQLId('KnowledgeBase', 1),
-        translation: { title: 'My Knowledge Base' },
-        iconset: 'default',
-        isPubliclyAvailable: true,
-        isVisiblePublicly: true,
-        kbLocales: [
-          {
-            id: convertToGraphQLId('KnowledgeBase::Locale', 1),
-            primary: true,
-            systemLocale: { id: '1', locale: 'en-us', name: 'English (United States)' },
-          },
-        ],
-        currentLocale: {
-          id: convertToGraphQLId('KnowledgeBase::Locale', 1),
-          systemLocale: { id: '1', locale: 'en-us' },
-        },
-      },
-    })
+    mockEnglishKnowledgeBase()
   })
 
   it('is offered to an editor of the category', async () => {
@@ -420,5 +404,128 @@ describe('knowledge base add and edit answer entry points', () => {
     await view.events.click(await view.findByRole('button', { name: 'Category actions' }))
 
     expect(await view.findByText('Add answer')).toBeInTheDocument()
+  })
+})
+
+// The translate badge marks work to do, so it is shown to whoever can do it: the editors of the
+//   category in question, never by the global permission.
+describe('knowledge base translate badges', () => {
+  const TRANSLATION_MISSING = 'No translation available for this locale'
+
+  const locale = (id: number, code: string) => ({
+    id: convertToGraphQLId('KnowledgeBase::Locale', id),
+    systemLocale: { id: String(id), locale: code },
+  })
+
+  // Stated in full, never left to the automocker: a generated flag differs from run to run.
+  const policy = (editor: boolean) => ({
+    update: editor,
+    destroy: editor,
+    createSubcategory: editor,
+    createAnswer: editor,
+    updateAnswer: editor,
+    destroyAnswer: editor,
+  })
+
+  const untranslatedSubcategory = (id: number, title: string, editor: boolean) => ({
+    id: convertToGraphQLId('KnowledgeBase::Category', id),
+    translation: {
+      id: convertToGraphQLId('KnowledgeBase::Category::Translation', id),
+      title,
+      kbLocale: locale(2, 'de-de'),
+    },
+    policy: policy(editor),
+  })
+
+  const untranslatedAnswer = (id: number, title: string) => {
+    const { node } = answer(id, title)
+
+    return { node: { ...node, translation: { ...node.translation, kbLocale: locale(2, 'de-de') } } }
+  }
+
+  const mockCategory = (
+    editor: boolean,
+    subcategories: ReturnType<typeof untranslatedSubcategory>[] = [],
+  ) =>
+    mockKnowledgeBaseCategorySubcategoriesQuery({
+      knowledgeBaseCategorySubcategories: {
+        category: {
+          id: CATEGORY_ID,
+          // In the browsed locale itself, so the header docks no alert of its own.
+          translation: {
+            id: convertToGraphQLId('KnowledgeBase::Category::Translation', 1),
+            title: 'Category',
+            kbLocale: locale(1, 'en-us'),
+          },
+          breadcrumb: [{ id: CATEGORY_ID, translation: { title: 'Category' } }],
+          policy: policy(editor),
+        },
+        subcategories,
+      },
+    })
+
+  beforeEach(() => {
+    mockApplicationConfig({ kb_active_publicly: true })
+
+    mockEnglishKnowledgeBase()
+  })
+
+  describe('on answer cards', () => {
+    it('marks an untranslated answer for a user who may edit the answers of the category', async () => {
+      mockCategory(true)
+      mockAnswers([untranslatedAnswer(1, 'Antwort Eins')])
+
+      const view = await visitCategory()
+
+      await view.findByText('Antwort Eins')
+
+      expect(await view.findByLabelText(TRANSLATION_MISSING)).toBeInTheDocument()
+    })
+
+    it('does not mark it for a user who may not', async () => {
+      mockCategory(false)
+      mockAnswers([untranslatedAnswer(1, 'Antwort Eins')])
+
+      const view = await visitCategory()
+
+      await view.findByText('Antwort Eins')
+
+      expect(view.queryByLabelText(TRANSLATION_MISSING)).not.toBeInTheDocument()
+    })
+  })
+
+  describe('on category cards', () => {
+    // Each card by the policy of its own category: granular permissions make the same user
+    //   editor of one subtree and reader of the next, within one grid.
+    it('marks an untranslated category only where the user may edit it', async () => {
+      mockCategory(false, [
+        untranslatedSubcategory(2, 'Bearbeitbar', true),
+        untranslatedSubcategory(3, 'Nur lesbar', false),
+      ])
+      mockAnswers([])
+
+      const view = await visitCategory()
+
+      await view.findByText('Nur lesbar')
+
+      const badges = view.getAllByLabelText(TRANSLATION_MISSING)
+
+      expect(badges).toHaveLength(1)
+      expect(
+        badges[0].closest('[id^="item-"]'),
+        'on the card of the category the user may edit',
+      ).toHaveTextContent('Bearbeitbar')
+    })
+
+    it('marks none for a user who may edit none of them', async () => {
+      mockCategory(true, [untranslatedSubcategory(2, 'Nur lesbar', false)])
+      mockAnswers([])
+
+      const view = await visitCategory()
+
+      await view.findByText('Nur lesbar')
+
+      expect(view.queryByLabelText(TRANSLATION_MISSING)).not.toBeInTheDocument()
+    })
   })
 })

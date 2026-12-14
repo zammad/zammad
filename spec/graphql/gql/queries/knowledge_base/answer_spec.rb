@@ -414,33 +414,45 @@ RSpec.describe Gql::Queries::KnowledgeBase::Answer, type: :graphql do
     # Opening an answer in a locale it is not translated to: the translation that answers is
     #   another locale's, and `navigation` resolves against the locale of the translation it sits
     #   on - so this is where the stepper could come to describe a listing the reader never saw.
-    #
-    # It cannot, and this pins why: a fallback translation is only ever handed out to somebody with
-    #   editor access to the category (a reader does not see untranslated content at all, and the
-    #   query refuses the answer before any field resolves), and an editor's listing is not gated
-    #   by locale - `all` for a full editor, `all.where(category: editor)` for a granular one
-    #   (CanBePublished). Both locales therefore hold the same siblings in the same order.
-    #
-    # Guard rather than description: should an editor's listing ever become locale-gated, the
-    #   stepper would start counting the fallback locale's listing and this fails.
-    context 'when the answer is not translated to the browsed locale', authenticated_as: :editor do
-      let(:editor) { create(:admin) }
+    context 'when the answer is not translated to the browsed locale' do
       let(:locale) { alternative_locale.system_locale.locale }
 
       before do
-        # A sibling that exists in the browsed locale only, so the two listings would differ for
-        #   anybody they are gated for.
+        # A sibling that exists in the browsed locale only, so the two listings differ for anybody
+        #   they are gated for.
         create(:knowledge_base_answer, :published, category:               category,
                                                    translation_attributes: { kb_locale: alternative_locale })
 
         gql.execute(query, variables: { answerId: answer_id, locale: })
       end
 
-      it 'steps through the listing of the locale being browsed', :aggregate_failures do
-        expect(gql.result.data.dig('translation', 'kbLocale', 'systemLocale', 'locale'))
-          .to eq(primary_locale.system_locale.locale)
+      # An editor's listing is not gated by locale - `all` for a full editor,
+      #   `all.where(category: editor)` for a granular one (CanBePublished). Both locales therefore
+      #   hold the same siblings in the same order.
+      #
+      # Guard rather than description: should an editor's listing ever become locale-gated, the
+      #   stepper would start counting the fallback locale's listing and this fails.
+      context 'with an admin (editor)', authenticated_as: :admin do
+        let(:admin) { create(:admin) }
 
-        expect(gql.result.data.dig('translation', 'navigation')).to include('totalCount' => 4)
+        it 'steps through the listing of the locale being browsed', :aggregate_failures do
+          expect(gql.result.data.dig('translation', 'kbLocale', 'systemLocale', 'locale'))
+            .to eq(primary_locale.system_locale.locale)
+
+          expect(gql.result.data.dig('translation', 'navigation')).to include('totalCount' => 4)
+        end
+      end
+
+      # Their listing of the browsed locale holds the sibling only, so the answer has no place in it.
+      context 'with an agent (reader)', authenticated_as: :agent do
+        let(:agent) { create(:agent) }
+
+        it 'has no navigation', :aggregate_failures do
+          expect(gql.result.data.dig('translation', 'kbLocale', 'systemLocale', 'locale'))
+            .to eq(primary_locale.system_locale.locale)
+
+          expect(gql.result.data['translation']).to include('navigation' => nil)
+        end
       end
     end
 
@@ -489,6 +501,38 @@ RSpec.describe Gql::Queries::KnowledgeBase::Answer, type: :graphql do
           .to include('index' => 1, 'totalCount' => 2, 'nextAnswer' => { 'id' => gql.id(next_answer) })
         expect(gql.result.data.dig('otherLocale', 'navigation'))
           .to include('index' => 1, 'totalCount' => 1, 'nextAnswer' => { 'id' => gql.id(answer) })
+      end
+    end
+
+    # One document, two locales, and only one of them answered with a fallback: what is known about
+    #   the one translation must not decide the navigation of the other.
+    context 'when only one of two requested locales is a fallback', authenticated_as: :agent do
+      let(:agent) { create(:agent) }
+      let(:query) do
+        <<~GQL
+          query knowledgeBaseAnswer($answerId: ID!, $locale: String, $fieldLocale: String) {
+            knowledgeBaseAnswer(answerId: $answerId, locale: $locale) {
+              id
+              otherLocale: translation(locale: $fieldLocale) {
+                id
+                navigation { index }
+              }
+              queryLocale: translation(locale: $locale) {
+                id
+                navigation { index }
+              }
+            }
+          }
+        GQL
+      end
+
+      before do
+        gql.execute(query, variables: { answerId: answer_id, locale: locale_name, fieldLocale: alternative_locale.system_locale.locale })
+      end
+
+      it 'has a navigation for the translated locale only', :aggregate_failures do
+        expect(gql.result.data['otherLocale']).to include('id' => gql.id(answer.translation_primary), 'navigation' => nil)
+        expect(gql.result.data.dig('queryLocale', 'navigation')).to include('index' => 1)
       end
     end
   end
@@ -660,8 +704,8 @@ RSpec.describe Gql::Queries::KnowledgeBase::Answer, type: :graphql do
     end
   end
 
-  # Mirrors the agent app: non-editors only reach answers translated to the
-  #   browsed locale, editors also reach untranslated ones (title falls back).
+  # Unlike the listings, which hide it from them: whoever may read the answer reaches it in a locale
+  #   it is not translated to as well, and reads the fallback there.
   context 'when the answer is not translated to the browsed locale' do
     let(:locale) { alternative_locale.system_locale.locale }
 
@@ -669,9 +713,7 @@ RSpec.describe Gql::Queries::KnowledgeBase::Answer, type: :graphql do
       alternative_locale
     end
 
-    context 'with an admin (editor)', authenticated_as: :admin do
-      let(:admin) { create(:admin) }
-
+    shared_examples 'returning the fallback translation' do
       it 'returns the answer with a fallback title and body', :aggregate_failures do
         expect(gql.result.data.dig('translation', 'kbLocale', 'systemLocale'))
           .to include('locale' => primary_locale.system_locale.locale)
@@ -679,6 +721,12 @@ RSpec.describe Gql::Queries::KnowledgeBase::Answer, type: :graphql do
         expect(gql.result.data.dig('translation', 'content', 'bodyWithUrls'))
           .to eq(KnowledgeBaseRichText.prepare(answer.translation_primary.content.body_with_urls, &:desktop_url))
       end
+    end
+
+    context 'with an admin (editor)', authenticated_as: :admin do
+      let(:admin) { create(:admin) }
+
+      it_behaves_like 'returning the fallback translation'
 
       it 'returns the ID of the fallback translation, the one it is showing' do
         expect(gql.result.data['translation']).to include('id' => gql.id(answer.translation_primary))
@@ -688,8 +736,28 @@ RSpec.describe Gql::Queries::KnowledgeBase::Answer, type: :graphql do
     context 'with an agent (reader)', authenticated_as: :agent do
       let(:agent) { create(:agent) }
 
-      it 'is forbidden' do
-        expect(gql.result.error_type).to eq(Exceptions::Forbidden)
+      it_behaves_like 'returning the fallback translation'
+
+      context 'with a draft answer' do
+        let(:answer) { draft_answer }
+
+        it 'is forbidden' do
+          expect(gql.result.error_type).to eq(Exceptions::Forbidden)
+        end
+      end
+    end
+
+    context 'with a customer (public)', authenticated_as: :customer do
+      let(:customer) { create(:customer) }
+
+      it_behaves_like 'returning the fallback translation'
+
+      context 'with an internal answer' do
+        let(:answer) { internal_answer }
+
+        it 'is forbidden' do
+          expect(gql.result.error_type).to eq(Exceptions::Forbidden)
+        end
       end
     end
   end

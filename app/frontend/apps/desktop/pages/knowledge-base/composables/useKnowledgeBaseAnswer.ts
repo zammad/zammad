@@ -15,6 +15,7 @@ import { redirectToError, ErrorRouteType } from '#shared/router/error.ts'
 import QueryHandler from '#shared/server/apollo/handler/QueryHandler.ts'
 import { ErrorStatusCodes, GraphQLErrorTypes } from '#shared/types/error.ts'
 
+import { useKnowledgeBaseCategoryCachedPolicy } from '#desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryCachedPolicy.ts'
 import { useKnowledgeBaseContentUpdates } from '#desktop/entities/knowledge-base/composables/useKnowledgeBaseContentUpdates.ts'
 import { KnowledgeBaseAnswerPreInfoFragmentDoc } from '#desktop/entities/knowledge-base/graphql/fragments/knowledgeBaseAnswerPreInfo.api.ts'
 import { KnowledgeBaseCategoryBreadcrumbFragmentDoc } from '#desktop/entities/knowledge-base/graphql/fragments/knowledgeBaseCategoryBreadcrumb.api.ts'
@@ -163,6 +164,12 @@ export const useKnowledgeBaseAnswer = (
     cachedAnswer.value && categoryState.value.complete ? categoryState.value.result : undefined,
   )
 
+  // Optional and read on its own: the pre-info must not carry a policy, it is spread into the
+  //   answer listing and would cost one policy check per listed answer.
+  const cachedCategoryPolicy = useKnowledgeBaseCategoryCachedPolicy(
+    () => cachedAnswer.value?.category.id,
+  )
+
   const cachedHeader = computed(() => {
     if (!answerId?.value || !cachedAnswer.value || !cachedCategory.value) return undefined
 
@@ -173,6 +180,7 @@ export const useKnowledgeBaseAnswer = (
       translation: cachedAnswer.value.translation,
       visibility: cachedAnswer.value.visibility,
       breadcrumb: cachedCategory.value.breadcrumb,
+      canEdit: cachedCategoryPolicy.value?.updateAnswer,
     }
   })
 

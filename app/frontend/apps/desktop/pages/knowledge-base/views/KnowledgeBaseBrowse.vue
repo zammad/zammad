@@ -401,6 +401,24 @@ const showsEmptyState = computed(
   () => !tileCount.value && !categoryId.value && !isSortingArmed.value,
 )
 
+// A category opens in every locale for whoever may read it, and holds nothing in one its content
+//   is not translated to. Not for somebody who may add to it: the add cards stand there instead.
+//   Asked of the policy, which only the loaded category brings: a cached count alone says nothing
+//   after a load that failed.
+const showsCategoryEmptyState = computed(
+  () =>
+    Boolean(categoryId.value) &&
+    !loading.value &&
+    !tileCount.value &&
+    directAnswerCount.value === 0 &&
+    categoryPolicy.value?.createAnswer === false &&
+    !isSortingArmed.value,
+)
+
+const showsPageFillingEmptyState = computed(
+  () => showsEmptyState.value || showsCategoryEmptyState.value,
+)
+
 // While sorting, the add card that otherwise stands in for an empty grid is gone, so the grid has
 //   to say for itself that there is nothing to arrange yet - the mode picked in the bar still
 //   applies to the categories that arrive later.
@@ -478,7 +496,9 @@ watch(browsedPage, () => {
            bottom padding above the overflowing answers. -->
       <section
         class="w-full max-w-7xl shrink-0 px-5.5 pt-4 pb-6"
-        :class="{ 'flex grow flex-col': showsEmptyState || searchActive }"
+        :class="{
+          'flex grow flex-col': showsPageFillingEmptyState || searchActive,
+        }"
       >
         <!-- Not while sorting: searching would replace the very content being arranged. -->
         <KnowledgeBaseSearchBar
@@ -523,9 +543,9 @@ watch(browsedPage, () => {
 
           <!-- One root element: the loader renders its slot inside a <Transition>. -->
           <div
-            v-if="tileCount || showsEmptyState || showsSortingEmptyState"
+            v-if="tileCount || showsPageFillingEmptyState || showsSortingEmptyState"
             v-show="showsCategories"
-            :class="{ 'flex grow flex-col': showsEmptyState }"
+            :class="{ 'flex grow flex-col': showsPageFillingEmptyState }"
           >
             <!-- Dropped while the empty state below takes its place: everything else in it is
                  hidden while sorting anyway, and an empty grid that still takes focus would
@@ -603,6 +623,17 @@ watch(browsedPage, () => {
                   {{ $t('Please contact your administrator.') }}
                 </CommonLabel>
               </div>
+            </div>
+
+            <div
+              v-if="showsCategoryEmptyState"
+              class="flex grow flex-col items-center justify-center gap-2"
+              role="status"
+            >
+              <CommonIcon decorative name="folder" size="medium" class="text-muted!" />
+              <CommonLabel tag="p" class="text-muted!">
+                {{ $t('This category has no content in the selected language.') }}
+              </CommonLabel>
             </div>
           </div>
         </CommonLoader>

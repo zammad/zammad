@@ -116,12 +116,14 @@ const mockCategoryListing = ({
   answerId,
   answerTitle,
   translationId,
+  editor = true,
 }: {
   categoryId: string
   categoryTitle: string
   answerId: string
   answerTitle: string
   translationId: number
+  editor?: boolean
 }) => {
   mockKnowledgeBaseCategorySubcategoriesQuery({
     knowledgeBaseCategorySubcategories: {
@@ -130,6 +132,15 @@ const mockCategoryListing = ({
         directAnswerCount: 1,
         directSubcategoryCount: 0,
         breadcrumb: [{ id: categoryId, translation: { title: categoryTitle } }],
+        // Stated in full, never left to the automocker: a generated flag differs from run to run.
+        policy: {
+          update: editor,
+          destroy: editor,
+          createSubcategory: editor,
+          createAnswer: editor,
+          updateAnswer: editor,
+          destroyAnswer: editor,
+        },
       },
       subcategories: [],
     },
@@ -357,6 +368,44 @@ describe('useKnowledgeBaseAnswer', () => {
       expect(api.cachedHeader.value?.breadcrumb.map((item) => item.translation?.title)).toEqual([
         'Support',
       ])
+    })
+
+    // What decides between the editor's warning and the reader's note about a missing translation,
+    //   before the answer brings its own policy.
+    it.each([true, false])(
+      'says from the cached category policy whether the answer may be edited (%s)',
+      async (editor) => {
+        mockCategoryListing({
+          categoryId: CATEGORY_ID,
+          categoryTitle: 'Support',
+          answerId: ANSWER_ID,
+          answerTitle: 'Some Answer',
+          translationId: 1,
+          editor,
+        })
+
+        await browseCategory()
+
+        mountComposable({ answerId: ANSWER_ID, locale: 'en-us' })
+
+        expect(api.cachedHeader.value?.canEdit).toBe(editor)
+      },
+    )
+
+    // An answer query caches the breadcrumb of the category, but no policy of it - so the header
+    //   still opens from the cache, and leaves the question open.
+    it('leaves it open when nothing has cached the category policy', async () => {
+      mockAnswerWithNavigation(1)
+
+      const view = mountComposable({ answerId: ANSWER_ID, locale: 'en-us' })
+      await flushPromises()
+
+      view.unmount()
+
+      mountComposable({ answerId: ANSWER_ID, locale: 'en-us' })
+
+      expect(api.cachedHeader.value?.id).toBe(ANSWER_ID)
+      expect(api.cachedHeader.value?.canEdit).toBeUndefined()
     })
 
     // A field is cached per argument it was asked with, so a read in another locale finds an entry

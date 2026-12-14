@@ -116,7 +116,26 @@ const loadedAnswer = {
     },
   },
   category: { id: CHILD_CATEGORY_ID, breadcrumb },
+  policy: { update: true, destroy: true },
 } as unknown as KnowledgeBaseAnswerHeader
+
+// The loaded answer without a translation of its own in the browsed locale, as the given user may
+//   act on it.
+const untranslatedAnswer = (update: boolean) =>
+  ({
+    ...loadedAnswer,
+    translation: {
+      ...loadedAnswer.translation,
+      kbLocale: {
+        id: convertToGraphQLId('KnowledgeBase::Locale', 2),
+        systemLocale: { locale: 'de-de' },
+      },
+    },
+    policy: { update, destroy: update },
+  }) as unknown as KnowledgeBaseAnswerHeader
+
+const WARNING = 'No translation available for this locale'
+const NOTE = 'Not available in selected language'
 
 const renderHeader = async (props = {}) => {
   const view = renderComponent(KnowledgeBaseAnswerTopBarHeader, {
@@ -185,19 +204,40 @@ describe('KnowledgeBaseAnswerTopBarHeader', () => {
     //   to stop. That is the only reason `knowledgeBaseAnswerPreInfo` carries `kbLocale`, and
     //   dropping it would not silence the alert but raise it for *every* cache-opened answer:
     //   `isTranslationMissing` reads an unknown locale as missing.
-    it('warns from the cached pre-info when the title is a fallback from another locale', async () => {
+    it('warns an editor from the cached pre-info when the title is a fallback from another locale', async () => {
+      const view = fullHeader(
+        await renderHeader({ cachedHeader: { ...cachedHeaderInLocale('de-de'), canEdit: true } }),
+      )
+
+      expect(view.getByRole('alert'), 'the en-us route is served a de-de title').toHaveTextContent(
+        WARNING,
+      )
+      expect(view.queryByText(NOTE)).not.toBeInTheDocument()
+    })
+
+    it('tells everybody else why the cached title is in another language', async () => {
+      const view = fullHeader(
+        await renderHeader({ cachedHeader: { ...cachedHeaderInLocale('de-de'), canEdit: false } }),
+      )
+
+      expect(view.getByRole('alert')).toHaveTextContent(NOTE)
+      expect(view.queryByText(WARNING)).not.toBeInTheDocument()
+    })
+
+    // Nothing cached the category's policy, so which of the two alerts applies is not known yet -
+    //   and a guess would have to be taken back when the answer lands.
+    it('docks no alert while the edit right is unknown', async () => {
       const view = fullHeader(await renderHeader({ cachedHeader: cachedHeaderInLocale('de-de') }))
 
-      expect(
-        view.getByText('No translation available for this locale'),
-        'the en-us route is served a de-de title',
-      ).toBeInTheDocument()
+      expect(view.queryByRole('alert')).not.toBeInTheDocument()
     })
 
     it('does not warn when the cached title belongs to the browsed locale', async () => {
-      const view = fullHeader(await renderHeader({ cachedHeader }))
+      const view = fullHeader(
+        await renderHeader({ cachedHeader: { ...cachedHeader, canEdit: true } }),
+      )
 
-      expect(view.queryByText('No translation available for this locale')).not.toBeInTheDocument()
+      expect(view.queryByRole('alert')).not.toBeInTheDocument()
     })
   })
 
@@ -218,6 +258,48 @@ describe('KnowledgeBaseAnswerTopBarHeader', () => {
 
       expect(view.queryByRole('progressbar')).not.toBeInTheDocument()
       expect(view.getByText(/edited /)).toBeInTheDocument()
+    })
+  })
+
+  describe('with an answer that has no translation in the browsed locale', () => {
+    it('warns a user who may edit the answer', async () => {
+      const view = fullHeader(await renderHeader({ answer: untranslatedAnswer(true) }))
+
+      expect(view.getByRole('alert')).toHaveTextContent(WARNING)
+    })
+
+    it('shows a user who may not edit the answer a note instead', async () => {
+      const view = fullHeader(await renderHeader({ answer: untranslatedAnswer(false) }))
+
+      expect(view.getByRole('alert')).toHaveTextContent(NOTE)
+      expect(view.queryByText(WARNING)).not.toBeInTheDocument()
+    })
+
+    // The alert docked from the cache is the one the answer confirms, so the header keeps its
+    //   height when the answer lands.
+    it('keeps the alert docked from the cached policy when the answer lands', async () => {
+      const view = await renderHeader({
+        cachedHeader: { ...cachedHeaderInLocale('de-de'), canEdit: false },
+      })
+
+      expect(fullHeader(view).getByRole('alert')).toHaveTextContent(NOTE)
+
+      await view.rerender({ answer: untranslatedAnswer(false) })
+
+      expect(fullHeader(view).getByRole('alert')).toHaveTextContent(NOTE)
+    })
+
+    // A cached policy can be stale; the answer's own is what the server just said.
+    it('follows the policy of the answer when the cached one disagrees', async () => {
+      const view = await renderHeader({
+        cachedHeader: { ...cachedHeaderInLocale('de-de'), canEdit: false },
+      })
+
+      expect(fullHeader(view).getByRole('alert')).toHaveTextContent(NOTE)
+
+      await view.rerender({ answer: untranslatedAnswer(true) })
+
+      expect(fullHeader(view).getByRole('alert')).toHaveTextContent(WARNING)
     })
   })
 

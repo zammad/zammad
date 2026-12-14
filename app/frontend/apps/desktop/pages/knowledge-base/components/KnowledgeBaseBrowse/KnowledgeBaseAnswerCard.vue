@@ -123,8 +123,9 @@ const actions = computed<MenuItem[]>(() => {
         {{ title }}
       </CommonLabel>
 
+      <!-- Work to do, so only for whoever can do it. -->
       <CommonBadge
-        v-if="translationMissing"
+        v-if="canEdit && translationMissing"
         v-tooltip="$t('No translation available for this locale')"
         variant="warning"
         size="xs"

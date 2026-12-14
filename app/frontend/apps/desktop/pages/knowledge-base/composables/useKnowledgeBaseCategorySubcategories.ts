@@ -4,16 +4,13 @@ import { useFragment } from '@vue/apollo-composable'
 import { computed, type Ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import type {
-  KnowledgeBaseCategoryPolicyFragment,
-  KnowledgeBaseCategoryPreInfoFragment,
-} from '#shared/graphql/types.ts'
+import type { KnowledgeBaseCategoryPreInfoFragment } from '#shared/graphql/types.ts'
 import { redirectToError, ErrorRouteType } from '#shared/router/error.ts'
 import QueryHandler from '#shared/server/apollo/handler/QueryHandler.ts'
 import { ErrorStatusCodes, GraphQLErrorTypes } from '#shared/types/error.ts'
 
+import { useKnowledgeBaseCategoryCachedPolicy } from '#desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryCachedPolicy.ts'
 import { useKnowledgeBaseContentUpdates } from '#desktop/entities/knowledge-base/composables/useKnowledgeBaseContentUpdates.ts'
-import { KnowledgeBaseCategoryPolicyFragmentDoc } from '#desktop/entities/knowledge-base/graphql/fragments/knowledgeBaseCategoryPolicy.api.ts'
 import { KnowledgeBaseCategoryPreInfoFragmentDoc } from '#desktop/entities/knowledge-base/graphql/fragments/knowledgeBaseCategoryPreInfo.api.ts'
 import { useKnowledgeBaseCategorySubcategoriesQuery } from '#desktop/entities/knowledge-base/graphql/queries/knowledgeBaseCategorySubcategories.api.ts'
 import { useKnowledgeBaseStore } from '#desktop/entities/knowledge-base/stores/knowledgeBase.ts'
@@ -117,14 +114,7 @@ export const useKnowledgeBaseCategorySubcategories = (
   //   the grid asks every category it lists for the whole policy set. Only the grid skeleton reads
   //   it, to reserve the add card's cell; the controls themselves wait for `policy` below, so none
   //   of them flashes into view on a cached permission and out again.
-  const { current: policyState } = useFragment<KnowledgeBaseCategoryPolicyFragment>({
-    fragment: KnowledgeBaseCategoryPolicyFragmentDoc,
-    from: () => (categoryId?.value ? `KnowledgeBaseCategory:${categoryId.value}` : null),
-  })
-
-  const cachedPolicy = computed(() =>
-    categoryId?.value && policyState.value.complete ? policyState.value.result?.policy : null,
-  )
+  const cachedPolicy = useKnowledgeBaseCategoryCachedPolicy(() => categoryId?.value)
 
   // Next-level count of the opened category (from the cache), to size the grid skeleton while it
   //   loads. The answer listing's own `totalCount` cannot size its skeleton either: it arrives

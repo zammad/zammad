@@ -9,44 +9,37 @@ module Gql::Concerns::HandlesKnowledgeBaseLocale
 
   private
 
-  # Resolve an answer through the same availability rules as the knowledge base
-  #   browse route. Record authorization is already handled declaratively by the
-  #   GraphQL argument's `loads:` type; these additional rules are route- and
-  #   locale-specific and therefore do not belong in AnswerPolicy.
-  def resolve_browsable_knowledge_base_answer(answer, locale_code)
-    # Only the active knowledge base is browsable, an answer loaded by GID included.
+  # Store the locale a browse query renders in. Only the active knowledge base is browsable, so a
+  #   record loaded by GID cannot expose content of an inactive one. Raises when none is active.
+  #
+  # An answer opened directly is not gated by the browsed locale, unlike a listing or a search:
+  #   whoever may read it gets its fallback translation where the locale has none, and is told so
+  #   by the client.
+  def store_active_knowledge_base_locale(locale_code)
     knowledge_base = ::KnowledgeBase.active.first!
 
     store_knowledge_base_locale(knowledge_base, locale_code)
 
-    visible = ::KnowledgeBase::Answer
-      .visible_to_user(context.current_user, kb_locale: context[:knowledge_base_locale])
-      .exists?(id: answer.id)
+    knowledge_base
+  end
 
-    raise Exceptions::Forbidden, "Answer #{answer.id} is not visible in the requested locale" if !visible
+  # The type-level authorization lets a reader load any category. A listing shows them only the ones
+  #   holding something they may read, so no other one can be opened by URL, used as a search scope
+  #   or asked for its answers. In any locale: one that has nothing of it is an empty listing.
+  def authorize_browsable_knowledge_base_category!(category)
+    return if category.nil? || category.visible_to_user?(context.current_user)
 
-    answer
+    raise Exceptions::Forbidden, "Category #{category.id} holds nothing the user may read"
   end
 
   # Resolve the knowledge base a search runs in, store the locale it renders in, and enforce that
-  #   the scope category may be browsed in that locale.
-  #
-  # Named for the search flow, as #resolve_browsable_knowledge_base_answer above is named for the
-  #   answer route: the order of the three steps matters, because the scope check needs the locale
-  #   that was just stored.
+  #   the scope category may be browsed.
   def resolve_searchable_knowledge_base(category, locale_code)
     # There is at most one knowledge base, so a scope category can belong to no other one and
-    #   there is nothing to derive from it. Raises when none is active, as every other knowledge
-    #   base query does, #resolve_browsable_knowledge_base_answer above included.
-    knowledge_base = ::KnowledgeBase.active.first!
+    #   there is nothing to derive from it.
+    knowledge_base = store_active_knowledge_base_locale(locale_code)
 
-    store_knowledge_base_locale(knowledge_base, locale_code)
-
-    # The type-level authorization is locale-agnostic; enforce the browsed locale here too, so a
-    #   category hidden from this locale's listing cannot be used as a search scope.
-    if category && !category.visible_to_user?(context.current_user, context[:knowledge_base_locale])
-      raise Exceptions::Forbidden, "Category #{category.id} is not visible in the requested locale"
-    end
+    authorize_browsable_knowledge_base_category!(category)
 
     knowledge_base
   end

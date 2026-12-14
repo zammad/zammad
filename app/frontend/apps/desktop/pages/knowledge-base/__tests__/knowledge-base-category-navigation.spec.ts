@@ -59,6 +59,16 @@ const answer = (id: string, title: string) => ({
   translation: { id: `${id}-translation`, title },
 })
 
+// Stated in full: `policy` is one record, and a generated flag differs per run.
+const policy = (editor: boolean) => ({
+  update: editor,
+  destroy: editor,
+  createSubcategory: editor,
+  createAnswer: editor,
+  updateAnswer: editor,
+  destroyAnswer: editor,
+})
+
 describe('knowledge base category navigation', () => {
   beforeEach(() => {
     mockApplicationConfig({ kb_active_publicly: true, dashboard: true })
@@ -250,6 +260,8 @@ describe('knowledge base category navigation', () => {
         category: {
           id: CHILD_CATEGORY_ID,
           breadcrumb: [{ id: CHILD_CATEGORY_ID, translation: { title: 'Child Category' } }],
+          // Pinned: without an answer the category would say that it is empty, and stretch for it.
+          directAnswerCount: 1,
           policy: { update: false, destroy: false, createSubcategory: false },
         },
         subcategories: [],
@@ -297,6 +309,56 @@ describe('knowledge base category navigation', () => {
     const view = await visitView('/knowledge-base')
 
     expect(await view.findByText('No knowledge base content is available yet.')).toBeInTheDocument()
+  })
+
+  describe('an opened category that lists nothing', () => {
+    const mockEmptyChildCategory = (editor: boolean) => {
+      mockKnowledgeBaseCategorySubcategoriesQuery({
+        knowledgeBaseCategorySubcategories: {
+          category: {
+            id: CHILD_CATEGORY_ID,
+            breadcrumb: [{ id: CHILD_CATEGORY_ID, translation: { title: 'Child Category' } }],
+            directAnswerCount: 0,
+            directSubcategoryCount: 0,
+            policy: policy(editor),
+          },
+          subcategories: [],
+        },
+      })
+
+      mockKnowledgeBaseAnswersQuery({
+        knowledgeBaseAnswers: {
+          totalCount: 0,
+          edges: [],
+          pageInfo: { endCursor: null, hasNextPage: false },
+        },
+      })
+    }
+
+    const EMPTY = 'This category has no content in the selected language.'
+
+    const visitChildCategory = () =>
+      visitView(`/knowledge-base/locale/de-de/category/${getIdFromGraphQLId(CHILD_CATEGORY_ID)}`)
+
+    // Whoever may read a category opens it in every locale, one its content is not translated to
+    //   included - where there is nothing to list for them.
+    it('says so to a user who may not add to it', async () => {
+      mockEmptyChildCategory(false)
+
+      const view = await visitChildCategory()
+
+      expect(await view.findByText(EMPTY)).toBeInTheDocument()
+    })
+
+    it('offers a user who may add to it the add cards instead', async () => {
+      mockEmptyChildCategory(true)
+
+      const view = await visitChildCategory()
+
+      // Beside the card, the page's add action offers it too.
+      expect(await view.findAllByRole('button', { name: 'Add category' })).not.toHaveLength(0)
+      expect(view.queryByText(EMPTY)).not.toBeInTheDocument()
+    })
   })
 
   it('can navigate away from the knowledge base without being redirected back', async () => {
@@ -429,46 +491,67 @@ describe('knowledge base category navigation', () => {
     })
   })
 
-  it('warns when the opened category has no translation in the browsed locale', async () => {
-    mockKnowledgeBaseCategorySubcategoriesQuery(({ categoryId }) => {
-      if (categoryId === ROOT_CATEGORY_ID) {
+  describe('an opened category without a translation in the browsed locale', () => {
+    const mockUntranslatedRootCategory = (update: boolean) =>
+      mockKnowledgeBaseCategorySubcategoriesQuery(({ categoryId }) => {
+        if (categoryId === ROOT_CATEGORY_ID) {
+          return {
+            knowledgeBaseCategorySubcategories: {
+              // No translation of its own in the browsed locale: the title comes from the
+              //   primary one, which is what its `kbLocale` says.
+              category: {
+                id: ROOT_CATEGORY_ID,
+                translation: {
+                  title: 'Root Category',
+                  kbLocale: {
+                    __typename: 'KnowledgeBaseLocale' as const,
+                    // Its own id, or the mocked locale of the browsed page (one record for every
+                    //   KnowledgeBaseLocale) would answer this one too.
+                    id: convertToGraphQLId('KnowledgeBase::Locale', 2),
+                    systemLocale: { __typename: 'Locale' as const, locale: 'de-de' },
+                  },
+                },
+                breadcrumb: [{ id: ROOT_CATEGORY_ID, translation: { title: 'Root Category' } }],
+                policy: policy(update),
+              },
+              subcategories: [],
+            },
+          }
+        }
+
         return {
           knowledgeBaseCategorySubcategories: {
-            // No translation of its own in the browsed locale: the title comes from the
-            //   primary one, which is what its `kbLocale` says.
-            category: {
-              id: ROOT_CATEGORY_ID,
-              translation: {
-                title: 'Root Category',
-                kbLocale: {
-                  __typename: 'KnowledgeBaseLocale' as const,
-                  // Its own id, or the mocked locale of the browsed page (one record for every
-                  //   KnowledgeBaseLocale) would answer this one too.
-                  id: convertToGraphQLId('KnowledgeBase::Locale', 2),
-                  systemLocale: { __typename: 'Locale' as const, locale: 'de-de' },
-                },
-              },
-              breadcrumb: [{ id: ROOT_CATEGORY_ID, translation: { title: 'Root Category' } }],
-            },
-            subcategories: [],
+            category: null,
+            subcategories: [category(ROOT_CATEGORY_ID, 'Root Category')],
           },
         }
-      }
+      })
 
-      return {
-        knowledgeBaseCategorySubcategories: {
-          category: null,
-          subcategories: [category(ROOT_CATEGORY_ID, 'Root Category')],
-        },
-      }
+    const visitRootCategory = () =>
+      visitView(`/knowledge-base/locale/en-us/category/${getIdFromGraphQLId(ROOT_CATEGORY_ID)}`)
+
+    it('warns a user who may edit the category', async () => {
+      mockUntranslatedRootCategory(true)
+
+      const view = await visitRootCategory()
+
+      // The alert is docked below both the full and the compact header.
+      expect(await view.findAllByText('No translation available for this locale')).not.toHaveLength(
+        0,
+      )
     })
 
-    const view = await visitView(
-      `/knowledge-base/locale/en-us/category/${getIdFromGraphQLId(ROOT_CATEGORY_ID)}`,
-    )
+    // A category name is navigation, not content being read: whoever cannot translate it gets no
+    //   note about it at all, not even the neutral one an answer gets.
+    it('docks no alert for a user who may not edit the category', async () => {
+      mockUntranslatedRootCategory(false)
 
-    // The alert is docked below both the full and the compact header.
-    expect(await view.findAllByText('No translation available for this locale')).not.toHaveLength(0)
+      const view = await visitRootCategory()
+
+      expect(await view.findAllByText('Root Category')).not.toHaveLength(0)
+
+      expect(view.queryAllByTestId('knowledge-base-header-alert-background')).toHaveLength(0)
+    })
   })
 
   it('shows no translation warning when the opened category is translated', async () => {

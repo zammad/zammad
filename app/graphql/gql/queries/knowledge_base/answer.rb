@@ -12,7 +12,9 @@ module Gql::Queries
     type Gql::Types::KnowledgeBase::AnswerType, null: false
 
     def resolve(answer:, locale: nil)
-      resolve_browsable_knowledge_base_answer(answer, locale)
+      store_active_knowledge_base_locale(locale)
+
+      answer
     end
   end
 end

@@ -19,21 +19,8 @@ module Gql::Queries
     field :subcategories, [Gql::Types::KnowledgeBase::CategoryType], null: false, description: 'Child categories visible to the current user, each carrying its own breadcrumb'
 
     def resolve(category: nil, locale: nil, sorting_mode: nil)
-      # Only the active knowledge base is browsable — a category loaded by GID
-      #   must not expose content from an inactive knowledge base, like it must
-      #   not expose its answers or feeds.
-      knowledge_base = ::KnowledgeBase.active.first!
-
-      store_knowledge_base_locale(knowledge_base, locale)
-
-      # The type-level authorization is locale-agnostic (Pundit cannot see the
-      #   locale at argument-load time). Enforce the browsed locale here — the
-      #   authoritative gate — so a category hidden from this locale's listing
-      #   cannot be opened directly by URL (non-editors only; editors see
-      #   untranslated content).
-      if category && !category.visible_to_user?(context.current_user, context[:knowledge_base_locale])
-        raise Exceptions::Forbidden, "Category #{category.id} is not visible in the requested locale"
-      end
+      knowledge_base = store_active_knowledge_base_locale(locale)
+      authorize_browsable_knowledge_base_category!(category)
 
       result = ::Service::KnowledgeBase::CategoryContent
         .with_current_user(context.current_user)

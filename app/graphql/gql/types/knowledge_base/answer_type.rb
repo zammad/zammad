@@ -77,7 +77,14 @@ module Gql::Types::KnowledgeBase
     belongs_to :published_by, Gql::Types::UserType, null: true
 
     def translation(locale: nil)
-      preferred_translation(requested_locale(locale))
+      requested = requested_locale(locale)
+      translation = preferred_translation(requested)
+
+      # For the translation's `navigation`, which cannot tell on its own that it stands in for
+      #   another locale.
+      context.scoped_set!(:knowledge_base_answer_translation_fallback, fallback?(translation, requested))
+
+      translation
     end
 
     # The publication dates, filtered for anybody but an editor of the category: a date still ahead is
@@ -125,6 +132,10 @@ module Gql::Types::KnowledgeBase
       return @editor if defined?(@editor)
 
       @editor = Pundit.policy(context.current_user, object).update?
+    end
+
+    def fallback?(translation, requested)
+      translation.present? && requested.present? && translation.kb_locale_id != requested.id
     end
 
     # Eager-loaded by Service::KnowledgeBase::Answers, so resolving the translation of a listed

@@ -200,8 +200,8 @@ RSpec.describe Gql::Queries::KnowledgeBase::CategorySubcategories, type: :graphq
     end
   end
 
-  # Opening a category is authorized with the same rule as listing it, so a user
-  #   cannot reach (by URL) a category that would never appear for them.
+  # A category no listing would ever show the user, in whichever locale, cannot be reached by URL
+  #   either.
   context 'when opening a category the user may not browse' do
     let(:category_id) { gql.id(other_category) }
 
@@ -230,36 +230,45 @@ RSpec.describe Gql::Queries::KnowledgeBase::CategorySubcategories, type: :graphq
         expect(gql.result.error_type).to eq(Exceptions::Forbidden)
       end
     end
+  end
 
-    # The category is visible in another locale, so the locale-agnostic
-    #   authorization alone would let it through; the query must still enforce
-    #   the browsed locale (matching what the listing hides).
-    context 'when opening it in a locale its content is not translated to' do
-      let(:locale) { locale_name } # browse the primary locale
+  # Unlike its place in a listing, which it has only in a locale it holds something in: whoever may
+  #   read the category opens it in any locale, and finds it empty in one that has nothing of it.
+  context 'when opening a category in a locale its content is not translated to' do
+    let(:category_id) { gql.id(other_category) }
+    let(:locale)      { locale_name } # browse the primary locale
 
-      before do
-        # other_category has internal content only in the alternative locale.
-        create(:knowledge_base_answer, :internal, category:               other_category,
-                                                  translation_attributes: { kb_locale: alternative_locale })
+    before do
+      # other_category has internal content only in the alternative locale.
+      create(:knowledge_base_answer, :internal, category:               other_category,
+                                                translation_attributes: { kb_locale: alternative_locale })
+
+      gql.execute(query, variables:)
+    end
+
+    context 'with a reader', authenticated_as: :agent do
+      let(:agent) { create(:agent) }
+
+      it 'opens the category without content', :aggregate_failures do
+        expect(gql.result.data.dig('category', 'breadcrumb')).to contain_exactly(include('id' => gql.id(other_category)))
+        expect(gql.result.data['subcategories']).to eq([])
       end
+    end
 
-      context 'with a reader', authenticated_as: :agent do
-        let(:agent) { create(:agent) }
+    context 'with a customer (public)', authenticated_as: :customer do
+      let(:customer) { create(:customer) }
 
-        it 'is forbidden in the untranslated locale' do
-          gql.execute(query, variables:)
-          expect(gql.result.error_type).to eq(Exceptions::Forbidden)
-        end
+      it 'is forbidden, as in every locale' do
+        expect(gql.result.error_type).to eq(Exceptions::Forbidden)
       end
+    end
 
-      context 'with an editor', authenticated_as: :admin do
-        let(:admin) { create(:admin) }
+    context 'with an editor', authenticated_as: :admin do
+      let(:admin) { create(:admin) }
 
-        it 'still opens the category (editors see untranslated content)' do
-          gql.execute(query, variables:)
-          # Data present (no Forbidden), category color-coded draft in this locale.
-          expect(gql.result.data.dig('category', 'isVisiblePublicly')).to be(false)
-        end
+      it 'opens the category (editors see untranslated content)' do
+        # Data present (no Forbidden), category color-coded draft in this locale.
+        expect(gql.result.data.dig('category', 'isVisiblePublicly')).to be(false)
       end
     end
   end
