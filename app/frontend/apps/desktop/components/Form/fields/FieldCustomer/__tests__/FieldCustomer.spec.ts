@@ -622,6 +622,118 @@ describe('Form - Field - Customer - Query', () => {
     expect(wrapper.getAllByRole('option')).toHaveLength(120)
   })
 
+  describe('with another search term while the members of an organization are shown', () => {
+    const mockMembers = () =>
+      mockAutocompleteSearchOrganizationMembersQuery({
+        organization: {
+          id: testOrganization.id,
+          allMembers: {
+            edges: [testMember(3, 'Erika Mustermann')],
+            pageInfo: { endCursor: 'Mw', hasNextPage: false },
+          },
+        },
+      })
+
+    const backButton = (wrapper: Awaited<ReturnType<typeof openOrganization>>) =>
+      wrapper.queryByRole('button', { name: 'Back to previous page' })
+
+    const openOrganizationWithMembers = async () => {
+      mockMembers()
+
+      const wrapper = await openOrganization()
+
+      await waitFor(() =>
+        expect(wrapper.getByRole('option')).toHaveTextContent(
+          'Erika Mustermann – Zammad Foundation',
+        ),
+      )
+
+      return wrapper
+    }
+
+    it('goes back to the search results and shows the ones of the new search term', async () => {
+      const wrapper = await openOrganizationWithMembers()
+
+      const memberCalls = await waitForAutocompleteSearchOrganizationMembersQueryCalls()
+      const memberCallCount = memberCalls.length
+
+      mockAutocompleteSearchGenericQuery({
+        autocompleteSearchGeneric: [testOptions[0]],
+      })
+
+      await wrapper.events.type(wrapper.getByRole('searchbox'), ' nic')
+
+      expect(backButton(wrapper)).not.toBeInTheDocument()
+
+      await waitFor(() =>
+        expect(
+          getGraphQLMockCalls(AutocompleteSearchGenericDocument).at(-1)?.variables.input,
+        ).toMatchObject({ query: 'zammad nic' }),
+      )
+
+      await waitFor(() =>
+        expect(wrapper.getByRole('option')).toHaveTextContent('Nicole Braun – Zammad Foundation'),
+      )
+
+      expect(backButton(wrapper)).not.toBeInTheDocument()
+      expect(wrapper.getByRole('searchbox')).toHaveFocus()
+      expect(memberCalls).toHaveLength(memberCallCount)
+    })
+
+    it('goes back to the search results when the search term is removed', async () => {
+      const wrapper = await openOrganizationWithMembers()
+
+      await wrapper.events.clear(wrapper.getByRole('searchbox'))
+
+      expect(backButton(wrapper)).not.toBeInTheDocument()
+
+      await waitFor(() =>
+        expect(wrapper.getByRole('option')).toHaveTextContent('Start typing to search…'),
+      )
+    })
+
+    it('shows the members again when the organization is opened anew', async () => {
+      const wrapper = await openOrganizationWithMembers()
+
+      await wrapper.events.type(wrapper.getByRole('searchbox'), 'x')
+
+      await waitFor(() =>
+        expect(
+          getGraphQLMockCalls(AutocompleteSearchGenericDocument).at(-1)?.variables.input,
+        ).toMatchObject({ query: 'zammadx' }),
+      )
+
+      await wrapper.events.click(
+        await wrapper.findByRole('option', { name: /Zammad Foundation – 1 people/ }),
+      )
+
+      await waitFor(() =>
+        expect(wrapper.getByRole('option')).toHaveTextContent(
+          'Erika Mustermann – Zammad Foundation',
+        ),
+      )
+
+      expect(backButton(wrapper)).toBeInTheDocument()
+    })
+
+    it('keeps the members for a space after the search term, which does not change it', async () => {
+      const wrapper = await openOrganizationWithMembers()
+
+      const genericCallCount = getGraphQLMockCalls(AutocompleteSearchGenericDocument).length
+
+      await wrapper.events.type(wrapper.getByRole('searchbox'), ' ')
+
+      await waitFor(() =>
+        expect(wrapper.getByRole('option')).toHaveTextContent(
+          'Erika Mustermann – Zammad Foundation',
+        ),
+      )
+
+      expect(backButton(wrapper)).toBeInTheDocument()
+      expect(getGraphQLMockCalls(AutocompleteSearchGenericDocument)).toHaveLength(genericCallCount)
+    })
+  })
+
   it('does not open an organization without members', async () => {
     const wrapper = renderComponent(FormKit, {
       ...wrapperParameters,

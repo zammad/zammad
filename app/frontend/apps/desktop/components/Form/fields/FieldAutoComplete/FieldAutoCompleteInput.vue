@@ -360,6 +360,11 @@ const clearChildOptions = () => {
   childPage?.close()
 }
 
+// The child options were not found by the search term, so another one leads back to the search results.
+watch(trimmedFilter, () => {
+  if (isChildPageOpen.value) clearChildOptions()
+})
+
 const loadMoreChildOptions = async () => childPage?.loadMore()
 
 const displayOptions = computed(() => {
