@@ -18,7 +18,7 @@ jobs:
           POSTGRES_USER: zammad
           POSTGRES_PASSWORD: zammad
       redis:
-        image: redis:7
+        image: redis:8
     env:
       RAILS_ENV: test
       Z_LOCALES: "en-us:de-de"

@@ -72,7 +72,7 @@ services:
       - postgresql-data:/var/lib/postgresql/data
 
   redis:
-    image: redis:7.4
+    image: redis:8.12
     restart: unless-stopped
 
 volumes:
