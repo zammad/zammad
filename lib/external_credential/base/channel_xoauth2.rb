@@ -13,18 +13,6 @@ class ExternalCredential::Base::ChannelXoauth2
     true
   end
 
-  # A refused sign-in is an answer for the admin, even an unreadable one like the error page of a gateway.
-  def self.authorize_tokens_result(response)
-    result = begin
-      JSON.parse(response.body.to_s)
-    rescue JSON::ParserError
-      nil
-    end
-    return result if result.is_a?(Hash)
-
-    raise Exceptions::UnprocessableContent, "Request failed! (code: #{response.code})"
-  end
-
   def self.update_client_secret(previous_client_secret, current_client_secret)
     Channel.in_area(channel_area).find_each do |channel|
       update_channel_client_secret(channel, previous_client_secret, current_client_secret)

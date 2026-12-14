@@ -243,7 +243,7 @@ RSpec.describe ExternalCredential::MicrosoftGraph do
             error_description: 'The OAuth client was not found.'
           }
         end
-        let(:exception_message) { 'Request failed! ERROR: invalid_client (The OAuth client was not found.)' }
+        let(:exception_message) { 'Request failed! ERROR: invalid_client ([withheld])' }
 
         include_examples 'failed attempt'
       end
@@ -373,7 +373,7 @@ RSpec.describe ExternalCredential::MicrosoftGraph do
             error_description: 'The OAuth client was not found.'
           }
         end
-        let(:exception_message) { %r{The OAuth client was not found} }
+        let(:exception_message) { %r{ERROR: invalid_client} }
 
         include_examples 'failed attempt'
       end
@@ -581,6 +581,32 @@ RSpec.describe ExternalCredential::MicrosoftGraph do
           expect(notification_channel.reload.options[:auth][:client_secret]).to eq(channel_secret)
         end
       end
+    end
+  end
+
+  describe 'token requests' do
+    let(:credentials) { { client_id: '123', client_secret: '345', client_tenant: 'tenant' } }
+    let(:answer)      { { 'access_token' => 'access-1', 'token_type' => 'Bearer', 'expires_in' => 3599, 'ext_expires_in' => 3599, 'scope' => 'scope-1', 'refresh_token' => 'refresh-1', 'id_token' => 'id-1' } }
+
+    def form(request)
+      Rack::Utils.parse_query(request.body)
+    end
+
+    before do
+      freeze_time
+      stub_request(:post, token_url_with_tenant).to_return(status: 200, body: answer.to_json)
+    end
+
+    it 'exchanges the code at the tenant with its own callback, and gives every member of the answer with the time', :aggregate_failures do
+      expect(described_class.authorize_tokens(credentials, '567')).to eq(answer.symbolize_keys.merge(created_at: Time.zone.now))
+      expect(a_request(:post, token_url_with_tenant).with { |request| form(request) == { 'client_secret' => '345', 'code' => '567', 'grant_type' => 'authorization_code', 'client_id' => '123', 'redirect_uri' => 'http://zammad.example.com/api/v1/external_credentials/microsoft_graph/callback' } }).to have_been_made
+    end
+
+    it 'refreshes at the tenant and stores every member of the answer with the time', :aggregate_failures do
+      token = credentials.merge(provider: 'microsoft_graph', type: 'XOAUTH2', access_token: 'access-0', refresh_token: 'refresh-0', created_at: 51.minutes.ago)
+
+      expect(described_class.refresh_token(token)).to eq(token.merge(answer.symbolize_keys).merge(created_at: Time.zone.now))
+      expect(a_request(:post, token_url_with_tenant).with { |request| form(request) == { 'client_id' => '123', 'client_secret' => '345', 'refresh_token' => 'refresh-0', 'grant_type' => 'refresh_token' } }).to have_been_made
     end
   end
 end

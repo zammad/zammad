@@ -1,6 +1,8 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 class ExternalCredential::Google < ExternalCredential::Base::ChannelXoauth2
+  TOKEN_ENDPOINT = 'https://accounts.google.com/o/oauth2/token'.freeze
+
   def self.channel_area
     'Google::Account'.freeze
   end
@@ -195,13 +197,8 @@ class ExternalCredential::Google < ExternalCredential::Base::ChannelXoauth2
       'state'         => state,
     }.compact
 
-    uri = URI::HTTPS.build(
-      host:  'accounts.google.com',
-      path:  '/o/oauth2/auth',
-      query: params.to_query
-    )
-
-    uri.to_s
+    # Sorted, as the URL has always been built.
+    UserAgent::OAuthClient.authorization_url('https://accounts.google.com/o/oauth2/auth', params.sort.to_h)
   end
 
   def self.authorize_tokens(client_id, client_secret, authorization_code)
@@ -213,17 +210,11 @@ class ExternalCredential::Google < ExternalCredential::Base::ChannelXoauth2
       'redirect_uri'  => ExternalCredential.callback_url('google'),
     }
 
-    uri = URI::HTTPS.build(
-      host: 'accounts.google.com',
-      path: '/o/oauth2/token',
-    )
+    tokens = UserAgent::OAuthClient.exchange_code(TOKEN_ENDPOINT, code: authorization_code, params:)
 
-    result = authorize_tokens_result(UserAgent.post(uri.to_s, params))
-    raise Exceptions::UnprocessableContent, "Request failed! ERROR: #{result['error']} (#{result['error_description']})" if result['error']
-
-    result[:created_at] = Time.zone.now
-
-    result.symbolize_keys
+    tokens.answer.symbolize_keys.merge(created_at: Time.zone.now)
+  rescue UserAgent::OAuthClient::Error => e
+    raise Exceptions::UnprocessableContent, ExternalCredential::Base::OAuthFailure.sign_in_message(e)
   end
 
   def self.refresh_token(token)
@@ -235,25 +226,14 @@ class ExternalCredential::Google < ExternalCredential::Base::ChannelXoauth2
       'refresh_token' => token[:refresh_token],
       'grant_type'    => 'refresh_token',
     }
-    uri = URI::HTTPS.build(
-      host: 'accounts.google.com',
-      path: '/o/oauth2/token',
-    )
-
-    response = UserAgent.post(uri.to_s, params)
-    if response.code != 200 && response.body.blank?
-      raise "Request failed! (code: #{response.code})"
-    end
-
-    result = JSON.parse(response.body)
-    if result['error'] && response.code != 200
-      raise "Request failed! ERROR: #{result['error']} (#{result['error_description']})"
-    end
+    tokens = UserAgent::OAuthClient.refresh(TOKEN_ENDPOINT, refresh_token: token[:refresh_token], params:)
 
     token.merge(
       created_at:   Time.zone.now,
-      access_token: result['access_token'],
+      access_token: tokens.access_token,
     ).symbolize_keys
+  rescue UserAgent::OAuthClient::Error => e
+    raise ExternalCredential::Base::OAuthFailure.message(e)
   end
 
   def self.user_aliases(token)

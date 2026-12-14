@@ -226,28 +226,25 @@ class ExternalCredential::MicrosoftBase < ExternalCredential::Base::ChannelXoaut
 
     tenant = credentials[:client_tenant].presence || 'common'
 
-    uri = URI::HTTPS.build(
-      host:  'login.microsoftonline.com',
-      path:  "/#{tenant}/oauth2/v2.0/authorize",
-      query: params.to_query
-    )
+    endpoint = URI::HTTPS.build(host: 'login.microsoftonline.com', path: "/#{tenant}/oauth2/v2.0/authorize")
 
-    uri.to_s
+    # Sorted, as the URL has always been built.
+    UserAgent::OAuthClient.authorization_url(endpoint.to_s, params.sort.to_h)
   end
 
   def self.authorize_tokens(credentials, authorization_code, code_verifier: nil)
     uri    = authorize_tokens_uri(credentials[:client_tenant])
     params = authorize_tokens_params(credentials, authorization_code, code_verifier: code_verifier)
 
-    result = authorize_tokens_result(UserAgent.post(uri.to_s, params))
-    if result['error']
-      Rails.logger.error "Request failed! ERROR: #{result['error']} (#{result['error_description']}, params: #{params.except(:client_secret, :code, :code_verifier).to_json})"
-      raise Exceptions::UnprocessableContent, "Request failed! ERROR: #{result['error']} (#{result['error_description']})"
+    # The form as compacted, grant fields included: one that is nil is left out, not sent as a bare name.
+    tokens = UserAgent::OAuthClient.token_request(uri.to_s, params)
+
+    tokens.answer.symbolize_keys.merge(created_at: Time.zone.now)
+  rescue UserAgent::OAuthClient::Error => e
+    if (code = ExternalCredential::Base::OAuthFailure.error_code(e))
+      Rails.logger.error "Request failed! ERROR: #{code} (#{[ExternalCredential::Base::OAuthFailure.diagnostic(e), "params: #{params.except(:client_secret, :code, :code_verifier).to_json}"].compact.join(', ')})"
     end
-
-    result[:created_at] = Time.zone.now
-
-    result.symbolize_keys
+    raise Exceptions::UnprocessableContent, ExternalCredential::Base::OAuthFailure.sign_in_message(e)
   end
 
   def self.authorize_tokens_params(credentials, authorization_code, code_verifier: nil)
@@ -272,22 +269,17 @@ class ExternalCredential::MicrosoftBase < ExternalCredential::Base::ChannelXoaut
     return token if token[:created_at] >= 50.minutes.ago
 
     params = refresh_token_params(token)
-    uri    = refresh_token_uri(token)
+    # As in .authorize_tokens.
+    tokens = UserAgent::OAuthClient.token_request(refresh_token_uri(token).to_s, params)
 
-    response = UserAgent.post(uri.to_s, params)
-    if response.code != 200 && response.body.blank?
-      raise "Request failed! (code: #{response.code})"
-    end
-
-    result = JSON.parse(response.body)
-    if result['error'] && response.code != 200
-      Rails.logger.error "Request failed! ERROR: #{result['error']} (#{result['error_description']}, params: #{params.except(:client_secret, :refresh_token).to_json})"
-      raise "Request failed! ERROR: #{result['error']} (#{result['error_description']})"
-    end
-
-    token.merge(result.symbolize_keys).merge(
+    token.merge(tokens.renewal.symbolize_keys).merge(
       created_at: Time.zone.now,
     )
+  rescue UserAgent::OAuthClient::Error => e
+    if (code = ExternalCredential::Base::OAuthFailure.error_code(e))
+      Rails.logger.error "Request failed! ERROR: #{code} (#{[ExternalCredential::Base::OAuthFailure.diagnostic(e), "params: #{params.except(:client_secret, :refresh_token).to_json}"].compact.join(', ')})"
+    end
+    raise ExternalCredential::Base::OAuthFailure.message(e)
   end
 
   def self.refresh_token_params(credentials)
@@ -332,11 +324,11 @@ class ExternalCredential::MicrosoftBase < ExternalCredential::Base::ChannelXoaut
   end
 
   def self.generate_code_verifier
-    SecureRandom.urlsafe_base64(64)
+    UserAgent::OAuthClient.pkce.code_verifier
   end
 
   def self.code_challenge_for(verifier)
-    Base64.urlsafe_encode64(Digest::SHA256.digest(verifier), padding: false)
+    UserAgent::OAuthClient.code_challenge(verifier)
   end
 
   def self.redirect_uri(_credentials)

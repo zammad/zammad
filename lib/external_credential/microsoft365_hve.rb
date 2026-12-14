@@ -86,25 +86,12 @@ class ExternalCredential::Microsoft365HVE
   def self.token_from_microsoft(tenant, credentials)
     uri = URI::HTTPS.build(host: 'login.microsoftonline.com', path: "/#{tenant}/oauth2/v2.0/token")
 
-    response = UserAgent.post(uri.to_s, {
-                                client_id:     credentials[:client_id],
-                                client_secret: credentials[:client_secret],
-                                scope:         SCOPE,
-                                grant_type:    'client_credentials',
-                              })
-
-    result = parse_response(response.body)
-    return result if response.code.to_i == 200 && result['access_token'].present?
-
-    Rails.logger.error "Microsoft 365 HVE token request failed! (code: #{response.code}, error: #{result['error']}, #{result['error_description']})"
-    raise Exceptions::UnprocessableContent, result['error_description'].presence || "Request failed! (code: #{response.code})"
+    UserAgent::OAuthClient.client_credentials(uri.to_s, params: { client_id: credentials[:client_id], client_secret: credentials[:client_secret], scope: SCOPE }).answer
+  rescue UserAgent::OAuthClient::Error => e
+    message = ExternalCredential::Base::OAuthFailure.message(e)
+    Rails.logger.error "Microsoft 365 HVE token request failed! #{message}"
+    raise Exceptions::UnprocessableContent, message
   end
 
-  def self.parse_response(body)
-    JSON.parse(body.presence || '{}')
-  rescue JSON::ParserError
-    {}
-  end
-
-  private_class_method :reusable?, :app_credentials, :own_tenant, :token_from_microsoft, :parse_response
+  private_class_method :reusable?, :app_credentials, :own_tenant, :token_from_microsoft
 end

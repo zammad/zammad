@@ -179,7 +179,7 @@ RSpec.describe 'External Credentials', type: :request do
           get '/api/v1/external_credentials/google/callback', params: { code: 'code', state: session[:request_token] }
 
           expect(response).to redirect_to(
-            %r{/#channels/google/error/notification_failed/param/Request%20failed%21%20ERROR%3A%20invalid_client%20%28Unauthorized%29\z}
+            %r{/#channels/google/error/notification_failed/param/Request%20failed%21%20ERROR%3A%20invalid_client%20%28%5Bwithheld%5D%29\z}
           )
         end
       end

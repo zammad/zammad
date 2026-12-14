@@ -215,7 +215,7 @@ RSpec.describe ExternalCredential::Google do
             error_description: 'The OAuth client was not found.'
           }
         end
-        let(:exception_message) { 'Request failed! ERROR: invalid_client (The OAuth client was not found.)' }
+        let(:exception_message) { 'Request failed! ERROR: invalid_client ([withheld])' }
 
         include_examples 'failed attempt'
       end
@@ -232,6 +232,14 @@ RSpec.describe ExternalCredential::Google do
         let(:response_status)   { 502 }
         let(:response_body)     { '<html>Bad Gateway</html>' }
         let(:exception_message) { 'Request failed! (code: 502)' }
+
+        include_examples 'failed attempt'
+      end
+
+      context '200 without an access token' do
+        let(:response_status)   { 200 }
+        let(:response_payload)  { token_response_payload.except('access_token') }
+        let(:exception_message) { 'No access_token for authorization request found!' }
 
         include_examples 'failed attempt'
       end
@@ -349,7 +357,7 @@ RSpec.describe ExternalCredential::Google do
             error_description: 'The OAuth client was not found.'
           }
         end
-        let(:exception_message) { %r{The OAuth client was not found} }
+        let(:exception_message) { %r{ERROR: invalid_client} }
 
         include_examples 'failed attempt'
       end
@@ -547,6 +555,92 @@ RSpec.describe ExternalCredential::Google do
         it 'does not update the channel' do
           expect(notification_channel.reload.options[:auth][:client_secret]).to eq(channel_secret)
         end
+      end
+    end
+  end
+
+  describe 'token requests' do
+    let(:callback_url) { 'http://zammad.example.com/api/v1/external_credentials/google/callback' }
+    let(:answer)       { { 'access_token' => 'access-1', 'token_type' => 'Bearer', 'expires_in' => 3599, 'scope' => 'scope-1', 'refresh_token' => 'refresh-1', 'id_token' => 'id-1' } }
+
+    before { freeze_time }
+
+    describe '.authorize_tokens' do
+      it 'posts the code with the client and the callback, and gives every member of the answer with the time', :aggregate_failures do
+        stub_request(:post, token_url).to_return(status: 200, body: answer.to_json)
+
+        expect(described_class.authorize_tokens('123', '345', '567')).to eq(answer.symbolize_keys.merge(created_at: Time.zone.now))
+        expect(a_request(:post, token_url).with { |request| request.body == "client_secret=345&code=567&grant_type=authorization_code&client_id=123&redirect_uri=#{CGI.escape(callback_url)}" }).to have_been_made
+      end
+
+      {
+        'a refusal'                     => [400, { error: 'invalid_grant', error_description: 'Bad Request' }.to_json, 'Request failed! ERROR: invalid_grant ([withheld])'],
+        'an outage with an OAuth error' => [503, { error: 'temporarily_unavailable', error_description: 'Try later.' }.to_json, 'Request failed! ERROR: temporarily_unavailable ([withheld])'],
+        'an empty answer'               => [500, '', 'Request failed! (code: 500)'],
+        'an answer that is no JSON'     => [502, '<html>Bad Gateway</html>', 'Request failed! (code: 502)'],
+      }.each do |name, (status, body, message)|
+        it "fails on #{name}" do
+          stub_request(:post, token_url).to_return(status:, body:)
+
+          expect { described_class.authorize_tokens('123', '345', '567') }.to raise_error(Exceptions::UnprocessableContent, message)
+        end
+      end
+    end
+
+    describe '.refresh_token' do
+      let(:token) { { provider: 'google', type: 'XOAUTH2', client_id: '123', client_secret: '345', access_token: 'access-0', refresh_token: 'refresh-0', id_token: 'id-0', created_at: 51.minutes.ago } }
+
+      it 'keeps a token younger than 50 minutes without a request', :aggregate_failures do
+        fresh = token.merge(created_at: 49.minutes.ago)
+
+        expect(described_class.refresh_token(fresh)).to eq(fresh)
+        expect(a_request(:post, token_url)).not_to have_been_made
+      end
+
+      it 'posts the refresh token with the client and takes the access token and the time only, its refresh token kept', :aggregate_failures do
+        stub_request(:post, token_url).to_return(status: 200, body: answer.to_json)
+
+        expect(described_class.refresh_token(token)).to eq(token.merge(access_token: 'access-1', created_at: Time.zone.now))
+        expect(a_request(:post, token_url).with { |request| request.body == 'client_id=123&client_secret=345&refresh_token=refresh-0&grant_type=refresh_token' }).to have_been_made
+      end
+
+      it 'sends the form as it is, an empty client secret included' do
+        stub_request(:post, token_url).to_return(status: 200, body: answer.to_json)
+
+        described_class.refresh_token(token.merge(client_secret: nil))
+
+        expect(a_request(:post, token_url).with { |request| request.body == 'client_id=123&client_secret&refresh_token=refresh-0&grant_type=refresh_token' }).to have_been_made
+      end
+
+      {
+        'a refusal'                     => [400, { error: 'invalid_grant', error_description: 'Token has been expired or revoked.' }.to_json, 'Request failed! ERROR: invalid_grant ([withheld])'],
+        'an outage with an OAuth error' => [503, { error: 'temporarily_unavailable', error_description: 'Try later.' }.to_json, 'Request failed! ERROR: temporarily_unavailable ([withheld])'],
+        'an empty answer'               => [500, '', 'Request failed! (code: 500)'],
+      }.each do |name, (status, body, message)|
+        it "fails on #{name}" do
+          stub_request(:post, token_url).to_return(status:, body:)
+
+          expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, message)
+        end
+      end
+
+      it 'fails on an answer that is no JSON' do
+        stub_request(:post, token_url).to_return(status: 502, body: '<html>Bad Gateway</html>')
+
+        expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, 'Request failed! (code: 502)')
+      end
+
+      it 'fails on an answer without an access token' do
+        stub_request(:post, token_url).to_return(status: 200, body: answer.except('access_token').to_json)
+
+        expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, 'The authorization server answered without an access token.')
+      end
+
+      it 'fails on a redirect without sending the refresh token on', :aggregate_failures do
+        stub_request(:post, token_url).to_return(status: 301, headers: { 'Location' => 'https://elsewhere.example.com/token' })
+
+        expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, 'Request failed! (code: 0)')
+        expect(a_request(:any, %r{\Ahttps://elsewhere\.example\.com/})).not_to have_been_made
       end
     end
   end

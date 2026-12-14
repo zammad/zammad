@@ -230,7 +230,7 @@ class UserAgent
       )
     when Net::HTTPRedirection
       if options[:do_not_follow_redirects]
-        raise __('The server returned a redirect response, but the current operation does not allow redirects.')
+        raise RedirectNotAllowedError, __('The server returned a redirect response, but the current operation does not allow redirects.')
       end
 
       if count <= 0
@@ -397,9 +397,10 @@ class UserAgent
     rescue => e
       log(url, request, nil, options)
       Result.new(
-        error:   e.inspect,
-        success: false,
-        code:    0,
+        error:           e.inspect,
+        exception_class: e.class,
+        success:         false,
+        code:            0,
       )
     ensure
       http.finish if address_pinned && http.started?
@@ -422,6 +423,8 @@ class UserAgent
     end
   end
 
+  class RedirectNotAllowedError < StandardError; end
+
   class ResponseTooLargeError < StandardError
     def initialize(max_size)
       super("The response exceeds the allowed size of #{max_size} bytes.")
@@ -432,6 +435,10 @@ class UserAgent
 
     attr_reader :error, :body, :data, :code, :content_type, :header
 
+    # @!attribute exception_class [Class, nil] what the request raised, where it raised; its message may hold bytes of
+    #   the answer
+    attr_reader :exception_class
+
     def initialize(options)
       @success      = options[:success]
       @body         = options[:body]
@@ -440,6 +447,7 @@ class UserAgent
       @content_type = options[:content_type]
       @error        = options[:error]
       @header       = options[:header]
+      @exception_class = options[:exception_class]
     end
 
     def success?

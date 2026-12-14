@@ -242,7 +242,7 @@ RSpec.describe ExternalCredential::Microsoft365 do
             error_description: 'The OAuth client was not found.'
           }
         end
-        let(:exception_message) { 'Request failed! ERROR: invalid_client (The OAuth client was not found.)' }
+        let(:exception_message) { 'Request failed! ERROR: invalid_client ([withheld])' }
 
         include_examples 'failed attempt'
       end
@@ -259,6 +259,14 @@ RSpec.describe ExternalCredential::Microsoft365 do
         let(:response_status)   { 502 }
         let(:response_body)     { '<html>Bad Gateway</html>' }
         let(:exception_message) { 'Request failed! (code: 502)' }
+
+        include_examples 'failed attempt'
+      end
+
+      context '200 without an access token' do
+        let(:response_status)   { 200 }
+        let(:response_payload)  { token_response_payload.except('access_token') }
+        let(:exception_message) { 'No access_token for authorization request found!' }
 
         include_examples 'failed attempt'
       end
@@ -375,9 +383,14 @@ RSpec.describe ExternalCredential::Microsoft365 do
             error_description: 'The OAuth client was not found.'
           }
         end
-        let(:exception_message) { %r{The OAuth client was not found} }
+        let(:exception_message) { %r{ERROR: invalid_client} }
 
         include_examples 'failed attempt'
+
+        it 'keeps the stored tokens', :aggregate_failures do
+          expect { channel.refresh_xoauth2! }.to raise_error(Channel::XOAuth2RefreshError)
+          expect(channel.reload.options['auth']).to include('access_token' => access_token, 'refresh_token' => refresh_token)
+        end
       end
 
       context '500 Internal Server Error' do
@@ -498,6 +511,10 @@ RSpec.describe ExternalCredential::Microsoft365 do
       expect(url).to eq("#{authorize_url_with_tenant}&state=#{state}")
     end
 
+    it 'refuses a tenant that is no part of a path' do
+      expect { described_class.generate_authorize_url({ client_id: client_id, client_tenant: 'contoso#x' }) }.to raise_error(URI::InvalidComponentError)
+    end
+
     it 'includes code_challenge and S256 method when given' do
       url = described_class.generate_authorize_url({ client_id: client_id }, state: state, code_challenge: 'abc123')
       expect(url).to include('code_challenge=abc123', 'code_challenge_method=S256')
@@ -601,6 +618,183 @@ RSpec.describe ExternalCredential::Microsoft365 do
         it 'does not update the channel' do
           expect(notification_channel.reload.options[:auth][:client_secret]).to eq(channel_secret)
         end
+      end
+    end
+  end
+
+  describe 'token requests' do
+    let(:callback_url) { 'http://zammad.example.com/api/v1/external_credentials/microsoft365/callback' }
+    let(:credentials)  { { client_id: '123', client_secret: '345', client_tenant: 'tenant' } }
+    let(:answer)       { { 'access_token' => 'access-1', 'token_type' => 'Bearer', 'expires_in' => 3599, 'ext_expires_in' => 3599, 'scope' => 'scope-1', 'refresh_token' => 'refresh-1', 'id_token' => 'id-1' } }
+
+    def form(request)
+      Rack::Utils.parse_query(request.body)
+    end
+
+    before { freeze_time }
+
+    describe '.authorize_tokens' do
+      it 'posts the code with the client and the callback to the tenant, and gives every member of the answer with the time', :aggregate_failures do
+        stub_request(:post, token_url_with_tenant).to_return(status: 200, body: answer.to_json)
+
+        expect(described_class.authorize_tokens(credentials, '567')).to eq(answer.symbolize_keys.merge(created_at: Time.zone.now))
+        expect(a_request(:post, token_url_with_tenant).with { |request| form(request) == { 'client_secret' => '345', 'code' => '567', 'grant_type' => 'authorization_code', 'client_id' => '123', 'redirect_uri' => callback_url } }).to have_been_made
+      end
+
+      it 'leaves out a code that is nil, and sends one that is empty', :aggregate_failures do
+        stub_request(:post, token_url_with_tenant).to_return(status: 200, body: answer.to_json)
+
+        described_class.authorize_tokens(credentials, nil)
+        described_class.authorize_tokens(credentials, '')
+
+        expect(a_request(:post, token_url_with_tenant).with { |request| form(request).keys == %w[client_secret grant_type client_id redirect_uri] }).to have_been_made
+        expect(a_request(:post, token_url_with_tenant).with { |request| form(request).keys == %w[client_secret code grant_type client_id redirect_uri] && form(request)['code'] == '' }).to have_been_made
+      end
+
+      it 'sends the code verifier and no client secret for the multi-tenant app' do
+        stub_request(:post, token_url).to_return(status: 200, body: answer.to_json)
+
+        described_class.authorize_tokens({ client_id: '123' }, '567', code_verifier: 'verifier-1')
+
+        expect(a_request(:post, token_url).with { |request| form(request) == { 'code' => '567', 'grant_type' => 'authorization_code', 'client_id' => '123', 'redirect_uri' => callback_url, 'code_verifier' => 'verifier-1' } }).to have_been_made
+      end
+
+      {
+        'a refusal'                     => [400, { error: 'invalid_grant', error_description: 'Code expired.' }.to_json, 'Request failed! ERROR: invalid_grant ([withheld])'],
+        'an error at HTTP 200'          => [200, { error: 'invalid_grant', error_description: 'Code expired.' }.to_json, 'Request failed! ERROR: invalid_grant ([withheld])'],
+        'an outage with an OAuth error' => [503, { error: 'temporarily_unavailable', error_description: 'Try later.' }.to_json, 'Request failed! ERROR: temporarily_unavailable ([withheld])'],
+        'an empty answer'               => [500, '', 'Request failed! (code: 500)'],
+        'an answer that is no JSON'     => [502, '<html>Bad Gateway</html>', 'Request failed! (code: 502)'],
+      }.each do |name, (status, body, message)|
+        it "fails on #{name}" do
+          stub_request(:post, token_url_with_tenant).to_return(status:, body:)
+
+          expect { described_class.authorize_tokens(credentials, '567') }.to raise_error(Exceptions::UnprocessableContent, message)
+        end
+      end
+    end
+
+    describe 'a refusal whose answer holds a token' do
+      let(:leaked)  { 'eyJ0eXAiOiJKV1QifQ.eyJzdWIiOiJ1c2VyLTEyMzQ1In0.c2lnLTk4NzY1' }
+      let(:token)   { credentials.merge(provider: 'microsoft365', type: 'XOAUTH2', access_token: 'access-0', refresh_token: 'refresh-0', created_at: 51.minutes.ago) }
+      let(:refusal) { { error: 'invalid_grant', error_description: "AADSTS70000: The grant #{leaked} is invalid." }.to_json }
+      let(:logged)  { [] }
+
+      before do
+        stub_request(:post, token_url_with_tenant).to_return(status: 400, body: refusal)
+        allow(Rails.logger).to receive(:error).and_wrap_original { |_original, message = nil| logged << message }
+      end
+
+      it 'names the token neither in the failure of a sign-in nor in the log', :aggregate_failures do
+        expect { described_class.authorize_tokens(credentials, '567') }.to raise_error(Exceptions::UnprocessableContent, 'Request failed! ERROR: invalid_grant (AADSTS70000)')
+        expect(logged).to include(start_with('Request failed! ERROR: invalid_grant (AADSTS70000, params: '))
+        expect(logged.join).not_to include(leaked)
+      end
+
+      it 'names the token neither in the failure of a renewal nor in the log', :aggregate_failures do
+        expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, 'Request failed! ERROR: invalid_grant (AADSTS70000)')
+        expect(logged).to include(start_with('Request failed! ERROR: invalid_grant (AADSTS70000, params: '))
+        expect(logged.join).not_to include(leaked)
+      end
+    end
+
+    describe '.refresh_token' do
+      let(:token) { credentials.merge(provider: 'microsoft365', type: 'XOAUTH2', access_token: 'access-0', refresh_token: 'refresh-0', created_at: 51.minutes.ago) }
+
+      it 'keeps a token younger than 50 minutes without a request', :aggregate_failures do
+        fresh = token.merge(created_at: 49.minutes.ago)
+
+        expect(described_class.refresh_token(fresh)).to eq(fresh)
+        expect(a_request(:post, token_url_with_tenant)).not_to have_been_made
+      end
+
+      it 'posts the refresh token with the client to the tenant, without a scope, and stores every member of the answer with the time', :aggregate_failures do
+        stub_request(:post, token_url_with_tenant).to_return(status: 200, body: answer.to_json)
+
+        expect(described_class.refresh_token(token)).to eq(token.merge(answer.symbolize_keys).merge(created_at: Time.zone.now))
+        expect(a_request(:post, token_url_with_tenant).with { |request| form(request) == { 'client_id' => '123', 'client_secret' => '345', 'refresh_token' => 'refresh-0', 'grant_type' => 'refresh_token' } }).to have_been_made
+      end
+
+      it 'keeps the refresh token where the answer sends none' do
+        stub_request(:post, token_url_with_tenant).to_return(status: 200, body: answer.except('refresh_token').to_json)
+
+        expect(described_class.refresh_token(token)).to include(refresh_token: 'refresh-0', access_token: 'access-1')
+      end
+
+      [nil, ''].each do |value|
+        it "keeps the refresh token where the answer sends #{value.inspect} for it" do
+          stub_request(:post, token_url_with_tenant).to_return(status: 200, body: answer.merge('refresh_token' => value).to_json)
+
+          expect(described_class.refresh_token(token)).to include(refresh_token: 'refresh-0', access_token: 'access-1')
+        end
+      end
+
+      it 'sends no client secret for the multi-tenant app' do
+        stub_request(:post, token_url_with_tenant).to_return(status: 200, body: answer.to_json)
+
+        described_class.refresh_token(token.except(:client_secret))
+
+        expect(a_request(:post, token_url_with_tenant).with { |request| form(request).keys == %w[client_id refresh_token grant_type] }).to have_been_made
+      end
+
+      it 'leaves out a refresh token that is nil, and sends one that is empty', :aggregate_failures do
+        stub_request(:post, token_url_with_tenant).to_return(status: 200, body: answer.to_json)
+
+        described_class.refresh_token(token.merge(refresh_token: nil))
+        described_class.refresh_token(token.merge(refresh_token: ''))
+
+        expect(a_request(:post, token_url_with_tenant).with { |request| request.body == 'client_id=123&client_secret=345&grant_type=refresh_token' }).to have_been_made
+        expect(a_request(:post, token_url_with_tenant).with { |request| request.body == 'client_id=123&client_secret=345&refresh_token=&grant_type=refresh_token' }).to have_been_made
+      end
+
+      it 'gives the new refresh token for the credentials of the CI job' do
+        stub_request(:post, token_url).to_return(status: 200, body: answer.to_json)
+
+        expect(described_class.refresh_token({ created_at: 30.days.ago, client_id: '123', client_secret: '345', client_tenant: nil, refresh_token: 'refresh-0' })).to include(refresh_token: 'refresh-1')
+      end
+
+      {
+        'a refusal'                     => [400, { error: 'invalid_grant', error_description: 'Token expired.' }.to_json, 'Request failed! ERROR: invalid_grant ([withheld])'],
+        'an outage with an OAuth error' => [503, { error: 'temporarily_unavailable', error_description: 'Try later.' }.to_json, 'Request failed! ERROR: temporarily_unavailable ([withheld])'],
+        'an empty answer'               => [500, '', 'Request failed! (code: 500)'],
+        'an empty answer at HTTP 200'   => [200, '', 'Request failed! (code: 200)'],
+      }.each do |name, (status, body, message)|
+        it "fails on #{name}" do
+          stub_request(:post, token_url_with_tenant).to_return(status:, body:)
+
+          expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, message)
+        end
+      end
+
+      it 'fails on an answer that is no JSON' do
+        stub_request(:post, token_url_with_tenant).to_return(status: 502, body: '<html>Bad Gateway</html>')
+
+        expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, 'Request failed! (code: 502)')
+      end
+
+      it 'fails on an answer without an access token' do
+        stub_request(:post, token_url_with_tenant).to_return(status: 200, body: answer.except('access_token').to_json)
+
+        expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, 'The authorization server answered without an access token.')
+      end
+
+      it 'logs no byte of a broken answer', :aggregate_failures do
+        stub_request(:post, token_url_with_tenant).to_raise(Net::HTTPBadResponse.new('wrong status line: "{\"access_token\":\"sk-made-up-token\"}"'))
+        allow(Rails.logger).to receive(:error)
+
+        expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, 'Request failed! (code: 0)')
+        expect(Rails.logger).to have_received(:error).with('OAuth token request failed: The token request got no usable answer (Net::HTTPBadResponse).')
+        expect(Rails.logger).not_to have_received(:error).with(%r{sk-made-up-token})
+      end
+
+      it 'fails on a redirect without sending the refresh token on', :aggregate_failures do
+        stub_request(:post, token_url_with_tenant).to_return(status: 302, headers: { 'Location' => 'https://elsewhere.example.com/token' })
+
+        allow(Rails.logger).to receive(:error)
+
+        expect { described_class.refresh_token(token) }.to raise_error(RuntimeError, 'Request failed! (code: 0)')
+        expect(a_request(:any, %r{\Ahttps://elsewhere\.example\.com/})).not_to have_been_made
+        expect(Rails.logger).to have_received(:error).with(%r{OAuth token request failed: .*redirect})
       end
     end
   end

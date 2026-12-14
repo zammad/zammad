@@ -11,12 +11,14 @@ def update_ci_variable(credentials_class, name)
     refresh_token: ENV[name],
   )
 
-  if !result[:refresh_token].presence
-    pp result
+  # The job log is read by everyone who can see the pipeline: no token goes there.
+  # The result keeps the token sent when the answer brings no new one.
+  if result[:refresh_token].blank? || result[:refresh_token] == ENV[name]
+    puts "The answer carried only: #{result.keys.join(', ')}"
     raise "Error: a new #{name} could not be found."
   end
 
-  puts "Trying to update the corresponding CI variable with the new token #{result[:refresh_token]}..."
+  puts 'Trying to update the corresponding CI variable with the new token...'
 
   api_result = UserAgent.put(
     "#{ENV['CI_API_V4_URL']}/projects/#{ENV['CI_PROJECT_ID']}/variables/#{name}",
@@ -24,15 +26,17 @@ def update_ci_variable(credentials_class, name)
       value: result[:refresh_token],
     },
     {
-      headers: {
+      headers:                 {
         'PRIVATE-TOKEN' => ENV['CI_VARIABLE_UPDATE_TOKEN']
-      }
+      },
+      # A redirect would repeat the request elsewhere, the new token in its query and the update token in its header.
+      do_not_follow_redirects: true,
     },
   )
 
   return if api_result.success?
 
-  pp api_result
+  puts "The update failed with HTTP #{api_result.code}."
   raise 'Error: the CI variable could not be updated. Please make sure that CI_VARIABLE_UPDATE_TOKEN has a valid token.'
 
 end

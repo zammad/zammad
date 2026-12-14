@@ -1,6 +1,8 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 class ExternalCredential::Exchange
+  # What Microsoft's identity platform sends to name a refused request; the rest of an answer may carry tokens.
+  LOGGED_FAILURE_MEMBERS = %w[error error_description error_codes error_uri suberror timestamp trace_id correlation_id].freeze
 
   def self.app_verify(params)
     request_account_to_link(params, false)
@@ -81,32 +83,23 @@ class ExternalCredential::Exchange
 
     tenant = credentials[:client_tenant].presence || 'common'
 
-    uri = URI::HTTPS.build(
-      host:  'login.microsoftonline.com',
-      path:  "/#{tenant}/oauth2/v2.0/authorize",
-      query: params.to_query
-    )
+    endpoint = URI::HTTPS.build(host: 'login.microsoftonline.com', path: "/#{tenant}/oauth2/v2.0/authorize")
 
-    uri.to_s
+    # Sorted, as the URL has always been built.
+    UserAgent::OAuthClient.authorization_url(endpoint.to_s, params.sort.to_h)
   end
 
   def self.authorize_tokens(credentials, authorization_code)
     uri    = authorize_tokens_uri(credentials[:client_tenant])
     params = authorize_tokens_params(credentials, authorization_code)
 
-    response = UserAgent.post(uri.to_s, params)
-    if response.code != 200 && response.body.blank?
-      raise "Request failed! (code: #{response.code})"
-    end
+    tokens = UserAgent::OAuthClient.exchange_code(uri.to_s, code: authorization_code, params:)
 
-    result = JSON.parse(response.body)
-    if result['error'] && response.code != 200
-      raise "Request failed! ERROR: #{result['error']} (#{result['error_description']})"
-    end
+    tokens.answer.symbolize_keys.merge(created_at: Time.zone.now)
+  rescue UserAgent::OAuthClient::Error => e
+    raise Exceptions::UnprocessableContent, ExternalCredential::Base::OAuthFailure.sign_in_message(e) if ExternalCredential::Base::OAuthFailure.missing_member?(e)
 
-    result[:created_at] = Time.zone.now
-
-    result.symbolize_keys
+    raise ExternalCredential::Base::OAuthFailure.message(e)
   end
 
   def self.authorize_tokens_params(credentials, authorization_code)
@@ -136,49 +129,9 @@ class ExternalCredential::Exchange
     params = refresh_token_params(config)
     uri    = refresh_token_uri(config)
 
-    response = UserAgent.post(uri.to_s, params)
-    if response.code != 200 && response.body.blank?
-      HttpLog.create(
-        direction:     'out',
-        facility:      'EWS',
-        url:           uri,
-        status:        response.code,
-        ip:            nil,
-        request:       { content: params.except(:client_secret, :refresh_token) },
-        response:      { content: false },
-        method:        'refresh_token',
-        created_by_id: 1,
-        updated_by_id: 1,
-      )
+    tokens = UserAgent::OAuthClient.refresh(uri.to_s, refresh_token: config[:refresh_token], params:)
 
-      config_state(response.code)
-
-      Rails.logger.error "Exchange refresh token: Request failed! (code: #{response.code})"
-      raise "Request failed! (code: #{response.code})"
-    end
-
-    result = JSON.parse(response.body)
-    if result['error'] && response.code != 200
-      HttpLog.create(
-        direction:     'out',
-        facility:      'EWS',
-        url:           uri,
-        status:        response.code,
-        ip:            nil,
-        request:       { content: params.except(:client_secret, :refresh_token) },
-        response:      { content: result },
-        method:        'refresh_token',
-        created_by_id: 1,
-        updated_by_id: 1,
-      )
-
-      config_state(response.code)
-
-      Rails.logger.error "Exchange refresh token: Request failed! ERROR: #{result['error']} (#{result['error_description']})"
-      raise "Request failed! ERROR: #{result['error']} (#{result['error_description']})"
-    end
-
-    config = config.merge(result.symbolize_keys).merge(
+    config = config.merge(tokens.renewal.symbolize_keys).merge(
       created_at: Time.zone.now,
       status:     200,
     )
@@ -186,6 +139,30 @@ class ExternalCredential::Exchange
     Setting.set('exchange_oauth', config)
 
     config
+  rescue UserAgent::OAuthClient::Error => e
+    failed_refresh(e, uri, params)
+  end
+
+  def self.failed_refresh(error, uri, params)
+    HttpLog.create(
+      direction:     'out',
+      facility:      'EWS',
+      url:           uri,
+      status:        error.status,
+      ip:            nil,
+      request:       { content: params.except(:client_secret, :refresh_token) },
+      response:      { content: error.oauth_error.present? ? ExternalCredential::Base::OAuthFailure.logged_answer(error, LOGGED_FAILURE_MEMBERS) : false },
+      method:        'refresh_token',
+      created_by_id: 1,
+      updated_by_id: 1,
+    )
+
+    # The integration's page reads 200 as working.
+    config_state(error.status == 200 ? 0 : error.status)
+
+    message = ExternalCredential::Base::OAuthFailure.message(error)
+    Rails.logger.error "Exchange refresh token: #{message}"
+    raise message
   end
 
   def self.config_state(status)

@@ -49,8 +49,55 @@ RSpec.describe ExternalCredential::Microsoft365HVE do
 
       before { stub_request(:post, token_url).to_return(status: 400, body: token_body) }
 
-      it 'raises the reason' do
-        expect { described_class.request_token(address) }.to raise_error(Exceptions::UnprocessableContent, 'AADSTS700016: Application not found.')
+      it 'raises its code' do
+        expect { described_class.request_token(address) }.to raise_error(Exceptions::UnprocessableContent, 'Request failed! ERROR: unauthorized_client (AADSTS700016)')
+      end
+    end
+
+    context 'when Microsoft echoes a token in its answer' do
+      let(:token_body) { { error: 'invalid_grant', error_description: 'AADSTS70000: Bad grant eyJ0eXAiOiJKV1QifQ.eyJzdWIiOiJ1c2VyLTEyMzQ1In0.c2lnLTk4NzY1' }.to_json }
+
+      before do
+        stub_request(:post, token_url).to_return(status: 400, body: token_body)
+        allow(Rails.logger).to receive(:error)
+      end
+
+      it 'neither raises nor logs it', :aggregate_failures do
+        expect { described_class.request_token(address) }.to raise_error(Exceptions::UnprocessableContent, 'Request failed! ERROR: invalid_grant (AADSTS70000)')
+        expect(Rails.logger).not_to have_received(:error).with(%r{eyJ0eXAi})
+      end
+    end
+
+    it 'gives the auth options of the channel and nothing else' do
+      freeze_time
+
+      expect(described_class.request_token(address)).to eq(provider: 'microsoft365_hve', type: 'XOAUTH2', client_tenant: 'example.com', access_token: 'hve_token', expires_in: 3599, created_at: Time.zone.now)
+    end
+
+    {
+      'a refusal without a reason'          => [400, { error: 'unauthorized_client' }.to_json, 'Request failed! ERROR: unauthorized_client'],
+      'an outage with a reason'             => [503, { error: 'temporarily_unavailable', error_description: 'AADSTS50000: Try later.' }.to_json, 'Request failed! ERROR: temporarily_unavailable (AADSTS50000)'],
+      'an empty answer'                     => [500, '', 'Request failed! (code: 500)'],
+      'an answer that is no JSON'           => [502, '<html>Bad Gateway</html>', 'Request failed! (code: 502)'],
+      'a successful answer without a token' => [200, { token_type: 'Bearer', expires_in: 3599 }.to_json, 'The authorization server answered without an access token.'],
+    }.each do |name, (status, body, message)|
+      context "with #{name}" do
+        before { stub_request(:post, token_url).to_return(status:, body:) }
+
+        it 'raises' do
+          expect { described_class.request_token(address) }.to raise_error(Exceptions::UnprocessableContent, message)
+        end
+      end
+    end
+
+    context 'with a broken answer' do
+      before { stub_request(:post, token_url).to_raise(Net::HTTPBadResponse.new('wrong status line: "{\"access_token\":\"sk-made-up-token\"}"')) }
+
+      it 'logs no byte of it', :aggregate_failures do
+        allow(Rails.logger).to receive(:error)
+
+        expect { described_class.request_token(address) }.to raise_error(Exceptions::UnprocessableContent, 'Request failed! (code: 0)')
+        expect(Rails.logger).not_to have_received(:error).with(%r{sk-made-up-token})
       end
     end
 
