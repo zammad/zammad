@@ -64,6 +64,58 @@ RSpec.shared_examples 'FormUpdater::StoresTaskbarState' do |taskbar_key:, taskba
         include_examples 'stores the form value of the field'
       end
 
+      context 'when replaying the reset of another tab' do
+        let(:additional_data) { { 'taskbarId' => Gql::ZammadSchema.id_from_object(taskbar), 'remoteTaskbarStateReset' => true } }
+
+        it 'leaves the clean state alone' do
+          expect { resolved_result.resolve }.not_to change { taskbar.reload.updated_at }
+        end
+
+        context 'with a draft stored after the reset' do
+          let(:taskbar) { create(:taskbar, key: taskbar_key, callback: taskbar_callback, user_id: user.id, state: { 'title' => 'Draft title' }) }
+
+          include_examples 'stores the form value of the field'
+        end
+
+        # Another request of the same tab, e.g. the refresh after a ticket update, can store a draft
+        #   after this one loaded the taskbar.
+        context 'with a draft stored while the request runs' do
+          before do
+            resolved_result.send(:current_taskbar)
+            Taskbar.find(taskbar.id).update!(state: { 'title' => 'Draft title' })
+          end
+
+          include_examples 'stores the form value of the field'
+        end
+
+        context 'with a draft cleared while the request runs' do
+          let(:taskbar) { create(:taskbar, key: taskbar_key, callback: taskbar_callback, user_id: user.id, state: { 'title' => 'Draft title' }) }
+
+          before do
+            resolved_result.send(:current_taskbar)
+            Taskbar.find(taskbar.id).update!(state: {})
+          end
+
+          it 'leaves the clean state alone' do
+            expect { resolved_result.resolve }.not_to change { taskbar.reload.updated_at }
+          end
+        end
+
+        context 'with the taskbar closed while the request runs' do
+          let(:taskbar) { create(:taskbar, key: taskbar_key, callback: taskbar_callback, user_id: user.id, state: { 'title' => 'Draft title' }) }
+
+          before do
+            resolved_result.send(:current_taskbar)
+            Taskbar.find(taskbar.id).destroy!
+          end
+
+          it 'stores nothing', :aggregate_failures do
+            expect { resolved_result.resolve }.not_to raise_error
+            expect(Taskbar).not_to exist(taskbar.id)
+          end
+        end
+      end
+
       context 'with articleSenderType field' do
         let(:data)         { { 'articleSenderType' => 'phone-in' } }
         let(:field_name)   { 'formSenderType' }

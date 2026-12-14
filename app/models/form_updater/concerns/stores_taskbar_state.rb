@@ -71,7 +71,24 @@ module FormUpdater::Concerns::StoresTaskbarState
 
     after_store_taskbar_preperation(state) if self.class.method_defined?(:after_store_taskbar_preperation)
 
-    current_taskbar.update!(state:)
+    if remote_taskbar_state_reset?
+      store_remote_taskbar_state_reset(state)
+    else
+      current_taskbar.update!(state:)
+    end
+  end
+
+  # The other tab stored the clean state already, unless a draft landed on top of it - possibly from
+  #   another request of this tab after this one loaded the taskbar, so the current row decides.
+  def store_remote_taskbar_state_reset(state)
+    Taskbar.transaction do
+      taskbar = Taskbar.lock.find_by(id: current_taskbar.id)
+      taskbar.update!(state:) if taskbar&.state_changed?
+    end
+  end
+
+  def remote_taskbar_state_reset?
+    meta.dig(:additional_data, 'remoteTaskbarStateReset') == true
   end
 
   def prepared_data

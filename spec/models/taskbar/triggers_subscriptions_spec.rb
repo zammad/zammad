@@ -108,6 +108,37 @@ RSpec.describe Taskbar::TriggersSubscriptions, :aggregate_failures, performs_job
       end
     end
 
+    # The form ID selects the upload cache whose attachments the other tab takes over.
+    context 'with a state that changes only in its form ID' do
+      let(:taskbar) { create(:taskbar, :with_ticket, ticket:, user:, state: { 'form_id' => SecureRandom.uuid, 'ticket' => { 'title' => 'Draft title' } }) }
+
+      it 'reports a change' do
+        taskbar.state = { 'form_id' => SecureRandom.uuid, 'ticket' => { 'title' => 'Draft title' } }
+        taskbar.save!
+        perform_enqueued_jobs
+        expect(Gql::Subscriptions::User::Current::TaskbarItemStateUpdates)
+          .to have_received(:trigger).with({ state_update_type: 'changed' }, any_args)
+      end
+    end
+
+    # Two form updater requests of two tabs load the taskbar before either of them stores.
+    context 'with overlapping stores of two tabs' do
+      let(:taskbar) { create(:taskbar, :with_ticket, ticket:, user:, state: { 'form_id' => SecureRandom.uuid, 'ticket' => {} }) }
+
+      it 'reports the change and the reset' do
+        stale_taskbar = Taskbar.find(taskbar.id)
+
+        taskbar.update!(state: { 'form_id' => taskbar.state['form_id'], 'ticket' => { 'priority_id' => 3 } })
+        stale_taskbar.update!(state: { 'form_id' => SecureRandom.uuid, 'ticket' => {} })
+        perform_enqueued_jobs
+
+        expect(Gql::Subscriptions::User::Current::TaskbarItemStateUpdates)
+          .to have_received(:trigger).with({ state_update_type: 'changed' }, any_args).ordered
+        expect(Gql::Subscriptions::User::Current::TaskbarItemStateUpdates)
+          .to have_received(:trigger).with({ state_update_type: 'reset' }, any_args).ordered
+      end
+    end
+
     context 'with mobile app' do
       let(:taskbar) { create(:taskbar, :with_ticket, ticket:, user:, app: 'mobile') }
 

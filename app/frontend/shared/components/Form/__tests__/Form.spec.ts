@@ -1244,6 +1244,39 @@ describe('Form.vue - Reset', () => {
     )
   })
 
+  it('passes the form updater options of a reset along', async () => {
+    const mockFormUpdaterApi = mockGraphQLApi(FormUpdaterDocument).willResolve({
+      formUpdater: {
+        fields: {},
+        flags: {},
+      },
+    })
+
+    const { form } = await renderTicketCreateForm({
+      formUpdaterId: EnumFormUpdaterId.FormUpdaterUpdaterTicketCreate,
+    })
+
+    await waitUntil(() => form.value.formNode)
+    await getNode('form-ticket-create')?.settled
+
+    form.value.resetForm(
+      {},
+      { formUpdaterOptions: { additionalParams: { remoteTaskbarStateReset: true } } },
+    )
+    await waitForNextTick()
+
+    await waitUntil(() => mockFormUpdaterApi.calls.resolve === 2)
+
+    expect(mockFormUpdaterApi.spies.resolve).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        meta: expect.objectContaining({
+          reset: true,
+          additionalData: { remoteTaskbarStateReset: true },
+        }),
+      }),
+    )
+  })
+
   it('correctly resets state to dirty when form is submitted', async () => {
     const onSubmit = vi.fn().mockResolvedValue(true)
     const { view, form } = await renderTicketCreateForm({ onSubmit })

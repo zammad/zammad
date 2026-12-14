@@ -601,7 +601,7 @@ const resetForm = (data: FormResetData = {}, options: FormResetOptions = {}) => 
   if (!formNode.value) return
 
   const { object, values: valuesForReset } = data
-  const { resetDirty = true, resetFlags = true, groupNode } = options
+  const { resetDirty = true, resetFlags = true, groupNode, formUpdaterOptions } = options
 
   formResetRunning.value = true
 
@@ -653,7 +653,12 @@ const resetForm = (data: FormResetData = {}, options: FormResetOptions = {}) => 
     formResetRunning.value = false
 
     // Trigger the formUpdater, when the reset is done.
-    handlesFormUpdater(resetDirty ? 'form-reset' : 'form-refresh')
+    handlesFormUpdater(
+      resetDirty ? 'form-reset' : 'form-refresh',
+      undefined,
+      undefined,
+      formUpdaterOptions,
+    )
   })
 }
 

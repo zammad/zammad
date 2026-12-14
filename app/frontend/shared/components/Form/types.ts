@@ -261,6 +261,10 @@ export interface FormResetOptions {
    */
   resetFlags?: boolean
   groupNode?: FormKitNode
+  /**
+   * Options for the form updater request which follows the reset.
+   */
+  formUpdaterOptions?: FormUpdaterOptions
 }
 
 export interface FormRef {

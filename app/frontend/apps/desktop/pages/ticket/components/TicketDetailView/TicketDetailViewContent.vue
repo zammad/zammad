@@ -276,12 +276,17 @@ useTaskbarTabStateUpdates(currentTaskbarTabId, form, triggerFormUpdater, async (
 
   currentArticleType.value = undefined
 
+  // Storing the clean state again under the own form ID would tell the other tab to reset in turn,
+  //   and the two tabs would reset each other without end.
   nextTick(() => {
-    formReset({
-      values: {
-        article: ticketArticleDefaultValues,
+    formReset(
+      {
+        values: {
+          article: ticketArticleDefaultValues,
+        },
       },
-    })
+      { formUpdaterOptions: { additionalParams: { remoteTaskbarStateReset: true } } },
+    )
   })
 })
 
