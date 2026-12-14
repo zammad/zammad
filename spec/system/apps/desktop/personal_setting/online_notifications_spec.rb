@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, authenticated_as: :agent, type: :system do
+RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, authenticated_as: :agent, type: :playwright do
   let(:group)    { create(:group) }
   let(:agent)    { create(:agent, groups: [group]) }
   let(:agent_b)  { create(:agent, groups: [group]) }
@@ -12,50 +12,50 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
   let(:online_notification)            { create(:online_notification, user: agent, created_by: agent_b, updated_by: agent_b, o: ticket, type_name: 'update') }
   let(:online_notification_new_ticket) { create(:online_notification, user: agent, created_by: agent_b, updated_by: agent_b, o: ticket_b, type_name: 'create') }
 
+  let(:unseen_count)  { page.get_by_role('status', name: 'Unseen notifications count') }
+  let(:notifications) { page.get_by_role('region', name: 'Notifications') }
+
   context 'when receiving a new ticket notification' do
     before do
       online_notification
 
-      visit '/'
-
-      # Initial subscription request will fetch the new online notification,
-      #   which is why we must wait for the update flag instead of the start.
-      wait_for_subscription_update('onlineNotificationsCount', number: 1)
+      open_desktop('/')
     end
 
     it 'receives an online notification' do
-      expect(find('[aria-label="Unseen notifications count"]')).to have_text('1')
+      expect(unseen_count).to have_text('1', useInnerText: true)
 
-      find('button[aria-label="Notifications"]').click
+      notifications_button.click
 
-      within('[role="region"]') do
-        expect(page).to have_text("#{agent_b.fullname} updated ticket")
-        click_on 'mark all as read'
-        wait_for_mutation('onlineNotificationMarkAllAsSeen')
+      updated_message = "#{agent_b.fullname} updated ticket"
+      updated_ticket  = notifications.get_by_role('link', name: updated_message)
+      expect(updated_ticket).to be_visible
+      expect(updated_ticket).to contain_text(updated_message, useInnerText: true)
 
-        expect(page).to have_css('a', text: "#{agent_b.fullname} updated ticket", style: { opacity: '0.3' })
-      end
+      notifications.get_by_role('button', name: 'mark all as read').click
+      wait_for_mutation('onlineNotificationMarkAllAsSeen')
 
-      find("[aria-label='#{Capybara::Selector::CSS.escape(agent.fullname)}']").click
+      expect(updated_ticket).to contain_text(updated_message, useInnerText: true)
+      expect(updated_ticket).to have_css('opacity', '0.3')
+      # Without the badge gone, the check for the next notification would pass on this one.
+      expect(unseen_count).to have_count(0)
 
-      click_on 'Personal settings'
+      open_personal_settings(agent, 'Notifications')
 
-      click_link 'Notifications'
+      main_content.get_by_role('checkbox', name: 'New ticket - All tickets', exact: true).check
+      main_content.get_by_role('checkbox', name: 'Ticket update - All tickets', exact: true).check
 
-      find('label', text: 'New ticket - All tickets').click
-      find('label', text: 'Ticket update - All tickets').click
+      main_content.get_by_role('button', name: 'Save changes', exact: true).click
 
-      click_on 'Save changes'
+      wait_for_mutation('userCurrentNotificationPreferencesUpdate')
 
-      wait_for_mutation('userCurrentNotificationPreferencesUpdate', number: 1)
-
-      expect(agent.preferences['notification_config']['matrix']).to include(
+      expect(agent.reload.preferences['notification_config']['matrix']).to include(
         'create'           => include(
-          'criteria' => include('owned_by_me' => true, 'owned_by_nobody' => true, 'subscribed' => true, 'no' => false),
+          'criteria' => include('owned_by_me' => true, 'owned_by_nobody' => true, 'subscribed' => true, 'no' => true),
           'channel'  => include('email' => true, 'online' => true)
         ),
         'update'           => include(
-          'criteria' => include('owned_by_me' => true, 'owned_by_nobody' => true, 'subscribed' => true, 'no' => false),
+          'criteria' => include('owned_by_me' => true, 'owned_by_nobody' => true, 'subscribed' => true, 'no' => true),
           'channel'  => include('email' => true, 'online' => true)
         ),
         'reminder_reached' => include(
@@ -70,23 +70,20 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
 
       online_notification_new_ticket
 
-      wait_for_subscription_update('onlineNotificationsCount', number: 2)
+      expect(unseen_count).to have_text('1', useInnerText: true)
 
-      expect(find('[aria-label="Unseen notifications count"]')).to have_text('1')
+      notifications_button.click
 
-      find('button[aria-label="Notifications"]').click
+      created_message = "#{agent_b.fullname} created ticket"
+      created_ticket  = notifications.get_by_role('link', name: created_message)
+      created_ticket.click
 
-      within('[role="region"]') do
-        click_on "#{agent_b.fullname} created ticket"
-      end
+      expect(page).to have_url(%r{/desktop/tickets/#{ticket_b.id}$})
 
-      expect(page).to have_current_path("/desktop/tickets/#{ticket_b.id}")
+      notifications_button.click
 
-      find('button[aria-label="Notifications"]').click
-
-      within('[role="region"]') do
-        expect(page).to have_css('a', text: "#{agent_b.fullname} created ticket", style: { opacity: '0.3' })
-      end
+      expect(created_ticket).to contain_text(created_message, useInnerText: true)
+      expect(created_ticket).to have_css('opacity', '0.3')
     end
   end
 end

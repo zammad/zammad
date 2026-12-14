@@ -5,17 +5,10 @@ require 'rails_helper'
 RSpec.describe 'Desktop > Personal Setting > Profile', app: :desktop_view, authenticated_as: :agent, type: :playwright do
   let(:agent) { create(:agent) }
 
-  let(:theme)     { page.locator('html') }
-  let(:user_menu) { page.get_by_role('button', name: agent.fullname, exact: true) }
+  let(:theme) { page.locator('html') }
 
   before do
     open_desktop('/')
-    user_menu.click
-  end
-
-  def open_personal_settings(section)
-    page.get_by_role('link', name: 'Personal settings').click
-    page.get_by_role('complementary', name: 'Personal settings').get_by_role('link', name: section, exact: true).click
   end
 
   describe 'appearance selection' do
@@ -24,6 +17,7 @@ RSpec.describe 'Desktop > Personal Setting > Profile', app: :desktop_view, authe
       default_theme = page.evaluate("matchMedia('(prefers-color-scheme: dark)').matches") ? 'dark' : 'light'
       expect(theme).to have_attribute('data-theme', default_theme)
 
+      user_menu(agent).click
       appearance = page.get_by_role('button', name: 'Appearance')
 
       appearance.click
@@ -38,7 +32,7 @@ RSpec.describe 'Desktop > Personal Setting > Profile', app: :desktop_view, authe
 
   describe 'language selection' do
     it 'user can change language' do
-      open_personal_settings('Language')
+      open_personal_settings(agent, 'Language')
 
       select_option('User interface language', 'Deutsch')
 
@@ -52,7 +46,7 @@ RSpec.describe 'Desktop > Personal Setting > Profile', app: :desktop_view, authe
     end
 
     it 'user can change overview order' do
-      open_personal_settings('Overviews')
+      open_personal_settings(agent, 'Overviews')
 
       overviews = main_content.get_by_role('list', name: 'Overview order list').get_by_role('listitem')
 
@@ -73,7 +67,7 @@ RSpec.describe 'Desktop > Personal Setting > Profile', app: :desktop_view, authe
     let(:agent) { create(:agent, firstname: 'Jane', lastname: 'Doe') }
 
     it 'user can upload avatar' do
-      open_personal_settings('Avatar')
+      open_personal_settings(agent, 'Avatar')
 
       expect(main_content).to contain_text('JD')
       file_chooser = page.expect_file_chooser { main_content.get_by_role('button', name: 'Upload').click }
@@ -86,7 +80,7 @@ RSpec.describe 'Desktop > Personal Setting > Profile', app: :desktop_view, authe
       expect(notification('Your avatar has been uploaded')).to be_visible
 
       # The avatar inside the user menu is hidden from assistive technology, the button names the user.
-      expect(user_menu.get_by_label("Avatar (#{agent.fullname})", exact: true))
+      expect(user_menu(agent).get_by_label("Avatar (#{agent.fullname})", exact: true))
         .to have_css('background-image', %r{/api/v1/users/image/#{Avatar.last.store_hash}})
     end
   end
@@ -101,7 +95,7 @@ RSpec.describe 'Desktop > Personal Setting > Profile', app: :desktop_view, authe
       ticket.update_columns(escalation_at: 2.weeks.from_now)
       escalated_ticket.update_columns(escalation_at: 2.weeks.ago)
 
-      open_personal_settings('Calendar')
+      open_personal_settings(agent, 'Calendar')
     end
 
     def subscription_url(label)

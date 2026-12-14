@@ -18,6 +18,13 @@ module PlaywrightNative
       wait_for_form_to_settle("form-ticket-edit-#{ticket.id}")
     end
 
+    # In-app navigation through the user menu, the app state survives.
+    def open_personal_settings(user, section)
+      user_menu(user).click
+      page.get_by_role('link', name: 'Personal settings').click
+      page.get_by_role('complementary', name: 'Personal settings').get_by_role('link', name: section, exact: true).click
+    end
+
     # The reloaded app has to load again, like after open_desktop and open_mobile.
     def reload_page
       page.reload

@@ -18,6 +18,15 @@ module PlaywrightNative
       page.get_by_role('complementary', name: 'Content sidebar')
     end
 
+    # The button of the user menu is named after the user.
+    def user_menu(user)
+      page.get_by_role('button', name: user.fullname, exact: true)
+    end
+
+    def notifications_button
+      page.get_by_role('button', name: 'Notifications', exact: true)
+    end
+
     def flyout(title)
       page.get_by_role('complementary', name: title, exact: true)
     end

@@ -129,8 +129,66 @@ module PlaywrightNative
       end
     end
   end
+
+  # Built on `field` and `after_form_update_of` of the form helpers. The date format and the
+  #   picker's labels follow the user's locale, the helpers know only en-US.
+  module DateFieldHelpers
+    # The typed input of a date field, its value is MM/DD/YYYY.
+    def date_input(label, within: page)
+      field(label, within:).get_by_role('spinbutton')
+    end
+
+    # Picks the date in the date picker. The walk goes up to the year view and back down, so any
+    #   date takes a known number of clicks. The picker is teleported to the end of the document.
+    def pick_date(label, date, within: page)
+      ensure_en_us_locale
+      outer = field(label, within:)
+
+      after_form_update_of(outer) do
+        outer.get_by_role('button', name: %r{^(Choose|Change) date}).click
+
+        picker = page.get_by_role('dialog', name: 'Choose date')
+        picker.get_by_role('button', name: 'Open the months overlay').click
+        picker.get_by_role('button', name: 'Open the years overlay').click
+
+        years   = picker.get_by_role('grid', name: 'The year picker')
+        decades = (date.year / 10) - (years.get_by_role('button').first.inner_text.to_i / 10)
+        decades.abs.times { picker.get_by_role('button', name: "#{decades.positive? ? 'Next' : 'Previous'} decade").click }
+
+        years.get_by_role('button', name: date.year.to_s, exact: true).click
+        picker.get_by_role('button', name: date.strftime('%B %Y'), exact: true).click
+        picker.get_by_role('button', name: "#{date.strftime('%A, %B')} #{date.day.ordinalize}, #{date.year}", exact: true).click
+
+        expect(picker).to have_count(0)
+      end
+    end
+
+    # Types the date with keys only, a click would open the picker. Tab leaves the field and
+    #   settles the entry.
+    def type_date(label, date, within: page)
+      ensure_en_us_locale
+      outer = field(label, within:)
+      input = date_input(label, within:)
+
+      after_form_update_of(outer) do
+        input.press('Home')
+        input.press_sequentially(date.strftime('%m%d%Y'))
+        input.press('Tab')
+      end
+    end
+
+    private
+
+    def ensure_en_us_locale
+      locale = page.locator('html').get_attribute('lang')
+      return if locale == 'en-us'
+
+      raise "The date helpers know only the en-US locale, the page uses #{locale}."
+    end
+  end
 end
 
 RSpec.configure do |config|
   config.include PlaywrightNative::FormHelpers, type: :playwright
+  config.include PlaywrightNative::DateFieldHelpers, type: :playwright
 end

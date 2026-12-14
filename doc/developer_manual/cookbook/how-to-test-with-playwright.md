@@ -56,6 +56,9 @@ has loaded. `reload_page` reloads the page and waits the same way. An example wi
 `open_desktop_ticket(ticket)` opens a ticket of the desktop view and waits until its form
 is ready for input.
 
+`open_personal_settings(user, section)` opens a section of the personal settings through
+the user menu. It navigates inside the app, so the app state survives.
+
 ### Several tabs
 
 `open_tab` opens another tab of the same browser, it shares the login and the storage
@@ -121,6 +124,8 @@ Page areas (`spec/support/playwright/page_areas.rb`):
 | `page_navigation`      | the left navigation                                      |
 | `main_sidebar`         | the left sidebar with the quick search                   |
 | `content_sidebar`      | the sidebar next to the content, e.g. of a ticket        |
+| `user_menu(user)`      | the button of the user menu, named after the user        |
+| `notifications_button` | the bell that opens the online notifications             |
 | `flyout(title)`        | the flyout with this title                               |
 | `notification(text)`   | the notification with this text                          |
 | `table_rows(caption)`  | the body rows of the table with this caption             |
@@ -140,7 +145,14 @@ expect(selected_options('Priority')).to have_text('3 high')
 type_in_editor('Text', 'Bold text', :enter)             # a symbol presses that key
 mention_in_editor('Text', agent)                        # picks the user from the suggestions
 expect(editor('Text')).to contain_text('Bold text')
+pick_date('Expiration date', Date.tomorrow)             # through the date picker
+type_date('Expiration date', Date.tomorrow)             # typed with keys only
+expect(date_input('Expiration date')).to have_value(Date.tomorrow.strftime('%m/%d/%Y'))
 ```
+
+The date helpers handle date fields, not the time part of a date and time field. They know
+only the en-US locale (`MM/DD/YYYY`, en-US picker labels) and fail for a user with another
+locale.
 
 `type_in_editor` waits until the editor is ready and clicks it only if it has no focus
 yet, so a cursor placed before stays where it is.

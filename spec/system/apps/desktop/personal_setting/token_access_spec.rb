@@ -2,20 +2,27 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Desktop > Personal Setting > Token Access', app: :desktop_view, authenticated_as: :agent, type: :system do
-  let(:agent) { create(:agent) }
+RSpec.describe 'Desktop > Personal Setting > Token Access', app: :desktop_view, authenticated_as: :agent, type: :playwright do
+  let(:agent)     { create(:agent) }
+  let(:new_token) { flyout('New personal access token') }
 
   def open_new_token_flyout
-    visit '/personal-setting/token-access'
-    click_on 'New personal access token'
+    open_desktop('/personal-setting/token-access')
+    main_content.get_by_role('button', name: 'New personal access token').click
   end
 
-  def permission_switch(name)
-    find("[role=\"switch\"][id$=\"_#{name}\"]")
+  # The badge with the permission key names the row; exact matching is case-sensitive, so the
+  #   key `ticket` does not match the label `Ticket`. Collapsed children are hidden.
+  def permission(name)
+    new_token.get_by_role('treeitem').filter(has: page.get_by_text(name, exact: true).filter(visible: true))
+  end
+
+  def create_token
+    new_token.get_by_role('button', name: 'Create', exact: true).click
   end
 
   def expect_token_created(name, permission)
-    expect(page).to have_text('For security reasons, the API token is shown only once.')
+    expect(new_token).to contain_text('For security reasons, the API token is shown only once.', useInnerText: true)
 
     expect(agent.tokens.find_by(action: 'api'))
       .to have_attributes(name: name, preferences: include('permission' => [permission]))
@@ -29,13 +36,11 @@ RSpec.describe 'Desktop > Personal Setting > Token Access', app: :desktop_view, 
     it 'lists the permission and creates a token with it' do
       open_new_token_flyout
 
-      within '#flyout-new-access-token' do
-        fill_in 'Name', with: 'Custom token'
+      fill_field('Name', 'Custom token', within: new_token)
 
-        permission_switch('custom_permission').click
+      permission('custom_permission').get_by_role('switch').click
 
-        click_on 'Create'
-      end
+      create_token
 
       expect_token_created('Custom token', 'custom_permission')
     end
@@ -43,6 +48,11 @@ RSpec.describe 'Desktop > Personal Setting > Token Access', app: :desktop_view, 
 
   context 'when an expiration date is set' do
     let(:tomorrow) { Date.tomorrow }
+
+    def grant_ticket_agent_permission
+      permission('ticket').get_by_role('button', name: 'Toggle group').click
+      permission('ticket.agent').get_by_role('switch').click
+    end
 
     def expect_token_expiring_tomorrow
       expect_token_created('Expiring token', 'ticket.agent')
@@ -53,17 +63,14 @@ RSpec.describe 'Desktop > Personal Setting > Token Access', app: :desktop_view, 
     it 'creates a token with the picked expiration date' do
       open_new_token_flyout
 
-      within '#flyout-new-access-token' do
-        fill_in 'Name', with: 'Expiring token'
+      fill_field('Name', 'Expiring token', within: new_token)
 
-        find_datepicker('Expiration date').select_date(tomorrow)
-        expect(find_datepicker('Expiration date')).to have_date(tomorrow)
+      pick_date('Expiration date', tomorrow, within: new_token)
+      expect(date_input('Expiration date', within: new_token)).to have_value(tomorrow.strftime('%m/%d/%Y'))
 
-        permission_switch('ticket').ancestor('[role="treeitem"]').find('[aria-label="Toggle group"]').click
-        permission_switch('ticket.agent').click
+      grant_ticket_agent_permission
 
-        click_on 'Create'
-      end
+      create_token
 
       expect_token_expiring_tomorrow
     end
@@ -71,17 +78,14 @@ RSpec.describe 'Desktop > Personal Setting > Token Access', app: :desktop_view, 
     it 'creates a token with the typed expiration date' do
       open_new_token_flyout
 
-      within '#flyout-new-access-token' do
-        fill_in 'Name', with: 'Expiring token'
+      fill_field('Name', 'Expiring token', within: new_token)
 
-        find_datepicker('Expiration date').type_date(tomorrow)
-        expect(find_datepicker('Expiration date')).to have_date(tomorrow)
+      type_date('Expiration date', tomorrow, within: new_token)
+      expect(date_input('Expiration date', within: new_token)).to have_value(tomorrow.strftime('%m/%d/%Y'))
 
-        permission_switch('ticket').ancestor('[role="treeitem"]').find('[aria-label="Toggle group"]').click
-        permission_switch('ticket.agent').click
+      grant_ticket_agent_permission
 
-        click_on 'Create'
-      end
+      create_token
 
       expect_token_expiring_tomorrow
     end
@@ -93,16 +97,14 @@ RSpec.describe 'Desktop > Personal Setting > Token Access', app: :desktop_view, 
     it 'lists the permission below a disabled placeholder and creates a token with it' do
       open_new_token_flyout
 
-      within '#flyout-new-access-token' do
-        fill_in 'Name', with: 'Chat token'
+      fill_field('Name', 'Chat token', within: new_token)
 
-        expect(permission_switch('chat')['aria-disabled']).to eq('true')
+      expect(permission('chat').get_by_role('switch')).to have_attribute('aria-disabled', 'true')
 
-        permission_switch('chat').ancestor('[role="treeitem"]').find('[aria-label="Toggle group"]').click
-        permission_switch('chat.agent').click
+      permission('chat').get_by_role('button', name: 'Toggle group').click
+      permission('chat.agent').get_by_role('switch').click
 
-        click_on 'Create'
-      end
+      create_token
 
       expect_token_created('Chat token', 'chat.agent')
     end
