@@ -179,10 +179,35 @@ search for behaviour nobody asked for.
 
 ### Which design
 
-Collect every design link from the body **and every comment**. The most recent link wins; an earlier
-one is superseded, and a superseded link that is still in the body is itself a finding. If the
-design cannot be read — no connector, no access — say so explicitly and mark every check in this
-step as **not run**. Never infer a design's contents from the story's prose.
+Look in the story's **`Design` field** first. The field is restricted, and that is what it is for: a
+story in a public repository cannot carry links to designs that are not public themselves, so they
+are kept out of its text. Restricted is wider than the organization, though: besides its members,
+every collaborator on the story's repository with at least read access sees the field, a
+collaborator from outside the organization included. Whoever puts a link there shares it with all of
+them. The field may hold several links, and all of them are the design. A design in the field is a
+linked design for J4.
+
+**Only when the field is known to be empty or not set**, fall back to the text: collect every design
+link from the body **and every comment**. The most recent link wins; an earlier one is superseded,
+and a superseded link that is still in the body is itself a finding.
+
+**A field that cannot be seen is not an empty field.** Access that reads the story without the
+organization's fields returns nothing for both, and so does a source that reports no value without
+saying why. When the caller cannot establish that the field is empty, the text does not stand in for
+it: a link there may be the mockup the field has since replaced. Say that the current design could
+not be verified, list the links from the text as unverified, and mark every check in this step as
+**not run**. J4 is not judged then either: report it as not verified rather than as failed.
+
+When the field is set, the text does not decide which design is current. A design link in the text
+that points somewhere else than the field is a finding: report both and read the field's. Which of
+the two is out of date is not the caller's call.
+
+**A link from the field stays in the field.** Never copy it into anything a caller writes — the
+story body, a comment, a task. Refer to "the design in the `Design` field" instead, which also stays
+right when the field changes.
+
+If the design cannot be read — no connector, no access — say so explicitly and mark every check in
+this step as **not run**. Never infer a design's contents from the story's prose.
 
 ### Direction 1 — design → criteria
 
