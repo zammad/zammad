@@ -191,8 +191,8 @@ importers:
   .:
     dependencies:
       '@apollo/client':
-        specifier: ^4.3.9
-        version: 4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
+        specifier: ^4.3.10
+        version: 4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
       '@floating-ui/dom':
         specifier: ^1.8.0
         version: 1.8.0
@@ -288,7 +288,7 @@ importers:
         version: 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.5.47(typescript@6.0.3))
       '@vue/apollo-composable':
         specifier: 5.0.0-beta.1
-        version: 5.0.0-beta.1(@apollo/client@4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))(@vue/reactivity@3.5.47)(@vue/runtime-core@3.5.47)(@vueuse/core@15.1.0(vue@3.5.47(typescript@6.0.3)))(@wry/equality@0.5.7)(rxjs@7.8.2)
+        version: 5.0.0-beta.1(@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))(@vue/reactivity@3.5.47)(@vue/runtime-core@3.5.47)(@vueuse/core@15.1.0(vue@3.5.47(typescript@6.0.3)))(@wry/equality@0.5.7)(rxjs@7.8.2)
       '@vue/runtime-core':
         specifier: ^3.5.47
         version: 3.5.47
@@ -318,10 +318,10 @@ importers:
         version: 17.1.0
       graphql-ruby-client:
         specifier: ^1.16.0
-        version: 1.16.0(@apollo/client@4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))(graphql@17.1.0)
+        version: 1.16.0(@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))(graphql@17.1.0)
       graphql-tag:
-        specifier: ^2.12.7
-        version: 2.12.7(graphql@17.1.0)
+        specifier: ^2.13.0
+        version: 2.13.0(graphql@17.1.0)
       linkify-string:
         specifier: ^4.4.0
         version: 4.4.0(linkifyjs@4.4.0)
@@ -427,7 +427,7 @@ importers:
         version: 7.0.4(graphql@17.1.0)
       '@graphql-codegen/typescript-vue-apollo':
         specifier: ^6.0.0
-        version: 6.0.0(graphql-tag@2.12.7(graphql@17.1.0))(graphql@17.1.0)
+        version: 6.0.0(graphql-tag@2.13.0(graphql@17.1.0))(graphql@17.1.0)
       '@graphql-codegen/visitor-plugin-common':
         specifier: ^8.0.4
         version: 8.0.4(graphql@17.1.0)
@@ -541,7 +541,7 @@ importers:
         version: 0.24.2(supports-color@7.2.0)
       mock-apollo-client:
         specifier: ^2.0.0
-        version: 2.0.0(@apollo/client@4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))
+        version: 2.0.0(@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))
       oxfmt:
         specifier: ^0.82.0
         version: 0.82.0
@@ -617,8 +617,8 @@ packages:
     peerDependencies:
       ajv: '>=8'
 
-  '@apollo/client@4.3.9':
-    resolution: {integrity: sha512-frItgRgkvKsnoxU+U8aaiZgDw3VNIlkVuGZRfcZ3Qm0pxcmWuTYNWvZhRjoe9HZC0r5pEtHyo2OILHydRqwGzQ==}
+  '@apollo/client@4.3.11':
+    resolution: {integrity: sha512-+3zqBQ9/AHvz+SxvAuo2LmzpsCCbHdWlqP58zicdI/W0vIM2cvvHnZnEaazEMte/0v/h0Vcvhigf0MjnnV3r2g==}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
       graphql-ws: ^5.5.5 || ^6.0.3
@@ -4339,8 +4339,8 @@ packages:
       '@apollo/client': '>=3.3.6'
       graphql: '>=14.3.1'
 
-  graphql-tag@2.12.7:
-    resolution: {integrity: sha512-xnE/NFzy+0eIesvAsREJZ284zTl/wYuBAvpsFSDhRGRdRHdnE90M21Q3xAWyYInb0J756c6x0pIQ62+vtvOs1Q==}
+  graphql-tag@2.13.0:
+    resolution: {integrity: sha512-8M0RhYj4TYS3K5e1TfplDa5x4MEHf0/RbXYfG/Y9ltWtaMr6OxFaaAZoEV8sdUadaQMkV9ACEmmLSnxTA8DAPw==}
     engines: {node: '>=10'}
     peerDependencies:
       graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
@@ -6664,14 +6664,14 @@ snapshots:
       jsonpointer: 5.0.1
       leven: 3.1.0
 
-  '@apollo/client@4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)':
+  '@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@wry/caches': 1.0.1
       '@wry/equality': 0.5.7
       '@wry/trie': 0.5.0
       graphql: 17.1.0
-      graphql-tag: 2.12.7(graphql@17.1.0)
+      graphql-tag: 2.13.0(graphql@17.1.0)
       optimism: 0.18.1
       rxjs: 7.8.2
       tslib: 2.9.1
@@ -7802,14 +7802,14 @@ snapshots:
       graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-codegen/typescript-vue-apollo@6.0.0(graphql-tag@2.12.7(graphql@17.1.0))(graphql@17.1.0)':
+  '@graphql-codegen/typescript-vue-apollo@6.0.0(graphql-tag@2.13.0(graphql@17.1.0))(graphql@17.1.0)':
     dependencies:
       '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
       '@graphql-codegen/visitor-plugin-common': 8.0.4(graphql@17.1.0)
       auto-bind: 4.0.0
       change-case-all: 1.0.15
       graphql: 17.1.0
-      graphql-tag: 2.12.7(graphql@17.1.0)
+      graphql-tag: 2.13.0(graphql@17.1.0)
       tslib: 2.9.1
 
   '@graphql-codegen/typescript@7.0.1(graphql@17.1.0)':
@@ -7831,7 +7831,7 @@ snapshots:
       change-case-all: 2.2.0
       dependency-graph: 1.0.0
       graphql: 17.1.0
-      graphql-tag: 2.12.7(graphql@17.1.0)
+      graphql-tag: 2.13.0(graphql@17.1.0)
       parse-filepath: 1.0.2
       tslib: 2.9.1
 
@@ -9350,9 +9350,9 @@ snapshots:
     optionalDependencies:
       vue: 3.5.47(typescript@6.0.3)
 
-  '@vue/apollo-composable@5.0.0-beta.1(@apollo/client@4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))(@vue/reactivity@3.5.47)(@vue/runtime-core@3.5.47)(@vueuse/core@15.1.0(vue@3.5.47(typescript@6.0.3)))(@wry/equality@0.5.7)(rxjs@7.8.2)':
+  '@vue/apollo-composable@5.0.0-beta.1(@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))(@vue/reactivity@3.5.47)(@vue/runtime-core@3.5.47)(@vueuse/core@15.1.0(vue@3.5.47(typescript@6.0.3)))(@wry/equality@0.5.7)(rxjs@7.8.2)':
     dependencies:
-      '@apollo/client': 4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
+      '@apollo/client': 4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
       '@vue/reactivity': 3.5.47
       '@vue/runtime-core': 3.5.47
       '@vueuse/core': 15.1.0(vue@3.5.47(typescript@6.0.3))
@@ -10646,14 +10646,14 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  graphql-ruby-client@1.16.0(@apollo/client@4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))(graphql@17.1.0):
+  graphql-ruby-client@1.16.0(@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))(graphql@17.1.0):
     dependencies:
-      '@apollo/client': 4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
+      '@apollo/client': 4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
       glob: 13.0.7
       graphql: 17.1.0
       minimist: 1.2.8
 
-  graphql-tag@2.12.7(graphql@17.1.0):
+  graphql-tag@2.13.0(graphql@17.1.0):
     dependencies:
       graphql: 17.1.0
       tslib: 2.9.1
@@ -11483,9 +11483,9 @@ snapshots:
       pkg-types: 1.3.1
       ufo: 1.6.4
 
-  mock-apollo-client@2.0.0(@apollo/client@4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)):
+  mock-apollo-client@2.0.0(@apollo/client@4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)):
     dependencies:
-      '@apollo/client': 4.3.9(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
+      '@apollo/client': 4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
 
   mrmime@2.0.1: {}
 

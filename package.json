@@ -118,7 +118,7 @@
     "vue-tsc": "^3.4.1"
   },
   "dependencies": {
-    "@apollo/client": "^4.3.9",
+    "@apollo/client": "^4.3.10",
     "@floating-ui/dom": "^1.8.0",
     "@formkit/core": "^2.10.0",
     "@formkit/dev": "^2.10.0",
@@ -161,7 +161,7 @@
     "echarts": "^6.1.0",
     "graphql": "^17.1.0",
     "graphql-ruby-client": "^1.16.0",
-    "graphql-tag": "^2.12.7",
+    "graphql-tag": "^2.13.0",
     "linkify-string": "^4.4.0",
     "linkifyjs": "^4.4.0",
     "lodash-es": "^4.18.1",
