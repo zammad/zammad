@@ -1,9 +1,16 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 require 'rails_helper'
+require 'zip'
 
 RSpec.describe ExcelSheet do
   let(:document) { described_class.new(title: 'some title', header: [], records: [], timezone: 'Europe/Berlin', locale: 'de-de') }
+
+  describe '.new' do
+    it 'does not write anything to disk before the file is generated' do
+      expect { document }.not_to change { Dir.children(Dir.tmpdir).grep(%r{\Aexcel-export}) }
+    end
+  end
 
   describe '#file' do
     subject(:generated_file) { document.file }
@@ -35,6 +42,24 @@ RSpec.describe ExcelSheet do
         generated_file
 
         expect(directory_mode).to eq(0o700)
+      end
+
+      it 'writes the title, header, records and footer in row order', :aggregate_failures do
+        worksheet_xml = Zip::File.open_buffer(generated_file.read).read('xl/worksheets/sheet1.xml')
+        worksheet     = Nokogiri::XML(worksheet_xml).remove_namespaces!
+
+        rows = worksheet.xpath('//sheetData/row').map do |row|
+          [row['r'].to_i, row.xpath('c').map { |cell| cell.at_xpath('is/t|v')&.text }]
+        end
+
+        expect(rows).to eq([
+                             [1, ['some title']],
+                             [3, %w[Number Title]],
+                             [4, %w[1 first]],
+                             [5, %w[2 second]],
+                             [7, ['Zeitzone: Europe/Berlin']],
+                           ])
+        expect(worksheet.at_xpath('//sheetData/row[@r="1"]')['ht']).to eq('18')
       end
 
       it 'can only generate the file once' do

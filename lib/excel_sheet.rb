@@ -14,31 +14,10 @@ class ExcelSheet
     @timezone        = timezone.presence || Setting.get('timezone_default')
     @locale          = locale || Locale.default
     @directory       = File.join(Dir.tmpdir, "excel-export-#{SecureRandom.hex(16)}")
-    @workbook        = WriteXLSX.new(File.join(@directory, 'export.xlsx'), tempdir: File.join(@directory, 'package'))
-    @format_decimal  = @workbook.add_format(num_format: '0.00')
-    @worksheet       = @workbook.add_worksheet
     @current_row     = 0
     @current_column  = 0
 
     @lookup_cache = {}
-
-    @format_time = @workbook.add_format(num_format: 'yyyy-mm-dd hh:mm:ss')
-    @format_date = @workbook.add_format(num_format: 'yyyy-mm-dd')
-
-    @format_headline = @workbook.add_format
-    @format_headline.set_bold
-    @format_headline.set_size(14)
-    @format_headline.set_color('black')
-
-    @format_header = @workbook.add_format
-    @format_header.set_italic
-    @format_header.set_bg_color('gray')
-    @format_header.set_color('white')
-
-    @format_footer = @workbook.add_format
-    @format_footer.set_italic
-    @format_footer.set_color('gray')
-    @format_footer.set_size(8)
   end
 
   # Generates the spreadsheet and returns it as a File opened for reading.
@@ -59,6 +38,7 @@ class ExcelSheet
     FileUtils.mkdir(@directory, mode: 0o700)
 
     begin
+      create_workbook
       gen_header
       gen_rows
       gen_footer
@@ -79,6 +59,32 @@ class ExcelSheet
     generated_file.read
   ensure
     generated_file&.close
+  end
+
+  # In optimization mode, write_xlsx creates its temporary files as soon as a
+  #   worksheet is added, so this has to wait until the directory exists.
+  def create_workbook
+    @workbook   = WriteXLSX.new(File.join(@directory, 'export.xlsx'), tempdir: @directory, optimization: true)
+    @worksheet  = @workbook.add_worksheet
+
+    @format_decimal = @workbook.add_format(num_format: '0.00')
+    @format_time    = @workbook.add_format(num_format: 'yyyy-mm-dd hh:mm:ss')
+    @format_date    = @workbook.add_format(num_format: 'yyyy-mm-dd')
+
+    @format_headline = @workbook.add_format
+    @format_headline.set_bold
+    @format_headline.set_size(14)
+    @format_headline.set_color('black')
+
+    @format_header = @workbook.add_format
+    @format_header.set_italic
+    @format_header.set_bg_color('gray')
+    @format_header.set_color('white')
+
+    @format_footer = @workbook.add_format
+    @format_footer.set_italic
+    @format_footer.set_color('gray')
+    @format_footer.set_size(8)
   end
 
   def gen_header
