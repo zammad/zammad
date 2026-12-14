@@ -175,7 +175,7 @@
     "spark-md5": "^3.0.2",
     "ts-essentials": "^10.2.1",
     "tslib": "^2.9.1",
-    "ua-parser-js": "^2.0.10",
+    "ua-parser-js": "^2.0.11",
     "uuid": "^14.0.3",
     "vite-bundle-visualizer": "^1.2.1",
     "vue": "^3.5.47",
