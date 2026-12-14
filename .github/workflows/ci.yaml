@@ -13,7 +13,7 @@ jobs:
       image: zammad/zammad-ci:latest
     services:
       postgresql:
-        image: postgres:18
+        image: postgres:19
         env:
           POSTGRES_USER: zammad
           POSTGRES_PASSWORD: zammad
