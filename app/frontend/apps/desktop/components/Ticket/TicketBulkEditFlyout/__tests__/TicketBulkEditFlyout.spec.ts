@@ -201,7 +201,7 @@ describe('TicketBulkEditFlyout', () => {
 
     expect(within(menu).getByRole('heading', { name: 'Macros' })).toBeInTheDocument()
 
-    await wrapper.events.click(within(menu).getByRole('button', { name: 'test macro' }))
+    await wrapper.events.click(within(menu).getByRole('menuitem', { name: 'test macro' }))
 
     const calls = await waitForTicketUpdateBulkMutationCalls()
 

@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Desktop > Ticket > Merge', app: :desktop_view, authenticated_as: :agent, type: :system do
+RSpec.describe 'Desktop > Ticket > Merge', app: :desktop_view, authenticated_as: :agent, type: :playwright do
   let(:agent) { create(:agent, groups: [group]) }
   let(:group) { create(:group) }
 
@@ -17,6 +17,8 @@ RSpec.describe 'Desktop > Ticket > Merge', app: :desktop_view, authenticated_as:
       create(:ticket_article, :inbound_email, ticket:, body: 'Hello, I have the same question again.')
     end
   end
+
+  let(:merge_tickets) { flyout('Merge tickets') }
 
   context 'when using ticket merge' do
 
@@ -34,50 +36,32 @@ RSpec.describe 'Desktop > Ticket > Merge', app: :desktop_view, authenticated_as:
     end
 
     before do
-      visit "/tickets/#{duplicate_ticket.id}"
-      wait_for_form_to_settle("form-ticket-edit-#{duplicate_ticket.id}")
+      open_desktop_ticket(duplicate_ticket)
     end
 
-    it 'works correctly', performs_jobs: true, retry: 0 do
-
-      within '#ticketSidebar' do
-        click_on('Action menu button')
-      end
-
-      click_on('Merge')
+    it 'works correctly', performs_jobs: true do
+      content_sidebar.get_by_role('button', name: 'Action menu button').click
+      page.get_by_role('menuitem', name: 'Merge', exact: true).click
 
       # The target ticket field is autofocused, so its dropdown opens by itself.
-      expect(page).to have_css('[role="combobox"][aria-expanded="true"]')
+      expect(field('Target ticket', within: merge_tickets).get_by_role('combobox')).to have_attribute('aria-expanded', 'true')
 
-      within_form do
-        find_autocomplete('Target ticket').search_for_option(ticket.number)
-      end
+      search_for_option('Target ticket', ticket.number, within: merge_tickets)
+      merge_tickets.get_by_role('button', name: 'Merge', exact: true).click
 
-      within '#flyout-ticket-merge' do
-        click_on('Merge')
-      end
+      expect(notification('Ticket merged successfully')).to be_visible
 
-      expect(page).to have_text('Ticket merged successfully')
+      expect(related_tickets).to contain_text('Child', useInnerText: true)
+      related_tickets.get_by_role('link', name: duplicate_ticket.title, exact: true).click
 
-      within '#ticketSidebar' do
-        expect(page).to have_text('Child')
-        click_on(duplicate_ticket.title)
-      end
-
-      expect(find('.inner-article-body')).to have_text('merged')
-
+      expect(ticket_article('merged')).to be_visible
       wait_for_form_to_settle("form-ticket-edit-#{duplicate_ticket.id}")
 
-      click_on('Drafts & macros')
-      within '[role="menu"]' do
-        click_on(macro.name)
-      end
+      page.get_by_role('button', name: 'Drafts & macros').click
+      page.get_by_role('menuitem', name: macro.name, exact: true).click
 
-      within '#ticketSidebar' do
-        expect(page).to have_text('duplicate')
-      end
-
-      expect(page).to have_text("This ticket of #{duplicate_ticket.customer.fullname} was merged to the original ticket.")
+      expect(content_sidebar.get_by_role('group', name: 'Tags')).to contain_text('duplicate', useInnerText: true)
+      expect(ticket_article("This ticket of #{duplicate_ticket.customer.fullname} was merged to the original ticket.")).to be_visible
     end
   end
 end

@@ -2,10 +2,12 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Desktop > Ticket > GitHub Integration', app: :desktop_view, authenticated_as: :agent, required_envs: %w[GITHUB_ENDPOINT GITHUB_APITOKEN GITHUB_ISSUE_LINK], type: :system do
+RSpec.describe 'Desktop > Ticket > GitHub Integration', app: :desktop_view, authenticated_as: :agent, required_envs: %w[GITHUB_ENDPOINT GITHUB_APITOKEN GITHUB_ISSUE_LINK], type: :playwright do
   let(:agent)         { create(:agent, groups: [group]) }
   let(:group)         { create(:group) }
   let(:customer)      { create(:customer) }
+
+  let(:link_issue) { flyout('GitHub: Link issue') }
 
   before do
     Setting.set('github_integration', true)
@@ -17,41 +19,34 @@ RSpec.describe 'Desktop > Ticket > GitHub Integration', app: :desktop_view, auth
 
   context 'when creating a ticket' do
     before do
-      visit '/ticket/create'
+      open_desktop('/ticket/create')
       wait_for_form_to_settle('ticket-create')
     end
 
     it 'creates a new ticket' do
-      within_form(form_updater_gql_number: 1) do
-        find_input('Title').type('Example Ticket Title')
-        find_autocomplete('Customer').search_for_option(customer.email, label: customer.fullname)
-        find_editor('Text').type('GitHub Integration Test')
-      end
+      fill_field('Title', 'Example Ticket Title')
+      search_for_option('Customer', customer.email, option: customer.fullname)
+      type_in_editor('Text', 'GitHub Integration Test')
 
-      click_on 'GitHub'
-      click_on 'Link issue'
+      content_sidebar.get_by_role('button', name: 'GitHub', exact: true).click
+      content_sidebar.get_by_role('button', name: 'Link issue', exact: true).click
 
-      within '#flyout-link-github-issue' do
-        find_input('Issue URL').type(ENV['GITHUB_ISSUE_LINK'])
-        click_on 'Link issue'
-      end
+      fill_field('Issue URL', ENV['GITHUB_ISSUE_LINK'], within: link_issue)
+      link_issue.get_by_role('button', name: 'Link issue', exact: true).click
 
-      within '#ticketSidebar' do
-        expect(page).to have_text('#1575 GitHub integration')
-      end
+      expect(content_sidebar).to contain_text('#1575 GitHub integration', useInnerText: true)
 
-      click_on 'Create'
+      page.get_by_role('button', name: 'Create', exact: true).click
 
-      expect(page).to have_text('Ticket has been created successfully')
+      expect(notification('Ticket has been created successfully')).to be_visible
 
-      click_on 'GitHub'
-      within '#ticketSidebar' do
-        expect(page).to have_text('#1575 GitHub integration')
-        expect(page).to have_text('4.0')
-        expect(page).to have_text('Thorsten')
-        expect(page).to have_text('enhancement')
-        expect(page).to have_text('integration')
-      end
+      content_sidebar.get_by_role('button', name: 'GitHub', exact: true).click
+
+      expect(content_sidebar).to contain_text('#1575 GitHub integration', useInnerText: true)
+      expect(content_sidebar).to contain_text('4.0', useInnerText: true)
+      expect(content_sidebar).to contain_text('Thorsten', useInnerText: true)
+      expect(content_sidebar).to contain_text('enhancement', useInnerText: true)
+      expect(content_sidebar).to contain_text('integration', useInnerText: true)
     end
 
   end

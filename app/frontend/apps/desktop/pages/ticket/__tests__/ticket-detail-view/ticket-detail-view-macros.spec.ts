@@ -171,7 +171,7 @@ describe('Ticket detail view macros', () => {
 
     const menu = await view.findByRole('menu')
 
-    await view.events.click(within(menu).getByRole('button', { name: 'Rewrite ticket title' }))
+    await view.events.click(within(menu).getByRole('menuitem', { name: 'Rewrite ticket title' }))
 
     const calls = await waitForTicketUpdateMutationCalls()
 

@@ -14,10 +14,6 @@ RSpec.describe 'Desktop > Ticket > Split, Link and Subscribe', app: :desktop_vie
     end
   end
 
-  def related_tickets
-    content_sidebar.get_by_role('group', name: 'Related tickets')
-  end
-
   it 'splits an article into a linked ticket and notifies its subscriber', performs_jobs: true do
     open_desktop_ticket(ticket)
 

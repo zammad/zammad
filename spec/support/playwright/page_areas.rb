@@ -18,6 +18,10 @@ module PlaywrightNative
       page.get_by_role('complementary', name: 'Content sidebar')
     end
 
+    def related_tickets
+      content_sidebar.get_by_role('group', name: 'Related tickets')
+    end
+
     # The button of the user menu is named after the user.
     def user_menu(user)
       page.get_by_role('button', name: user.fullname, exact: true)

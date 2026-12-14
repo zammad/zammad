@@ -124,6 +124,7 @@ Page areas (`spec/support/playwright/page_areas.rb`):
 | `page_navigation`      | the left navigation                                      |
 | `main_sidebar`         | the left sidebar with the quick search                   |
 | `content_sidebar`      | the sidebar next to the content, e.g. of a ticket        |
+| `related_tickets`      | the linked tickets in the content sidebar                |
 | `user_menu(user)`      | the button of the user menu, named after the user        |
 | `notifications_button` | the bell that opens the online notifications             |
 | `flyout(title)`        | the flyout with this title                               |

@@ -288,9 +288,15 @@ describe('TicketDetailBottomBar', () => {
 
       const menu = await wrapper.findByRole('menu')
 
-      expect(within(menu).getByRole('menuitem')).toBeInTheDocument()
+      const macros = within(menu).getByRole('group', { name: 'Macros' })
 
-      await wrapper.events.click(within(menu).getByText('Macro 1'))
+      expect(
+        within(macros)
+          .getAllByRole('menuitem')
+          .map((item) => item.textContent),
+      ).toEqual(['Macro 1', 'Macro 2'])
+
+      await wrapper.events.click(within(macros).getByRole('menuitem', { name: 'Macro 1' }))
 
       expect(wrapper.emitted('execute-macro')).toEqual([
         [

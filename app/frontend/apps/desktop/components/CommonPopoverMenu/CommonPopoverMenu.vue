@@ -95,14 +95,16 @@ const getHoverFocusStyles = (variant?: Variant) => {
             <li
               v-if="'array' in item"
               class="group flex flex-col overflow-clip pt-2.5 last:rounded-b-[11px] nth-[n+2]:border-t nth-[n+2]:border-neutral-100 nth-[n+2]:dark:border-gray-900"
-              role="menuitem"
+              role="group"
+              :aria-labelledby="`popover-menu-group-${item.key}`"
             >
               <CommonLabel
+                :id="`popover-menu-group-${item.key}`"
                 size="small"
                 class="line-clamp-1 px-2 text-muted!"
                 role="heading"
                 aria-level="3"
-                >{{ item.groupLabel }}</CommonLabel
+                >{{ $t(item.groupLabel) }}</CommonLabel
               >
               <template v-for="subItem in item.array" :key="subItem.key">
                 <slot :name="`item-${subItem.key}`" v-bind="subItem">
@@ -111,6 +113,7 @@ const getHoverFocusStyles = (variant?: Variant) => {
                     v-tooltip.supportive="
                       isDisabled(subItem) ? $t(subItem.disabledText) : undefined
                     "
+                    role="menuitem"
                     class="flex grow p-2.5"
                     :class="[
                       isDisabled(subItem) ? undefined : getHoverFocusStyles(subItem.variant),
