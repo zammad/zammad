@@ -295,7 +295,8 @@ RSpec.describe 'Desktop > Ticket > Editor and Advanced Features', app: :desktop_
     reply_with_quote(first_cite)
     wait_for_test_flag('editor.signatureAdd')
 
-    expect(editor('Text')).to have_text(%r{#{Regexp.escape(first_cite)}.*#{Regexp.escape(agent1.fullname)}})
+    expect(editor('Text').get_by_role('blockquote')).to contain_text(first_cite)
+    expect(editor('Text').locator('blockquote ~ [data-signature="true"]')).to contain_text(agent1.fullname)
   end
 
   # Without full quote, a reply without a selection opens with an empty body, so the signature

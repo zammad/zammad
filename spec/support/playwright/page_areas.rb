@@ -31,20 +31,26 @@ module PlaywrightNative
       page.get_by_role('complementary', name: title, exact: true)
     end
 
+    # For filter(has:), as hasText and get_by_text also match hidden text, even inside a rendered
+    #   element. Finds the smallest rendered element whose rendered text holds the text.
+    def visible_text(text, exact: false)
+      page.locator("rendered-text=#{{ text:, exact: }.to_json}").filter(visible: true)
+    end
+
     # Notifications share the alert role with the app's other alerts.
     def notification(text)
-      page.get_by_role('alert').filter(hasText: text)
+      page.get_by_role('alert').filter(has: visible_text(text))
     end
 
     # The ticket's floating toolbar offers an icon-only copy while the articles are not scrolled
     #   to the end, the article list's button carries the text.
     def add_internal_note_button
-      main_content.get_by_role('button', name: 'Add internal note', exact: true).filter(hasText: 'Add internal note')
+      main_content.get_by_role('button', name: 'Add internal note', exact: true).filter(has: visible_text('Add internal note'))
     end
 
     # An article of a ticket with its actions. Its body is an article of its own inside.
     def ticket_article(text)
-      main_content.get_by_role('article').filter(hasText: text).filter(has: page.get_by_role('button', name: 'Action menu button'))
+      main_content.get_by_role('article').filter(has: visible_text(text)).filter(has: page.get_by_role('button', name: 'Action menu button'))
     end
 
     # The body rows of a table, without its header row.

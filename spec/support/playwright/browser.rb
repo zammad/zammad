@@ -9,15 +9,40 @@ module PlaywrightNative
   module Browser
     CLI_PATH = Rails.root.join('node_modules/.bin/playwright').to_s
 
+    # The smallest rendered element whose innerText holds the text, case-insensitive unless exact.
+    #   Unlike Playwright's text engine, hidden text does not count. The body is JSON: { text, exact }.
+    RENDERED_TEXT_ENGINE = <<~'JS'.freeze
+      {
+        queryAll(root, body) {
+          const { text, exact } = JSON.parse(body)
+          const normalize = (value) => value.replace(/\s+/g, ' ').trim()
+          const fold = (value) => (exact ? value : value.toLowerCase())
+          const wanted = fold(normalize(text))
+          const matches = (element) => {
+            if (typeof element.innerText !== 'string' || !element.checkVisibility()) return false
+
+            const rendered = fold(normalize(element.innerText))
+
+            return exact ? rendered === wanted : rendered.includes(wanted)
+          }
+          const candidates = [...(root.nodeType === 1 ? [root] : []), ...root.querySelectorAll('*')].filter(matches)
+
+          return candidates.filter((element) => !candidates.some((other) => other !== element && element.contains(other)))
+        },
+      }
+    JS
+
     def self.browser
       @browser ||= begin
         assert_version_lockstep
 
         if ENV['PLAYWRIGHT_SERVER_URL'].present?
           @execution = Playwright.connect_to_browser_server(server_endpoint_url(launch_options), browser_type: type)
+          @execution.playwright.selectors.register('rendered-text', script: RENDERED_TEXT_ENGINE)
           @execution.browser
         else
           @execution = Playwright.create(playwright_cli_executable_path: CLI_PATH)
+          @execution.playwright.selectors.register('rendered-text', script: RENDERED_TEXT_ENGINE)
           @execution.playwright.public_send(type).launch(headless: ENV['TEST_BROWSER_HEADLESS'].present?, **launch_options)
         end
       end

@@ -136,11 +136,24 @@ module PlaywrightNative
   end
 end
 
+module PlaywrightNative
+  # Playwright compares textContent, which includes hidden text. Like Capybara, the text
+  #   matchers compare the rendered text (innerText) here; useInnerText: false switches back.
+  module VisibleTextMatchers
+    %i[contain_text not_contain_text have_text not_have_text].each do |matcher|
+      define_method(matcher) do |expected, **options|
+        super(expected, useInnerText: true, **options)
+      end
+    end
+  end
+end
+
 RSpec.configure do |config|
   config.include PlaywrightNative::Page, type: :playwright
 
   # have_text compares the whole text, so parts of it go through contain_text.
   config.include Playwright::Test::Matchers, type: :playwright
+  config.include PlaywrightNative::VisibleTextMatchers, type: :playwright
 
   config.before(:each, type: :playwright) do |example|
     Playwright::Test.expect_timeout = PLAYWRIGHT_TIMEOUT * 1000

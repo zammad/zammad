@@ -59,7 +59,7 @@ RSpec.describe 'Desktop > Personal Setting > Profile', app: :desktop_view, authe
 
       page_navigation.get_by_role('link', name: 'Overviews').click
 
-      expect(main_content).to contain_text(%r{My Assigned Tickets\s*0\s*Test Overview})
+      expect(page.get_by_role('navigation', name: 'Overview navigation list')).to contain_text(%r{My Assigned Tickets\s*0\s*Test Overview})
     end
   end
 

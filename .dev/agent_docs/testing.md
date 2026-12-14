@@ -127,7 +127,11 @@ Capybara replaces its Capybara version, never keep both.
   login form for `authenticated_as: false`.
 - `have_text` is the whole text, `contain_text` a part; negations are
   `not_contain_text` etc. Compare plain Ruby arrays with `eq([])`, Playwright's
-  matchers take over `be_empty`.
+  matchers take over `be_empty`. Both compare the rendered text, hidden text does
+  not count. The checked element itself has to be rendered: role locators skip
+  hidden elements, a CSS locator needs `.filter(visible: true)`. Where the
+  filtered element can hold hidden text, use `filter(has: visible_text(text))`,
+  `hasText`/`get_by_text` match it too.
 - Regular expressions anchor with `^`/`$`, not `\A`/`\z`.
 
 Support code: `spec/support/playwright/`. Full reference:

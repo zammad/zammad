@@ -130,6 +130,7 @@ Page areas (`spec/support/playwright/page_areas.rb`):
 | `notification(text)`   | the notification with this text                          |
 | `table_rows(caption)`  | the body rows of the table with this caption             |
 | `ticket_article(text)` | the article of a ticket with this text, with its actions |
+| `visible_text(text)`   | an element with this rendered text, for `filter(has:)`   |
 
 ### Forms
 
@@ -179,6 +180,7 @@ expect(page.get_by_role('heading', level: 1)).to have_text('New ticket')  # whol
 expect(table_rows('Caller log')).to have_count(2)
 expect(page).to have_url(%r{/desktop/tickets/\d+$})
 expect(main_content).to not_contain_text('Ringing…')
+expect(main_sidebar.get_by_role('treeitem').filter(has: visible_text(ticket.title))).to be_visible
 ```
 
 - `have_text` compares the whole text, `contain_text` a part of it.
@@ -186,7 +188,20 @@ expect(main_content).to not_contain_text('Ringing…')
   ([#401](https://github.com/YusukeIwaki/playwright-ruby-client/issues/401)),
   so write the one that fits now.
 - Negations are `not_…` matchers (`not_contain_text`, `not_have_value`).
-- Text is compared as `textContent`, without line breaks between blocks.
+- The text matchers compare the rendered text (`innerText`), as Capybara's `have_text`
+  did: hidden text does not count. Stock Playwright compares `textContent`, which
+  includes it; `useInnerText: false` switches back.
+- Rendered means: text for screen readers only counts, `text-transform` is applied (a
+  state badge reads `OPEN`), blocks are separated by line breaks. A string is compared
+  with normalized white space; in a regular expression write `\s*` between blocks, `.`
+  does not cross a line break.
+- The checked element itself has to be rendered. Role locators skip hidden elements, a
+  CSS locator needs `.filter(visible: true)`.
+- `filter(hasText:)` also matches hidden text, and a visibility check on the filtered
+  element says nothing about that text, nor does `get_by_text`: both match a phrase that
+  includes a hidden part of a rendered element. Where the element can hold hidden text,
+  write `filter(has: visible_text('Text'))`, which matches the rendered text.
+  `hasText` is fine for an element whose own text is meant, e.g. a paragraph.
 - Regular expressions use `^` and `$` for the start and the end; Ruby's `\A` and `\z`
   do not reach the browser.
 - The matchers take over RSpec's `be_empty`, `be_visible` and others: compare plain
