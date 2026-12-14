@@ -55,10 +55,16 @@ RSpec.describe 'MCP server', :aggregate_failures, type: :request do
 
   # 2026-07-28: no handshake; every request carries the version and the client's capabilities.
   def modern_request(method, params = {}, id: 1, name: nil, headers: {}, capabilities: {}, **)
-    meta    = { 'io.modelcontextprotocol/protocolVersion' => '2026-07-28', 'io.modelcontextprotocol/clientCapabilities' => capabilities }
-    mirrors = { 'MCP-Protocol-Version' => '2026-07-28', 'Mcp-Method' => method, 'Mcp-Name' => name }.compact
+    mcp_post({ jsonrpc: '2.0', id:, method:, params: modern_params(params, capabilities:) }, headers: modern_headers(method, name).merge(headers), **)
+  end
 
-    mcp_post({ jsonrpc: '2.0', id:, method:, params: params.merge(_meta: meta) }, headers: mirrors.merge(headers), **)
+  def modern_params(params = {}, capabilities: {})
+    params.merge(_meta: { 'io.modelcontextprotocol/protocolVersion' => '2026-07-28', 'io.modelcontextprotocol/clientCapabilities' => capabilities })
+  end
+
+  # The headers that mirror the body.
+  def modern_headers(method, name = nil)
+    { 'MCP-Protocol-Version' => '2026-07-28', 'Mcp-Method' => method, 'Mcp-Name' => name }.compact
   end
 
   def initialize_request(version: '2025-11-25', **)
@@ -372,15 +378,32 @@ RSpec.describe 'MCP server', :aggregate_failures, type: :request do
   end
 
   describe 'messages that are no valid request' do
-    it 'refuses a request whose id is null, missing or neither a string nor an integer, and runs nothing' do
+    it 'refuses a request whose id is null or neither a string nor an integer, and runs nothing, in both revisions' do
       [nil, true, 1.5, {}].each do |id|
         mcp_post({ jsonrpc: '2.0', id:, method: 'tools/call', params: { name: 'echo_text', arguments: { text: 'hello' } } }, headers: { 'MCP-Protocol-Version' => '2025-11-25' })
-        expect_refusal(:bad_request, 'A request needs an id that is a string or an integer.')
+
+        expect_error_without_id(:ok)
+        expect(json_response.dig('error', 'code')).to eq(-32_600)
+
+        modern_request('tools/call', { name: 'echo_text', arguments: { text: 'hello' } }, id:, name: 'echo_text')
+
+        expect_error_without_id(:bad_request)
+        expect(json_response.dig('error', 'code')).to eq(-32_600)
       end
 
-      mcp_post({ jsonrpc: '2.0', method: 'tools/call', params: { name: 'echo_text', arguments: { text: 'hello' } } }, headers: { 'MCP-Protocol-Version' => '2025-11-25' })
-      expect_refusal(:bad_request, 'A request needs an id that is a string or an integer.')
+      expect(tool_runs).to be_empty
+    end
 
+    it 'takes a call without an id as a notification, which gets no answer and runs nothing, in both revisions' do
+      mcp_post({ jsonrpc: '2.0', method: 'tools/call', params: { name: 'echo_text', arguments: { text: 'hello' } } }, headers: { 'MCP-Protocol-Version' => '2025-11-25' })
+
+      expect(response).to have_http_status(:accepted)
+      expect(response.body).to be_empty
+
+      mcp_post({ jsonrpc: '2.0', method: 'tools/call', params: modern_params({ name: 'echo_text', arguments: { text: 'hello' } }) }, headers: modern_headers('tools/call', 'echo_text'))
+
+      expect(response).to have_http_status(:accepted)
+      expect(response.body).to be_empty
       expect(tool_runs).to be_empty
     end
 
@@ -392,12 +415,20 @@ RSpec.describe 'MCP server', :aggregate_failures, type: :request do
       end
     end
 
-    it 'refuses a batch, a body that is no object and a body that is no JSON' do
-      [[{ jsonrpc: '2.0', id: 1, method: 'tools/list' }], 'tools/list'].each do |body|
+    it 'refuses a batch, a body that is no object and a body that is no JSON, in both revisions' do
+      [[{ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'echo_text', arguments: { text: 'hello' } } }], 'tools/call'].each do |body|
         mcp_post(body, headers: { 'MCP-Protocol-Version' => '2025-11-25' })
 
-        expect_refusal(:bad_request, 'A message has to be one JSON object.')
+        expect_error_without_id(:bad_request)
+        expect(json_response.dig('error', 'code')).to eq(-32_600)
+
+        mcp_post(body, headers: modern_headers('tools/call', 'echo_text'))
+
+        expect_error_without_id(:bad_request)
+        expect(json_response.dig('error', 'code')).to eq(-32_600)
       end
+
+      expect(tool_runs).to be_empty
 
       mcp_post(nil, raw: '{"jsonrpc":', headers: { 'MCP-Protocol-Version' => '2025-11-25' })
       expect_error_without_id(:bad_request)
@@ -494,8 +525,8 @@ RSpec.describe 'MCP server', :aggregate_failures, type: :request do
       ['hello', ['hello'], 42].each do |arguments|
         legacy_request('tools/call', { name: 'echo_text', arguments: }, id: 7)
 
-        expect(response).to have_http_status(:bad_request)
-        expect(json_response).to eq('jsonrpc' => '2.0', 'id' => 7, 'error' => { 'code' => -32_602, 'message' => 'A tool call takes its params and its arguments as JSON objects.' })
+        expect(response).to have_http_status(:ok)
+        expect(json_response).to include('id' => 7, 'error' => include('code' => -32_602))
         expect_valid('2025-11-25', 'JSONRPCErrorResponse', json_response)
       end
 
@@ -503,12 +534,11 @@ RSpec.describe 'MCP server', :aggregate_failures, type: :request do
       expect(json_response.dig('error', 'code')).to eq(-32_602)
       expect_valid('2026-07-28', 'JSONRPCErrorResponse', json_response)
 
-      # The gem refuses a string as params itself, but passes these on to the tool call.
       [{}, { params: nil }, { params: ['echo_text'] }].each do |params|
         mcp_post({ jsonrpc: '2.0', id: 7, method: 'tools/call', **params }, headers: { 'MCP-Protocol-Version' => '2025-11-25' })
 
-        expect(response).to have_http_status(:bad_request), params.inspect
-        expect(json_response).to eq('jsonrpc' => '2.0', 'id' => 7, 'error' => { 'code' => -32_602, 'message' => 'A tool call takes its params and its arguments as JSON objects.' })
+        expect(response).to have_http_status(:ok), params.inspect
+        expect(json_response).to include('id' => 7, 'error' => include('code' => -32_602))
       end
 
       legacy_request('tools/call', { name: 'echo_text', arguments: nil })

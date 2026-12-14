@@ -59,8 +59,9 @@ class Service::MCPServer::CallTool < Service::Base
   end
 
   # An error goes out without structured content: clients check it against the output schema even then.
-  def text_response(text, error: false, structured_content: nil)
-    MCP::Tool::Response.new([{ type: 'text', text: }], error:, structured_content:, meta: server_info)
+  #   The gem sends a given nil as null, so it is not passed on at all.
+  def text_response(text, error: false, **structured_content)
+    MCP::Tool::Response.new([{ type: 'text', text: }], error:, meta: server_info, **structured_content)
   end
 
   # The result names the server, as the specification suggests for every result of 2026-07-28.
