@@ -274,27 +274,39 @@ function enforce_redis () {
   if [ "${OS}" == "DEBIAN" ]; then
       REDIS_SERVICE_NAME="redis-server"
   elif [ "${OS}" == "SUSE" ]; then
+      # SLES 16 replaced Redis with Valkey: its redis package only links the Redis binaries to Valkey,
+      #   which keeps its own configuration directory, systemd unit and group.
+      local redis_flavor='redis'
+      if command -v valkey-server > /dev/null 2>&1; then
+        redis_flavor='valkey'
+      fi
+      local redis_conf="/etc/${redis_flavor}/zammad.conf"
       REDIS_PID=$(fuser 6379/tcp 2> /dev/null)
       if [ -z "${REDIS_PID}" ]; then
-        echo -e "# No running instance of Redis detected.\n# Creating systemd-service: redis@zammad.service."
-        if [[ ! -f '/etc/redis/zammad.conf' ]]; then
-          # redis7 (SLES 15) ships default.conf.example; redis 8+ (SLES 16) ships redis.default.conf.template.
+        echo -e "# No running instance of Redis detected.\n# Creating systemd-service: ${redis_flavor}@zammad.service."
+        if [[ ! -f "${redis_conf}" ]]; then
+          # redis7 (SLES 15) and valkey (SLES 16) ship default.conf.example; redis 8+ (openSUSE Leap 16) ships redis.default.conf.template.
           local redis_conf_src
-          if [[ -f '/etc/redis/redis.default.conf.template' ]]; then
-            redis_conf_src='/etc/redis/redis.default.conf.template'
-          elif [[ -f '/etc/redis/default.conf.example' ]]; then
-            redis_conf_src='/etc/redis/default.conf.example'
+          if [[ -f "/etc/${redis_flavor}/redis.default.conf.template" ]]; then
+            redis_conf_src="/etc/${redis_flavor}/redis.default.conf.template"
+          elif [[ -f "/etc/${redis_flavor}/default.conf.example" ]]; then
+            redis_conf_src="/etc/${redis_flavor}/default.conf.example"
           else
-            echo "ERROR - No Redis configuration template found in /etc/redis/. Please create /etc/redis/zammad.conf manually."
+            echo "ERROR - No Redis configuration template found in /etc/${redis_flavor}/. Please create ${redis_conf} manually."
             echo "Alternatively, point Zammad to an existing Redis server with: zammad config:set REDIS_URL=redis://your.redis.server:6379"
             echo "Please fix these issues, then run the package installation again."
             exit 1
           fi
-          cp "${redis_conf_src}" /etc/redis/zammad.conf
+          cp "${redis_conf_src}" "${redis_conf}"
         fi
-        echo "# Ensuring correct file permissions for /etc/redis/zammad.conf."
-        [[ $(stat -c "%U %G" /etc/redis/zammad.conf) == "root redis" ]] || chown root:redis /etc/redis/zammad.conf
-        REDIS_SERVICE_NAME=redis@zammad.service
+        echo "# Ensuring correct file permissions for ${redis_conf}."
+        [[ $(stat -c "%U %G" "${redis_conf}") == "root ${redis_flavor}" ]] || chown "root:${redis_flavor}" "${redis_conf}"
+        # valkey creates the directories of its configuration template only through tmpfiles.d,
+        #   which the package installation does not apply in every environment.
+        if [[ -f "/usr/lib/tmpfiles.d/${redis_flavor}.conf" ]]; then
+          systemd-tmpfiles --create "${redis_flavor}.conf"
+        fi
+        REDIS_SERVICE_NAME="${redis_flavor}@zammad.service"
       else
         REDIS_SERVICE_NAME=$(ps -p $REDIS_PID -o unit=)
         echo "# Redis service ${REDIS_SERVICE_NAME} detected."
@@ -316,6 +328,20 @@ function enforce_redis () {
       echo "# Redis server is running."
       return 0
     else
+      if [ "${INIT_CMD}" == "systemctl" ]; then
+        systemctl status --no-pager --full "${REDIS_SERVICE_NAME}" || true
+        journalctl --no-pager --unit "${REDIS_SERVICE_NAME}" --lines 20 || true
+      fi
+      # The SUSE configuration templates send the server log to a file, so errors after loading the configuration are not in the journal.
+      if [[ -f "${redis_conf:-}" ]]; then
+        local redis_logfile='' key value
+        while read -r key value _; do
+          [[ "${key}" == 'logfile' ]] && redis_logfile="${value//\"/}"
+        done < "${redis_conf}"
+        if [[ -f "${redis_logfile}" ]]; then
+          tail -n 20 "${redis_logfile}"
+        fi
+      fi
       echo -e "\nSomething went wrong. Please check any error output above and fix the issues."
       echo "Then run the package installation again."
       exit 1
