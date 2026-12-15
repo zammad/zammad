@@ -17,6 +17,7 @@ class Text::QuoteRemover::AttributionPattern::MsHeaderBlock < Text::QuoteRemover
   ].join('|').freeze
 
   # Common email header labels that follow "From:" (To/Sent/Date/Subject)
+  # Not the Polish "Do" (To): "Od:" followed by "Do:" is just as often a time or date range.
   HEADER_LABELS = %w[
     To Sent Date Subject Cc Bcc
     An Gesendet Datum Betreff
@@ -33,6 +34,7 @@ class Text::QuoteRemover::AttributionPattern::MsHeaderBlock < Text::QuoteRemover
     Komu Odesláno Předmět
     Kime Gönderildi Tarih Konu
     Кому Надіслано Тема
+    Wysłano Temat
   ].join('|').freeze
 
   FROM_PATTERN = %r{^(#{FROM_LABELS})( ?):}i

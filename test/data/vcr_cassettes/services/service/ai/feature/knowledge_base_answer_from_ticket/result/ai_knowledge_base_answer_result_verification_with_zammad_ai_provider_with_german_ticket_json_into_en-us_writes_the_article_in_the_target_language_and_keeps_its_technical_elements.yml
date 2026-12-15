@@ -42,16 +42,17 @@ http_interactions:
         detail after the resolution, not before it.\n- Avoid internal jargon or references
         to the ticket history (e.g., instead of \"The user reported...\", use \"Users
         may encounter...\". No \"we escalated\", no \"the ticket shows\").\n- Do not
-        mention \"Internal investigation\" or \"Engineering ticket #123\".\n\nFormatting:\n-
+        mention internal investigations, escalations or internal ticket numbers.\n\nFormatting:\n-
         Use basic HTML.\n- Use \u003cstrong\u003e for UI elements or key terms.\n-
-        Use bullet points for steps to ensure high scannability.\n- The structure
-        should feel natural but must prioritize readability.\n\nTitle:\n- Write the
-        title from the user''s perspective, matching how they would search for this
-        problem.\n- For bug fixes: lead with the symptom — \"Slack notifications stop
-        after SSO migration\".\n- For how-tos: lead with the task — \"How to export
-        reports as CSV\".\n- For limitations: set expectations — \"Why invoices cannot
-        be backdated\".\n- Avoid generic patterns like \"How to resolve [issue]\".\n\nCategory
-        Rules:\n- Select exactly one category_id from the provided list in \u003cavailable_categories\u003e.
+        Use \u003col\u003e for numbered steps and \u003cul\u003e for bullet points
+        to ensure high scannability.\n- The structure should feel natural but must
+        prioritize readability.\n\nTitle:\n- Write the title from the user''s perspective,
+        matching how they would search for this problem.\n- For bug fixes: lead with
+        the symptom — \"Slack notifications stop after SSO migration\".\n- For how-tos:
+        lead with the task — \"How to export reports as CSV\".\n- For limitations:
+        set expectations — \"Why invoices cannot be backdated\".\n- Avoid generic
+        patterns like \"How to resolve [issue]\".\n\nCategory Rules:\n- Select exactly
+        one category_id from the provided list in \u003cavailable_categories\u003e.
         Always select the best matching category.\n- If no category is a strong match,
         select the most general one.\n- Never invent categories that don''t exist.\n-
         Prefer the category that matches where a user would be standing when they
@@ -65,24 +66,24 @@ http_interactions:
         explanations, comments, code block markers, or any other surrounding text.\nYour
         output must always be a valid JSON object (all string values must be on a
         single line with no literal newlines).\n\n{\n  \"title\": \"Symptom- or task-first
-        title matching how users search\",\n  \"category_id\": 3,\n  \"body\": \"\u003cp\u003eSummary...\u003c/p\u003e\u003ch3\u003eResolution\u003c/h3\u003e\u003cul\u003e\u003cli\u003eStep
-        1\u003c/li\u003e\u003c/ul\u003e\"\n}","prompt":"\u003ctitle\u003eUnsere Benachrichtigungen
-        landen beim Kunden im Spam\u003c/title\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:36 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hallo
+        title matching how users search\",\n  \"category_id\": 3,\n  \"body\": \"\u003cp\u003eSummary...\u003c/p\u003e\u003ch3\u003eResolution\u003c/h3\u003e\u003col\u003e\u003cli\u003eStep
+        1\u003c/li\u003e\u003c/ol\u003e\"\n}","prompt":"\u003ctitle\u003eUnsere Benachrichtigungen
+        landen beim Kunden im Spam\u003c/title\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:15 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hallo
         zusammen, seit letzter Woche beschweren sich mehrere unserer Kunden, dass
         die Antworten aus dem Helpdesk bei ihnen im Spam-Ordner landen. Betroffen
         sind vor allem Empfänger mit Gmail- und Outlook-Adressen. Vorher hat alles
         problemlos funktioniert. Wir haben in der Zwischenzeit nur unseren Mailserver
-        gewechselt. Können Sie sich das bitte ansehen?]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:36 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Guten
+        gewechselt. Können Sie sich das bitte ansehen?]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:15 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Guten
         Tag, vielen Dank für Ihre Meldung. Wir haben die Kopfzeilen einer betroffenen
         E-Mail geprüft. Die Prüfung des SPF-Eintrags schlägt fehl, weil der neue Mailserver
         nicht im SPF-Eintrag Ihrer Domain hinterlegt ist. Die empfangenden Server
         stufen die Nachrichten deshalb als verdächtig ein. Bitte ergänzen Sie im DNS-Eintrag
         vom Typ TXT Ihrer Domain den neuen Mailserver mit einem include-Eintrag, so
         wie es Ihr E-Mail-Anbieter in seiner Dokumentation beschreibt. Danach dauert
-        es in der Regel einige Stunden, bis die Änderung überall übernommen wurde.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:36 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Danke
+        es in der Regel einige Stunden, bis die Änderung überall übernommen wurde.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:15 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Danke
         für die schnelle Hilfe! Wir haben den SPF-Eintrag wie beschrieben angepasst.
         Seit heute Morgen kommen alle Antworten wieder ganz normal im Posteingang
         an, auch bei Gmail und Outlook. Das Ticket kann geschlossen werden.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n"}'
@@ -107,11 +108,11 @@ http_interactions:
       Server:
       - nginx
       Date:
-      - Fri, 23 Oct 2026 13:16:41 GMT
+      - Tue, 15 Dec 2026 12:15:19 GMT
       Content-Type:
       - application/json; charset=utf-8
-      Transfer-Encoding:
-      - chunked
+      Content-Length:
+      - '1881'
       Connection:
       - keep-alive
       X-Frame-Options:
@@ -127,9 +128,9 @@ http_interactions:
       Referrer-Policy:
       - strict-origin-when-cross-origin
       Vary:
-      - Accept
+      - Accept, X-Requested-With
       Etag:
-      - W/"7aaefa6f5bc7bf6c6ac85e51e04d2a3d"
+      - W/"6e60a74225b82f87552fb120067b5450"
       Cache-Control:
       - max-age=0, private, must-revalidate
       Content-Security-Policy:
@@ -137,26 +138,33 @@ http_interactions:
         https: data:; object-src ''none''; script-src ''self'' https: ''nonce-'';
         style-src ''self'' https: ''nonce-'''
       X-Request-Id:
-      - 87873fe4-dc43-4b55-a186-85035434fc93
+      - c8a3bf6f-02fd-412c-b121-fb26e779a560
       X-Runtime:
-      - '3.906335'
+      - '4.656462'
       Strict-Transport-Security:
       - max-age=63072000; includeSubDomains
     body:
-      encoding: ASCII-8BIT
-      string: '[{"model":"mistral-small3.2:24b","created_at":"2026-10-23 13:16:41
-        UTC","response":"{\n  \"title\": \"Helpdesk notifications are marked as spam
-        after mail server change\",\n  \"category_id\": 1,\n  \"body\": \"<p>Users
-        may find that helpdesk notifications are being delivered to their spam folder,
-        particularly for Gmail and Outlook addresses. This typically occurs after
-        changing your mail server.</p><h3>Cause</h3><p>The SPF (Sender Policy Framework)
-        record for your domain does not include the new mail server. Email servers
-        use SPF records to verify the sender''s identity, and a missing entry causes
-        receiving servers to flag the messages as suspicious.</p><h3>Resolution</h3><p>Add
-        the new mail server to your domain''s SPF record by following your email provider''s
-        documentation. This ensures that receiving servers recognize your mail server
-        as authorized to send emails on behalf of your domain.</p><h3>Prevention</h3><p>Whenever
-        you change your mail server, always update your SPF record to include the
-        new server. This prevents future email delivery issues.</p>\"\n}","usage":{"prompt_tokens":1557,"total_tokens":1778,"completion_tokens":221,"prompt_tokens_details":null},"done":true,"uuid":"9baf7841-34bf-4d06-9ad0-8706aa6fc215"}]'
-  recorded_at: Fri, 23 Oct 2026 13:16:41 GMT
-recorded_with: VCR 6.4.0
+      encoding: UTF-8
+      string: '[{"model":"qwen3.8:27b","created_at":"2026-12-15 12:15:19 UTC","response":"{\n  \"title\":
+        \"Helpdesk emails land in spam after changing mail server\",\n  \"category_id\":
+        1,\n  \"body\": \"<p>After switching to a new mail server, helpdesk responses
+        may start appearing in recipients'' spam folders, particularly for Gmail and
+        Outlook addresses. Messages that previously arrived in the inbox are now flagged
+        as suspicious by receiving mail servers.</p><h3>Cause</h3><p>The new mail
+        server is not listed in the domain''s <strong>SPF (Sender Policy Framework)</strong>
+        DNS record. When a receiving server checks the SPF record and finds that the
+        sending server is not authorized, it marks the message as untrusted and routes
+        it to spam.</p><h3>Resolution</h3><p>This is a permanent fix. Update the SPF
+        record to include the new mail server:</p><ol><li>Access the DNS management
+        console for your domain (through your domain registrar or DNS provider).</li><li>Locate
+        the existing <strong>TXT</strong> record that begins with <strong>v=spf1</strong>.</li><li>Add
+        the new mail server using an <strong>include</strong> directive, following
+        the syntax provided in your email provider''s documentation (e.g., <strong>include:_spf.yourprovider.com</strong>).</li><li>Save
+        the DNS change.</li><li>Wait for DNS propagation, which typically takes a
+        few hours. After that, helpdesk emails will deliver to inboxes normally.</li></ol><h3>Prevention</h3><ul><li>Whenever
+        you change or add a mail server, update the SPF record in the same change
+        window to keep the authorized-sender list current.</li><li>After making the
+        change, send a test email to a Gmail and an Outlook address to confirm inbox
+        delivery before considering the migration complete.</li></ul>\"\n}","usage":{"prompt_tokens":1574,"completion_tokens":663,"total_tokens":2237},"done":true,"uuid":"77a77834-0a3e-488a-b545-f7970249a7f8"}]'
+  recorded_at: Tue, 15 Dec 2026 12:15:19 GMT
+recorded_with: VCR 6.4.1

@@ -21,7 +21,7 @@ Stick to the following rules:
 - Provide a list of "upcoming_events" for any open deadlines, appointments, or milestones which are always in the future and never in the past (compare always against the "current_date"). Include meeting links if provided, and use absolute timestamps. Return all entries in the response "language" ("<%= locale.locale %>"). If there are no such events, return exactly one item: "<%= Translation.translate(locale.locale, 'no upcoming events') %>".
 <% end -%>
 <% if @context_data[:config].blank? || @context_data[:config].fetch(:customer_sentiment, true) -%>
-- Return "customer_mood" as a single descriptive word (e.g., "satisfied", "frustrated") based on the final tone expressed by the customer, prioritizing their last message.
+- Return "customer_mood" as a single descriptive word in the response language ("<%= locale.locale %>"), based on the final tone expressed by the customer, prioritizing their last message (e.g., "satisfied", "frustrated" for "en-us").
 - Return "customer_emotion" as a single emoji that reflects the emotional tone at the end of the conversation, based on the customer's final message(s).
 <% end -%>
 

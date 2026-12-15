@@ -10,6 +10,9 @@ class ContentTranslation::Html::Markdown
   # Models write the tag with spaces or attributes, or as `<u/` right before the word.
   UNDERLINE = %r{<[[:blank:]]*(/)?[[:blank:]]*u(?:[[:blank:]][^<>\n]*)?>|<u/(?=[^>[:space:]])}i
 
+  # Or like a marker, as `{u}` and `{/u}`.
+  UNDERLINE_MARKER = %r{\{(/)?u\}}i
+
   # A run of asterisks, opening on its right and closing on its left side.
   Delimiter = Struct.new(:remaining, :opens, :closes, :opened, :closed)
 
@@ -33,6 +36,8 @@ class ContentTranslation::Html::Markdown
                  [:text, scanner[1]]
                elsif scanner.scan(MARKER)
                  marker_token(scanner.matched)
+               elsif scanner.scan(UNDERLINE_MARKER)
+                 [scanner[1] ? :close : :open, 'u']
                elsif scanner.scan(%r{[{}]})
                  raise ContentTranslation::Html::InvalidTranslation
                elsif scanner.scan(%r{\*+})

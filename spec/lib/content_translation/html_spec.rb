@@ -281,10 +281,16 @@ RSpec.describe ContentTranslation::Html do
         'with spaces'               => 'Setzen Sie es < u >nicht</ u > zurück, siehe <unassigned>.',
         'with attributes'           => 'Setzen Sie es <u style="text-decoration: underline;">nicht</u> zurück, siehe <unassigned>.',
         'opened as <u/ before word' => 'Setzen Sie es <u/nicht</u> zurück, siehe <unassigned>.',
+        'closed like a marker'      => 'Setzen Sie es <u>nicht{/u} zurück, siehe <unassigned>.',
+        'written like a marker'     => 'Setzen Sie es {u}nicht{/u} zurück, siehe <unassigned>.',
       }.each do |description, sentence|
         it "accepts the tag #{description}" do
           expect(translation("{s1}\n#{sentence}")).to eq('<p>Setzen Sie es <u>nicht</u> zurück, siehe &lt;unassigned&gt;.</p>')
         end
+      end
+
+      it 'drops the underline written like a marker from a section with an unescaped brace' do
+        expect(translation("{s1}\nSetzen Sie es {u}nicht{/u} zurück, siehe <unassigned> {.")).to eq('<p>Setzen Sie es nicht zurück, siehe &lt;unassigned&gt; {.</p>')
       end
     end
 

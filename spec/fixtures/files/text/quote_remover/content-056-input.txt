@@ -1,0 +1,13 @@
+Dzień dobry,
+
+po zmianie hasła drukarka nadal nie wysyła skanów na e-mail. Proszę o pomoc.
+
+Pozdrawiam
+Anna
+
+Od: Helpdesk <helpdesk@example.com>
+Wysłano: poniedziałek, 1 grudnia 2025 10:00
+Do: Anna Nowak <anna.nowak@example.com>
+Temat: Re: Skanowanie do e-maila
+
+Proszę wpisać nowe hasło w ustawieniach SMTP drukarki.

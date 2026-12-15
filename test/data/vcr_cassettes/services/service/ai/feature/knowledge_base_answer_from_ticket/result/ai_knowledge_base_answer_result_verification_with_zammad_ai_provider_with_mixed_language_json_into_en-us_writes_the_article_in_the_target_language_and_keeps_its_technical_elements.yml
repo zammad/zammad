@@ -42,16 +42,17 @@ http_interactions:
         detail after the resolution, not before it.\n- Avoid internal jargon or references
         to the ticket history (e.g., instead of \"The user reported...\", use \"Users
         may encounter...\". No \"we escalated\", no \"the ticket shows\").\n- Do not
-        mention \"Internal investigation\" or \"Engineering ticket #123\".\n\nFormatting:\n-
+        mention internal investigations, escalations or internal ticket numbers.\n\nFormatting:\n-
         Use basic HTML.\n- Use \u003cstrong\u003e for UI elements or key terms.\n-
-        Use bullet points for steps to ensure high scannability.\n- The structure
-        should feel natural but must prioritize readability.\n\nTitle:\n- Write the
-        title from the user''s perspective, matching how they would search for this
-        problem.\n- For bug fixes: lead with the symptom — \"Slack notifications stop
-        after SSO migration\".\n- For how-tos: lead with the task — \"How to export
-        reports as CSV\".\n- For limitations: set expectations — \"Why invoices cannot
-        be backdated\".\n- Avoid generic patterns like \"How to resolve [issue]\".\n\nCategory
-        Rules:\n- Select exactly one category_id from the provided list in \u003cavailable_categories\u003e.
+        Use \u003col\u003e for numbered steps and \u003cul\u003e for bullet points
+        to ensure high scannability.\n- The structure should feel natural but must
+        prioritize readability.\n\nTitle:\n- Write the title from the user''s perspective,
+        matching how they would search for this problem.\n- For bug fixes: lead with
+        the symptom — \"Slack notifications stop after SSO migration\".\n- For how-tos:
+        lead with the task — \"How to export reports as CSV\".\n- For limitations:
+        set expectations — \"Why invoices cannot be backdated\".\n- Avoid generic
+        patterns like \"How to resolve [issue]\".\n\nCategory Rules:\n- Select exactly
+        one category_id from the provided list in \u003cavailable_categories\u003e.
         Always select the best matching category.\n- If no category is a strong match,
         select the most general one.\n- Never invent categories that don''t exist.\n-
         Prefer the category that matches where a user would be standing when they
@@ -65,22 +66,22 @@ http_interactions:
         explanations, comments, code block markers, or any other surrounding text.\nYour
         output must always be a valid JSON object (all string values must be on a
         single line with no literal newlines).\n\n{\n  \"title\": \"Symptom- or task-first
-        title matching how users search\",\n  \"category_id\": 3,\n  \"body\": \"\u003cp\u003eSummary...\u003c/p\u003e\u003ch3\u003eResolution\u003c/h3\u003e\u003cul\u003e\u003cli\u003eStep
-        1\u003c/li\u003e\u003c/ul\u003e\"\n}","prompt":"\u003ctitle\u003eExport der
-        Berichte als CSV zeigt kaputte Umlaute\u003c/title\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:48 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hallo,
+        title matching how users search\",\n  \"category_id\": 3,\n  \"body\": \"\u003cp\u003eSummary...\u003c/p\u003e\u003ch3\u003eResolution\u003c/h3\u003e\u003col\u003e\u003cli\u003eStep
+        1\u003c/li\u003e\u003c/ol\u003e\"\n}","prompt":"\u003ctitle\u003eExport der
+        Berichte als CSV zeigt kaputte Umlaute\u003c/title\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:26 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hallo,
         wenn wir unsere monatlichen Berichte als CSV exportieren und die Datei in
         Excel öffnen, werden alle Umlaute falsch dargestellt. Aus \"Müller\" wird
         zum Beispiel \"MÃ¼ller\". In der Weboberfläche sieht alles korrekt aus. Das
-        betrifft alle Berichte, nicht nur einen bestimmten.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:48 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hello,
+        betrifft alle Berichte, nicht nur einen bestimmten.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:26 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hello,
         sorry for answering in English, our German-speaking colleague is out of office
         today. The export itself is correct: the CSV file is encoded in UTF-8. Excel,
         however, assumes a different encoding when a CSV file is opened with a double
         click, which breaks the umlauts. To open the file correctly, start Excel,
         go to Data, From Text/CSV, select the exported file and choose 65001: Unicode
-        (UTF-8) as the file origin before loading it.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:48 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Kein
+        (UTF-8) as the file origin before loading it.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:26 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Kein
         Problem, vielen Dank! Wir haben die Datei jetzt über Daten, Aus Text/CSV mit
         der Kodierung UTF-8 geöffnet und alle Umlaute werden richtig angezeigt. Wir
         haben die Anleitung auch an unsere Buchhaltung weitergegeben. Das Ticket kann
@@ -106,11 +107,11 @@ http_interactions:
       Server:
       - nginx
       Date:
-      - Fri, 23 Oct 2026 13:16:53 GMT
+      - Tue, 15 Dec 2026 12:15:30 GMT
       Content-Type:
       - application/json; charset=utf-8
-      Transfer-Encoding:
-      - chunked
+      Content-Length:
+      - '1781'
       Connection:
       - keep-alive
       X-Frame-Options:
@@ -126,9 +127,9 @@ http_interactions:
       Referrer-Policy:
       - strict-origin-when-cross-origin
       Vary:
-      - Accept
+      - Accept, X-Requested-With
       Etag:
-      - W/"8a4f1aafb063556e98e1721f0398c91a"
+      - W/"c9d0abd7a00afa692f4e851ccb6d04de"
       Cache-Control:
       - max-age=0, private, must-revalidate
       Content-Security-Policy:
@@ -136,14 +137,14 @@ http_interactions:
         https: data:; object-src ''none''; script-src ''self'' https: ''nonce-'';
         style-src ''self'' https: ''nonce-'''
       X-Request-Id:
-      - 998d6b00-0984-452e-9073-9146f58435ad
+      - fa3ca732-21fd-41f2-9335-646e59e76113
       X-Runtime:
-      - '4.694632'
+      - '4.322075'
       Strict-Transport-Security:
       - max-age=63072000; includeSubDomains
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        W3sibW9kZWwiOiJtaXN0cmFsLXNtYWxsMy4yOjI0YiIsImNyZWF0ZWRfYXQiOiIyMDI2LTEwLTIzIDEzOjE2OjUzIFVUQyIsInJlc3BvbnNlIjoie1xuICBcInRpdGxlXCI6IFwiVW1sYXV0cyBhcHBlYXIgYXMgc3BlY2lhbCBjaGFyYWN0ZXJzIHdoZW4gb3BlbmluZyBDU1YgcmVwb3J0cyBpbiBFeGNlbFwiLFxuICBcImNhdGVnb3J5X2lkXCI6IDEsXG4gIFwiYm9keVwiOiBcIjxwPldoZW4gb3BlbmluZyBleHBvcnRlZCBDU1YgcmVwb3J0cyBpbiBFeGNlbCwgdW1sYXV0cyAow6QsIMO2LCDDvCwgw58pIGFuZCBvdGhlciBzcGVjaWFsIGNoYXJhY3RlcnMgbWF5IGFwcGVhciBhcyBpbmNvcnJlY3Qgc3ltYm9scyAoZS5nLiwgXFxcIk3Dg8K8bGxlclxcXCIgaW5zdGVhZCBvZiBcXFwiTcO8bGxlclxcXCIpLiBUaGlzIG9jY3VycyB3aGVuIGRvdWJsZS1jbGlja2luZyB0aGUgQ1NWIGZpbGUgdG8gb3BlbiBpdCBpbiBFeGNlbCwgd2hpbGUgdGhlIGNoYXJhY3RlcnMgZGlzcGxheSBjb3JyZWN0bHkgaW4gdGhlIHdlYiBpbnRlcmZhY2UuPC9wPjxoMz5SZXNvbHV0aW9uPC9oMz48cD5UaGlzIGlzc3VlIGhhcHBlbnMgYmVjYXVzZSBFeGNlbCBhc3N1bWVzIGEgZGlmZmVyZW50IGVuY29kaW5nIHdoZW4gb3BlbmluZyBDU1YgZmlsZXMgZGlyZWN0bHkuIFRvIG9wZW4gdGhlIGZpbGUgY29ycmVjdGx5OjwvcD48dWw+PGxpPk9wZW4gRXhjZWwuPC9saT48bGk+R28gdG8gPHN0cm9uZz5EYXRhPC9zdHJvbmc+ICZndDsgPHN0cm9uZz5Gcm9tIFRleHQvQ1NWPC9zdHJvbmc+LjwvbGk+PGxpPlNlbGVjdCB0aGUgZXhwb3J0ZWQgQ1NWIGZpbGUuPC9saT48bGk+SW4gdGhlIDxzdHJvbmc+RmlsZSBPcmlnaW48L3N0cm9uZz4gZHJvcGRvd24sIGNob29zZSA8c3Ryb25nPjY1MDAxOiBVbmljb2RlIChVVEYtOCk8L3N0cm9uZz4uPC9saT48bGk+Q2xpY2sgPHN0cm9uZz5Mb2FkPC9zdHJvbmc+LjwvbGk+PC91bD48cD5UaGlzIGlzIGEgd29ya2Fyb3VuZC4gRm9yIGEgcGVybWFuZW50IGZpeCwgc2F2ZSB0aGUgZmlsZSB3aXRoIGEgZGlmZmVyZW50IGVuY29kaW5nIG9yIHVzZSBhIGRpZmZlcmVudCBwcm9ncmFtIHRvIG9wZW4gQ1NWIGZpbGVzLjwvcD5cIlxufSIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE1MTUsInRvdGFsX3Rva2VucyI6MTc4NiwiY29tcGxldGlvbl90b2tlbnMiOjI3MSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjpudWxsfSwiZG9uZSI6dHJ1ZSwidXVpZCI6IjcxZTMwZGYyLTNiZDctNGRmYy1iZTg1LTJjYmFiY2RjYzA5MCJ9XQ==
-  recorded_at: Fri, 23 Oct 2026 13:16:53 GMT
-recorded_with: VCR 6.4.0
+        W3sibW9kZWwiOiJxd2VuMy44OjI3YiIsImNyZWF0ZWRfYXQiOiIyMDI2LTEyLTE1IDEyOjE1OjMwIFVUQyIsInJlc3BvbnNlIjoie1xuICBcInRpdGxlXCI6IFwiQ1NWIGV4cG9ydCBzaG93cyBnYXJibGVkIGNoYXJhY3RlcnMgd2hlbiBvcGVuZWQgaW4gRXhjZWxcIixcbiAgXCJjYXRlZ29yeV9pZFwiOiAxLFxuICBcImJvZHlcIjogXCI8cD5XaGVuIGEgQ1NWIHJlcG9ydCBpcyBvcGVuZWQgaW4gRXhjZWwgYnkgZG91YmxlLWNsaWNraW5nIHRoZSBmaWxlLCBzcGVjaWFsIGNoYXJhY3RlcnMgc3VjaCBhcyB1bWxhdXRzICjDpCwgw7YsIMO8LCDDnykgYXBwZWFyIGFzIGdhcmJsZWQgdGV4dCAoZS5nLiwgPHN0cm9uZz5Nw4PCvGxsZXI8L3N0cm9uZz4gaW5zdGVhZCBvZiA8c3Ryb25nPk3DvGxsZXI8L3N0cm9uZz4pLiBUaGUgZGF0YSBkaXNwbGF5cyBjb3JyZWN0bHkgaW4gdGhlIHdlYiBpbnRlcmZhY2UgYW5kIGluIHRoZSBDU1YgZmlsZSBpdHNlbGYuPC9wPjxoMz5DYXVzZTwvaDM+PHA+VGhlIENTViBleHBvcnQgaXMgZW5jb2RlZCBpbiA8c3Ryb25nPlVURi04PC9zdHJvbmc+LCB3aGljaCBpcyBjb3JyZWN0LiBIb3dldmVyLCB3aGVuIGEgQ1NWIGZpbGUgaXMgb3BlbmVkIGJ5IGRvdWJsZS1jbGlja2luZyBpdCwgRXhjZWwgZG9lcyBub3QgcmVhZCB0aGUgZW5jb2RpbmcgZnJvbSB0aGUgZmlsZSBhbmQgaW5zdGVhZCBhc3N1bWVzIGEgZGlmZmVyZW50IChzeXN0ZW0tZGVmYXVsdCkgZW5jb2RpbmcuIFRoaXMgbWlzbWF0Y2ggY2F1c2VzIG11bHRpLWJ5dGUgVVRGLTggY2hhcmFjdGVycyB0byBiZSBtaXNpbnRlcnByZXRlZCwgcHJvZHVjaW5nIHRoZSBnYXJibGVkIG91dHB1dC48L3A+PGgzPlJlc29sdXRpb248L2gzPjxwPkltcG9ydCB0aGUgQ1NWIGZpbGUgdGhyb3VnaCBFeGNlbCdzIGRhdGEtaW1wb3J0IHdvcmtmbG93IHNvIHlvdSBjYW4gZXhwbGljaXRseSBzcGVjaWZ5IHRoZSBlbmNvZGluZzo8L3A+PG9sPjxsaT5PcGVuIEV4Y2VsIGFuZCBnbyB0byB0aGUgPHN0cm9uZz5EYXRhPC9zdHJvbmc+IHRhYi48L2xpPjxsaT5DbGljayA8c3Ryb25nPkZyb20gVGV4dC9DU1Y8L3N0cm9uZz4uPC9saT48bGk+U2VsZWN0IHRoZSBleHBvcnRlZCBDU1YgZmlsZS48L2xpPjxsaT5JbiB0aGUgaW1wb3J0IGRpYWxvZywgc2V0IDxzdHJvbmc+RmlsZSBPcmlnaW48L3N0cm9uZz4gdG8gPHN0cm9uZz42NTAwMTogVW5pY29kZSAoVVRGLTgpPC9zdHJvbmc+LjwvbGk+PGxpPkNsaWNrIDxzdHJvbmc+TG9hZDwvc3Ryb25nPi48L2xpPjwvb2w+PHA+QWxsIHNwZWNpYWwgY2hhcmFjdGVycyB3aWxsIHJlbmRlciBjb3JyZWN0bHkgYWZ0ZXIgdGhpcyBzdGVwLjwvcD48aDM+Tm90ZXM8L2gzPjx1bD48bGk+VGhlIGV4cG9ydCBpdHNlbGYgZG9lcyBub3QgbmVlZCB0byBiZSBjaGFuZ2VkOyB0aGUgZmlsZSBpcyB2YWxpZCBVVEYtOC48L2xpPjxsaT5UaGlzIGFwcGxpZXMgdG8gYWxsIENTViByZXBvcnRzLCBub3QgYSBzaW5nbGUgc3BlY2lmaWMgZXhwb3J0LjwvbGk+PGxpPklmIHlvdSByZWd1bGFybHkgb3BlbiB0aGVzZSBmaWxlcywgY29uc2lkZXIgc2F2aW5nIHRoZSBpbXBvcnQgc2V0dGluZ3MgYXMgYSB0ZW1wbGF0ZSBpbiBFeGNlbCB0byBhdm9pZCByZXBlYXRpbmcgdGhlIHN0ZXBzLjwvbGk+PC91bD5cIlxufSIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE1NTUsImNvbXBsZXRpb25fdG9rZW5zIjo2NzUsInRvdGFsX3Rva2VucyI6MjIzMH0sImRvbmUiOnRydWUsInV1aWQiOiIwYmFmYzQ0NS1lODhlLTQzNTgtOTAwZi0wNzQ2MmVjODAyMjUifV0=
+  recorded_at: Tue, 15 Dec 2026 12:15:30 GMT
+recorded_with: VCR 6.4.1

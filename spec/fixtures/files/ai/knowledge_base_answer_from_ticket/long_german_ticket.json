@@ -43,5 +43,6 @@
   ],
   "target_locales": [
     "en-us"
-  ]
+  ],
+  "ordered_steps": true
 }

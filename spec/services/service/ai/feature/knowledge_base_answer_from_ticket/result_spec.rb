@@ -41,6 +41,7 @@ RSpec.describe 'AI knowledge base answer result verification', :aggregate_failur
         expect_target_language
         expect_headings_in_target_language
         expect_technical_elements
+        expect_numbered_steps
       end
     end
   end
@@ -58,8 +59,12 @@ RSpec.describe 'AI knowledge base answer result verification', :aggregate_failur
     end
   end
 
+  # CLD guesses on a short title ("CSV-Export zeigt in Excel kaputte Umlaute" comes back as Finnish), so
+  # only a guess it is sure about counts.
   def expect_target_language
-    expect(detect_language(answer['title'])).to eq(expected_language), advisory("the title is not in #{expected_language.inspect}")
+    title = CLD.detect_language(answer['title'].to_s)
+
+    expect(title[:code]).to eq(expected_language), advisory("the title is not in #{expected_language.inspect}") if title[:reliable]
     expect(detect_language(answer['body'])).to eq(expected_language), advisory("the body is not in #{expected_language.inspect}")
   end
 
@@ -81,6 +86,13 @@ RSpec.describe 'AI knowledge base answer result verification', :aggregate_failur
     Array(scenario['preserve']).each do |element|
       expect(answer['body']).to include(element), advisory("#{element.inspect} is missing from the body")
     end
+  end
+
+  # A solution that is a sequence of steps has to be a numbered list; the scenario says whether it is one.
+  def expect_numbered_steps
+    return if !scenario['ordered_steps']
+
+    expect(Nokogiri::HTML5.fragment(answer['body']).at_css('ol')).to be_present, advisory('the steps are not a numbered list')
   end
 
   def detect_language(text)

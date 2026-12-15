@@ -6,7 +6,7 @@
 class ContentTranslation::Html::Fallback
   MARKER     = %r{(?<!\\)\{[[:space:]]*(?:/?[1-9]\d*|[1-9]\d*/)[[:space:]]*\}}
   LINK_CLOSE = ContentTranslation::Html::Markdown::LINK_CLOSE
-  FORMATTING = %r{\\([[:punct:]])|\*+|~~|#{ContentTranslation::Html::Markdown::UNDERLINE}|#{LINK_CLOSE}|\[(?=(?:\\.|[^\[\]\\])*#{LINK_CLOSE})}
+  FORMATTING = %r{\\([[:punct:]])|\*+|~~|#{ContentTranslation::Html::Markdown::UNDERLINE}|#{ContentTranslation::Html::Markdown::UNDERLINE_MARKER}|#{LINK_CLOSE}|\[(?=(?:\\.|[^\[\]\\])*#{LINK_CLOSE})}
 
   # Also where the model put the marker on the line of its text.
   SECTION = %r{[[:blank:]]*(?<!\\)\{[[:blank:]]*s[1-9]\d*[[:blank:]]*\}[[:blank:]]*\n?}

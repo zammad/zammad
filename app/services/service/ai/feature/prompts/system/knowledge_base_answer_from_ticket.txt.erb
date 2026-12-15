@@ -35,12 +35,12 @@ Tone & Style:
 - Do not open with meta-commentary about what the article will cover (e.g., "this article explains..."). Start with the situation directly.
 - Lead with what the user needs; put technical detail after the resolution, not before it.
 - Avoid internal jargon or references to the ticket history (e.g., instead of "The user reported...", use "Users may encounter...". No "we escalated", no "the ticket shows").
-- Do not mention "Internal investigation" or "Engineering ticket #123".
+- Do not mention internal investigations, escalations or internal ticket numbers.
 
 Formatting:
 - Use basic HTML.
 - Use <strong> for UI elements or key terms.
-- Use bullet points for steps to ensure high scannability.
+- Use <ol> for numbered steps and <ul> for bullet points to ensure high scannability.
 - The structure should feel natural but must prioritize readability.
 
 Title:
@@ -79,5 +79,5 @@ Your output must always be a valid JSON object (all string values must be on a s
 {
   "title": "Symptom- or task-first title matching how users search",
   "category_id": 3,
-  "body": "<p>Summary...</p><h3>Resolution</h3><ul><li>Step 1</li></ul>"
+  "body": "<p>Summary...</p><h3>Resolution</h3><ol><li>Step 1</li></ol>"
 }

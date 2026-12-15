@@ -42,16 +42,17 @@ http_interactions:
         detail after the resolution, not before it.\n- Avoid internal jargon or references
         to the ticket history (e.g., instead of \"The user reported...\", use \"Users
         may encounter...\". No \"we escalated\", no \"the ticket shows\").\n- Do not
-        mention \"Internal investigation\" or \"Engineering ticket #123\".\n\nFormatting:\n-
+        mention internal investigations, escalations or internal ticket numbers.\n\nFormatting:\n-
         Use basic HTML.\n- Use \u003cstrong\u003e for UI elements or key terms.\n-
-        Use bullet points for steps to ensure high scannability.\n- The structure
-        should feel natural but must prioritize readability.\n\nTitle:\n- Write the
-        title from the user''s perspective, matching how they would search for this
-        problem.\n- For bug fixes: lead with the symptom — \"Slack notifications stop
-        after SSO migration\".\n- For how-tos: lead with the task — \"How to export
-        reports as CSV\".\n- For limitations: set expectations — \"Why invoices cannot
-        be backdated\".\n- Avoid generic patterns like \"How to resolve [issue]\".\n\nCategory
-        Rules:\n- Select exactly one category_id from the provided list in \u003cavailable_categories\u003e.
+        Use \u003col\u003e for numbered steps and \u003cul\u003e for bullet points
+        to ensure high scannability.\n- The structure should feel natural but must
+        prioritize readability.\n\nTitle:\n- Write the title from the user''s perspective,
+        matching how they would search for this problem.\n- For bug fixes: lead with
+        the symptom — \"Slack notifications stop after SSO migration\".\n- For how-tos:
+        lead with the task — \"How to export reports as CSV\".\n- For limitations:
+        set expectations — \"Why invoices cannot be backdated\".\n- Avoid generic
+        patterns like \"How to resolve [issue]\".\n\nCategory Rules:\n- Select exactly
+        one category_id from the provided list in \u003cavailable_categories\u003e.
         Always select the best matching category.\n- If no category is a strong match,
         select the most general one.\n- Never invent categories that don''t exist.\n-
         Prefer the category that matches where a user would be standing when they
@@ -65,24 +66,24 @@ http_interactions:
         comments, code block markers, or any other surrounding text.\nYour output
         must always be a valid JSON object (all string values must be on a single
         line with no literal newlines).\n\n{\n  \"title\": \"Symptom- or task-first
-        title matching how users search\",\n  \"category_id\": 3,\n  \"body\": \"\u003cp\u003eSummary...\u003c/p\u003e\u003ch3\u003eResolution\u003c/h3\u003e\u003cul\u003e\u003cli\u003eStep
-        1\u003c/li\u003e\u003c/ul\u003e\"\n}","prompt":"\u003ctitle\u003eCustomers
-        cannot send us attachments larger than 10 MB\u003c/title\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:27 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hello,
+        title matching how users search\",\n  \"category_id\": 3,\n  \"body\": \"\u003cp\u003eSummary...\u003c/p\u003e\u003ch3\u003eResolution\u003c/h3\u003e\u003col\u003e\u003cli\u003eStep
+        1\u003c/li\u003e\u003c/ol\u003e\"\n}","prompt":"\u003ctitle\u003eCustomers
+        cannot send us attachments larger than 10 MB\u003c/title\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:10 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hello,
         several of our customers told us that their emails with larger attachments
         never reach our support team. They receive a bounce message saying that the
         message is too large. As far as we can tell, it happens with every file above
         10 MB, for example scanned contracts or longer log files. Smaller attachments
-        arrive without any problems. Is there a limit we are not aware of?]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:27 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hello,
+        arrive without any problems. Is there a limit we are not aware of?]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:10 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Hello,
         thank you for the details. The limit you are hitting is the maximum email
         size of your helpdesk, which is set to 10 MB by default. Emails above this
         size are rejected and the sender receives a bounce message. An administrator
         can raise the limit in the admin settings under Channels, Email, Settings,
         in the field Maximum email size. Please keep in mind that your mail server
         may enforce its own limit as well, so the new value should not be higher than
-        the limit of your mail server.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:27 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Thanks
+        the limit of your mail server.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:10 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Thanks
         a lot. Our administrator raised the maximum email size to 25 MB, which matches
         the limit of our mail server. We just received a test email with a 20 MB attachment
         and it arrived correctly. You can close this ticket.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n"}'
@@ -107,11 +108,11 @@ http_interactions:
       Server:
       - nginx
       Date:
-      - Fri, 23 Oct 2026 13:16:35 GMT
+      - Tue, 15 Dec 2026 12:15:14 GMT
       Content-Type:
       - application/json; charset=utf-8
-      Transfer-Encoding:
-      - chunked
+      Content-Length:
+      - '1523'
       Connection:
       - keep-alive
       X-Frame-Options:
@@ -127,9 +128,9 @@ http_interactions:
       Referrer-Policy:
       - strict-origin-when-cross-origin
       Vary:
-      - Accept
+      - Accept, X-Requested-With
       Etag:
-      - W/"db8b9691c52b458921d1ccfe6c1a8a08"
+      - W/"eacc6bc8195b148e944098a885efef78"
       Cache-Control:
       - max-age=0, private, must-revalidate
       Content-Security-Policy:
@@ -137,14 +138,14 @@ http_interactions:
         https: data:; object-src ''none''; script-src ''self'' https: ''nonce-'';
         style-src ''self'' https: ''nonce-'''
       X-Request-Id:
-      - 24e96bfb-692e-46a9-b2c7-b727832fcffa
+      - baf6850d-3263-4cb6-9f3a-f34abb3eacd7
       X-Runtime:
-      - '7.034773'
+      - '4.268241'
       Strict-Transport-Security:
       - max-age=63072000; includeSubDomains
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        W3sibW9kZWwiOiJtaXN0cmFsLXNtYWxsMy4yOjI0YiIsImNyZWF0ZWRfYXQiOiIyMDI2LTEwLTIzIDEzOjE2OjM1IFVUQyIsInJlc3BvbnNlIjoie1xuICBcInRpdGxlXCI6IFwiRS1NYWlsLUFubGFnZW4gZ3LDtsOfZXIgYWxzIDEwIE1CIGvDtm5uZW4gbmljaHQgZ2VzZW5kZXQgd2VyZGVuXCIsXG4gIFwiY2F0ZWdvcnlfaWRcIjogMSxcbiAgXCJib2R5XCI6IFwiPHA+QmVudXR6ZXIga8O2bm5lbiBrZWluZSBFLU1haWwtQW5sYWdlbiBncsO2w59lciBhbHMgMTAgTUIgYW4gdW5zZXIgU3VwcG9ydC1UZWFtIHNlbmRlbi4gU2llIGVyaGFsdGVuIGVpbmUgUsO8Y2ttZWxkdW5nLCBkYXNzIGRpZSBOYWNocmljaHQgenUgZ3Jvw58gaXN0LjwvcD48aDM+VXJzYWNoZTwvaDM+PHA+RGllIFN0YW5kYXJkZ3LDtsOfZW5iZWdyZW56dW5nIGbDvHIgRS1NYWlscyBpbiBJaHJlbSBIZWxwZGVzayBiZXRyw6RndCAxMCBNQi4gRS1NYWlscywgZGllIGRpZXNlIEdyw7bDn2Ugw7xiZXJzY2hyZWl0ZW4sIHdlcmRlbiBhYmdlbGVobnQgdW5kIGRlciBBYnNlbmRlciBlcmjDpGx0IGVpbmUgRmVobGVybWVsZHVuZy48L3A+PGgzPkzDtnN1bmc8L2gzPjxwPkVpbiBBZG1pbmlzdHJhdG9yIGthbm4gZGllIG1heGltYWxlIEUtTWFpbC1HcsO2w59lIGluIGRlbiBBZG1pbi1FaW5zdGVsbHVuZ2VuIHVudGVyIDxzdHJvbmc+S2Fuw6RsZTwvc3Ryb25nPiwgPHN0cm9uZz5FLU1haWw8L3N0cm9uZz4sIDxzdHJvbmc+RWluc3RlbGx1bmdlbjwvc3Ryb25nPiBlcmjDtmhlbi4gRGVyIFdlcnQgc29sbHRlIG5pY2h0IGjDtmhlciBhbHMgZGllIEJlZ3Jlbnp1bmcgSWhyZXMgTWFpbC1TZXJ2ZXJzIHNlaW4uPC9wPjxoMz5TY2hyaXR0ZSB6dXIgRXJow7ZodW5nIGRlciBtYXhpbWFsZW4gRS1NYWlsLUdyw7bDn2U8L2gzPjx1bD48bGk+TWVsZGVuIFNpZSBzaWNoIGFscyBBZG1pbmlzdHJhdG9yIGFuLjwvbGk+PGxpPk5hdmlnaWVyZW4gU2llIHp1IDxzdHJvbmc+S2Fuw6RsZTwvc3Ryb25nPi48L2xpPjxsaT5Xw6RobGVuIFNpZSA8c3Ryb25nPkUtTWFpbDwvc3Ryb25nPi48L2xpPjxsaT5HZWhlbiBTaWUgenUgPHN0cm9uZz5FaW5zdGVsbHVuZ2VuPC9zdHJvbmc+LjwvbGk+PGxpPkVyaMO2aGVuIFNpZSBkZW4gV2VydCBpbSBGZWxkIDxzdHJvbmc+TWF4aW1hbGUgRS1NYWlsLUdyw7bDn2U8L3N0cm9uZz4uPC9saT48bGk+U3BlaWNoZXJuIFNpZSBkaWUgw4RuZGVydW5nZW4uPC9saT48L3VsPjxoMz5WZXJoaW5kZXJ1bmc8L2gzPjxwPlN0ZWxsZW4gU2llIHNpY2hlciwgZGFzcyBkaWUgbWF4aW1hbGUgRS1NYWlsLUdyw7bDn2UgaW4gSWhyZW0gSGVscGRlc2sgbmljaHQgaMO2aGVyIGFscyBkaWUgQmVncmVuenVuZyBJaHJlcyBNYWlsLVNlcnZlcnMgaXN0LCB1bSB3ZWl0ZXJlIFByb2JsZW1lIHp1IHZlcm1laWRlbi48L3A+XCJcbn0iLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxNTExLCJ0b3RhbF90b2tlbnMiOjE5MjIsImNvbXBsZXRpb25fdG9rZW5zIjo0MTEsInByb21wdF90b2tlbnNfZGV0YWlscyI6bnVsbH0sImRvbmUiOnRydWUsInV1aWQiOiIzMmM4NzljZS05NTFlLTRiNTUtYTlmNi01MzRjNDQ1Mzc4N2YifV0=
-  recorded_at: Fri, 23 Oct 2026 13:16:36 GMT
-recorded_with: VCR 6.4.0
+        W3sibW9kZWwiOiJxd2VuMy44OjI3YiIsImNyZWF0ZWRfYXQiOiIyMDI2LTEyLTE1IDEyOjE1OjE0IFVUQyIsInJlc3BvbnNlIjoie1xuICBcInRpdGxlXCI6IFwiQW5sYWdlbiDDvGJlciAxMCBNQiB3ZXJkZW4gcGVyIEUtTWFpbCBhYmdlbGVobnRcIixcbiAgXCJjYXRlZ29yeV9pZFwiOiAxLFxuICBcImJvZHlcIjogXCI8cD5FLU1haWxzIG1pdCBBbmjDpG5nZW4sIGRpZSBncsO2w59lciBhbHMgMTAgTUIgc2luZCwgd2VyZGVuIHZvbSBIZWxwZGVzayBhYmdlbGVobnQuIERlciBBYnNlbmRlciBlcmjDpGx0IGVpbmUgQm91bmNlLU5hY2hyaWNodCBtaXQgZGVyIEFuZ2FiZSwgZGFzcyBkaWUgTmFjaHJpY2h0IHp1IGdyb8OfIGlzdC4gS2xlaW5lcmUgQW5ow6RuZ2Uga29tbWVuIG9obmUgUHJvYmxlbWUgYW4uPC9wPjxoMz5VcnNhY2hlPC9oMz48cD5EZXIgSGVscGRlc2sgdmVyZsO8Z3Qgw7xiZXIgZWluZSBTdGFuZGFyZC1PYmVyZ3JlbnplIGbDvHIgZGllIG1heGltYWxlIEUtTWFpbC1HcsO2w59lIHZvbiA8c3Ryb25nPjEwIE1CPC9zdHJvbmc+LiBBbGxlIGVpbmdlaGVuZGVuIEUtTWFpbHMsIGRpZSBkaWVzZW4gV2VydCDDvGJlcnNjaHJlaXRlbiwgd2VyZGVuIGF1dG9tYXRpc2NoIHZlcndvcmZlbi48L3A+PGgzPkzDtnN1bmc8L2gzPjxwPkVpbiBBZG1pbmlzdHJhdG9yIGthbm4gZGllIE9iZXJncmVuemUgaW4gZGVuIFZlcndhbHR1bmdzZWluc3RlbGx1bmdlbiBhbnBhc3Nlbjo8L3A+PG9sPjxsaT5OYXZpZ2F0aW9uOiA8c3Ryb25nPkthbsOkbGU8L3N0cm9uZz4g4oaSIDxzdHJvbmc+RS1NYWlsPC9zdHJvbmc+IOKGkiA8c3Ryb25nPkVpbnN0ZWxsdW5nZW48L3N0cm9uZz48L2xpPjxsaT5GZWxkIDxzdHJvbmc+TWF4aW1hbGUgRS1NYWlsLUdyw7bDn2U8L3N0cm9uZz4gYXVmIGRlbiBnZXfDvG5zY2h0ZW4gV2VydCBlcmjDtmhlbjwvbGk+PGxpPsOEbmRlcnVuZyBzcGVpY2hlcm48L2xpPjwvb2w+PHA+RGllIMOEbmRlcnVuZyB3aXJrdCBzb2ZvcnQg4oCTIGVpbmdlaGVuZGUgRS1NYWlscyBtaXQgQW5ow6RuZ2VuIGJpcyB6dXIgbmV1ZW4gR3JlbnplIHdlcmRlbiBhYiBkYW5uIGtvcnJla3QgenVnZXN0ZWxsdC48L3A+PGgzPkhpbndlaXM8L2gzPjxwPkRlciBlaWdlbmUgTWFpbHNlcnZlciBrYW5uIGVpbmUgZWlnZW5lIEdyw7bDn2VuYmVzY2hyw6Rua3VuZyB2b3JnZWJlbi4gRGVyIGltIEhlbHBkZXNrIGVpbmdldHJhZ2VuZSBXZXJ0IHNvbGx0ZSBkaWUgT2JlcmdyZW56ZSBkZXMgTWFpbHNlcnZlciBuaWNodCDDvGJlcnNjaHJlaXRlbiwgZGEgYW5kZXJuZmFsbHMgZGllIEUtTWFpbHMgYmVyZWl0cyBhdWYgU2VydmVyLUViZW5lIGFiZ2VsZWhudCB3ZXJkZW4sIGJldm9yIHNpZSBkZW4gSGVscGRlc2sgZXJyZWljaGVuLjwvcD5cIlxufSIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE1NjIsImNvbXBsZXRpb25fdG9rZW5zIjo2MjQsInRvdGFsX3Rva2VucyI6MjE4Nn0sImRvbmUiOnRydWUsInV1aWQiOiI5NGFiMWExNS1kYjYyLTQzMzktYTdjMC1lOTEyMmY1NzU1ZDIifV0=
+  recorded_at: Tue, 15 Dec 2026 12:15:14 GMT
+recorded_with: VCR 6.4.1

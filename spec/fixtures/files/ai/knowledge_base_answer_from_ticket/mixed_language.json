@@ -25,5 +25,6 @@
   "target_locales": [
     "en-us",
     "de-de"
-  ]
+  ],
+  "ordered_steps": true
 }

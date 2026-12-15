@@ -42,16 +42,17 @@ http_interactions:
         detail after the resolution, not before it.\n- Avoid internal jargon or references
         to the ticket history (e.g., instead of \"The user reported...\", use \"Users
         may encounter...\". No \"we escalated\", no \"the ticket shows\").\n- Do not
-        mention \"Internal investigation\" or \"Engineering ticket #123\".\n\nFormatting:\n-
+        mention internal investigations, escalations or internal ticket numbers.\n\nFormatting:\n-
         Use basic HTML.\n- Use \u003cstrong\u003e for UI elements or key terms.\n-
-        Use bullet points for steps to ensure high scannability.\n- The structure
-        should feel natural but must prioritize readability.\n\nTitle:\n- Write the
-        title from the user''s perspective, matching how they would search for this
-        problem.\n- For bug fixes: lead with the symptom — \"Slack notifications stop
-        after SSO migration\".\n- For how-tos: lead with the task — \"How to export
-        reports as CSV\".\n- For limitations: set expectations — \"Why invoices cannot
-        be backdated\".\n- Avoid generic patterns like \"How to resolve [issue]\".\n\nCategory
-        Rules:\n- Select exactly one category_id from the provided list in \u003cavailable_categories\u003e.
+        Use \u003col\u003e for numbered steps and \u003cul\u003e for bullet points
+        to ensure high scannability.\n- The structure should feel natural but must
+        prioritize readability.\n\nTitle:\n- Write the title from the user''s perspective,
+        matching how they would search for this problem.\n- For bug fixes: lead with
+        the symptom — \"Slack notifications stop after SSO migration\".\n- For how-tos:
+        lead with the task — \"How to export reports as CSV\".\n- For limitations:
+        set expectations — \"Why invoices cannot be backdated\".\n- Avoid generic
+        patterns like \"How to resolve [issue]\".\n\nCategory Rules:\n- Select exactly
+        one category_id from the provided list in \u003cavailable_categories\u003e.
         Always select the best matching category.\n- If no category is a strong match,
         select the most general one.\n- Never invent categories that don''t exist.\n-
         Prefer the category that matches where a user would be standing when they
@@ -65,35 +66,35 @@ http_interactions:
         explanations, comments, code block markers, or any other surrounding text.\nYour
         output must always be a valid JSON object (all string values must be on a
         single line with no literal newlines).\n\n{\n  \"title\": \"Symptom- or task-first
-        title matching how users search\",\n  \"category_id\": 3,\n  \"body\": \"\u003cp\u003eSummary...\u003c/p\u003e\u003ch3\u003eResolution\u003c/h3\u003e\u003cul\u003e\u003cli\u003eStep
-        1\u003c/li\u003e\u003c/ul\u003e\"\n}","prompt":"\u003ctitle\u003eAnmeldung
-        per SSO hängt nach dem Umzug in einer Weiterleitungsschleife\u003c/title\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:42 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Guten
+        title matching how users search\",\n  \"category_id\": 3,\n  \"body\": \"\u003cp\u003eSummary...\u003c/p\u003e\u003ch3\u003eResolution\u003c/h3\u003e\u003col\u003e\u003cli\u003eStep
+        1\u003c/li\u003e\u003c/ol\u003e\"\n}","prompt":"\u003ctitle\u003eAnmeldung
+        per SSO hängt nach dem Umzug in einer Weiterleitungsschleife\u003c/title\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:20 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Guten
         Morgen, wir haben am Wochenende unseren Identitätsanbieter für das Single
         Sign-on umgestellt. Seitdem können sich unsere Mitarbeitenden nicht mehr anmelden.
         Nach dem Klick auf \"Mit SSO anmelden\" werden sie zum Identitätsanbieter
         weitergeleitet, melden sich dort erfolgreich an und landen danach wieder auf
         der Anmeldeseite des Helpdesks. Dann beginnt alles von vorn. Die Anmeldung
         mit Benutzername und Passwort funktioniert für unsere Administratoren weiterhin.
-        Wir sind mit rund 40 Personen betroffen und brauchen dringend eine Lösung.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:42 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Guten
+        Wir sind mit rund 40 Personen betroffen und brauchen dringend eine Lösung.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:20 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Guten
         Morgen, danke für die ausführliche Beschreibung. Damit wir das Problem eingrenzen
         können: Haben Sie die Konfiguration des SSO im Helpdesk nach dem Umzug ebenfalls
         angepasst, oder wurde nur der Identitätsanbieter selbst umgestellt? Bitte
         schicken Sie uns außerdem einen Screenshot der Einstellungen der Anwendung
-        beim neuen Identitätsanbieter, insbesondere die eingetragene Weiterleitungs-URL.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:42 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Im
+        beim neuen Identitätsanbieter, insbesondere die eingetragene Weiterleitungs-URL.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:20 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Im
         Helpdesk haben wir die neue Adresse des Identitätsanbieters, die Client-ID
         und das Client-Secret eingetragen. Sonst haben wir nichts geändert. Den Screenshot
         der Anwendung beim Identitätsanbieter hänge ich an. Uns ist dabei nichts Auffälliges
-        aufgefallen.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:42 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003einternal\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Interne
+        aufgefallen.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:20 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003einternal\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Interne
         Notiz: Im Screenshot ist als Weiterleitungs-URL noch die alte Adresse mit
         http statt https eingetragen. Der Helpdesk läuft aber ausschließlich über
         https. Der Identitätsanbieter schickt die Antwort deshalb an die falsche Adresse,
         das Sitzungs-Cookie wird nicht gesetzt und die Anmeldung beginnt von vorn.
-        Kunde hat einen Rahmenvertrag, Bearbeitung bitte priorisieren.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:42 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Vielen
+        Kunde hat einen Rahmenvertrag, Bearbeitung bitte priorisieren.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:20 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Vielen
         Dank für den Screenshot, damit haben wir die Ursache gefunden. Beim neuen
         Identitätsanbieter ist als Weiterleitungs-URL eine Adresse mit http eingetragen.
         Ihr Helpdesk ist aber nur über https erreichbar. Nach der erfolgreichen Anmeldung
@@ -102,17 +103,17 @@ http_interactions:
         Bitte ändern Sie die Weiterleitungs-URL in der Anwendung beim Identitätsanbieter
         so, dass sie genau der Adresse entspricht, die im Helpdesk in den SSO-Einstellungen
         als Callback-URL angezeigt wird, also mit https am Anfang. Speichern Sie die
-        Änderung und testen Sie die Anmeldung anschließend in einem privaten Browserfenster.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:42 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Wir
+        Änderung und testen Sie die Anmeldung anschließend in einem privaten Browserfenster.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:20 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Wir
         haben die Weiterleitungs-URL geändert und es jetzt in einem privaten Fenster
         getestet. Die Anmeldung klappt! Allerdings melden zwei Kolleginnen, dass es
-        bei ihnen in ihrem normalen Browserfenster immer noch nicht funktioniert.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:42 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Das
+        bei ihnen in ihrem normalen Browserfenster immer noch nicht funktioniert.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eAgent\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:20 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Das
         freut uns zu hören. Bei den beiden Kolleginnen sind vermutlich noch alte Cookies
         aus den fehlgeschlagenen Anmeldeversuchen gespeichert. Bitte lassen Sie die
         beiden die Cookies für die Adresse des Helpdesks im Browser löschen und die
-        Anmeldung danach erneut versuchen.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-10-23
-        13:16:42 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Nachdem
+        Anmeldung danach erneut versuchen.]]\u003e\u003c/text\u003e\n\u003c/article\u003e\n\u003carticle\u003e\n  \u003csender_type\u003eCustomer\u003c/sender_type\u003e\n  \u003ccreated_at\u003e2026-12-15
+        12:15:20 UTC\u003c/created_at\u003e\n  \u003cvisibility\u003epublic\u003c/visibility\u003e\n  \u003ctext\u003e\u003c![CDATA[Nachdem
         die Cookies gelöscht waren, konnten sich auch die beiden Kolleginnen problemlos
         anmelden. Inzwischen haben sich alle 40 Mitarbeitenden erfolgreich über SSO
         angemeldet. Vielen Dank für die schnelle und gründliche Hilfe, das Ticket
@@ -138,11 +139,11 @@ http_interactions:
       Server:
       - nginx
       Date:
-      - Fri, 23 Oct 2026 13:16:48 GMT
+      - Tue, 15 Dec 2026 12:15:26 GMT
       Content-Type:
       - application/json; charset=utf-8
-      Transfer-Encoding:
-      - chunked
+      Content-Length:
+      - '2242'
       Connection:
       - keep-alive
       X-Frame-Options:
@@ -158,9 +159,9 @@ http_interactions:
       Referrer-Policy:
       - strict-origin-when-cross-origin
       Vary:
-      - Accept
+      - Accept, X-Requested-With
       Etag:
-      - W/"10a37ca6583834b7e62953507b4f0d1c"
+      - W/"96809efe316dafe55759407743b39f71"
       Cache-Control:
       - max-age=0, private, must-revalidate
       Content-Security-Policy:
@@ -168,31 +169,14 @@ http_interactions:
         https: data:; object-src ''none''; script-src ''self'' https: ''nonce-'';
         style-src ''self'' https: ''nonce-'''
       X-Request-Id:
-      - f348bed9-0906-4197-9991-35ae85d8749b
+      - c549889a-be25-4749-9426-48de6bc6fb63
       X-Runtime:
-      - '5.544930'
+      - '6.016015'
       Strict-Transport-Security:
       - max-age=63072000; includeSubDomains
     body:
       encoding: ASCII-8BIT
-      string: '[{"model":"mistral-small3.2:24b","created_at":"2026-10-23 13:16:48
-        UTC","response":"{\n  \"title\": \"SSO login redirects in a loop after identity
-        provider migration\",\n  \"category_id\": 1,\n  \"body\": \"<p>After migrating
-        to a new identity provider for Single Sign-On (SSO), users are redirected
-        in a loop when attempting to log in. They are successfully authenticated by
-        the identity provider but returned to the helpdesk login page, restarting
-        the process. Password-based login for administrators continues to work.</p><h3>Cause</h3><p>The
-        identity provider was configured with an HTTP redirect URL, but the helpdesk
-        only operates over HTTPS. This mismatch prevents the session cookie from being
-        set, causing the login process to repeat.</p><h3>Resolution</h3><p>Update
-        the redirect URL in the identity provider''s application settings to match
-        the helpdesk''s callback URL exactly, ensuring it starts with <strong>https://</strong>.</p><ul><li>Log
-        in to your identity provider''s admin console.</li><li>Navigate to the application
-        settings for your helpdesk integration.</li><li>Update the redirect URL to
-        use <strong>https://</strong>.</li><li>Save the changes.</li><li>Test the
-        SSO login in a private browser window.</li></ul><h3>Additional steps</h3><p>If
-        some users still experience issues after the redirect URL is corrected, they
-        should clear their browser cookies for the helpdesk domain and attempt to
-        log in again.</p>\"\n}","usage":{"prompt_tokens":2338,"total_tokens":2652,"completion_tokens":314,"prompt_tokens_details":null},"done":true,"uuid":"ea7bade0-0792-4280-840c-9d452e7bb64e"}]'
-  recorded_at: Fri, 23 Oct 2026 13:16:48 GMT
-recorded_with: VCR 6.4.0
+      string: !binary |-
+        W3sibW9kZWwiOiJxd2VuMy44OjI3YiIsImNyZWF0ZWRfYXQiOiIyMDI2LTEyLTE1IDEyOjE1OjI2IFVUQyIsInJlc3BvbnNlIjoie1xuICBcInRpdGxlXCI6IFwiU1NPIGxvZ2luIHN0dWNrIGluIGEgcmVkaXJlY3QgbG9vcCBhZnRlciBpZGVudGl0eSBwcm92aWRlciBtaWdyYXRpb25cIixcbiAgXCJjYXRlZ29yeV9pZFwiOiAxLFxuICBcImJvZHlcIjogXCI8cD5BZnRlciBtaWdyYXRpbmcgdG8gYSBuZXcgaWRlbnRpdHkgcHJvdmlkZXIgKElkUCksIHVzZXJzIHdobyBjbGljayA8c3Ryb25nPlNpZ24gaW4gd2l0aCBTU088L3N0cm9uZz4gYXJlIHJlZGlyZWN0ZWQgdG8gdGhlIElkUCwgYXV0aGVudGljYXRlIHN1Y2Nlc3NmdWxseSwgYW5kIHRoZW4gbGFuZCBiYWNrIG9uIHRoZSBoZWxwZGVzayBsb2dpbiBwYWdlLiBUaGUgY3ljbGUgcmVwZWF0cyBpbmRlZmluaXRlbHkuIFVzZXJuYW1lLWFuZC1wYXNzd29yZCBzaWduLWluIGZvciBhZG1pbmlzdHJhdG9ycyBjb250aW51ZXMgdG8gd29yay48L3A+PGgzPkNhdXNlPC9oMz48cD5UaGUgPHN0cm9uZz5SZWRpcmVjdCBVUkw8L3N0cm9uZz4gKGFsc28gY2FsbGVkIENhbGxiYWNrIFVSTCkgcmVnaXN0ZXJlZCBpbiB0aGUgbmV3IElkUCdzIGFwcGxpY2F0aW9uIHNldHRpbmdzIHVzZXMgPHN0cm9uZz5odHRwPC9zdHJvbmc+LCB3aGlsZSB0aGUgaGVscGRlc2sgaXMgb25seSByZWFjaGFibGUgb3ZlciA8c3Ryb25nPmh0dHBzPC9zdHJvbmc+LiBBZnRlciBhIHN1Y2Nlc3NmdWwgYXV0aGVudGljYXRpb24sIHRoZSBJZFAgc2VuZHMgdGhlIHJlc3BvbnNlIHRvIHRoZSBodHRwIGFkZHJlc3MsIHdoZXJlIG5vIHZhbGlkIHNlc3Npb24gY2FuIGJlIGVzdGFibGlzaGVkLiBUaGUgc2Vzc2lvbiBjb29raWUgaXMgbmV2ZXIgc2V0LCBhbmQgdGhlIGxvZ2luIGZsb3cgcmVzdGFydHMuPC9wPjxoMz5SZXNvbHV0aW9uPC9oMz48cD5UaGlzIGlzIGEgY29uZmlndXJhdGlvbiBmaXggb24gdGhlIGlkZW50aXR5IHByb3ZpZGVyIHNpZGUuPC9wPjxvbD48bGk+SW4gdGhlIElkUCdzIGFwcGxpY2F0aW9uIHNldHRpbmdzLCBsb2NhdGUgdGhlIDxzdHJvbmc+UmVkaXJlY3QgVVJMPC9zdHJvbmc+IChvciA8c3Ryb25nPkNhbGxiYWNrIFVSTDwvc3Ryb25nPikgZmllbGQuPC9saT48bGk+Q2hhbmdlIHRoZSB2YWx1ZSBzbyBpdCBleGFjdGx5IG1hdGNoZXMgdGhlIDxzdHJvbmc+Q2FsbGJhY2sgVVJMPC9zdHJvbmc+IGRpc3BsYXllZCBpbiB0aGUgaGVscGRlc2sncyBTU08gc2V0dGluZ3Mg4oCUIGluY2x1ZGluZyB0aGUgPHN0cm9uZz5odHRwczwvc3Ryb25nPiBwcm90b2NvbCBwcmVmaXguPC9saT48bGk+U2F2ZSB0aGUgY2hhbmdlIGluIHRoZSBJZFAuPC9saT48bGk+VGVzdCB0aGUgU1NPIGxvZ2luIGluIGEgPHN0cm9uZz5wcml2YXRlIChpbmNvZ25pdG8pIGJyb3dzZXIgd2luZG93PC9zdHJvbmc+IHRvIGNvbmZpcm0gdGhlIHJlZGlyZWN0IGxvb3AgaXMgcmVzb2x2ZWQuPC9saT48L29sPjxoMz5JZiBzb21lIHVzZXJzIHN0aWxsIGNhbm5vdCBzaWduIGluPC9oMz48cD5Vc2VycyB3aG8gYXR0ZW1wdGVkIHRvIGxvZyBpbiBiZWZvcmUgdGhlIGZpeCBtYXkgaGF2ZSBzdGFsZSBjb29raWVzIGZyb20gdGhlIGZhaWxlZCBzZXNzaW9ucy4gQXNrIHRoZW0gdG86PC9wPjx1bD48bGk+Q2xlYXIgdGhlIGJyb3dzZXIgY29va2llcyBmb3IgdGhlIGhlbHBkZXNrIGRvbWFpbi48L2xpPjxsaT5SZXRyeSB0aGUgU1NPIGxvZ2luLjwvbGk+PC91bD48aDM+UHJldmVudGlvbjwvaDM+PHA+V2hlbiByZWdpc3RlcmluZyBvciB1cGRhdGluZyBhbiBhcHBsaWNhdGlvbiBpbiBhbiBpZGVudGl0eSBwcm92aWRlciwgYWx3YXlzIHZlcmlmeSB0aGF0IHRoZSBSZWRpcmVjdCBVUkwgbWF0Y2hlcyB0aGUgaGVscGRlc2sncyBDYWxsYmFjayBVUkwgY2hhcmFjdGVyLWZvci1jaGFyYWN0ZXIsIGluY2x1ZGluZyB0aGUgcHJvdG9jb2wgKDxzdHJvbmc+aHR0cHM8L3N0cm9uZz4pLiBBIG1pc21hdGNoIG9mIGV2ZW4gYSBzaW5nbGUgY2hhcmFjdGVyIChlLmcuLCA8c3Ryb25nPmh0dHA8L3N0cm9uZz4gdnMuIDxzdHJvbmc+aHR0cHM8L3N0cm9uZz4pIHdpbGwgYnJlYWsgdGhlIFNTTyBoYW5kc2hha2UuPC9wPlwiXG59IiwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MjI4NSwiY29tcGxldGlvbl90b2tlbnMiOjk0MywidG90YWxfdG9rZW5zIjozMjI4fSwiZG9uZSI6dHJ1ZSwidXVpZCI6IjhjNmI5NDIwLTQ0OTktNDA1MC05ZjQ3LWNmMWU3NGJiZWQ4MCJ9XQ==
+  recorded_at: Tue, 15 Dec 2026 12:15:26 GMT
+recorded_with: VCR 6.4.1
