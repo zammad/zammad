@@ -14,7 +14,8 @@ echo "Running tests for ${CI_COMMIT_REF_NAME} on ${DISTRIBUTION}-${DISTRIBUTION_
 
 cd "$(dirname "$0")"
 
-docker compose build
+# The bootstrap downloads the package under test, so a cached layer would test an outdated build.
+docker compose build --no-cache
 
 # shellcheck disable=SC2043
 for SCENARIO in $(cd scenarios; ls -1)
