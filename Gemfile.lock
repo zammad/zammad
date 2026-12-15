@@ -572,11 +572,11 @@ GEM
     parser (3.3.13.0)
       ast (~> 2.4.1)
       racc
-    pg (1.7.1)
-    pg (1.7.1-aarch64-linux)
-    pg (1.7.1-arm64-darwin)
-    pg (1.7.1-x86_64-darwin)
-    pg (1.7.1-x86_64-linux)
+    pg (1.7.0)
+    pg (1.7.0-aarch64-linux)
+    pg (1.7.0-arm64-darwin)
+    pg (1.7.0-x86_64-darwin)
+    pg (1.7.0-x86_64-linux)
     playwright-ruby-client (1.65.0)
       base64
       concurrent-ruby (>= 1.1.6)
@@ -1012,7 +1012,7 @@ DEPENDENCIES
   openssl
   overcommit
   parallel
-  pg (~> 1.5, >= 1.5.4)
+  pg (~> 1.5, >= 1.5.4, <= 1.7.0)
   playwright-ruby-client
   pry-doc
   pry-rails

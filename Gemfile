@@ -18,7 +18,9 @@ gem 'parallel'
 gem 'puma', group: :puma
 
 # core - supported ORMs
-gem 'pg', '~> 1.5', '>= 1.5.4', group: :postgres
+# The bundled libpq of the pg 1.7.1 binary gem needs glibc 2.34, which the SLES 15 build image does not have.
+#   See https://github.com/ged/ruby-pg/issues/780.
+gem 'pg', '~> 1.5', '>= 1.5.4', '<= 1.7.0', group: :postgres
 
 # core - asynchrous task execution
 gem 'benchmark' # undeclared delayed_job dependency
