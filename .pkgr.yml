@@ -127,6 +127,9 @@ targets:
       - psmisc
       - procps
       - libopenssl1_1
+      # The build image is SLES 15 SP7, and the compiled openssl gem needs its OpenSSL.
+      #   Without this, zypper would install the package on older service packs, where it does not start.
+      - libopenssl3 >= 3.4
     build_dependencies:
       # Add packages required for build that are not in the official SLES repo.
       # Direct URLs must be used since we cannot add repos on packager.io

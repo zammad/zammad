@@ -2,7 +2,14 @@
 
 set -eu
 
-zypper update -y
+# The SLE BCI repository of SLES 15 lacks imlib2, so openSUSE Leap 15.6 fills the gap. Its lower priority
+#   keeps redis resolving to valkey-compat-redis from SLE, as on a real SLES 15 SP7. SLES 16 needs no fallback.
+if [[ "${DISTRIBUTION_VERSION}" == 15.* ]]; then
+  zypper --non-interactive --gpg-auto-import-keys addrepo --priority 150 \
+    https://download.opensuse.org/distribution/leap/15.6/repo/oss/ leap-oss
+fi
+
+zypper --gpg-auto-import-keys update -y
 
 zypper install -y systemd
 

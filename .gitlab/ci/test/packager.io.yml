@@ -28,4 +28,4 @@ packager.io:
   extends: [.packager.io]
   parallel:
     matrix:
-      - DISTRO: [debian-12, debian-13, ubuntu-22.04, ubuntu-24.04, ubuntu-26.04, rhel-9, rhel-10, sles-15, sles-16.0]
+      - DISTRO: [debian-12, debian-13, ubuntu-22.04, ubuntu-24.04, ubuntu-26.04, rhel-9, rhel-10, sles-15.7, sles-16.1]

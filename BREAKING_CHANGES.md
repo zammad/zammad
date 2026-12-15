@@ -132,6 +132,22 @@ instead.
 
 ## 7.4
 
+### The SLES 15 package requirement was raised to Service Pack 7
+
+**Who is affected?** Admins who run the Zammad package on SLES 15 SP6 or older.
+
+SLES 15 remained supported, but its package was built on SLES 15 SP7 instead of SP4. The compiled Ruby
+extensions link against the libraries of SP7, notably OpenSSL 3.5, while older service packs ship older
+versions: SP6 has OpenSSL 3.1, and SP4 and SP5 also have an older glibc. Zammad would install there, but
+fail to start with errors like ``version `OPENSSL_3.4.0' not found``. The package therefore declares a
+dependency on `libopenssl3 >= 3.4`, so `zypper` refuses the update on older service packs instead of
+breaking the installation.
+
+⚠️ Upgrade the system to SLES 15 SP7 with its current updates, or migrate to SLES 16, before updating to
+Zammad 7.4.
+
+**Related issue:** [#6664](https://github.com/zammad/zammad/issues/6664)
+
 ### Zammad removed `'unsafe-eval'` from its production Content Security Policy
 
 **Who is affected?** Developers of custom packages that evaluate strings as JavaScript or compile WebAssembly in the browser.

@@ -42,7 +42,7 @@ jobs:
           VERSION=$(cat VERSION)
           echo "version=$VERSION" >> $GITHUB_OUTPUT
       - name: Package
-        uses: pkgr/action/package@v1
+        uses: pkgr/action/package@v2
         id: package
         with:
           target: ${{ matrix.target }}
@@ -55,7 +55,7 @@ jobs:
             DATABASE_URL=postgresql://zammad:/zammad
             ZAMMAD_SAFE_MODE=1
       - name: Publish
-        uses: pkgr/action/publish@v1
+        uses: pkgr/action/publish@v2
         with:
           target: ${{ matrix.target }}
           token: ${{ secrets.PACKAGER_PUBLISH_TOKEN }}
