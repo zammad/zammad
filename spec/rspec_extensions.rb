@@ -53,8 +53,13 @@ module RSpec
           spec_files.index_with { |file| timings[file] || estimated_seconds(file) }
         end
 
+        # Files without examples left after the tag filters run nothing, so they must not
+        #   take up a share of a slice.
         def spec_files
-          @spec_files ||= orig_ordered_example_groups.map { |group| normalize_path(group.file_path) }.uniq
+          @spec_files ||= orig_ordered_example_groups
+            .select { |group| group.descendant_filtered_examples.any? }
+            .map { |group| normalize_path(group.file_path) }
+            .uniq
         end
 
         def timings
