@@ -143,7 +143,17 @@ The sub-agent will report findings grouped by severity (P0/P1/P2). If
 findings are reported, return to step 5 (Implement) to address them, then
 test again before re-running the review.
 
-If the sub-agent reports no findings, proceed to commit.
+The sub-agent also runs the `zammad-security-audit` skill on the change, where
+the harness offers it. A sub-agent cannot start the independent check of that
+skill's step 6, so it reports a candidate it has proven from the source as
+`unchecked`. Run that step yourself before you act on such a candidate, and
+apply the outcomes it names: a candidate that passes is a `[security]` finding
+like any other. A `needs_validation` lead is not a finding. Settle the one fact
+it names where a spec can: if the fact holds, the lead is a `[security]`
+finding, if not, drop it. Where no spec can, the lead does not block the
+commit: name it and that fact when you tell the user what you committed.
+
+If no finding is left and no candidate is `unchecked`, proceed to commit.
 
 ### 8. Commit
 

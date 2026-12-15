@@ -31,7 +31,19 @@ are committed — and report findings.
    not all of them.
 4. If the work relates to a GitHub issue, read it via `mcp__github__issue_read` to
    understand the original requirements and acceptance criteria.
-5. Review the diff and report findings.
+5. For the `[security]` category, run the `zammad-security-audit` skill over the scope
+   you review, where this harness offers it. It reads the change against the ways
+   Zammad's own controls have failed before, which the general list in the rules file
+   does not know. Hand back its report as its step 7 defines it: the classes read, the
+   files that matched no class, one block per candidate with its verdict and its
+   citations, and what was dropped. Say whether its independent check ran. Of the
+   scan's candidates, only a `confirmed` one is a `[security]` finding with a severity.
+   List `unchecked` and `needs_validation` candidates below the severity groups,
+   without one: the caller runs the check for the first before it commits, and settles
+   the open fact of the second. What the `[security]` list of the rules file finds
+   outside the scan's classes stays a finding with its severity. If the skill is not
+   available, say so in the report and apply that list alone.
+6. Review the diff and report findings.
 
 ## What to check
 

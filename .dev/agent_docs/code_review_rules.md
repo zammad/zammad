@@ -68,13 +68,17 @@ Flag something only when **all** of these hold:
 3. It matches the rigor Zammad actually holds, which is high. A missing spec on new public
    behaviour, an unchecked authorization path, or a bug fix without a regression test **is** a
    finding — do not excuse it because neighbouring code is no better.
-4. It was introduced by this change. Pre-existing problems are out of scope.
+4. It was introduced by this change. Pre-existing problems are out of scope. A `[security]` finding
+   on a fix is the exception: the same weakness left open behind another entry point is a finding
+   against the fix.
 5. The author would plausibly fix it if they knew. If they would reasonably shrug, it is not a
    finding.
 6. It does not rest on unstated assumptions about the codebase or the author's intent.
 7. It is not speculation. "This might break something elsewhere" is not a finding unless you can
    name the affected code and show that it is affected.
-8. It is clearly not a deliberate choice by the author.
+8. It is clearly not a deliberate choice by the author. A `[security]` finding is the exception: a
+   choice that lets one principal reach what belongs to another stays a finding, also when the issue
+   asks for it. Name the choice and where it is stated.
 
 **On volume:** report every finding that meets the bar — do not stop at the first one. If nothing
 meets the bar, report nothing. "No findings" is a legitimate and useful outcome; inventing issues to
@@ -86,7 +90,8 @@ Also out of scope in every review:
   unless it actively obscures meaning or breaks a documented standard.
 - Naming preferences not covered by a convention doc.
 - Speculative future requirements that are not in the issue.
-- Pre-existing code visible in diff context but untouched by the change.
+- Pre-existing code visible in diff context but untouched by the change, except as rule 4 says for a
+  fix.
 
 Verify before reporting: read the actual code, not just the diff hunk. Prefer evidence over
 inference — if a working checkout is available, grep for related call sites and tests.
@@ -102,7 +107,7 @@ of problem it is, the severity says how much it matters.
 
 | Prefix       | Meaning                                                            |
 | ------------ | ------------------------------------------------------------------ |
-| `[security]` | Security issue introduced by the change                            |
+| `[security]` | Security issue introduced by the change, or left open by a fix     |
 | `[issue]`    | Divergence from the linked issue's use cases or acceptance criteria |
 | `[ui]`       | Frontend convention regression                                     |
 | `[backend]`  | Backend convention or correctness concern                          |
@@ -193,7 +198,7 @@ paths that were not part of the plan?
 
 ### Security — `[security]`
 
-OWASP-style issues **introduced by the change**:
+OWASP-style issues **introduced by the change**, or left open by a fix as rule 4 of Step 2 says:
 
 - SQL / command / template injection
 - XSS, unsafe raw HTML rendering
@@ -202,6 +207,8 @@ OWASP-style issues **introduced by the change**:
 - Path traversal, SSRF
 - Hardcoded secrets or credentials
 - Weak or missing input validation at trust boundaries
+- Identity confusion in authentication, single sign-on or account linking — an identity of
+  another system matched more loosely than that system compares it
 - Unsafe use of `eval`, `system`, raw SQL, `send`/`public_send`, `constantize`/`safe_constantize`
   on user-influenced input
 
@@ -233,10 +240,10 @@ Run all five parts, in this order, in addition to the rest of the review.
    data or action reached through another entry point (REST and GraphQL, the legacy and the new
    frontend, websocket and session events, background jobs, the search index, exports and reports,
    attachment and asset delivery, imports, triggers and macros, API tokens), and the same shape of
-   code elsewhere, found by grepping for the pattern the fix corrects. Rule 4 of Step 2 does not
-   apply here: a sibling path the fix leaves open is a finding against the fix, because the fix is
-   what the advisory will describe as complete. Rules 6 and 7 still do — name the code and show that
-   the weakness reaches it. A variant is a `[security] P0` finding and a row of its own in the
+   code elsewhere, found by grepping for the pattern the fix corrects. This is the exception of rule
+   4 of Step 2: a sibling path the fix leaves open is a finding against the fix, because the fix is
+   what the advisory will describe as complete. Rules 6 and 7 still apply — name the code and show
+   that the weakness reaches it. A variant is a `[security] P0` finding and a row of its own in the
    table.
 
 3. **Bypasses of the fix itself.** Read the new check the way an attacker would:
