@@ -65,6 +65,9 @@ class KnowledgeBase < ApplicationModel
                          autosave:   true,
                          dependent:  :destroy
 
+  # granular permissions are set in the permission dialog, never through the knowledge base itself
+  association_attributes_ignored :permissions
+
   validates :category_layout, inclusion: { in: KnowledgeBase::LAYOUTS }
   validates :homepage_layout, inclusion: { in: KnowledgeBase::LAYOUTS }
 
