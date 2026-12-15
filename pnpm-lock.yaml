@@ -191,7 +191,7 @@ importers:
   .:
     dependencies:
       '@apollo/client':
-        specifier: ^4.3.10
+        specifier: ^4.3.11
         version: 4.3.11(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
       '@floating-ui/dom':
         specifier: ^1.8.0
