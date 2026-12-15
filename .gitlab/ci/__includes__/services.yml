@@ -57,7 +57,7 @@
     alias: elasticsearch
 
   playwright:
-    name: $CI_REGISTRY/docker/zammad-playwright:latest
+    name: $CI_REGISTRY/docker/zammad-playwright:$PLAYWRIGHT_VERSION
     alias: playwright
     variables:
       # Lets the server accept the Chromium args the driver passes via the
