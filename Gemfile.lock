@@ -853,8 +853,9 @@ GEM
       faraday (>= 2.0, < 3.0)
       jwt (>= 1.5, < 4.0)
       nokogiri (>= 1.6, < 2.0)
-    twitter_cldr (6.14.0)
+    twitter_cldr (6.15.0)
       base64
+      bigdecimal
       camertron-eprun
       cldr-plurals-runtime-rb (~> 1.1)
       tzinfo
