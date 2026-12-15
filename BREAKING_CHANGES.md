@@ -2,6 +2,20 @@
 
 ## Upcoming releases
 
+### The SLES 15 package will require Service Pack 7
+
+**Who is affected?** Admins who run the Zammad package on SLES 15 SP6 or older.
+
+Starting with Zammad 7.4, the SLES 15 package will be built on SLES 15 SP7 instead of SP4. Its compiled
+Ruby extensions will link against the libraries of SP7, notably OpenSSL 3.5, which older service packs do
+not ship. The package will therefore declare a dependency on `libopenssl3 >= 3.4`, so `zypper` will
+refuse the update to Zammad 7.4 on older service packs.
+
+⚠️ Upgrade the system to SLES 15 SP7 with its current updates, or migrate to SLES 16, before updating to
+Zammad 7.4.
+
+**Related issue:** [#6664](https://github.com/zammad/zammad/issues/6664)
+
 ### The organization `shared` attribute will be replaced by a sharing mode
 
 **Who is affected?** API clients, imports, integrations and third-party packages that read or write the
