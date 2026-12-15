@@ -4,7 +4,7 @@ module ZammadAuthenticatedAsHelper
   # parse authenticated_as params for request and system test helpers
   #
   # @param input [Any] any to parse, see below for options
-  # @param return_type [Symbol] :credentials or :user
+  # @param return_type [Symbol] :credentials, :fake_login_user or :user
   def authenticated_as_get_user(input, return_type:)
     case input
     when Proc
@@ -22,6 +22,8 @@ module ZammadAuthenticatedAsHelper
     case return_type
     when :credentials
       parse_meta_credentials(input)
+    when :fake_login_user
+      parse_meta_fake_login_user(input)
     when :user
       parse_meta_user_object(input)
     end
@@ -46,6 +48,14 @@ module ZammadAuthenticatedAsHelper
         password: 'test',
       }
     end
+  end
+
+  # The user of the credentials, without setting a password on it.
+  def parse_meta_fake_login_user(input)
+    return input if input.is_a?(User)
+
+    credentials = parse_meta_credentials(input)
+    User.find_by!(email: credentials[:username]) if credentials
   end
 
   def parse_meta_user(input)

@@ -27,6 +27,12 @@ RSpec.describe PasswordHash do
       pw_crypted = described_class.crypt(pw_plain)
       expect(described_class.verified?(pw_crypted, 'wrong')).to be false
     end
+
+    it 'salts every hash, also in other threads' do
+      hashes = [described_class.crypt(pw_plain), Thread.new { described_class.crypt(pw_plain) }.value, Thread.new { described_class.crypt(pw_plain) }.value]
+
+      expect(hashes.uniq.size).to eq(3)
+    end
   end
 
   describe '::hashed_argon2?' do

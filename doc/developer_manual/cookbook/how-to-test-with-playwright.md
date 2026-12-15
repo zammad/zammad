@@ -45,6 +45,34 @@ RSpec.describe 'Desktop > Ticket > Create', app: :desktop_view, authenticated_as
 end
 ```
 
+### Set-up system and isolation
+
+The examples run against a set-up system: the auto wizard (`contrib/auto_wizard_test.json`)
+creates `admin@example.com` (password `test`), `agent1@example.com`, groups and the like.
+It runs once per process, not in every example:
+
+- The setup runs inside a database transaction that stays open. Each example runs in a
+  savepoint inside it and is rolled back afterwards, so examples do not see each other's
+  records. Nothing is committed: rows and schema changes are rolled back once the process
+  ends. Sequences are not, so IDs keep counting up as in every other spec.
+- A group with `set_up: false`, a group that is not `type: :playwright`, and such an example
+  end this transaction first and with it the setup. The next native example sets the system
+  up again (about a second), so keep `set_up: false` examples together in their own files.
+- Every run of context hooks ends it as well: `before(:context)` and `after(:context)` of the
+  group, of the configuration and of gems, so their records live outside of any transaction.
+  The examples between them share a setup of their own. A helper whose context hooks are added
+  to every group would end it in every file: include such helpers only where they are needed,
+  as `spec/support/rubocop.rb` does for RuboCop's.
+- Some examples run the setup in every example, as before: examples with
+  `performs_jobs: true`, and native groups inside a group of another kind or a
+  `set_up: false` group. Job examples end the shared setup before the job helpers clear the
+  jobs and their locks.
+- If the transaction ends outside of Rails, e.g. through a raw `COMMIT`, the setup may
+  remain in the database. The next example of any kind, or the end of the run, then fails
+  instead of carrying on.
+- The `authenticated_as` user is logged in without a password. An example that signs this
+  user in through the login form gives it one, e.g. `create(:agent, password: 'test')`.
+
 Each example gets a fresh browser context. `page` is the Playwright page, like in
 Playwright for JavaScript and Python, so the
 [Playwright documentation](https://playwright.dev/docs/locators) applies directly.

@@ -1089,7 +1089,7 @@ RSpec.describe User, type: :model do
         end
       end
 
-      context 'when creating two users with the same password' do
+      context 'when creating two users with the same password', real_password_hash: true do
         before { user.update(password: password) }
 
         let(:another_user) { create(:user, password: password) }

@@ -50,6 +50,11 @@ it: the run aborts when the database name does not contain `test`.
 - `db_strategy: :reset` — reset database after examples that modify
   the schema
 
+`PasswordHash.crypt` hashes each distinct password only once per process
+(`spec/support/password_hash_memo.rb`). Specs of `PasswordHash` itself, and
+examples marked `real_password_hash: true`, get a fresh hash with its own
+salt every time.
+
 ### System tests (Capybara + Playwright)
 
 Specs run in Chromium; `TEST_BROWSER=firefox` switches to Firefox.
@@ -116,6 +121,14 @@ Capybara replaces its Capybara version, never keep both.
   with `open_tab`, the helpers act on it inside `on_tab(tab) { … }`.
 - Another user acts inside `as_user(user) { … }`: a browser of their own,
   signed in through the login form (password `test`), closed afterwards.
+- The system is set up once per process, in a transaction that stays open;
+  each example is a savepoint inside it (sequences are not rolled back). A
+  group or example with `set_up: false` or of another type ends it, and so
+  does every run of context hooks (also of the configuration and of gems);
+  the next native example sets up again. `performs_jobs: true` examples and
+  native groups inside a group of another kind or a `set_up: false` group
+  set up in every example. The `authenticated_as` user gets no password:
+  give it one for the login form.
 - Page areas: `main_content`, `content_header`, `page_navigation`,
   `main_sidebar`, `taskbar_tabs`, `taskbar_tab(title)`, `content_sidebar`,
   `user_menu(user)`, `notifications_button`, `flyout(title)`,

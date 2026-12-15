@@ -1,0 +1,137 @@
+# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+
+module PlaywrightNative
+  # The auto wizard sets the system up once for the examples that follow, not in every one. It
+  #   runs inside a transaction that stays open on the pinned connection; the transaction of each
+  #   example nests in it as a savepoint (the pool counts its pins), so an example's rollback
+  #   keeps the setup, and nothing is ever committed.
+  module SharedSetup
+    class << self
+      def open
+        close if open? && !intact?
+        return if open?
+
+        pool.pin_connection!(true)
+        @open = true
+
+        set_up
+      rescue
+        close(check: false)
+        raise
+      end
+
+      def close(check: true)
+        return if !open?
+
+        begin
+          transaction_status if check
+        ensure
+          @open = false
+          pool.unpin_connection!
+        end
+      end
+
+      def open?
+        @open.present?
+      end
+
+      # Examples performing jobs get the wizard's jobs and job locks of their own, from the
+      #   wizard in every example (capybara/set_up.rb) after the job helpers reset them.
+      def for?(metadata)
+        metadata[:type] == :playwright && metadata.fetch(:set_up, true) && !metadata[:performs_jobs]
+      end
+
+      def shares?(example)
+        for?(example.metadata) && example.example_group.parent_groups.all? { |group| for?(group.metadata) }
+      end
+
+      private
+
+      def set_up
+        Rails.cache.clear
+        Setting.reload
+
+        Rake::Task['zammad:setup:auto_wizard'].execute if !Setting.get('system_init_done')
+      end
+
+      # A reconnect ends the transaction and the setup with it, a failed statement outside of a
+      #   savepoint aborts it.
+      def intact?
+        transaction_status == PG::PQTRANS_INTRANS
+      end
+
+      # A COMMIT that Rails did not issue would have kept the setup in the database, nothing can
+      #   roll that back.
+      def transaction_status
+        connection = pool.lease_connection
+        status     = database_transaction_status(connection)
+
+        if connection.transaction_open? == (status == PG::PQTRANS_IDLE)
+          raise 'The transaction of the shared setup ended outside of Rails, the database may keep the setup.'
+        end
+
+        status
+      end
+
+      # The public raw_connection would switch lazy transactions off for the rest of the run.
+      def database_transaction_status(connection)
+        connection.send(:any_raw_connection).transaction_status
+      end
+
+      def pool
+        ActiveRecord::Base.connection_pool
+      end
+    end
+
+    # Context hooks run outside of the examples' transactions, else their records would vanish with
+    #   the shared one. RSpec runs all of them through this internal method, also those of gems.
+    module ContextHooks
+      def run_owned_hooks_for(position, scope, example_or_group)
+        close_shared_setup(position) if scope == :context && matching_hooks_for(position, scope, example_or_group).any?
+        super
+      end
+
+      private
+
+      # RSpec runs after(:context) hooks in an ensure, an error there would abort the whole run.
+      def close_shared_setup(position)
+        SharedSetup.close
+      rescue => e
+        raise if position == :before
+
+        RSpec.configuration.reporter.notify_non_example_exception(e, 'An error occurred before an `after(:context)` hook.')
+      end
+    end
+  end
+end
+
+if !RSpec::Core::Hooks::HookCollections.method_defined?(:run_owned_hooks_for) || !RSpec::Core::Hooks::HookCollections.method_defined?(:matching_hooks_for)
+  raise 'RSpec runs its context hooks in another way, adapt the shared setup of the Playwright specs.'
+end
+
+RSpec::Core::Hooks::HookCollections.prepend(PlaywrightNative::SharedSetup::ContextHooks)
+
+RSpec.configure do |config|
+  # It wraps the transaction of rspec-rails, which begins in an around hook of the example group.
+  config.around do |example|
+    if PlaywrightNative::SharedSetup.shares?(example)
+      PlaywrightNative::SharedSetup.open
+    else
+      PlaywrightNative::SharedSetup.close
+    end
+
+    example.run
+  end
+
+  # The job helpers clear the jobs and their locks in an around hook outside of this one
+  #   (active_job.rb). Context hooks run before it, those of a single example included.
+  [{ performs_jobs: true }, { type: :job }].each do |metadata|
+    config.before(:context, metadata) do
+      PlaywrightNative::SharedSetup.close
+    end
+  end
+
+  config.after(:suite) do
+    PlaywrightNative::SharedSetup.close
+  end
+end
