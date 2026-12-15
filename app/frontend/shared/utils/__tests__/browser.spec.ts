@@ -11,6 +11,10 @@ vi.hoisted(() => {
 
 describe('browser', () => {
   it('generate fingerprint', () => {
-    expect(generateFingerprint()).toBe('91006247')
+    vi.spyOn(window.screen, 'availWidth', 'get').mockReturnValue(1920)
+    vi.spyOn(window.screen, 'availHeight', 'get').mockReturnValue(1080)
+    vi.spyOn(window.screen, 'pixelDepth', 'get').mockReturnValue(24)
+
+    expect(generateFingerprint()).toBe('-532447802')
   })
 })
