@@ -69,7 +69,7 @@ RSpec.describe 'Desktop > Search', app: :desktop_view, authenticated_as: :authen
     expect(main_content).to contain_text(agent.fullname)
     expect(main_content).to contain_text(answer)
 
-    page.get_by_role('tree', name: 'User taskbar tabs').get_by_role('link', name: 'New Ticket Title').click
+    taskbar_tab('New Ticket Title').get_by_role('link').click
 
     add_internal_note_button.click
 

@@ -3,11 +3,6 @@
 require 'rails_helper'
 
 RSpec.describe 'Desktop > Login', app: :desktop_view, authenticated_as: false, type: :playwright do
-  def sign_out(name)
-    page.get_by_role('button', name:, exact: true).click
-    page.get_by_role('link', name: 'Sign out', exact: true).click
-  end
-
   context 'when logging in with two factor auth' do
     let(:user)             { User.find_by(login: 'admin@example.com') }
     let(:code)             { two_factor_pref.configuration[:code] }
@@ -27,9 +22,7 @@ RSpec.describe 'Desktop > Login', app: :desktop_view, authenticated_as: false, t
       fill_field('Security code', code)
       page.get_by_role('button', name: 'Sign in', exact: true).click
 
-      sign_out(user.fullname)
-
-      expect(page.get_by_role('button', name: 'Sign in', exact: true)).to be_visible
+      sign_out(user)
     end
   end
 
@@ -67,10 +60,9 @@ RSpec.describe 'Desktop > Login', app: :desktop_view, authenticated_as: false, t
 
       # SAML redirects in CI do not work because of missing HTTP referrer headers.
       open_desktop('/')
-      sign_out('John Doe')
+      sign_out(User.find_by(email: 'john.doe@saml.example.com'))
 
       # Single logout passes through Keycloak and may come back to the legacy interface.
-      expect(page.get_by_role('button', name: 'Sign in', exact: true)).to be_visible
       open_desktop('/')
       expect(page).to have_url(%r{/desktop/login$})
 

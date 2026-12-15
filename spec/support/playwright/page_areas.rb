@@ -18,6 +18,22 @@ module PlaywrightNative
       page.get_by_role('complementary', name: 'Content sidebar')
     end
 
+    # The header on top of the content. A ticket and the knowledge base keep a second one for the
+    #   scrolled state. In a ticket the one not in use only turns inert, which role locators do
+    #   not skip. Article headers come after it.
+    def content_header
+      main_content.locator('header:not([inert])').first
+    end
+
+    # A collapsed sidebar shows them in a popover outside of it.
+    def taskbar_tabs
+      page.get_by_role('tree', name: 'User taskbar tabs', exact: true).get_by_role('treeitem')
+    end
+
+    def taskbar_tab(title)
+      taskbar_tabs.filter(has: visible_text(title, exact: true))
+    end
+
     def related_tickets
       content_sidebar.get_by_role('group', name: 'Related tickets')
     end

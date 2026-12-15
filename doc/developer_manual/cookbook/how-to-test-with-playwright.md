@@ -83,6 +83,10 @@ Examples start logged in as the `authenticated_as` user. With `authenticated_as:
 `sign_in(username:, password:, remember_me:)` fills the login form of the desktop view and
 of the mobile app.
 
+`sign_out(user)` signs the user out through the user menu of the desktop view and waits
+for the login form. It also ends the login of the `authenticated_as` user, which would
+sign the next request in again, so a later `sign_in` starts signed out.
+
 ### Several users
 
 `as_user` gives another user a browser of their own and signs them in through the login
@@ -118,20 +122,32 @@ app. Prefer fixing the app over a CSS selector.
 
 Page areas (`spec/support/playwright/page_areas.rb`):
 
-| Helper                 | Finds                                                    |
-| ---------------------- | -------------------------------------------------------- |
-| `main_content`         | the main area                                            |
-| `page_navigation`      | the left navigation                                      |
-| `main_sidebar`         | the left sidebar with the quick search                   |
-| `content_sidebar`      | the sidebar next to the content, e.g. of a ticket        |
-| `related_tickets`      | the linked tickets in the content sidebar                |
-| `user_menu(user)`      | the button of the user menu, named after the user        |
-| `notifications_button` | the bell that opens the online notifications             |
-| `flyout(title)`        | the flyout with this title                               |
-| `notification(text)`   | the notification with this text                          |
-| `table_rows(caption)`  | the body rows of the table with this caption             |
-| `ticket_article(text)` | the article of a ticket with this text, with its actions |
-| `visible_text(text)`   | an element with this rendered text, for `filter(has:)`   |
+| Helper                     | Finds                                                     |
+| -------------------------- | --------------------------------------------------------- |
+| `main_content`             | the main area                                             |
+| `content_header`           | the header on top of the content in use, e.g. of a ticket |
+| `page_navigation`          | the left navigation                                       |
+| `main_sidebar`             | the left sidebar with the quick search                    |
+| `taskbar_tabs`             | the taskbar tabs, in their order                          |
+| `taskbar_tab(title)`       | the taskbar tab with this title                           |
+| `content_sidebar`          | the sidebar next to the content, e.g. of a ticket         |
+| `related_tickets`          | the linked tickets in the content sidebar                 |
+| `user_menu(user)`          | the button of the user menu, named after the user         |
+| `notifications_button`     | the bell that opens the online notifications              |
+| `flyout(title)`            | the flyout with this title                                |
+| `notification(text)`       | the notification with this text                           |
+| `table_rows(caption)`      | the body rows of the table with this caption              |
+| `ticket_article(text)`     | the article of a ticket with this text, with its actions  |
+| `add_internal_note_button` | the button of a ticket that adds an internal note         |
+| `visible_text(text)`       | an element with this rendered text, for `filter(has:)`    |
+
+A ticket and the knowledge base keep a second header for the scrolled state, which takes
+over when the content scrolls, e.g. when a ticket opens at its newest article. In a ticket
+the header not in use only turns `inert`, and role locators do not skip it; the knowledge
+base also hides it from assistive technology. Look for header controls inside
+`content_header`, which finds the header in use in both. A locator through it looks for the
+header anew on every use. The swap closes an open popover of the header, so let it happen
+before opening one.
 
 ### Forms
 
@@ -150,11 +166,15 @@ expect(editor('Text')).to contain_text('Bold text')
 pick_date('Expiration date', Date.tomorrow)             # through the date picker
 type_date('Expiration date', Date.tomorrow)             # typed with keys only
 expect(date_input('Expiration date')).to have_value(Date.tomorrow.strftime('%m/%d/%Y'))
+pick_date_time('Pending till', time)                    # date and time through the picker
+type_date_time('Pending till', time)                    # typed with keys only
+expect(date_input('Pending till')).to have_value(time.strftime('%m/%d/%Y %I:%M %P'))
 ```
 
-The date helpers handle date fields, not the time part of a date and time field. They know
-only the en-US locale (`MM/DD/YYYY`, en-US picker labels) and fail for a user with another
-locale.
+`pick_date` and `type_date` handle date fields, `pick_date_time` and `type_date_time`
+date and time fields. The picker shows the time once the day is picked. The date helpers
+know only the en-US locale (`MM/DD/YYYY`, a 12-hour clock, en-US picker labels) and fail
+for a user with another locale.
 
 `type_in_editor` waits until the editor is ready and clicks it only if it has no focus
 yet, so a cursor placed before stays where it is.
@@ -181,7 +201,7 @@ expect(page.get_by_role('heading', level: 1)).to have_text('New ticket')  # whol
 expect(table_rows('Caller log')).to have_count(2)
 expect(page).to have_url(%r{/desktop/tickets/\d+$})
 expect(main_content).to not_contain_text('Ringing…')
-expect(main_sidebar.get_by_role('treeitem').filter(has: visible_text(ticket.title))).to be_visible
+expect(taskbar_tab(ticket.title)).to be_visible
 ```
 
 - `have_text` compares the whole text, `contain_text` a part of it.

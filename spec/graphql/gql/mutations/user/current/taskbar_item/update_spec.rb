@@ -52,6 +52,19 @@ RSpec.describe Gql::Mutations::User::Current::TaskbarItem::Update, type: :graphq
       end
     end
 
+    context 'with a stale sort order from the client' do
+      let(:taskbar_item) { create(:taskbar, user_id: agent.id, prio: 3) }
+      let(:input)        { super().merge(prio: 1, dirty: true, state: { 'body' => 'draft' }) }
+
+      it 'stores the changes and keeps the sort order' do
+        expect(taskbar_item.reload).to have_attributes(
+          prio:        3,
+          state:       { 'body' => 'draft' },
+          preferences: include(dirty: true),
+        )
+      end
+    end
+
     context 'with not existing taskbar item' do
       let(:id) { Gql::ZammadSchema.id_from_internal_id(Taskbar, Faker::Number.unique.number) }
 

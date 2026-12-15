@@ -124,9 +124,8 @@ RSpec.describe 'Desktop > Ticket > Checklist', app: :desktop_view, authenticated
     content_sidebar.get_by_role('button', name: 'Checklist', exact: true).click
   end
 
-  # Both ticket headers carry the badge, the one swapped out only turns inert.
   def checklist_badge
-    main_content.get_by_role('button', name: 'Open checklist').filter(visible: true)
+    content_header.get_by_role('button', name: 'Open checklist')
   end
 
   def add_sub_ticket_to_main_checklist(sub_ticket)

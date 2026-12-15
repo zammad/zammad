@@ -12,6 +12,19 @@ module PlaywrightNative
       page.get_by_role('button', name: 'Sign in', exact: true).click
     end
 
+    # Through the user menu. The fake login of the example's user would sign the next request
+    #   in again, so it ends here as well. The app shows the login form also when the logout
+    #   request failed, so the session is checked on the server.
+    def sign_out(user)
+      ENV.delete('FAKE_LOGIN_USER_ID')
+
+      user_menu(user).click
+      page.get_by_role('link', name: 'Sign out', exact: true).click
+
+      expect(page.get_by_role('button', name: 'Sign in', exact: true)).to be_visible
+      expect(page.request.get('/api/v1/users/me').status).to eq(403)
+    end
+
     # Another user in a browser of their own, signed in through the login form. The helpers in
     #   the block act on that user's page, like with on_tab, and tabs opened there are that
     #   user's. The browser is closed afterwards.

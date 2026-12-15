@@ -52,7 +52,7 @@ RSpec.describe 'Desktop > Ticket > Shared Drafts', app: :desktop_view, authentic
   end
 
   def close_tab
-    main_sidebar.get_by_role('treeitem').filter(has: visible_text(ticket.title)).get_by_role('button', name: 'Close this tab').click
+    taskbar_tab(ticket.title).get_by_role('button', name: 'Close this tab').click
   end
 
   it 'hands a shared draft over to another agent and back', performs_jobs: true do

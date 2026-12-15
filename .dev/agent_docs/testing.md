@@ -116,15 +116,21 @@ Capybara replaces its Capybara version, never keep both.
   with `open_tab`, the helpers act on it inside `on_tab(tab) { … }`.
 - Another user acts inside `as_user(user) { … }`: a browser of their own,
   signed in through the login form (password `test`), closed afterwards.
-- Page areas: `main_content`, `page_navigation`, `main_sidebar`,
-  `content_sidebar`, `user_menu(user)`, `notifications_button`, `flyout(title)`,
-  `notification(text)`, `table_rows(caption)`, `ticket_article(text)`.
+- Page areas: `main_content`, `content_header`, `page_navigation`,
+  `main_sidebar`, `taskbar_tabs`, `taskbar_tab(title)`, `content_sidebar`,
+  `user_menu(user)`, `notifications_button`, `flyout(title)`,
+  `notification(text)`, `table_rows(caption)`, `ticket_article(text)`,
+  `add_internal_note_button`. Controls in the header of a ticket or the
+  knowledge base: inside `content_header`, as a ticket's header not in use only
+  turns `inert`, which role locators do not skip.
 - Forms: `fill_field`, `select_option`, `search_for_option` (autocomplete and
   tree select), `selected_options`, all with `within:`. They wait for the form
   updater themselves — never count form updater calls. `type_in_editor` types
   into a rich text editor, `mention_in_editor` mentions a user. `pick_date`,
-  `type_date` and `date_input` handle date fields, en-US locale only. `sign_in` fills the
-  login form for `authenticated_as: false`.
+  `type_date`, `pick_date_time`, `type_date_time` and `date_input` handle date
+  and date and time fields, en-US locale only. `sign_in` fills the login form for
+  `authenticated_as: false`; `sign_out(user)` signs out through the user menu
+  and ends the login of the `authenticated_as` user as well.
 - `have_text` is the whole text, `contain_text` a part; negations are
   `not_contain_text` etc. Compare plain Ruby arrays with `eq([])`, Playwright's
   matchers take over `be_empty`. Both compare the rendered text, hidden text does

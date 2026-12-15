@@ -133,32 +133,43 @@ module PlaywrightNative
   # Built on `field` and `after_form_update_of` of the form helpers. The date format and the
   #   picker's labels follow the user's locale, the helpers know only en-US.
   module DateFieldHelpers
-    # The typed input of a date field, its value is MM/DD/YYYY.
+    # The typed input of a date or a date and time field, its value is MM/DD/YYYY or
+    #   MM/DD/YYYY hh:mm am.
     def date_input(label, within: page)
       field(label, within:).get_by_role('spinbutton')
     end
 
-    # Picks the date in the date picker. The walk goes up to the year view and back down, so any
-    #   date takes a known number of clicks. The picker is teleported to the end of the document.
+    # Picks the date in the date picker. The picker is teleported to the end of the document.
     def pick_date(label, date, within: page)
       ensure_en_us_locale
       outer = field(label, within:)
 
       after_form_update_of(outer) do
-        outer.get_by_role('button', name: %r{^(Choose|Change) date}).click
+        picker = open_date_picker(outer)
+        pick_day(picker, date)
 
-        picker = page.get_by_role('dialog', name: 'Choose date')
-        picker.get_by_role('button', name: 'Open the months overlay').click
-        picker.get_by_role('button', name: 'Open the years overlay').click
+        expect(picker).to have_count(0)
+      end
+    end
 
-        years   = picker.get_by_role('grid', name: 'The year picker')
-        decades = (date.year / 10) - (years.get_by_role('button').first.inner_text.to_i / 10)
-        decades.abs.times { picker.get_by_role('button', name: "#{decades.positive? ? 'Next' : 'Previous'} decade").click }
+    # Picks the day in the date picker, which then shows the time.
+    def pick_date_time(label, time, within: page)
+      ensure_en_us_locale
+      outer = field(label, within:)
 
-        years.get_by_role('button', name: date.year.to_s, exact: true).click
-        picker.get_by_role('button', name: date.strftime('%B %Y'), exact: true).click
-        picker.get_by_role('button', name: "#{date.strftime('%A, %B')} #{date.day.ordinalize}, #{date.year}", exact: true).click
+      after_form_update_of(outer) do
+        picker = open_date_picker(outer)
+        pick_day(picker, time)
 
+        # A complete value is applied as it is typed.
+        picker.get_by_role('spinbutton', name: 'Hours').press_sequentially(time.strftime('%I'))
+        picker.get_by_role('spinbutton', name: 'Minutes').press_sequentially(time.strftime('%M'))
+
+        meridiem = picker.get_by_role('button', name: 'Toggle AM/PM mode')
+        meridiem.click if !meridiem.inner_text.casecmp?(time.strftime('%p'))
+        expect(meridiem).to have_text(time.strftime('%p'), ignoreCase: true)
+
+        picker.get_by_role('button', name: 'Done', exact: true).click
         expect(picker).to have_count(0)
       end
     end
@@ -177,7 +188,40 @@ module PlaywrightNative
       end
     end
 
+    # Types the date and the time with keys only, like type_date.
+    def type_date_time(label, time, within: page)
+      ensure_en_us_locale
+      outer = field(label, within:)
+      input = date_input(label, within:)
+
+      after_form_update_of(outer) do
+        input.press('Home')
+        input.press_sequentially(time.strftime('%m%d%Y%I%M%p'))
+        input.press('Tab')
+      end
+    end
+
     private
+
+    def open_date_picker(outer)
+      outer.get_by_role('button', name: %r{^(Choose|Change) date}).click
+
+      page.get_by_role('dialog', name: 'Choose date')
+    end
+
+    # The walk goes up to the year view and back down, so any date takes a known number of clicks.
+    def pick_day(picker, date)
+      picker.get_by_role('button', name: 'Open the months overlay').click
+      picker.get_by_role('button', name: 'Open the years overlay').click
+
+      years   = picker.get_by_role('grid', name: 'The year picker')
+      decades = (date.year / 10) - (years.get_by_role('button').first.inner_text.to_i / 10)
+      decades.abs.times { picker.get_by_role('button', name: "#{decades.positive? ? 'Next' : 'Previous'} decade").click }
+
+      years.get_by_role('button', name: date.year.to_s, exact: true).click
+      picker.get_by_role('button', name: date.strftime('%B %Y'), exact: true).click
+      picker.get_by_role('button', name: "#{date.strftime('%A, %B')} #{date.day.ordinalize}, #{date.year}", exact: true).click
+    end
 
     def ensure_en_us_locale
       locale = page.locator('html').get_attribute('lang')

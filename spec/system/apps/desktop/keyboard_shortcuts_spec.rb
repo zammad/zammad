@@ -496,7 +496,7 @@ RSpec.describe 'Desktop > Keyboard shortcuts', app: :desktop_view, type: :playwr
         open_start_page
 
         # The tabs load after the layout, and a tab shortcut without tabs does nothing.
-        main_sidebar.get_by_role('treeitem').filter(has: visible_text('Second ticket')).wait_for(state: 'visible')
+        taskbar_tab('Second ticket').wait_for(state: 'visible')
       end
 
       it 'activates the next and previous tab, wrapping around at either end' do
@@ -562,8 +562,8 @@ RSpec.describe 'Desktop > Keyboard shortcuts', app: :desktop_view, type: :playwr
 
         press('Shift+W')
 
-        expect(main_sidebar.get_by_role('treeitem')).to have_count(1)
-        expect(main_sidebar.get_by_role('treeitem').filter(has: visible_text('Second ticket'))).to be_visible
+        expect(taskbar_tabs).to have_count(1)
+        expect(taskbar_tab('Second ticket')).to be_visible
       end
 
       it 'asks before closing a tab with unsaved changes' do
@@ -615,7 +615,7 @@ RSpec.describe 'Desktop > Keyboard shortcuts', app: :desktop_view, type: :playwr
         press('o')
         expect(page).to have_url(%r{/desktop/tickets/view})
 
-        main_sidebar.get_by_role('treeitem').filter(has: visible_text('First ticket')).click
+        taskbar_tab('First ticket').click
         expect(flyout('Change customer')).to be_visible
       end
 
@@ -672,7 +672,7 @@ RSpec.describe 'Desktop > Keyboard shortcuts', app: :desktop_view, type: :playwr
         create(:taskbar, :with_ticket, ticket:, user_id: agent.id, app: 'desktop', prio: 1)
 
         open_desktop('/personal-setting/token-access')
-        main_sidebar.get_by_role('treeitem').filter(has: visible_text('First ticket')).wait_for(state: 'visible')
+        taskbar_tab('First ticket').wait_for(state: 'visible')
         main_content.get_by_role('button', name: 'New personal access token').click
         # The form focuses its first field once it has settled, which would swallow the shortcut.
         flyout('New personal access token').locator('input[name="name"]:focus').wait_for(state: 'visible')
