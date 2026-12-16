@@ -63,7 +63,7 @@
 #   JOB_FILTER="dependency digest"  - required; selects this job and suppresses all others
 #
 # Required CI/CD variables:
-#   WEBHOOK_URL                     - incoming webhook of the target chat channel (masked)
+#   DEPENDENCY_DIGEST_WEBHOOK_URL   - incoming webhook of the target chat channel (masked)
 #
 # Required for the AI summary (without both, a mechanical digest is posted):
 #   LLM_API_URL                     - Ollama base URL

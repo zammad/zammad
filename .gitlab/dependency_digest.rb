@@ -30,7 +30,7 @@
 #   CI_API_V4_URL           GitLab API base URL (default: derived from the origin remote)
 #   CI_PROJECT_ID           GitLab project id or URL-encoded path (default: derived from the origin remote)
 #   GITLAB_API_TOKEN        GitLab token with read_api scope (falls back to RENOVATE_TOKEN)
-#   WEBHOOK_URL             Incoming webhook (required unless --dry-run)
+#   DEPENDENCY_DIGEST_WEBHOOK_URL  Incoming webhook (required unless --dry-run)
 #   LLM_API_URL             Ollama base URL
 #   LLM_MODEL               Ollama model family and size. The newest installed
 #                           version of that family is picked automatically.
@@ -715,7 +715,7 @@ class DependencyDigest
   #
 
   def post_to_webhook(message, status:)
-    webhook = ENV.fetch('WEBHOOK_URL') { abort 'WEBHOOK_URL is not set (use --dry-run for local testing)' }
+    webhook = ENV.fetch('DEPENDENCY_DIGEST_WEBHOOK_URL') { abort 'DEPENDENCY_DIGEST_WEBHOOK_URL is not set (use --dry-run for local testing)' }
 
     payload = {
       username:    'Dependency Digest',
