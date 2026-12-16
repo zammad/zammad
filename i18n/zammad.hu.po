@@ -1244,7 +1244,7 @@ msgstr "MI-írássegéd"
 msgid "AI writing assistant tools"
 msgstr "MI-írássegédeszközök"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:104
 msgid "AM/PM"
 msgstr "de/du"
 
@@ -3405,11 +3405,11 @@ msgstr "Vissza az előző oldalra"
 msgid "Back to search results"
 msgstr "Vissza a keresési eredményekhez"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:123
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:135
 msgid "Back to the calendar"
 msgstr "Vissza a naptárhoz"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:94
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:96
 msgid "Back to the time picker"
 msgstr "Vissza az időválasztóhoz"
 
@@ -3764,8 +3764,8 @@ msgstr "CTI-integráció"
 msgid "Calendar"
 msgstr "Naptár"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:195
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:217
 msgid "Calendar week"
 msgstr "Naptári hét"
 
@@ -4065,7 +4065,7 @@ msgstr "Változtassa meg a jelszavát"
 msgid "Change customer"
 msgstr "Ügyfél megváltoztatása"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:417
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Dátum megváltoztatása"
@@ -4289,12 +4289,12 @@ msgstr ""
 msgid "Checklist item"
 msgstr "Ellenőrzőlista-elem"
 
-#: app/models/checklist.rb:159 app/models/checklist/item.rb:111
+#: app/models/checklist.rb:160 app/models/checklist/item.rb:111
 msgid "Checklist items are limited to 100 items per checklist."
 msgstr ""
 "Az ellenőrzőlista elemei ellenőrzőlistánként 100 elemre vannak korlátozva."
 
-#: app/models/checklist.rb:173
+#: app/models/checklist.rb:181
 msgid "Checklist template must be active to use as a checklist starting point."
 msgstr ""
 "Az ellenőrzőlista-sablonnak aktívnak kell lennie, hogy egy ellenőrzőlista "
@@ -4328,7 +4328,7 @@ msgstr "Ellenőrzőösszeg"
 msgid "Child"
 msgstr "Gyermek"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:420
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4554,7 +4554,7 @@ msgstr "Keresés törlése"
 msgid "Clear selection"
 msgstr "Kijelölés törlése"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:509
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Az érték törlése"
@@ -5328,7 +5328,7 @@ msgstr "Nem sikerült lekérni a WhatsApp-telefonszám részleteit."
 msgid "Could not fetch security keys"
 msgstr "Nem sikerült lekérni a biztonsági kulcsokat"
 
-#: app/models/channel/email_parser.rb:104
+#: app/models/channel/email_parser.rb:107
 msgid "Could not find any header field in the email."
 msgstr "Nem található semmilyen fejlécmező az e-mailben."
 
@@ -5352,7 +5352,7 @@ msgstr ""
 "Nem sikerült betölteni a kétfaktoros hitelesítés beállítását ennél a "
 "felhasználónál."
 
-#: app/models/channel/email_parser.rb:34
+#: app/models/channel/email_parser.rb:36
 msgid "Could not parse any sender attribute from the email. Checked fields:"
 msgstr ""
 "Nem sikerült feldolgozni semmilyen feladóattribútumot az e-mailből. Az "
@@ -6063,7 +6063,7 @@ msgstr "Dátum mező"
 
 #: app/assets/javascripts/app/views/generic/timer.jst.eco:7
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:86
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
 msgid "Day"
 msgstr "Nap"
 
@@ -6085,11 +6085,11 @@ msgstr "dec."
 msgid "December"
 msgstr "december"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:316
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:319
 msgid "Decrement hours value"
 msgstr "Órák értékének csökkentése"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:344
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:347
 msgid "Decrement minutes value"
 msgstr "Percek értékének csökkentése"
 
@@ -8028,10 +8028,10 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Ne szinkronizáljon"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:139
 msgid "Done"
@@ -11016,8 +11016,8 @@ msgid "Hour(s)"
 msgstr "Óra"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:101
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
 msgid "Hours"
 msgstr "Óra"
 
@@ -11272,7 +11272,7 @@ msgstr "Eszkaláció figyelmen kívül hagyása"
 msgid "Ignore Escalation/SLA Information"
 msgstr "Az eszkaláció vagy SLA-információk figyelmen kívül hagyása"
 
-#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:52
+#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:53
 msgid "Ignore Message"
 msgstr "Üzenet figyelmen kívül hagyása"
 
@@ -11573,11 +11573,11 @@ msgstr "Befejezetlen jegy-ellenőrzőlista"
 msgid "Increment (SystemID.Counter)"
 msgstr "Növelés (Rendszer-azonosító.Számláló)"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:299
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:302
 msgid "Increment hours value"
 msgstr "Órák értékének növelése"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:327
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:330
 msgid "Increment minutes value"
 msgstr "Percek értékének növelése"
 
@@ -11858,9 +11858,9 @@ msgstr "Érvénytelen GitLab-beállítás (hiányzó végpont vagy API-token)."
 msgid "Invalid GitLab issue link format"
 msgstr "Érvénytelen GitLab-problémahivatkozás formátum"
 
-#: lib/external_credential/exchange.rb:43
-#: lib/external_credential/facebook.rb:42 lib/external_credential/google.rb:39
-#: lib/external_credential/microsoft_base.rb:76
+#: lib/external_credential/exchange.rb:44
+#: lib/external_credential/facebook.rb:43 lib/external_credential/google.rb:40
+#: lib/external_credential/microsoft_base.rb:79
 msgid "Invalid OAuth state parameter."
 msgstr "Érvénytelen OAuth-állapotparaméter."
 
@@ -11868,7 +11868,7 @@ msgstr "Érvénytelen OAuth-állapotparaméter."
 msgid "Invalid auto wizard file."
 msgstr "Érvénytelen automatikus varázsló fájl."
 
-#: app/controllers/long_polling_controller.rb:83
+#: app/controllers/long_polling_controller.rb:90
 msgid "Invalid client_id in receive loop!"
 msgstr "Érvénytelen ügyfél-azonosító a fogadási ciklusban!"
 
@@ -13749,8 +13749,8 @@ msgid "Minute(s)"
 msgstr "perc"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:102
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:265
 msgid "Minutes"
 msgstr "perc"
 
@@ -13759,7 +13759,7 @@ msgid "Mismatching phone number id."
 msgstr "Nem egyező telefonszám-azonosító."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:299
 msgid "Missing embedding model in the provider configuration"
 msgstr "Hiányzik a beágyazási modell a szolgáltató beállításában"
 
@@ -13835,7 +13835,7 @@ msgid "Monitoring Token"
 msgstr "Felügyeleti token"
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:99
 msgid "Month"
 msgstr "hónap"
 
@@ -14449,7 +14449,7 @@ msgstr "Következő válasz"
 msgid "Next answer: %s"
 msgstr "Következő válasz: %s"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:145
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:157
 msgid "Next decade"
 msgstr "Következő évtized"
 
@@ -14464,7 +14464,7 @@ msgstr "Következő kép"
 msgid "Next in overview"
 msgstr "Következő az áttekintésben"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:147
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:159
 msgid "Next month"
 msgstr "Következő hónap"
 
@@ -14472,7 +14472,7 @@ msgstr "Következő hónap"
 msgid "Next page"
 msgstr "Következő oldal"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:143
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:155
 msgid "Next year"
 msgstr "Következő év"
 
@@ -14537,11 +14537,11 @@ msgstr "Nincsenek bejegyzések"
 msgid "No Entry"
 msgstr "Nincs bejegyzés"
 
-#: lib/external_credential/exchange.rb:12
+#: lib/external_credential/exchange.rb:13
 msgid "No Exchange app configured!"
 msgstr "Nincs Exchange-alkalmazás beállítva!"
 
-#: lib/external_credential/facebook.rb:12
+#: lib/external_credential/facebook.rb:13
 msgid "No Facebook app configured!"
 msgstr "Nincs Facebook-alkalmazás beállítva!"
 
@@ -14923,7 +14923,7 @@ msgstr ""
 "Nincs elérhető webhorog, hozzon létre újat, vagy aktiváljon egy meglévőt a "
 "„Kezelés > Webhorog” menüpontban"
 
-#: app/models/channel/email_parser.rb:145
+#: app/models/channel/email_parser.rb:148
 msgid "No x-zammad-session-user-id, no sender set!"
 msgstr "Nincs „x-zammad-session-user-id”, nincs küldő beállítva!"
 
@@ -15456,7 +15456,7 @@ msgstr ""
 "Csak ismert, megbízható és ellenőrzött forrásokból származó csomagokat "
 "szabad telepíteni."
 
-#: app/controllers/long_polling_controller.rb:92
+#: app/controllers/long_polling_controller.rb:99
 msgid "Only session based authentication is supported!"
 msgstr "Csak munkamenet-alapú hitelesítés támogatott!"
 
@@ -15576,19 +15576,19 @@ msgstr "Nyitott kérdések"
 msgid "Open quick search"
 msgstr "Gyors keresés megnyitása"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:307
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:310
 msgid "Open the hours overlay"
 msgstr "Az órák átfedés megnyitása"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:335
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:338
 msgid "Open the minutes overlay"
 msgstr "A percek átfedés megnyitása"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:119
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:131
 msgid "Open the months overlay"
 msgstr "A hónapok átfedés megnyitása"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:121
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:133
 msgid "Open the years overlay"
 msgstr "Az évek átfedés megnyitása"
 
@@ -16709,7 +16709,7 @@ msgstr "Előző válasz"
 msgid "Previous answer: %s"
 msgstr "Előző válasz: %s"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:134
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:146
 msgid "Previous decade"
 msgstr "Előző évtized"
 
@@ -16721,7 +16721,7 @@ msgstr "Előző kép"
 msgid "Previous in overview"
 msgstr "Előző az áttekintésben"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:136
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:148
 msgid "Previous month"
 msgstr "Előző hónap"
 
@@ -16729,7 +16729,7 @@ msgstr "Előző hónap"
 msgid "Previous page"
 msgstr "Előző oldal"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:132
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:144
 msgid "Previous year"
 msgstr "Előző év"
 
@@ -18717,7 +18717,7 @@ msgid "Secondary organizations cannot include the same organization twice."
 msgstr ""
 "A másodlagos szervezetek nem tartalmazhatják ugyanazt a szervezetet kétszer."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:91
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:103
 msgid "Seconds"
 msgstr "Másodperc"
 
@@ -21565,7 +21565,7 @@ msgid ""
 "The entry was created, but it is hidden by the current search or filter."
 msgstr "A bejegyzés létrejött, de a jelenlegi keresés vagy szűrő elrejti azt."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:81
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
 msgid "The entry was not a valid date and has been cleared."
 msgstr "A bejegyzés nem volt érvényes dátum, és törölve lett."
 
@@ -21660,7 +21660,7 @@ msgstr "A megadott kétfaktoros módszer még nincs beállítva."
 msgid "The hostname could not be found."
 msgstr "A gazdagép neve nem található."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:257
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:259
 msgid "The hours overlay"
 msgstr "Az órák átfedés"
 
@@ -21799,7 +21799,7 @@ msgstr "A(z) „%s” területi beállítás nem aktív."
 msgid "The login is not possible."
 msgstr "A bejelentkezés nem lehetséges."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:277
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:279
 msgid "The minutes overlay"
 msgstr "A percek átfedés"
 
@@ -21807,8 +21807,8 @@ msgstr "A percek átfedés"
 msgid "The model list could not be fetched: %s"
 msgstr "A modell-listát nem sikerült lekérni: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:211
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:232
 msgid "The month picker"
 msgstr "A hónapválasztó"
 
@@ -22117,11 +22117,11 @@ msgstr "A szükséges illesztési érték hiányzik."
 msgid "The required parameter 'access_token' is missing."
 msgstr "A szükséges „access_token” paraméter hiányzik."
 
-#: lib/external_credential/facebook.rb:23
+#: lib/external_credential/facebook.rb:24
 msgid "The required parameter 'application_id' is missing."
 msgstr "A szükséges „application_id” paraméter hiányzik."
 
-#: lib/external_credential/facebook.rb:24
+#: lib/external_credential/facebook.rb:25
 msgid "The required parameter 'application_secret' is missing."
 msgstr "A szükséges „application_secret” paraméter hiányzik."
 
@@ -22133,18 +22133,18 @@ msgstr "A szükséges „area” paraméter hiányzik."
 msgid "The required parameter 'business_id' is missing."
 msgstr "A szükséges „business_id” paraméter hiányzik."
 
-#: lib/external_credential/exchange.rb:27 lib/external_credential/google.rb:26
-#: lib/external_credential/microsoft_base.rb:54
+#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
+#: lib/external_credential/microsoft_base.rb:57
 msgid "The required parameter 'client_id' is missing."
 msgstr "A szükséges „client_id” paraméter hiányzik."
 
-#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
-#: lib/external_credential/microsoft_base.rb:55
+#: lib/external_credential/exchange.rb:29 lib/external_credential/google.rb:28
+#: lib/external_credential/microsoft_base.rb:58
 msgid "The required parameter 'client_secret' is missing."
 msgstr "A szükséges „client_secret” paraméter hiányzik."
 
-#: lib/external_credential/exchange.rb:47 lib/external_credential/google.rb:43
-#: lib/external_credential/microsoft_base.rb:80
+#: lib/external_credential/exchange.rb:48 lib/external_credential/google.rb:44
+#: lib/external_credential/microsoft_base.rb:83
 msgid "The required parameter 'code' is missing."
 msgstr "A szükséges „code” paraméter hiányzik."
 
@@ -22228,7 +22228,7 @@ msgstr "A szükséges „value” paraméter hiányzik."
 msgid "The required value 'group_id' is missing."
 msgstr "A szükséges „group_id” érték hiányzik."
 
-#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:266 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "A választ nem sikerült feldolgozni."
@@ -22647,8 +22647,8 @@ msgstr "A felhasználói tokent nem sikerült előállítani."
 msgid "The user will be notified of the password change by email."
 msgstr "A felhasználó e-mailben lesz értesítve a jelszó megváltoztatásáról."
 
-#: lib/external_credential/exchange.rb:55
-#: lib/external_credential/microsoft_base.rb:88
+#: lib/external_credential/exchange.rb:56
+#: lib/external_credential/microsoft_base.rb:91
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr ""
 "A felhasználó „preferred_username” értékét nem sikerült kinyerni az "
@@ -22714,8 +22714,8 @@ msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 "A webhorgot nem tudta elmenteni a Telegram, úgy tűnik, hogy érvénytelen URL."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:225
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:246
 msgid "The year picker"
 msgstr "Az évválasztó"
 
@@ -22791,7 +22791,7 @@ msgstr "Van egy meglévő piszkozat. Szeretné felülírni?"
 msgid "There is existing content. Do you want to overwrite it?"
 msgstr "Van meglévő tartalom. Szeretné felülírni?"
 
-#: lib/external_credential/google.rb:15
+#: lib/external_credential/google.rb:16
 msgid "There is no Google app configured."
 msgstr "Nincs Google-alkalmazás beállítva."
 
@@ -24505,15 +24505,15 @@ msgstr "Az előnézet aktiválásához adjon meg néhány keresési kifejezést 
 msgid "To work on Tickets."
 msgstr "Jegyekkel való munkavégzéshez."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Ma"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:286
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:357
 msgid "Toggle AM/PM mode"
 msgstr "DE/DU mód be- és kikapcsolása"
 
@@ -25768,7 +25768,7 @@ msgstr "A felhasználót nem sikerült frissíteni."
 msgid "User documentation"
 msgstr "Felhasználói dokumentáció"
 
-#: lib/external_credential/google.rb:51
+#: lib/external_credential/google.rb:52
 msgid "User email could not be extracted from 'id_token'."
 msgstr ""
 "A felhasználó e-mail-címét nem sikerült kinyerni az „id_token” értékéből."
@@ -26589,7 +26589,7 @@ msgstr ""
 "fel a kapcsolatot az adminisztrátorral."
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:88
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:100
 msgid "Year"
 msgstr "Év"
 
@@ -28563,7 +28563,7 @@ msgstr "nem érte el"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:113
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:102
 #: app/assets/javascripts/app/controllers/_ui_element/object_selector.coffee:140
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:132
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:144
 msgid "not set"
 msgstr "nincs beállítva"
 

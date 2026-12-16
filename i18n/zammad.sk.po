@@ -5,7 +5,7 @@ msgstr ""
 "PO-Revision-Date: 2026-09-17 09:13+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Slovak <https://translations.zammad.org/projects/zammad/"
-"zammad-development/sk/>\n"
+"zammad-stable/sk/>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1363,7 +1363,7 @@ msgstr "Čaká sa v %s"
 msgid "AI writing assistant tools"
 msgstr "Čaká sa v %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:104
 msgid "AM/PM"
 msgstr ""
 
@@ -3622,11 +3622,11 @@ msgstr "Späť na predchádzajúcu stránku"
 msgid "Back to search results"
 msgstr "Naspäť na výsledky vyhľadávania"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:123
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:135
 msgid "Back to the calendar"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:94
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:96
 #, fuzzy
 #| msgid "Closed Tickets"
 msgid "Back to the time picker"
@@ -3988,8 +3988,8 @@ msgstr "Integrácia CTI"
 msgid "Calendar"
 msgstr "Kalendár"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:195
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:217
 #, fuzzy
 #| msgid "Calendar"
 msgid "Calendar week"
@@ -4321,7 +4321,7 @@ msgstr "Zmeňte svoje heslo"
 msgid "Change customer"
 msgstr "Zmeniť zákazníka"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:417
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Zmeniť dátum"
@@ -4566,11 +4566,11 @@ msgstr ""
 msgid "Checklist item"
 msgstr "Položka zoznamu úloh"
 
-#: app/models/checklist.rb:159 app/models/checklist/item.rb:111
+#: app/models/checklist.rb:160 app/models/checklist/item.rb:111
 msgid "Checklist items are limited to 100 items per checklist."
 msgstr ""
 
-#: app/models/checklist.rb:173
+#: app/models/checklist.rb:181
 msgid "Checklist template must be active to use as a checklist starting point."
 msgstr ""
 
@@ -4602,7 +4602,7 @@ msgstr "Kontrolný súčet"
 msgid "Child"
 msgstr "Podriadený"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:420
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4812,7 +4812,7 @@ msgstr "Vymazať vyhľadávanie"
 msgid "Clear selection"
 msgstr "Zrušiť výber"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:509
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Vymazať hodnotu"
@@ -5627,7 +5627,7 @@ msgstr "Nepodarilo sa získať podrobnosti o telefónnom čísle WhatsApp."
 msgid "Could not fetch security keys"
 msgstr ""
 
-#: app/models/channel/email_parser.rb:104
+#: app/models/channel/email_parser.rb:107
 #, fuzzy
 #| msgid "Couldn't save changes"
 msgid "Could not find any header field in the email."
@@ -5653,7 +5653,7 @@ msgid ""
 "Could not load the two-factor authentication configuration for this user."
 msgstr ""
 
-#: app/models/channel/email_parser.rb:34
+#: app/models/channel/email_parser.rb:36
 msgid "Could not parse any sender attribute from the email. Checked fields:"
 msgstr ""
 
@@ -6395,7 +6395,7 @@ msgstr "Dátumové pole"
 
 #: app/assets/javascripts/app/views/generic/timer.jst.eco:7
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:86
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
 msgid "Day"
 msgstr "Deň"
 
@@ -6417,13 +6417,13 @@ msgstr "Dec"
 msgid "December"
 msgstr "December"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:316
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:319
 #, fuzzy
 #| msgid "Average: %s minutes"
 msgid "Decrement hours value"
 msgstr "Znížiť hodnotu hodín"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:344
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:347
 #, fuzzy
 #| msgid "Average: %s minutes"
 msgid "Decrement minutes value"
@@ -8245,10 +8245,10 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Nesynchronizovať"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:139
 msgid "Done"
@@ -11387,8 +11387,8 @@ msgid "Hour(s)"
 msgstr "Hodina(y)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:101
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
 msgid "Hours"
 msgstr "Hodiny"
 
@@ -11632,7 +11632,7 @@ msgstr "Ignorovať eskaláciu"
 msgid "Ignore Escalation/SLA Information"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:52
+#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:53
 msgid "Ignore Message"
 msgstr "Ignorovať správu"
 
@@ -11942,13 +11942,13 @@ msgstr "Nedokončené položky kontrolného zoznamu"
 msgid "Increment (SystemID.Counter)"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:299
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:302
 #, fuzzy
 #| msgid "minutes"
 msgid "Increment hours value"
 msgstr "Zvýšiť hodnotu hodín"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:327
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:330
 #, fuzzy
 #| msgid "minutes"
 msgid "Increment minutes value"
@@ -12253,9 +12253,9 @@ msgstr ""
 msgid "Invalid GitLab issue link format"
 msgstr ""
 
-#: lib/external_credential/exchange.rb:43
-#: lib/external_credential/facebook.rb:42 lib/external_credential/google.rb:39
-#: lib/external_credential/microsoft_base.rb:76
+#: lib/external_credential/exchange.rb:44
+#: lib/external_credential/facebook.rb:43 lib/external_credential/google.rb:40
+#: lib/external_credential/microsoft_base.rb:79
 msgid "Invalid OAuth state parameter."
 msgstr ""
 
@@ -12263,7 +12263,7 @@ msgstr ""
 msgid "Invalid auto wizard file."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:83
+#: app/controllers/long_polling_controller.rb:90
 msgid "Invalid client_id in receive loop!"
 msgstr ""
 
@@ -14312,8 +14312,8 @@ msgid "Minute(s)"
 msgstr "Minúta(y)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:102
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:265
 msgid "Minutes"
 msgstr "Minúty"
 
@@ -14322,7 +14322,7 @@ msgid "Mismatching phone number id."
 msgstr ""
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:299
 #, fuzzy
 #| msgid "Web Server Configuration"
 msgid "Missing embedding model in the provider configuration"
@@ -14400,7 +14400,7 @@ msgid "Monitoring Token"
 msgstr ""
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:99
 msgid "Month"
 msgstr "Mesiac"
 
@@ -15065,7 +15065,7 @@ msgstr "Žiadne odpovede"
 msgid "Next answer: %s"
 msgstr "Žiadne odpovede"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:145
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:157
 #, fuzzy
 #| msgid "State"
 msgid "Next decade"
@@ -15084,7 +15084,7 @@ msgstr "Stav"
 msgid "Next in overview"
 msgstr "Ďalšie v prehľade"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:147
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:159
 msgid "Next month"
 msgstr "Budúci mesiac"
 
@@ -15094,7 +15094,7 @@ msgstr "Budúci mesiac"
 msgid "Next page"
 msgstr "Stav"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:143
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:155
 msgid "Next year"
 msgstr "Budúci rok"
 
@@ -15168,11 +15168,11 @@ msgstr "Žiadne záznamy"
 msgid "No Entry"
 msgstr "Žiadny záznam"
 
-#: lib/external_credential/exchange.rb:12
+#: lib/external_credential/exchange.rb:13
 msgid "No Exchange app configured!"
 msgstr "Nenastavená žiadna Exchange aplikácia!"
 
-#: lib/external_credential/facebook.rb:12
+#: lib/external_credential/facebook.rb:13
 msgid "No Facebook app configured!"
 msgstr ""
 
@@ -15596,7 +15596,7 @@ msgstr ""
 "Žiadny webhook nie je k dispozícii, prosím vytvorte nový alebo aktivujte "
 "existujúci na \"Spravovať > Webhook\""
 
-#: app/models/channel/email_parser.rb:145
+#: app/models/channel/email_parser.rb:148
 msgid "No x-zammad-session-user-id, no sender set!"
 msgstr ""
 
@@ -16153,7 +16153,7 @@ msgstr ""
 "Mali by sa inštalovať len balíčky zo známych, dôveryhodných a overených "
 "zdrojov."
 
-#: app/controllers/long_polling_controller.rb:92
+#: app/controllers/long_polling_controller.rb:99
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -16291,25 +16291,25 @@ msgstr "Možnosti"
 msgid "Open quick search"
 msgstr "Otvorené tikety"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:307
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:310
 #, fuzzy
 #| msgid "Open note box"
 msgid "Open the hours overlay"
 msgstr "Otvoriť poznámkový box"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:335
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:338
 #, fuzzy
 #| msgid "Open note box"
 msgid "Open the minutes overlay"
 msgstr "Otvoriť poznámkový box"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:119
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:131
 #, fuzzy
 #| msgid "Open note box"
 msgid "Open the months overlay"
 msgstr "Otvoriť poznámkový box"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:121
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:133
 #, fuzzy
 #| msgid "Open note box"
 msgid "Open the years overlay"
@@ -17517,7 +17517,7 @@ msgstr "Predchádzajúci rok"
 msgid "Previous answer: %s"
 msgstr "Predchádzajúci rok"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:134
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:146
 #, fuzzy
 #| msgid "Previous year"
 msgid "Previous decade"
@@ -17533,7 +17533,7 @@ msgstr "Predchádzajúci rok"
 msgid "Previous in overview"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:136
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:148
 msgid "Previous month"
 msgstr "Predchádzajúci mesiac"
 
@@ -17543,7 +17543,7 @@ msgstr "Predchádzajúci mesiac"
 msgid "Previous page"
 msgstr "Predchádzajúci rok"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:132
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:144
 msgid "Previous year"
 msgstr "Predchádzajúci rok"
 
@@ -19734,7 +19734,7 @@ msgstr ""
 "Sekundárne organizácie sú povolené iba v prípade, že je zadaná primárna "
 "organizácia."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:91
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:103
 msgid "Seconds"
 msgstr ""
 
@@ -22713,7 +22713,7 @@ msgid ""
 "The entry was created, but it is hidden by the current search or filter."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:81
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
 #, fuzzy
 #| msgid "The entry could not be created."
 msgid "The entry was not a valid date and has been cleared."
@@ -22809,7 +22809,7 @@ msgstr ""
 msgid "The hostname could not be found."
 msgstr "Názov hostiteľa sa nepodarilo nájsť."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:257
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:259
 #, fuzzy
 #| msgid "Open note box"
 msgid "The hours overlay"
@@ -22950,7 +22950,7 @@ msgstr "Táto funkcia nie je povolená."
 msgid "The login is not possible."
 msgstr "Prihlásenie nie je možné."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:277
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:279
 #, fuzzy
 #| msgid "Open note box"
 msgid "The minutes overlay"
@@ -22962,8 +22962,8 @@ msgstr "Minútový overlay"
 msgid "The model list could not be fetched: %s"
 msgstr "Profilový obrázok sa nepodarilo získať."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:211
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:232
 #, fuzzy
 #| msgid "Tickets"
 msgid "The month picker"
@@ -23282,11 +23282,11 @@ msgstr ""
 msgid "The required parameter 'access_token' is missing."
 msgstr "Chýba požadovaný parameter 'access_token'."
 
-#: lib/external_credential/facebook.rb:23
+#: lib/external_credential/facebook.rb:24
 msgid "The required parameter 'application_id' is missing."
 msgstr "Chýba požadovaný parameter 'application_id'."
 
-#: lib/external_credential/facebook.rb:24
+#: lib/external_credential/facebook.rb:25
 msgid "The required parameter 'application_secret' is missing."
 msgstr "Chýba požadovaný parameter 'application_secret'."
 
@@ -23298,18 +23298,18 @@ msgstr "Chýba požadovaný parameter 'area'."
 msgid "The required parameter 'business_id' is missing."
 msgstr "Chýba požadovaný parameter 'business_id'."
 
-#: lib/external_credential/exchange.rb:27 lib/external_credential/google.rb:26
-#: lib/external_credential/microsoft_base.rb:54
+#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
+#: lib/external_credential/microsoft_base.rb:57
 msgid "The required parameter 'client_id' is missing."
 msgstr "Chýba požadovaný parameter 'client_id'."
 
-#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
-#: lib/external_credential/microsoft_base.rb:55
+#: lib/external_credential/exchange.rb:29 lib/external_credential/google.rb:28
+#: lib/external_credential/microsoft_base.rb:58
 msgid "The required parameter 'client_secret' is missing."
 msgstr "Chýba požadovaný parameter 'client_secret'."
 
-#: lib/external_credential/exchange.rb:47 lib/external_credential/google.rb:43
-#: lib/external_credential/microsoft_base.rb:80
+#: lib/external_credential/exchange.rb:48 lib/external_credential/google.rb:44
+#: lib/external_credential/microsoft_base.rb:83
 msgid "The required parameter 'code' is missing."
 msgstr "Chýba požadovaný parameter 'code'."
 
@@ -23397,7 +23397,7 @@ msgstr "Chýba povinný parameter 'value'."
 msgid "The required value 'group_id' is missing."
 msgstr "Chýba požadovaná hodnota 'group_id'."
 
-#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:266 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 #, fuzzy
 #| msgid "The request could not be processed."
@@ -23808,8 +23808,8 @@ msgstr "Používateľský token nemohol byť vygenerovaný."
 msgid "The user will be notified of the password change by email."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:55
-#: lib/external_credential/microsoft_base.rb:88
+#: lib/external_credential/exchange.rb:56
+#: lib/external_credential/microsoft_base.rb:91
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr ""
 
@@ -23875,8 +23875,8 @@ msgstr "Spôsob komunikácie s nami je prostredníctvom \"tiketu\"."
 msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:225
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:246
 #, fuzzy
 #| msgid "Tickets"
 msgid "The year picker"
@@ -23957,7 +23957,7 @@ msgstr "Už existuje koncept. Chcete ho prepísať?"
 msgid "There is existing content. Do you want to overwrite it?"
 msgstr "Obsah už existuje. Chcete ho prepísať?"
 
-#: lib/external_credential/google.rb:15
+#: lib/external_credential/google.rb:16
 #, fuzzy
 #| msgid "%s Object(s) are created."
 msgid "There is no Google app configured."
@@ -25690,15 +25690,15 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "Na prácu s tiketmi."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Dnes"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:286
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:357
 msgid "Toggle AM/PM mode"
 msgstr "Prepnúť na režim AM/PM"
 
@@ -27117,7 +27117,7 @@ msgstr "Používateľa sa nepodarilo upraviť."
 msgid "User documentation"
 msgstr "Používateľské meno / E-mail"
 
-#: lib/external_credential/google.rb:51
+#: lib/external_credential/google.rb:52
 msgid "User email could not be extracted from 'id_token'."
 msgstr ""
 
@@ -27980,7 +27980,7 @@ msgid ""
 msgstr "Heslo sa nepodarilo nastaviť. Obráťte sa na svojho administrátora."
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:88
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:100
 msgid "Year"
 msgstr "Rok"
 
@@ -30021,7 +30021,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:113
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:102
 #: app/assets/javascripts/app/controllers/_ui_element/object_selector.coffee:140
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:132
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:144
 msgid "not set"
 msgstr ""
 

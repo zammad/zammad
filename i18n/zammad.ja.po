@@ -2,16 +2,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-09-17 09:12+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"PO-Revision-Date: 2026-12-16 22:13+0000\n"
+"Last-Translator: Martin Edenhofer <me@edenhofer.de>\n"
 "Language-Team: Japanese <https://translations.zammad.org/projects/zammad/"
-"zammad-development/ja/>\n"
+"zammad-stable/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.9.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Default date format to use for the current locale.
 #. These placeholders are supported:
@@ -1073,7 +1073,7 @@ msgstr "AI"
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
 #: app/models/ai/agent.rb:108
 msgid "AI Agent"
-msgstr "AI担当者"
+msgstr "AIエージェント"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
 #: app/assets/javascripts/app/views/generic/ticket_perform_action/ai_agent.jst.eco:3
@@ -1225,7 +1225,7 @@ msgstr "AIライティングアシスタント"
 msgid "AI writing assistant tools"
 msgstr "AIライティングアシスタントツール"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:104
 msgid "AM/PM"
 msgstr ""
 
@@ -1454,7 +1454,7 @@ msgstr "アカウント"
 #: app/assets/javascripts/app/views/session.jst.eco:13
 #: app/assets/javascripts/app/views/tag/table.jst.eco:6
 msgid "Action"
-msgstr "操作"
+msgstr "アクション"
 
 #: app/models/ai/agent/type/custom_ai_agent.rb:79
 msgid "Action definition"
@@ -3356,11 +3356,11 @@ msgstr "前のページに戻る"
 msgid "Back to search results"
 msgstr "検索結果に戻る"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:123
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:135
 msgid "Back to the calendar"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:94
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:96
 #, fuzzy
 #| msgid "Close the time picker"
 msgid "Back to the time picker"
@@ -3712,8 +3712,8 @@ msgstr "CTI連携"
 msgid "Calendar"
 msgstr "カレンダー"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:195
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:217
 #, fuzzy
 #| msgid "Calendar"
 msgid "Calendar week"
@@ -4023,7 +4023,7 @@ msgstr "パスワードの変更"
 msgid "Change customer"
 msgstr "顧客の変更"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:417
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "日付の変更"
@@ -4244,12 +4244,12 @@ msgstr ""
 msgid "Checklist item"
 msgstr "チェックリスト項目"
 
-#: app/models/checklist.rb:159 app/models/checklist/item.rb:111
+#: app/models/checklist.rb:160 app/models/checklist/item.rb:111
 msgid "Checklist items are limited to 100 items per checklist."
 msgstr ""
 "チェックリストの項目は、チェックリストごとに100項目に制限されています。"
 
-#: app/models/checklist.rb:173
+#: app/models/checklist.rb:181
 msgid "Checklist template must be active to use as a checklist starting point."
 msgstr ""
 "チェックリストの開始点として使用するには、チェックリストテンプレートを有効に"
@@ -4283,7 +4283,7 @@ msgstr "チェックサム"
 msgid "Child"
 msgstr "子"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:420
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4496,7 +4496,7 @@ msgstr "検索をクリア"
 msgid "Clear selection"
 msgstr "選択を解除"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:509
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "値をクリア"
@@ -5268,7 +5268,7 @@ msgstr "WhatsApp の電話番号詳細を取得できませんでした。"
 msgid "Could not fetch security keys"
 msgstr "セキュリティキーを取得できませんでした"
 
-#: app/models/channel/email_parser.rb:104
+#: app/models/channel/email_parser.rb:107
 #, fuzzy
 #| msgid "Could not identify the channel mailbox."
 msgid "Could not find any header field in the email."
@@ -5292,7 +5292,7 @@ msgid ""
 "Could not load the two-factor authentication configuration for this user."
 msgstr "このユーザーの二要素認証設定を読み込めませんでした。"
 
-#: app/models/channel/email_parser.rb:34
+#: app/models/channel/email_parser.rb:36
 msgid "Could not parse any sender attribute from the email. Checked fields:"
 msgstr "メールから送信者属性を解析できませんでした。確認したフィールド:"
 
@@ -6001,7 +6001,7 @@ msgstr "日付フィールド"
 
 #: app/assets/javascripts/app/views/generic/timer.jst.eco:7
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:86
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
 msgid "Day"
 msgstr "日"
 
@@ -6023,11 +6023,11 @@ msgstr "12月"
 msgid "December"
 msgstr "12月"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:316
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:319
 msgid "Decrement hours value"
 msgstr "時間の値を減らす"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:344
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:347
 msgid "Decrement minutes value"
 msgstr "分を減らす"
 
@@ -7857,10 +7857,10 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "同期しない"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:139
 msgid "Done"
@@ -10814,8 +10814,8 @@ msgid "Hour(s)"
 msgstr "時"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:101
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
 msgid "Hours"
 msgstr "時間"
 
@@ -11055,7 +11055,7 @@ msgstr "エスカレーションを無視する"
 msgid "Ignore Escalation/SLA Information"
 msgstr "エスカレーション/SLA情報を無視"
 
-#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:52
+#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:53
 msgid "Ignore Message"
 msgstr "メッセージを無視"
 
@@ -11349,11 +11349,11 @@ msgstr "未完了のチケットチェックリスト"
 msgid "Increment (SystemID.Counter)"
 msgstr "増分 (SystemID.Counter)"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:299
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:302
 msgid "Increment hours value"
 msgstr "時間の値を増やす"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:327
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:330
 msgid "Increment minutes value"
 msgstr "分を増やす"
 
@@ -11639,9 +11639,9 @@ msgstr ""
 msgid "Invalid GitLab issue link format"
 msgstr "GitLabのイシューリンクの形式が正しくありません"
 
-#: lib/external_credential/exchange.rb:43
-#: lib/external_credential/facebook.rb:42 lib/external_credential/google.rb:39
-#: lib/external_credential/microsoft_base.rb:76
+#: lib/external_credential/exchange.rb:44
+#: lib/external_credential/facebook.rb:43 lib/external_credential/google.rb:40
+#: lib/external_credential/microsoft_base.rb:79
 msgid "Invalid OAuth state parameter."
 msgstr "OAuthステートパラメータが無効です。"
 
@@ -11649,7 +11649,7 @@ msgstr "OAuthステートパラメータが無効です。"
 msgid "Invalid auto wizard file."
 msgstr "オートウィザードファイルが無効です。"
 
-#: app/controllers/long_polling_controller.rb:83
+#: app/controllers/long_polling_controller.rb:90
 msgid "Invalid client_id in receive loop!"
 msgstr "受信ループ内のclient_idが無効です！"
 
@@ -13528,8 +13528,8 @@ msgid "Minute(s)"
 msgstr "分"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:102
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:265
 msgid "Minutes"
 msgstr "分"
 
@@ -13538,7 +13538,7 @@ msgid "Mismatching phone number id."
 msgstr "電話番号IDが一致しません。"
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:299
 msgid "Missing embedding model in the provider configuration"
 msgstr "プロバイダーの設定に埋め込みモデルが含まれていません"
 
@@ -13616,7 +13616,7 @@ msgid "Monitoring Token"
 msgstr "モニタリングトークン"
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:99
 msgid "Month"
 msgstr "月"
 
@@ -14230,7 +14230,7 @@ msgstr "次の回答"
 msgid "Next answer: %s"
 msgstr "次の回答: %s"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:145
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:157
 #, fuzzy
 #| msgid "Next page"
 msgid "Next decade"
@@ -14247,7 +14247,7 @@ msgstr "次の画像"
 msgid "Next in overview"
 msgstr "一覧の次へ"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:147
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:159
 msgid "Next month"
 msgstr "翌月"
 
@@ -14255,7 +14255,7 @@ msgstr "翌月"
 msgid "Next page"
 msgstr "次のページ"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:143
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:155
 msgid "Next year"
 msgstr "翌年"
 
@@ -14318,11 +14318,11 @@ msgstr "記載無し"
 msgid "No Entry"
 msgstr "入力なし"
 
-#: lib/external_credential/exchange.rb:12
+#: lib/external_credential/exchange.rb:13
 msgid "No Exchange app configured!"
 msgstr "Exchangeアプリが設定されていません！"
 
-#: lib/external_credential/facebook.rb:12
+#: lib/external_credential/facebook.rb:13
 msgid "No Facebook app configured!"
 msgstr "Facebookアプリが設定されていません！"
 
@@ -14712,7 +14712,7 @@ msgstr ""
 "利用可能なWebhookがありません。「管理 > Webhook」から新しいWebhookを作成する"
 "か、既存のものをアクティブにしてください"
 
-#: app/models/channel/email_parser.rb:145
+#: app/models/channel/email_parser.rb:148
 msgid "No x-zammad-session-user-id, no sender set!"
 msgstr "x-zammad-session-user-idがなく、送信者が設定されていません！"
 
@@ -15239,7 +15239,7 @@ msgstr ""
 "既知で信頼され、検証済みのソースからのパッケージのみをインストールしてくださ"
 "い。"
 
-#: app/controllers/long_polling_controller.rb:92
+#: app/controllers/long_polling_controller.rb:99
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -15367,19 +15367,19 @@ msgstr "未回答の質問"
 msgid "Open quick search"
 msgstr "クイック検索を開く"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:307
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:310
 msgid "Open the hours overlay"
 msgstr "時間のオーバーレイを開く"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:335
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:338
 msgid "Open the minutes overlay"
 msgstr "分のオーバーレイを開く"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:119
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:131
 msgid "Open the months overlay"
 msgstr "月のオーバーレイを開く"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:121
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:133
 msgid "Open the years overlay"
 msgstr "年のオーバーレイを開く"
 
@@ -16488,7 +16488,7 @@ msgstr "前の回答"
 msgid "Previous answer: %s"
 msgstr "前の回答: %s"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:134
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:146
 #, fuzzy
 #| msgid "Previous page"
 msgid "Previous decade"
@@ -16502,7 +16502,7 @@ msgstr "前の画像"
 msgid "Previous in overview"
 msgstr "以前の一覧"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:136
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:148
 msgid "Previous month"
 msgstr "前月"
 
@@ -16510,7 +16510,7 @@ msgstr "前月"
 msgid "Previous page"
 msgstr "前のページ"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:132
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:144
 msgid "Previous year"
 msgstr "前年"
 
@@ -18484,7 +18484,7 @@ msgstr "補助組織にプライマリ組織を含めることはできません
 msgid "Secondary organizations cannot include the same organization twice."
 msgstr "補助組織にプライマリ組織を含めることはできません。"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:91
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:103
 #, fuzzy
 #| msgid "Saved conditions"
 msgid "Seconds"
@@ -21297,7 +21297,7 @@ msgid ""
 "The entry was created, but it is hidden by the current search or filter."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:81
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
 #, fuzzy
 #| msgid "The entry could not be created."
 msgid "The entry was not a valid date and has been cleared."
@@ -21392,7 +21392,7 @@ msgstr "指定された2要素認証メソッドがまだ設定されていま�
 msgid "The hostname could not be found."
 msgstr "ホスト名が見つかりませんでした。"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:257
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:259
 msgid "The hours overlay"
 msgstr "時間オーバーレイ"
 
@@ -21535,7 +21535,7 @@ msgstr "チェックリスト機能は有効になっていません"
 msgid "The login is not possible."
 msgstr "ログインできません。"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:277
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:279
 msgid "The minutes overlay"
 msgstr "分単位のオーバーレイ"
 
@@ -21543,8 +21543,8 @@ msgstr "分単位のオーバーレイ"
 msgid "The model list could not be fetched: %s"
 msgstr "モデル一覧を取得できませんでした: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:211
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:232
 msgid "The month picker"
 msgstr "月選択ツール"
 
@@ -21859,11 +21859,11 @@ msgstr "必要な一致値がありません。"
 msgid "The required parameter 'access_token' is missing."
 msgstr "必須パラメータ 'access_token' が不足しています。"
 
-#: lib/external_credential/facebook.rb:23
+#: lib/external_credential/facebook.rb:24
 msgid "The required parameter 'application_id' is missing."
 msgstr "必須パラメータ 'application_id' が不足しています。"
 
-#: lib/external_credential/facebook.rb:24
+#: lib/external_credential/facebook.rb:25
 msgid "The required parameter 'application_secret' is missing."
 msgstr "必須パラメータ 'application_secret' が不足しています。"
 
@@ -21875,18 +21875,18 @@ msgstr "必須パラメータ 'area' が不足しています。"
 msgid "The required parameter 'business_id' is missing."
 msgstr "必須パラメータ 'business_id' が不足しています。"
 
-#: lib/external_credential/exchange.rb:27 lib/external_credential/google.rb:26
-#: lib/external_credential/microsoft_base.rb:54
+#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
+#: lib/external_credential/microsoft_base.rb:57
 msgid "The required parameter 'client_id' is missing."
 msgstr "必須パラメータ 'client_id' が不足しています。"
 
-#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
-#: lib/external_credential/microsoft_base.rb:55
+#: lib/external_credential/exchange.rb:29 lib/external_credential/google.rb:28
+#: lib/external_credential/microsoft_base.rb:58
 msgid "The required parameter 'client_secret' is missing."
 msgstr "必須パラメータ 'client_secret' が不足しています。"
 
-#: lib/external_credential/exchange.rb:47 lib/external_credential/google.rb:43
-#: lib/external_credential/microsoft_base.rb:80
+#: lib/external_credential/exchange.rb:48 lib/external_credential/google.rb:44
+#: lib/external_credential/microsoft_base.rb:83
 msgid "The required parameter 'code' is missing."
 msgstr "必須パラメータ 'code' が不足しています。"
 
@@ -21970,7 +21970,7 @@ msgstr "必須パラメータ 'value' が不足しています。"
 msgid "The required value 'group_id' is missing."
 msgstr "必須値 'group_id' が不足しています。"
 
-#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:266 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "レスポンスを処理できませんでした。"
@@ -22382,8 +22382,8 @@ msgstr "ユーザートークンを生成できませんでした。"
 msgid "The user will be notified of the password change by email."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:55
-#: lib/external_credential/microsoft_base.rb:88
+#: lib/external_credential/exchange.rb:56
+#: lib/external_credential/microsoft_base.rb:91
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr ""
 "'id_token' からユーザーの 'preferred_username' を抽出できませんでした。"
@@ -22447,8 +22447,8 @@ msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 "TelegramによってWebhookを保存できませんでした。無効なURLの可能性があります。"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:225
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:246
 msgid "The year picker"
 msgstr "年選択ツール"
 
@@ -22521,7 +22521,7 @@ msgstr "既存の下書きがあります。上書きしますか？"
 msgid "There is existing content. Do you want to overwrite it?"
 msgstr "既存のコンテンツがあります。上書きしますか？"
 
-#: lib/external_credential/google.rb:15
+#: lib/external_credential/google.rb:16
 msgid "There is no Google app configured."
 msgstr "Googleアプリが設定されていません。"
 
@@ -24204,15 +24204,15 @@ msgstr "プレビューを表示するには、上に検索ワードを入力し
 msgid "To work on Tickets."
 msgstr "チケットの対応者"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "今日"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:286
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:357
 msgid "Toggle AM/PM mode"
 msgstr "AM/PMモードの切り替え"
 
@@ -25297,7 +25297,7 @@ msgstr "アップロード中…"
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:3
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:12
 msgid "Usage"
-msgstr "利用"
+msgstr "使用状況"
 
 #: lib/excel_sheet/ai/analytics/with_usage.rb:42
 msgid "Usages count"
@@ -25506,7 +25506,7 @@ msgstr "ユーザーを更新できませんでした。"
 msgid "User documentation"
 msgstr "ユーザー向けドキュメント"
 
-#: lib/external_credential/google.rb:51
+#: lib/external_credential/google.rb:52
 msgid "User email could not be extracted from 'id_token'."
 msgstr "'id_token' からユーザーのメールアドレスを抽出できませんでした。"
 
@@ -26329,7 +26329,7 @@ msgstr ""
 "管理者にお問い合わせください。"
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:88
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:100
 msgid "Year"
 msgstr "年"
 
@@ -28296,7 +28296,7 @@ msgstr "未到達"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:113
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:102
 #: app/assets/javascripts/app/controllers/_ui_element/object_selector.coffee:140
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:132
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:144
 msgid "not set"
 msgstr "設定されていません"
 

@@ -5,7 +5,7 @@ msgstr ""
 "PO-Revision-Date: 2026-09-17 09:12+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Romanian <https://translations.zammad.org/projects/zammad/"
-"zammad-development/ro/>\n"
+"zammad-stable/ro/>\n"
 "Language: ro-ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1385,7 +1385,7 @@ msgstr "Așteaptă în %s"
 msgid "AI writing assistant tools"
 msgstr "Așteaptă în %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:104
 msgid "AM/PM"
 msgstr ""
 
@@ -3664,11 +3664,11 @@ msgstr "Înapoi la pagina anterioară"
 msgid "Back to search results"
 msgstr "Înapoi la rezultatele căutării"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:123
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:135
 msgid "Back to the calendar"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:94
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:96
 #, fuzzy
 #| msgid "Close the time picker"
 msgid "Back to the time picker"
@@ -4033,8 +4033,8 @@ msgstr "Integrare CTI"
 msgid "Calendar"
 msgstr "Calendar"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:195
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:217
 #, fuzzy
 #| msgid "Calendar"
 msgid "Calendar week"
@@ -4364,7 +4364,7 @@ msgstr "Schimbați-vă parola"
 msgid "Change customer"
 msgstr "Schimbă clientul"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:417
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Data modificării"
@@ -4614,13 +4614,13 @@ msgstr ""
 msgid "Checklist item"
 msgstr "Element al listei de verificare"
 
-#: app/models/checklist.rb:159 app/models/checklist/item.rb:111
+#: app/models/checklist.rb:160 app/models/checklist/item.rb:111
 msgid "Checklist items are limited to 100 items per checklist."
 msgstr ""
 "Elementele din listă de verificare sunt limitate la 100 de elemente per "
 "listă de verificare."
 
-#: app/models/checklist.rb:173
+#: app/models/checklist.rb:181
 #, fuzzy
 #| msgid "Checklist Template items are limited to 100 items per checklist."
 msgid "Checklist template must be active to use as a checklist starting point."
@@ -4656,7 +4656,7 @@ msgstr "Sumă de control"
 msgid "Child"
 msgstr "Copil"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:420
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4873,7 +4873,7 @@ msgstr "Șterge căutarea"
 msgid "Clear selection"
 msgstr "Șterge selecția"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:509
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Resetează valoarea"
@@ -5682,7 +5682,7 @@ msgstr "Nu s-au putut prelua detaliile numărului de telefon WhatsApp."
 msgid "Could not fetch security keys"
 msgstr "Cheile de securitate nu au putut fi preluate"
 
-#: app/models/channel/email_parser.rb:104
+#: app/models/channel/email_parser.rb:107
 #, fuzzy
 #| msgid "Couldn't save changes"
 msgid "Could not find any header field in the email."
@@ -5710,7 +5710,7 @@ msgstr ""
 "Nu s-a putut încărca configurația autentificării în doi pași pentru acest "
 "utilizator."
 
-#: app/models/channel/email_parser.rb:34
+#: app/models/channel/email_parser.rb:36
 msgid "Could not parse any sender attribute from the email. Checked fields:"
 msgstr ""
 "Nu s-au putut analiza niciun atribut al expeditorului din email. Câmpuri "
@@ -6458,7 +6458,7 @@ msgstr "Câmpul dată"
 
 #: app/assets/javascripts/app/views/generic/timer.jst.eco:7
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:86
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
 msgid "Day"
 msgstr "Zi"
 
@@ -6480,11 +6480,11 @@ msgstr "Dec"
 msgid "December"
 msgstr "Decembrie"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:316
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:319
 msgid "Decrement hours value"
 msgstr "Scade valoarea orelor"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:344
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:347
 msgid "Decrement minutes value"
 msgstr "Scade valoarea minutelor"
 
@@ -8484,10 +8484,10 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Nu sincroniza"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:139
 msgid "Done"
@@ -11691,8 +11691,8 @@ msgid "Hour(s)"
 msgstr "Oră(e)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:101
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
 msgid "Hours"
 msgstr "Ore"
 
@@ -11955,7 +11955,7 @@ msgstr "Ignoră escaladarea"
 msgid "Ignore Escalation/SLA Information"
 msgstr "Ignoră escaladarea/informațiile SLA"
 
-#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:52
+#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:53
 msgid "Ignore Message"
 msgstr "Ignoră mesajul"
 
@@ -12264,13 +12264,13 @@ msgstr "Creează client nou"
 msgid "Increment (SystemID.Counter)"
 msgstr "Incrementează (SystemID.Counter)"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:299
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:302
 #, fuzzy
 #| msgid "in hours"
 msgid "Increment hours value"
 msgstr "în ore"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:327
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:330
 #, fuzzy
 #| msgid "minutes"
 msgid "Increment minutes value"
@@ -12583,9 +12583,9 @@ msgstr ""
 msgid "Invalid GitLab issue link format"
 msgstr "Format link probleme GitLab invalid"
 
-#: lib/external_credential/exchange.rb:43
-#: lib/external_credential/facebook.rb:42 lib/external_credential/google.rb:39
-#: lib/external_credential/microsoft_base.rb:76
+#: lib/external_credential/exchange.rb:44
+#: lib/external_credential/facebook.rb:43 lib/external_credential/google.rb:40
+#: lib/external_credential/microsoft_base.rb:79
 msgid "Invalid OAuth state parameter."
 msgstr ""
 
@@ -12593,7 +12593,7 @@ msgstr ""
 msgid "Invalid auto wizard file."
 msgstr "Fișier asistent automat invalid."
 
-#: app/controllers/long_polling_controller.rb:83
+#: app/controllers/long_polling_controller.rb:90
 msgid "Invalid client_id in receive loop!"
 msgstr "client_id invalid în bucla de primire!"
 
@@ -14730,8 +14730,8 @@ msgid "Minute(s)"
 msgstr "Minut(e)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:102
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:265
 msgid "Minutes"
 msgstr "Minute"
 
@@ -14740,7 +14740,7 @@ msgid "Mismatching phone number id."
 msgstr "ID-ul numărului de telefon nu se potrivește."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:299
 #, fuzzy
 #| msgid "Stores the GitHub configuration."
 msgid "Missing embedding model in the provider configuration"
@@ -14818,7 +14818,7 @@ msgid "Monitoring Token"
 msgstr "Token monitorizare"
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:99
 msgid "Month"
 msgstr "Lună"
 
@@ -15474,7 +15474,7 @@ msgstr "Nici un răspuns"
 msgid "Next answer: %s"
 msgstr "Nici un răspuns"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:145
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:157
 #, fuzzy
 #| msgid "Next State"
 msgid "Next decade"
@@ -15493,7 +15493,7 @@ msgstr "Statusul următor"
 msgid "Next in overview"
 msgstr "Următorul în vizualizarea generală"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:147
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:159
 #, fuzzy
 #| msgid "State"
 msgid "Next month"
@@ -15505,7 +15505,7 @@ msgstr "Status"
 msgid "Next page"
 msgstr "Statusul următor"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:143
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:155
 #, fuzzy
 #| msgid "State"
 msgid "Next year"
@@ -15581,11 +15581,11 @@ msgstr "Fără înregistrări"
 msgid "No Entry"
 msgstr "Nicio intrare"
 
-#: lib/external_credential/exchange.rb:12
+#: lib/external_credential/exchange.rb:13
 msgid "No Exchange app configured!"
 msgstr "Nu este configurată nici o aplicație Exchange!"
 
-#: lib/external_credential/facebook.rb:12
+#: lib/external_credential/facebook.rb:13
 msgid "No Facebook app configured!"
 msgstr "Nu este configurată nici o aplicație Facebook!"
 
@@ -16020,7 +16020,7 @@ msgstr ""
 "Niciun webhook disponibil, vă rugăm să creați unul nou sau să activați unul "
 "existent la \"Administrare > Webhook\""
 
-#: app/models/channel/email_parser.rb:145
+#: app/models/channel/email_parser.rb:148
 msgid "No x-zammad-session-user-id, no sender set!"
 msgstr "Niciun x-zammad-session-user-id și niciun expeditor setat!"
 
@@ -16595,7 +16595,7 @@ msgstr ""
 "Doar pachetele din surse cunoscute, de încredere și verificate ar trebui "
 "instalate."
 
-#: app/controllers/long_polling_controller.rb:92
+#: app/controllers/long_polling_controller.rb:99
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -16739,25 +16739,25 @@ msgstr "Opțiuni"
 msgid "Open quick search"
 msgstr "Deschide tichetul# %s"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:307
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:310
 #, fuzzy
 #| msgid "Open note box"
 msgid "Open the hours overlay"
 msgstr "Deschideți nota"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:335
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:338
 #, fuzzy
 #| msgid "Open note box"
 msgid "Open the minutes overlay"
 msgstr "Deschideți nota"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:119
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:131
 #, fuzzy
 #| msgid "Open note box"
 msgid "Open the months overlay"
 msgstr "Deschideți nota"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:121
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:133
 #, fuzzy
 #| msgid "Open note box"
 msgid "Open the years overlay"
@@ -17978,7 +17978,7 @@ msgstr "Anterior"
 msgid "Previous answer: %s"
 msgstr "Anterior"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:134
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:146
 #, fuzzy
 #| msgid "Previous"
 msgid "Previous decade"
@@ -17994,7 +17994,7 @@ msgstr "Anterior"
 msgid "Previous in overview"
 msgstr "Anteriorul în prezentarea generală"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:136
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:148
 #, fuzzy
 #| msgid "Previous"
 msgid "Previous month"
@@ -18006,7 +18006,7 @@ msgstr "Anterior"
 msgid "Previous page"
 msgstr "Anterior"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:132
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:144
 #, fuzzy
 #| msgid "Previous"
 msgid "Previous year"
@@ -20208,7 +20208,7 @@ msgstr ""
 "Organizațiile secundare sunt permise doar atunci când este specificată "
 "organizația principală."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:91
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:103
 #, fuzzy
 #| msgid "Saved conditions"
 msgid "Seconds"
@@ -23235,7 +23235,7 @@ msgid ""
 "The entry was created, but it is hidden by the current search or filter."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:81
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
 #, fuzzy
 #| msgid "The entry could not be created."
 msgid "The entry was not a valid date and has been cleared."
@@ -23337,7 +23337,7 @@ msgstr ""
 msgid "The hostname could not be found."
 msgstr "Numele de gazdă (hostname) nu a fost găsit."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:257
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:259
 #, fuzzy
 #| msgid "Open note box"
 msgid "The hours overlay"
@@ -23489,7 +23489,7 @@ msgstr "Această funcție nu este activată."
 msgid "The login is not possible."
 msgstr "Autentificare imposibilă."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:277
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:279
 #, fuzzy
 #| msgid "Open note box"
 msgid "The minutes overlay"
@@ -23501,8 +23501,8 @@ msgstr "Deschideți nota"
 msgid "The model list could not be fetched: %s"
 msgstr "Avatarul nu a putut fi preluat."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:211
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:232
 #, fuzzy
 #| msgid "Tickets"
 msgid "The month picker"
@@ -23840,11 +23840,11 @@ msgstr "Valoarea necesară pentru potrivire lipsește."
 msgid "The required parameter 'access_token' is missing."
 msgstr "Lipsește parametrul necesar 'access_token'."
 
-#: lib/external_credential/facebook.rb:23
+#: lib/external_credential/facebook.rb:24
 msgid "The required parameter 'application_id' is missing."
 msgstr "Lipsește parametrul necesar 'application_id'."
 
-#: lib/external_credential/facebook.rb:24
+#: lib/external_credential/facebook.rb:25
 msgid "The required parameter 'application_secret' is missing."
 msgstr "Lipsește parametrul necesar 'application_secret'."
 
@@ -23856,18 +23856,18 @@ msgstr "Lipsește parametrul necesar 'area'."
 msgid "The required parameter 'business_id' is missing."
 msgstr "Lipsește parametrul necesar 'business_id'."
 
-#: lib/external_credential/exchange.rb:27 lib/external_credential/google.rb:26
-#: lib/external_credential/microsoft_base.rb:54
+#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
+#: lib/external_credential/microsoft_base.rb:57
 msgid "The required parameter 'client_id' is missing."
 msgstr "Lipsește parametrul necesar 'client_id'."
 
-#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
-#: lib/external_credential/microsoft_base.rb:55
+#: lib/external_credential/exchange.rb:29 lib/external_credential/google.rb:28
+#: lib/external_credential/microsoft_base.rb:58
 msgid "The required parameter 'client_secret' is missing."
 msgstr "Lipsește parametrul necesar 'client_secret'."
 
-#: lib/external_credential/exchange.rb:47 lib/external_credential/google.rb:43
-#: lib/external_credential/microsoft_base.rb:80
+#: lib/external_credential/exchange.rb:48 lib/external_credential/google.rb:44
+#: lib/external_credential/microsoft_base.rb:83
 msgid "The required parameter 'code' is missing."
 msgstr "Lipsește parametrul necesar 'code'."
 
@@ -23955,7 +23955,7 @@ msgstr "Lipsește parametrul necesar 'value'."
 msgid "The required value 'group_id' is missing."
 msgstr "Lipsește valoarea necesară 'group_id'."
 
-#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:266 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 #, fuzzy
 #| msgid "The request could not be processed."
@@ -24381,8 +24381,8 @@ msgstr "Token-ul utilizatorului nu poate fi generat."
 msgid "The user will be notified of the password change by email."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:55
-#: lib/external_credential/microsoft_base.rb:88
+#: lib/external_credential/exchange.rb:56
+#: lib/external_credential/microsoft_base.rb:91
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr ""
 "Nu se poate extrage 'preferred_username' al utilizatorului din 'id_token'."
@@ -24460,8 +24460,8 @@ msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 "Webhook-ul nu a putut fi salvat de către Telegram, pare a fi un URL invalid."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:225
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:246
 #, fuzzy
 #| msgid "Tickets"
 msgid "The year picker"
@@ -24550,7 +24550,7 @@ msgstr "Există deja o ciornă. Doriți să o suprascrieți?"
 msgid "There is existing content. Do you want to overwrite it?"
 msgstr "Există deja conținut. Doriți să-l suprascrieți?"
 
-#: lib/external_credential/google.rb:15
+#: lib/external_credential/google.rb:16
 msgid "There is no Google app configured."
 msgstr "Nu este configurată nici o aplicație Google."
 
@@ -26281,15 +26281,15 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "Pentru a lucra la tichete."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Azi"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:286
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:357
 #, fuzzy
 #| msgid "Toggle dark mode"
 msgid "Toggle AM/PM mode"
@@ -27696,7 +27696,7 @@ msgstr "Utilizatorul nu a putut fi actualizat."
 msgid "User documentation"
 msgstr "Nume utilizator / E-mail"
 
-#: lib/external_credential/google.rb:51
+#: lib/external_credential/google.rb:52
 msgid "User email could not be extracted from 'id_token'."
 msgstr "Emailul utilizatorului nu a putut fi extras din 'id_token'."
 
@@ -28576,7 +28576,7 @@ msgid ""
 msgstr "Parola nu a putut fi setată. Vă rugăm să contactați administratorul."
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:88
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:100
 msgid "Year"
 msgstr "An"
 
@@ -30655,7 +30655,7 @@ msgstr "neatins"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:113
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:102
 #: app/assets/javascripts/app/controllers/_ui_element/object_selector.coffee:140
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:132
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:144
 msgid "not set"
 msgstr "nesetat"
 

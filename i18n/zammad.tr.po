@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-30 22:12+0000\n"
-"Last-Translator: Murat Duman <mduman@metu.edu.tr>\n"
+"PO-Revision-Date: 2026-12-16 22:13+0000\n"
+"Last-Translator: Martin Edenhofer <me@edenhofer.de>\n"
 "Language-Team: Turkish <https://translations.zammad.org/projects/zammad/"
 "zammad-stable/tr/>\n"
 "Language: tr\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Default date format to use for the current locale.
 #. These placeholders are supported:
@@ -1026,8 +1026,8 @@ msgid ""
 "A related knowledge base answer is being generated. You will be notified "
 "once the draft is ready."
 msgstr ""
-"Konuyla ilgili bir bilgi tabanı yanıtı hazırlanıyor. Taslak hazır olduğunda "
-"size bildirim gönderilecektir."
+"Konuyla ilgili bir bilgi bankası yanıtı hazırlanıyor. Taslak hazır olduğunda "
+"sizlere bildirim gönderilecektir."
 
 #: app/assets/javascripts/app/views/dashboard/first_steps_test_ticket_finish.jst.eco:1
 msgid ""
@@ -1108,23 +1108,24 @@ msgstr "Yapay Zeka Geri Bildirimleri ve Günlükleri"
 
 #: db/seeds/permissions.rb:269
 msgid "AI Knowledge Base"
-msgstr "Yapay Zeka Bilgi Tabanı"
+msgstr "Yapay Zeka Bilgi Bankası"
 
 #: db/seeds/settings.rb:6887
 msgid "AI Knowledge Base Answer Suggestions"
-msgstr "Yapay Zeka Bilgi Tabanı Cevap Önerileri"
+msgstr "Yapay Zeka Bilgi Bankası Cevap Önerileri"
 
 #: db/seeds/settings.rb:6901
+#, fuzzy
 msgid "AI Knowledge Base Answer Suggestions Relevance Score"
-msgstr "Yapay Zeka Bilgi Tabanı Cevap Önerileri Alaka Düzeyi Puanı"
+msgstr "Yapay Zeka Bilgi Bankası Cevap Önerileri Alaka Düzeyi Puanı"
 
 #: db/seeds/settings.rb:6873
 msgid "AI Knowledge Base Answer from Ticket"
-msgstr "Destek Talebi'nden Yapay Zeka Bilgi Tabanı Cevabı,"
+msgstr "Destek Talebinden Alınan Yapay Zeka Bilgi Bankası Yanıtı"
 
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:21
 msgid "AI Knowledge Base Services"
-msgstr "Yapay Zeka Bilgi Tabanı Hizmetleri"
+msgstr "Yapay Zeka Bilgi Bankası Hizmetleri"
 
 #: db/seeds/permissions.rb:239
 msgid "AI Provider"
@@ -1250,7 +1251,7 @@ msgstr "YZ yazı asistanı"
 msgid "AI writing assistant tools"
 msgstr "YZ yazım asistanı araçları"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:104
 msgid "AM/PM"
 msgstr "Sabah/Akşam"
 
@@ -1338,11 +1339,11 @@ msgstr "Temsilci telefon özelliklerine erişim."
 
 #: db/seeds/permissions.rb:405
 msgid "Access the knowledge base editor features."
-msgstr "Bilgi Tabanı düzenleyici özelliklerine erişin."
+msgstr "Bilgi bankası düzenleyicisinin özelliklerine erişin."
 
 #: db/seeds/permissions.rb:411
 msgid "Access the knowledge base reader features."
-msgstr "Bilgi Tabanı okuyucu özelliklerine erişin."
+msgstr "Bilgi Bankası okuyucu özelliklerine erişin."
 
 #: db/seeds/permissions.rb:433
 msgid "Access the tickets as agent based on group access."
@@ -1358,7 +1359,7 @@ msgstr "Sohbet arayüzüne erişim."
 
 #: db/seeds/permissions.rb:396
 msgid "Access to the knowledge base interface."
-msgstr "Bilgi tabanı arayüzüne erişim."
+msgstr "Bilgi Bankası arayüzüne erişim."
 
 #: db/seeds/permissions.rb:381
 msgid "Access to the phone interface."
@@ -2258,8 +2259,8 @@ msgid ""
 "Allow agents to generate a knowledge base answer in draft state from a "
 "solved ticket."
 msgstr ""
-"Temsilcilerin, çözülmüş bir destek talebi üzerinden taslak durumunda bir "
-"Bilgi Tabanı yanıtı oluşturmasına izin verin."
+"Temsilcilerin, çözülmüş bir destek talebi üzerinden taslak halindeki bir "
+"bilgi bankası yanıtı oluşturmasına izin verin."
 
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:317
 msgid "Allow future"
@@ -3399,11 +3400,11 @@ msgstr "Önceki sayfaya geri dön"
 msgid "Back to search results"
 msgstr "Arama sonuçlarına geri dön"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:123
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:135
 msgid "Back to the calendar"
 msgstr "Takvime geri dön"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:94
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:96
 msgid "Back to the time picker"
 msgstr "Zaman seçiciye geri dön"
 
@@ -3481,8 +3482,8 @@ msgid ""
 "Before creating a new knowledge base answer, please check whether an "
 "existing answer already covers the solution for this ticket."
 msgstr ""
-"Yeni bir Bilgi Tabanı yanıtı oluşturmadan önce, lütfen mevcut bir yanıtın bu "
-"destek talebi için çözümünü zaten içerip içermediğini kontrol edin."
+"Yeni bir bilgi bankası yanıtı oluşturmadan önce, lütfen mevcut bir yanıtın "
+"bu destek talebi için çözümü zaten içerip içermediğini kontrol edin."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
 #: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:105
@@ -3758,8 +3759,8 @@ msgstr "CTI entegrasyonu"
 msgid "Calendar"
 msgstr "Takvim"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:195
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:217
 msgid "Calendar week"
 msgstr "Takvim haftası"
 
@@ -4062,7 +4063,7 @@ msgstr "Şifrenizi Değiştirin"
 msgid "Change customer"
 msgstr "Müşteri değiştir"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:417
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Tarih değiştir"
@@ -4281,12 +4282,12 @@ msgstr ""
 msgid "Checklist item"
 msgstr "Kontrol listesi öğesi"
 
-#: app/models/checklist.rb:159 app/models/checklist/item.rb:111
+#: app/models/checklist.rb:160 app/models/checklist/item.rb:111
 msgid "Checklist items are limited to 100 items per checklist."
 msgstr ""
 "Kontrol listesi öğeleri, kontrol listesi başına 100 öğe ile sınırlıdır."
 
-#: app/models/checklist.rb:173
+#: app/models/checklist.rb:181
 msgid "Checklist template must be active to use as a checklist starting point."
 msgstr ""
 "Kontrol listesi başlangıç noktası olarak kullanmak için kontrol listesi "
@@ -4320,7 +4321,7 @@ msgstr "Sağlama Toplamı (Checksum)"
 msgid "Child"
 msgstr "Alt"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:420
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4539,7 +4540,7 @@ msgstr "Aramayı Temizle"
 msgid "Clear selection"
 msgstr "Seçimi temizle"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:509
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Değeri temizle"
@@ -5229,7 +5230,7 @@ msgstr "Geçerli nesne numarasını (örn. DestekTalebi#) panoya kopyala"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/TopBarHeaderRow.vue:29
 msgid "Copy knowledge base name"
-msgstr "Bilgi Tabanının adını kopyala"
+msgstr "Bilgi bankasının adını kopyala"
 
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/TopBarHeaderCompact.vue:38
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/TopBarHeaderFull.vue:47
@@ -5315,7 +5316,7 @@ msgstr "WhatsApp telefon numarası ayrıntıları getirilemedi."
 msgid "Could not fetch security keys"
 msgstr "Güvenlik anahtarları alınamadı"
 
-#: app/models/channel/email_parser.rb:104
+#: app/models/channel/email_parser.rb:107
 msgid "Could not find any header field in the email."
 msgstr "Eposta'da herhangi bir başlık alanı bulunamadı."
 
@@ -5338,7 +5339,7 @@ msgid ""
 msgstr ""
 "Bu kullanıcı için iki faktörlü kimlik doğrulama yapılandırması yüklenemedi."
 
-#: app/models/channel/email_parser.rb:34
+#: app/models/channel/email_parser.rb:36
 msgid "Could not parse any sender attribute from the email. Checked fields:"
 msgstr ""
 "E-postadan herhangi bir gönderen özniteliği ayrıştırılamadı. Kontrol edilen "
@@ -5430,7 +5431,7 @@ msgstr "Kanal Oluştur"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/new_controller.coffee:17
 msgid "Create Knowledge Base"
-msgstr "Bilgi Tabanı Oluştur"
+msgstr "Bilgi Bankası Oluştur"
 
 #: app/controllers/first_steps_controller.rb:93
 msgid "Create Macros"
@@ -5524,7 +5525,7 @@ msgstr "Yönetici hesabı oluştur"
 
 #: db/seeds/permissions.rb:114
 msgid "Create and set up Knowledge Base."
-msgstr "Bilgi Tabanı oluşturun ve ayarlayın."
+msgstr "Bilgi Bankası'nı oluşturun ve ayarlayın."
 
 #: app/assets/javascripts/app/views/signup.jst.eco:8
 #: app/frontend/apps/desktop/pages/authentication/views/Signup.vue:146
@@ -6037,7 +6038,7 @@ msgstr "Tarih alanı"
 
 #: app/assets/javascripts/app/views/generic/timer.jst.eco:7
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:86
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
 msgid "Day"
 msgstr "Gün"
 
@@ -6059,11 +6060,11 @@ msgstr "Ara"
 msgid "December"
 msgstr "Aralık"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:316
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:319
 msgid "Decrement hours value"
 msgstr "Saat değerini azalt"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:344
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:347
 msgid "Decrement minutes value"
 msgstr "Dakika değerini azalt"
 
@@ -6490,12 +6491,12 @@ msgid ""
 "Defines if Knowledge Base navbar button is enabled for users without "
 "Knowledge Base permission."
 msgstr ""
-"Bilgi Tabanı izni olmayan kullanıcılar için Bilgi Tabanı gezinti çubuğu "
+"Bilgi Bankası izni olmayan kullanıcılar için Bilgi Bankası gezinti çubuğu "
 "düğmesinin etkinleştirilip etkinleştirilmeyeceğini tanımlar."
 
 #: db/seeds/settings.rb:5980
 msgid "Defines if Knowledge Base navbar button is enabled."
-msgstr "Bilgi Tabanı gezinti çubuğu düğmesinin etkin olup olmadığını tanımlar."
+msgstr "Bilgi Bankası gezinti çubuğu düğmesinin etkin olup olmadığını tanımlar."
 
 #: db/seeds/settings.rb:5294
 msgid "Defines if LDAP is enabled or not."
@@ -6986,7 +6987,7 @@ msgstr "Destek talebi yazı dil tespiti için arka uç hizmetini tanımlar."
 
 #: db/seeds/settings.rb:7011
 msgid "Defines the chunking strategy for the knowledge base vector database."
-msgstr "Bilgi Tabanı vektör veritabanı için parçalama stratejisini tanımlar."
+msgstr "Bilgi bankası vektör veritabanı için parçalama stratejisini tanımlar."
 
 #: db/seeds/settings.rb:3013
 msgid ""
@@ -7098,8 +7099,8 @@ msgid ""
 "Defines the minimum relevance score (in percent) a knowledge base answer "
 "must reach to be suggested in the ticket sidebar."
 msgstr ""
-"Bir Bilgi Tabanı yanıtının, destek talebi kenar çubuğunda önerilebilmesi "
-"için ulaşması gereken minimum alaka puanını (yüzde olarak) belirler."
+"Bir bilgi bankası yanıtının, destek talebi kenar çubuğunda önerilebilmesi "
+"için ulaşması gereken minimum alaka puanı (yüzde olarak) tanımlar."
 
 #: db/seeds/settings.rb:109
 msgid ""
@@ -7274,9 +7275,9 @@ msgid ""
 "that the vector database has to be rebuilt after removing a category from "
 "this list, so that its answers get indexed."
 msgstr ""
-"Vektör veritabanından hangi bilgi tabanı kategorilerinin hariç tutulacağını "
+"Vektör veritabanından hangi bilgi bankası kategorilerinin hariç tutulacağını "
 "belirler. Hariç tutulan bir kategorinin alt kategorileri de hariç tutulur. "
-"Bu listeden bir kategori kaldırıldıktan sonra, o kategoriye ait cevapların "
+"Bu listeden bir kategori kaldırıldıktan sonra, ilgili cevapların "
 "indekslenebilmesi için vektör veritabanının yeniden oluşturulması "
 "gerektiğine dikkat edin."
 
@@ -7378,7 +7379,7 @@ msgstr "Dosya Sil"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/delete.coffee:40
 msgid "Delete Knowledge Base"
-msgstr "Bilgi Tabanını Sil"
+msgstr "Bilgi Bankasını Sil"
 
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:9
 msgid "Delete Ticket"
@@ -7524,8 +7525,9 @@ msgid ""
 "Deleting your knowledge base requires an additional verification step. To "
 "proceed, enter its name below (\"%s\"). THIS ACTION CANNOT BE UNDONE."
 msgstr ""
-"Bilgi tabanınızı silmek için ek bir doğrulama adımı gerekir. Devam etmek "
-"için aşağıya adını girin (\"%s\"). BU EYLEM GERI ALINAMAZ."
+"Bilgi bankanızı silmek için ek bir doğrulama adımı gereklidir. İşleme devam "
+"etmek için aşağıya bilgi bankasının adını girin (\"%s\"). BU İŞLEM GERİ "
+"ALINAMAZ."
 
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:86
 msgid "Deletion Task"
@@ -7950,10 +7952,10 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Senkronize etme"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:139
 msgid "Done"
@@ -8190,7 +8192,7 @@ msgstr "Müşteriyi Düzenle"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/content_controller.coffee:169
 msgid "Edit Knowledge Base"
-msgstr "Bilgi Tabanını Düzenle"
+msgstr "Bilgi Bankasını Düzenle"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_organization.coffee:21
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_organization.coffee:11
@@ -8232,11 +8234,11 @@ msgstr "Öğeyi düzenle"
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseEditFlyout/KnowledgeBaseEditFlyout.vue:127
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseTopBarHeader.vue:172
 msgid "Edit knowledge base"
-msgstr "Bilgi Tabanını düzenle"
+msgstr "Bilgi bankasını düzenle"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/routes.ts:115
 msgid "Edit knowledge base answer"
-msgstr "Bilgi Tabanı yanıtını düzenle"
+msgstr "Bilgi bankası yanıtını düzenle"
 
 #: app/assets/javascripts/app/controllers/core_workflow.coffee:63
 msgid "Edit mask"
@@ -8643,7 +8645,7 @@ msgid ""
 "Enable or disable AI generation of knowledge base answers from ticket "
 "content."
 msgstr ""
-"Destek talebi içeriğinden bilgi tabanı cevaplarının yapay zeka tarafından "
+"Destek talebi içeriğinden bilgi bankası cevaplarının yapay zeka tarafından "
 "otomatik oluşturulmasını etkinleştirin veya devre dışı bırakın."
 
 #: db/seeds/settings.rb:6730
@@ -8670,7 +8672,7 @@ msgid ""
 "Enable or disable the display of AI suggested knowledge base answers in the "
 "ticket sidebar."
 msgstr ""
-"Destek talebi kenar çubuğunda yapay zeka tarafından önerilen Bilgi Tabanı "
+"Destek talebi kenar çubuğunda yapay zeka tarafından önerilen Bilgi Bankası "
 "yanıtlarının görüntülenmesini etkinleştirin veya devre dışı bırakın."
 
 #: app/assets/javascripts/app/views/maintenance.jst.eco:16
@@ -9316,7 +9318,7 @@ msgid ""
 "different sets. Switching the set later resets all category icons to the "
 "default icon of the new set, so choose carefully!"
 msgstr ""
-"Bilgi Tabanınızda bulunan her kategoriye, görsel netliği en üst düzeye "
+"Bilgi bankanızda bulunan her kategoriye, görsel netliği en üst düzeye "
 "çıkarmak için benzersiz bir simge atanmalıdır. Aşağıdaki her set, "
 "aralarından seçim yapabileceğiniz çok çeşitli simgeler sunar; ancak şunu "
 "unutmayın: Farklı setlerden gelen simgeleri birbiriyle karıştırıp "
@@ -9579,7 +9581,7 @@ msgstr "Kanalda yedek bulamadı!"
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/online-notification-standalone.ts:37
 #: app/models/online_notification/push_payload.rb:40
 msgid "Failed to generate knowledge base draft for \"%s\": %s"
-msgstr "\"%s\" için bilgi tabanı taslağı oluşturulamadı: %s"
+msgstr "\"%s\" için bilgi bankası taslağı oluşturulamadı: %s"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleMediaError.vue:33
 msgid "Failed to load content."
@@ -10046,7 +10048,7 @@ msgstr "İleri"
 
 #: app/frontend/apps/desktop/components/Search/plugins/knowledgeBaseAnswer.ts:16
 msgid "Found knowledge base answers"
-msgstr "Bilgi Tabanında bulunan cevaplar"
+msgstr "Bilgi bankasında bulunan cevaplar"
 
 #: app/frontend/apps/desktop/components/Search/plugins/organization.ts:16
 msgid "Found organizations"
@@ -10154,7 +10156,7 @@ msgstr "Belirteç Oluştur"
 #: app/assets/javascripts/app/controllers/ticket_zoom/knowledge_base_ai_draft_modal.coffee:2
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketRelatedKnowledge/TicketKnowledgeBaseAiDraftFlyout.vue:79
 msgid "Generate knowledge base answer from this ticket"
-msgstr "Bu destek talebi temelinde bir Bilgi Tabanı yanıtı oluştur"
+msgstr "Bu destek talebi temelinde bir bilgi bankası yanıtı oluştur"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:241
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
@@ -10344,7 +10346,7 @@ msgstr "Grup içine girin"
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:96
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:69
 msgid "Go to knowledge base"
-msgstr "Bilgi Tabanı'na git"
+msgstr "Bilgi bankasına git"
 
 #: app/frontend/apps/desktop/pages/guided-setup/views/GuidedSetupImport/GuidedSetupImportSource/GuidedSetupImportSourceStatus.vue:233
 msgid "Go to login"
@@ -10928,8 +10930,8 @@ msgid "Hour(s)"
 msgstr "Hour(s)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:101
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
 msgid "Hours"
 msgstr "Saat"
 
@@ -11184,7 +11186,7 @@ msgstr "Öncelik Artışını Yoksay"
 msgid "Ignore Escalation/SLA Information"
 msgstr "Yükseltme/SLA Bilgilerini Yok Say"
 
-#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:52
+#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:53
 msgid "Ignore Message"
 msgstr "Mesajı Yoksay"
 
@@ -11490,11 +11492,11 @@ msgstr "Eksik destek talebi kontrol listesi"
 msgid "Increment (SystemID.Counter)"
 msgstr "Artış (SystemID.Counter)"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:299
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:302
 msgid "Increment hours value"
 msgstr "Saat değerini artır"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:327
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:330
 msgid "Increment minutes value"
 msgstr "Dakika değerini artır"
 
@@ -11581,7 +11583,7 @@ msgstr "Satır içi kod ekle"
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketRelatedKnowledge/TicketKnowledgeBaseLinks.vue:39
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/useEditorActions.ts:90
 msgid "Insert knowledge base answer"
-msgstr "Bilgi tabanı yanıtını ekler"
+msgstr "Bilgi bankası yanıtını ekler"
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/table/TableMenuPopover.vue:41
 msgid "Insert row above"
@@ -11625,7 +11627,7 @@ msgstr "Bir kullanıcı için bir bahsetme ekler"
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:565
 msgid "Inserts knowledge base answer"
-msgstr "Bilgi tabanı yanıtını ekler"
+msgstr "Bilgi bankası yanıtını ekler"
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:559
 msgid "Inserts text module"
@@ -11695,7 +11697,7 @@ msgstr "Internal"
 
 #: app/assets/javascripts/app/views/knowledge_base/feed_dialog.jst.eco:2
 msgid "Internal Knowledge Base feed:"
-msgstr "Dahili Bilgi Tabanı akışı:"
+msgstr "Dahili Bilgi Bankası akışı:"
 
 #: app/models/object_manager/attribute.rb:714
 msgid "Internal attributes cannot be deleted"
@@ -11711,7 +11713,7 @@ msgid ""
 "index was last built with. Used to detect a stale index by comparison, "
 "without probing Elasticsearch."
 msgstr ""
-"Gömme modelinin ve Bilgi Tabanı dizininin en son oluşturulduğu vektör "
+"Gömme modelinin ve bilgi bankası dizininin en son oluşturulduğu vektör "
 "boyutuna ilişkin dahili kayıt. Elasticsearch’e sorgu göndermeden, "
 "karşılaştırma yoluyla güncel olmayan bir dizini tespit etmek için kullanılır."
 
@@ -11775,9 +11777,9 @@ msgstr "Geçersiz GitLab yapılandırması (eksik uç nokta veya api_token)."
 msgid "Invalid GitLab issue link format"
 msgstr "Geçersiz GitHub issue bağlantı formatı"
 
-#: lib/external_credential/exchange.rb:43
-#: lib/external_credential/facebook.rb:42 lib/external_credential/google.rb:39
-#: lib/external_credential/microsoft_base.rb:76
+#: lib/external_credential/exchange.rb:44
+#: lib/external_credential/facebook.rb:43 lib/external_credential/google.rb:40
+#: lib/external_credential/microsoft_base.rb:79
 msgid "Invalid OAuth state parameter."
 msgstr "Geçersiz OAuth durum parametresi."
 
@@ -11785,7 +11787,7 @@ msgstr "Geçersiz OAuth durum parametresi."
 msgid "Invalid auto wizard file."
 msgstr "Geçersiz otomatik sihirbaz dosyası."
 
-#: app/controllers/long_polling_controller.rb:83
+#: app/controllers/long_polling_controller.rb:90
 msgid "Invalid client_id in receive loop!"
 msgstr "Alım döngüsünde geçersiz client_id!"
 
@@ -11803,7 +11805,7 @@ msgstr "Geçersiz i-doit yapılandırması (eksik uç nokta veya api_token)."
 
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:39
 msgid "Invalid knowledge base locale."
-msgstr "Geçersiz bilgi tabanı bölgesi."
+msgstr "Geçersiz bilgi bankası dili."
 
 #: app/controllers/tickets_controller.rb:197
 msgid "Invalid link structure"
@@ -12139,69 +12141,69 @@ msgstr "Etiketler"
 #: app/frontend/apps/desktop/pages/knowledge-base/utils/knowledgeBaseBrowsedTitle.ts:23
 #: app/models/knowledge_base.rb:319 db/seeds/permissions.rb:113
 msgid "Knowledge Base"
-msgstr "Bilgi Tabanı"
+msgstr "Bilgi Bankası"
 
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:26
 msgid "Knowledge Base Answer"
-msgstr "Bilgi Tabanı Cevabı"
+msgstr "Bilgi Bankası Cevabı"
 
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:26
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/knowledge-base-answer.ts:45
 #: app/models/online_notification/push_payload.rb:35
 msgid "Knowledge Base Answer \"|%s|\" has been created"
-msgstr "Bilgi Tabanı Cevabı \"|%s|\" oluşturuldu"
+msgstr "Bilgi Bankası Cevabı \"|%s|\" oluşturuldu"
 
 #: app/assets/javascripts/app/controllers/_ai/knowledge_base_features.coffee:89
 msgid "Knowledge Base Answer Generation"
-msgstr "Bilgi Tabanı Cevap Oluşturma"
+msgstr "Bilgi Bankası Cevap Oluşturma"
 
 #: app/assets/javascripts/app/controllers/_ai/knowledge_base_features.coffee:83
 msgid "Knowledge Base Answer Suggestions"
-msgstr "Bilgi Tabanı Cevap Önerileri"
+msgstr "Bilgi Bankası Cevap Önerileri"
 
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:28
 msgid "Knowledge Base Answer could not be created"
-msgstr "Bilgi Tabanı Yanıtı oluşturulamadı"
+msgstr "Bilgi Bankası Yanıtı oluşturulamadı"
 
 #: app/assets/javascripts/app/controllers/_ai/knowledge_base_features.coffee:5
 msgid "Knowledge Base Assistant"
-msgstr "Bilgi Tabanı Asistanı"
+msgstr "Bilgi Bankası Asistanı"
 
 #: db/seeds/permissions.rb:404
 msgid "Knowledge Base Editor"
-msgstr "Bilgi Tabanı Editörü"
+msgstr "Bilgi Bankası Editörü"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/feed_dialog.coffee:6
 msgid "Knowledge Base Feed"
-msgstr "Bilgi Tabanı Akışı"
+msgstr "Bilgi Bankası Akışı"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/utils/knowledgeBaseBreadcrumbItems.ts:27
 msgid "Knowledge Base Home"
-msgstr "Bilgi Tabanı Ana Sayfası"
+msgstr "Bilgi Bankası Ana Sayfası"
 
 #: db/seeds/permissions.rb:410
 msgid "Knowledge Base Reader"
-msgstr "Bilgi Tabanı Okuyucusu"
+msgstr "Bilgi Bankası Okuyucusu"
 
 #: db/seeds/settings.rb:5977
 msgid "Knowledge Base active"
-msgstr "Bilgi Tabanı aktif"
+msgstr "Bilgi Bankası aktif"
 
 #: db/seeds/settings.rb:5992
 msgid "Knowledge Base active publicly"
-msgstr "Bilgi Tabanı herkese açık olarak aktif"
+msgstr "Bilgi Bankası herkese açık olarak aktif"
 
 #: app/models/audit_log/object_type_labels.rb:10
 msgid "Knowledge Base language"
-msgstr "Bilgi Tabanı dili"
+msgstr "Bilgi Bankası dili"
 
 #: db/seeds/settings.rb:5963
 msgid "Knowledge Base multilingual support"
-msgstr "Bilgi Tabanı çoklu dil desteği"
+msgstr "Bilgi Bankası çoklu dil desteği"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:634
 msgid "Knowledge base actions"
-msgstr "Bilgi Tabanı işlemleri"
+msgstr "Bilgi bankası işlemleri"
 
 #: app/frontend/apps/desktop/components/Search/plugins/knowledgeBaseAnswer.ts:14
 #: app/frontend/apps/desktop/components/UserTaskbarTabs/KnowledgeBase/KnowledgeBaseAnswerEdit.vue:50
@@ -12209,52 +12211,52 @@ msgstr "Bilgi Tabanı işlemleri"
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerEdit/KnowledgeBaseAnswerEditContent.vue:503
 #: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseAnswer.vue:261
 msgid "Knowledge base answer"
-msgstr "Bilgi Tabanı yanıtı"
+msgstr "Bilgi bankası yanıtı"
 
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseAnswerDelete.ts:128
 msgid "Knowledge base answer deleted successfully."
-msgstr "Bilgi Tabanı'ndaki cevap başarıyla silindi."
+msgstr "Bilgi bankasındaki cevap başarıyla silindi."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerScreenBehavior/KnowledgeBaseAnswerScreenBehavior.vue:71
 msgid "Knowledge base answer screen behavior updated successfully."
-msgstr "Bilgi Tabanı yanıt ekranı davranışı başarıyla güncellendi."
+msgstr "Bilgi bankası yanıt ekranı davranışı başarıyla güncellendi."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerEdit/KnowledgeBaseAnswerEditContent.vue:503
 msgid "Knowledge base answer updated successfully."
-msgstr "Bilgi Tabanı yanıtı başarıyla güncellenmiştir."
+msgstr "Bilgi bankası yanıtı başarıyla güncellenmiştir."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/routes.ts:125
 msgid ""
 "Knowledge base answer with specified ID was not found. Try checking the URL "
 "for errors."
 msgstr ""
-"Belirtilen ID'ye sahip Bilgi Tabanı yanıtı bulunamadı. URL'de hata olup "
+"Belirtilen ID'ye sahip Bilgi bankası yanıtı bulunamadı. URL'de hata olup "
 "olmadığını kontrol etmeyi deneyin."
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
 msgid "Knowledge base articles"
-msgstr "Bilgi Tabanı yazıları"
+msgstr "Bilgi bankası yazıları"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/TopBarHeaderRow.vue:74
 msgid "Knowledge base controls"
-msgstr "Bilgi Tabanı denetimleri"
+msgstr "Bilgi bankası denetimleri"
 
 #: app/assets/javascripts/app/controllers/widget/link/kb_answer.coffee:527
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/composables/useTicketAiAssistanceEnqueueKnowledgeBaseAnswer.ts:51
 #: app/services/service/ticket/ai_assistance/create_knowledge_base_answer.rb:21
 msgid "Knowledge base draft could not be generated."
-msgstr "Bilgi Tabanı taslağı oluşturulamadı."
+msgstr "Bilgi bankası taslağı oluşturulamadı."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseFeedFlyout/KnowledgeBaseFeedFlyout.vue:145
 msgid "Knowledge base feed"
-msgstr "Bilgi Tabanı akışı"
+msgstr "Bilgi bankası akışı"
 
 #: app/assets/javascripts/app/views/ai/missing_knowledge_base_alert.jst.eco:2
 #: app/controllers/ticket/knowledge_base_answers_controller.rb:14
 #: app/graphql/gql/mutations/ticket/ai_assistance/enqueue_knowledge_base_answer.rb:20
 #: app/services/service/ticket/ai_assistance/create_knowledge_base_answer.rb:45
 msgid "Knowledge base is unavailable or not properly configured."
-msgstr "Bilgi Tabanı kullanılamıyor veya düzgün yapılandırılmamış."
+msgstr "Bilgi bankası kullanılamıyor veya düzgün yapılandırılmamış."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/TopBarHeaderRow.vue:59
 msgid "Knowledge base navigation"
@@ -12262,12 +12264,12 @@ msgstr "Bilgi bankası navigasyonu"
 
 #: db/seeds/settings.rb:6955
 msgid "Knowledge base self-hosted video servers"
-msgstr "Bilgi Tabanı: Kendi sunucusunda barındırılan video sunucuları"
+msgstr "Bilgi bankası kendi sunucusunda barındırılan video sunucuları"
 
 #: app/controllers/ticket/related_knowledge_base_answers_controller.rb:18
 #: app/graphql/gql/queries/ticket/ai/related_knowledge_base_answers.rb:19
 msgid "Knowledge base vector search is not available."
-msgstr "Bilgi Tabanında vektör araması yapılamamaktadır."
+msgstr "Bilgi bankası vektör araması yapılamamaktadır."
 
 #: app/assets/javascripts/app/controllers/_integration/ldap.coffee:3
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:8
@@ -12630,7 +12632,7 @@ msgstr "Link Hatası"
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketRelatedKnowledge/TicketKnowledgeBaseActions.vue:62
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketRelatedKnowledge/TicketKnowledgeBaseAiSuggested.vue:89
 msgid "Link knowledge base answer"
-msgstr "Bilgi Tabanı'ndaki cevaba bağlantı"
+msgstr "Bilgi bankasındaki cevaba bağlantı"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoit/IdoitFlyout.vue:168
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoit/TicketSidebarIdoitContent.vue:154
@@ -12961,7 +12963,7 @@ msgstr "Sisteminizin yapay zeka temsilcilerini yönetin."
 #: db/seeds/permissions.rb:270
 msgid "Manage AI features which operate on your knowledge base content."
 msgstr ""
-"Bilgi Tabanınızın içeriği üzerinde çalışan yapay zeka özelliklerini yönetin."
+"Bilgi bankanızın içeriği üzerinde çalışan yapay zeka özelliklerini yönetin."
 
 #: db/seeds/permissions.rb:264
 msgid "Manage AI feedback and logs of your system."
@@ -13658,8 +13660,8 @@ msgid "Minute(s)"
 msgstr "Minute(s)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:102
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:265
 msgid "Minutes"
 msgstr "Dakika"
 
@@ -13668,7 +13670,7 @@ msgid "Mismatching phone number id."
 msgstr "Yanlış eşleşen telefon numarası kimliği."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:299
 msgid "Missing embedding model in the provider configuration"
 msgstr "Sağlayıcı yapılandırmasında gömme modeli eksik"
 
@@ -13744,7 +13746,7 @@ msgid "Monitoring Token"
 msgstr "İzleme Belirteci"
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:99
 msgid "Month"
 msgstr "Ay"
 
@@ -14214,7 +14216,7 @@ msgstr "Yeni masaüstü BETA Kullanıcı Arayüzü"
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerCreate/KnowledgeBaseAnswerCreateHeader.vue:107
 #: app/frontend/apps/desktop/pages/knowledge-base/routes.ts:90
 msgid "New knowledge base answer"
-msgstr "Yeni bilgi tabanı cevabı"
+msgstr "Yeni bilgi bankası cevabı"
 
 #: app/assets/javascripts/app/controllers/search.coffee:24
 msgid "New or open tickets"
@@ -14358,7 +14360,7 @@ msgstr "Sonraki cevap"
 msgid "Next answer: %s"
 msgstr "Sonraki cevap: %s"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:145
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:157
 msgid "Next decade"
 msgstr "Sonraki on yıl"
 
@@ -14373,7 +14375,7 @@ msgstr "Sonraki resim"
 msgid "Next in overview"
 msgstr "Sonraki Konu"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:147
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:159
 msgid "Next month"
 msgstr "Sonraki ay"
 
@@ -14381,7 +14383,7 @@ msgstr "Sonraki ay"
 msgid "Next page"
 msgstr "Sonraki sayfa"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:143
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:155
 msgid "Next year"
 msgstr "Sonraki yıl"
 
@@ -14447,11 +14449,11 @@ msgstr "Girdi Yok"
 msgid "No Entry"
 msgstr "Girdi Yok"
 
-#: lib/external_credential/exchange.rb:12
+#: lib/external_credential/exchange.rb:13
 msgid "No Exchange app configured!"
 msgstr "Yapılandırılmış Exchange uygulaması yok!"
 
-#: lib/external_credential/facebook.rb:12
+#: lib/external_credential/facebook.rb:13
 msgid "No Facebook app configured!"
 msgstr "Yapılandırılmış Facebook uygulaması yok!"
 
@@ -14568,7 +14570,7 @@ msgstr "Taslak yok"
 #: app/graphql/gql/mutations/ticket/ai_assistance/enqueue_knowledge_base_answer.rb:28
 #: app/services/service/ticket/ai_assistance/create_knowledge_base_answer.rb:96
 msgid "No editable knowledge base categories available."
-msgstr "Düzenlenebilir bilgi tabanı kategorileri mevcut değil."
+msgstr "Düzenlenebilir bilgi bankası kategorileri mevcut değil."
 
 #: app/controllers/users_controller.rb:273
 msgid "No email!"
@@ -14597,7 +14599,7 @@ msgid ""
 "No existing knowledge base answers match this topic. Generate a new answer "
 "to continue."
 msgstr ""
-"Bu konuyla eşleşen hiçbir mevcut Bilgi Tabanı yanıtı bulunmamaktadır. Devam "
+"Bu konuyla eşleşen hiçbir mevcut bilgi bankası yanıtı bulunmamaktadır. Devam "
 "etmek için yeni bir yanıt oluşturun."
 
 #: app/frontend/shared/form/i18n/locales.ts:45
@@ -14627,12 +14629,12 @@ msgstr "Mevcut öğe yok"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:600
 msgid "No knowledge base content is available yet."
-msgstr "Henüz bilgi tabanında herhangi bir içerik bulunmamaktadır."
+msgstr "Henüz bilgi bankasında herhangi bir içerik bulunmamaktadır."
 
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:38
 #: app/services/service/ticket/ai_assistance/create_knowledge_base_answer.rb:58
 msgid "No knowledge base locale configured."
-msgstr "Bilgi Tabanı yerel ayarı yapılandırılmamış."
+msgstr "Bilgi bankası yerel ayarı yapılandırılmamış."
 
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_git_issue.coffee:215
 msgid "No linked issues"
@@ -14692,7 +14694,7 @@ msgstr "Durum mesajını işlemek için ilgili bir yazı bulunamadı."
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketRelatedKnowledge.vue:113
 msgid "No related knowledge base answer links."
-msgstr "İlgili bilgi tabanı yanıt bağlantısı bulunmamaktadır."
+msgstr "İlgili bilgi bankası yanıt bağlantısı bulunmamaktadır."
 
 #: app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchResultList/QuickSearchResultList.vue:171
 msgid "No results for this query."
@@ -14815,7 +14817,7 @@ msgstr "Okunmamış bildirim yok."
 
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:27
 msgid "No valid knowledge base category provided."
-msgstr "Geçerli Bilgi Tabanı kategorisi sağlanmadı."
+msgstr "Geçerli bilgi bankası kategorisi sağlanmadı."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:135
 msgid "No visibility changes scheduled yet."
@@ -14829,7 +14831,7 @@ msgstr ""
 "Webhook mevcut değil, lütfen \"Yönet > Webhook\" adresinden yeni bir tane "
 "oluşturun veya mevcut olanı etkinleştirin"
 
-#: app/models/channel/email_parser.rb:145
+#: app/models/channel/email_parser.rb:148
 msgid "No x-zammad-session-user-id, no sender set!"
 msgstr "x-zammad-session-user-id ve gönderici belirtilmemiş!"
 
@@ -14854,7 +14856,7 @@ msgstr "Hiçbiri"
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketRelatedKnowledge/TicketKnowledgeBaseAiDraftFlyout.vue:131
 msgid "None of the existing knowledge base answers fit your ticket?"
 msgstr ""
-"Mevcut bilgi tabanındaki cevapların hiçbiri destek talebinize uymuyor mu?"
+"Mevcut bilgi bankasındaki cevapların hiçbiri destek talebinize uymuyor mu?"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/linked_tickets.coffee:52
 #: app/assets/javascripts/app/controllers/widget/link/ticket.coffee:4
@@ -15359,7 +15361,7 @@ msgstr ""
 "Yalnızca bilinen, güvenilen ve doğrulanmış kaynaklardan gelen paketler "
 "yüklenmelidir."
 
-#: app/controllers/long_polling_controller.rb:92
+#: app/controllers/long_polling_controller.rb:99
 msgid "Only session based authentication is supported!"
 msgstr "Yalnızca oturum tabanlı kimlik doğrulama desteklenmektedir!"
 
@@ -15479,19 +15481,19 @@ msgstr "Soruları aç"
 msgid "Open quick search"
 msgstr "Hızlı aramayı aç"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:307
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:310
 msgid "Open the hours overlay"
 msgstr "Saat katmanını aç"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:335
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:338
 msgid "Open the minutes overlay"
 msgstr "Dakika katmanını aç"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:119
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:131
 msgid "Open the months overlay"
 msgstr "Ay katmanını aç"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:121
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:133
 msgid "Open the years overlay"
 msgstr "Yıl katmanını aç"
 
@@ -16138,7 +16140,7 @@ msgstr "Eylemleri gerçekleştir"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/delete.coffee:49
 msgid "Permanently Delete Knowledge Base"
-msgstr "Bilgi Tabanını Temelli Olarak Sil"
+msgstr "Bilgi Bankasını Temelli Olarak Sil"
 
 #: app/models/audit_log/object_type_labels.rb:13
 msgid "Permission"
@@ -16614,7 +16616,7 @@ msgstr "Önceki cevap"
 msgid "Previous answer: %s"
 msgstr "Önceki cevap: %s"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:134
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:146
 msgid "Previous decade"
 msgstr "Önceki on yıl"
 
@@ -16626,7 +16628,7 @@ msgstr "Önceki resim"
 msgid "Previous in overview"
 msgstr "Previous in overview"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:136
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:148
 msgid "Previous month"
 msgstr "Önceki ay"
 
@@ -16634,7 +16636,7 @@ msgstr "Önceki ay"
 msgid "Previous page"
 msgstr "Önceki sayfa"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:132
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:144
 msgid "Previous year"
 msgstr "Önceki yıl"
 
@@ -17225,14 +17227,14 @@ msgid ""
 "Related knowledge base answer creation has already been started for current "
 "ticket."
 msgstr ""
-"Mevcut destek talebi için ilgili Bilgi Tabanı yanıtı oluşturulmaya başlandı."
+"Mevcut destek talebi için ilgili bilgi bankası yanıtı oluşturulmaya başlandı."
 
 #: app/graphql/gql/mutations/ticket/ai_assistance/enqueue_knowledge_base_answer.rb:33
 msgid ""
 "Related knowledge base answer creation has already been started for given "
 "ticket."
 msgstr ""
-"İlgili Bilgi Tabanı yanıt oluşturma işlemi, verilen destek talebi için "
+"İlgili bilgi bankası yanıt oluşturma işlemi, verilen destek talebi için "
 "başlatıldı."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerLinkedTickets.vue:79
@@ -18550,7 +18552,7 @@ msgstr "Arama sonucu değer anahtarı \"%s\" bulunamadı."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/TopBarHeaderRow.vue:79
 msgid "Search the knowledge base"
-msgstr "Bilgi Tabanında ara"
+msgstr "Bilgi bankasında ara"
 
 #: app/assets/javascripts/app/views/ticket_zoom/sidebar_idoit.jst.eco:5
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoit/TicketSidebarIdoitContent.vue:224
@@ -18608,7 +18610,7 @@ msgstr "İkincil organizasyonlar birincil organizasyonu içeremez."
 msgid "Secondary organizations cannot include the same organization twice."
 msgstr "İkincil kuruluşlar arasında aynı kuruluş iki kez yer alamaz."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:91
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:103
 msgid "Seconds"
 msgstr "Saniye"
 
@@ -19954,11 +19956,11 @@ msgstr "Kullanıcıları aramak için yazmaya başlayın…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:717
 msgid "Start typing to search in Knowledge Base…"
-msgstr "Bilgi Tabanında arama yapmak için yazmaya başlayın…"
+msgstr "Bilgi Bankasında arama yapmak için yazmaya başlayın…"
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:153
 msgid "Start typing to search in knowledge base…"
-msgstr "Bilgi tabanında arama yapmak için yazmaya başlayın…"
+msgstr "Bilgi bankasında arama yapmak için yazmaya başlayın…"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldTags/FieldTagsWrapper.vue:39
 msgid "Start typing to search or enter a new tag…"
@@ -20133,7 +20135,7 @@ msgstr "Çeviri hizmeti yapılandırmasını saklar."
 
 #: db/seeds/object_manager_attributes.rb:1275
 msgid "Street"
-msgstr "cadde"
+msgstr "Sokak"
 
 #: app/assets/javascripts/app/controllers/_application_controller/form.coffee:196
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_match.coffee:26
@@ -20251,7 +20253,7 @@ msgstr "Abonelik ayarları"
 
 #: app/assets/javascripts/app/controllers/_ai/knowledge_base_features.coffee:85
 msgid "Suggest matching knowledge base answers in the ticket sidebar."
-msgstr "Destek talebi kenar çubuğunda ilgili Bilgi Tabanı yanıtlarını önerin."
+msgstr "Destek talebi kenar çubuğunda ilgili bilgi bankası yanıtlarını önerin."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:737
 #: app/assets/javascripts/app/views/link/kb_answer.jst.eco:36
@@ -20308,7 +20310,7 @@ msgstr "Pazar"
 
 #: db/seeds/settings.rb:5966
 msgid "Support of multilingual Knowledge Base."
-msgstr "Çok dilli Bilgi Tabanı desteği."
+msgstr "Çok dilli Bilgi Bankası desteği."
 
 #: app/frontend/apps/desktop/composables/dragAndDrop/useKeyboardKeysForDragAndDrop.ts:167
 msgid "Swapped %s with %s. %s moved to position %s."
@@ -20391,7 +20393,7 @@ msgid ""
 "System supports only one locale for knowledge base. Upgrade your plan to use "
 "more locales."
 msgstr ""
-"Sistem, bilgi tabanı için yalnızca bir yerel ayarı destekler. Daha fazla "
+"Sistem, bilgi bankası için yalnızca bir yerel ayarı destekler. Daha fazla "
 "yerel ayar kullanmak için planınızı yükseltin."
 
 #: app/assets/javascripts/app/views/translation/description.jst.eco:5
@@ -20745,7 +20747,7 @@ msgstr "Elasticsearch indeksi oluşturulamadı"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/new_controller.coffee:61
 msgid "The Knowledge Base could not be created."
-msgstr "Bilgi Tabanı oluşturulamadı."
+msgstr "Bilgi Bankası oluşturulamadı."
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:45
 msgid "The MCP server works only while token access is enabled."
@@ -21322,7 +21324,7 @@ msgid ""
 "follow the directions under \"Web Server Configuration\" to complete the "
 "process."
 msgstr ""
-"Bilgi tabanınız için varsayılan URL örneğin example.com veya example.com/"
+"Bilgi bankanız için varsayılan URL örneğin example.com veya example.com/"
 "help'tir. Bunun yerine özel bir URL'den sunmak için aşağıdaki hedefi girin "
 "(örneğin, \"/support\", \"example.com\" veya \"example.com/support\"). "
 "Ardından, işlemi tamamlamak için \"Web Sunucusu Yapılandırması\" altındaki "
@@ -21438,7 +21440,7 @@ msgstr ""
 "Girdi oluşturuldu, ancak mevcut arama veya filtre nedeniyle gizlenmiş "
 "durumda."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:81
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
 msgid "The entry was not a valid date and has been cleared."
 msgstr "Girdi geçerli bir tarih değildi ve silindi."
 
@@ -21532,7 +21534,7 @@ msgstr "Verilen iki faktörlü yöntem henüz yapılandırılmadı."
 msgid "The hostname could not be found."
 msgstr "Ana bilgisayar adı bulunamadı."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:257
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:259
 msgid "The hours overlay"
 msgstr "Saat katmanı"
 
@@ -21607,20 +21609,20 @@ msgstr "Sorun referansı bulunamadı."
 
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_new.coffee:682
 msgid "The knowledge base answer could not be inserted."
-msgstr "Bilgi Tabanı'ndaki cevap eklenemedi."
+msgstr "Bilgi bankasındaki cevap eklenemedi."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseCategoryFlyout/KnowledgeBaseCategoryFlyout.vue:152
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseEditFlyout/KnowledgeBaseEditFlyout.vue:103
 #: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBase.vue:43
 msgid "The knowledge base could not be loaded."
-msgstr "Bilgi Tabanı yüklenemedi."
+msgstr "Bilgi bankası yüklenemedi."
 
 #: app/controllers/ai/vector_index_controller.rb:17
 msgid ""
 "The knowledge base index cannot be built. Please check that Elasticsearch is "
 "reachable and runs a supported version."
 msgstr ""
-"Bilgi Tabanı dizini oluşturulamıyor. Lütfen Elasticsearch’ün erişilebilir "
+"Bilgi bankası dizini oluşturulamıyor. Lütfen Elasticsearch’ün erişilebilir "
 "olduğundan ve desteklenen bir sürümün çalıştığından emin olun."
 
 #: app/assets/javascripts/app/views/ai/embedding_stop_confirm.jst.eco:2
@@ -21628,7 +21630,7 @@ msgid ""
 "The knowledge base index is kept, so selecting the same provider again "
 "requires no re-index."
 msgstr ""
-"Bilgi Tabanı dizini korunur; bu nedenle aynı sağlayıcıyı tekrar seçmek için "
+"Bilgi bankası dizini korunur; bu nedenle aynı sağlayıcıyı tekrar seçmek için "
 "yeniden dizine ekleme gerekmez."
 
 #: app/frontend/shared/composables/useLocaleUpdate.ts:21
@@ -21637,7 +21639,7 @@ msgstr "Dil güncellenemedi."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseFeedFlyout/KnowledgeBaseFeedFlyout.vue:156
 msgid "The latest internal answers in the whole knowledge base."
-msgstr "Tüm bilgi tabanındaki en güncel iç cevaplar."
+msgstr "Tüm bilgi bankasındaki en güncel iç cevaplar."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseFeedFlyout/KnowledgeBaseFeedFlyout.vue:166
 msgid ""
@@ -21670,7 +21672,7 @@ msgstr "'%s' dil ayarı etkin değil."
 msgid "The login is not possible."
 msgstr "Oturum açmak mümkün değildir."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:277
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:279
 msgid "The minutes overlay"
 msgstr "Dakika katmanı"
 
@@ -21678,8 +21680,8 @@ msgstr "Dakika katmanı"
 msgid "The model list could not be fetched: %s"
 msgstr "Model listesi alınamadı: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:211
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:232
 msgid "The month picker"
 msgstr "Ay seçici"
 
@@ -21983,11 +21985,11 @@ msgstr "Gerekli eşleşme değeri eksik."
 msgid "The required parameter 'access_token' is missing."
 msgstr "Gerekli 'access_token' parametresi eksik."
 
-#: lib/external_credential/facebook.rb:23
+#: lib/external_credential/facebook.rb:24
 msgid "The required parameter 'application_id' is missing."
 msgstr "Gerekli 'application_id' parametresi eksik."
 
-#: lib/external_credential/facebook.rb:24
+#: lib/external_credential/facebook.rb:25
 msgid "The required parameter 'application_secret' is missing."
 msgstr "Gerekli 'application_secret' parametresi eksik."
 
@@ -21999,18 +22001,18 @@ msgstr "Gerekli 'area' parametresi eksik."
 msgid "The required parameter 'business_id' is missing."
 msgstr "Gerekli 'business_id' parametresi eksik."
 
-#: lib/external_credential/exchange.rb:27 lib/external_credential/google.rb:26
-#: lib/external_credential/microsoft_base.rb:54
+#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
+#: lib/external_credential/microsoft_base.rb:57
 msgid "The required parameter 'client_id' is missing."
 msgstr "Gerekli 'client_id' parametresi eksik."
 
-#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
-#: lib/external_credential/microsoft_base.rb:55
+#: lib/external_credential/exchange.rb:29 lib/external_credential/google.rb:28
+#: lib/external_credential/microsoft_base.rb:58
 msgid "The required parameter 'client_secret' is missing."
 msgstr "Gerekli 'client_secret' parametresi eksik."
 
-#: lib/external_credential/exchange.rb:47 lib/external_credential/google.rb:43
-#: lib/external_credential/microsoft_base.rb:80
+#: lib/external_credential/exchange.rb:48 lib/external_credential/google.rb:44
+#: lib/external_credential/microsoft_base.rb:83
 msgid "The required parameter 'code' is missing."
 msgstr "Gerekli 'code' parametresi eksik."
 
@@ -22094,7 +22096,7 @@ msgstr "Gerekli parametre 'value' eksik."
 msgid "The required value 'group_id' is missing."
 msgstr "Gerekli 'group_id' değeri eksik."
 
-#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:266 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "Yanıt işlenemedi."
@@ -22177,7 +22179,7 @@ msgstr "Seçilen tarih geçersizdir."
 
 #: app/services/service/knowledge_base/base.rb:32
 msgid "The selected language does not belong to this knowledge base."
-msgstr "Seçilen dil, bu Bilgi Tabanına ait değildir."
+msgstr "Seçilen dil, bu bilgi bankasına ait değildir."
 
 #: app/services/service/system/import/apply_configuration_base.rb:38
 msgid "The server presented a certificate that could not be verified."
@@ -22508,8 +22510,8 @@ msgstr ""
 "Kullanıcıya şifre değişikliği hakkında eposta yoluyla bildirim "
 "gönderilecektir."
 
-#: lib/external_credential/exchange.rb:55
-#: lib/external_credential/microsoft_base.rb:88
+#: lib/external_credential/exchange.rb:56
+#: lib/external_credential/microsoft_base.rb:91
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr "Kullanıcının 'preferred_username' bilgisi 'id_token'dan çıkarılamadı."
 
@@ -22576,8 +22578,8 @@ msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 "Webhook Telegram tarafından kaydedilemedi, geçersiz bir URL gibi görünüyor."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:225
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:246
 msgid "The year picker"
 msgstr "Yıl seçici"
 
@@ -22651,7 +22653,7 @@ msgstr "Mevcut bir taslak var. Üzerine yazmak ister misiniz?"
 msgid "There is existing content. Do you want to overwrite it?"
 msgstr "Mevcut içerik var. Üzerine yazmak istiyor musunuz?"
 
-#: lib/external_credential/google.rb:15
+#: lib/external_credential/google.rb:16
 msgid "There is no Google app configured."
 msgstr "Yapılandırılmış bir Google uygulaması yok."
 
@@ -22705,7 +22707,7 @@ msgstr "Bilinmeyen bir PGP hatası vardı."
 
 #: app/assets/javascripts/app/controllers/knowledge_base/agent_controller.coffee:185
 msgid "There was no Knowledge Base created."
-msgstr "Bilgi Tabanı oluşturulmadı."
+msgstr "Herhangi bir Bilgi Bankası oluşturulmamıştır."
 
 #: lib/secure_mailing/pgp/security_options.rb:12
 msgid "There was no PGP key found."
@@ -22862,7 +22864,7 @@ msgid ""
 "This enables Semantic search to empower all the AI tools integrated with "
 "your knowledge base."
 msgstr ""
-"Anlamsal aramayı etkinleştirerek bilgi tabanınızla entegre edilmiş tüm yapay "
+"Anlamsal aramayı etkinleştirerek bilgi bankanızla entegre edilmiş tüm yapay "
 "zeka araçlarını güçlendirir."
 
 #: app/assets/javascripts/app/controllers/_ui_element/holiday_selector.coffee:63
@@ -23140,16 +23142,16 @@ msgstr "Bu öğe daha fazla seçenek göstermek için genişler"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 msgid "This knowledge base answer is not available."
-msgstr "Bu Bilgi Tabanı yanıtı mevcut değildir."
+msgstr "Bu bilgi bankası yanıtı mevcut değildir."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:64
 msgid "This knowledge base category is not available."
-msgstr "Bu Bilgi Tabanı kategorisi mevcut değildir."
+msgstr "Bu bilgi bankası kategorisi mevcut değildir."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseLocaleGuard.ts:31
 #: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBase.vue:18
 msgid "This knowledge base is not available in the selected language."
-msgstr "Bu Bilgi Tabanı, seçilen dilde mevcut değildir."
+msgstr "Bu bilgi bankası seçilen dilde mevcut değildir."
 
 #: app/models/channel/email_parser.rb:10
 msgid ""
@@ -23282,7 +23284,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:106
 msgid "This role has no knowledge base editor permission."
-msgstr "Bu rolün Bilgi Tabanı düzenleyici izni yoktur."
+msgstr "Bu rolün bilgi bankası düzenleyici izni yoktur."
 
 #: app/controllers/jobs_controller.rb:29
 msgid "This scheduler is already running."
@@ -24351,15 +24353,15 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "To work on Tickets."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Bugün"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:286
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:357
 msgid "Toggle AM/PM mode"
 msgstr "ÖÖ/ÖS modunu aç/kapat"
 
@@ -24922,7 +24924,7 @@ msgstr "Sorunun bağlantısını kaldır"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketRelatedKnowledge/TicketKnowledgeBaseLinks.vue:47
 msgid "Unlink knowledge base answer"
-msgstr "Bilgi Tabanı yanıtının bağlantısını kaldır"
+msgstr "Bilgi bankası yanıtının bağlantısını kaldır"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoit/TicketSidebarIdoitContent.vue:218
 msgid "Unlink object"
@@ -25402,7 +25404,7 @@ msgstr "Yükleniyor…"
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:3
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:12
 msgid "Usage"
-msgstr "Usage"
+msgstr "Kullanım"
 
 #: lib/excel_sheet/ai/analytics/with_usage.rb:42
 msgid "Usages count"
@@ -25614,7 +25616,7 @@ msgstr "Kullanıcı güncellenemedi."
 msgid "User documentation"
 msgstr "Kullanıcı dokümantasyonu"
 
-#: lib/external_credential/google.rb:51
+#: lib/external_credential/google.rb:52
 msgid "User email could not be extracted from 'id_token'."
 msgstr "Kullanıcı e-postası 'id_token'dan çıkarılamadı."
 
@@ -25847,11 +25849,11 @@ msgstr "Vektör veritabanı tabanlı indeksli gömme yapılandırması"
 
 #: db/seeds/settings.rb:7008
 msgid "Vector DB knowledge base chunking strategy"
-msgstr "Vector DB bilgi tabanı parçalama stratejisi"
+msgstr "Vector DB bilgi bankası parçalama stratejisi"
 
 #: db/seeds/settings.rb:6996
 msgid "Vector DB knowledge base excluded categories"
-msgstr "Vector DB Bilgi Tabanı'ndan hariç tutulan kategoriler"
+msgstr "Vector DB bilgi bankasından hariç tutulan kategoriler"
 
 #: app/assets/javascripts/app/views/package.jst.eco:68
 msgid "Vendor"
@@ -25966,7 +25968,7 @@ msgstr "View from user's perspective"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/TopBarHeaderRow.vue:90
 msgid "View public knowledge base"
-msgstr "Herkese açık bilgi tabanını görüntüle"
+msgstr "Herkese açık bilgi bankasını görüntüle"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
 #: app/views/mailer/ticket_escalation/it.html.erb:17
@@ -26438,7 +26440,7 @@ msgstr ""
 "başvurun."
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:88
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:100
 msgid "Year"
 msgstr "Yıl"
 
@@ -26664,7 +26666,7 @@ msgstr "Artık grubu göremezsiniz."
 
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/knowledge-base-answer.ts:38
 msgid "You can no longer see the knowledge base answer."
-msgstr "Bilgi Tabanı cevabını artık göremezsiniz."
+msgstr "Bilgi bankası cevabını artık göremezsiniz."
 
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:18
 msgid "You can no longer see the organization."
@@ -26710,7 +26712,7 @@ msgid ""
 msgstr ""
 "Farklı yerel ayarlar için bilgi tabanınızın farklı sürümlerini "
 "sağlayabilirsiniz. Aşağıya bir dil ekleyin, ardından çevirilerinizi eklemek "
-"için Bilgi Tabanı Düzenleyicisi'nde seçin."
+"için Bilgi Bankası Düzenleyicisi'nde seçin."
 
 #: app/assets/javascripts/app/views/login.jst.eco:98
 #: app/frontend/apps/desktop/pages/authentication/views/Signup.vue:163
@@ -26841,7 +26843,7 @@ msgstr "Diğer kullanıcılardan bahsetmek için yeterli izniniz yok."
 #: app/frontend/apps/desktop/pages/knowledge-base/routes.ts:123
 msgid "You have insufficient rights to edit this knowledge base answer."
 msgstr ""
-"Bilgi Tabanı yanıtını düzenlemek için yeterli haklara sahip değilsiniz."
+"Bilgi bankası yanıtını düzenlemek için yeterli haklara sahip değilsiniz."
 
 #: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:19
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:65
@@ -28399,7 +28401,7 @@ msgstr "yaklaşan etkinlik yok"
 #: app/assets/javascripts/app/views/widget/ticket_stats_list.jst.eco:7
 #: db/seeds/settings.rb:2455
 msgid "none"
-msgstr "hiçbiri"
+msgstr "yok"
 
 #: app/assets/javascripts/app/views/package.jst.eco:143
 msgid "not installed"
@@ -28416,7 +28418,7 @@ msgstr "ulaşmamış"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:113
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:102
 #: app/assets/javascripts/app/controllers/_ui_element/object_selector.coffee:140
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:132
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:144
 msgid "not set"
 msgstr "ayarlı değil"
 

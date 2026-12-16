@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-01 11:15+0000\n"
-"Last-Translator: Ralf Schmid <rsc@zammad.com>\n"
+"PO-Revision-Date: 2026-12-14 22:12+0000\n"
+"Last-Translator: Martin Gruner <mg@zammad.com>\n"
 "Language-Team: German <https://translations.zammad.org/projects/zammad/"
 "zammad-stable/de/>\n"
 "Language: de-de\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Default date format to use for the current locale.
 #. These placeholders are supported:
@@ -1248,7 +1248,7 @@ msgstr "KI-Schreibassistent"
 msgid "AI writing assistant tools"
 msgstr "KI-Schreibassistent-Werkzeuge"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:104
 msgid "AM/PM"
 msgstr "AM/PM"
 
@@ -3417,11 +3417,11 @@ msgstr "Zurück zur vorherigen Seite"
 msgid "Back to search results"
 msgstr "Zurück zu den Suchergebnissen"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:123
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:135
 msgid "Back to the calendar"
 msgstr "Zurück zum Kalender"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:94
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:96
 msgid "Back to the time picker"
 msgstr "Zurück zur Zeitauswahl"
 
@@ -3774,8 +3774,8 @@ msgstr "CTI-Integration"
 msgid "Calendar"
 msgstr "Kalender"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:195
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:217
 msgid "Calendar week"
 msgstr "Kalenderwoche"
 
@@ -4078,7 +4078,7 @@ msgstr "Ändern Sie Ihr Passwort"
 msgid "Change customer"
 msgstr "Kunden ändern"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:417
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Datum ändern"
@@ -4296,12 +4296,12 @@ msgstr "Checklisten-Vorlagen sind auf 100 Elemente pro Checkliste begrenzt."
 msgid "Checklist item"
 msgstr "Checklisten-Element"
 
-#: app/models/checklist.rb:159 app/models/checklist/item.rb:111
+#: app/models/checklist.rb:160 app/models/checklist/item.rb:111
 msgid "Checklist items are limited to 100 items per checklist."
 msgstr ""
 "Die Anzahl der Elemente in einer Checkliste ist auf 100 pro Liste begrenzt."
 
-#: app/models/checklist.rb:173
+#: app/models/checklist.rb:181
 msgid "Checklist template must be active to use as a checklist starting point."
 msgstr ""
 "Die Checklisten-Vorlage muss aktiv sein, damit sie als Ausgangspunkt für "
@@ -4335,7 +4335,7 @@ msgstr "Prüfsumme"
 msgid "Child"
 msgstr "Kinder"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:420
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4558,7 +4558,7 @@ msgstr "Suche löschen"
 msgid "Clear selection"
 msgstr "Auswahl löschen"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:509
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Den Wert löschen"
@@ -5332,7 +5332,7 @@ msgstr "Die Details der WhatsApp-Telefonnummer konnten nicht abgerufen werden."
 msgid "Could not fetch security keys"
 msgstr "Sicherheits-Schlüssel konnten nicht abgerufen werden"
 
-#: app/models/channel/email_parser.rb:104
+#: app/models/channel/email_parser.rb:107
 msgid "Could not find any header field in the email."
 msgstr "Es konnte kein Header-Feld in der E-Mail gefunden werden."
 
@@ -5356,7 +5356,7 @@ msgstr ""
 "Die Konfiguration der Zwei-Faktor-Authentifizierung konnte für diesen "
 "Benutzer nicht geladen werden."
 
-#: app/models/channel/email_parser.rb:34
+#: app/models/channel/email_parser.rb:36
 msgid "Could not parse any sender attribute from the email. Checked fields:"
 msgstr ""
 "Es konnte kein Absender-Attribut in der E-Mail erkannt werden. Überprüfte "
@@ -6065,7 +6065,7 @@ msgstr "Datumsfeld"
 
 #: app/assets/javascripts/app/views/generic/timer.jst.eco:7
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:86
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
 msgid "Day"
 msgstr "Tag"
 
@@ -6087,11 +6087,11 @@ msgstr "Dez"
 msgid "December"
 msgstr "Dezember"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:316
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:319
 msgid "Decrement hours value"
 msgstr "Stundenwert verringern"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:344
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:347
 msgid "Decrement minutes value"
 msgstr "Minutenwert verringern"
 
@@ -7998,10 +7998,10 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr "Nicht synchronisieren"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:139
 msgid "Done"
@@ -8094,7 +8094,7 @@ msgstr "Verarbeitungsprotokoll herunterladen"
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/UnprocessableEmailWarning.vue:50
 #: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:103
 msgid "Download raw email"
-msgstr "Roh-E-Mail herunterladen"
+msgstr "E-Mail im Rohformat herunterladen"
 
 #: app/assets/javascripts/app/controllers/article_view/item.coffee:380
 msgid "Downloading attachments…"
@@ -11005,8 +11005,8 @@ msgid "Hour(s)"
 msgstr "Stunde(n)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:101
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
 msgid "Hours"
 msgstr "Stunden"
 
@@ -11266,7 +11266,7 @@ msgstr "Eskalation ignorieren"
 msgid "Ignore Escalation/SLA Information"
 msgstr "Ignoriere die Eskalation/SLA Information"
 
-#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:52
+#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:53
 msgid "Ignore Message"
 msgstr "Nachricht ignorieren"
 
@@ -11570,11 +11570,11 @@ msgstr "Unvollständige Ticket-Checkliste"
 msgid "Increment (SystemID.Counter)"
 msgstr "Inkrement (SystemID.Zähler)"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:299
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:302
 msgid "Increment hours value"
 msgstr "Stundenwert erhöhen"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:327
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:330
 msgid "Increment minutes value"
 msgstr "Minutenwert erhöhen"
 
@@ -11856,9 +11856,9 @@ msgstr "Ungültige GitLab-Konfiguration (fehlender Endpunkt oder api_token)."
 msgid "Invalid GitLab issue link format"
 msgstr "Ungültiges Format für GitLab Issue-Link"
 
-#: lib/external_credential/exchange.rb:43
-#: lib/external_credential/facebook.rb:42 lib/external_credential/google.rb:39
-#: lib/external_credential/microsoft_base.rb:76
+#: lib/external_credential/exchange.rb:44
+#: lib/external_credential/facebook.rb:43 lib/external_credential/google.rb:40
+#: lib/external_credential/microsoft_base.rb:79
 msgid "Invalid OAuth state parameter."
 msgstr "Ungültiger OAuth-Statusparameter."
 
@@ -11866,7 +11866,7 @@ msgstr "Ungültiger OAuth-Statusparameter."
 msgid "Invalid auto wizard file."
 msgstr "Die Datei für den automatischen Assistenten ist fehlerhaft."
 
-#: app/controllers/long_polling_controller.rb:83
+#: app/controllers/long_polling_controller.rb:90
 msgid "Invalid client_id in receive loop!"
 msgstr "Ungültige client_id in Empfangsschleife!"
 
@@ -13751,8 +13751,8 @@ msgid "Minute(s)"
 msgstr "Minute(n)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:102
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:265
 msgid "Minutes"
 msgstr "Minuten"
 
@@ -13761,7 +13761,7 @@ msgid "Mismatching phone number id."
 msgstr "Nicht übereinstimmende ID der Telefonnummer."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:299
 msgid "Missing embedding model in the provider configuration"
 msgstr "Fehlendes Embedding-Modell in der Anbieter-Konfiguration"
 
@@ -13837,7 +13837,7 @@ msgid "Monitoring Token"
 msgstr "Monitoring-Token"
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:99
 msgid "Month"
 msgstr "Monat"
 
@@ -14449,7 +14449,7 @@ msgstr "Nächste Antwort"
 msgid "Next answer: %s"
 msgstr "Nächste Antwort: %s"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:145
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:157
 msgid "Next decade"
 msgstr "Nächstes Jahrzehnt"
 
@@ -14464,7 +14464,7 @@ msgstr "Nächstes Bild"
 msgid "Next in overview"
 msgstr "Nächstes der Übersicht"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:147
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:159
 msgid "Next month"
 msgstr "Nächster Monat"
 
@@ -14472,7 +14472,7 @@ msgstr "Nächster Monat"
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:143
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:155
 msgid "Next year"
 msgstr "Nächstes Jahr"
 
@@ -14537,11 +14537,11 @@ msgstr "Keine Einträge"
 msgid "No Entry"
 msgstr "Kein Eintrag"
 
-#: lib/external_credential/exchange.rb:12
+#: lib/external_credential/exchange.rb:13
 msgid "No Exchange app configured!"
 msgstr "Keine Exchange-App konfiguriert!"
 
-#: lib/external_credential/facebook.rb:12
+#: lib/external_credential/facebook.rb:13
 msgid "No Facebook app configured!"
 msgstr "Keine Facebook-App konfiguriert!"
 
@@ -14926,7 +14926,7 @@ msgstr ""
 "Es ist kein Webhook verfügbar - bitte erstellen Sie einen neuen oder "
 "aktivieren Sie existierende unter \"Manage > Webhook\""
 
-#: app/models/channel/email_parser.rb:145
+#: app/models/channel/email_parser.rb:148
 msgid "No x-zammad-session-user-id, no sender set!"
 msgstr "Keine 'x-zammad-session-user-id', kein Absender gesetzt!"
 
@@ -15462,7 +15462,7 @@ msgstr ""
 "Nur Pakete von bekannten, vertrauenswürdigen und geprüften Quellen sollten "
 "installiert werden."
 
-#: app/controllers/long_polling_controller.rb:92
+#: app/controllers/long_polling_controller.rb:99
 msgid "Only session based authentication is supported!"
 msgstr "Nur eine sitzungsbasierte Authentifizierung wird unterstützt!"
 
@@ -15584,19 +15584,19 @@ msgstr "Offene Fragen"
 msgid "Open quick search"
 msgstr "Schnellsuche öffnen"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:307
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:310
 msgid "Open the hours overlay"
 msgstr "Stunden-Overlay öffnen"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:335
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:338
 msgid "Open the minutes overlay"
 msgstr "Minuten-Overlay öffnen"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:119
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:131
 msgid "Open the months overlay"
 msgstr "Monats-Overlay öffnen"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:121
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:133
 msgid "Open the years overlay"
 msgstr "Jahres-Overlay öffnen"
 
@@ -16728,7 +16728,7 @@ msgstr "Vorherige Antwort"
 msgid "Previous answer: %s"
 msgstr "Vorherige Antwort: %s"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:134
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:146
 msgid "Previous decade"
 msgstr "Vorheriges Jahrzehnt"
 
@@ -16740,7 +16740,7 @@ msgstr "Vorheriges Bild"
 msgid "Previous in overview"
 msgstr "Vorheriges der Übersicht"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:136
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:148
 msgid "Previous month"
 msgstr "Voriger Monat"
 
@@ -16748,7 +16748,7 @@ msgstr "Voriger Monat"
 msgid "Previous page"
 msgstr "Vorige Seite"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:132
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:144
 msgid "Previous year"
 msgstr "Voriges Jahr"
 
@@ -17647,7 +17647,7 @@ msgstr "Antwort nur für offene Tickets erlaubt"
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:481
 msgid "Reply to last article"
-msgstr "Auf letzen Artikel antworten"
+msgstr "Auf letzten Artikel antworten"
 
 #: app/assets/javascripts/app/views/ticket_zoom/article_view.jst.eco:22
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleMetadataDialog.vue:97
@@ -18742,7 +18742,7 @@ msgstr ""
 "Sekundäre Organisationen können die gleiche Organisation nicht zweimal "
 "enthalten."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:91
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:103
 msgid "Seconds"
 msgstr "Sekunden"
 
@@ -21623,7 +21623,7 @@ msgstr ""
 "Der Eintrag wurde erstellt, wird jedoch durch die aktuelle Suche oder den "
 "aktuellen Filter ausgeblendet."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:81
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
 msgid "The entry was not a valid date and has been cleared."
 msgstr "Der Eintrag enthielt kein gültiges Datum und wurde gelöscht."
 
@@ -21724,7 +21724,7 @@ msgstr ""
 msgid "The hostname could not be found."
 msgstr "Der Hostname konnte nicht gefunden werden."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:257
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:259
 msgid "The hours overlay"
 msgstr "Das Stunden-Overlay"
 
@@ -21869,7 +21869,7 @@ msgstr "Die Sprache '%s' ist nicht aktiv."
 msgid "The login is not possible."
 msgstr "Die Anmeldung ist nicht möglich."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:277
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:279
 msgid "The minutes overlay"
 msgstr "Das Minuten-Overlay"
 
@@ -21877,8 +21877,8 @@ msgstr "Das Minuten-Overlay"
 msgid "The model list could not be fetched: %s"
 msgstr "Die Modell-Liste konnte nicht abgerufen werden: %s"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:211
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:232
 msgid "The month picker"
 msgstr "Die Monatsauswahl"
 
@@ -22196,11 +22196,11 @@ msgstr "Der erforderliche Übereinstimmungs-Wert fehlt."
 msgid "The required parameter 'access_token' is missing."
 msgstr "Der erforderliche Parameter 'access_token' fehlt."
 
-#: lib/external_credential/facebook.rb:23
+#: lib/external_credential/facebook.rb:24
 msgid "The required parameter 'application_id' is missing."
 msgstr "Der erforderliche Parameter 'application_id' fehlt."
 
-#: lib/external_credential/facebook.rb:24
+#: lib/external_credential/facebook.rb:25
 msgid "The required parameter 'application_secret' is missing."
 msgstr "Der erforderliche Parameter 'application_secret' fehlt."
 
@@ -22212,18 +22212,18 @@ msgstr "Der erforderliche Parameter 'area' fehlt."
 msgid "The required parameter 'business_id' is missing."
 msgstr "Der erforderliche Parameter 'business_id' fehlt."
 
-#: lib/external_credential/exchange.rb:27 lib/external_credential/google.rb:26
-#: lib/external_credential/microsoft_base.rb:54
+#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
+#: lib/external_credential/microsoft_base.rb:57
 msgid "The required parameter 'client_id' is missing."
 msgstr "Der erforderliche Parameter 'client_id' fehlt."
 
-#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
-#: lib/external_credential/microsoft_base.rb:55
+#: lib/external_credential/exchange.rb:29 lib/external_credential/google.rb:28
+#: lib/external_credential/microsoft_base.rb:58
 msgid "The required parameter 'client_secret' is missing."
 msgstr "Der erforderliche Parameter 'client_secret' fehlt."
 
-#: lib/external_credential/exchange.rb:47 lib/external_credential/google.rb:43
-#: lib/external_credential/microsoft_base.rb:80
+#: lib/external_credential/exchange.rb:48 lib/external_credential/google.rb:44
+#: lib/external_credential/microsoft_base.rb:83
 msgid "The required parameter 'code' is missing."
 msgstr "Der erforderliche Parameter 'code' fehlt."
 
@@ -22307,7 +22307,7 @@ msgstr "Der erforderliche Parameter 'value' fehlt."
 msgid "The required value 'group_id' is missing."
 msgstr "Der erforderliche Wert 'group_id' fehlt."
 
-#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:266 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "Die Antwort konnte nicht verarbeitet werden."
@@ -22736,8 +22736,8 @@ msgid "The user will be notified of the password change by email."
 msgstr ""
 "Der Benutzer wird per E-Mail über die Änderung des Passworts informiert."
 
-#: lib/external_credential/exchange.rb:55
-#: lib/external_credential/microsoft_base.rb:88
+#: lib/external_credential/exchange.rb:56
+#: lib/external_credential/microsoft_base.rb:91
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr ""
 "Das Feld 'preferred_username' kann nicht aus 'id_token' erkannt werden."
@@ -22806,8 +22806,8 @@ msgstr ""
 "Der Webhook konnte von Telegram nicht gespeichert werden - es scheint eine "
 "ungültige URL zu sein."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:225
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:246
 msgid "The year picker"
 msgstr "Die Jahresauswahl"
 
@@ -22884,7 +22884,7 @@ msgstr "Es ist bereits ein Entwurf vorhanden. Möchten Sie ihn überschreiben?"
 msgid "There is existing content. Do you want to overwrite it?"
 msgstr "Es ist bereits Inhalt vorhanden. Möchten Sie diesen überschreiben?"
 
-#: lib/external_credential/google.rb:15
+#: lib/external_credential/google.rb:16
 msgid "There is no Google app configured."
 msgstr "Es ist keine Google-App konfiguriert."
 
@@ -23688,7 +23688,7 @@ msgid ""
 "original email and the processing log are attached."
 msgstr ""
 "Dieses Ticket wurde erstellt, da die E-Mail nicht verarbeitet werden konnte. "
-"Die originale E-Mail und das Verarbeitungsprotokoll sind angehängt."
+"Die ursprüngliche E-Mail und das Verarbeitungsprotokoll sind angehängt."
 
 #: app/models/ai/agent/type/ticket_categorizer.rb:15
 msgid ""
@@ -24621,15 +24621,15 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "Für die Arbeit an Tickets."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Heute"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:286
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:357
 msgid "Toggle AM/PM mode"
 msgstr "AM/PM-Modus umschalten"
 
@@ -25588,8 +25588,8 @@ msgstr ""
 "<div>\n"
 "<%= h @objects[:article].preferences.dig('whatsapp', 'reaction', 'author') "
 "%> reagierte mit <%= h @objects[:article].preferences.dig('whatsapp', "
-"'reaction', 'emoji') %> auf die Nachricht von "
-"#{article.created_by.fullname}:\n"
+"'reaction', 'emoji') %> auf die Nachricht von #{article.created_by.fullname}"
+":\n"
 "</div>\n"
 "<br>\n"
 "<% if @objects[:article] %>\n"
@@ -25601,9 +25601,8 @@ msgstr ""
 "<% end %>\n"
 "<br>\n"
 "<div>\n"
-"  <a href=\"#{config.http_type}://#{config.fqdn}/#ticket/zoom/#{ticket.id}/"
-"#{article.id}\" target=\"zammad_app\">In #{config.product_name} anzeigen</"
-"a>\n"
+"  <a href=\"#{config.http_type}://#{config.fqdn}/#ticket/zoom/#{ticket.id}/#"
+"{article.id}\" target=\"zammad_app\">In #{config.product_name} anzeigen</a>\n"
 "</div>\n"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_generic_index.coffee:17
@@ -25900,7 +25899,7 @@ msgstr "Benutzer konnte nicht aktualisiert werden."
 msgid "User documentation"
 msgstr "Benutzer-Dokumentation"
 
-#: lib/external_credential/google.rb:51
+#: lib/external_credential/google.rb:52
 msgid "User email could not be extracted from 'id_token'."
 msgstr "Die Benutzer-Email kann aus dem 'id_token' nicht erkannt werden."
 
@@ -26722,7 +26721,7 @@ msgstr ""
 "erneut oder kontaktieren Sie Ihren Administrator."
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:88
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:100
 msgid "Year"
 msgstr "Jahr"
 
@@ -28716,7 +28715,7 @@ msgstr "nicht erreicht"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:113
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:102
 #: app/assets/javascripts/app/controllers/_ui_element/object_selector.coffee:140
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:132
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:144
 msgid "not set"
 msgstr "ist nicht gesetzt"
 

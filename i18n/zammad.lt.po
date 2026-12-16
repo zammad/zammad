@@ -5,7 +5,7 @@ msgstr ""
 "PO-Revision-Date: 2026-10-26 09:12+0000\n"
 "Last-Translator: Mantas Masalskis <mantas@idev.lt>\n"
 "Language-Team: Lithuanian <https://translations.zammad.org/projects/zammad/"
-"zammad-development/lt/>\n"
+"zammad-stable/lt/>\n"
 "Language: lt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1223,7 +1223,7 @@ msgstr "DI rašymo asistentas"
 msgid "AI writing assistant tools"
 msgstr "DI rašymo asistentai"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:104
 msgid "AM/PM"
 msgstr ""
 
@@ -3380,11 +3380,11 @@ msgstr "Atgal į ankstesnį puslapį"
 msgid "Back to search results"
 msgstr "Atgal į paieškos rezultatus"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:123
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:135
 msgid "Back to the calendar"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:94
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:96
 #, fuzzy
 #| msgid "Close the time picker"
 msgid "Back to the time picker"
@@ -3740,8 +3740,8 @@ msgstr "CTI integracija"
 msgid "Calendar"
 msgstr "Kalendorius"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:195
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:217
 #, fuzzy
 #| msgid "Calendar"
 msgid "Calendar week"
@@ -4058,7 +4058,7 @@ msgstr "Pasikeisti slaptažodį"
 msgid "Change customer"
 msgstr "Pakeisti klientą"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:340
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:417
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr "Keisti datą"
@@ -4281,11 +4281,11 @@ msgstr "Kontrolinio sąrašo šablonas gali turėti ne daugiau nei 100 punktų."
 msgid "Checklist item"
 msgstr "Kontrolinio sąrašo punktas"
 
-#: app/models/checklist.rb:159 app/models/checklist/item.rb:111
+#: app/models/checklist.rb:160 app/models/checklist/item.rb:111
 msgid "Checklist items are limited to 100 items per checklist."
 msgstr "Kontroliniame sąraše gali būti ne daugiau nei 100 punktų."
 
-#: app/models/checklist.rb:173
+#: app/models/checklist.rb:181
 msgid "Checklist template must be active to use as a checklist starting point."
 msgstr "Galima naudoti tik aktyvius kontrolinio sąrašo šablonus."
 
@@ -4317,7 +4317,7 @@ msgstr "Kontrolinė suma"
 msgid "Child"
 msgstr "Vaikas"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:343
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:420
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -4541,7 +4541,7 @@ msgstr "Išvalyti paiešką"
 msgid "Clear selection"
 msgstr "Išvalyti pasirinktus"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:414
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:509
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr "Išvalyti vertę"
@@ -5318,7 +5318,7 @@ msgstr "Nepavyko gauti „WhatsApp“ telefono numerio duomenų."
 msgid "Could not fetch security keys"
 msgstr "Nepavyko parsisiųsti saugumo raktų"
 
-#: app/models/channel/email_parser.rb:104
+#: app/models/channel/email_parser.rb:107
 #, fuzzy
 #| msgid "Could not identify the channel mailbox."
 msgid "Could not find any header field in the email."
@@ -5343,7 +5343,7 @@ msgid ""
 msgstr ""
 "Nepavyko įkelti šio naudotojo dviejų veiksnių autentifikavimo konfigūracijos."
 
-#: app/models/channel/email_parser.rb:34
+#: app/models/channel/email_parser.rb:36
 msgid "Could not parse any sender attribute from the email. Checked fields:"
 msgstr ""
 "Nepavyko rasti jokio siuntėjo atributo el. laiške. Patikrinti laukeliai:"
@@ -6045,7 +6045,7 @@ msgstr "Datos laukelis"
 
 #: app/assets/javascripts/app/views/generic/timer.jst.eco:7
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:86
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
 msgid "Day"
 msgstr "Diena"
 
@@ -6067,11 +6067,11 @@ msgstr "Grd"
 msgid "December"
 msgstr "Gruodis"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:316
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:319
 msgid "Decrement hours value"
 msgstr "Sumažinti valandų vertę"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:344
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:347
 msgid "Decrement minutes value"
 msgstr "Sumažinti minučių vertę"
 
@@ -7902,10 +7902,10 @@ msgstr "Nekelkite CSS į formą. Turite sugeneruoti savo CSS šiai formai."
 msgid "Don't synchronize"
 msgstr "Nesinchronizuoti"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:261
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:139
 msgid "Done"
@@ -10907,8 +10907,8 @@ msgid "Hour(s)"
 msgstr "Valanda(os)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:89
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:101
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
 msgid "Hours"
 msgstr "Valandos"
 
@@ -11151,7 +11151,7 @@ msgstr "Ignoruoti eskalaciją"
 msgid "Ignore Escalation/SLA Information"
 msgstr "Ignoruoti eskalaciją / SLA informacija"
 
-#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:52
+#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:53
 msgid "Ignore Message"
 msgstr "Ignoruoti pranešimą"
 
@@ -11451,11 +11451,11 @@ msgstr "Neužbaigtas trikties kontrolinis sąrašas"
 msgid "Increment (SystemID.Counter)"
 msgstr "Didėjantis (SistemosID.Skaitliukas)"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:299
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:302
 msgid "Increment hours value"
 msgstr "Padidinti valandų vertę"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:327
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:330
 msgid "Increment minutes value"
 msgstr "Padidinti minučių vertę"
 
@@ -11749,9 +11749,9 @@ msgstr ""
 msgid "Invalid GitLab issue link format"
 msgstr "Netinkamas GitLab trikties nuorodos formatas"
 
-#: lib/external_credential/exchange.rb:43
-#: lib/external_credential/facebook.rb:42 lib/external_credential/google.rb:39
-#: lib/external_credential/microsoft_base.rb:76
+#: lib/external_credential/exchange.rb:44
+#: lib/external_credential/facebook.rb:43 lib/external_credential/google.rb:40
+#: lib/external_credential/microsoft_base.rb:79
 msgid "Invalid OAuth state parameter."
 msgstr "Netinkamas OAuth būklės parametras."
 
@@ -11759,7 +11759,7 @@ msgstr "Netinkamas OAuth būklės parametras."
 msgid "Invalid auto wizard file."
 msgstr "Netinkamas automatinio vedlio failas."
 
-#: app/controllers/long_polling_controller.rb:83
+#: app/controllers/long_polling_controller.rb:90
 msgid "Invalid client_id in receive loop!"
 msgstr "Netinkamas client_id gavimo cikle!"
 
@@ -13694,8 +13694,8 @@ msgid "Minute(s)"
 msgstr "Minutė(s)"
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:90
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:102
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:265
 msgid "Minutes"
 msgstr "MInutės"
 
@@ -13704,7 +13704,7 @@ msgid "Mismatching phone number id."
 msgstr "Nesutampantis telefono numerio id."
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
-#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:293
+#: app/services/service/ai/vectordb/create_table.rb:18 lib/ai/provider.rb:299
 #, fuzzy
 #| msgid "Stores the AI provider configuration."
 msgid "Missing embedding model in the provider configuration"
@@ -13780,7 +13780,7 @@ msgid "Monitoring Token"
 msgstr "Monitoringo žetonas"
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:99
 msgid "Month"
 msgstr "Mėnuo"
 
@@ -14404,7 +14404,7 @@ msgstr "Nėra atsakymų"
 msgid "Next answer: %s"
 msgstr "Nėra atsakymų"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:145
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:157
 #, fuzzy
 #| msgid "Next page"
 msgid "Next decade"
@@ -14423,7 +14423,7 @@ msgstr "Sekantis puslapis"
 msgid "Next in overview"
 msgstr "Sekanti triktis apžvalgoje"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:147
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:159
 msgid "Next month"
 msgstr "Sekantis mėnuo"
 
@@ -14431,7 +14431,7 @@ msgstr "Sekantis mėnuo"
 msgid "Next page"
 msgstr "Sekantis puslapis"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:143
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:155
 msgid "Next year"
 msgstr "Sekantys metai"
 
@@ -14495,11 +14495,11 @@ msgstr "Nėra įrašų"
 msgid "No Entry"
 msgstr "Nėra įrašų"
 
-#: lib/external_credential/exchange.rb:12
+#: lib/external_credential/exchange.rb:13
 msgid "No Exchange app configured!"
 msgstr "Exchange aplikacija nesukonfigūruota!"
 
-#: lib/external_credential/facebook.rb:12
+#: lib/external_credential/facebook.rb:13
 msgid "No Facebook app configured!"
 msgstr "Facebook programėlė nesukonfigūruota!"
 
@@ -14898,7 +14898,7 @@ msgid ""
 msgstr ""
 "Webhook nėra. Sukurti naują arba aktyvuokite esamą „Tvarkymas > Webhook“"
 
-#: app/models/channel/email_parser.rb:145
+#: app/models/channel/email_parser.rb:148
 msgid "No x-zammad-session-user-id, no sender set!"
 msgstr "Nėra x-zammad-session-user-id, siuntėjas nenustatytas!"
 
@@ -15427,7 +15427,7 @@ msgid ""
 msgstr ""
 "Paketus patariama instaliuoti tik iš žinomų, patikimų ir patikrintų šaltinių."
 
-#: app/controllers/long_polling_controller.rb:92
+#: app/controllers/long_polling_controller.rb:99
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -15550,19 +15550,19 @@ msgstr "Atviri klausimai"
 msgid "Open quick search"
 msgstr "Atidaryti greitąją paiešką"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:307
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:310
 msgid "Open the hours overlay"
 msgstr "Atidaryti valandų meniu"
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:335
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:338
 msgid "Open the minutes overlay"
 msgstr "Atidaryti minučių meniu"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:119
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:131
 msgid "Open the months overlay"
 msgstr "Atidaryti mėnesių meniu"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:121
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:133
 msgid "Open the years overlay"
 msgstr "Atidaryti metų meniu"
 
@@ -16690,7 +16690,7 @@ msgstr "Ankstesnis puslapis"
 msgid "Previous answer: %s"
 msgstr "Ankstesnis puslapis"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:134
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:146
 #, fuzzy
 #| msgid "Previous page"
 msgid "Previous decade"
@@ -16706,7 +16706,7 @@ msgstr "Ankstesnis puslapis"
 msgid "Previous in overview"
 msgstr "Ankstesnė triktis apžvalgoje"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:136
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:148
 msgid "Previous month"
 msgstr "Ankstesnis mėnuo"
 
@@ -16714,7 +16714,7 @@ msgstr "Ankstesnis mėnuo"
 msgid "Previous page"
 msgstr "Ankstesnis puslapis"
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:132
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:144
 msgid "Previous year"
 msgstr "Ankstesni metai"
 
@@ -18743,7 +18743,7 @@ msgstr "Pagrindinė organizacija negali būti tarp papildomų organizacijų."
 msgid "Secondary organizations cannot include the same organization twice."
 msgstr "Pagrindinė organizacija negali būti tarp papildomų organizacijų."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:91
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:103
 #, fuzzy
 #| msgid "Saved conditions"
 msgid "Seconds"
@@ -21581,7 +21581,7 @@ msgid ""
 "The entry was created, but it is hidden by the current search or filter."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:81
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
 #, fuzzy
 #| msgid "The entry could not be created."
 msgid "The entry was not a valid date and has been cleared."
@@ -21680,7 +21680,7 @@ msgstr "Pateiktas dviejų veiksnių metodas nesukonfigūruotas."
 msgid "The hostname could not be found."
 msgstr "Nepavyko rasti serverio."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:257
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:259
 msgid "The hours overlay"
 msgstr "Valandų meniu"
 
@@ -21820,7 +21820,7 @@ msgstr "Kontrolinio sąrašo funkcija neįjungta"
 msgid "The login is not possible."
 msgstr "Prisijungti neįmanoma."
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:277
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:279
 msgid "The minutes overlay"
 msgstr "Minučių meniu"
 
@@ -21830,8 +21830,8 @@ msgstr "Minučių meniu"
 msgid "The model list could not be fetched: %s"
 msgstr "Nepavyko parsisiųsti avataro."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:211
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:232
 msgid "The month picker"
 msgstr "Mėnesio įvestis"
 
@@ -22147,11 +22147,11 @@ msgstr "Trūksta filtro reikšmės."
 msgid "The required parameter 'access_token' is missing."
 msgstr "Būtinas „access_token“ parametras."
 
-#: lib/external_credential/facebook.rb:23
+#: lib/external_credential/facebook.rb:24
 msgid "The required parameter 'application_id' is missing."
 msgstr "Būtinas „application_id“ parametras."
 
-#: lib/external_credential/facebook.rb:24
+#: lib/external_credential/facebook.rb:25
 msgid "The required parameter 'application_secret' is missing."
 msgstr "Būtinas „application_secret“ parametras."
 
@@ -22163,18 +22163,18 @@ msgstr "Būtinas „area“ parametras."
 msgid "The required parameter 'business_id' is missing."
 msgstr "Būtinas „business_id“ parametras."
 
-#: lib/external_credential/exchange.rb:27 lib/external_credential/google.rb:26
-#: lib/external_credential/microsoft_base.rb:54
+#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
+#: lib/external_credential/microsoft_base.rb:57
 msgid "The required parameter 'client_id' is missing."
 msgstr "Būtinas „client_id“ parametras."
 
-#: lib/external_credential/exchange.rb:28 lib/external_credential/google.rb:27
-#: lib/external_credential/microsoft_base.rb:55
+#: lib/external_credential/exchange.rb:29 lib/external_credential/google.rb:28
+#: lib/external_credential/microsoft_base.rb:58
 msgid "The required parameter 'client_secret' is missing."
 msgstr "Būtinas „client_secret“ parametras."
 
-#: lib/external_credential/exchange.rb:47 lib/external_credential/google.rb:43
-#: lib/external_credential/microsoft_base.rb:80
+#: lib/external_credential/exchange.rb:48 lib/external_credential/google.rb:44
+#: lib/external_credential/microsoft_base.rb:83
 msgid "The required parameter 'code' is missing."
 msgstr "Būtinas „code“ parametras."
 
@@ -22260,7 +22260,7 @@ msgstr "Būtinas „value“ parametras."
 msgid "The required value 'group_id' is missing."
 msgstr "Būtinas „group_id“ parametras."
 
-#: lib/ai/provider.rb:260 lib/ai/provider/concerns/lists_models.rb:116
+#: lib/ai/provider.rb:266 lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82 lib/content_translation/html.rb:17
 msgid "The response could not be processed."
 msgstr "Nepavyko apdoroti užklausos."
@@ -22692,8 +22692,8 @@ msgstr "Nepavyko sugeneruoti naudotojo žetono."
 msgid "The user will be notified of the password change by email."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:55
-#: lib/external_credential/microsoft_base.rb:88
+#: lib/external_credential/exchange.rb:56
+#: lib/external_credential/microsoft_base.rb:91
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr "Nepavyko ištraukti naudotojo „preferred_username“ iš „id_token“."
 
@@ -22761,8 +22761,8 @@ msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 "Telegram negalėjo išsaugoti webhook. Panašu, kad adresas yra netinkamas."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:225
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:246
 msgid "The year picker"
 msgstr "Metų įvestis"
 
@@ -22836,7 +22836,7 @@ msgstr "Juodraštis jau yra. Ar norite jį perrašyti?"
 msgid "There is existing content. Do you want to overwrite it?"
 msgstr "Jau yra pakeitimų. Ar norite perrašyti juos?"
 
-#: lib/external_credential/google.rb:15
+#: lib/external_credential/google.rb:16
 msgid "There is no Google app configured."
 msgstr "Nėra sukonfigūruotos Google programėlės."
 
@@ -24546,15 +24546,15 @@ msgstr "Norėdami paleisti peržiūrą, įrašykite pavyzdinį paieškos termin�
 msgid "To work on Tickets."
 msgstr "Dirbantys su triktimis."
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr "Šiandien"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:286
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:357
 msgid "Toggle AM/PM mode"
 msgstr "Perjungti AM/PM režimą"
 
@@ -25870,7 +25870,7 @@ msgstr "Nepavyko atnaujinti naudotojo."
 msgid "User documentation"
 msgstr "Naudotojo dokumentacija"
 
-#: lib/external_credential/google.rb:51
+#: lib/external_credential/google.rb:52
 msgid "User email could not be extracted from 'id_token'."
 msgstr "Nepavyko ištraukti naudotojo el. pašto iš „id_token“."
 
@@ -26699,7 +26699,7 @@ msgstr ""
 "susisiekite su savo administratoriumi."
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:88
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:100
 msgid "Year"
 msgstr "Metai"
 
@@ -28691,7 +28691,7 @@ msgstr "nepasiekta"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:113
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:102
 #: app/assets/javascripts/app/controllers/_ui_element/object_selector.coffee:140
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:132
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:144
 msgid "not set"
 msgstr "nenustatyta"
 
