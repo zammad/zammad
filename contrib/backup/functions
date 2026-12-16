@@ -228,12 +228,24 @@ function backup_db () {
       --no-privileges --no-owner \
       | ${GZIP_PROG} > "${BACKUP_DIR}/${TIMESTAMP}_zammad_db.psql.gz"
 
-  state=$?
+  # $? would only be the state of the compression, which succeeds on an empty dump as well.
+  local states=("${PIPESTATUS[@]}")
 
-  if [ "${state}" == "1" ]; then
-    # We're checking for critical restoration errors
-    # It may not cover all possible errors which is out of scope of this script
-    echo -e "\n\n # ERROR(${state}) - Database credentials are wrong or database server configuration is invalid."
+  if [ "${states[0]}" != "0" ] || [ "${states[1]}" != "0" ]; then
+    rm -f "${BACKUP_DIR}/${TIMESTAMP}_zammad_db.psql.gz"
+
+    # The file backup of this run is kept, but would miss its permissions otherwise.
+    chmod 600 "${BACKUP_DIR}/${TIMESTAMP}_zammad_files.tar.gz"
+
+    # A failing compression takes pg_dump down with it, so it has to be checked first.
+    if [ "${states[1]}" != "0" ]; then
+      echo -e "\n\n # ERROR(${states[1]}) - Compressing or writing the database dump failed. Double check free disk space and permissions."
+    else
+      # We're checking for critical restoration errors
+      # It may not cover all possible errors which is out of scope of this script
+      echo -e "\n\n # ERROR(${states[0]}) - Database credentials are wrong or database server configuration is invalid."
+    fi
+
     echo -e " #-> BACKUP WAS NOT SUCCESSFUL"
     exit 2
   fi
