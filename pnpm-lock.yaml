@@ -513,7 +513,7 @@ importers:
         specifier: ^4.12.0
         version: 4.12.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.97.0)(tailwindcss@4.3.5)(typescript@6.0.3)
       eslint-plugin-import-x:
-        specifier: ^4.20.0
+        specifier: ^4.20.1
         version: 4.20.1(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.74.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint-plugin-oxlint:
         specifier: ^1.97.0
