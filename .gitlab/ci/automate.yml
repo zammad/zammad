@@ -99,6 +99,34 @@
     - ruby .gitlab/dependency_digest.rb --since 7
   after_script: []
 
+# Puts the GitHub issues of merged MRs with the label "UAT" on a GitHub project board (UAT hand-over).
+#
+# Schedule variable (set on the pipeline schedule / manual web run):
+#   JOB_FILTER="uat board"          - required; selects this job and suppresses all others
+#
+# CI/CD variables, protected so that only pipelines of protected branches see them - see
+#   .gitlab/uat_board.rb for the meaning of each:
+#   UAT_BOARD_GITHUB_TOKEN          - required, masked
+#   UAT_BOARD_ORG, UAT_BOARD_PROJECT_NUMBER - required
+#   UAT_BOARD_TARGET_BRANCH, UAT_BOARD_SINCE_DAYS - optional
+#   GITLAB_API_TOKEN                - optional read_api token for the MR query (defaults to RENOVATE_TOKEN)
+'uat board':
+  stage: automate
+  rules:
+    - !reference [.rule_fragments, main_repository_only]
+    - !reference [.rule_fragments, variable_filters_without_force]
+    # Runs only when explicitly selected via JOB_FILTER, see the comment above.
+    - if: $JOB_FILTER == $CI_JOB_NAME && ($CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web") && $CI_COMMIT_REF_NAME == "develop"
+      when: on_success
+    - when: never
+  # The script is stdlib-only, so no bundle_install - but Ruby comes from RVM
+  #   in the default CI image and has to be put on PATH.
+  before_script:
+    - !reference [.scripts, source_rvm]
+  script:
+    - ruby .gitlab/uat_board.rb
+  after_script: []
+
 # Checks updatecli configuration and creates merge request if there are changes.
 'updatecli':
   stage: automate
