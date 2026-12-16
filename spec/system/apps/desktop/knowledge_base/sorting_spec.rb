@@ -12,7 +12,7 @@ require 'rails_helper'
 # Left to this file: that a saved mode really comes back after a reload, that the automatic orders
 #   are the ones the database collation and the editorial timestamps produce, and the pointer drag —
 #   which needs client rectangles JSDOM does not have.
-RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authenticated_as: :agent, type: :system do
+RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authenticated_as: :agent, type: :playwright do
   let(:agent)       { create(:agent, roles: [Role.find_by(name: 'Agent'), role_editor]) }
   let(:role_editor) { create(:role, permission_names: %w[knowledge_base.editor]) }
 
@@ -59,76 +59,65 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
 
   let(:category_path) { "/knowledge-base/locale/#{locale}/category/#{category.id}" }
 
-  # The order the page lists content in. A content card is the only link to a category or an answer
-  #   that carries a heading — the header's breadcrumb links carry none — so the href is what tells
-  #   the two listings apart.
-  def listed(kind)
-    all("a[href*='/#{kind}/'] h3").map(&:text)
-  end
-
-  def expect_listed(kind, titles)
-    expect(page).to have_css("a[href*='/#{kind}/'] h3", count: titles.size)
-
-    begin
-      wait.until { listed(kind) == titles }
-    rescue BrowserTestHelper::Waiter::TimeoutError
-      raise "Expected the #{kind} listed as #{titles.inspect}, got #{listed(kind).inspect}"
-    end
-  end
-
-  # The entry lives behind the header's action menu. Scoped to the full header, which the compact
-  #   one duplicates off-screen until scrolled into place.
-  def arm_sorting
-    within '[data-test-id="knowledge-base-header-full"]' do
-      click_on 'Additional actions'
-    end
-
-    click_on 'Sort content'
-
-    expect(page).to have_css('[role="tablist"][aria-label="Sorting mode"]')
-  end
-
-  # The two lists take on a name of their own while they are the one being arranged (see
+  # The lists take on another name while they are the one being arranged (see
   #   KnowledgeBaseBrowse.vue), which is also what a screen reader is given on entering them.
-  def order_list_label(scope)
-    { categories: 'Category order list', answers: 'Answer order list' }.fetch(scope)
+  def content_list(scope)
+    main_content.get_by_role('list', name: { categories: 'Categories', answers: 'Answers' }.fetch(scope), exact: true)
   end
 
   def order_list(scope)
-    find("ol[aria-label='#{order_list_label(scope)}']")
+    main_content.get_by_role('list', name: { categories: 'Category order list', answers: 'Answer order list' }.fetch(scope), exact: true)
   end
 
-  # Puts the keyboard into the list, which nothing but the list itself can take: while the bar is up
-  #   it holds no focusable descendant — the cards have lost their links — so the driver refuses to
-  #   send keys to it, and the chain of controls standing before it is nothing these examples are
-  #   about. The presses themselves then go to the page, i.e. to whatever this focused.
-  def focus_order_list(scope)
-    page.execute_script(<<~JS)
-      document.querySelector("ol[aria-label='#{order_list_label(scope)}']")?.focus();
-    JS
+  def card_titles(list)
+    list.get_by_role('listitem').get_by_role('heading', level: 3)
+  end
 
-    expect(page).to have_css("ol[aria-label='#{order_list_label(scope)}']:focus")
+  def card(list, title)
+    list.get_by_role('listitem').filter(has: page.get_by_role('heading', name: title, exact: true))
+  end
+
+  # An array checks the count and the order.
+  def expect_listed(scope, titles)
+    expect(card_titles(content_list(scope))).to have_text(titles)
+  end
+
+  def expect_arranged(scope, titles)
+    expect(card_titles(order_list(scope))).to have_text(titles)
+  end
+
+  # The entry lives behind the header's action menu.
+  def arm_sorting
+    content_header.get_by_role('button', name: 'Additional actions').click
+    page.get_by_role('menuitem', name: 'Sort content').click
+
+    expect(page.get_by_role('tablist', name: 'Sorting mode')).to be_visible
+  end
+
+  def sorting_mode(name)
+    page.get_by_role('tablist', name: 'Sorting mode').get_by_role('tab', name:, exact: true)
+  end
+
+  def show_answers
+    page.get_by_role('tablist', name: 'Content type').get_by_role('tab', name: 'Answers').click
+  end
+
+  def save_sorting
+    page.get_by_role('button', name: 'Save', exact: true).click
   end
 
   # Which item the keyboard is on, which the list says rather than the item: the focus stays on the
   #   list element itself, so `aria-activedescendant` naming the item's own DOM id is the only sign
-  #   of it (see useKeyboardKeysForDragAndDrop.ts).
-  #
-  # Asserted through a waiting matcher on the list, not by reading the attribute off the node once:
-  #   an arrow key is handled a render later than the press.
+  #   of it (see useKeyboardKeysForDragAndDrop.ts). An arrow key is handled a render later than the
+  #   press, hence the waiting matcher.
   def expect_keyboard_on(scope, title)
-    item_id = order_list(scope).find('li', text: title)['id']
-
-    expect(page).to have_css("ol[aria-label='#{order_list_label(scope)}'][aria-activedescendant='#{item_id}']")
+    expect(order_list(scope)).to have_attribute('aria-activedescendant', card(order_list(scope), title).get_attribute('id'))
   end
 
-  # Row by row through a waiting matcher rather than as one snapshot of `all`, which does not retry.
-  #   The cards show their title alone while the bar is up — the counts and the menu step aside — so
-  #   the item's own text is the title.
-  def expect_arranged(scope, titles)
-    titles.each_with_index do |title, index|
-      expect(page).to have_css("ol[aria-label='#{order_list_label(scope)}'] > li:nth-child(#{index + 1})", text: title)
-    end
+  # What a press did is announced in the app's live region, which the list names as its
+  #   description: what a screen reader reads out on the list.
+  def expect_announced(scope, message)
+    expect(order_list(scope)).to have_accessible_description(message)
   end
 
   describe 'picking a mode' do
@@ -136,16 +125,16 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
     #   other. The reopened bar is what reads them back: it starts every list on the mode the browsed
     #   node is stored with.
     it 'stores a mode for each list and reopens on it', :aggregate_failures do
-      visit category_path
+      open_desktop(category_path)
 
       arm_sorting
 
-      click_on 'Sort alphabetically'
+      sorting_mode('Sort alphabetically').click
 
-      click_on 'Answers'
-      click_on 'Sort by latest updates'
+      show_answers
+      sorting_mode('Sort by latest updates').click
 
-      click_on 'Save'
+      save_sorting
 
       wait_for_mutation('knowledgeBaseReorderCategories')
       wait_for_mutation('knowledgeBaseReorderAnswers')
@@ -155,35 +144,36 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
         answer_sorting_mode:   'last_update',
       )
 
-      refresh
+      reload_page
 
-      expect_listed(:category, ['Alpha subcategory', 'Zulu subcategory'])
+      expect_listed(:categories, ['Alpha subcategory', 'Zulu subcategory'])
 
       arm_sorting
 
-      expect(page).to have_css('[role="tab"][aria-selected="true"]', text: 'Sort alphabetically')
+      expect(sorting_mode('Sort alphabetically')).to have_attribute('aria-selected', 'true')
 
-      click_on 'Answers'
+      show_answers
 
-      expect(page).to have_css('[role="tab"][aria-selected="true"]', text: 'Sort by latest updates')
+      expect(sorting_mode('Sort by latest updates')).to have_attribute('aria-selected', 'true')
     end
 
     # Everything below the bar leads away from a mode or an order that is not saved yet, so while it
     #   is up the cards are no links at all.
     it 'cannot open a category or an answer while the bar is up' do
-      visit category_path
+      open_desktop(category_path)
 
-      # Ends with the id: `*=` would also match a longer id starting with the same digits.
-      expect(page).to have_css("a[href$='/category/#{alpha_subcategory.id}']")
+      expect(card(content_list(:categories), 'Alpha subcategory').get_by_role('link')).to have_attribute('href', %r{/category/#{alpha_subcategory.id}$})
+      expect(card(content_list(:answers), 'Alpha answer').get_by_role('link')).to have_attribute('href', %r{/answer/#{alpha_answer.id}$})
 
       arm_sorting
 
-      expect(page).to have_no_css("a[href$='/category/#{alpha_subcategory.id}']")
+      expect(card(order_list(:categories), 'Alpha subcategory')).to be_visible
+      expect(order_list(:categories).get_by_role('link')).to have_count(0)
 
-      click_on 'Answers'
+      show_answers
 
-      expect(page).to have_css('h3', text: 'Alpha answer')
-      expect(page).to have_no_css("a[href$='/answer/#{alpha_answer.id}']")
+      expect(card(order_list(:answers), 'Alpha answer')).to be_visible
+      expect(order_list(:answers).get_by_role('link')).to have_count(0)
     end
   end
 
@@ -205,17 +195,17 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
       end
 
       it 'lists alphabetically by the title shown in the browsed locale' do
-        visit category_path
+        open_desktop(category_path)
 
-        expect_listed(:category, ['Alpha subcategory', 'Zulu subcategory'])
+        expect_listed(:categories, ['Alpha subcategory', 'Zulu subcategory'])
       end
 
       # The other subcategory has no translation in this locale, so it is both listed and sorted
       #   under the title it falls back to.
       it 'sorts an untranslated category by the title it falls back to' do
-        visit "/knowledge-base/locale/lt/category/#{category.id}"
+        open_desktop("/knowledge-base/locale/lt/category/#{category.id}")
 
-        expect_listed(:category, ['Aardvark subcategory', 'Alpha subcategory'])
+        expect_listed(:categories, ['Aardvark subcategory', 'Alpha subcategory'])
       end
     end
 
@@ -225,76 +215,72 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
     it 'lists the most recently edited answer first' do
       category.update!(answer_sorting_mode: 'last_update')
 
-      visit category_path
+      open_desktop(category_path)
 
-      expect_listed(:answer, ['Alpha answer', 'Zulu answer'])
+      expect_listed(:answers, ['Alpha answer', 'Zulu answer'])
 
       zulu_answer.translations.first.update!(title: 'Zulu answer, edited')
 
-      refresh
+      reload_page
 
-      expect_listed(:answer, ['Zulu answer, edited', 'Alpha answer'])
+      expect_listed(:answers, ['Zulu answer, edited', 'Alpha answer'])
     end
   end
 
   describe 'arranging by hand' do
+    # From the tile itself, which is the whole drag target: the grip the card shows while the bar is
+    #   up is decorative (see KnowledgeBaseCategoryCard.vue).
     it 'persists a category dragged into a new place', :aggregate_failures do
-      visit category_path
+      open_desktop(category_path)
 
       arm_sorting
 
       expect_arranged(:categories, ['Zulu subcategory', 'Alpha subcategory'])
 
-      # From the tile itself, which is the whole drag target: the grip the card shows while the bar
-      #   is up is decorative (see KnowledgeBaseCategoryCard.vue).
-      zulu  = find('li.draggable', text: 'Zulu subcategory')
-      alpha = find('li.draggable', text: 'Alpha subcategory')
+      zulu = card(order_list(:categories), 'Zulu subcategory')
 
-      # `.to_s` because the Playwright driver answers with the native boolean instead of the string
-      #   (as `spec/system/manage/sla_spec.rb` does).
-      expect(zulu['draggable'].to_s).to eq('true')
+      expect(zulu).to have_attribute('draggable', 'true')
 
-      zulu.drag_to(alpha, html5: true)
+      zulu.drag_to(card(order_list(:categories), 'Alpha subcategory'))
 
       expect_arranged(:categories, ['Alpha subcategory', 'Zulu subcategory'])
 
-      click_on 'Save'
+      save_sorting
 
       wait_for_mutation('knowledgeBaseReorderCategories')
 
       expect(category.children.reorder(position: :asc).pluck(:id)).to eq([alpha_subcategory.id, zulu_subcategory.id])
 
-      refresh
+      reload_page
 
-      expect_listed(:category, ['Alpha subcategory', 'Zulu subcategory'])
+      expect_listed(:categories, ['Alpha subcategory', 'Zulu subcategory'])
     end
 
     it 'persists an answer dragged into a new place', :aggregate_failures do
-      visit category_path
+      open_desktop(category_path)
 
       arm_sorting
-      click_on 'Answers'
+      show_answers
 
       expect_arranged(:answers, ['Zulu answer', 'Alpha answer'])
 
-      # From the row rather than its handle this time: the whole card stays the drag target it has
-      #   always been, and the handle narrows nothing.
-      zulu  = find('li.draggable', text: 'Zulu answer')
-      alpha = find('li.draggable', text: 'Alpha answer')
+      zulu = card(order_list(:answers), 'Zulu answer')
 
-      zulu.drag_to(alpha, html5: true)
+      expect(zulu).to have_attribute('draggable', 'true')
+
+      zulu.drag_to(card(order_list(:answers), 'Alpha answer'))
 
       expect_arranged(:answers, ['Alpha answer', 'Zulu answer'])
 
-      click_on 'Save'
+      save_sorting
 
       wait_for_mutation('knowledgeBaseReorderAnswers')
 
       expect(category.answers.reorder(position: :asc).pluck(:id)).to eq([alpha_answer.id, zulu_answer.id])
 
-      refresh
+      reload_page
 
-      expect_listed(:answer, ['Alpha answer', 'Zulu answer'])
+      expect_listed(:answers, ['Alpha answer', 'Zulu answer'])
     end
 
     # The keyboard path, end to end in a real browser: the grid itself is what takes the focus, so
@@ -307,42 +293,43 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
     #   down and up wrap within the column and land back on the tile they started from (see
     #   useKeyboardKeysForDragAndDrop).
     it 'persists an order made by keyboard, announcing what it did', :aggregate_failures do
-      visit category_path
+      open_desktop(category_path)
 
       arm_sorting
 
       # Entering the grid is what starts the keyboard on the first tile, which this Space then holds
-      #   for a swap.
-      focus_order_list(:categories)
+      #   for a swap. Nothing but the list itself takes the focus while the bar is up: the cards have
+      #   lost their links.
+      order_list(:categories).focus
 
-      send_keys(:space)
+      expect(order_list(:categories)).to be_focused
+
+      page.keyboard.press('Space')
 
       expect_keyboard_on(:categories, 'Zulu subcategory')
-      expect(page).to have_css('#announcer-message', text: 'Zulu subcategory selected.', visible: :all)
+      expect_announced(:categories, 'Zulu subcategory selected. Use arrow keys to choose drop position, then press Space.')
 
-      # `:right`, not `:arrow_right`: the Playwright driver only knows this spelling
-      #   (`Capybara::Playwright::Node::KEYS`).
-      send_keys(:right)
+      page.keyboard.press('ArrowRight')
 
       # The arrow key moved the grid's own idea of where the keyboard is, so the next press acts on
       #   the tile it landed on.
       expect_keyboard_on(:categories, 'Alpha subcategory')
 
-      send_keys(:space)
+      page.keyboard.press('Space')
 
-      expect(page).to have_css('#announcer-message', text: 'Swapped Zulu subcategory with Alpha subcategory. Zulu subcategory moved to position 2.', visible: :all)
+      expect_announced(:categories, 'Swapped Zulu subcategory with Alpha subcategory. Zulu subcategory moved to position 2.')
 
       expect_arranged(:categories, ['Alpha subcategory', 'Zulu subcategory'])
 
-      click_on 'Save'
+      save_sorting
 
       wait_for_mutation('knowledgeBaseReorderCategories')
 
       expect(category.children.reorder(position: :asc).pluck(:id)).to eq([alpha_subcategory.id, zulu_subcategory.id])
 
-      refresh
+      reload_page
 
-      expect_listed(:category, ['Alpha subcategory', 'Zulu subcategory'])
+      expect_listed(:categories, ['Alpha subcategory', 'Zulu subcategory'])
     end
 
     # Where the next category and the next answer land, which is the one thing the manual mode
@@ -350,9 +337,9 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
     #   through the add flyout and the answer editor, both of which have their own specs — what is
     #   asserted here is the position the listing then shows them in.
     it 'lists content created later at the bottom', :aggregate_failures do
-      visit category_path
+      open_desktop(category_path)
 
-      expect_listed(:category, ['Zulu subcategory', 'Alpha subcategory'])
+      expect_listed(:categories, ['Zulu subcategory', 'Alpha subcategory'])
 
       create(:knowledge_base_category,
              knowledge_base: knowledge_base,
@@ -361,10 +348,10 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
 
       create(:knowledge_base_answer, :published, category: category, translation_attributes: { title: 'Added answer' })
 
-      refresh
+      reload_page
 
-      expect_listed(:category, ['Zulu subcategory', 'Alpha subcategory', 'Added subcategory'])
-      expect_listed(:answer, ['Zulu answer', 'Alpha answer', 'Added answer'])
+      expect_listed(:categories, ['Zulu subcategory', 'Alpha subcategory', 'Added subcategory'])
+      expect_listed(:answers, ['Zulu answer', 'Alpha answer', 'Added answer'])
     end
   end
 
@@ -378,25 +365,22 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
     end
 
     it 'sorts its top level independently of a category', :aggregate_failures do
-      visit "/knowledge-base/locale/#{locale}"
+      open_desktop("/knowledge-base/locale/#{locale}")
 
       arm_sorting
 
       # No answers here, so there is nothing to pick between.
-      expect(page).to have_no_css('[role="tablist"][aria-label="Content type"]')
+      expect(page.get_by_role('tablist', name: 'Content type')).to have_count(0)
 
-      click_on 'Sort alphabetically'
-      click_on 'Save'
+      sorting_mode('Sort alphabetically').click
+      save_sorting
 
       wait_for_mutation('knowledgeBaseReorderRootCategories')
 
       expect(knowledge_base.reload.category_sorting_mode).to eq('alphabetical')
-
-      # The point of the example: arranging the top level says nothing about how any category
-      #   arranges its own content.
       expect(category.reload).to have_attributes(category_sorting_mode: 'manual', answer_sorting_mode: 'manual')
 
-      expect_listed(:category, ['Another category', 'Arranged category'])
+      expect_listed(:categories, ['Another category', 'Arranged category'])
     end
   end
 
@@ -413,14 +397,14 @@ RSpec.describe 'Desktop > Knowledge Base > Sorting', app: :desktop_view, authent
 
     # A reader has no action the header menu could hold, so there is no menu at all — and nothing
     #   the bar would be reachable through.
-    it 'offers no sorting and no drag grips', :aggregate_failures do
-      visit category_path
+    it 'offers no sorting and nothing to drag', :aggregate_failures do
+      open_desktop(category_path)
 
-      expect(page).to have_text('Zulu subcategory').and have_text('Zulu answer')
+      expect(card(content_list(:categories), 'Zulu subcategory')).to be_visible
+      expect(card(content_list(:answers), 'Zulu answer')).to be_visible
 
-      expect(page).to have_no_button('Additional actions')
-      expect(page).to have_no_css('.icon-grip-vertical')
-      expect(page).to have_no_css('li.draggable')
+      expect(page.get_by_role('button', name: 'Additional actions')).to have_count(0)
+      expect(main_content.locator('[draggable="true"]')).to have_count(0)
     end
   end
 end

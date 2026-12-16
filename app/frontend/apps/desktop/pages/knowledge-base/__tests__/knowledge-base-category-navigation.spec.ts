@@ -155,6 +155,18 @@ describe('knowledge base category navigation', () => {
     expect(await view.findByText('7')).toBeInTheDocument()
   })
 
+  it('names the lists of categories and answers', async () => {
+    const view = await visitView(
+      `/knowledge-base/locale/en-us/category/${getIdFromGraphQLId(ROOT_CATEGORY_ID)}`,
+    )
+
+    const categories = await view.findByRole('list', { name: 'Categories' })
+    const answers = await view.findByRole('list', { name: 'Answers' })
+
+    expect(await within(categories).findByText('Child Category')).toBeInTheDocument()
+    expect(await within(answers).findByText('Getting Started')).toBeInTheDocument()
+  })
+
   it('links the public knowledge base button to the browsed node preview endpoint', async () => {
     mockPermissions(['knowledge_base.reader'])
 

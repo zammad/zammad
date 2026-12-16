@@ -2,6 +2,7 @@
 
 import '#tests/graphql/builders/mocks.ts'
 
+import { within } from '@testing-library/vue'
 import { flushPromises } from '@vue/test-utils'
 
 import renderComponent from '#tests/support/components/renderComponent.ts'
@@ -78,6 +79,16 @@ describe('KnowledgeBaseAnswerList', () => {
 
     expect(await view.findByText('Answer One')).toBeInTheDocument()
     expect(view.queryByRole('button', { name: 'Add answer' })).not.toBeInTheDocument()
+  })
+
+  it('names its list', async () => {
+    mockAnswers(false)
+
+    const view = renderList()
+
+    const list = await view.findByRole('list', { name: 'Answers' })
+
+    expect(within(list).getByText('Answer One')).toBeInTheDocument()
   })
 
   it('shows its add card once the whole list is loaded', async () => {
