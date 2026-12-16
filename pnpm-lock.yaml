@@ -383,8 +383,8 @@ importers:
         specifier: 1.19.0
         version: 1.19.0(vue@3.5.47(typescript@6.0.3))
       vue-echarts:
-        specifier: ^8.3.2
-        version: 8.3.2(echarts@6.1.0)(vue@3.5.47(typescript@6.0.3))
+        specifier: ^8.4.0
+        version: 8.4.0(echarts@6.1.0)(vue@3.5.47(typescript@6.0.3))
       vue-router:
         specifier: ^5.7.1
         version: 5.7.1(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.4.0)(rollup@4.70.0)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
@@ -6409,8 +6409,8 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  vue-echarts@8.3.2:
-    resolution: {integrity: sha512-FbJD49OZZZv1I8aclHQ+gcQxU+Y9nNWQMuod1sewE7/YjGQUJAaeVcf6WrSfQDBRPke+WoVsUtdRFIqPOsRrnw==}
+  vue-echarts@8.4.0:
+    resolution: {integrity: sha512-vAbgRVHDGYV7SB6lT06+NkjHa2c9cJyS6KqY17Sr8IdDC7RMg5r6p/iCULyfxGmuF4Tmwbqd9jee5L5/vX16pg==}
     peerDependencies:
       echarts: ^6.0.0
       vue: ^3.3.0
@@ -12804,7 +12804,7 @@ snapshots:
     dependencies:
       vue: 3.5.47(typescript@6.0.3)
 
-  vue-echarts@8.3.2(echarts@6.1.0)(vue@3.5.47(typescript@6.0.3)):
+  vue-echarts@8.4.0(echarts@6.1.0)(vue@3.5.47(typescript@6.0.3)):
     dependencies:
       echarts: 6.1.0
       vue: 3.5.47(typescript@6.0.3)
