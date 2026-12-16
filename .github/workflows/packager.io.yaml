@@ -47,6 +47,8 @@ jobs:
           target: ${{ matrix.target }}
           version: ${{ steps.setup.outputs.version }}
           debug: true
+          # pkgr master moved its sles:15 image to SP7, whose packages need SP7 at runtime. pkgr v1.9.1 keeps SP4.
+          pkgr_version: bac2738ba62eab700cccba720705b787fec81fd1
           # Keep the build cache per branch, otherwise develop's cache is restored and its gems and assets end up in the package.
           cache_prefix: ${{ github.ref_name }}
           # Don't require Redis or Postgres (use fake DATABASE_URL to make Rails validation happy).
