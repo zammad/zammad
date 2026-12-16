@@ -110,6 +110,12 @@ describe('FloatingToolbar', () => {
       expect(wrapper.emitted('show-article-form')).toEqual([['note', expect.any(Function)]])
     })
 
+    it('disables the note button while the ticket form is not set up', () => {
+      const wrapper = renderToolbar({ isPrimaryActionDisabled: true })
+
+      expect(wrapper.getByRole('button', { name: 'Add internal note' })).toBeDisabled()
+    })
+
     it('emits scroll-to-start when the scroll up button is clicked', async () => {
       const wrapper = renderToolbar()
 

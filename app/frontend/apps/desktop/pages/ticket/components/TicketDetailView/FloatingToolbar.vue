@@ -20,6 +20,8 @@ export interface Props {
   isReachingBottom: boolean
   isReachingTop?: boolean
   newArticlePresent?: boolean
+  // Until the ticket form is set up, there is nothing to add the article in.
+  isPrimaryActionDisabled?: boolean
 }
 
 const props = defineProps<Props>()
@@ -81,6 +83,7 @@ const handleShowArticleForm = () => {
       <CommonButton
         v-tooltip="isAgentUser ? $t('Add internal note') : $t('Add reply')"
         :aria-keyshortcuts="keyboardShortcutAttribute"
+        :disabled="isPrimaryActionDisabled"
         size="medium"
         :variant="isAgentUser ? 'tertiary' : 'primary'"
         :icon="isAgentUser ? 'pencil-square' : 'web'"

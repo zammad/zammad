@@ -22,6 +22,7 @@ const actionPlugin: TicketArticleActionPlugin = {
       view: {
         agent: ['change'],
       },
+      requiresForm: true,
       perform(ticket, article, { openReplyForm }) {
         const articleData = {
           articleType: type,

@@ -79,6 +79,9 @@ export interface TicketArticleAction {
   separatorTop?: boolean // desktop popover menu only
   // Puts the text selected in the article into the reply as a quote.
   quotesSelection?: boolean
+  // Works in the ticket form, through `openReplyForm` or `getNewArticleBody`: usable only once the
+  //   form has been set up (desktop only).
+  requiresForm?: boolean
 
   // A returned promise keeps the triggering control in a pending state until it settles.
   perform?(

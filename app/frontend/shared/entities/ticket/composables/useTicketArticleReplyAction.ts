@@ -1,5 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import { escape } from 'lodash-es'
 import { nextTick } from 'vue'
 
 import type {
@@ -18,12 +19,19 @@ const waitUntilSettled = async (node: FormKitNode): Promise<void> => {
   if (!node.isSettled) return waitUntilSettled(node)
 }
 
+// As the plain text editor gives typed text: every line break is a hard break in one paragraph.
+const plainDraftToHtml = (draft: string) =>
+  draft ? `<p>${draft.split('\n').map(escape).join('<br>')}</p>` : ''
+
 export const useTicketArticleReplyAction = (
   form: FormRefParameter,
   showArticleReply: () => void | Promise<void>,
 ) => {
   const openReplyForm: TicketArticlePerformOptions['openReplyForm'] = async (values = {}) => {
-    const formNode = form.value?.formNode as FormKitNode
+    // The form is set up only with its first form updater answer, and its first settlement decides
+    //   whether the reply is shown: the desktop controls opening a reply are disabled until then.
+    const formNode = form.value?.formNode
+    if (!form.value?.formInitialSettled || !formNode) return
 
     await showArticleReply()
 
@@ -88,6 +96,19 @@ export const useTicketArticleReplyAction = (
   const getNewArticleBody = (type: EditorContentType): string => {
     const bodyElement = form.value?.getNodeByName('body')
     if (!bodyElement) return ''
+    // Until its editor has loaded, the node holds the draft, in the field's content type. Only a plain
+    //   text draft (e.g. of an SMS) is asked for in another type: as HTML, by an email reply.
+    if (!bodyElement.context?._loaded) {
+      if (typeof bodyElement.value !== 'string') return ''
+
+      const draftType =
+        (bodyElement.context?.contentType as EditorContentType | undefined) ?? 'text/html'
+
+      if (draftType === type) return bodyElement.value
+
+      return type === 'text/html' ? plainDraftToHtml(bodyElement.value) : ''
+    }
+
     const getEditorValue = bodyElement.context?.getEditorValue
     return typeof getEditorValue === 'function' ? getEditorValue(type) : ''
   }

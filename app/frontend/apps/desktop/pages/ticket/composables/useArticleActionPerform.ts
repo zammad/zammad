@@ -47,6 +47,9 @@ export const useArticleActionPerform = (context: ArticleActionPerformContext) =>
   const performArticleAction = (action: TicketArticleAction, article: TicketArticle) => {
     if (!context.ticket.value) return
 
+    // Its control is disabled until then, which an activation by keyboard or script can bypass.
+    if (action.requiresForm && !context.form.value?.formInitialSettled) return
+
     const selection = articleSelection(article.internalId)
 
     // A translation takes the place of the original in the article body, so a quote of

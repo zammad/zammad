@@ -22,6 +22,7 @@ const actionPlugin: TicketArticleActionPlugin = {
         agent: ['change'],
       },
       alwaysVisible: true,
+      requiresForm: true,
       perform(ticket, article, { openReplyForm }) {
         const articleData = {
           // always a comment, doesn't depend on current article type

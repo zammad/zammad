@@ -1,16 +1,18 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import { fireEvent, waitFor } from '@testing-library/vue'
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 
 import { renderComponent } from '#tests/support/components/index.ts'
 import { mockApplicationConfig } from '#tests/support/mock-applicationConfig.ts'
 import { mockPermissions } from '#tests/support/mock-permissions.ts'
 
 import { useNotifications } from '#shared/components/CommonNotifications/useNotifications.ts'
+import type { FormRef } from '#shared/components/Form/types.ts'
 import { createArticleTranslationMock } from '#shared/entities/ticket-article/__tests__/mocks/articleTranslation.ts'
 import { createDummyArticle } from '#shared/entities/ticket-article/__tests__/mocks/ticket-articles.ts'
 import { createDummyTicket } from '#shared/entities/ticket-article/__tests__/mocks/ticket.ts'
+import { forwardEmail } from '#shared/entities/ticket-article/action/plugins/email/forward.ts'
 import { replyToEmail } from '#shared/entities/ticket-article/action/plugins/email/reply.ts'
 import { getArticleSelection } from '#shared/entities/ticket-article/composables/getArticleSelection.ts'
 import {
@@ -30,9 +32,16 @@ vi.mock('#shared/entities/ticket-article/action/plugins/email/reply.ts', () => (
   replyToEmail: vi.fn(),
 }))
 
+vi.mock('#shared/entities/ticket-article/action/plugins/email/forward.ts', () => ({
+  forwardEmail: vi.fn(),
+}))
+
 vi.mock('#shared/entities/ticket-article/composables/getArticleSelection.ts', () => ({
   getArticleSelection: vi.fn(),
 }))
+
+// The actions working in the ticket form wait for its first settlement.
+const settledForm = () => shallowRef<FormRef | undefined>({ formInitialSettled: true } as FormRef)
 
 // The tab's translation state, as the bubble injects it.
 let articleTranslation = createArticleTranslationMock()
@@ -96,7 +105,11 @@ const renderArticleBubbleActionList = (options?: {
           },
         })
 
-        provideTicketInformationMocks(ticket, { articleTranslation, ...provideOverrides })
+        provideTicketInformationMocks(ticket, {
+          articleTranslation,
+          form: settledForm(),
+          ...provideOverrides,
+        })
 
         return { position, article }
       },
@@ -247,6 +260,64 @@ describe('ArticleBubbleActionList', () => {
     expect(wrapper.queryByRole('menuitem', { name: 'Set to internal' })).not.toBeInTheDocument()
   })
 
+  describe('before the ticket form is set up', () => {
+    it('disables the actions working in the form, and keeps the others usable', async () => {
+      const form = shallowRef<FormRef | undefined>({ formInitialSettled: false } as FormRef)
+
+      const wrapper = renderArticleBubbleActionList({ provideOverrides: { form } })
+
+      expect(wrapper.getByRole('button', { name: 'Follow up' })).toBeDisabled()
+
+      await wrapper.events.click(wrapper.getByRole('button', { name: 'Action menu button' }))
+
+      expect(wrapper.getByRole('button', { name: 'Forward' })).toHaveAttribute(
+        'aria-disabled',
+        'true',
+      )
+      expect(wrapper.getByRole('button', { name: 'Set to internal' })).not.toHaveAttribute(
+        'aria-disabled',
+      )
+      expect(wrapper.getByRole('button', { name: 'Download raw email' })).not.toHaveAttribute(
+        'aria-disabled',
+      )
+
+      await wrapper.events.click(wrapper.getByRole('button', { name: 'Forward' }))
+
+      expect(forwardEmail).not.toHaveBeenCalled()
+    })
+
+    it('does not reply on an activation the disabled button cannot prevent', async () => {
+      vi.mocked(replyToEmail).mockClear()
+
+      const form = shallowRef<FormRef | undefined>({ formInitialSettled: false } as FormRef)
+
+      const wrapper = renderArticleBubbleActionList({ provideOverrides: { form } })
+
+      const followUp = wrapper.getByRole('button', { name: 'Follow up' })
+
+      // Neither a script nor Enter on the button focused by a script respects pointer-events.
+      followUp.click()
+      followUp.focus()
+      await wrapper.events.keyboard('{Enter}')
+
+      expect(replyToEmail).not.toHaveBeenCalled()
+    })
+
+    it('enables the actions working in the form once it has settled', async () => {
+      const form = shallowRef<FormRef | undefined>()
+
+      const wrapper = renderArticleBubbleActionList({ provideOverrides: { form } })
+
+      const followUp = wrapper.getByRole('button', { name: 'Follow up' })
+
+      expect(followUp).toBeDisabled()
+
+      form.value = { formInitialSettled: true } as FormRef
+
+      await waitFor(() => expect(followUp).toBeEnabled())
+    })
+  })
+
   describe('with a pending action', () => {
     const mockPendingReply = () => {
       let resolveReply!: () => void
@@ -263,7 +334,7 @@ describe('ArticleBubbleActionList', () => {
     it('shows the busy state on the triggering button and blocks the other actions until it settles', async () => {
       const resolveReply = mockPendingReply()
 
-      const wrapper = renderArticleBubbleActionList({ provideOverrides: { form: ref() } })
+      const wrapper = renderArticleBubbleActionList()
 
       const followUp = wrapper.getByRole('button', { name: 'Follow up' })
       const menu = wrapper.getByRole('button', { name: 'Action menu button' })
@@ -284,7 +355,7 @@ describe('ArticleBubbleActionList', () => {
     it('ignores further clicks while the action is pending', async () => {
       const resolveReply = mockPendingReply()
 
-      const wrapper = renderArticleBubbleActionList({ provideOverrides: { form: ref() } })
+      const wrapper = renderArticleBubbleActionList()
 
       const followUp = wrapper.getByRole('button', { name: 'Follow up' })
 
@@ -508,7 +579,7 @@ describe('ArticleBubbleActionList', () => {
     })
 
     const replyOptions = async () => {
-      const wrapper = renderArticleBubbleActionList({ provideOverrides: { form: ref() } })
+      const wrapper = renderArticleBubbleActionList()
 
       await wrapper.events.click(wrapper.getByRole('button', { name: 'Follow up' }))
 
@@ -539,7 +610,7 @@ describe('ArticleBubbleActionList', () => {
     it('does not warn for an action that quotes nothing', async () => {
       articleTranslation.isTranslationDisplayed = () => true
 
-      const wrapper = renderArticleBubbleActionList({ provideOverrides: { form: ref() } })
+      const wrapper = renderArticleBubbleActionList()
 
       await wrapper.events.click(wrapper.getByRole('button', { name: 'Action menu button' }))
       await wrapper.events.click(await wrapper.findByRole('menuitem', { name: 'Set to internal' }))

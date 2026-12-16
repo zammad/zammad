@@ -59,6 +59,7 @@ const actionPlugin: TicketArticleActionPlugin = {
           icon: 'reply',
           alwaysVisible: true,
           quotesSelection: true,
+          requiresForm: true,
           perform: (t, a, o) => replyToEmail(t, a, o, config),
         },
         {
@@ -67,6 +68,7 @@ const actionPlugin: TicketArticleActionPlugin = {
           view: { agent: ['change'] },
           label: __('Forward'),
           icon: 'forward',
+          requiresForm: true,
           perform: (t, a, o) => forwardEmail(t, a, o, config),
         },
       )
@@ -82,6 +84,7 @@ const actionPlugin: TicketArticleActionPlugin = {
         icon: 'reply-alt',
         alwaysVisible: true,
         quotesSelection: true,
+        requiresForm: true,
         perform: (t, a, o) => replyToEmail(t, a, o, config, true),
       })
     }

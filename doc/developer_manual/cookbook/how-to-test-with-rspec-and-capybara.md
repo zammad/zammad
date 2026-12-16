@@ -78,7 +78,9 @@ alongside it.
 
 Note that the two runs still share the `test` database, the Redis keys and the
 Elasticsearch indices, so give the second one its own `DATABASE_URL`,
-`REDIS_URL` and `ES_INDEX` as well.
+`REDIS_URL` and `ES_INDEX` as well. `REDIS_URL` has to point to a Redis server
+of its own: another database number separates the keys, but not the pushes to
+the browser, so a run would get the setting changes of the other one.
 
 ## Default RSpec Environment
 

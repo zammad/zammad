@@ -42,7 +42,7 @@ msgstr "mm/dd/yyyy"
 msgid "FORMAT_DATETIME"
 msgstr "mm/dd/yyyy l:MM P"
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:232
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:233
 msgid "\"%s\" cannot be added. This file type is not allowed here."
 msgstr ""
 
@@ -117,8 +117,8 @@ msgid "%s (option)"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonSelect/CommonSelectItem.vue:29
-#: app/frontend/apps/desktop/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInput.vue:543
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelect/FieldSelectInput.vue:227
+#: app/frontend/apps/desktop/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInput.vue:573
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelect/FieldSelectInput.vue:214
 #: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:66
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInput.vue:145
 #: app/frontend/apps/mobile/components/Form/fields/FieldSelect/FieldSelectInput.vue:97
@@ -509,7 +509,7 @@ msgstr ""
 msgid "%s years ago"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:124
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:138
 msgid "%s × %s pixels"
 msgstr ""
 
@@ -545,11 +545,11 @@ msgstr ""
 msgid "'%s' is not a valid backend for this setting."
 msgstr ""
 
-#: app/frontend/apps/mobile/components/CommonTicketStateIndicator/CommonTicketStateIndicator.vue:63
+#: app/frontend/apps/mobile/components/CommonTicketStateIndicator/CommonTicketStateIndicator.vue:85
 msgid "(state: %s)"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTicketStateIndicator/CommonTicketStateIndicatorIcon.vue:58
+#: app/frontend/apps/desktop/components/CommonTicketStateIndicator/CommonTicketStateIndicatorIcon.vue:65
 msgid "(ticket status: %s)"
 msgstr ""
 
@@ -667,7 +667,7 @@ msgstr ""
 msgid "A group's email address determines which address should be used for outgoing mails, e.g. when an agent is composing an email or a trigger is sending an auto-reply"
 msgstr ""
 
-#: db/seeds/settings.rb:4265
+#: db/seeds/settings.rb:4266
 msgid "A list of active import backends that gets scheduled automatically."
 msgstr ""
 
@@ -735,7 +735,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:64
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:30
-#: app/assets/javascripts/app/controllers/manage.coffee:51
+#: app/assets/javascripts/app/controllers/manage.coffee:52
 #: app/assets/javascripts/app/lib/app_post/content_translation_service/ai.coffee:5
 msgid "AI"
 msgstr ""
@@ -899,7 +899,7 @@ msgstr ""
 msgid "AI writing assistant tools"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:104
 msgid "AM/PM"
 msgstr ""
 
@@ -912,7 +912,7 @@ msgstr ""
 msgid "API Key"
 msgstr ""
 
-#: db/seeds/settings.rb:3697
+#: db/seeds/settings.rb:3698
 msgid "API Password Access"
 msgstr ""
 
@@ -921,7 +921,7 @@ msgstr ""
 msgid "API Token"
 msgstr ""
 
-#: db/seeds/settings.rb:3672
+#: db/seeds/settings.rb:3673
 msgid "API Token Access"
 msgstr ""
 
@@ -976,7 +976,7 @@ msgid "Accept chat"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/chat/components/ChatAcceptButton.vue:24
-#: app/frontend/apps/desktop/pages/chat/components/ChatToolbarCounter.vue:34
+#: app/frontend/apps/desktop/pages/chat/components/ChatToolbarCounter.vue:36
 msgid "Accept next"
 msgstr ""
 
@@ -1057,7 +1057,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:614
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:197
-#: app/controllers/channels_email_controller.rb:254
+#: app/controllers/channels_email_controller.rb:246
 msgid "Account already exists!"
 msgstr ""
 
@@ -1086,7 +1086,7 @@ msgid "Accounted Time"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleMeta/useArticleMeta.ts:153
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:166
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:162
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleMetadataDialog.vue:132
 #: app/frontend/shared/entities/ticket/attributes.ts:14
 #: app/frontend/shared/entities/ticket/composables/useTicketTimeAccountingForm.ts:47
@@ -1226,11 +1226,11 @@ msgstr ""
 msgid "Active Agents"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:78
+#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:83
 msgid "Active agents"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:66
+#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:70
 msgid "Active chat sessions"
 msgstr ""
 
@@ -1373,7 +1373,7 @@ msgstr ""
 msgid "Add Public or Private Key"
 msgstr ""
 
-#: app/frontend/shared/entities/ticket-article/action/plugins/sms.ts:45
+#: app/frontend/shared/entities/ticket-article/action/plugins/sms.ts:46
 msgid "Add SMS"
 msgstr ""
 
@@ -1427,7 +1427,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAddAnswerCard.vue:23
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseCategoryCard.vue:89
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:701
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:705
 msgid "Add answer"
 msgstr ""
 
@@ -1442,7 +1442,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAddCategoryCard.vue:19
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseCategoryFlyout/KnowledgeBaseCategoryFlyout.vue:188
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:684
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:688
 msgid "Add category"
 msgstr ""
 
@@ -1451,7 +1451,7 @@ msgstr ""
 msgid "Add checklist template"
 msgstr ""
 
-#: app/frontend/shared/entities/ticket-article/action/plugins/facebook.ts:48
+#: app/frontend/shared/entities/ticket-article/action/plugins/facebook.ts:49
 msgid "Add comment"
 msgstr ""
 
@@ -1460,7 +1460,7 @@ msgstr ""
 msgid "Add condition"
 msgstr ""
 
-#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:138
+#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:141
 msgid "Add email"
 msgstr ""
 
@@ -1499,8 +1499,8 @@ msgstr ""
 msgid "Add link"
 msgstr ""
 
-#: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:46
-#: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:187
+#: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
+#: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
 msgid "Add message"
 msgstr ""
 
@@ -1542,9 +1542,9 @@ msgstr ""
 msgid "Add subclause"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatWindowTags.vue:64
+#: app/frontend/apps/desktop/pages/chat/components/ChatWindowTags.vue:66
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerTags.vue:83
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketTags.vue:114
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketTags.vue:119
 msgid "Add tag"
 msgstr ""
 
@@ -1618,7 +1618,7 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:425
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:424
 msgid "Admin Consent"
 msgstr ""
 
@@ -1725,7 +1725,7 @@ msgstr ""
 msgid "Agent chat"
 msgstr ""
 
-#: db/seeds/settings.rb:3772
+#: db/seeds/settings.rb:3773
 msgid "Agent idle timeout"
 msgstr ""
 
@@ -1800,7 +1800,7 @@ msgstr ""
 msgid "All categories will be considered for categorizing tickets."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/views/Chat.vue:100
+#: app/frontend/apps/desktop/pages/chat/views/Chat.vue:106
 msgid "All chats have been answered."
 msgstr ""
 
@@ -1895,7 +1895,7 @@ msgstr ""
 msgid "Allow users to add new tags."
 msgstr ""
 
-#: db/seeds/settings.rb:4434
+#: db/seeds/settings.rb:4435
 msgid "Allow users to create new tags."
 msgstr ""
 
@@ -1911,7 +1911,7 @@ msgstr ""
 msgid "Allow websites (separated by ;)"
 msgstr ""
 
-#: db/seeds/settings.rb:6394
+#: db/seeds/settings.rb:6395
 msgid "Allowed SSO IP addresses"
 msgstr ""
 
@@ -1920,7 +1920,7 @@ msgstr ""
 msgid "Also notify via email"
 msgstr ""
 
-#: db/seeds/settings.rb:5600
+#: db/seeds/settings.rb:5601
 msgid "Alternative FQDN for callbacks if you operate Zammad in an internal network."
 msgstr ""
 
@@ -1939,7 +1939,7 @@ msgid "Alternative name"
 msgstr ""
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageAltForm.vue:42
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:260
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:273
 msgid "Alternative text"
 msgstr ""
 
@@ -1963,6 +1963,7 @@ msgstr ""
 msgid "An error has occurred"
 msgstr ""
 
+#: app/frontend/apps/desktop/components/Form/fields/FieldAutoComplete/useAutoCompleteChildPage.ts:47
 #: app/frontend/shared/server/apollo/handler/BaseHandler.ts:148
 msgid "An error occurred during the operation."
 msgstr ""
@@ -2080,7 +2081,7 @@ msgstr ""
 msgid "Anticon"
 msgstr ""
 
-#: db/seeds/settings.rb:6432
+#: db/seeds/settings.rb:6433
 msgid "Any (REMOTE_USER, Remote-User, X-Forwarded-User)"
 msgstr ""
 
@@ -2114,7 +2115,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/facebook.coffee:187
 #: app/assets/javascripts/app/controllers/_channel/google.coffee:261
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:325
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:326
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:167
 #: app/assets/javascripts/app/controllers/_integration/exchange.coffee:726
 msgid "App could not be verified."
@@ -2255,7 +2256,7 @@ msgstr ""
 msgid "Are you sure to remove this article?"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:151
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:152
 msgid "Are you sure you want to delete \"%s\"?"
 msgstr ""
 
@@ -2292,7 +2293,7 @@ msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:6
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:292
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:291
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:145
 #: app/assets/javascripts/app/controllers/_channel/facebook.coffee:99
 #: app/assets/javascripts/app/controllers/_channel/telegram.coffee:67
@@ -2387,7 +2388,7 @@ msgid "Article Count"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/article_translation.coffee:7
-#: db/seeds/settings.rb:6321
+#: db/seeds/settings.rb:6322
 msgid "Article Translation"
 msgstr ""
 
@@ -2439,7 +2440,7 @@ msgstr ""
 msgid "Assign signup roles"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Ticket/DragAndDropBulk/DragAndDropBulkBottomDrawer.vue:216
+#: app/frontend/apps/desktop/components/Ticket/DragAndDropBulk/DragAndDropBulkBottomDrawer.vue:210
 #: app/frontend/apps/desktop/components/Ticket/DragAndDropBulk/DragAndDropBulkConfirmation.vue:68
 msgid "Assign tickets"
 msgstr ""
@@ -2496,15 +2497,15 @@ msgstr ""
 msgid "At least one user needs to have admin permissions."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:182
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:183
 msgid "Attach another file"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:179
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:180
 msgid "Attach file"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:180
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:181
 msgid "Attach files"
 msgstr ""
 
@@ -2519,7 +2520,7 @@ msgid "Attached files"
 msgstr ""
 
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useAnswerFormSchema.ts:119
-#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:217
+#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:191
 #: app/frontend/apps/mobile/pages/ticket/views/TicketCreate.vue:339
 #: app/frontend/shared/entities/ticket/composables/useTicketEditForm.ts:338
 msgid "Attachment"
@@ -2585,7 +2586,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/ticket_overview/settings.coffee:32
 #: app/assets/javascripts/app/models/overview.coffee:15
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:115
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:111
 msgid "Attributes"
 msgstr ""
 
@@ -2724,7 +2725,7 @@ msgstr ""
 msgid "Auto Wizard"
 msgstr ""
 
-#: db/seeds/settings.rb:4911
+#: db/seeds/settings.rb:4912
 msgid "Auto close"
 msgstr ""
 
@@ -2732,7 +2733,7 @@ msgstr ""
 msgid "Auto create"
 msgstr ""
 
-#: db/seeds/settings.rb:4937
+#: db/seeds/settings.rb:4938
 msgid "Auto-close state"
 msgstr ""
 
@@ -2746,11 +2747,11 @@ msgstr ""
 msgid "Automated setup"
 msgstr ""
 
-#: db/seeds/settings.rb:6335
+#: db/seeds/settings.rb:6336
 msgid "Automatic Article Translation"
 msgstr ""
 
-#: db/seeds/settings.rb:6349
+#: db/seeds/settings.rb:6350
 msgid "Automatic Article Translation Roles"
 msgstr ""
 
@@ -2782,11 +2783,11 @@ msgstr ""
 msgid "Automatically loads the chat.css file. If you want to use your own css, just set it to false."
 msgstr ""
 
-#: app/frontend/shared/components/Form/Form.vue:1401
+#: app/frontend/shared/components/Form/Form.vue:1405
 msgid "Autosave in progress…"
 msgstr ""
 
-#: app/frontend/shared/components/Form/Form.vue:1410
+#: app/frontend/shared/components/Form/Form.vue:1414
 msgid "Autosaving is taking longer than expected…"
 msgstr ""
 
@@ -2815,6 +2816,10 @@ msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:199
 msgid "Available methods"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleActionList.vue:164
+msgid "Available once the ticket has loaded."
 msgstr ""
 
 #: app/assets/javascripts/app/views/package.jst.eco:120
@@ -2878,7 +2883,7 @@ msgstr ""
 msgid "Azure AI (legacy deployment-based endpoints)"
 msgstr ""
 
-#: db/seeds/settings.rb:3658
+#: db/seeds/settings.rb:3659
 msgid "BCC address for all outgoing emails"
 msgstr ""
 
@@ -2902,7 +2907,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:403
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:818
 #: app/assets/javascripts/app/views/generic/object_search/item_organization_members.jst.eco:5
-#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:445
+#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:485
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:403
 msgid "Back"
 msgstr ""
@@ -2915,7 +2920,7 @@ msgstr ""
 msgid "Back to overview"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:445
+#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:485
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:403
 #: app/frontend/apps/mobile/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDialog.vue:180
 msgid "Back to previous page"
@@ -2926,11 +2931,11 @@ msgstr ""
 msgid "Back to search results"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:123
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:135
 msgid "Back to the calendar"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:94
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:96
 msgid "Back to the time picker"
 msgstr ""
 
@@ -3025,7 +3030,7 @@ msgstr ""
 msgid "Bind User"
 msgstr ""
 
-#: db/seeds/settings.rb:3635
+#: db/seeds/settings.rb:3636
 msgid "Block Notifications"
 msgstr ""
 
@@ -3178,7 +3183,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/ticket_article.coffee:9
 #: app/assets/javascripts/app/views/ticket_zoom/article_new.jst.eco:58
 #: app/assets/javascripts/app/views/ticket_zoom/article_view.jst.eco:34
-#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:174
+#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:148
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleMeta/useArticleMeta.ts:126
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleMetadataDialog.vue:99
 #: app/frontend/apps/mobile/pages/ticket/views/TicketCreate.vue:258
@@ -3210,19 +3215,19 @@ msgstr ""
 msgid "CTI (generic)"
 msgstr ""
 
-#: db/seeds/settings.rb:5659
+#: db/seeds/settings.rb:5660
 msgid "CTI Token"
 msgstr ""
 
-#: db/seeds/settings.rb:5646
+#: db/seeds/settings.rb:5647
 msgid "CTI config"
 msgstr ""
 
-#: db/seeds/settings.rb:5680
+#: db/seeds/settings.rb:5681
 msgid "CTI customer last activity"
 msgstr ""
 
-#: db/seeds/settings.rb:5618
+#: db/seeds/settings.rb:5619
 msgid "CTI integration"
 msgstr ""
 
@@ -3239,8 +3244,8 @@ msgstr ""
 msgid "Calendar"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:193
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:215
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:195
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:217
 msgid "Calendar week"
 msgstr ""
 
@@ -3356,7 +3361,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarChecklist/TicketSidebarChecklistContent/ChecklistItems.vue:201
 #: app/frontend/apps/mobile/components/CommonDialogObjectForm/CommonDialogObjectForm.vue:109
 #: app/frontend/apps/mobile/components/CommonSectionPopup/CommonSectionPopup.vue:30
-#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:218
+#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:219
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:267
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:213
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:127
@@ -3399,7 +3404,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:78
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerCreate/KnowledgeBaseAnswerCreateContent.vue:238
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerEdit/KnowledgeBaseAnswerEditContent.vue:690
-#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:418
+#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:382
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketSharedDraftConflictDialog.vue:65
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSharedDraftFlyout.vue:218
 msgid "Cancel & go back"
@@ -3483,7 +3488,7 @@ msgstr ""
 msgid "Category feed"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:556
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Category order list"
 msgstr ""
 
@@ -3529,15 +3534,15 @@ msgstr ""
 msgid "Change Your Password"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/actions/TicketChangeCustomer/TicketChangeCustomerFlyout.vue:51
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarCustomer/useChangeCustomerMenuItem.ts:37
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:65
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/actions/TicketChangeCustomer/TicketChangeCustomerFlyout.vue:67
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarCustomer/useChangeCustomerMenuItem.ts:34
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:64
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketAction/TicketActionChangeCustomerDialog.vue:65
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:127
 msgid "Change customer"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:407
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:420
 #: app/frontend/shared/form/i18n/locales.ts:93
 msgid "Change date"
 msgstr ""
@@ -3651,7 +3656,7 @@ msgstr ""
 msgid "Channel Distribution"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/manage.coffee:49
+#: app/assets/javascripts/app/controllers/manage.coffee:50
 msgid "Channels"
 msgstr ""
 
@@ -3795,11 +3800,11 @@ msgstr ""
 msgid "Checkmk"
 msgstr ""
 
-#: db/seeds/settings.rb:5058
+#: db/seeds/settings.rb:5059
 msgid "Checkmk integration"
 msgstr ""
 
-#: db/seeds/settings.rb:5179
+#: db/seeds/settings.rb:5180
 msgid "Checkmk token"
 msgstr ""
 
@@ -3811,7 +3816,7 @@ msgstr ""
 msgid "Child"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:410
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:423
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:134
 #: app/frontend/shared/form/i18n/locales.ts:89
 msgid "Choose date"
@@ -3968,8 +3973,8 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonTable/CellContent/BulkCheckbox.vue:61
 #: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:432
-#: app/frontend/apps/desktop/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInput.vue:634
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelect/FieldSelectInput.vue:280
+#: app/frontend/apps/desktop/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInput.vue:664
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelect/FieldSelectInput.vue:267
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInput.vue:340
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInput.vue:151
 #: app/frontend/apps/mobile/components/Form/fields/FieldSelect/FieldSelectInput.vue:124
@@ -3977,7 +3982,7 @@ msgstr ""
 msgid "Clear selection"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:491
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:512
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDateInput.vue:120
 msgid "Clear the value"
 msgstr ""
@@ -3987,11 +3992,11 @@ msgstr ""
 msgid "Clearbit"
 msgstr ""
 
-#: db/seeds/settings.rb:5782
+#: db/seeds/settings.rb:5783
 msgid "Clearbit config"
 msgstr ""
 
-#: db/seeds/settings.rb:5756
+#: db/seeds/settings.rb:5757
 msgid "Clearbit integration"
 msgstr ""
 
@@ -4003,7 +4008,7 @@ msgstr ""
 msgid "Click here to set up a two-factor authentication method."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:61
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
 msgid "Click to edit…"
 msgstr ""
 
@@ -4037,7 +4042,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_description.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_error_modal.coffee:4
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:424
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:423
 #: app/assets/javascripts/app/controllers/_plugin/maintenance.coffee:43
 #: app/assets/javascripts/app/controllers/_settings/area_proxy.coffee:55
 #: app/assets/javascripts/app/controllers/translation.coffee:184
@@ -4083,7 +4088,7 @@ msgstr ""
 msgid "Close image preview"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonFlyout/CommonFlyout.vue:355
+#: app/frontend/apps/desktop/components/CommonFlyout/CommonFlyout.vue:412
 msgid "Close side panel"
 msgstr ""
 
@@ -4385,7 +4390,7 @@ msgstr ""
 msgid "Connect Google App"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:279
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:280
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:121
 #: app/assets/javascripts/app/views/microsoft365/index.jst.eco:8
 #: app/assets/javascripts/app/views/microsoft_graph/index.jst.eco:9
@@ -4464,7 +4469,7 @@ msgstr ""
 msgid "Content could not be loaded."
 msgstr ""
 
-#: app/services/service/image_processing/validate_decodable.rb:54
+#: app/services/service/image_processing/validate_decodable.rb:68
 msgid "Content is not a resizable image."
 msgstr ""
 
@@ -4585,7 +4590,7 @@ msgstr ""
 msgid "Copy URL"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseAnswerTopBarHeader.vue:183
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseAnswerTopBarHeader.vue:180
 msgid "Copy answer title"
 msgstr ""
 
@@ -4739,7 +4744,7 @@ msgstr ""
 msgid "Could not set two-factor authentication method as default"
 msgstr ""
 
-#: lib/telegram_helper.rb:23
+#: lib/telegram_helper.rb:24
 msgid "Could not verify the bot with Telegram."
 msgstr ""
 
@@ -4778,11 +4783,11 @@ msgstr ""
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:8
 #: app/assets/javascripts/app/views/widget/shared_draft.jst.eco:4
 #: app/frontend/apps/desktop/components/Form/fields/FieldGroupPermissions/FieldGroupPermissionsInput.vue:42
-#: app/frontend/apps/desktop/entities/user/composables/useUserCreate.ts:72
+#: app/frontend/apps/desktop/entities/user/composables/useUserCreate.ts:73
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerCreate/KnowledgeBaseAnswerCreateContent.vue:252
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseCategoryFlyout/KnowledgeBaseCategoryFlyout.vue:192
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingNewAccessTokenFlyout.vue:114
-#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:305
+#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:394
 #: app/frontend/apps/mobile/pages/ticket/views/TicketCreate.vue:496
 msgid "Create"
 msgstr ""
@@ -4859,7 +4864,7 @@ msgstr ""
 msgid "Create new Customer"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:305
+#: app/frontend/apps/desktop/pages/ticket/composables/useTicketCreateCustomer.ts:18
 #: app/frontend/apps/mobile/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:71
 msgid "Create new customer"
 msgstr ""
@@ -5273,7 +5278,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/dashboard/routes.ts:31
 #: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:150
 #: db/seeds/permissions.rb:203
-#: db/seeds/settings.rb:5876
+#: db/seeds/settings.rb:5877
 msgid "Dashboard"
 msgstr ""
 
@@ -5368,7 +5373,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/generic/timer.jst.eco:7
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:92
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:98
 msgid "Day"
 msgstr ""
 
@@ -5390,11 +5395,11 @@ msgstr ""
 msgid "December"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:316
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:319
 msgid "Decrement hours value"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:344
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:347
 msgid "Decrement minutes value"
 msgstr ""
 
@@ -5417,7 +5422,7 @@ msgstr ""
 msgid "DeepL"
 msgstr ""
 
-#: db/seeds/settings.rb:6291
+#: db/seeds/settings.rb:6292
 msgid "DeepL Config"
 msgstr ""
 
@@ -5452,7 +5457,7 @@ msgstr ""
 msgid "Default Notifications"
 msgstr ""
 
-#: db/seeds/settings.rb:3794
+#: db/seeds/settings.rb:3795
 msgid "Default Screen"
 msgstr ""
 
@@ -5465,7 +5470,7 @@ msgstr ""
 msgid "Default at Signup"
 msgstr ""
 
-#: db/seeds/settings.rb:4458
+#: db/seeds/settings.rb:4459
 msgid "Default calendar tickets subscriptions"
 msgstr ""
 
@@ -5513,35 +5518,35 @@ msgstr ""
 msgid "Define an exception of \"automatic assignment\" for certain users (e.g. executives)."
 msgstr ""
 
-#: db/seeds/settings.rb:3930
+#: db/seeds/settings.rb:3931
 msgid "Define if asciifolding analyzer should be used in Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3882
+#: db/seeds/settings.rb:3883
 msgid "Define max. attachment size for Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3894
+#: db/seeds/settings.rb:3895
 msgid "Define max. payload size for Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3918
+#: db/seeds/settings.rb:3919
 msgid "Define model configuration for Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3906
+#: db/seeds/settings.rb:3907
 msgid "Define pipeline name for Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:4670
+#: db/seeds/settings.rb:4671
 msgid "Define postmaster filter to check if follow-ups get created (based on admin settings)."
 msgstr ""
 
-#: db/seeds/settings.rb:4566
+#: db/seeds/settings.rb:4567
 msgid "Define postmaster filter to import archive mailboxes."
 msgstr ""
 
-#: db/seeds/settings.rb:4563
+#: db/seeds/settings.rb:4564
 msgid "Define postmaster filter."
 msgstr ""
 
@@ -5573,67 +5578,67 @@ msgstr ""
 msgid "Define which ticket article(s) should be analyzed."
 msgstr ""
 
-#: db/seeds/settings.rb:3858
+#: db/seeds/settings.rb:3859
 msgid "Defines Elasticsearch SSL verification."
 msgstr ""
 
-#: db/seeds/settings.rb:3846
+#: db/seeds/settings.rb:3847
 msgid "Defines Elasticsearch index name."
 msgstr ""
 
-#: db/seeds/settings.rb:4179
+#: db/seeds/settings.rb:4180
 msgid "Defines Freshdesk endpoint authentication API key."
 msgstr ""
 
-#: db/seeds/settings.rb:3834
+#: db/seeds/settings.rb:3835
 msgid "Defines HTTP basic auth password of Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3822
+#: db/seeds/settings.rb:3823
 msgid "Defines HTTP basic auth user of Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:4071
+#: db/seeds/settings.rb:4072
 msgid "Defines HTTP basic authentication password (only if OTRS is protected via HTTP basic auth)."
 msgstr ""
 
-#: db/seeds/settings.rb:4049
+#: db/seeds/settings.rb:4050
 msgid "Defines HTTP basic authentication user (only if OTRS is protected via HTTP basic auth)."
 msgstr ""
 
-#: db/seeds/settings.rb:4243
+#: db/seeds/settings.rb:4244
 msgid "Defines Kayako endpoint authentication password."
 msgstr ""
 
-#: db/seeds/settings.rb:4222
+#: db/seeds/settings.rb:4223
 msgid "Defines Kayako endpoint authentication user."
 msgstr ""
 
-#: db/seeds/settings.rb:4027
+#: db/seeds/settings.rb:4028
 msgid "Defines OTRS endpoint authentication key."
 msgstr ""
 
-#: db/seeds/settings.rb:4114
+#: db/seeds/settings.rb:4115
 msgid "Defines Zendesk endpoint authentication API key."
 msgstr ""
 
-#: db/seeds/settings.rb:4136
+#: db/seeds/settings.rb:4137
 msgid "Defines Zendesk endpoint authentication user."
 msgstr ""
 
-#: db/seeds/settings.rb:4158
+#: db/seeds/settings.rb:4159
 msgid "Defines a Freshdesk endpoint to import users, tickets, states, and articles."
 msgstr ""
 
-#: db/seeds/settings.rb:4201
+#: db/seeds/settings.rb:4202
 msgid "Defines a Kayako endpoint to import users, tickets, states, and articles."
 msgstr ""
 
-#: db/seeds/settings.rb:4093
+#: db/seeds/settings.rb:4094
 msgid "Defines a Zendesk endpoint to import users, tickets, states, and articles."
 msgstr ""
 
-#: db/seeds/settings.rb:5877
+#: db/seeds/settings.rb:5878
 msgid "Defines a dashboard stats backend that gets scheduled automatically."
 msgstr ""
 
@@ -5653,7 +5658,7 @@ msgstr ""
 msgid "Defines after how many failed logins accounts will be deactivated."
 msgstr ""
 
-#: db/seeds/settings.rb:4006
+#: db/seeds/settings.rb:4007
 msgid "Defines an OTRS endpoint to import users, tickets, states, and articles."
 msgstr ""
 
@@ -5669,11 +5674,11 @@ msgstr ""
 msgid "Defines an optional icon of this priority in ticket tables. Important will be rendered with an exclamation point, while low priority with a downwards arrow."
 msgstr ""
 
-#: db/seeds/settings.rb:3870
+#: db/seeds/settings.rb:3871
 msgid "Defines attachment extensions which will be ignored by Elasticsearch."
 msgstr ""
 
-#: db/seeds/settings.rb:3810
+#: db/seeds/settings.rb:3811
 msgid "Defines endpoint of Elasticsearch."
 msgstr ""
 
@@ -5701,51 +5706,51 @@ msgstr ""
 msgid "Defines how user names are displayed in dropdowns, overviews and selection fields."
 msgstr ""
 
-#: db/seeds/settings.rb:5061
+#: db/seeds/settings.rb:5062
 msgid "Defines if Checkmk (https://checkmk.com/) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5759
+#: db/seeds/settings.rb:5760
 msgid "Defines if Clearbit (http://www.clearbit.com) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5348
+#: db/seeds/settings.rb:5349
 msgid "Defines if Exchange is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:4865
+#: db/seeds/settings.rb:4866
 msgid "Defines if Icinga (http://www.icinga.org) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5996
+#: db/seeds/settings.rb:5997
 msgid "Defines if Knowledge Base navbar button is enabled for users without Knowledge Base permission."
 msgstr ""
 
-#: db/seeds/settings.rb:5981
+#: db/seeds/settings.rb:5982
 msgid "Defines if Knowledge Base navbar button is enabled."
 msgstr ""
 
-#: db/seeds/settings.rb:5295
+#: db/seeds/settings.rb:5296
 msgid "Defines if LDAP is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5194
+#: db/seeds/settings.rb:5195
 msgid "Defines if Monit (https://mmonit.com/monit/) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:4963
+#: db/seeds/settings.rb:4964
 msgid "Defines if Nagios (http://www.nagios.org) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6180
+#: db/seeds/settings.rb:6181
 msgid "Defines if PGP encryption is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5696
+#: db/seeds/settings.rb:5697
 msgid "Defines if Placetel (http://www.placetel.de) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6110
+#: db/seeds/settings.rb:6111
 msgid "Defines if S/MIME encryption is enabled or not."
 msgstr ""
 
@@ -5753,7 +5758,7 @@ msgstr ""
 msgid "Defines if a customer can create tickets via the web interface."
 msgstr ""
 
-#: db/seeds/settings.rb:6264
+#: db/seeds/settings.rb:6265
 msgid "Defines if a translation service is configured."
 msgstr ""
 
@@ -5769,7 +5774,7 @@ msgstr ""
 msgid "Defines if calendar weeks are shown in the picker of date/datetime fields to easily select the correct date."
 msgstr ""
 
-#: db/seeds/settings.rb:5621
+#: db/seeds/settings.rb:5622
 msgid "Defines if generic CTI integration is enabled or not."
 msgstr ""
 
@@ -5777,15 +5782,15 @@ msgstr ""
 msgid "Defines if recovery codes can be used by users in the event they lose access to other two-factor authentication methods."
 msgstr ""
 
-#: db/seeds/settings.rb:5538
+#: db/seeds/settings.rb:5539
 msgid "Defines if sipgate.io (http://www.sipgate.io) is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6222
+#: db/seeds/settings.rb:6223
 msgid "Defines if system notification emails are PGP signed."
 msgstr ""
 
-#: db/seeds/settings.rb:6152
+#: db/seeds/settings.rb:6153
 msgid "Defines if system notification emails are S/MIME signed."
 msgstr ""
 
@@ -5793,15 +5798,15 @@ msgstr ""
 msgid "Defines if the AI provider is configured."
 msgstr ""
 
-#: db/seeds/settings.rb:5457
+#: db/seeds/settings.rb:5458
 msgid "Defines if the GitHub (http://www.github.com) integration is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:5415
+#: db/seeds/settings.rb:5416
 msgid "Defines if the GitLab (http://www.gitlab.com) integration is enabled or not."
 msgstr ""
 
-#: db/seeds/settings.rb:6250
+#: db/seeds/settings.rb:6251
 msgid "Defines if the PGP recipient alias configuration is enabled or not."
 msgstr ""
 
@@ -5829,7 +5834,7 @@ msgstr ""
 msgid "Defines if the email should be displayed in the result of the user/organization widget."
 msgstr ""
 
-#: db/seeds/settings.rb:5375
+#: db/seeds/settings.rb:5376
 msgid "Defines if the i-doit (https://www.i-doit.org/) integration is enabled or not."
 msgstr ""
 
@@ -5841,7 +5846,7 @@ msgstr ""
 msgid "Defines if the ticket conditions editor supports regular expression operators for triggers and ticket auto assignment."
 msgstr ""
 
-#: db/seeds/settings.rb:4398
+#: db/seeds/settings.rb:4399
 msgid "Defines if the time accounting types are enabled."
 msgstr ""
 
@@ -5857,111 +5862,111 @@ msgstr ""
 msgid "Defines if tickets can be created via web form."
 msgstr ""
 
-#: db/seeds/settings.rb:4914
+#: db/seeds/settings.rb:4915
 msgid "Defines if tickets should be closed if service is recovered."
 msgstr ""
 
-#: db/seeds/settings.rb:4722
+#: db/seeds/settings.rb:4723
 msgid "Defines postmaster filter for filters managed via admin interface."
 msgstr ""
 
-#: db/seeds/settings.rb:4579
+#: db/seeds/settings.rb:4580
 msgid "Defines postmaster filter to check if email has been created by Zammad itself and will set the article sender."
 msgstr ""
 
-#: db/seeds/settings.rb:4592
+#: db/seeds/settings.rb:4593
 msgid "Defines postmaster filter to check if the email is a self-created notification email, then ignore it to prevent email loops."
 msgstr ""
 
-#: db/seeds/settings.rb:4631
+#: db/seeds/settings.rb:4632
 msgid "Defines postmaster filter to handle secure mailing."
 msgstr ""
 
-#: db/seeds/settings.rb:4813
+#: db/seeds/settings.rb:4814
 msgid "Defines postmaster filter to identify Jira mails for correct follow-ups."
 msgstr ""
 
-#: db/seeds/settings.rb:4787
+#: db/seeds/settings.rb:4788
 msgid "Defines postmaster filter to identify ServiceNow mails for correct follow-ups."
 msgstr ""
 
-#: db/seeds/settings.rb:4501
+#: db/seeds/settings.rb:4502
 msgid "Defines postmaster filter to identify auto responses to prevent auto replies from Zammad."
 msgstr ""
 
-#: db/seeds/settings.rb:4527
+#: db/seeds/settings.rb:4528
 msgid "Defines postmaster filter to identify follow-up ticket for merged tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:4514
+#: db/seeds/settings.rb:4515
 msgid "Defines postmaster filter to identify follow-ups (based on admin settings)."
 msgstr ""
 
-#: db/seeds/settings.rb:4657
+#: db/seeds/settings.rb:4658
 msgid "Defines postmaster filter to identify out-of-office emails for follow-up detection and keeping current ticket state."
 msgstr ""
 
-#: db/seeds/settings.rb:4696
+#: db/seeds/settings.rb:4697
 msgid "Defines postmaster filter to identify postmaster bounces; and disables sending notification if delivery fails permanently."
 msgstr ""
 
-#: db/seeds/settings.rb:4683
+#: db/seeds/settings.rb:4684
 msgid "Defines postmaster filter to identify postmaster bounces; and handles them as follow-up of the original tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:4709
+#: db/seeds/settings.rb:4710
 msgid "Defines postmaster filter to identify postmaster bounces; and reopens tickets if delivery fails permanently."
 msgstr ""
 
-#: db/seeds/settings.rb:4618
+#: db/seeds/settings.rb:4619
 msgid "Defines postmaster filter to identify sender user."
 msgstr ""
 
-#: db/seeds/settings.rb:4605
+#: db/seeds/settings.rb:4606
 msgid "Defines postmaster filter to identify session user."
 msgstr ""
 
-#: db/seeds/settings.rb:4852
+#: db/seeds/settings.rb:4853
 msgid "Defines postmaster filter to identify ticket group."
 msgstr ""
 
-#: db/seeds/settings.rb:4761
+#: db/seeds/settings.rb:4762
 msgid "Defines postmaster filter to manage Checkmk (http://mathias-kettner.com/check_mk.html) emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4735
+#: db/seeds/settings.rb:4736
 msgid "Defines postmaster filter to manage Icinga (http://www.icinga.org) emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4774
+#: db/seeds/settings.rb:4775
 msgid "Defines postmaster filter to manage Monit (https://mmonit.com/monit/) emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4748
+#: db/seeds/settings.rb:4749
 msgid "Defines postmaster filter to manage Nagios (http://www.nagios.org) emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4488
+#: db/seeds/settings.rb:4489
 msgid "Defines postmaster filter to remove X-Zammad headers from untrustworthy sources."
 msgstr ""
 
-#: db/seeds/settings.rb:4644
+#: db/seeds/settings.rb:4645
 msgid "Defines postmaster filter to remove references to local attachments from incoming emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4540
+#: db/seeds/settings.rb:4541
 msgid "Defines postmaster filter to set the owner (based on group follow up assignment)."
 msgstr ""
 
-#: db/seeds/settings.rb:4553
+#: db/seeds/settings.rb:4554
 msgid "Defines postmaster filter to set the sender/from of emails based on reply-to header."
 msgstr ""
 
-#: db/seeds/settings.rb:4839
+#: db/seeds/settings.rb:4840
 msgid "Defines postmaster filter which sets the articles visibility to internal if it is a rely to an internal article or the last outgoing email is internal."
 msgstr ""
 
-#: db/seeds/settings.rb:4485
+#: db/seeds/settings.rb:4486
 msgid "Defines postmaster filter."
 msgstr ""
 
@@ -5969,11 +5974,11 @@ msgstr ""
 msgid "Defines pretty date format."
 msgstr ""
 
-#: db/seeds/settings.rb:5864
+#: db/seeds/settings.rb:5865
 msgid "Defines processing timeout for the html sanitizer."
 msgstr ""
 
-#: db/seeds/settings.rb:5496
+#: db/seeds/settings.rb:5497
 msgid "Defines sync transaction backend."
 msgstr ""
 
@@ -5981,27 +5986,27 @@ msgstr ""
 msgid "Defines the CAPTCHA provider used to protect the web form. Leave empty to disable. The list of available providers is derived from the registered FormSpamProtection::Captcha backends."
 msgstr ""
 
-#: db/seeds/settings.rb:5852
+#: db/seeds/settings.rb:5853
 msgid "Defines the CSS font information for HTML emails."
 msgstr ""
 
-#: db/seeds/settings.rb:5649
+#: db/seeds/settings.rb:5650
 msgid "Defines the CTI config."
 msgstr ""
 
-#: db/seeds/settings.rb:5182
+#: db/seeds/settings.rb:5183
 msgid "Defines the Checkmk token for allowing updates."
 msgstr ""
 
-#: db/seeds/settings.rb:5785
+#: db/seeds/settings.rb:5786
 msgid "Defines the Clearbit config."
 msgstr ""
 
-#: db/seeds/settings.rb:5335
+#: db/seeds/settings.rb:5336
 msgid "Defines the Exchange OAuth config."
 msgstr ""
 
-#: db/seeds/settings.rb:5322
+#: db/seeds/settings.rb:5323
 msgid "Defines the Exchange config."
 msgstr ""
 
@@ -6009,19 +6014,19 @@ msgstr ""
 msgid "Defines the HTTP protocol of your instance."
 msgstr ""
 
-#: db/seeds/settings.rb:6208
+#: db/seeds/settings.rb:6209
 msgid "Defines the PGP config."
 msgstr ""
 
-#: db/seeds/settings.rb:5724
+#: db/seeds/settings.rb:5725
 msgid "Defines the Placetel config."
 msgstr ""
 
-#: db/seeds/settings.rb:6138
+#: db/seeds/settings.rb:6139
 msgid "Defines the S/MIME config."
 msgstr ""
 
-#: db/seeds/settings.rb:5838
+#: db/seeds/settings.rb:5839
 msgid "Defines the agent limit."
 msgstr ""
 
@@ -6057,15 +6062,15 @@ msgstr ""
 msgid "Defines the configuration how many articles can be created in a minute range per ticket."
 msgstr ""
 
-#: db/seeds/settings.rb:4380
+#: db/seeds/settings.rb:4381
 msgid "Defines the custom unit to be shown next to the time accounting input field."
 msgstr ""
 
-#: db/seeds/settings.rb:4461
+#: db/seeds/settings.rb:4462
 msgid "Defines the default calendar tickets subscription settings."
 msgstr ""
 
-#: db/seeds/settings.rb:3797
+#: db/seeds/settings.rb:3798
 msgid "Defines the default screen."
 msgstr ""
 
@@ -6077,7 +6082,7 @@ msgstr ""
 msgid "Defines the default system timezone."
 msgstr ""
 
-#: db/seeds/settings.rb:4416
+#: db/seeds/settings.rb:4417
 msgid "Defines the default time accounting type."
 msgstr ""
 
@@ -6085,7 +6090,7 @@ msgstr ""
 msgid "Defines the default visibility for new notes."
 msgstr ""
 
-#: db/seeds/settings.rb:5683
+#: db/seeds/settings.rb:5684
 msgid "Defines the duration of customer activity (in seconds) on a call until the user profile dialog is shown."
 msgstr ""
 
@@ -6097,7 +6102,7 @@ msgstr ""
 msgid "Defines the fully qualified domain name of the system. This setting is used as a variable, #{setting.fqdn} which is found in all forms of messaging used by the application, to build links to the tickets within your system."
 msgstr ""
 
-#: db/seeds/settings.rb:5110
+#: db/seeds/settings.rb:5111
 msgid "Defines the group of created tickets."
 msgstr ""
 
@@ -6105,11 +6110,11 @@ msgstr ""
 msgid "Defines the group of tickets created via web form."
 msgstr ""
 
-#: db/seeds/settings.rb:5402
+#: db/seeds/settings.rb:5403
 msgid "Defines the i-doit config."
 msgstr ""
 
-#: db/seeds/settings.rb:4279
+#: db/seeds/settings.rb:4280
 msgid "Defines the log levels for various logging actions of the Sequencer."
 msgstr ""
 
@@ -6153,15 +6158,15 @@ msgstr ""
 msgid "Defines the random application secret."
 msgstr ""
 
-#: db/seeds/settings.rb:4891
+#: db/seeds/settings.rb:4892
 msgid "Defines the sender email address of Icinga emails."
 msgstr ""
 
-#: db/seeds/settings.rb:4989
+#: db/seeds/settings.rb:4990
 msgid "Defines the sender email address of Nagios emails."
 msgstr ""
 
-#: db/seeds/settings.rb:5087
+#: db/seeds/settings.rb:5088
 msgid "Defines the sender email address of the service emails."
 msgstr ""
 
@@ -6177,11 +6182,11 @@ msgstr ""
 msgid "Defines the session timeout for inactivity of users. Based on the assigned permissions the highest timeout value will be used, otherwise the default."
 msgstr ""
 
-#: db/seeds/settings.rb:5587
+#: db/seeds/settings.rb:5588
 msgid "Defines the sipgate.io config."
 msgstr ""
 
-#: db/seeds/settings.rb:4940
+#: db/seeds/settings.rb:4941
 msgid "Defines the state of auto-closed tickets."
 msgstr ""
 
@@ -6197,40 +6202,40 @@ msgstr ""
 msgid "Defines the ticket states used for lookups."
 msgstr ""
 
-#: db/seeds/settings.rb:6009
+#: db/seeds/settings.rb:6010
 msgid "Defines the timeframe during which a self-created note can be deleted."
 msgstr ""
 
-#: db/seeds/settings.rb:5738
+#: db/seeds/settings.rb:5739
 msgid "Defines the token for Placetel."
 msgstr ""
 
-#: db/seeds/settings.rb:5525
+#: db/seeds/settings.rb:5526
 msgid "Defines the transaction backend to detect customer signatures in emails."
 msgstr ""
 
-#: db/seeds/settings.rb:5499
+#: db/seeds/settings.rb:5500
 msgid "Defines the transaction backend to execute triggers."
 msgstr ""
 
-#: db/seeds/settings.rb:5512
+#: db/seeds/settings.rb:5513
 msgid "Defines the transaction backend to send agent notifications."
 msgstr ""
 
-#: db/seeds/settings.rb:5811
+#: db/seeds/settings.rb:5812
 msgid "Defines the transaction backend which detects caller IDs in objects and stores them for CTI lookups."
 msgstr ""
 
-#: db/seeds/settings.rb:5824
+#: db/seeds/settings.rb:5825
 msgid "Defines the transaction backend which executes time based triggers."
 msgstr ""
 
-#: db/seeds/settings.rb:5798
+#: db/seeds/settings.rb:5799
 msgid "Defines the transaction backend which will enrich customer and organization information from Clearbit (http://www.clearbit.com)."
 msgstr ""
 
 #: app/assets/javascripts/app/views/time_accounting/settings.jst.eco:14
-#: db/seeds/settings.rb:4362
+#: db/seeds/settings.rb:4363
 msgid "Defines the unit to be shown next to the time accounting input field."
 msgstr ""
 
@@ -6242,7 +6247,7 @@ msgstr ""
 msgid "Defines the warning title that is shown when a matching ticket is present."
 msgstr ""
 
-#: db/seeds/settings.rb:5509
+#: db/seeds/settings.rb:5510
 msgid "Defines transaction backend."
 msgstr ""
 
@@ -6262,7 +6267,7 @@ msgstr ""
 msgid "Defines which roles are allowed to access the desktop BETA UI switch."
 msgstr ""
 
-#: db/seeds/settings.rb:6423
+#: db/seeds/settings.rb:6424
 msgid "Defines which source Zammad reads the user login of an SSO request from. Any other source is ignored."
 msgstr ""
 
@@ -6274,11 +6279,11 @@ msgstr ""
 msgid "Defines which tickets can use the ticket summary sidebar."
 msgstr ""
 
-#: db/seeds/settings.rb:6279
+#: db/seeds/settings.rb:6280
 msgid "Defines which translation provider is active."
 msgstr ""
 
-#: db/seeds/settings.rb:6352
+#: db/seeds/settings.rb:6353
 msgid "Defines which user roles automatic article translation applies to."
 msgstr ""
 
@@ -6323,7 +6328,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSharedDraftFlyout.vue:226
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/delete.ts:11
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:151
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:153
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:154
 msgid "Delete"
 msgstr ""
 
@@ -6731,7 +6736,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonConfirmationDialog/CommonConfirmationDialog.vue:56
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerCreate/KnowledgeBaseAnswerCreateContent.vue:235
-#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:415
+#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:379
 #: app/frontend/apps/mobile/components/CommonDialogObjectForm/CommonDialogObjectForm.vue:65
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:73
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketAction/TicketActionChangeCustomerDialog.vue:36
@@ -6902,10 +6907,10 @@ msgstr ""
 msgid "Don't synchronize"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:293
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
 #: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
-#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:243
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:367
+#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:139
 msgid "Done"
@@ -6979,7 +6984,7 @@ msgstr ""
 msgid "Download file: %s"
 msgstr ""
 
-#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:97
+#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:100
 msgid "Download original email"
 msgstr ""
 
@@ -6990,7 +6995,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/ticket_zoom/email_unprocessable.jst.eco:6
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/UnprocessableEmailWarning.vue:50
-#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:108
+#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:111
 msgid "Download raw email"
 msgstr ""
 
@@ -7040,18 +7045,18 @@ msgstr ""
 msgid "Drag here to cancel"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:205
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:204
 msgid "Drop file here"
 msgstr ""
 
 #: app/assets/javascripts/app/views/generic/attachment.jst.eco:28
 #: app/assets/javascripts/app/views/knowledge_base/sidebar/attachments.jst.eco:44
 #: app/assets/javascripts/app/views/ticket_zoom/article_new.jst.eco:119
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:205
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:204
 msgid "Drop files here"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:194
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:191
 msgid "Drop image file here"
 msgstr ""
 
@@ -7067,7 +7072,7 @@ msgstr ""
 msgid "Duplicate Detection"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:459
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:458
 msgid "Duplicate Email Address"
 msgstr ""
 
@@ -7217,47 +7222,47 @@ msgstr ""
 msgid "Editor"
 msgstr ""
 
-#: db/seeds/settings.rb:3927
+#: db/seeds/settings.rb:3928
 msgid "Elasticsearch Asciifolding Configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:3867
+#: db/seeds/settings.rb:3868
 msgid "Elasticsearch Attachment Extensions"
 msgstr ""
 
-#: db/seeds/settings.rb:3879
+#: db/seeds/settings.rb:3880
 msgid "Elasticsearch Attachment Size"
 msgstr ""
 
-#: db/seeds/settings.rb:3843
+#: db/seeds/settings.rb:3844
 msgid "Elasticsearch Endpoint Index"
 msgstr ""
 
-#: db/seeds/settings.rb:3831
+#: db/seeds/settings.rb:3832
 msgid "Elasticsearch Endpoint Password"
 msgstr ""
 
-#: db/seeds/settings.rb:3807
+#: db/seeds/settings.rb:3808
 msgid "Elasticsearch Endpoint URL"
 msgstr ""
 
-#: db/seeds/settings.rb:3819
+#: db/seeds/settings.rb:3820
 msgid "Elasticsearch Endpoint User"
 msgstr ""
 
-#: db/seeds/settings.rb:3915
+#: db/seeds/settings.rb:3916
 msgid "Elasticsearch Model Configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:3903
+#: db/seeds/settings.rb:3904
 msgid "Elasticsearch Pipeline Name"
 msgstr ""
 
-#: db/seeds/settings.rb:3855
+#: db/seeds/settings.rb:3856
 msgid "Elasticsearch SSL verification"
 msgstr ""
 
-#: db/seeds/settings.rb:3891
+#: db/seeds/settings.rb:3892
 msgid "Elasticsearch Total Payload Size"
 msgstr ""
 
@@ -7294,7 +7299,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/GuidedSetupImportSourceKayako.vue:34
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/GuidedSetupImportSourceZendesk.vue:34
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/article-type/plugins/email.ts:11
-#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:137
+#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:140
 #: db/seeds/object_manager_attributes.rb:923
 #: db/seeds/permissions.rb:131
 #: public/assets/form/form.js:32
@@ -7331,7 +7336,7 @@ msgstr ""
 msgid "Email Accounts"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:389
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:388
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:201
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:126
 #: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:68
@@ -7346,8 +7351,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:162
 #: app/assets/javascripts/app/views/channel/email_notification_wizard.jst.eco:8
-#: app/assets/javascripts/app/views/channel_account/list.jst.eco:134
-#: app/assets/javascripts/app/views/channel_account/notification.jst.eco:1
+#: app/assets/javascripts/app/views/channel_account/list.jst.eco:133
 #: app/assets/javascripts/app/views/getting_started/email_notification.jst.eco:6
 msgid "Email Notification"
 msgstr ""
@@ -7484,12 +7488,12 @@ msgstr ""
 msgid "Enable AI provider"
 msgstr ""
 
-#: db/seeds/settings.rb:3745
+#: db/seeds/settings.rb:3746
 msgid "Enable Chat"
 msgstr ""
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:27
-#: db/seeds/settings.rb:3700
+#: db/seeds/settings.rb:3701
 msgid "Enable REST API access using the username/email address and password for the authentication user."
 msgstr ""
 
@@ -7497,7 +7501,7 @@ msgstr ""
 msgid "Enable REST API using tokens (not username/email address and password). All users need to create their own access tokens in the user profile."
 msgstr ""
 
-#: db/seeds/settings.rb:3675
+#: db/seeds/settings.rb:3676
 msgid "Enable REST API using tokens (not username/email address and password). Each user needs to create its own access tokens in user profile."
 msgstr ""
 
@@ -7557,7 +7561,7 @@ msgstr ""
 msgid "Enable or disable self-shutdown of Zammad processes after significant configuration changes. This should only be used if the controlling process manager like systemd or docker supports an automatic restart policy."
 msgstr ""
 
-#: db/seeds/settings.rb:6338
+#: db/seeds/settings.rb:6339
 msgid "Enable or disable the automatic translation of ticket articles when an agent opens a ticket."
 msgstr ""
 
@@ -7577,7 +7581,7 @@ msgstr ""
 msgid "Enable or disable the ticket summary."
 msgstr ""
 
-#: db/seeds/settings.rb:6324
+#: db/seeds/settings.rb:6325
 msgid "Enable or disable the translation of ticket articles."
 msgstr ""
 
@@ -7642,7 +7646,7 @@ msgstr ""
 msgid "Enable ticket summary for following matching tickets."
 msgstr ""
 
-#: db/seeds/settings.rb:4317
+#: db/seeds/settings.rb:4318
 msgid "Enable time accounting."
 msgstr ""
 
@@ -7650,7 +7654,7 @@ msgstr ""
 msgid "Enable/disable inline translations"
 msgstr ""
 
-#: db/seeds/settings.rb:3748
+#: db/seeds/settings.rb:3749
 msgid "Enable/disable online chat."
 msgstr ""
 
@@ -8116,15 +8120,15 @@ msgstr ""
 msgid "Exchange"
 msgstr ""
 
-#: db/seeds/settings.rb:5332
+#: db/seeds/settings.rb:5333
 msgid "Exchange OAuth"
 msgstr ""
 
-#: db/seeds/settings.rb:5319
+#: db/seeds/settings.rb:5320
 msgid "Exchange config"
 msgstr ""
 
-#: db/seeds/settings.rb:5345
+#: db/seeds/settings.rb:5346
 msgid "Exchange integration"
 msgstr ""
 
@@ -8247,7 +8251,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/facebook/list.jst.eco:3
 #: app/controllers/first_steps_controller.rb:27
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:38
-#: app/frontend/shared/entities/ticket-article/action/plugins/facebook.ts:47
+#: app/frontend/shared/entities/ticket-article/action/plugins/facebook.ts:48
 #: db/seeds/permissions.rb:167
 #: db/seeds/settings.rb:1511
 msgid "Facebook"
@@ -8312,7 +8316,7 @@ msgstr ""
 msgid "Failed to load content."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:371
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:370
 msgid "Failed to roll back the migration of the channel!"
 msgstr ""
 
@@ -8407,7 +8411,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_settings/area_logo.coffee:39
 #: app/assets/javascripts/app/controllers/getting_started/base.coffee:79
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:79
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:76
 msgid "File too big, max. %s MB allowed."
 msgstr ""
 
@@ -8539,7 +8543,7 @@ msgstr ""
 msgid "Fit to screen"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:289
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:302
 msgid "Fit to width"
 msgstr ""
 
@@ -8583,7 +8587,7 @@ msgstr ""
 msgid "Follow up"
 msgstr ""
 
-#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:81
+#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:83
 msgid "Follow up to all"
 msgstr ""
 
@@ -8775,7 +8779,7 @@ msgstr ""
 msgid "Format as ||italic||"
 msgstr ""
 
-#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:68
+#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:69
 msgid "Forward"
 msgstr ""
 
@@ -8986,11 +8990,11 @@ msgstr ""
 msgid "GitHub OAuth Applications"
 msgstr ""
 
-#: db/seeds/settings.rb:5481
+#: db/seeds/settings.rb:5482
 msgid "GitHub config"
 msgstr ""
 
-#: db/seeds/settings.rb:5454
+#: db/seeds/settings.rb:5455
 msgid "GitHub integration"
 msgstr ""
 
@@ -9019,11 +9023,11 @@ msgstr ""
 msgid "GitLab Applications"
 msgstr ""
 
-#: db/seeds/settings.rb:5439
+#: db/seeds/settings.rb:5440
 msgid "GitLab config"
 msgstr ""
 
-#: db/seeds/settings.rb:5412
+#: db/seeds/settings.rb:5413
 msgid "GitLab integration"
 msgstr ""
 
@@ -9067,7 +9071,7 @@ msgstr ""
 msgid "Go Back"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Ticket/DragAndDropBulk/DragAndDropBulkBottomDrawer.vue:227
+#: app/frontend/apps/desktop/components/Ticket/DragAndDropBulk/DragAndDropBulkBottomDrawer.vue:221
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfigurationWizard.vue:62
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupActionFooter.vue:85
 #: app/frontend/apps/mobile/components/CommonBackButton/CommonBackButton.vue:41
@@ -9083,8 +9087,8 @@ msgstr ""
 msgid "Go inside group"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:98
-#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:69
+#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:97
+#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:66
 msgid "Go to knowledge base"
 msgstr ""
 
@@ -9269,11 +9273,11 @@ msgstr ""
 msgid "HMAC signature token"
 msgstr ""
 
-#: db/seeds/settings.rb:5849
+#: db/seeds/settings.rb:5850
 msgid "HTML Email CSS Font"
 msgstr ""
 
-#: db/seeds/settings.rb:5861
+#: db/seeds/settings.rb:5862
 msgid "HTML Sanitizer Processing Timeout"
 msgstr ""
 
@@ -9551,11 +9555,11 @@ msgstr ""
 msgid "Highlighting is inactive."
 msgstr ""
 
-#: db/seeds/settings.rb:6025
+#: db/seeds/settings.rb:6026
 msgid "Highlights if the note a user is writing is public or private"
 msgstr ""
 
-#: db/seeds/settings.rb:6022
+#: db/seeds/settings.rb:6023
 msgid "Hint for adding an article to an existing ticket."
 msgstr ""
 
@@ -9565,7 +9569,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:58
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:121
 msgid "History"
@@ -9625,8 +9629,8 @@ msgid "Hour(s)"
 msgstr ""
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:5
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:95
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:101
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:241
 msgid "Hours"
 msgstr ""
 
@@ -9691,7 +9695,7 @@ msgstr ""
 msgid "IP address"
 msgstr ""
 
-#: db/seeds/settings.rb:6406
+#: db/seeds/settings.rb:6407
 msgid "IP addresses or CIDR ranges that may sign in via SSO, separated by commas. Matched against the client address Zammad determines for the request, so /auth/sso must only be reachable through the authenticating proxy."
 msgstr ""
 
@@ -9699,7 +9703,7 @@ msgstr ""
 msgid "Icinga"
 msgstr ""
 
-#: db/seeds/settings.rb:4862
+#: db/seeds/settings.rb:4863
 msgid "Icinga integration"
 msgstr ""
 
@@ -9730,7 +9734,7 @@ msgstr ""
 msgid "Identifier of the chat topic."
 msgstr ""
 
-#: db/seeds/settings.rb:3775
+#: db/seeds/settings.rb:3776
 msgid "Idle timeout in seconds until agent is set offline automatically."
 msgstr ""
 
@@ -9757,7 +9761,7 @@ msgstr ""
 msgid "If the sender is an agent, set the first user in the recipient list as the customer."
 msgstr ""
 
-#: db/seeds/settings.rb:3638
+#: db/seeds/settings.rb:3639
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr ""
 
@@ -9809,15 +9813,15 @@ msgstr ""
 msgid "Ignore Escalation"
 msgstr ""
 
-#: db/seeds/settings.rb:3977
+#: db/seeds/settings.rb:3978
 msgid "Ignore Escalation/SLA Information"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:52
+#: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:53
 msgid "Ignore Message"
 msgstr ""
 
-#: db/seeds/settings.rb:3980
+#: db/seeds/settings.rb:3981
 msgid "Ignore escalation/SLA information for import."
 msgstr ""
 
@@ -9826,7 +9830,7 @@ msgid "Ignore system_id"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/richtext_additions/insert_image_button.coffee:4
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:358
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:371
 msgid "Image"
 msgstr ""
 
@@ -9835,11 +9839,11 @@ msgid "Image Service"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonImageViewer/FloatingToolbar.vue:23
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:360
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:373
 msgid "Image actions"
 msgstr ""
 
-#: app/services/service/image_processing/validate_decodable.rb:32
+#: app/services/service/image_processing/validate_decodable.rb:64
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr ""
 
@@ -9863,7 +9867,7 @@ msgstr ""
 msgid "Image of %s"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:152
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:149
 msgid "Image preview"
 msgstr ""
 
@@ -9893,51 +9897,51 @@ msgstr ""
 msgid "Import API key could not be extracted from URL."
 msgstr ""
 
-#: db/seeds/settings.rb:4176
+#: db/seeds/settings.rb:4177
 msgid "Import API key for requesting the Freshdesk API"
 msgstr ""
 
-#: db/seeds/settings.rb:4111
+#: db/seeds/settings.rb:4112
 msgid "Import API key for requesting the Zendesk API"
 msgstr ""
 
-#: db/seeds/settings.rb:3965
+#: db/seeds/settings.rb:3966
 msgid "Import Backend"
 msgstr ""
 
-#: db/seeds/settings.rb:4262
+#: db/seeds/settings.rb:4263
 msgid "Import Backends"
 msgstr ""
 
-#: db/seeds/settings.rb:4003
+#: db/seeds/settings.rb:4004
 msgid "Import Endpoint"
 msgstr ""
 
-#: db/seeds/settings.rb:4024
+#: db/seeds/settings.rb:4025
 msgid "Import Key"
 msgstr ""
 
-#: db/seeds/settings.rb:3940
+#: db/seeds/settings.rb:3941
 msgid "Import Mode"
 msgstr ""
 
-#: db/seeds/settings.rb:4068
+#: db/seeds/settings.rb:4069
 msgid "Import Password for HTTP basic authentication"
 msgstr ""
 
-#: db/seeds/settings.rb:4240
+#: db/seeds/settings.rb:4241
 msgid "Import Password for requesting the Kayako API"
 msgstr ""
 
-#: db/seeds/settings.rb:4046
+#: db/seeds/settings.rb:4047
 msgid "Import User for HTTP basic authentication"
 msgstr ""
 
-#: db/seeds/settings.rb:4219
+#: db/seeds/settings.rb:4220
 msgid "Import User for requesting the Kayako API"
 msgstr ""
 
-#: db/seeds/settings.rb:4133
+#: db/seeds/settings.rb:4134
 msgid "Import User for requesting the Zendesk API"
 msgstr ""
 
@@ -10087,7 +10091,7 @@ msgstr ""
 msgid "Incomplete credentials"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:500
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:505
 msgid "Incomplete ticket checklist"
 msgstr ""
 
@@ -10095,11 +10099,11 @@ msgstr ""
 msgid "Increment (SystemID.Counter)"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:299
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:302
 msgid "Increment hours value"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:327
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:330
 msgid "Increment minutes value"
 msgstr ""
 
@@ -10202,7 +10206,7 @@ msgstr ""
 msgid "Insert the widget code into the source code of every page the chat shall be visible on. It should be placed at the end of the page's source code before the §</body>§ closing tag."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:332
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:345
 msgid "Inserting image not possible due to source restrictions"
 msgstr ""
 
@@ -10363,10 +10367,10 @@ msgstr ""
 msgid "Invalid GitLab issue link format"
 msgstr ""
 
-#: lib/external_credential/exchange.rb:44
+#: lib/external_credential/exchange.rb:46
 #: lib/external_credential/facebook.rb:43
-#: lib/external_credential/google.rb:40
-#: lib/external_credential/microsoft_base.rb:79
+#: lib/external_credential/google.rb:42
+#: lib/external_credential/microsoft_base.rb:80
 msgid "Invalid OAuth state parameter."
 msgstr ""
 
@@ -10680,11 +10684,11 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:2
 #: app/assets/javascripts/app/controllers/knowledge_base/agent_controller.coffee:3
 #: app/assets/javascripts/app/models/knowledge_base.coffee:87
-#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseAnswerTopBarHeader.vue:120
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseAnswerTopBarHeader.vue:117
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseTopBarHeader.vue:113
 #: app/frontend/apps/desktop/pages/knowledge-base/routes.ts:29
 #: app/frontend/apps/desktop/pages/knowledge-base/utils/knowledgeBaseBrowsedTitle.ts:23
-#: app/models/knowledge_base.rb:319
+#: app/models/knowledge_base.rb:321
 #: db/seeds/permissions.rb:113
 msgid "Knowledge Base"
 msgstr ""
@@ -10731,11 +10735,11 @@ msgstr ""
 msgid "Knowledge Base Reader"
 msgstr ""
 
-#: db/seeds/settings.rb:5978
+#: db/seeds/settings.rb:5979
 msgid "Knowledge Base active"
 msgstr ""
 
-#: db/seeds/settings.rb:5993
+#: db/seeds/settings.rb:5994
 msgid "Knowledge Base active publicly"
 msgstr ""
 
@@ -10743,11 +10747,11 @@ msgstr ""
 msgid "Knowledge Base language"
 msgstr ""
 
-#: db/seeds/settings.rb:5964
+#: db/seeds/settings.rb:5965
 msgid "Knowledge Base multilingual support"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:661
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:665
 msgid "Knowledge base actions"
 msgstr ""
 
@@ -10824,7 +10828,7 @@ msgstr ""
 msgid "LDAP Host"
 msgstr ""
 
-#: db/seeds/settings.rb:5292
+#: db/seeds/settings.rb:5293
 msgid "LDAP integration"
 msgstr ""
 
@@ -11040,7 +11044,7 @@ msgstr ""
 msgid "LibreTranslate"
 msgstr ""
 
-#: db/seeds/settings.rb:6306
+#: db/seeds/settings.rb:6307
 msgid "LibreTranslate Config"
 msgstr ""
 
@@ -11993,7 +11997,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/agent_ticket_merge.coffee:7
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:128
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/actions/TicketMerge/TicketMergeFlyout.vue:89
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:71
 msgid "Merge"
 msgstr ""
 
@@ -12120,7 +12124,7 @@ msgstr ""
 msgid "Microsoft Teams Notifications"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:29
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:26
 msgid "Microsoft may reject notifications from another address than the address of the HVE account."
 msgstr ""
 
@@ -12189,8 +12193,8 @@ msgid "Minute(s)"
 msgstr ""
 
 #: app/assets/javascripts/app/views/generic/timeplan.jst.eco:8
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:96
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:262
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:102
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:265
 msgid "Minutes"
 msgstr ""
 
@@ -12200,7 +12204,7 @@ msgstr ""
 
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:38
 #: app/services/service/ai/vectordb/create_table.rb:18
-#: lib/ai/provider.rb:293
+#: lib/ai/provider.rb:299
 msgid "Missing embedding model in the provider configuration"
 msgstr ""
 
@@ -12253,7 +12257,7 @@ msgstr ""
 msgid "Monit"
 msgstr ""
 
-#: db/seeds/settings.rb:5191
+#: db/seeds/settings.rb:5192
 msgid "Monit integration"
 msgstr ""
 
@@ -12263,12 +12267,12 @@ msgstr ""
 msgid "Monitoring"
 msgstr ""
 
-#: db/seeds/settings.rb:3723
+#: db/seeds/settings.rb:3724
 msgid "Monitoring Token"
 msgstr ""
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:99
 msgid "Month"
 msgstr ""
 
@@ -12391,7 +12395,7 @@ msgstr ""
 msgid "Nagios"
 msgstr ""
 
-#: db/seeds/settings.rb:4960
+#: db/seeds/settings.rb:4961
 msgid "Nagios integration"
 msgstr ""
 
@@ -12671,7 +12675,7 @@ msgid "New Source"
 msgstr ""
 
 #: app/assets/javascripts/app/views/tag/index.jst.eco:14
-#: db/seeds/settings.rb:4431
+#: db/seeds/settings.rb:4432
 msgid "New Tags"
 msgstr ""
 
@@ -12781,7 +12785,7 @@ msgstr ""
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
 #: app/frontend/apps/desktop/entities/ticket/composables/useTicketCreateTitle.ts:21
 #: app/frontend/apps/desktop/pages/cti/components/CallerLogParticipant.vue:243
-#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:75
 #: app/frontend/apps/desktop/pages/ticket/routes.ts:19
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/newTicket.ts:11
 msgid "New ticket"
@@ -12797,7 +12801,7 @@ msgstr ""
 msgid "New ticket: %s"
 msgstr ""
 
-#: app/frontend/apps/desktop/entities/user/composables/useUserCreate.ts:60
+#: app/frontend/apps/desktop/entities/user/composables/useUserCreate.ts:61
 #: app/frontend/apps/desktop/pages/cti/components/CallerLogParticipant.vue:220
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/newUser.ts:13
 msgid "New user"
@@ -12835,7 +12839,7 @@ msgstr ""
 msgid "Next answer: %s"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:145
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:157
 msgid "Next decade"
 msgstr ""
 
@@ -12850,7 +12854,7 @@ msgstr ""
 msgid "Next in overview"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:147
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:159
 msgid "Next month"
 msgstr ""
 
@@ -12858,7 +12862,7 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:143
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:155
 msgid "Next year"
 msgstr ""
 
@@ -12916,7 +12920,7 @@ msgstr ""
 msgid "No Entry"
 msgstr ""
 
-#: lib/external_credential/exchange.rb:13
+#: lib/external_credential/exchange.rb:15
 msgid "No Exchange app configured!"
 msgstr ""
 
@@ -12925,7 +12929,7 @@ msgid "No Facebook app configured!"
 msgstr ""
 
 #: lib/external_credential/microsoft365.rb:9
-#: lib/external_credential/microsoft365_hve.rb:63
+#: lib/external_credential/microsoft365_hve.rb:69
 msgid "No Microsoft 365 app configured!"
 msgstr ""
 
@@ -12948,11 +12952,11 @@ msgstr ""
 msgid "No Thanks!"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:72
+#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:76
 msgid "No active chat sessions"
 msgstr ""
 
-#: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:112
+#: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:113
 msgid "No additional text can be sent with this media type. Please remove the text."
 msgstr ""
 
@@ -13092,11 +13096,11 @@ msgstr ""
 msgid "No import in progress."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonPopoverMenu/CommonPopoverMenu.vue:182
+#: app/frontend/apps/desktop/components/CommonPopoverMenu/CommonPopoverMenu.vue:185
 msgid "No items available"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:616
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:620
 msgid "No knowledge base content is available yet."
 msgstr ""
 
@@ -13169,7 +13173,7 @@ msgid "No results for this query."
 msgstr ""
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:704
-#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:337
+#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:373
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/ticket.ts:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldEditor/FieldEditorSuggestionList.vue:59
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBaseCategoryIcon/FieldKnowledgeBaseCategoryIconWrapper.vue:56
@@ -13178,7 +13182,7 @@ msgstr ""
 #: app/frontend/apps/desktop/components/NavigationMenu/NavigationMenu.vue:97
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/components/ArticleTranslationTargetMenu.vue:161
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoit/IdoitFlyout/IdoitObjectList.vue:38
-#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:347
+#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:348
 #: app/frontend/apps/mobile/components/Form/fields/FieldEditor/FieldEditorSuggestionList.vue:57
 #: app/frontend/apps/mobile/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDialog.vue:318
 msgid "No results found"
@@ -13242,9 +13246,9 @@ msgstr ""
 msgid "No supported target language is available."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatWindowTags.vue:57
+#: app/frontend/apps/desktop/pages/chat/components/ChatWindowTags.vue:59
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerTags.vue:76
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketTags.vue:107
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketTags.vue:112
 msgid "No tags added yet."
 msgstr ""
 
@@ -13264,7 +13268,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerEdit/KnowledgeBaseAnswerEditHeader.vue:137
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerCard.vue:129
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseCategoryCard.vue:162
-#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseAnswerTopBarHeader.vue:110
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseAnswerTopBarHeader.vue:107
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseTopBarHeader.vue:236
 msgid "No translation available for this locale"
 msgstr ""
@@ -13294,8 +13298,8 @@ msgstr ""
 msgid "No visibility changes scheduled yet."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:59
-#: app/frontend/apps/desktop/pages/chat/views/Chat.vue:99
+#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:62
+#: app/frontend/apps/desktop/pages/chat/views/Chat.vue:105
 msgid "No waiting customers"
 msgstr ""
 
@@ -13312,7 +13316,7 @@ msgid "No x-zammad-session-user-id, no sender set!"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/ticket_zoom/checklist_modal.coffee:8
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:503
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:508
 msgid "No, just close the ticket"
 msgstr ""
 
@@ -13390,7 +13394,7 @@ msgid "Not authorized (token expired)!"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/knowledge_base/reader_controller.coffee:203
-#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseAnswerTopBarHeader.vue:111
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseAnswerTopBarHeader.vue:108
 msgid "Not available in selected language"
 msgstr ""
 
@@ -13400,8 +13404,8 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
-#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:92
-#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:63
+#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
+#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseLocaleGuard.ts:30
 #: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBase.vue:17
 #: app/frontend/shared/errors/useErrorHandler.ts:25
@@ -13490,7 +13494,7 @@ msgstr ""
 msgid "Notification"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:34
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:31
 #: db/seeds/settings.rb:3612
 msgid "Notification Sender"
 msgstr ""
@@ -13922,19 +13926,19 @@ msgstr ""
 msgid "Open quick search"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:307
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:310
 msgid "Open the hours overlay"
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:335
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:338
 msgid "Open the minutes overlay"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:119
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:131
 msgid "Open the months overlay"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:121
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:133
 msgid "Open the years overlay"
 msgstr ""
 
@@ -14165,7 +14169,7 @@ msgstr ""
 msgid "Original formatting"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:281
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:294
 msgid "Original size"
 msgstr ""
 
@@ -14330,15 +14334,15 @@ msgstr ""
 msgid "PGP"
 msgstr ""
 
-#: db/seeds/settings.rb:6247
+#: db/seeds/settings.rb:6248
 msgid "PGP Recipient Alias Configuration"
 msgstr ""
 
-#: db/seeds/settings.rb:6205
+#: db/seeds/settings.rb:6206
 msgid "PGP config"
 msgstr ""
 
-#: db/seeds/settings.rb:6177
+#: db/seeds/settings.rb:6178
 msgid "PGP integration"
 msgstr ""
 
@@ -14346,7 +14350,7 @@ msgstr ""
 msgid "PGP signature does not cover the displayed message body"
 msgstr ""
 
-#: db/seeds/settings.rb:6219
+#: db/seeds/settings.rb:6220
 msgid "PGP signing for system notifications"
 msgstr ""
 
@@ -14692,15 +14696,15 @@ msgstr ""
 msgid "Placetel"
 msgstr ""
 
-#: db/seeds/settings.rb:5735
+#: db/seeds/settings.rb:5736
 msgid "Placetel Token"
 msgstr ""
 
-#: db/seeds/settings.rb:5721
+#: db/seeds/settings.rb:5722
 msgid "Placetel config"
 msgstr ""
 
-#: db/seeds/settings.rb:5693
+#: db/seeds/settings.rb:5694
 msgid "Placetel integration"
 msgstr ""
 
@@ -14743,12 +14747,12 @@ msgid "Please configure import source before running."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:146
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:619
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:623
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleBody.vue:326
 msgid "Please contact your administrator."
 msgstr ""
 
-#: lib/selector/sql.rb:201
+#: lib/selector/sql.rb:215
 msgid "Please enable execution_time feature to use it (currently only allowed for triggers and schedulers)"
 msgstr ""
 
@@ -14764,7 +14768,7 @@ msgstr ""
 #: app/controllers/channels_microsoft365_controller.rb:42
 #: app/frontend/shared/form/i18n/locales.ts:342
 #: app/services/service/system/check_and_set_email_notification_configuration.rb:52
-#: app/services/service/system/connect_email_notification_provider.rb:39
+#: app/services/service/system/connect_email_notification_provider.rb:42
 msgid "Please enter a valid email address."
 msgstr ""
 
@@ -14803,7 +14807,7 @@ msgstr ""
 msgid "Please note that an internal-only email server may fail to deliver password reset, new device and similar system emails to recipients outside the organization."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:31
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:28
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:36
 msgid "Please note that email aliases have to be configured on the Microsoft 365 side beforehand. %l"
 msgstr ""
@@ -15018,7 +15022,7 @@ msgstr ""
 msgid "Previous answer: %s"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:134
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:146
 msgid "Previous decade"
 msgstr ""
 
@@ -15030,7 +15034,7 @@ msgstr ""
 msgid "Previous in overview"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:136
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:148
 msgid "Previous month"
 msgstr ""
 
@@ -15038,7 +15042,7 @@ msgstr ""
 msgid "Previous page"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:132
+#: app/frontend/shared/components/Form/fields/FieldDate/useCalendarPanel.ts:144
 msgid "Previous year"
 msgstr ""
 
@@ -15319,7 +15323,7 @@ msgstr ""
 msgid "Put a message on the login page. To change it, click on the text area below and change it in-line."
 msgstr ""
 
-#: db/seeds/settings.rb:3943
+#: db/seeds/settings.rb:3944
 msgid "Puts Zammad into import mode. This disables some triggers and denies access to all users without the permission \"admin.maintenance\"."
 msgstr ""
 
@@ -15331,7 +15335,7 @@ msgstr ""
 msgid "Queue already exists!"
 msgstr ""
 
-#: db/seeds/settings.rb:6433
+#: db/seeds/settings.rb:6434
 msgid "REMOTE_USER variable"
 msgstr ""
 
@@ -15577,7 +15581,7 @@ msgid "Related Tickets"
 msgstr ""
 
 #: app/assets/javascripts/app/views/link/kb_answer.jst.eco:1
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:143
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:139
 msgid "Related knowledge"
 msgstr ""
 
@@ -15590,7 +15594,7 @@ msgid "Related knowledge base answer creation has already been started for given
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerLinkedTickets.vue:79
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:134
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:130
 #: app/frontend/apps/desktop/pages/user/components/UserDetailViewContent.vue:182
 msgid "Related tickets"
 msgstr ""
@@ -15637,7 +15641,7 @@ msgstr ""
 msgid "Remote"
 msgstr ""
 
-#: db/seeds/settings.rb:6434
+#: db/seeds/settings.rb:6435
 msgid "Remote-User header"
 msgstr ""
 
@@ -15733,8 +15737,8 @@ msgstr ""
 msgid "Remove highlight"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:159
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:296
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:156
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:309
 msgid "Remove image"
 msgstr ""
 
@@ -15772,9 +15776,9 @@ msgstr ""
 msgid "Remove this scheduled visibility change"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatWindowTags.vue:45
+#: app/frontend/apps/desktop/pages/chat/components/ChatWindowTags.vue:47
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerTags.vue:64
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketTags.vue:89
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent/TicketTags.vue:94
 msgid "Remove this tag"
 msgstr ""
 
@@ -15878,7 +15882,7 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
-#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:81
+#: app/frontend/shared/entities/ticket-article/action/plugins/email.ts:83
 msgid "Reply all"
 msgstr ""
 
@@ -16057,11 +16061,11 @@ msgstr ""
 msgid "Resize column"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:379
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:394
 msgid "Resize frame"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonFlyout/CommonFlyout.vue:397
+#: app/frontend/apps/desktop/components/CommonFlyout/CommonFlyout.vue:454
 msgid "Resize side panel"
 msgstr ""
 
@@ -16097,7 +16101,7 @@ msgstr ""
 msgid "Result:"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:678
+#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:688
 msgid "Results"
 msgstr ""
 
@@ -16195,7 +16199,7 @@ msgstr ""
 msgid "Rollback migration"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:367
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:366
 msgid "Rollback of channel migration succeeded!"
 msgstr ""
 
@@ -16258,7 +16262,7 @@ msgstr ""
 msgid "S/MIME (Secure/Multipurpose Internet Mail Extensions) is a widely accepted method (or more precisely, a protocol) for sending digitally signed and encrypted messages."
 msgstr ""
 
-#: db/seeds/settings.rb:6135
+#: db/seeds/settings.rb:6136
 msgid "S/MIME config"
 msgstr ""
 
@@ -16266,11 +16270,11 @@ msgstr ""
 msgid "S/MIME enables you to send digitally signed and encrypted messages."
 msgstr ""
 
-#: db/seeds/settings.rb:6107
+#: db/seeds/settings.rb:6108
 msgid "S/MIME integration"
 msgstr ""
 
-#: db/seeds/settings.rb:6149
+#: db/seeds/settings.rb:6150
 msgid "S/MIME signing for system notifications"
 msgstr ""
 
@@ -16303,7 +16307,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:78
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:60
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/article-type/plugins/sms.ts:7
-#: app/frontend/shared/entities/ticket-article/action/plugins/sms.ts:44
+#: app/frontend/shared/entities/ticket-article/action/plugins/sms.ts:45
 #: db/seeds/permissions.rb:137
 msgid "SMS"
 msgstr ""
@@ -16376,11 +16380,11 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:111
 #: app/frontend/shared/composables/authentication/useThirdPartyAuthentication.ts:101
-#: db/seeds/settings.rb:6384
+#: db/seeds/settings.rb:6385
 msgid "SSO"
 msgstr ""
 
-#: db/seeds/settings.rb:6420
+#: db/seeds/settings.rb:6421
 msgid "SSO login source"
 msgstr ""
 
@@ -16606,7 +16610,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/integration/idoit_object_selector.jst.eco:3
 #: app/assets/javascripts/app/views/knowledge_base/search_field_widget.jst.eco:1
 #: app/assets/javascripts/app/views/widget/text_module.jst.eco:4
-#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:676
+#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:686
 #: app/frontend/apps/mobile/pages/search/routes.ts:8
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:216
 #: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:165
@@ -16737,15 +16741,15 @@ msgstr ""
 msgid "Search for…"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldRecipient/features/setAutoCompleteBehavior.ts:33
+#: app/frontend/shared/components/Form/fields/FieldRecipient/features/setAutoCompleteBehavior.ts:35
 msgid "Search or enter email address…"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldRecipient/features/setAutoCompleteBehavior.ts:27
+#: app/frontend/shared/components/Form/fields/FieldRecipient/features/setAutoCompleteBehavior.ts:29
 msgid "Search or enter phone number…"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:731
+#: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:741
 msgid "Search result for: %s"
 msgstr ""
 
@@ -16862,7 +16866,7 @@ msgstr ""
 msgid "Secondary organizations cannot include the same organization twice."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:97
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:103
 msgid "Seconds"
 msgstr ""
 
@@ -16879,7 +16883,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/password.ts:10
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/tokenAccess.ts:10
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/twoFactorAuth.ts:10
-#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:184
+#: app/frontend/apps/desktop/pages/ticket/components/TicketCreate/TicketCreateContent.vue:158
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/article-type/plugins/email.ts:26
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleMetadataDialog.vue:152
 #: app/frontend/apps/mobile/pages/ticket/views/TicketCreate.vue:300
@@ -16959,7 +16963,7 @@ msgid "See HTTPLog for details."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/ticket_duplicate_detection.coffee:71
-#: app/assets/javascripts/app/controllers/article_view/item.coffee:505
+#: app/assets/javascripts/app/controllers/article_view/item.coffee:508
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:111
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleBody.vue:299
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleBubble.vue:272
@@ -16967,7 +16971,7 @@ msgid "See less"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/ticket_duplicate_detection.coffee:68
-#: app/assets/javascripts/app/controllers/article_view/item.coffee:501
+#: app/assets/javascripts/app/controllers/article_view/item.coffee:504
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:108
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:41
 #: app/assets/javascripts/app/views/generic/ticket_duplicate_detection/warning.jst.eco:21
@@ -17126,10 +17130,10 @@ msgstr ""
 msgid "Selects the ticket number generator module."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:476
+#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:517
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:446
 #: app/frontend/apps/mobile/components/CommonSelect/CommonSelect.vue:197
-#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:256
+#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:257
 #: app/frontend/apps/mobile/components/Form/fields/FieldTags/FieldTagsDialog.vue:172
 #: app/frontend/apps/mobile/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDialog.vue:200
 msgid "Select…"
@@ -17286,7 +17290,7 @@ msgstr ""
 msgid "September"
 msgstr ""
 
-#: db/seeds/settings.rb:4276
+#: db/seeds/settings.rb:4277
 msgid "Sequencer log level"
 msgstr ""
 
@@ -17341,7 +17345,7 @@ msgstr ""
 msgid "Set a title for your ticket"
 msgstr ""
 
-#: db/seeds/settings.rb:5835
+#: db/seeds/settings.rb:5836
 msgid "Set agent limit"
 msgstr ""
 
@@ -17369,7 +17373,7 @@ msgstr ""
 msgid "Set available ticket types"
 msgstr ""
 
-#: db/seeds/settings.rb:3968
+#: db/seeds/settings.rb:3969
 msgid "Set backend which is being used for import."
 msgstr ""
 
@@ -17402,7 +17406,7 @@ msgstr ""
 msgid "Set security keys as default"
 msgstr ""
 
-#: db/seeds/settings.rb:6012
+#: db/seeds/settings.rb:6013
 msgid "Set timeframe in seconds. If it's set to 0 you can delete notes without time limits."
 msgstr ""
 
@@ -17478,7 +17482,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/telegram/bot_add.jst.eco:15
 #: app/assets/javascripts/app/views/telegram/bot_edit.jst.eco:12
 #: app/frontend/apps/desktop/pages/chat/components/ChatNoTopics.vue:38
-#: app/frontend/apps/desktop/pages/chat/views/Chat.vue:69
+#: app/frontend/apps/desktop/pages/chat/views/Chat.vue:74
 msgid "Settings"
 msgstr ""
 
@@ -17592,11 +17596,11 @@ msgstr ""
 msgid "Show Search Details"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:79
+#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:84
 msgid "Show active agents"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:67
+#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:71
 msgid "Show active chat sessions"
 msgstr ""
 
@@ -17700,7 +17704,7 @@ msgid "Show ticket viewers"
 msgstr ""
 
 #: app/assets/javascripts/app/views/time_accounting/settings.jst.eco:6
-#: db/seeds/settings.rb:4344
+#: db/seeds/settings.rb:4345
 msgid "Show time accounting dialog when updating matching tickets."
 msgstr ""
 
@@ -17720,7 +17724,7 @@ msgstr ""
 msgid "Show tracking tickets"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:49
+#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:52
 msgid "Show waiting customers"
 msgstr ""
 
@@ -17738,7 +17742,7 @@ msgstr ""
 msgid "Shows recent changes to tickets, users and organizations on the dashboard."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonFlyout/CommonFlyout.vue:375
+#: app/frontend/apps/desktop/components/CommonFlyout/CommonFlyout.vue:432
 msgid "Side panel footer"
 msgstr ""
 
@@ -17953,7 +17957,7 @@ msgstr ""
 msgid "Slack Notifications"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:272
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:285
 msgid "Small size"
 msgstr ""
 
@@ -18176,25 +18180,25 @@ msgstr ""
 msgid "Start typing to search or enter a new tag…"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:73
+#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:86
 #: app/frontend/apps/desktop/components/Form/fields/FieldRecipient/FieldRecipientWrapper.vue:36
 msgid "Start typing to search or enter a phone number…"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:71
+#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:84
 msgid "Start typing to search or enter an email address or phone number…"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:72
+#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:85
 #: app/frontend/apps/desktop/components/Form/fields/FieldRecipient/FieldRecipientWrapper.vue:37
 msgid "Start typing to search or enter an email address…"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:73
-#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:75
+#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:91
+#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:88
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBaseAnswer/FieldKnowledgeBaseAnswerWrapper.vue:39
 #: app/frontend/apps/desktop/components/Form/fields/FieldTags/FieldTagsWrapper.vue:37
-#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:354
+#: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:355
 msgid "Start typing to search…"
 msgstr ""
 
@@ -18240,7 +18244,7 @@ msgstr ""
 msgid "State icon"
 msgstr ""
 
-#: db/seeds/settings.rb:5874
+#: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr ""
 
@@ -18320,19 +18324,19 @@ msgstr ""
 msgid "Store"
 msgstr ""
 
-#: db/seeds/settings.rb:6294
+#: db/seeds/settings.rb:6295
 msgid "Stores the DeepL configuration."
 msgstr ""
 
-#: db/seeds/settings.rb:5484
+#: db/seeds/settings.rb:5485
 msgid "Stores the GitHub configuration."
 msgstr ""
 
-#: db/seeds/settings.rb:5442
+#: db/seeds/settings.rb:5443
 msgid "Stores the GitLab configuration."
 msgstr ""
 
-#: db/seeds/settings.rb:6309
+#: db/seeds/settings.rb:6310
 msgid "Stores the LibreTranslate configuration."
 msgstr ""
 
@@ -18444,7 +18448,7 @@ msgstr ""
 msgid "Subscribed tickets"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:175
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:171
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationDetails.vue:169
 msgid "Subscribers"
 msgstr ""
@@ -18517,7 +18521,7 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: db/seeds/settings.rb:5967
+#: db/seeds/settings.rb:5968
 msgid "Support of multilingual Knowledge Base."
 msgstr ""
 
@@ -18564,7 +18568,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
-#: app/assets/javascripts/app/controllers/manage.coffee:52
+#: app/assets/javascripts/app/controllers/manage.coffee:53
 #: app/assets/javascripts/app/views/generic/history.jst.eco:15
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
@@ -18615,7 +18619,7 @@ msgstr ""
 msgid "System translations can be contributed and shared with the community on our public platform %l. It sports a very convenient user interface based on Weblate, give it a try!"
 msgstr ""
 
-#: db/seeds/settings.rb:6044
+#: db/seeds/settings.rb:6045
 msgid "System-wide configuration of the query polling mechanism for ticket overviews."
 msgstr ""
 
@@ -18676,7 +18680,7 @@ msgstr ""
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useAnswerFormSchema.ts:134
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowTags.vue:32
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerTags.vue:45
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:124
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:120
 #: app/frontend/apps/mobile/components/Form/fields/FieldTags/FieldTagsDialog.vue:144
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:75
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationDetails.vue:164
@@ -18718,7 +18722,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_channel/telegram.coffee:13
 #: app/assets/javascripts/app/views/telegram/index.jst.eco:3
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/article-type/plugins/telegramPersonalMessage.ts:7
-#: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:45
+#: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:46
 #: db/seeds/permissions.rb:173
 msgid "Telegram"
 msgstr ""
@@ -18994,11 +18998,11 @@ msgstr ""
 msgid "The Telegram bot could not be saved."
 msgstr ""
 
-#: lib/telegram_helper.rb:701
+#: lib/telegram_helper.rb:703
 msgid "The Telegram file is larger than the allowed 20 MB."
 msgstr ""
 
-#: lib/telegram_helper.rb:34
+#: lib/telegram_helper.rb:36
 msgid "The Telegram integration can only be configured on systems using the HTTPS protocol."
 msgstr ""
 
@@ -19398,7 +19402,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1734
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
 msgid "The download could not be started. Please try again later."
 msgstr ""
 
@@ -19441,7 +19445,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/facebook.coffee:183
 #: app/assets/javascripts/app/controllers/_channel/google.coffee:257
-#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:321
+#: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:322
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:163
 #: app/assets/javascripts/app/controllers/_integration/exchange.coffee:721
 msgid "The entry could not be created."
@@ -19451,7 +19455,7 @@ msgstr ""
 msgid "The entry was created, but it is hidden by the current search or filter."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:93
 msgid "The entry was not a valid date and has been cleared."
 msgstr ""
 
@@ -19459,7 +19463,7 @@ msgstr ""
 msgid "The event could not be processed."
 msgstr ""
 
-#: lib/telegram_helper.rb:709
+#: lib/telegram_helper.rb:711
 msgid "The file could not be retrieved from the bot."
 msgstr ""
 
@@ -19537,7 +19541,7 @@ msgstr ""
 msgid "The hostname could not be found."
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:257
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:259
 msgid "The hours overlay"
 msgstr ""
 
@@ -19656,7 +19660,7 @@ msgstr ""
 msgid "The message must not be empty."
 msgstr ""
 
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:277
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:279
 msgid "The minutes overlay"
 msgstr ""
 
@@ -19664,8 +19668,8 @@ msgstr ""
 msgid "The model list could not be fetched: %s"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:209
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:230
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:211
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:232
 msgid "The month picker"
 msgstr ""
 
@@ -19973,29 +19977,29 @@ msgstr ""
 msgid "The required parameter 'business_id' is missing."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:28
-#: lib/external_credential/google.rb:27
+#: lib/external_credential/exchange.rb:30
+#: lib/external_credential/google.rb:29
 #: lib/external_credential/microsoft_base.rb:57
 msgid "The required parameter 'client_id' is missing."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:29
-#: lib/external_credential/google.rb:28
+#: lib/external_credential/exchange.rb:31
+#: lib/external_credential/google.rb:30
 #: lib/external_credential/microsoft_base.rb:58
 msgid "The required parameter 'client_secret' is missing."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:48
-#: lib/external_credential/google.rb:44
-#: lib/external_credential/microsoft_base.rb:83
+#: lib/external_credential/exchange.rb:50
+#: lib/external_credential/google.rb:46
+#: lib/external_credential/microsoft_base.rb:84
 msgid "The required parameter 'code' is missing."
 msgstr ""
 
-#: lib/telegram_helper.rb:63
+#: lib/telegram_helper.rb:65
 msgid "The required parameter 'group_id' is invalid."
 msgstr ""
 
-#: lib/telegram_helper.rb:58
+#: lib/telegram_helper.rb:60
 msgid "The required parameter 'group_id' is missing."
 msgstr ""
 
@@ -20071,10 +20075,10 @@ msgstr ""
 msgid "The required value 'group_id' is missing."
 msgstr ""
 
-#: lib/ai/provider.rb:260
+#: lib/ai/provider.rb:266
 #: lib/ai/provider/concerns/lists_models.rb:116
 #: lib/ai/provider/custom_open_ai.rb:82
-#: lib/content_translation/html.rb:17
+#: lib/content_translation/html.rb:19
 msgid "The response could not be processed."
 msgstr ""
 
@@ -20204,7 +20208,7 @@ msgstr ""
 msgid "The sorting mode you save here will apply to answers added later."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:604
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:608
 msgid "The sorting mode you save here will apply to categories added later."
 msgstr ""
 
@@ -20401,8 +20405,8 @@ msgstr ""
 msgid "The user will be notified of the password change by email."
 msgstr ""
 
-#: lib/external_credential/exchange.rb:56
-#: lib/external_credential/microsoft_base.rb:91
+#: lib/external_credential/exchange.rb:58
+#: lib/external_credential/microsoft_base.rb:92
 msgid "The user's 'preferred_username' could not be extracted from 'id_token'."
 msgstr ""
 
@@ -20449,12 +20453,12 @@ msgstr ""
 msgid "The way to communicate with us is this thing called \"ticket\"."
 msgstr ""
 
-#: lib/telegram_helper.rb:42
+#: lib/telegram_helper.rb:44
 msgid "The webhook could not be saved by Telegram, seems to be an invalid URL."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:223
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:244
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:225
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:246
 msgid "The year picker"
 msgstr ""
 
@@ -20484,7 +20488,7 @@ msgstr ""
 msgid "There are no business hours configured."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:601
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:605
 msgid "There are no categories to arrange yet."
 msgstr ""
 
@@ -20526,7 +20530,7 @@ msgstr ""
 msgid "There is existing content. Do you want to overwrite it?"
 msgstr ""
 
-#: lib/external_credential/google.rb:16
+#: lib/external_credential/google.rb:18
 msgid "There is no Google app configured."
 msgstr ""
 
@@ -20662,7 +20666,7 @@ msgstr ""
 msgid "This article is not part of the ticket."
 msgstr ""
 
-#: lib/telegram_helper.rb:54
+#: lib/telegram_helper.rb:56
 msgid "This bot already exists."
 msgstr ""
 
@@ -20674,7 +20678,7 @@ msgstr ""
 msgid "This browser does not support push notifications."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:631
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:635
 msgid "This category has no content in the selected language."
 msgstr ""
 
@@ -20707,7 +20711,7 @@ msgid "This conversation was transferred to another chat."
 msgstr ""
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:21
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:136
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:140
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:186
 msgid "This device"
 msgstr ""
@@ -20732,8 +20736,8 @@ msgstr ""
 msgid "This field %s"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:111
-#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:221
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:106
+#: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:220
 #: app/frontend/shared/components/Form/fields/FieldFile/features/multipleFilesError.ts:18
 msgid "This field allows only one file."
 msgstr ""
@@ -20884,8 +20888,8 @@ msgstr ""
 msgid "This field was configured incorrectly and can't be submitted."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:120
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:217
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -20953,11 +20957,11 @@ msgstr ""
 msgid "This item expands to show more options"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:93
+#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:92
 msgid "This knowledge base answer is not available."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:64
+#: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:61
 msgid "This knowledge base category is not available."
 msgstr ""
 
@@ -21036,7 +21040,7 @@ msgstr ""
 msgid "This permission level is not available based on the current roles permissions."
 msgstr ""
 
-#: app/controllers/external_credentials_controller.rb:73
+#: app/controllers/external_credentials_controller.rb:81
 msgid "This provider cannot be used for notification delivery."
 msgstr ""
 
@@ -21049,7 +21053,7 @@ msgstr ""
 msgid "This provider does not support model listing."
 msgstr ""
 
-#: lib/external_credential/microsoft365_hve.rb:10
+#: lib/external_credential/microsoft365_hve.rb:12
 msgid "This provider has no sign-in."
 msgstr ""
 
@@ -21306,7 +21310,7 @@ msgstr ""
 msgid "Ticket Organization Reassignment"
 msgstr ""
 
-#: db/seeds/settings.rb:6041
+#: db/seeds/settings.rb:6042
 msgid "Ticket Overview Query Polling"
 msgstr ""
 
@@ -21542,7 +21546,7 @@ msgid "Ticket update failed."
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/composables/useTicketEditTitle.ts:26
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:583
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:588
 #: app/frontend/apps/mobile/pages/ticket/views/TicketDetailView.vue:221
 msgid "Ticket updated successfully."
 msgstr ""
@@ -21659,27 +21663,27 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_accounting_modal.coffee:12
 #: app/assets/javascripts/app/controllers/time_accounting.coffee:3
 #: db/seeds/permissions.rb:107
-#: db/seeds/settings.rb:4314
+#: db/seeds/settings.rb:4315
 msgid "Time Accounting"
 msgstr ""
 
-#: db/seeds/settings.rb:4377
+#: db/seeds/settings.rb:4378
 msgid "Time Accounting Custom Unit"
 msgstr ""
 
-#: db/seeds/settings.rb:4413
+#: db/seeds/settings.rb:4414
 msgid "Time Accounting Default Type"
 msgstr ""
 
-#: db/seeds/settings.rb:4341
+#: db/seeds/settings.rb:4342
 msgid "Time Accounting Selector"
 msgstr ""
 
-#: db/seeds/settings.rb:4395
+#: db/seeds/settings.rb:4396
 msgid "Time Accounting Types"
 msgstr ""
 
-#: db/seeds/settings.rb:4359
+#: db/seeds/settings.rb:4360
 msgid "Time Accounting Unit"
 msgstr ""
 
@@ -21741,7 +21745,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/job.coffee:14
 #: app/assets/javascripts/app/models/trigger.coffee:13
 #: db/seeds/settings.rb:223
-#: lib/excel_sheet.rb:138
+#: lib/excel_sheet.rb:143
 msgid "Timezone"
 msgstr ""
 
@@ -21791,7 +21795,7 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: db/seeds/settings.rb:3661
+#: db/seeds/settings.rb:3662
 msgid "To archive all outgoing emails from Zammad to external, you can store a BCC email address here."
 msgstr ""
 
@@ -21837,11 +21841,11 @@ msgstr ""
 msgid "To select placeholders from a list, just enter \"::\"."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:25
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:22
 msgid "To send from another address than the address of this mailbox, add it as a send-as alias in Google first. Otherwise Google sends the notifications from the mailbox address."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:27
+#: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:24
 msgid "To send from another address than the address of this mailbox, give the mailbox the Send As permission for it in Microsoft 365 first. Otherwise Microsoft rejects the notifications."
 msgstr ""
 
@@ -21861,15 +21865,15 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:305
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:376
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
 #: public/assets/chat/chat.coffee:213
 msgid "Today"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:283
-#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:354
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:286
+#: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:357
 msgid "Toggle AM/PM mode"
 msgstr ""
 
@@ -21923,15 +21927,15 @@ msgstr ""
 msgid "Token authorization failed."
 msgstr ""
 
-#: db/seeds/settings.rb:5662
+#: db/seeds/settings.rb:5663
 msgid "Token for CTI."
 msgstr ""
 
-#: db/seeds/settings.rb:5566
+#: db/seeds/settings.rb:5567
 msgid "Token for Sipgate."
 msgstr ""
 
-#: db/seeds/settings.rb:3726
+#: db/seeds/settings.rb:3727
 msgid "Token for monitoring."
 msgstr ""
 
@@ -22031,11 +22035,11 @@ msgstr ""
 msgid "Translation"
 msgstr ""
 
-#: db/seeds/settings.rb:6276
+#: db/seeds/settings.rb:6277
 msgid "Translation Provider"
 msgstr ""
 
-#: db/seeds/settings.rb:6261
+#: db/seeds/settings.rb:6262
 msgid "Translation Service"
 msgstr ""
 
@@ -22353,11 +22357,11 @@ msgstr ""
 msgid "URL (OCR)"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Ticket/DragAndDropBulk/DragAndDropBulkBottomDrawer.vue:140
+#: app/frontend/apps/desktop/components/Ticket/DragAndDropBulk/DragAndDropBulkBottomDrawer.vue:134
 msgid "Unassign owner"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Ticket/DragAndDropBulk/DragAndDropBulkBottomDrawer.vue:173
+#: app/frontend/apps/desktop/components/Ticket/DragAndDropBulk/DragAndDropBulkBottomDrawer.vue:167
 msgid "Unassign owner & move to group"
 msgstr ""
 
@@ -22409,6 +22413,7 @@ msgstr ""
 msgid "Unknown error: Could not create a ticket from this email."
 msgstr ""
 
+#: app/models/external_credential.rb:48
 #: app/services/service/ai/provider_connection/list_models.rb:48
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:36
 #: app/services/service/ai/provider_connection/test_connection.rb:22
@@ -22473,8 +22478,8 @@ msgstr ""
 msgid "Unseen notifications count"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInput.vue:553
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelect/FieldSelectInput.vue:234
+#: app/frontend/apps/desktop/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInput.vue:583
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelect/FieldSelectInput.vue:221
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInput.vue:296
 msgid "Unselect option"
 msgstr ""
@@ -22768,7 +22773,7 @@ msgstr ""
 msgid "Upload Private Key"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:173
+#: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:170
 msgid "Upload image"
 msgstr ""
 
@@ -22966,7 +22971,7 @@ msgstr ""
 msgid "User Mailbox"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:442
+#: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:441
 msgid "User Mismatch"
 msgstr ""
 
@@ -22988,7 +22993,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/getting_started/admin.coffee:108
 #: app/assets/javascripts/app/controllers/signup.coffee:102
-#: app/frontend/apps/desktop/entities/user/composables/useUserCreate.ts:70
+#: app/frontend/apps/desktop/entities/user/composables/useUserCreate.ts:71
 #: app/frontend/apps/mobile/entities/user/composables/useUserCreate.ts:48
 msgid "User could not be created."
 msgstr ""
@@ -23003,7 +23008,7 @@ msgstr ""
 msgid "User documentation"
 msgstr ""
 
-#: lib/external_credential/google.rb:52
+#: lib/external_credential/google.rb:54
 msgid "User email could not be extracted from 'id_token'."
 msgstr ""
 
@@ -23401,7 +23406,7 @@ msgstr ""
 msgid "Waiting Customers"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:48
+#: app/frontend/apps/desktop/pages/chat/components/ChatToolbar.vue:51
 msgid "Waiting customers"
 msgstr ""
 
@@ -23555,7 +23560,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/telegram/bot_add.jst.eco:21
 #: app/assets/javascripts/app/views/telegram/bot_edit.jst.eco:18
-#: lib/telegram_helper.rb:655
+#: lib/telegram_helper.rb:657
 msgid "Welcome! Feel free to ask me a question!"
 msgstr ""
 
@@ -23577,7 +23582,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:13
 #: app/assets/javascripts/app/views/whatsapp/index.jst.eco:3
-#: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:186
+#: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:187
 #: db/seeds/permissions.rb:179
 msgid "WhatsApp"
 msgstr ""
@@ -23740,12 +23745,12 @@ msgstr ""
 msgid "Writing assistant could not generate text. Please try again or contact your administrator."
 msgstr ""
 
-#: db/seeds/settings.rb:6435
+#: db/seeds/settings.rb:6436
 msgid "X-Forwarded-User header"
 msgstr ""
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:94
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:100
 msgid "Year"
 msgstr ""
 
@@ -23777,7 +23782,7 @@ msgid "Yes, add attachments now"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/ticket_zoom/checklist_modal.coffee:5
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:502
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:507
 msgid "Yes, open the checklist"
 msgstr ""
 
@@ -24107,7 +24112,7 @@ msgstr ""
 msgid "You have unchecked items in the checklist."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:497
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailViewContent.vue:502
 msgid "You have unchecked items in the checklist. Do you want to handle them before closing this ticket?"
 msgstr ""
 
@@ -24399,12 +24404,12 @@ msgid "add"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldAutoComplete/useAddUnknownValueAction.ts:20
-#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:64
+#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:77
 #: app/frontend/apps/desktop/components/Form/fields/FieldRecipient/FieldRecipientWrapper.vue:21
 msgid "add new email address"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:64
+#: app/frontend/apps/desktop/components/Form/fields/FieldCustomer/FieldCustomerWrapper.vue:77
 #: app/frontend/apps/desktop/components/Form/fields/FieldRecipient/FieldRecipientWrapper.vue:21
 msgid "add new phone number"
 msgstr ""
@@ -24993,11 +24998,11 @@ msgstr ""
 msgid "i-doit"
 msgstr ""
 
-#: db/seeds/settings.rb:5399
+#: db/seeds/settings.rb:5400
 msgid "i-doit config"
 msgstr ""
 
-#: db/seeds/settings.rb:5372
+#: db/seeds/settings.rb:5373
 msgid "i-doit integration"
 msgstr ""
 
@@ -25082,7 +25087,7 @@ msgid "in range"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1492
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -25374,7 +25379,7 @@ msgstr ""
 msgid "must be a valid HTTP(S) URL"
 msgstr ""
 
-#: app/models/knowledge_base.rb:345
+#: app/models/knowledge_base.rb:347
 msgid "must be a valid path or domain"
 msgstr ""
 
@@ -25414,7 +25419,7 @@ msgstr ""
 msgid "must be other than %{count}"
 msgstr ""
 
-#: app/models/knowledge_base.rb:333
+#: app/models/knowledge_base.rb:335
 msgid "must begin with a slash (\"/\")"
 msgstr ""
 
@@ -25425,11 +25430,11 @@ msgstr ""
 msgid "must have a year between 1 and 9999"
 msgstr ""
 
-#: app/models/knowledge_base.rb:341
+#: app/models/knowledge_base.rb:343
 msgid "must not end with a slash (\"/\")"
 msgstr ""
 
-#: app/models/knowledge_base.rb:337
+#: app/models/knowledge_base.rb:339
 msgid "must not include a protocol (e.g., \"http://\" or \"https://\")"
 msgstr ""
 
@@ -25520,7 +25525,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:113
 #: app/assets/javascripts/app/controllers/_ui_element/core_workflow_condition.coffee:102
 #: app/assets/javascripts/app/controllers/_ui_element/object_selector.coffee:140
-#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:138
+#: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:144
 msgid "not set"
 msgstr ""
 
@@ -25694,7 +25699,7 @@ msgstr ""
 msgid "required"
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:123
+#: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:137
 msgid "resizable image"
 msgstr ""
 
@@ -25723,7 +25728,7 @@ msgstr ""
 msgid "select"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:362
+#: app/frontend/apps/desktop/components/CommonSelect/CommonSelect.vue:398
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:354
 msgid "select all options"
 msgstr ""
@@ -25789,19 +25794,19 @@ msgstr ""
 msgid "shown"
 msgstr ""
 
-#: db/seeds/settings.rb:5563
+#: db/seeds/settings.rb:5564
 msgid "sipgate.io Token"
 msgstr ""
 
-#: db/seeds/settings.rb:5597
+#: db/seeds/settings.rb:5598
 msgid "sipgate.io alternative FQDN"
 msgstr ""
 
-#: db/seeds/settings.rb:5584
+#: db/seeds/settings.rb:5585
 msgid "sipgate.io config"
 msgstr ""
 
-#: db/seeds/settings.rb:5535
+#: db/seeds/settings.rb:5536
 msgid "sipgate.io integration"
 msgstr ""
 

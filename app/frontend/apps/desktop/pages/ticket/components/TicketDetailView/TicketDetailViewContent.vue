@@ -804,6 +804,7 @@ useTicketDetailViewShortcuts({
           :is-reaching-top="isReachingTop"
           :unread-article-count="articleCount"
           :new-article-present="newTicketArticlePresent"
+          :is-primary-action-disabled="!isInitialSettled"
           class="absolute inset-e-3 bottom-0"
           @show-article-form="handleShowArticleForm"
           @scroll-to-end="handleScrollToArticleEnds('end', 'auto')"

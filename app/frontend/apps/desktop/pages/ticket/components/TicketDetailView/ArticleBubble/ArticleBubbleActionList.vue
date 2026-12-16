@@ -111,6 +111,10 @@ const { isPending, isActionPending, performArticleAction } = useArticleActionPer
   getNewArticleBody,
 })
 
+// The ticket form is set up with its first form updater answer, which can also restore a reply
+//   draft and decides whether the reply is shown: the actions working in it wait for that.
+const isFormReady = computed(() => !!form.value?.formInitialSettled)
+
 const disposeCallbacks: (() => unknown)[] = []
 
 const onDispose = (callback: () => unknown) => {
@@ -154,6 +158,12 @@ const actions = computed(() => {
       icon: action.icon,
       link: action.link,
       separatorTop: action.separatorTop,
+      ...(action.requiresForm
+        ? {
+            disabled: () => !isFormReady.value,
+            disabledText: __('Available once the ticket has loaded.'),
+          }
+        : {}),
       ...(action.perform
         ? {
             onClick: () => performArticleAction(action, props.article),
@@ -195,7 +205,7 @@ const actions = computed(() => {
         class="px-1 py-0.5! text-xs! focus-visible:outline-offset-0! focus-visible:outline-blue-800!"
         :class="buttonVariantClassExtension"
         :prefix-icon="action.icon"
-        :disabled="isPending"
+        :disabled="isPending || action.disabled?.()"
         :aria-busy="isActionPending(action.key, article.id)"
         size="large"
         @click="action.onClick"

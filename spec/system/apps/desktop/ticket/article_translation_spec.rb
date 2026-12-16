@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, authenticated_as: :agent, type: :system do
+RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, authenticated_as: :agent, type: :playwright do
   let(:group)    { create(:group) }
   let(:auto)     { false }
   # German as the translation target, not as the interface language: every string this spec clicks
@@ -29,6 +29,9 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
     end
   end
 
+  # What a context changes on the system before the agent opens the ticket.
+  def before_opening_ticket; end
+
   before do
     allow(AI::Provider::ZammadAI).to receive(:ping!).and_return(true)
 
@@ -38,16 +41,27 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
     Setting.set('language_detection_article', 'cld') if excluded_languages.present?
 
     store_translations
+    before_opening_ticket
 
-    visit "/ticket/#{ticket.id}"
-    wait_for_gql('shared/entities/ticket/graphql/queries/ticket/articles.graphql')
+    open_desktop_ticket(ticket)
   end
 
-  # Both header variants render the menu; the full one is the visible one here.
+  # The article texts switch between the original and the translation, so articles are found by
+  #   their position.
+  def article_at(index)
+    main_content.get_by_role('article').filter(has: page.get_by_role('button', name: 'Action menu button')).nth(index)
+  end
+
   def open_translation_menu(trigger = 'Translation to Deutsch - German')
-    within '[data-test-id="ticket-detail-top-bar-full-details"]' do
-      click_on trigger
-    end
+    content_header.get_by_role('button', name: trigger, exact: true).click
+  end
+
+  def translate_all_switch
+    page.get_by_role('switch', name: 'Translate all articles', exact: true)
+  end
+
+  def article_button(article, name)
+    article.get_by_role('button', name:, exact: true)
   end
 
   context 'when an article arrives with the mode on', performs_jobs: true do
@@ -57,15 +71,16 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
 
     it 'translates it without the agent doing anything' do
       open_translation_menu
+      translate_all_switch.click
 
-      find('[data-test-id="translate-all-articles"]').click
+      expect(main_content).to contain_text('Hallo Welt.')
 
-      expect(page).to have_text('Hallo Welt.')
+      wait_for_subscription_start('ticketArticleUpdates', entity: ticket)
 
       perform_enqueued_jobs(only: ContentTranslationJob) do
         create(:ticket_article, ticket:, body: 'Anything new?', content_type: 'text/plain')
 
-        expect(page).to have_text('Gibt es etwas Neues?')
+        expect(main_content).to contain_text('Gibt es etwas Neues?')
       end
     end
   end
@@ -76,7 +91,7 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
     'libre_translate' => { client: LibreTranslate::Client, config: { 'url' => 'https://translate.example.com' } },
   }.each do |provider, service|
     context "with #{provider} as the active provider", performs_jobs: true do
-      before do
+      define_method(:before_opening_ticket) do
         # Like the clients, one translation per given text: the backends send a list with the subject.
         allow_any_instance_of(service[:client]).to receive(:translate) do |_client, text:, **|
           text.is_a?(Array) ? text.map { 'Übersetzt.' } : 'Übersetzt.'
@@ -85,18 +100,14 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
 
         Setting.set("content_translation_#{provider}_config", service[:config], validate: false)
         Setting.set('content_translation_provider', provider)
-
-        page.refresh
-        wait_for_gql('shared/entities/ticket/graphql/queries/ticket/articles.graphql')
       end
 
       it 'translates the articles through it' do
         perform_enqueued_jobs(only: ContentTranslationJob) do
           open_translation_menu
+          translate_all_switch.click
 
-          find('[data-test-id="translate-all-articles"]').click
-
-          expect(page).to have_text('Übersetzt.')
+          expect(main_content).to contain_text('Übersetzt.')
         end
       end
     end
@@ -105,33 +116,37 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
   context 'with a translation started elsewhere', performs_jobs: true do
     let(:pending_article) { create(:ticket_article, ticket:, body: 'Anything new?', content_type: 'text/plain') }
 
-    before do
+    # As in a second tab: nothing about the request lives in the agent's page.
+    def before_opening_ticket
       allow_any_instance_of(AI::Provider::ZammadAI).to receive(:ask).and_return('Gibt es etwas Neues?')
 
       ContentTranslationJob.perform_later(pending_article, 'de-de', service: 'Service::ContentTranslation::TicketArticle')
-
-      # As in a second tab, or after a reload: nothing about the request lives in this one.
-      page.refresh
-      wait_for_gql('shared/entities/ticket/graphql/queries/ticket/articles.graphql')
     end
 
     it 'shows it as running on the original, and resolves it without switching the article' do
-      within "[data-test-id=\"article-bubble-container-#{pending_article.id}\"]" do
-        expect(page).to have_css('[data-test-id="article-translation-progress"]', text: 'Translation in progress…')
-        expect(page).to have_css('[data-test-id="article-translation-toggle"][aria-disabled="true"][aria-busy="true"]')
-        expect(page).to have_text('Anything new?')
-      end
+      article = article_at(2)
+      toggle  = article_button(article, 'Translate article')
+
+      # The visible progress is hidden from assistive technology, which hears the status instead.
+      #   Both carry the same text, so only its data-test-id tells the visible one apart.
+      progress = article.locator('[data-test-id="article-translation-progress"]')
+
+      expect(article.get_by_role('status')).to have_text('Translation in progress…')
+      expect(progress).to be_visible
+      expect(progress).to have_text('Translation in progress…')
+      expect(toggle).to have_attribute('aria-disabled', 'true')
+      expect(toggle).to have_attribute('aria-busy', 'true')
+      expect(article).to contain_text('Anything new?')
 
       perform_enqueued_jobs(only: ContentTranslationJob)
 
-      within "[data-test-id=\"article-bubble-container-#{pending_article.id}\"]" do
-        expect(page).to have_no_css('[data-test-id="article-translation-progress"]')
-        expect(page).to have_text('Anything new?')
+      expect(progress).to have_count(0)
+      expect(article).to not_contain_text('Translation in progress…')
+      expect(article).to contain_text('Anything new?')
 
-        find('[data-test-id="article-translation-toggle"]').click
+      toggle.click
 
-        expect(page).to have_text('Gibt es etwas Neues?')
-      end
+      expect(article).to contain_text('Gibt es etwas Neues?')
     end
   end
 
@@ -139,13 +154,14 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
     let(:auto) { true }
 
     it 'translates the ticket on opening it' do
-      expect(page).to have_text('Hallo Welt.').and(have_text('Wie geht es dir?'))
+      expect(article_at(0)).to contain_text('Hallo Welt.')
+      expect(article_at(1)).to contain_text('Wie geht es dir?')
     end
 
     it 'shows the switch as on' do
       open_translation_menu('All articles translated to Deutsch - German')
 
-      expect(find('[data-test-id="translate-all-articles"]')).to match_selector('[aria-checked="true"]')
+      expect(translate_all_switch).to have_attribute('aria-checked', 'true')
     end
   end
 
@@ -163,17 +179,16 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
     end
 
     it 'keeps that article in its original, and translates it on request' do
-      expect(page).to have_text('Wie geht es dir?')
+      article = article_at(0)
 
-      find("#article-#{articles.first.id}").hover
-      within "#article-#{articles.first.id}" do
-        expect(page).to have_text('Hello world.').and(have_text('Not translated due to your preferences.'))
+      expect(article_at(1)).to contain_text('Wie geht es dir?')
+      expect(article).to contain_text('Hello world.')
+      expect(article).to contain_text('Not translated due to your preferences.')
 
-        click_on 'Translate article'
+      article_button(article, 'Translate article').click
 
-        expect(page).to have_text('Hallo Welt.')
-        expect(page).to have_no_text('Not translated due to your preferences.')
-      end
+      expect(article).to contain_text('Hallo Welt.')
+      expect(article).to not_contain_text('Not translated due to your preferences.')
     end
   end
 
@@ -182,214 +197,174 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
     let(:articles) { create_list(:ticket_article, 30, ticket:, body: 'Hello world.', content_type: 'text/plain') }
 
     it 'translates the older page and preserves an individual original override' do
-      expect(page).to have_text('Hallo Welt.')
-      expect(page).to have_no_text('Übersetzter Beitrag 6')
+      first_article = article_at(0)
 
-      find("#article-#{articles.first.id}").hover
-      within "#article-#{articles.first.id}" do
-        click_on 'Show original'
-        expect(page).to have_text('Hello world.')
-      end
+      expect(first_article).to contain_text('Hallo Welt.')
+      expect(main_content).to not_contain_text('Übersetzter Beitrag 6')
 
-      click_on 'Load 5 more'
+      article_button(first_article, 'Show original').click
+      expect(first_article).to contain_text('Hello world.')
 
-      expect(page).to have_text('Übersetzter Beitrag 6')
-      within "#article-#{articles.first.id}" do
-        expect(page).to have_text('Hello world.')
-        expect(page).to have_no_text('Hallo Welt.')
-      end
+      main_content.get_by_role('button', name: 'Load 5 more', exact: true).click
+
+      expect(main_content).to contain_text('Übersetzter Beitrag 6')
+      expect(first_article).to contain_text('Hello world.')
+      expect(first_article).to not_contain_text('Hallo Welt.')
     end
   end
 
   context 'with an email article that has a subject' do
-    let(:article)  { articles.first }
+    let(:article)  { article_at(0) }
     let(:articles) { [create(:ticket_article, :inbound_email, ticket:, subject: 'Question about the world', body: 'Hello world.', content_type: 'text/plain')] }
 
     def store_translations
       Service::ContentTranslation::StoredTranslation.save(
-        object:             article,
+        object:             articles.first,
         locale:,
-        content:            article.body,
+        content:            articles.first.body,
         html:               false,
         backend:            'ai',
         translation:        'Hallo Welt.',
-        extra_texts:        { subject: article.subject },
+        extra_texts:        { subject: articles.first.subject },
         extra_translations: { subject: 'Frage zur Welt' },
       )
     end
 
+    # A click on the article body shows its meta information, with the subject.
     def show_article_details
-      find("[data-test-id=\"article-bubble-body-#{article.id}\"]").click
+      article.get_by_role('article').click
     end
 
     it 'switches the subject together with the body' do
       show_article_details
 
-      within "#article-#{article.id}" do
-        expect(page).to have_text('Question about the world')
+      expect(article).to contain_text('Question about the world')
 
-        click_on 'Translate article'
+      article_button(article, 'Translate article').click
 
-        expect(page).to have_text('Frage zur Welt').and(have_text('Hallo Welt.'))
-        expect(page).to have_no_text('Question about the world')
+      expect(article).to contain_text('Frage zur Welt')
+      expect(article).to contain_text('Hallo Welt.')
+      expect(article).to not_contain_text('Question about the world')
 
-        click_on 'Show original'
+      article_button(article, 'Show original').click
 
-        expect(page).to have_text('Question about the world').and(have_text('Hello world.'))
-      end
+      expect(article).to contain_text('Question about the world')
+      expect(article).to contain_text('Hello world.')
     end
 
     it 'translates the subject with the whole ticket' do
       open_translation_menu
-      find('[data-test-id="translate-all-articles"]').click
+      translate_all_switch.click
 
-      expect(page).to have_text('Hallo Welt.')
+      expect(article).to contain_text('Hallo Welt.')
 
       show_article_details
 
-      within "#article-#{article.id}" do
-        expect(page).to have_text('Frage zur Welt')
-      end
+      expect(article).to contain_text('Frage zur Welt')
     end
 
     context 'with the subject field in the reply' do
-      before do
+      def before_opening_ticket
         Setting.set('ui_ticket_zoom_article_email_subject', true)
-
-        refresh
-        wait_for_gql('shared/entities/ticket/graphql/queries/ticket/articles.graphql')
       end
 
       it 'replies to the translated article with the original subject' do
-        find("#article-#{article.id}").hover
-        within "#article-#{article.id}" do
-          click_on 'Translate article'
+        article_button(article, 'Translate article').click
 
-          expect(page).to have_text('Hallo Welt.')
+        expect(article).to contain_text('Hallo Welt.')
 
-          find('button', exact_text: 'Reply', visible: :all).click
-        end
+        article_button(article, 'Reply').click
 
-        expect(page).to have_field('Subject', with: 'Question about the world')
+        expect(page.get_by_label('Subject', exact: true)).to have_value('Question about the world')
       end
     end
   end
 
   it 'translates the whole ticket and returns it to its originals' do
     open_translation_menu
+    translate_all_switch.click
 
-    find('[data-test-id="translate-all-articles"]').click
+    expect(article_at(0)).to contain_text('Hallo Welt.')
+    expect(article_at(1)).to contain_text('Wie geht es dir?')
 
-    expect(page).to have_text('Hallo Welt.').and(have_text('Wie geht es dir?'))
+    translate_all_switch.click
 
-    find('[data-test-id="translate-all-articles"]').click
-
-    expect(page).to have_text('Hello world.').and(have_text('How are you?'))
+    expect(article_at(0)).to contain_text('Hello world.')
+    expect(article_at(1)).to contain_text('How are you?')
   end
 
   context 'when replying to an article displayed translated' do
-    let(:article) { articles.last }
-    let(:hint)    { 'The original message was written in another language.' }
+    let(:article)    { article_at(1) }
+    let(:hint)       { 'The original message was written in another language.' }
+    let(:hint_alert) { field('Text').get_by_role('alert').filter(has: visible_text(hint)) }
+
+    # The reply form already open shows the same hint for another article, so wait until it answers this one.
+    def reply_to(article)
+      article_button(article, 'Reply').click
+      wait_for_test_flag('ticket-article-reply.settled')
+    end
+
+    def reply_to_translated(article, translation)
+      article_button(article, 'Translate article').click
+      expect(article).to contain_text(translation)
+
+      reply_to(article)
+    end
 
     it 'shows the hint in the reply form until the article shows its original again' do
-      find("#article-#{article.id}").hover
-      within "#article-#{article.id}" do
-        click_on 'Translate article'
+      reply_to_translated(article, 'Wie geht es dir?')
 
-        expect(page).to have_text('Wie geht es dir?')
+      expect(hint_alert).to be_visible
 
-        click_on 'Reply'
-      end
+      article_button(article, 'Show original').click
 
-      expect(page).to have_css('[role="alert"]', text: hint)
-
-      find("#article-#{article.id}").hover
-      within "#article-#{article.id}" do
-        click_on 'Show original'
-
-        expect(page).to have_text('How are you?')
-      end
-
-      expect(page).to have_no_text(hint)
+      expect(article).to contain_text('How are you?')
+      expect(field('Text')).to not_contain_text(hint)
     end
 
     it 'keeps a dismissed hint away when the article is translated again during that reply' do
-      find("#article-#{article.id}").hover
-      within "#article-#{article.id}" do
-        click_on 'Translate article'
+      reply_to_translated(article, 'Wie geht es dir?')
 
-        expect(page).to have_text('Wie geht es dir?')
+      hint_alert.get_by_role('button', name: 'Dismiss alert', exact: true).click
 
-        click_on 'Reply'
-      end
+      expect(field('Text')).to not_contain_text(hint)
 
-      find('[role="alert"] [aria-label="Dismiss alert"]').click
+      article_button(article, 'Show original').click
+      expect(article).to contain_text('How are you?')
 
-      expect(page).to have_no_text(hint)
+      article_button(article, 'Translate article').click
+      expect(article).to contain_text('Wie geht es dir?')
 
-      find("#article-#{article.id}").hover
-      within "#article-#{article.id}" do
-        click_on 'Show original'
-
-        expect(page).to have_text('How are you?')
-
-        click_on 'Translate article'
-
-        expect(page).to have_text('Wie geht es dir?')
-      end
-
-      expect(page).to have_no_text(hint)
+      expect(field('Text')).to not_contain_text(hint)
     end
 
     it 'shows a dismissed hint again for a reply to the article after a reply to another translated one' do
-      other_article = articles.first
+      reply_to_translated(article, 'Wie geht es dir?')
 
-      find("#article-#{article.id}").hover
-      within "#article-#{article.id}" do
-        click_on 'Translate article'
+      hint_alert.get_by_role('button', name: 'Dismiss alert', exact: true).click
 
-        expect(page).to have_text('Wie geht es dir?')
+      expect(field('Text')).to not_contain_text(hint)
 
-        click_on 'Reply'
-      end
+      reply_to_translated(article_at(0), 'Hallo Welt.')
 
-      find('[role="alert"] [aria-label="Dismiss alert"]').click
+      expect(hint_alert).to be_visible
 
-      expect(page).to have_no_text(hint)
+      reply_to(article)
 
-      find("#article-#{other_article.id}").hover
-      within "#article-#{other_article.id}" do
-        click_on 'Translate article'
-
-        expect(page).to have_text('Hallo Welt.')
-
-        find('button', exact_text: 'Reply', visible: :all).click
-      end
-
-      expect(page).to have_css('[role="alert"]', text: hint)
-
-      find("#article-#{article.id}").hover
-      within "#article-#{article.id}" do
-        click_on 'Reply'
-      end
-
-      expect(page).to have_css('[role="alert"]', text: hint)
+      expect(hint_alert).to be_visible
     end
   end
 
   context 'when the agent is outside the configured roles' do
-    before do
+    def before_opening_ticket
       Setting.set('content_translation_ticket_article_auto_role_ids', [create(:role).id])
-
-      refresh
-      wait_for_gql('shared/entities/ticket/graphql/queries/ticket/articles.graphql')
     end
 
     it 'offers the target language without the switch' do
       open_translation_menu
 
-      expect(page).to have_text('Target language')
-      expect(page).to have_no_css('[data-test-id="translate-all-articles"]')
+      expect(page.get_by_role('heading', name: 'Target language', exact: true)).to be_visible
+      expect(translate_all_switch).to have_count(0)
     end
   end
 
@@ -398,42 +373,37 @@ RSpec.describe 'Desktop > Ticket > Article translation', app: :desktop_view, aut
     let(:auto)               { true }
     let(:excluded_languages) { %w[en] }
 
-    before do
+    def before_opening_ticket
       unset_content_translation
       Setting.set('content_translation_ticket_article_auto', false)
-
-      refresh
-      wait_for_gql('shared/entities/ticket/graphql/queries/ticket/articles.graphql')
     end
 
     it 'shows no trace of the feature' do
-      expect(page).to have_text('Hello world.').and(have_no_text('Hallo Welt.'))
-      expect(page).to have_no_css('[data-test-id="article-translation-target-menu"]')
+      article = article_at(0)
 
-      find("#article-#{articles.first.id}").hover
-      within "#article-#{articles.first.id}" do
-        expect(page).to have_no_button('Translate article')
-      end
+      expect(article).to contain_text('Hello world.')
+      expect(article).to not_contain_text('Hallo Welt.')
+      expect(content_header.get_by_role('button', name: %r{^(Translation to|All articles translated to) })).to have_count(0)
+      expect(article_button(article, 'Translate article')).to have_count(0)
     end
 
     it 'leaves an arriving article alone' do
-      # The article only reaches the page reloaded above through its new subscription.
       wait_for_subscription_start('ticketArticleUpdates', entity: ticket)
 
-      new_article = create(:ticket_article, ticket:, body: 'Anything new?', content_type: 'text/plain')
+      create(:ticket_article, ticket:, body: 'Anything new?', content_type: 'text/plain')
 
-      within "[data-test-id=\"article-bubble-container-#{new_article.id}\"]" do
-        expect(page).to have_text('Anything new?')
-        expect(page).to have_no_css('[data-test-id="article-translation-progress"]')
-        expect(page).to have_no_css('[data-test-id="article-translation-toggle"]')
-      end
+      article = article_at(2)
+
+      expect(article).to contain_text('Anything new?')
+      expect(article).to not_contain_text('Translation in progress…')
+      expect(article_button(article, 'Translate article')).to have_count(0)
     end
 
     it 'offers no translation preferences' do
-      visit '/personal-setting/locale'
+      open_desktop('/personal-setting/locale')
 
-      expect(page).to have_text('User interface language')
-      expect(page).to have_no_text('Languages you understand')
+      expect(main_content).to contain_text('User interface language')
+      expect(main_content).to not_contain_text('Languages you understand')
     end
   end
 end

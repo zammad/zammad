@@ -100,7 +100,10 @@ on `TEST_APP_PORT` (default `3002`) and the websocket server on `WS_PORT`
 run does not collide with a stack of the same checkout. Set them to run two
 suites side by side; they still share the `test` database,
 the Redis keys and the Elasticsearch indices, so those (`DATABASE_URL`,
-`REDIS_URL`, `ES_INDEX`) need separating as well.
+`REDIS_URL`, `ES_INDEX`) need separating as well. Another database number in
+`REDIS_URL` separates the keys but not the pushes (Redis pub/sub ignores it):
+a browser of one run gets the setting changes of the other, so give each run a
+Redis server of its own.
 
 ```bash
 CAPYBARA_PORT=3101 TEST_APP_PORT=3102 WS_PORT=6143 bundle exec rspec spec/system/path/to/file_spec.rb
