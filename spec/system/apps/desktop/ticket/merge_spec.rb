@@ -51,7 +51,7 @@ RSpec.describe 'Desktop > Ticket > Merge', app: :desktop_view, authenticated_as:
 
       expect(notification('Ticket merged successfully')).to be_visible
 
-      expect(related_tickets).to contain_text('Child', useInnerText: true)
+      expect(related_tickets).to contain_text('Child')
       related_tickets.get_by_role('link', name: duplicate_ticket.title, exact: true).click
 
       expect(ticket_article('merged')).to be_visible
@@ -60,7 +60,7 @@ RSpec.describe 'Desktop > Ticket > Merge', app: :desktop_view, authenticated_as:
       page.get_by_role('button', name: 'Drafts & macros').click
       page.get_by_role('menuitem', name: macro.name, exact: true).click
 
-      expect(content_sidebar.get_by_role('group', name: 'Tags')).to contain_text('duplicate', useInnerText: true)
+      expect(content_sidebar.get_by_role('group', name: 'Tags')).to contain_text('duplicate')
       expect(ticket_article("This ticket of #{duplicate_ticket.customer.fullname} was merged to the original ticket.")).to be_visible
     end
   end

@@ -23,19 +23,19 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
     end
 
     it 'receives an online notification' do
-      expect(unseen_count).to have_text('1', useInnerText: true)
+      expect(unseen_count).to have_text('1')
 
       notifications_button.click
 
       updated_message = "#{agent_b.fullname} updated ticket"
       updated_ticket  = notifications.get_by_role('link', name: updated_message)
       expect(updated_ticket).to be_visible
-      expect(updated_ticket).to contain_text(updated_message, useInnerText: true)
+      expect(updated_ticket).to contain_text(updated_message)
 
       notifications.get_by_role('button', name: 'mark all as read').click
       wait_for_mutation('onlineNotificationMarkAllAsSeen')
 
-      expect(updated_ticket).to contain_text(updated_message, useInnerText: true)
+      expect(updated_ticket).to contain_text(updated_message)
       expect(updated_ticket).to have_css('opacity', '0.3')
       # Without the badge gone, the check for the next notification would pass on this one.
       expect(unseen_count).to have_count(0)
@@ -70,7 +70,7 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
 
       online_notification_new_ticket
 
-      expect(unseen_count).to have_text('1', useInnerText: true)
+      expect(unseen_count).to have_text('1')
 
       notifications_button.click
 
@@ -82,7 +82,7 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
 
       notifications_button.click
 
-      expect(created_ticket).to contain_text(created_message, useInnerText: true)
+      expect(created_ticket).to contain_text(created_message)
       expect(created_ticket).to have_css('opacity', '0.3')
     end
   end

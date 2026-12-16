@@ -13,21 +13,27 @@
 #
 module VirtualAuthenticator
   def self.register(page)
-    page.driver.with_playwright_page do |pw_page|
-      cdp = pw_page.context.new_cdp_session(pw_page)
-      cdp.send_message('WebAuthn.enable')
+    # Takes a Capybara page and a native Playwright page (type: :playwright).
+    return add_authenticator(page) if !page.respond_to?(:driver)
 
-      cdp.send_message('WebAuthn.addVirtualAuthenticator',
-                       params: {
-                         options: {
-                           protocol:                    'u2f',
-                           transport:                   'usb',
-                           hasResidentKey:              false,
-                           hasUserVerification:         true,
-                           isUserVerified:              true,
-                           automaticPresenceSimulation: true,
-                         },
-                       })
-    end
+    page.driver.with_playwright_page { |pw_page| add_authenticator(pw_page) }
   end
+
+  def self.add_authenticator(pw_page)
+    cdp = pw_page.context.new_cdp_session(pw_page)
+    cdp.send_message('WebAuthn.enable')
+
+    cdp.send_message('WebAuthn.addVirtualAuthenticator',
+                     params: {
+                       options: {
+                         protocol:                    'u2f',
+                         transport:                   'usb',
+                         hasResidentKey:              false,
+                         hasUserVerification:         true,
+                         isUserVerified:              true,
+                         automaticPresenceSimulation: true,
+                       },
+                     })
+  end
+  private_class_method :add_authenticator
 end

@@ -34,7 +34,7 @@ RSpec.describe 'Desktop > Ticket > GitHub Integration', app: :desktop_view, auth
       fill_field('Issue URL', ENV['GITHUB_ISSUE_LINK'], within: link_issue)
       link_issue.get_by_role('button', name: 'Link issue', exact: true).click
 
-      expect(content_sidebar).to contain_text('#1575 GitHub integration', useInnerText: true)
+      expect(content_sidebar).to contain_text('#1575 GitHub integration')
 
       page.get_by_role('button', name: 'Create', exact: true).click
 
@@ -42,11 +42,11 @@ RSpec.describe 'Desktop > Ticket > GitHub Integration', app: :desktop_view, auth
 
       content_sidebar.get_by_role('button', name: 'GitHub', exact: true).click
 
-      expect(content_sidebar).to contain_text('#1575 GitHub integration', useInnerText: true)
-      expect(content_sidebar).to contain_text('4.0', useInnerText: true)
-      expect(content_sidebar).to contain_text('Thorsten', useInnerText: true)
-      expect(content_sidebar).to contain_text('enhancement', useInnerText: true)
-      expect(content_sidebar).to contain_text('integration', useInnerText: true)
+      expect(content_sidebar).to contain_text('#1575 GitHub integration')
+      expect(content_sidebar).to contain_text('4.0')
+      expect(content_sidebar).to contain_text('Thorsten')
+      expect(content_sidebar).to contain_text('enhancement')
+      expect(content_sidebar).to contain_text('integration')
     end
 
   end

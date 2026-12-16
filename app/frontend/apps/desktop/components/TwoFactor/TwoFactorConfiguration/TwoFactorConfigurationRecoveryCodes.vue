@@ -95,9 +95,15 @@ defineExpose({
         }}</CommonLabel>
         <div
           class="flex flex-wrap gap-5 rounded-lg bg-blue-200 p-5 font-mono text-sm text-normal dark:bg-gray-700"
-          data-test-id="recovery-codes"
+          role="list"
+          :aria-label="$t('Recovery Codes')"
         >
-          <div v-for="recoveryCode in recoveryCodes" :key="recoveryCode" class="grow">
+          <div
+            v-for="recoveryCode in recoveryCodes"
+            :key="recoveryCode"
+            class="grow"
+            role="listitem"
+          >
             {{ recoveryCode }}
           </div>
         </div>

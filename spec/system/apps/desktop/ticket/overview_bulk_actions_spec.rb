@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Desktop > Overviews > Bulk Actions', app: :desktop_view, authenticated_as: :authenticate, type: :system do
+RSpec.describe 'Desktop > Overviews > Bulk Actions', app: :desktop_view, authenticated_as: :authenticate, type: :playwright do
   let(:dispatching_group) { create(:group, name: 'Dispatching') }
   let(:group1)            { create(:group, name: 'First level support') }
   let(:group2)            { create(:group, name: 'Technical assistance') }
@@ -10,6 +10,7 @@ RSpec.describe 'Desktop > Overviews > Bulk Actions', app: :desktop_view, authent
   let(:dispatcher)        { create(:agent, groups: [dispatching_group, group1, group2], roles: [Role.find_by(name: 'Agent'), dispatching_role]) }
   let(:agent1)            { create(:agent, groups: [group1]) }
   let(:agent2)            { create(:agent, groups: [group2]) }
+  let(:bulk_edit)         { flyout('Tickets bulk edit') }
 
   let(:dispatching_overview) do
     create(
@@ -68,146 +69,86 @@ RSpec.describe 'Desktop > Overviews > Bulk Actions', app: :desktop_view, authent
     dispatcher
   end
 
+  def select_tickets(*tickets)
+    tickets.each do |ticket|
+      table_rows('Overview: Tickets for Dispatching')
+        .filter(has: visible_text(ticket.number, exact: true))
+        .get_by_role('checkbox')
+        .click
+    end
+  end
+
+  def open_bulk_edit
+    main_content.get_by_role('button', name: 'Bulk actions', exact: true).click
+    wait_for_form_to_settle('form-tickets-bulk-edit')
+
+    # The group field is autofocused, so its dropdown opens by itself.
+    expect(field('Group', within: bulk_edit).get_by_role('combobox')).to have_attribute('aria-expanded', 'true')
+  end
+
+  def add_note(text)
+    field('Note', within: bulk_edit).get_by_role('switch').click
+    type_in_editor('Text', text, within: bulk_edit)
+  end
+
+  def apply_bulk_edit
+    bulk_edit.get_by_role('button', name: 'Apply', exact: true).click
+  end
+
+  def expect_tickets_gone(*tickets)
+    tickets.each { |ticket| expect(main_content).to not_contain_text(ticket.number) }
+  end
+
   before do
-    visit '/tickets/view/'
+    open_desktop('/tickets/view/')
   end
 
   it 'can use custom overview and execute bulk actions on tickets' do
-    within 'aside[aria-label="second level navigation sidebar"]' do
-      click_on 'Tickets for Dispatching'
-    end
+    page.get_by_role('navigation', name: 'Overview navigation list').get_by_role('link', name: 'Tickets for Dispatching').click
 
-    within 'main' do
-      click_link similar_tickets.first.number
-    end
+    main_content.get_by_role('link', name: similar_tickets.first.number, exact: true).click
 
-    within 'main' do
-      expect(page).to have_text('Similar problem')
-        .and have_text('I have the same problem')
-    end
+    expect(main_content).to contain_text('Similar problem')
+    expect(main_content).to contain_text('I have the same problem')
 
-    # NB: Wait for the ticket detail form to settle before closing its tab again, so that the number of fired form
-    #   updater requests is deterministic for the `within_form` calls below.
     wait_for_form_to_settle("form-ticket-edit-#{similar_tickets.first.id}")
 
-    within 'aside[aria-label="Main sidebar"]' do
-      within('li', text: 'Similar problem') { find('button[aria-label="Close this tab"]', visible: :all).click }
-    end
+    taskbar_tab('Similar problem').hover
+    taskbar_tab('Similar problem').get_by_role('button', name: 'Close this tab').click
 
-    within 'main' do
-      expect(page).to have_text('Tickets for Dispatching')
+    expect(main_content).to contain_text('Tickets for Dispatching')
 
-      similar_tickets.each do |ticket|
-        find('td', text: ticket.number)
-          .ancestor('tr')
-          .find('[role="checkbox"]')
-          .click
-      end
+    select_tickets(*similar_tickets)
+    open_bulk_edit
 
-      click_on 'Bulk actions'
-    end
+    select_option('Group', 'First level support', within: bulk_edit)
+    select_option('Owner', agent1.fullname, within: bulk_edit)
+    add_note('Hey, can you please have a look? These tickets are similar to what we had yesterday already. Thanks!')
+    apply_bulk_edit
 
-    # Wait for the form to be initially settled
-    wait_for_form_to_settle('form-tickets-bulk-edit')
-    # The group field is autofocused, so its dropdown opens by itself.
-    expect(page).to have_css('[role="combobox"][aria-expanded="true"]')
+    expect(notification('Bulk action successful for 2 ticket(s).')).to be_visible
+    expect_tickets_gone(*similar_tickets)
 
-    # NB: Due to dropdown menus being mounted to the end of the document body, we need the scope outside of the flyout
-    #   container here.
-    # NB: Wait for the form updater response after each selection, otherwise its processing may close the next
-    #   dropdown right after it was opened. Two form updater requests were already fired at this point: one by the
-    #   ticket detail view above and one by the initial rendering of the bulk edit form.
-    within_form(form_updater_gql_number: 2) do
-      find_treeselect('Group').select_option('First level support')
-      find_select('Owner').select_option(agent1.fullname)
-    end
+    select_tickets(*exploding_tickets)
+    open_bulk_edit
 
-    within 'aside[role="complementary"]' do
-      find_toggle('Note').toggle_on
-      find_editor('Text').type('Hey, can you please have a look? These tickets are similar to what we had yesterday already. Thanks!')
+    select_option('Group', 'Technical assistance', within: bulk_edit)
+    select_option('Priority', '3 high', within: bulk_edit)
+    add_note("We need your assessment. Is it really possible that the customer's computer exploded?")
+    apply_bulk_edit
 
-      click_on 'Apply'
-    end
+    expect(notification('Bulk action successful for 3 ticket(s).')).to be_visible
+    expect_tickets_gone(*exploding_tickets)
 
-    expect(page).to have_text('Bulk action successful for 2 ticket(s).')
+    select_tickets(*spam_tickets)
+    open_bulk_edit
 
-    within 'main' do
-      expect(page).to have_no_text(similar_tickets.first.number)
-        .and have_no_text(similar_tickets.second.number)
+    bulk_edit.get_by_role('button', name: 'Macros').click
+    page.get_by_role('menuitem', name: 'Close & Tag as Spam').click
 
-      exploding_tickets.each do |ticket|
-        find('td', text: ticket.number)
-          .ancestor('tr')
-          .find('[role="checkbox"]')
-          .click
-      end
-
-      click_on 'Bulk actions'
-    end
-
-    # Wait for the form to be initially settled
-    wait_for_form_to_settle('form-tickets-bulk-edit')
-    # The group field is autofocused, so its dropdown opens by itself.
-    expect(page).to have_css('[role="combobox"][aria-expanded="true"]')
-
-    # NB: Due to dropdown menus being mounted to the end of the document body, we need the scope outside of the flyout
-    #   container here.
-    # NB: Seven form updater requests were already fired at this point: the two from above, one each for the group,
-    #   owner, note toggle and editor field changes of the first bulk edit round, and one by the initial rendering
-    #   of the reopened bulk edit form.
-    within_form(form_updater_gql_number: 7) do
-      find_treeselect('Group').select_option('Technical assistance')
-      find_select('Priority').select_option('3 high')
-    end
-
-    within 'aside[role="complementary"]' do
-      find_toggle('Note').toggle_on
-      find_editor('Text').type("We need your assessment. Is it really possible that the customer's computer exploded?")
-
-      click_on 'Apply'
-    end
-
-    expect(page).to have_text('Bulk action successful for 3 ticket(s).')
-
-    within 'main' do
-      expect(page).to have_no_text(exploding_tickets.first.number)
-        .and have_no_text(exploding_tickets.second.number)
-        .and have_no_text(exploding_tickets.third.number)
-
-      spam_tickets.each do |ticket|
-        find('td', text: ticket.number)
-          .ancestor('tr')
-          .find('[role="checkbox"]')
-          .click
-      end
-
-      click_on 'Bulk actions'
-    end
-
-    # Wait for the form to be initially settled
-    wait_for_form_to_settle('form-tickets-bulk-edit')
-    # The group field is autofocused, so its dropdown opens by itself.
-    expect(page).to have_css('[role="combobox"][aria-expanded="true"]')
-
-    within 'aside[role="complementary"]' do
-      click 'button[aria-label="Macros"]'
-    end
-
-    wait_for_test_flag('common-popover.opened')
-
-    # NB: Due to popover menus being mounted to the end of the document body, we need the scope outside of the flyout
-    #   container here.
-    click_on 'Close & Tag as Spam'
-
-    expect(page).to have_text('Bulk action successful for 4 ticket(s).')
-
-    within 'main' do
-      expect(page).to have_no_text(spam_tickets.first.number)
-        .and have_no_text(spam_tickets.second.number)
-        .and have_no_text(spam_tickets.third.number)
-        .and have_no_text(spam_tickets.fourth.number)
-        .and have_text('Empty overview')
-        .and have_text('No tickets in this state.')
-    end
+    expect(notification('Bulk action successful for 4 ticket(s).')).to be_visible
+    expect_tickets_gone(*spam_tickets)
+    expect(main_content).to contain_text('Empty overview')
+    expect(main_content).to contain_text('No tickets in this state.')
   end
 end

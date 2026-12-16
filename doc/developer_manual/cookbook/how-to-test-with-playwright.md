@@ -115,6 +115,9 @@ of the mobile app.
 for the login form. It also ends the login of the `authenticated_as` user, which would
 sign the next request in again, so a later `sign_in` starts signed out.
 
+`VirtualAuthenticator.register(page)` mocks a security key for the WebAuthn login. It works
+in Chromium only, an example skips itself with `PlaywrightNative::Browser.chromium?`.
+
 ### Several users
 
 `as_user` gives another user a browser of their own and signs them in through the login

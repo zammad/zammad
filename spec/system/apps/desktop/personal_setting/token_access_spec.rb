@@ -22,7 +22,7 @@ RSpec.describe 'Desktop > Personal Setting > Token Access', app: :desktop_view, 
   end
 
   def expect_token_created(name, permission)
-    expect(new_token).to contain_text('For security reasons, the API token is shown only once.', useInnerText: true)
+    expect(new_token).to contain_text('For security reasons, the API token is shown only once.')
 
     expect(agent.tokens.find_by(action: 'api'))
       .to have_attributes(name: name, preferences: include('permission' => [permission]))

@@ -15490,6 +15490,7 @@ msgid "Recovery Code"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/two_factor_methods/recovery_codes.coffee:4
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:99
 msgid "Recovery Codes"
 msgstr ""
 

@@ -106,7 +106,7 @@ describe('Two-factor Authentication - Recovery Codes', () => {
       ),
     ).toBeInTheDocument()
 
-    expect(flyoutContent.getByTestId('recovery-codes')).toHaveTextContent(
+    expect(flyoutContent.getByRole('list', { name: 'Recovery Codes' })).toHaveTextContent(
       'foobarbazquxquuxcorgegraultgarplywaldofred',
     )
   })
@@ -166,7 +166,7 @@ describe('Two-factor Authentication - Recovery Codes', () => {
       expect(flyout).toHaveAccessibleName('Set up two-factor authentication: Save codes'),
     )
 
-    expect(flyoutContent.getByTestId('recovery-codes')).toHaveTextContent(
+    expect(flyoutContent.getByRole('list', { name: 'Recovery Codes' })).toHaveTextContent(
       'foobarbazquxquuxcorgegraultgarplywaldofred',
     )
   })

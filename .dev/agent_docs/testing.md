@@ -144,6 +144,8 @@ Capybara replaces its Capybara version, never keep both.
   and date and time fields, en-US locale only. `sign_in` fills the login form for
   `authenticated_as: false`; `sign_out(user)` signs out through the user menu
   and ends the login of the `authenticated_as` user as well.
+  `VirtualAuthenticator.register(page)` mocks a security key (Chromium only, skip
+  with `PlaywrightNative::Browser.chromium?`).
 - `have_text` is the whole text, `contain_text` a part; negations are
   `not_contain_text` etc. Compare plain Ruby arrays with `eq([])`, Playwright's
   matchers take over `be_empty`. Both compare the rendered text, hidden text does
