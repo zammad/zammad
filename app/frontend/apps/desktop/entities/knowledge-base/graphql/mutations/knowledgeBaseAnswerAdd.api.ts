@@ -17,6 +17,7 @@ export const KnowledgeBaseAnswerAddDocument = gql`
         kbLocale {
           id
           systemLocale {
+            id
             locale
           }
         }

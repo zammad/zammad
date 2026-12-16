@@ -96,7 +96,9 @@ export const DetailSearchDocument = gql`
           }
         }
         kbLocale {
+          id
           systemLocale {
+            id
             locale
           }
         }

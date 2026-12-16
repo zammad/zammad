@@ -52,7 +52,13 @@ const buildTranslation = (
       },
       kbLocale: {
         __typename: 'KnowledgeBaseLocale',
-        systemLocale: { __typename: 'Locale', locale: LOCALE, name: 'English (GB)' },
+        id: convertToGraphQLId('KnowledgeBase::Locale', 1),
+        systemLocale: {
+          __typename: 'Locale',
+          id: convertToGraphQLId('Locale', LOCALE),
+          locale: LOCALE,
+          name: 'English (GB)',
+        },
       },
     } satisfies KnowledgeBaseAnswerTranslationFragment,
     overrides,

@@ -49,6 +49,7 @@ export const KnowledgeBaseAnswerAttributesFragmentDoc = gql`
     kbLocale {
       id
       systemLocale {
+        id
         locale
       }
     }

@@ -63,7 +63,9 @@ query onlineNotifications {
             id
             title
             kbLocale {
+              id
               systemLocale {
+                id
                 locale
               }
             }

@@ -38,7 +38,9 @@ export const QuickSearchDocument = gql`
         title
         visibility
         kbLocale {
+          id
           systemLocale {
+            id
             locale
           }
         }

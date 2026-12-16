@@ -22,6 +22,7 @@ export const KnowledgeBaseCategorySubcategoriesDocument = gql`
         kbLocale {
           id
           systemLocale {
+            id
             locale
           }
         }

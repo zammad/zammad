@@ -26,6 +26,7 @@ export const KnowledgeBaseSearchDocument = gql`
               kbLocale {
                 id
                 systemLocale {
+                  id
                   locale
                 }
               }

@@ -13,6 +13,7 @@ fragment knowledgeBaseAnswerPreInfo on KnowledgeBaseAnswer {
     kbLocale {
       id
       systemLocale {
+        id
         locale
       }
     }

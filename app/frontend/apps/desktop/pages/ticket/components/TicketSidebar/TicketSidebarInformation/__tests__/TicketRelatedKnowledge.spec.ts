@@ -82,7 +82,13 @@ const buildLinkedAnswer = (
   },
   kbLocale: {
     __typename: 'KnowledgeBaseLocale',
-    systemLocale: { __typename: 'Locale', locale: 'en-us', name: 'English' },
+    id: convertToGraphQLId('KnowledgeBase::Locale', 1),
+    systemLocale: {
+      __typename: 'Locale',
+      id: convertToGraphQLId('Locale', 'en-us'),
+      locale: 'en-us',
+      name: 'English',
+    },
   },
 })
 

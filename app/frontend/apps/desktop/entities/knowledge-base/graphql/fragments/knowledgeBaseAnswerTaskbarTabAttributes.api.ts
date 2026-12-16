@@ -8,6 +8,7 @@ export const KnowledgeBaseAnswerTaskbarTabAttributesFragmentDoc = gql`
   kbLocale {
     id
     systemLocale {
+      id
       locale
     }
   }

@@ -32,7 +32,9 @@ query quickSearch($search: String!, $onlyIn: [EnumSearchableModels!]!, $limit: I
         title
         visibility
         kbLocale {
+          id
           systemLocale {
+            id
             locale
           }
         }

@@ -24,7 +24,9 @@ fragment knowledgeBaseAnswerTranslation on KnowledgeBaseAnswerTranslation {
     }
   }
   kbLocale {
+    id
     systemLocale {
+      id
       locale
       name
     }

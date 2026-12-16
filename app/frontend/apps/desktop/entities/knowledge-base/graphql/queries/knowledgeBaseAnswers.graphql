@@ -29,6 +29,7 @@ query knowledgeBaseAnswers(
           kbLocale {
             id
             systemLocale {
+              id
               locale
             }
           }

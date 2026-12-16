@@ -20,6 +20,7 @@ query knowledgeBaseCategorySubcategories(
         kbLocale {
           id
           systemLocale {
+            id
             locale
           }
         }

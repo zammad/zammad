@@ -26,7 +26,9 @@ export const KnowledgeBaseAnswerTranslationFragmentDoc = gql`
     }
   }
   kbLocale {
+    id
     systemLocale {
+      id
       locale
       name
     }

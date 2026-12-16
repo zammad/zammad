@@ -52,7 +52,13 @@ const linkedAnswer = (
   },
   kbLocale: {
     __typename: 'KnowledgeBaseLocale',
-    systemLocale: { __typename: 'Locale', locale: KNOWLEDGE_BASE_LOCALE, name: 'English' },
+    id: convertToGraphQLId('KnowledgeBase::Locale', 1),
+    systemLocale: {
+      __typename: 'Locale',
+      id: convertToGraphQLId('Locale', KNOWLEDGE_BASE_LOCALE),
+      locale: KNOWLEDGE_BASE_LOCALE,
+      name: 'English',
+    },
   },
 })
 

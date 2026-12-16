@@ -12,6 +12,7 @@ fragment knowledgeBaseCategoryGridAttributes on KnowledgeBaseCategory {
     kbLocale {
       id
       systemLocale {
+        id
         locale
       }
     }

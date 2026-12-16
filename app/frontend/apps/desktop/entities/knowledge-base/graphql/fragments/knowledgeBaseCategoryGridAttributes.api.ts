@@ -10,6 +10,7 @@ export const KnowledgeBaseCategoryGridAttributesFragmentDoc = gql`
     kbLocale {
       id
       systemLocale {
+        id
         locale
       }
     }

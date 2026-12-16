@@ -320,7 +320,6 @@ describe('knowledge base answer header', () => {
             kbLocale: {
               __typename: 'KnowledgeBaseLocale' as const,
               id: convertToGraphQLId('KnowledgeBase::Locale', german ? 2 : 1),
-              systemLocale: { __typename: 'Locale' as const, locale: locale ?? 'en-us' },
             },
           },
           category: {
@@ -378,7 +377,7 @@ describe('knowledge base answer header', () => {
           kbLocale: {
             __typename: 'KnowledgeBaseLocale' as const,
             id: convertToGraphQLId('KnowledgeBase::Locale', 2),
-            systemLocale: { __typename: 'Locale', locale: 'de-de' },
+            systemLocale: { __typename: 'Locale', id: '2', locale: 'de-de' },
           },
         },
         policy: { __typename: 'PolicyDefault', update, destroy: update },

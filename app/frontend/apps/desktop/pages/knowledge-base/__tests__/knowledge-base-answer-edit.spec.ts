@@ -124,7 +124,7 @@ const FOREIGN_LOCALE_TRANSLATION = {
   kbLocale: {
     __typename: 'KnowledgeBaseLocale' as const,
     id: convertToGraphQLId('KnowledgeBase::Locale', 2),
-    systemLocale: { __typename: 'Locale' as const, locale: 'de-de' },
+    systemLocale: { __typename: 'Locale' as const, id: '2', locale: 'de-de' },
   },
 }
 

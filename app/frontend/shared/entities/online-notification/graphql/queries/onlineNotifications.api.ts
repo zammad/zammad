@@ -69,7 +69,9 @@ export const OnlineNotificationsDocument = gql`
             id
             title
             kbLocale {
+              id
               systemLocale {
+                id
                 locale
               }
             }

@@ -508,7 +508,7 @@ describe('knowledge base category navigation', () => {
                     // Its own id, or the mocked locale of the browsed page (one record for every
                     //   KnowledgeBaseLocale) would answer this one too.
                     id: convertToGraphQLId('KnowledgeBase::Locale', 2),
-                    systemLocale: { __typename: 'Locale' as const, locale: 'de-de' },
+                    systemLocale: { __typename: 'Locale' as const, id: '2', locale: 'de-de' },
                   },
                 },
                 breadcrumb: [{ id: ROOT_CATEGORY_ID, translation: { title: 'Root Category' } }],

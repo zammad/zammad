@@ -99,7 +99,9 @@ query detailSearch(
           }
         }
         kbLocale {
+          id
           systemLocale {
+            id
             locale
           }
         }

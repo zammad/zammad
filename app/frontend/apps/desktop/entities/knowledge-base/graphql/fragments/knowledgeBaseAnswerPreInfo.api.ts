@@ -10,6 +10,7 @@ export const KnowledgeBaseAnswerPreInfoFragmentDoc = gql`
     kbLocale {
       id
       systemLocale {
+        id
         locale
       }
     }

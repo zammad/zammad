@@ -41,7 +41,7 @@ describe('the taskbar tabs of one answer in two locales', () => {
         kbLocale: {
           __typename: 'KnowledgeBaseLocale',
           id: convertToGraphQLId('KnowledgeBase::Locale', internalId),
-          systemLocale: { __typename: 'Locale', locale },
+          systemLocale: { __typename: 'Locale', id: convertToGraphQLId('Locale', locale), locale },
         },
       },
     })

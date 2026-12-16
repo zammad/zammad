@@ -53,7 +53,12 @@ const tableItems = [
     },
     kbLocale: {
       __typename: 'KnowledgeBaseLocale',
-      systemLocale: { __typename: 'Locale', locale: 'en-us' },
+      id: convertToGraphQLId('KnowledgeBase::Locale', 1),
+      systemLocale: {
+        __typename: 'Locale',
+        id: convertToGraphQLId('Locale', 'en-us'),
+        locale: 'en-us',
+      },
     },
   },
 ] as KnowledgeBaseAnswerTranslation[]

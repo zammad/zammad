@@ -77,7 +77,11 @@ const cachedHeader: KnowledgeBaseAnswerCachedHeader = {
     kbLocale: {
       __typename: 'KnowledgeBaseLocale',
       id: convertToGraphQLId('KnowledgeBase::Locale', 1),
-      systemLocale: { __typename: 'Locale', locale: 'en-us' },
+      systemLocale: {
+        __typename: 'Locale',
+        id: convertToGraphQLId('Locale', 'en-us'),
+        locale: 'en-us',
+      },
     },
   },
   breadcrumb,
@@ -92,7 +96,7 @@ const cachedHeaderInLocale = (locale: string): KnowledgeBaseAnswerCachedHeader =
     kbLocale: {
       __typename: 'KnowledgeBaseLocale',
       id: convertToGraphQLId('KnowledgeBase::Locale', 2),
-      systemLocale: { __typename: 'Locale', locale },
+      systemLocale: { __typename: 'Locale', id: convertToGraphQLId('Locale', locale), locale },
     },
   },
 })

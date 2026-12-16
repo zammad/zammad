@@ -33,7 +33,7 @@ const data = (
           kbLocale: {
             __typename: 'KnowledgeBaseLocale',
             id: convertToGraphQLId('KnowledgeBase::Locale', internalId),
-            systemLocale: { __typename: 'Locale', locale: localeCode },
+            systemLocale: { __typename: 'Locale', id: convertToGraphQLId('Locale', localeCode), locale: localeCode },
           },
         },
         visibility,
