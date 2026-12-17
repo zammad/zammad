@@ -265,5 +265,10 @@ expect(taskbar_tab(ticket.title)).to be_visible
 `spec/support/playwright/test_flags.rb` waits for the app's test flags:
 `wait_for_query`, `wait_for_mutation`, `wait_for_subscription_start`,
 `wait_for_form_to_settle`, `wait_for_test_flag`; `test_flag_set?` checks a flag without
-waiting. For state outside the browser, e.g. the database, use
+waiting. `wait_for_subscription_start` waits for the start flag and then until the server
+listens, since an update pushed before that is lost. A first answer with data, e.g. an unseen
+count above zero, sets no start flag: check that answer in the page, then call
+`wait_for_subscription_listener`. Pass both helpers `scope: user` for a per-user subscription
+and `entity:` for a per-object one, so that a channel of another user or object cannot satisfy
+the wait. For state outside the browser, e.g. the database, use
 `wait_until { missed_call.reload.done }`.

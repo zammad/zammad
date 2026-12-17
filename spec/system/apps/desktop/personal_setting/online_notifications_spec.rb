@@ -24,6 +24,8 @@ RSpec.describe 'Desktop > Ticket > Online Notifications', app: :desktop_view, au
 
     it 'receives an online notification' do
       expect(unseen_count).to have_text('1')
+      # The badge only clears on the count update that marking all as read pushes.
+      wait_for_subscription_listener('onlineNotificationsCount', scope: agent)
 
       notifications_button.click
 

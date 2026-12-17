@@ -82,16 +82,22 @@ RSpec.describe 'Desktop > Keyboard shortcuts', app: :desktop_view, type: :playwr
       end
 
       it 'picks up a change made in another tab without a reload' do
+        # The change reaches this tab through a storage event, which can come after the next key
+        #   press. The avatar button names its shortcut only while the shortcuts are on.
+        avatar_button = main_sidebar.get_by_role('button', name: agent.fullname, exact: true)
+
         other_tab = open_tab
         on_tab(other_tab) do
           open_start_page
           turn_shortcuts_off
         end
+        expect(avatar_button).not_to have_attribute('aria-keyshortcuts')
 
         press('o')
         expect(page).to have_url(%r{/desktop/personal-setting})
 
         on_tab(other_tab) { turn_shortcuts_on }
+        expect(avatar_button).to have_attribute('aria-keyshortcuts', 'U')
 
         press('o')
         expect(page).to have_url(%r{/desktop/tickets/view})

@@ -26,8 +26,15 @@ module PlaywrightNative
     end
 
     # The start flag only means the client got the first answer, the server may not listen yet.
+    #   Pass scope: and/or entity:, otherwise a channel of another user or object can satisfy the wait.
     def wait_for_subscription_start(name, entity: nil, scope: nil)
       wait_for_test_flag("__gql subscription #{name} start", skip_clearing: true)
+      wait_for_subscription_listener(name, entity:, scope:)
+    end
+
+    # A first answer with data sets no start flag. Wait for it in the page, then for the server.
+    #   Pass scope: and/or entity: as above.
+    def wait_for_subscription_listener(name, entity: nil, scope: nil)
       wait_until("GraphQL event stream for subscription #{name} has no subscriber") { GraphqlEventStream.subscribed?(name, entity:, scope:) }
     end
 
