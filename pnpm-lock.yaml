@@ -534,7 +534,7 @@ importers:
         specifier: 3.57.0
         version: 3.57.0
       jsdom:
-        specifier: ^31.2.0
+        specifier: ^31.3.0
         version: 31.3.0
       markdownlint-cli2:
         specifier: ^0.24.2
