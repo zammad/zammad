@@ -12,8 +12,8 @@ export interface EntityAttributeMultiSelect extends EntityAttribute {
     nulloption: boolean
     translate?: boolean
     relation: string
-    // array for multi_tree_select
-    // irrelevant for displaying
+    customsort?: string
+    // array for multi_tree_select and for a custom sorted multiselect
     options: Record<string, string> | Record<string, string>[]
   }
 }

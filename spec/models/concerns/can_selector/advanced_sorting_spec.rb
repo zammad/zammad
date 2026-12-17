@@ -63,5 +63,41 @@ RSpec.describe CanSelector::AdvancedSorting do
           .once
       end
     end
+
+    context 'when sorting by a multi value attribute', db_strategy: :reset do
+      let(:input) { { column: object_manager_attribute.name, direction: 'ASC' } }
+
+      let(:object_manager_attribute) do
+        attr = ObjectManager::Attribute.add(attributes_for(factory))
+
+        ObjectManager::Attribute.migration_execute(false)
+
+        attr
+      end
+
+      context 'when the attribute is a multiselect' do
+        let(:factory) { :object_manager_attribute_multiselect }
+
+        it 'uses the multiselect sorter' do
+          allow(CanSelector::AdvancedSorting::MultiSelectFieldSort).to receive(:new).and_call_original
+
+          instance.calculate_sorting
+
+          expect(CanSelector::AdvancedSorting::MultiSelectFieldSort).to have_received(:new).with(input, locale, object).once
+        end
+      end
+
+      context 'when the attribute is a multi tree select' do
+        let(:factory) { :object_manager_attribute_multi_tree_select }
+
+        it 'uses the multi tree select sorter' do
+          allow(CanSelector::AdvancedSorting::MultiTreeSelectFieldSort).to receive(:new).and_call_original
+
+          instance.calculate_sorting
+
+          expect(CanSelector::AdvancedSorting::MultiTreeSelectFieldSort).to have_received(:new).with(input, locale, object).once
+        end
+      end
+    end
   end
 end
