@@ -2,7 +2,7 @@ Nuovo ticket (#{ticket.title})
 
 <div>Buongiorno #{recipient.firstname},</div>
 <br>
-<div>Un nuovo ticket (#{ticket.title}) è stato creato da "<b>##{current_user.longname}</b>".</div>.
+<div>Il nuovo ticket (#{ticket.title}) è stato creato da "<b>#{current_user.longname}</b>".</div>
 <br>
 <div>
 Gruppo: #{ticket.group.name}<br>
@@ -12,7 +12,7 @@ Stato: #{t(ticket.state.name)}<br>
 <br>
 <% if @objects[:article] %>
   <div>
-  #{t('Information')}:
+  Informazioni:
   <blockquote type="cite">
   #{article.body_as_html}
   </blockquote>
