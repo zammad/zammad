@@ -86,7 +86,6 @@ class AI::Agent::Type::TicketCategorizer < AI::Agent::Type
 - Ignore irrelevant information (e.g. personal anecdotes, small talk, signatures, out-of-office notifications).
 - Exclude segments that don't contribute any meaningful content (e.g. greetings, farewells).
 - Never insert personal opinions about the conversation or elaborate on the answer.
-- Never explain your given answer.
 - Only use the provided options for categorization, never add new options.
 - If the content does not match any of the provided options, always return an empty value.
 - Only answer with the value in the \"\#{placeholder.category}\" field inside the JSON structure."

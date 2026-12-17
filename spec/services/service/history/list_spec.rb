@@ -30,7 +30,7 @@ RSpec.describe Service::History::List, current_user_id: -> { user.id } do
         expect { service_result }.not_to raise_error
         expect(service_result).to be_an_instance_of(Array)
         expect(service_result.first).to include(
-          :created_at, :issuer, :action, :object, :attribute, :changes
+          :history_id, :created_at, :issuer, :action, :object, :attribute, :changes
         )
       end
     end

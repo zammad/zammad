@@ -14,7 +14,7 @@ class Ticket::PerformChanges::Action::ArticleNote < Ticket::PerformChanges::Acti
 
   def add_note
     rendered_subject = NotificationFactory::Mailer.template(
-      templateInline: execution_data[:subject],
+      templateInline: execution_data['subject'],
       objects:        notification_factory_template_objects,
       quote:          true,
       locale:         locale,
@@ -28,7 +28,7 @@ class Ticket::PerformChanges::Action::ArticleNote < Ticket::PerformChanges::Acti
       subject:       rendered_subject,
       content_type:  'text/html',
       body:          body,
-      internal:      execution_data[:internal],
+      internal:      execution_data['internal'],
       sender:        Ticket::Article::Sender.find_by(name: 'System'),
       type:          Ticket::Article::Type.find_by(name: 'note'),
       preferences:   {

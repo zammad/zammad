@@ -16,6 +16,13 @@ export const useHistoryEvents = () => {
     return issuer.__typename !== 'User'
   }
 
+  // A deleted AI agent is known by its class and saved name only, its executions stay with the ticket.
+  const issuedByAIAgent = (issuer: Partial<HistoryRecordIssuer>) => {
+    if (issuer.__typename === 'ObjectClass') return issuer.klass === 'AI::Agent'
+
+    return issuer.__typename === 'AIAgent'
+  }
+
   const issuedBySystemUser = (issuer: Partial<HistoryRecordIssuer>) => {
     if (issuedBySystemService(issuer)) return false
 
@@ -64,6 +71,7 @@ export const useHistoryEvents = () => {
 
   return {
     getIssuerName,
+    issuedByAIAgent,
     issuedBySystemService,
     issuedBySystemUser,
     getEventOutput,

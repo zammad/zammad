@@ -97,6 +97,50 @@ RSpec.describe Service::History::Group, current_user_id: -> { user.id } do
     end
   end
 
+  context 'when an AI agent ran twice within one interval' do
+    subject(:service_result) { described_class.with_current_user(user).execute(object:) }
+
+    let(:group)    { create(:group) }
+    let(:object)   { create(:ticket, group:) }
+    let(:user)     { create(:agent, groups: [group]) }
+    let(:ai_agent) { create(:ai_agent) }
+    let(:time)     { Time.at(1_777_494_653).utc }
+    let(:runs)     { create_list(:ai_analytics_run, 2, identifier: 'ai_agent', triggered_by: ai_agent, related_object: object) }
+
+    def event(history_id, attribute)
+      { history_id:, created_at: time, issuer: ai_agent, action: 'updated', object: { klass: 'Ticket' }, attribute:, changes: { from: 'Old', to: 'New' } }
+    end
+
+    before do
+      allow(Service::History::List).to receive(:execute).and_return([event(1, 'title'), event(2, 'priority'), event(3, 'state'), event(4, 'owner')])
+    end
+
+    context 'when the entries belong to two runs' do
+      before do
+        runs.first.update!(history_ids: [1, 2])
+        runs.last.update!(history_ids: [3, 4])
+      end
+
+      it 'returns a record per run', :aggregate_failures do
+        records = service_result.first[:records]
+
+        expect(service_result.size).to eq(1)
+        expect(records.pluck(:ai_analytics_run)).to eq(runs)
+        expect(records.map { |record| record[:events].pluck(:attribute) }).to eq([%w[title priority], %w[state owner]])
+        expect(records.first[:events].first).not_to include(:history_id)
+      end
+    end
+
+    context 'when the entries belong to no run' do
+      it 'returns one record without a run', :aggregate_failures do
+        records = service_result.first[:records]
+
+        expect(records.size).to eq(1)
+        expect(records.first[:ai_analytics_run]).to be_nil
+      end
+    end
+  end
+
   context 'when history object is a organization' do
     let(:object) { create(:organization) }
 

@@ -108,6 +108,17 @@ export const HistoryGroupFragmentDoc = gql`
     issuer {
       ...HistoryIssuer
     }
+    aiAgentExecution {
+      statedReason
+      analytics {
+        run {
+          id
+        }
+        usage {
+          userHasProvidedFeedback
+        }
+      }
+    }
     events {
       ...HistoryEvent
     }

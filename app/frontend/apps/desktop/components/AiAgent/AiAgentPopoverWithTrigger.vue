@@ -29,7 +29,7 @@ defineProps<CommonPopoverWithTriggerProps>()
       </div>
     </template>
 
-    <AiAgentAvatar>
+    <AiAgentAvatar with-animation>
       <span
         class="absolute inset-e-0 bottom-0 flex translate-y-1 items-center justify-center rounded-full bg-blue-200 p-0.75 outline-1 -outline-offset-1 outline-neutral-100 ltr:translate-x-2 rtl:-translate-x-2 dark:bg-gray-700 dark:outline-gray-900"
       >

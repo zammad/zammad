@@ -3,13 +3,7 @@
 <script setup lang="ts">
 import { computed, useTemplateRef, nextTick, watch } from 'vue'
 
-import type {
-  EnumObjectManagerObjects,
-  HistoryGroup,
-  HistoryRecordEvent,
-  HistoryRecordIssuer,
-} from '#shared/graphql/types.ts'
-import { i18n } from '#shared/i18n/index.ts'
+import type { EnumObjectManagerObjects, HistoryGroup } from '#shared/graphql/types.ts'
 import { QueryHandler } from '#shared/server/apollo/handler/index.ts'
 import type { QueryOperationReturn } from '#shared/types/server/apollo/handler.ts'
 
@@ -18,9 +12,9 @@ import CommonFlyout from '#desktop/components/CommonFlyout/CommonFlyout.vue'
 import CommonLoader from '#desktop/components/CommonLoader/CommonLoader.vue'
 
 import CommonHistoryFlyoutSkeleton from './CommonHistoryFlyoutSkeleton.vue'
-import HistoryEvent from './HistoryEvent.vue'
 import HistoryEventHeader from './HistoryEventHeader.vue'
-import HistoryEventIssuer from './HistoryEventIssuer.vue'
+import HistoryRecord from './HistoryRecord.vue'
+import { useHistoryEvents } from './useHistoryEvents.ts'
 
 import type { OperationVariables } from '@apollo/client'
 
@@ -47,6 +41,15 @@ const historyData = computed(() =>
 )
 
 const isLoadingHistory = historyQuery.loadingWithoutCachedResult()
+
+const { issuedByAIAgent } = useHistoryEvents()
+
+// An AI agent's record starts with its own line, in the AI gradient.
+const hasDividerBelow = (records: HistoryGroup['records'], index: number) => {
+  const nextRecord = records[index + 1]
+
+  return !!nextRecord && !issuedByAIAgent(nextRecord.issuer)
+}
 
 const historyContainerElement = useTemplateRef('history-container')
 
@@ -102,17 +105,14 @@ watch(
             }"
             class="rounded-lg rounded-tl-none border border-neutral-100 bg-blue-200 pb-1 dark:border-gray-700 dark:bg-gray-700 print:border-black"
           >
-            <HistoryEventIssuer :issuer="record.issuer as HistoryRecordIssuer" />
-
-            <HistoryEvent
-              v-for="(event, idxEvent) in record.events"
-              :key="`${event.createdAt}-${idxEvent}`"
-              v-tooltip="i18n.dateTimeISO(event.createdAt)"
-              :event="event as HistoryRecordEvent"
+            <HistoryRecord
+              :record="record"
+              :first="idxRecord === 0"
+              :last="idxRecord === entry.records.length - 1"
             />
 
             <CommonDivider
-              v-if="idxRecord !== entry.records.length - 1"
+              v-if="hasDividerBelow(entry.records, idxRecord)"
               class="mt-2 px-2"
               variant="gray"
               alternative-background

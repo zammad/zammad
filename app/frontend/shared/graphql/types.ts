@@ -586,7 +586,7 @@ export type OrganizationHistoryQuery = { organizationHistory: Array<{ __typename
         | { __typename: 'PostmasterFilter', id: string, name: string }
         | { __typename: 'Trigger', id: string, name: string }
         | { __typename: 'User', id: string, internalId: number, firstname: string | null | undefined, lastname: string | null | undefined, fullname: string | null | undefined, phone: string | null | undefined, email: string | null | undefined, image: string | null | undefined }
-      , events: Array<{ __typename: 'HistoryRecordEvent', createdAt: string, action: string, attribute: string | null | undefined, changes: any, object:
+      , aiAgentExecution: { __typename: 'AIAgentExecution', statedReason: string | null | undefined, analytics: { __typename: 'AIAnalyticsMetadata', run: { __typename: 'AIAnalyticsRun', id: string } | null | undefined, usage: { __typename: 'AIAnalyticsUsage', userHasProvidedFeedback: boolean | null | undefined } | null | undefined } } | null | undefined, events: Array<{ __typename: 'HistoryRecordEvent', createdAt: string, action: string, attribute: string | null | undefined, changes: any, object:
           | { __typename: 'Checklist', id: string, name: string | null | undefined }
           | { __typename: 'ChecklistItem', id: string, text: string, checked: boolean }
           | { __typename: 'Group', id: string, name: string | null | undefined }
@@ -942,7 +942,7 @@ export type UserHistoryQuery = { userHistory: Array<{ __typename: 'HistoryGroup'
         | { __typename: 'PostmasterFilter', id: string, name: string }
         | { __typename: 'Trigger', id: string, name: string }
         | { __typename: 'User', id: string, internalId: number, firstname: string | null | undefined, lastname: string | null | undefined, fullname: string | null | undefined, phone: string | null | undefined, email: string | null | undefined, image: string | null | undefined }
-      , events: Array<{ __typename: 'HistoryRecordEvent', createdAt: string, action: string, attribute: string | null | undefined, changes: any, object:
+      , aiAgentExecution: { __typename: 'AIAgentExecution', statedReason: string | null | undefined, analytics: { __typename: 'AIAnalyticsMetadata', run: { __typename: 'AIAnalyticsRun', id: string } | null | undefined, usage: { __typename: 'AIAnalyticsUsage', userHasProvidedFeedback: boolean | null | undefined } | null | undefined } } | null | undefined, events: Array<{ __typename: 'HistoryRecordEvent', createdAt: string, action: string, attribute: string | null | undefined, changes: any, object:
           | { __typename: 'Checklist', id: string, name: string | null | undefined }
           | { __typename: 'ChecklistItem', id: string, text: string, checked: boolean }
           | { __typename: 'Group', id: string, name: string | null | undefined }
@@ -1388,7 +1388,7 @@ export type TicketHistoryQuery = { ticketHistory: Array<{ __typename: 'HistoryGr
         | { __typename: 'PostmasterFilter', id: string, name: string }
         | { __typename: 'Trigger', id: string, name: string }
         | { __typename: 'User', id: string, internalId: number, firstname: string | null | undefined, lastname: string | null | undefined, fullname: string | null | undefined, phone: string | null | undefined, email: string | null | undefined, image: string | null | undefined }
-      , events: Array<{ __typename: 'HistoryRecordEvent', createdAt: string, action: string, attribute: string | null | undefined, changes: any, object:
+      , aiAgentExecution: { __typename: 'AIAgentExecution', statedReason: string | null | undefined, analytics: { __typename: 'AIAnalyticsMetadata', run: { __typename: 'AIAnalyticsRun', id: string } | null | undefined, usage: { __typename: 'AIAnalyticsUsage', userHasProvidedFeedback: boolean | null | undefined } | null | undefined } } | null | undefined, events: Array<{ __typename: 'HistoryRecordEvent', createdAt: string, action: string, attribute: string | null | undefined, changes: any, object:
           | { __typename: 'Checklist', id: string, name: string | null | undefined }
           | { __typename: 'ChecklistItem', id: string, text: string, checked: boolean }
           | { __typename: 'Group', id: string, name: string | null | undefined }
@@ -2345,7 +2345,7 @@ export type HistoryGroupFragment = { __typename: 'HistoryGroup', createdAt: stri
       | { __typename: 'PostmasterFilter', id: string, name: string }
       | { __typename: 'Trigger', id: string, name: string }
       | { __typename: 'User', id: string, internalId: number, firstname: string | null | undefined, lastname: string | null | undefined, fullname: string | null | undefined, phone: string | null | undefined, email: string | null | undefined, image: string | null | undefined }
-    , events: Array<{ __typename: 'HistoryRecordEvent', createdAt: string, action: string, attribute: string | null | undefined, changes: any, object:
+    , aiAgentExecution: { __typename: 'AIAgentExecution', statedReason: string | null | undefined, analytics: { __typename: 'AIAnalyticsMetadata', run: { __typename: 'AIAnalyticsRun', id: string } | null | undefined, usage: { __typename: 'AIAnalyticsUsage', userHasProvidedFeedback: boolean | null | undefined } | null | undefined } } | null | undefined, events: Array<{ __typename: 'HistoryRecordEvent', createdAt: string, action: string, attribute: string | null | undefined, changes: any, object:
         | { __typename: 'Checklist', id: string, name: string | null | undefined }
         | { __typename: 'ChecklistItem', id: string, text: string, checked: boolean }
         | { __typename: 'Group', id: string, name: string | null | undefined }

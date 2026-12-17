@@ -74,6 +74,7 @@ class Service::History::List < Service::Base
 
   def event(entry)
     event = {
+      history_id: entry.id,
       created_at: entry.created_at,
       issuer:     issuer(entry),
       action:     entry.history_type.name,

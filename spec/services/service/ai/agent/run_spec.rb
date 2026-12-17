@@ -93,6 +93,188 @@ RSpec.describe Service::AI::Agent::Run do
         expect(OnlineNotification.where(o_id: ticket.id, user_id: agent.id)).to be_empty
       end
 
+      context 'when AI result contains a stated reason' do
+        let(:ai_result_content) do
+          {
+            'state_id'    => Ticket::State.lookup(name: 'open').id,
+            'priority_id' => Ticket::Priority.lookup(name: '3 high').id,
+            'reasoning'   => 'The customer reports an outage.',
+          }
+        end
+
+        it 'applies changes to the ticket based on AI result' do
+          expect { service_result }
+            .to change { ticket.reload.priority.name }.to('3 high')
+            .and change { ticket.reload.state.name }.to('open')
+        end
+      end
+
+      context 'when AI result belongs to an analytics run' do
+        let(:ai_analytics_run) { create(:ai_analytics_run, identifier: 'ai_agent', triggered_by: ai_agent, related_object: ticket) }
+        let(:ai_result) do
+          Service::AI::Feature::Result[
+            content:          ai_result_content,
+            stored_result:    nil,
+            fresh:            true,
+            ai_analytics_run:
+          ]
+        end
+        let(:written_histories) { History.where(id: ai_analytics_run.reload.history_ids) }
+
+        it 'stores the history entries of the attribute changes on the run', :aggregate_failures do
+          service_result
+
+          expect(written_histories.map { |history| history.history_attribute.name }).to contain_exactly('priority', 'state')
+          expect(written_histories.map(&:sourceable)).to all(eq(ai_agent))
+        end
+
+        context 'when the AI agent changes tags' do
+          let(:action_definition) do
+            {
+              'mapping' => {
+                'ticket.tags' => { 'operator' => 'add', 'value' => 'billing, urgent' },
+              }
+            }
+          end
+
+          it 'stores the history entries of the tags on the run', :aggregate_failures do
+            service_result
+
+            expect(written_histories.map { |history| history.history_attribute.name }).to eq(%w[tag tag])
+            expect(written_histories.map(&:value_to)).to contain_exactly('billing', 'urgent')
+          end
+        end
+
+        context 'when the AI agent replaces tags' do
+          let(:action_definition) do
+            {
+              'mapping' => {
+                'ticket.tags' => { 'operator' => 'replace', 'value' => 'billing' },
+              }
+            }
+          end
+
+          before { ticket.tag_add('old', 1) }
+
+          it 'stores the history entries of the added and the removed tag on the run' do
+            service_result
+
+            expect(written_histories.map { |history| [history.history_type.name, history.value_to] }).to contain_exactly(%w[added billing], %w[removed old])
+          end
+        end
+
+        context 'when the AI agent adds a checklist from a template', current_user_id: 1 do
+          let(:checklist_template) { create(:checklist_template) }
+          let(:action_definition) do
+            {
+              'mapping' => {
+                'checklist.add_from_template' => { 'checklist_template_id' => checklist_template.id },
+              }
+            }
+          end
+
+          it 'stores the history entries of the checklist on the run' do
+            service_result
+
+            expect(written_histories.map(&:sourceable)).to be_present.and all(eq(ai_agent))
+          end
+        end
+
+        context 'when a later change fails' do
+          let(:action_definition) do
+            {
+              'mapping' => {
+                'ticket.tags'     => { 'operator' => 'add', 'value' => 'billing' },
+                'ticket.state_id' => { 'value' => '0' },
+              }
+            }
+          end
+
+          it 'stores the history entries written before the failure on the run', :aggregate_failures do
+            expect { service_result }.to raise_error(Service::AI::Agent::Run::PermanentError)
+
+            expect(written_histories.map(&:value_to)).to eq(['billing'])
+          end
+        end
+
+        context 'when the AI agent subscribes a user', current_user_id: 1 do
+          let(:agent) { create(:agent, groups: [ticket.group]) }
+          let(:action_definition) do
+            {
+              'mapping' => {
+                'ticket.subscribe' => { 'pre_condition' => 'specific', 'value' => agent.id },
+              }
+            }
+          end
+
+          it 'stores the history entry of the mention on the run' do
+            service_result
+
+            expect(written_histories.map { |history| history.history_object.name }).to eq(['Mention'])
+          end
+        end
+
+        context 'when the AI agent adds a note' do
+          let(:action_definition) do
+            {
+              'mapping' => {
+                'article.note' => { 'subject' => 'Summary', 'body' => 'The customer reports an outage.', 'internal' => 'true' },
+              }
+            }
+          end
+
+          it 'adds the note and stores its history entry on the run', :aggregate_failures do
+            service_result
+
+            expect(ticket.articles.reload.last).to have_attributes(subject: 'Summary', body: 'The customer reports an outage.', internal: true)
+            expect(written_histories.map { |history| [history.history_object.name, history.history_type.name] }).to eq([%w[Ticket::Article created]])
+          end
+        end
+
+        context 'when the execution changes nothing' do
+          let(:ai_result_content) do
+            {
+              'state_id'    => ticket.state_id,
+              'priority_id' => ticket.priority_id,
+            }
+          end
+
+          it 'stores no history entries on the run' do
+            service_result
+
+            expect(ai_analytics_run.reload.context).not_to include('history_ids')
+          end
+        end
+
+        context 'when others change the ticket as well' do
+          let(:other_ai_agent)         { create(:ai_agent, definition: agent_definition, action_definition: { 'mapping' => { 'ticket.tags' => { 'operator' => 'add', 'value' => 'other' } } }) }
+          let(:other_ai_analytics_run) { create(:ai_analytics_run, identifier: 'ai_agent', triggered_by: other_ai_agent, related_object: ticket) }
+          let(:other_ai_result) do
+            Service::AI::Feature::Result[
+              content:          ai_result_content,
+              stored_result:    nil,
+              fresh:            true,
+              ai_analytics_run: other_ai_analytics_run
+            ]
+          end
+
+          before do
+            ticket.update!(title: 'Changed by a user')
+
+            allow_any_instance_of(Service::AI::Feature::AIAgent).to receive(:execute).and_return(other_ai_result)
+            described_class.execute(ai_agent: other_ai_agent, ticket: ticket)
+            allow_any_instance_of(Service::AI::Feature::AIAgent).to receive(:execute).and_return(ai_result)
+          end
+
+          it 'stores only its own history entries on each run', :aggregate_failures do
+            service_result
+
+            expect(written_histories.map { |history| history.history_attribute.name }).to contain_exactly('priority', 'state')
+            expect(History.where(id: other_ai_analytics_run.reload.history_ids).map(&:value_to)).to eq(['other'])
+          end
+        end
+      end
+
       context 'when AI result content does not match result structure' do
         let(:ai_result_content) { 'unexpected string content' }
 
@@ -113,10 +295,19 @@ RSpec.describe Service::AI::Agent::Run do
             }
           }
         end
-        let(:ai_result_content) { Ticket::Priority.lookup(name: '3 high').id.to_s }
+        let(:ai_result_content) { { 'content' => Ticket::Priority.lookup(name: '3 high').id.to_s, 'reasoning' => 'The customer reports an outage.' } }
 
         it 'executes the AI agent service and applies changes to the ticket based on AI result' do
           expect { service_result }.to change { ticket.reload.priority.name }.to('3 high')
+        end
+
+        context 'when AI result is a plain text' do
+          let(:ai_result_content) { Ticket::Priority.lookup(name: '3 high').id.to_s }
+
+          it 'raises a TemporaryError to retry the job' do
+            expect { service_result }
+              .to raise_error(Service::AI::Agent::Run::TemporaryError, 'AI agent result content does not match expected result structure.')
+          end
         end
 
         context 'when AI result contains a template placeholder' do
@@ -129,7 +320,7 @@ RSpec.describe Service::AI::Agent::Run do
               }
             }
           end
-          let(:ai_result_content) { 'Login issue #{config.fqdn}' } # rubocop:disable Lint/InterpolationCheck
+          let(:ai_result_content) { { 'content' => 'Login issue #{config.fqdn}' } } # rubocop:disable Lint/InterpolationCheck
 
           it 'keeps the placeholder as literal text' do
             expect { service_result }.to change { ticket.reload.title }.to('Login issue #{config.fqdn}') # rubocop:disable Lint/InterpolationCheck

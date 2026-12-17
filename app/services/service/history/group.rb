@@ -10,8 +10,9 @@
 # The created_at timestamp is the start of the interval rounded to seconds.
 #
 # A record contains the following information:
-# - issuer: The issuer who created the record.
-# - events: The events triggered by the issuer.
+# - issuer:           The issuer who created the record.
+# - ai_analytics_run: The run of an AI agent that wrote the events, if known.
+# - events:           The events triggered by the issuer.
 #
 # For the events, see Service::History::List. (The issuer is removed in the
 # event, to avoid redundancy.)
@@ -59,25 +60,30 @@ class Service::History::Group < Service::Base
 
   private
 
-  # Group records by given interval and issuers
+  # Group records by given interval and issuers; an AI agent that ran more than once in an interval gets a record per run.
   def group_by_time_and_issuer(list, interval)
     start_time = list.first&.dig(:created_at).to_i
 
     list
-      .group_by { |record| [(record[:created_at].to_i - start_time) / interval, record[:issuer]] }
-      .map do |(_, issuer), records|
+      .group_by { |record| [(record[:created_at].to_i - start_time) / interval, record[:issuer], ai_analytics_runs[record[:history_id]]] }
+      .map do |(_, issuer, ai_analytics_run), records|
         {
-          created_at: records.first[:created_at],
-          issuer:     issuer,
-          events:     records.map { |record| record.except(:issuer) }
+          created_at:       records.first[:created_at],
+          issuer:           issuer,
+          ai_analytics_run: ai_analytics_run,
+          events:           records.map { |record| record.except(:issuer, :history_id) }
         }
       end
       .group_by { |record| (record[:created_at].to_i - start_time) / interval }
       .map do |_, grouped_records|
         {
           created_at: grouped_records.first[:created_at],
-          records:    grouped_records.map { |record| record.slice(:issuer, :events) }
+          records:    grouped_records.map { |record| record.slice(:issuer, :ai_analytics_run, :events) }
         }
       end
+  end
+
+  def ai_analytics_runs
+    @ai_analytics_runs ||= Service::AI::Agent::Run::HistoryLookup.execute(object:)
   end
 end

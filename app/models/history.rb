@@ -83,7 +83,12 @@ add a new history entry for an object
       if record[:id]
         record_new.id = record[:id]
       end
-      record_new.save!
+      saved = record_new.save!
+
+      # A source may keep track of the entries written in its name.
+      data[:sourceable].history_added(record_new) if data[:sourceable].respond_to?(:history_added)
+
+      saved
     end
   end
 

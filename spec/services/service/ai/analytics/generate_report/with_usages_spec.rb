@@ -175,6 +175,82 @@ RSpec.describe Service::AI::Analytics::GenerateReport::WithUsages do
     end
   end
 
+  describe 'AI agent runs' do
+    subject(:parsed_records) { described_class.new.send(:each_parsed_record).to_a }
+
+    let(:ticket)   { create(:ticket) }
+    let(:ai_agent) { create(:ai_agent, name: 'Ticket triage') }
+    let(:content)  { { 'reasoning' => 'The customer asks for help as soon as possible.', 'priority_id' => 3 } }
+    let(:ai_analytics_run) do
+      create(:ai_analytics_run, :stated_reason_requested, identifier: Service::AI::Feature::AIAgent.identifier, triggered_by: ai_agent, related_object: ticket, content:)
+    end
+
+    before { ai_analytics_run }
+
+    it 'names the AI agent, the ticket and the reason' do
+      expect(parsed_records).to contain_exactly(
+        include(
+          id:            ai_analytics_run.id,
+          ai_agent_name: 'Ticket triage',
+          ticket_number: ticket.number,
+          stated_reason: 'The customer asks for help as soon as possible.',
+        )
+      )
+    end
+
+    context 'when the AI agent gave no reason' do
+      let(:content) { { 'priority_id' => 3 } }
+
+      it 'leaves the reason empty' do
+        expect(parsed_records.first).to include(ai_agent_name: 'Ticket triage', stated_reason: nil)
+      end
+    end
+
+    context 'when the AI agent and the ticket were deleted' do
+      before do
+        ai_agent.delete
+        ticket.delete
+      end
+
+      it 'leaves their columns empty' do
+        expect(parsed_records.first).to include(ai_agent_name: nil, ticket_number: nil, stated_reason: 'The customer asks for help as soon as possible.')
+      end
+    end
+
+    context 'when another AI service ran on a ticket' do
+      let(:ai_analytics_run) { create(:ai_analytics_run, identifier: 'ticket_summarize', related_object: ticket, content:) }
+
+      it 'leaves the AI agent columns empty' do
+        expect(parsed_records.first).to include(ai_agent_name: nil, ticket_number: nil, stated_reason: nil)
+      end
+    end
+
+    def query_count(tables)
+      count = 0
+      counter = ->(*, payload) { count += 1 if payload[:sql].match?(%r{FROM "(#{tables.join('|')})"}) }
+
+      ActiveSupport::Notifications.subscribed(counter, 'sql.active_record') { parsed_records }
+
+      count
+    end
+
+    context 'with more AI agent runs' do
+      it 'loads the AI agents and the tickets once per batch' do
+        create_list(:ai_analytics_run, 3, :stated_reason_requested, identifier: Service::AI::Feature::AIAgent.identifier, triggered_by: ai_agent, related_object: create(:ticket), content:)
+
+        expect(query_count(%w[ai_agents tickets])).to eq(2)
+      end
+    end
+
+    context 'with a run of another AI service on an article' do
+      it 'does not load the article' do
+        create(:ai_analytics_run, identifier: 'translate', related_object: create(:ticket_article))
+
+        expect(query_count(%w[ticket_articles])).to eq(0)
+      end
+    end
+  end
+
   it_behaves_like 'ordering items correctly and returning latest entries' do
     let(:ai_analytics_runs) { create_list(:ai_analytics_run, 10) }
   end

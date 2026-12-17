@@ -20,7 +20,6 @@ class AI::Agent::Type::TicketTitleRewriter < AI::Agent::Type
 - Always preserve the original input language (do not translate).
 - Summarize the provided content and come up with a suitable title.
 - Try to use a maximum of 50 characters.
-- Never explain your given answer.
 - Only answer with the value in the \"title\" field inside the JSON structure."
   end
 

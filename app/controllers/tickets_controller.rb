@@ -320,8 +320,12 @@ class TicketsController < ApplicationController
     ticket = Ticket.find(params.expect(:id))
     authorize!(ticket, :show?)
 
+    ai_agent_executions = Service::AI::Agent::Run::HistoryExecutions
+      .with_current_user(current_user)
+      .execute(object: ticket)
+
     # get history of ticket
-    render json: ticket.history_get(true)
+    render json: ticket.history_get(true).merge(ai_agent_executions:)
   end
 
   # GET /api/v1/ticket_related/1

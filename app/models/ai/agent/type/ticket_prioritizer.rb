@@ -43,7 +43,6 @@ class AI::Agent::Type::TicketPrioritizer < AI::Agent::Type
 - Ignore irrelevant information (e.g. personal anecdotes, small talk, signatures, out-of-office notifications).
 - Exclude segments that don't contribute any meaningful content (e.g. greetings, farewells).
 - Never insert personal opinions about the conversation or elaborate on the answer.
-- Never explain your given answer.
 - Only answer with the value in the \"priority_id\" field inside the JSON structure."
   end
 

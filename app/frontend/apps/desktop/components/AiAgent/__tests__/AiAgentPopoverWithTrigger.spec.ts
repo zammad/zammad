@@ -14,4 +14,13 @@ describe('AiAgentPopoverWithTrigger', () => {
 
     expect(wrapper.getByIconName('pencil')).toHaveAttribute('aria-label', 'User is editing')
   })
+
+  it('spins the ring of the avatar while the AI agent is at work', () => {
+    const wrapper = renderComponent(AiAgentPopoverWithTrigger)
+
+    // eslint-disable-next-line no-restricted-syntax -- the spinning ring is a CSS animation, only its class tells
+    expect(wrapper.getByLabelText('AI agent').closest('.isolate')).toHaveClass(
+      'before:animate-spin',
+    )
+  })
 })

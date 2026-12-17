@@ -13,9 +13,7 @@ class Service::Template::Interpolation::Interpolator::AIAgent::Track::AIAgentRes
     end
 
     def functions
-      return ['content'] if result_structure.blank?
-
-      result_structure.keys
+      result_structure&.keys || []
     end
 
     def replacements(result_structure:)
@@ -34,16 +32,12 @@ class Service::Template::Interpolation::Interpolator::AIAgent::Track::AIAgentRes
       # Save the result structure for the functions method.
       @result_structure = data[:result_structure]
 
-      tracks[:ai_agent_result] = if result_structure.blank?
-                                   result_struct = Struct.new('AIAgentResult', :content)
-                                   result_struct.new(ai_agent_result)
-                                 else
-                                   result_struct = Struct.new('AIAgentResult', *result_structure.keys.map(&:to_sym))
+      result_struct = Struct.new('AIAgentResult', *result_structure.keys.map(&:to_sym))
 
-                                   # Ensure values are passed in the correct order by mapping them to the result_structure keys.
-                                   values = result_structure.keys.map { |key| ai_agent_result[key] }
-                                   result_struct.new(*values)
-                                 end
+      # Ensure values are passed in the correct order by mapping them to the result_structure keys.
+      values = result_structure.keys.map { |key| ai_agent_result[key] }
+
+      tracks[:ai_agent_result] = result_struct.new(*values)
     end
   end
 end

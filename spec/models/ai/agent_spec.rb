@@ -96,8 +96,20 @@ RSpec.describe AI::Agent, aggregate_failures: true, current_user_id: 1, type: :m
 
   describe '#execution_definition' do
     context 'when agent_type is blank' do
-      it 'returns the original definition' do
-        expect(ai_agent.execution_definition).to eq(ai_agent.definition)
+      context 'when the definition has a result structure' do
+        let(:ai_agent) { create(:ai_agent, definition: { 'role_description' => 'Test AI Agent', 'result_structure' => { 'priority_id' => 'integer' } }) }
+
+        it 'returns the original definition' do
+          expect(ai_agent.execution_definition).to eq(ai_agent.definition)
+        end
+      end
+
+      context 'when the definition has no result structure' do
+        let(:ai_agent) { create(:ai_agent, definition: { 'role_description' => 'Test AI Agent', 'instruction' => 'Summarize the ticket.' }) }
+
+        it 'uses a single text value as result structure' do
+          expect(ai_agent.execution_definition['result_structure']).to eq('content' => 'string')
+        end
       end
     end
 

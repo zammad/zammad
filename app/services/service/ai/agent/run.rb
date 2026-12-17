@@ -25,7 +25,12 @@ class Service::AI::Agent::Run < Service::Base
       raise TemporaryError, __('AI agent result content does not match expected result structure.')
     end
 
-    apply_perform_changes(ai_agent_perform_template)
+    begin
+      apply_perform_changes(ai_agent_perform_template)
+    ensure
+      # Changes made before a failure stay, so their history entries belong to the run as well.
+      store_history_ids(ai_agent_perform_template)
+    end
   end
 
   private
@@ -59,6 +64,15 @@ class Service::AI::Agent::Run < Service::Base
     raise PermanentError, e.message
   end
 
+  def store_history_ids(ai_agent_perform_template)
+    ai_analytics_run = ai_agent_perform_template.ai_result&.ai_analytics_run
+
+    return if !ai_analytics_run
+    return if ai_agent_perform_template.history_ids.blank?
+
+    ai_analytics_run.update!(history_ids: ai_agent_perform_template.history_ids)
+  end
+
   def ai_agent_service_result
     context = Service::AI::Agent::Run::Context.new( # rubocop:disable Zammad/ForbidCallingServiceDirectly
       instruction_context:           agent_definition['instruction_context'],
@@ -73,7 +87,7 @@ class Service::AI::Agent::Run < Service::Base
     prepared_entity_context = context.prepare_entity
 
     Service::AI::Feature::AIAgent.execute(
-      context_data:       {
+      context_data: {
         ai_agent:,
         ticket:,
         role_description:    agent_definition['role_description'],
@@ -82,14 +96,7 @@ class Service::AI::Agent::Run < Service::Base
         entity_context:      prepared_entity_context,
         result_structure:    agent_definition['result_structure'],
       },
-      additional_options: {
-        json_response: json_response?
-      }
     )
-  end
-
-  def json_response?
-    @json_response ||= agent_definition['result_structure'].present?
   end
 
   class PermanentError < StandardError; end

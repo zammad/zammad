@@ -85,9 +85,14 @@ class Service::AI::Analytics::GenerateReport::Base < Service::Base
       .in_batches(of: BATCH_SIZE, order: :desc)
       .take(RESULT_SIZE / BATCH_SIZE)
       .each do |batch|
-        enrich_batch(batch).reorder(id: :desc).each(&)
+        records = enrich_batch(batch).reorder(id: :desc).to_a
+        preload_records(records)
+        records.each(&)
       end
   end
+
+  # For associations only some of the records need, which a scope cannot preload for a part of them.
+  def preload_records(_records); end
 
   def base_scope
     scope

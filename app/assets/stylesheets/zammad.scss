@@ -16305,6 +16305,38 @@ span.is-disabled {
   }
 }
 
+// As wide as the lines between the time groups, which sit outside the list indented on the left.
+.history-ai-agent-divider {
+  height: 1px;
+  margin: 20px 0 20px -10px;
+  background-image: linear-gradient(to right, var(--ai-assist-blue), var(--ai-assist-pink));
+}
+
+.history-ai-agent-execution {
+  &-changes {
+    gap: 10px;
+  }
+
+  // Indented like the changes above it.
+  &-explanation {
+    gap: 8px;
+    padding-inline-start: 20px;
+    outline-offset: 2px;
+
+    p {
+      margin: 0;
+    }
+
+    span {
+      text-decoration: none;
+    }
+  }
+
+  &-reason {
+    font-style: italic;
+  }
+}
+
 .btn--split--last.js-securitySign {
   .icon {
     @include ltr(margin, -2px 5px 0 -2px !important);

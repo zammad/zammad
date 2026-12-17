@@ -5,6 +5,13 @@ FactoryBot.define do
     identifier      { SecureRandom.uuid }
     ai_service_name { 'TestService' }
 
+    # As written by an AI agent that was asked for a reason.
+    trait :stated_reason_requested do
+      after(:build) do |run|
+        run.context = run.context.merge(AI::Analytics::Run::STATED_REASON_REQUESTED_KEY => true)
+      end
+    end
+
     trait :with_error do
       error do
         { message: 'some error' }

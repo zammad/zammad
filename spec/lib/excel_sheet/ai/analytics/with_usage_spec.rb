@@ -18,6 +18,12 @@ RSpec.describe ExcelSheet::AI::Analytics::WithUsage do
     }
   end
 
+  describe '#headers' do
+    it 'names the AI agent, the ticket number and the stated reason' do
+      expect(excel_sheet.headers.pluck(:name)).to include('ai_agent_name', 'ticket_number', 'stated_reason')
+    end
+  end
+
   describe '#gen_rows' do
     before { allow(excel_sheet).to receive(:gen_row_by_header) }
 

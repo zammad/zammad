@@ -31,6 +31,31 @@ import { useHistoryEvents } from '../useHistoryEvents.ts'
 const scope = effectScope()
 
 describe('useHistoryEvents', () => {
+  describe('issuedByAIAgent', () => {
+    it('returns true in case issuer is an AI agent', () => {
+      const { issuedByAIAgent } = useHistoryEvents()
+
+      expect(issuedByAIAgent({ __typename: 'AIAgent', name: 'Ticket triage' })).toBe(true)
+    })
+
+    it('returns true in case issuer is a deleted AI agent', () => {
+      const { issuedByAIAgent } = useHistoryEvents()
+
+      expect(
+        issuedByAIAgent({ __typename: 'ObjectClass', klass: 'AI::Agent', info: 'Ticket triage' }),
+      ).toBe(true)
+    })
+
+    it('returns false in case issuer is another system service', () => {
+      const { issuedByAIAgent } = useHistoryEvents()
+
+      expect(issuedByAIAgent({ __typename: 'Trigger', name: 'Trigger 1' })).toBe(false)
+      expect(
+        issuedByAIAgent({ __typename: 'ObjectClass', klass: 'Trigger', info: 'Trigger 1' }),
+      ).toBe(false)
+    })
+  })
+
   describe('issuedBySystemService', () => {
     it('returns true in case issuer is a system service (e.g. trigger)', () => {
       const issuer: Trigger = {

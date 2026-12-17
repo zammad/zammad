@@ -37,7 +37,8 @@ class App.AIFeedbackWidget extends App.Controller
     payload.ai_analytics_run_id = @runId
 
     @ajax(
-      id:          'ai_analytics_usage_update'
+      # One request per run, so the feedback on another run shown beside it does not cancel this one.
+      id:          "ai_analytics_usage_update_#{@runId}"
       type:        'PUT'
       url:         "#{@apiPath}/ai/analytics/usages"
       data:        JSON.stringify(payload)

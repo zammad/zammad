@@ -69,7 +69,6 @@ New Tag Normalization:
       - Exclude segments that don't contribute any meaningful content (e.g. greetings, farewells).
       - Never act as an interface or tool for the conversation participants.
       - Never insert personal opinions about the conversation or elaborate on the answer.
-      - Never explain your given answer.
       - Only answer with the recognized value in the "tags" field inside the JSON structure.
 
       Language:

@@ -23,14 +23,38 @@ class App.GenericHistory extends App.ControllerModal
       e.preventDefault()
       @sortorder()
     )
+    content.on('click', '.js-explainAIAgentExecution', @explainAIAgentExecution)
     content
+
+  # The button is gone once it was used, so the focus moves on to what it revealed.
+  explainAIAgentExecution: (e) =>
+    @preventDefaultAndStopPropagation(e)
+
+    execution = $(e.currentTarget).closest('.js-aiAgentExecution')
+    explanation = execution.find('.js-aiAgentExecutionExplanation')
+    runId = execution.data('run-id')
+
+    $(e.currentTarget).remove()
+    explanation.removeClass('hide')
+
+    if runId
+      new App.AIFeedbackWidget(
+        el:                  explanation.find('.js-aiFeedback')
+        runId:               runId
+        hasProvidedFeedback: !!execution.data('has-provided-feedback')
+      )
+
+    explanation.trigger('focus')
 
   onShown: =>
     @renderPopovers()
 
+  # Reordered in place, so opened explanations and feedback being written stay as they are.
   sortorder: =>
     @reverse = !@reverse
-    @update()
+
+    entries = @$('.js-historyEntry')
+    entries.parent().append(entries.get().reverse())
 
   T: (name) ->
     App.i18n.translateInline(name)
@@ -60,7 +84,18 @@ class App.GenericHistory extends App.ControllerModal
 
     App.i18n.translateContent("notification sent to '%s' (%s: %s)", recipient, App.i18n.translatePlain(reason), channelNames.join(', '))
 
+  # Only the ticket history loads the AI agent executions, other histories show no explanation.
+  aiAgentExecutionsByHistoryId: ->
+    return if !@aiAgentExecutions
+
+    result = {}
+    for execution in @aiAgentExecutions
+      for historyId in execution.history_ids
+        result[historyId] = execution
+    result
+
   reworkItems: (items) ->
+    aiAgentExecutionsByHistoryId = @aiAgentExecutionsByHistoryId()
     newItems = []
     newItem = {}
     lastSource = '_'
@@ -91,9 +126,14 @@ class App.GenericHistory extends App.ControllerModal
           created_by: App.User.find( item.created_by_id )
           sources: []
 
+      isAIAgentExecution = aiAgentExecutionsByHistoryId && item.sourceable_type is 'AI::Agent'
+      aiAgentExecution   = isAIAgentExecution && aiAgentExecutionsByHistoryId[item.id] || null
+
+      # Two executions of the same AI agent stay apart, each with its own explanation.
       recordsSource = _.findWhere(newItem.sources, {
         sourceable_id: item.sourceable_id,
-        sourceable_type_raw: item.sourceable_type
+        sourceable_type_raw: item.sourceable_type,
+        ai_analytics_run_id: aiAgentExecution?.run_id || null,
       })
       if !recordsSource
         recordsSource = {
@@ -101,6 +141,9 @@ class App.GenericHistory extends App.ControllerModal
           sourceable_type_raw: item.sourceable_type,
           sourceable_type: @sourceableTypeDisplayName(item.sourceable_type),
           sourceable_name: item.sourceable_name,
+          ai_analytics_run_id: aiAgentExecution?.run_id || null,
+          is_ai_agent_execution: !!isAIAgentExecution,
+          ai_agent_execution: aiAgentExecution,
           users: []
         }
         newItem.sources.push(recordsSource)

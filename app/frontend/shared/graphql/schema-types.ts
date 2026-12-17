@@ -35,6 +35,15 @@ export type AiAgent = {
   updatedBy?: Maybe<User>;
 };
 
+/** An execution of an AI agent, resolved from its AI::Analytics::Run */
+export type AiAgentExecution = {
+  __typename?: 'AIAgentExecution';
+  /** Analytics metadata of the execution, to give feedback on it */
+  analytics: AiAnalyticsMetadata;
+  /** The reason the AI agent gave for its result, if one is stored */
+  statedReason?: Maybe<Scalars['String']['output']>;
+};
+
 /** AI Analytics Metadata type that returns related run ID and usage data if present */
 export type AiAnalyticsMetadata = {
   __typename?: 'AIAnalyticsMetadata';
@@ -1779,6 +1788,8 @@ export type HistoryGroup = {
 /** History record */
 export type HistoryRecord = {
   __typename?: 'HistoryRecord';
+  /** Execution of the AI agent that created the history record, if it is known and the user may see it */
+  aiAgentExecution?: Maybe<AiAgentExecution>;
   /** Events of the history record */
   events: Array<HistoryRecordEvent>;
   /** User or system service who created the history record */

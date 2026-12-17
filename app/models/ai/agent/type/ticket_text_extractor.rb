@@ -163,7 +163,6 @@ Apply the following principles when extracting text:
 - Ignore irrelevant information (e.g. personal anecdotes, small talk, signatures, out-of-office notifications).
 - Exclude segments that don't contribute any meaningful content (e.g. greetings, farewells).
 - Never insert personal opinions about the conversation or elaborate on the answer.
-- Never explain your given answer.
 - If there is no match identified in the ticket, return an empty string.
 - Only answer with the recognized value in the \"\#{placeholder.extracted_text}\" field inside the JSON structure."
   end

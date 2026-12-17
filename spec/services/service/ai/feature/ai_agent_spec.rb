@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe Service::AI::Feature::AIAgent, :aggregate_failures do
-  subject(:ai_service) { described_class.new(context_data:, additional_options:) }
+  subject(:ai_service) { described_class.new(context_data:) }
 
   let(:ai_agent) { create(:ai_agent) }
   let(:ticket)   { create(:ticket, title: 'Test Ticket', group: group, priority: priority) }
@@ -48,7 +48,6 @@ RSpec.describe Service::AI::Feature::AIAgent, :aggregate_failures do
       }
     }
   end
-  let(:additional_options) { { json_response: true } }
   let(:mock_provider)  { instance_spy(AI::Provider::OpenAI) }
   let(:mock_result)    { { 'state_id' => 1, 'priority_id' => 2 } }
 
@@ -96,9 +95,12 @@ RSpec.describe Service::AI::Feature::AIAgent, :aggregate_failures do
         Reply with a plain JSON object only. Do not wrap the response in code fences, markdown, or any additional formatting. Do not include ```json or ``` in the output.
 
         {
+          "reasoning": "string",
           "state_id": "integer",
           "priority_id": "integer"
         }
+
+        Explain your answer only in the "reasoning" field:
       JSON
 
       # Check for entity context in the user prompt
@@ -127,6 +129,64 @@ RSpec.describe Service::AI::Feature::AIAgent, :aggregate_failures do
       .to change(AI::Analytics::Run, :count).by(1)
 
     expect(AI::Analytics::Run.last.related_object).to eq(ticket)
+  end
+
+  context 'when the result contains a stated reason' do
+    let(:mock_result) { { 'state_id' => 1, 'priority_id' => 2, 'reasoning' => 'The customer reports an outage.' } }
+
+    it 'stores the reason on the analytics run', :aggregate_failures do
+      ai_service.execute
+
+      expect(AI::Analytics::Run.last.stated_reason).to eq('The customer reports an outage.')
+      expect(AI::Analytics::Run.last.context).to include('stated_reason_requested' => true)
+    end
+  end
+
+  context 'when the result structure declares a reasoning key of its own as text' do
+    let(:context_data) do
+      super().merge(instruction: 'Return the routing code in reasoning.', result_structure: { 'state_id' => 'integer', 'reasoning' => 'string' })
+    end
+    let(:mock_result) { { 'state_id' => 1, 'reasoning' => 'BILLING' } }
+
+    it 'keeps the value for the mapping and does not take it for a reason', :aggregate_failures do
+      result = ai_service.execute
+
+      expect(mock_provider).to have_received(:ask) do |args|
+        expect(args[:prompt_system]).not_to include('Explain your answer')
+      end
+      expect(result.content).to include('reasoning' => 'BILLING')
+      expect(AI::Analytics::Run.last.stated_reason).to be_nil
+      expect(AI::Analytics::Run.last.context).to include('stated_reason_requested' => false)
+    end
+  end
+
+  context 'when the result structure declares a reasoning key itself' do
+    let(:context_data) { super().merge(result_structure: { 'state_id' => 'integer', 'reasoning' => 'boolean' }) }
+
+    it 'keeps the declared key and does not ask for a reason in it', :aggregate_failures do
+      ai_service.execute
+
+      expect(mock_provider).to have_received(:ask) do |args|
+        expect(args[:prompt_system]).to include(<<~JSON.strip)
+          {
+            "state_id": "integer",
+            "reasoning": "boolean"
+          }
+        JSON
+        expect(args[:prompt_system]).not_to include('Explain your answer')
+      end
+    end
+
+    context 'when the AI agent answers with the declared key' do
+      let(:mock_result) { { 'state_id' => 1, 'reasoning' => true } }
+
+      it 'keeps the answer and stores no reason', :aggregate_failures do
+        result = ai_service.execute
+
+        expect(result.content).to include('reasoning' => true)
+        expect(AI::Analytics::Run.last.stated_reason).to be_nil
+      end
+    end
   end
 
   context 'when instruction_context options have no description' do

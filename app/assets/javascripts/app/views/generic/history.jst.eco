@@ -3,10 +3,21 @@
 
 <hr>
 
+<div>
 <% for item in @items: %>
+  <div class="js-historyEntry">
   <div><%- @humanTime(item.created_at) %></div>
   <div class="history-row-list">
     <% for source in item.sources: %>
+      <% if source.is_ai_agent_execution: %>
+        <% changesId = _.uniqueId('aiAgentExecutionChanges_') %>
+        <% if item.sources.length > 1: %>
+          <div class="history-ai-agent-divider"></div>
+        <% end %>
+        <div class="history-ai-agent-execution js-aiAgentExecution"<% if source.ai_agent_execution: %> data-run-id="<%= source.ai_agent_execution.run_id %>"<% if source.ai_agent_execution.user_has_provided_feedback: %> data-has-provided-feedback="true"<% end %><% end %>>
+          <div class="history-ai-agent-execution-changes horizontal center">
+            <div class="flex" id="<%= changesId %>">
+      <% end %>
       <% for source_user in source.users: %>
         <span<% if !source.sourceable_name && source_user.id != 1: %> class="user-popover" data-id="<%= source_user.id %>"<% end %>>
         <% if source.sourceable_name: %>
@@ -23,9 +34,27 @@
           <% end %>
         </ul>
      <% end %>
+      <% if source.is_ai_agent_execution: %>
+            </div>
+            <button type="button" class="btn btn--secondary btn--no-margin flex-no-shrink js-explainAIAgentExecution" aria-describedby="<%= changesId %>"><%- @T('Explain') %></button>
+          </div>
+          <div class="history-ai-agent-execution-explanation vertical hide js-aiAgentExecutionExplanation" tabindex="-1">
+            <% if source.ai_agent_execution?.stated_reason: %>
+              <p class="history-ai-agent-execution-reason"><%= source.ai_agent_execution.stated_reason %></p>
+            <% else: %>
+              <p><%- @T('No reason is available for this change.') %></p>
+            <% end %>
+            <% if source.ai_agent_execution: %>
+              <div class="ai-feedback vertical js-aiFeedback"></div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
     <% end %>
   </div>
   <hr>
+  </div>
 <% end %>
+</div>
 
 </div>

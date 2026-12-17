@@ -4,6 +4,7 @@
 import CommonAvatar from '#shared/components/CommonAvatar/CommonAvatar.vue'
 import type { HistoryRecordIssuer, User } from '#shared/graphql/types.ts'
 
+import AiAgentAvatar from '#desktop/components/AiAgent/AiAgentAvatar.vue'
 import UserPopoverWithTrigger from '#desktop/components/User/UserPopoverWithTrigger.vue'
 
 import { useHistoryEvents } from './useHistoryEvents.ts'
@@ -14,13 +15,16 @@ interface Props {
 
 const { issuer } = defineProps<Props>()
 
-const { issuedBySystemService, issuedBySystemUser, getIssuerName } = useHistoryEvents()
+const { issuedByAIAgent, issuedBySystemService, issuedBySystemUser, getIssuerName } =
+  useHistoryEvents()
 </script>
 
 <template>
   <CommonLabel class="p-2">
+    <AiAgentAvatar v-if="issuedByAIAgent(issuer)" size="xs" />
+
     <CommonIcon
-      v-if="issuedBySystemService(issuer)"
+      v-else-if="issuedBySystemService(issuer)"
       class="text-yellow-700 dark:text-yellow-300"
       name="play-circle"
       size="small"

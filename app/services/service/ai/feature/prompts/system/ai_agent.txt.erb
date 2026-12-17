@@ -27,8 +27,10 @@ The available options from "<%= attribute_value[:label] %>" are defined inside t
 <% end -%>
 <% end -%>
 
-<% if json_response? -%>
 Reply with a plain JSON object only. Do not wrap the response in code fences, markdown, or any additional formatting. Do not include ```json or ``` in the output.
 
-<%= JSON.pretty_generate(@context_data[:result_structure]) %>
+<%= JSON.pretty_generate(prompt_result_structure) %>
+
+<% if stated_reason_requested? -%>
+Explain your answer only in the "<%= AI::Analytics::Run::STATED_REASON_KEY %>" field: one or two short sentences on what in the ticket led to this result, or why nothing should change. This also applies if the instructions above say not to explain your answer.
 <% end -%>

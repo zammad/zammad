@@ -7,5 +7,6 @@ class App.TicketHistory extends App.GenericHistory
       success: (data, status, xhr) =>
         App.Collection.loadAssets(data.assets)
         @items = data.history
+        @aiAgentExecutions = data.ai_agent_executions
         @render()
     )

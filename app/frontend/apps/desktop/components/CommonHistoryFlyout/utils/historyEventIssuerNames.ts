@@ -5,5 +5,6 @@ export const historyEventIssuerNames: Record<string, string> = {
   PostmasterFilter: __('Postmaster filter'),
   Trigger: __('Trigger'),
   AIAgent: __('AI agent'),
+  'AI::Agent': __('AI agent'),
   Macro: __('Macro'),
 }

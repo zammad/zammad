@@ -3397,4 +3397,50 @@ RSpec.describe 'Ticket', type: :request do
       end
     end
   end
+
+  describe 'GET /api/v1/ticket_history/:id', authenticated_as: :user do
+    let(:group)  { create(:group) }
+    let(:ticket) { create(:ticket, group:) }
+    let(:user)   { create(:agent, groups: [group]) }
+
+    let(:ai_analytics_run) do
+      create(:ai_analytics_run, :stated_reason_requested,
+             identifier:     'ai_agent',
+             triggered_by:   create(:ai_agent),
+             related_object: ticket,
+             content:        { 'reasoning' => 'The customer asks for help as soon as possible.' },
+             context:        { 'history_ids' => [History.last.id] })
+    end
+
+    before do
+      ticket
+      ai_analytics_run
+
+      get "/api/v1/ticket_history/#{ticket.id}", as: :json
+    end
+
+    it 'returns the AI agent executions with the history', :aggregate_failures do
+      expect(response).to have_http_status(:ok)
+      expect(json_response['history']).to be_present
+      expect(json_response['ai_agent_executions']).to eq([
+                                                           {
+                                                             'run_id'                     => ai_analytics_run.id,
+                                                             'history_ids'                => [History.last.id],
+                                                             'stated_reason'              => 'The customer asks for help as soon as possible.',
+                                                             'user_has_provided_feedback' => false,
+                                                           },
+                                                         ])
+    end
+
+    context 'when the agent may only see the ticket as its customer' do
+      let(:user)   { create(:agent_and_customer) }
+      let(:ticket) { create(:ticket, group:, customer: user) }
+
+      it 'returns the history without the AI agent executions', :aggregate_failures do
+        expect(response).to have_http_status(:ok)
+        expect(json_response['history']).to be_present
+        expect(json_response['ai_agent_executions']).to be_empty
+      end
+    end
+  end
 end

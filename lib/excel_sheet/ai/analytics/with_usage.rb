@@ -28,11 +28,14 @@ class ExcelSheet::AI::Analytics::WithUsage < ExcelSheet
 
       { display: __('Related Object Type'), name: 'related_object_type', width: 14, data_type: 'string' },
       { display: __('Related Object ID'), name: 'related_object_id', width: 14, data_type: 'string' },
+      { display: __('Ticket Number'), name: 'ticket_number', width: 14, data_type: 'string' },
       { display: __('Triggered By Type'), name: 'triggered_by_type', width: 14, data_type: 'string' },
       { display: __('Triggered By ID'), name: 'triggered_by_id', width: 14, data_type: 'string' },
+      { display: __('AI Agent'), name: 'ai_agent_name', width: 20, data_type: 'string' },
 
       { display: __('Regeneration Of ID'), name: 'regeneration_of_id', width: 14, data_type: 'string' },
 
+      { display: __('Stated Reason'), name: 'stated_reason', width: 34, data_type: 'string' },
       { display: __('Content'), name: 'content', width: 34, data_type: 'string' },
       { display: __('Payload'), name: 'payload', width: 34, data_type: 'string' },
       { display: __('Context'), name: 'context', width: 34, data_type: 'string' },

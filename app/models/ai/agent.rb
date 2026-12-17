@@ -23,7 +23,7 @@
 #  `result_structure`: {
 #    group_id: 'integer',
 #    is_real_question: 'boolean',
-#  }, // JSON-Result structure is optional, it can also only be text.
+#  }, // JSON-Result structure is optional, without one the result is a single text value named `content`.
 #
 # Action definition:
 #
@@ -63,6 +63,8 @@ class AI::Agent < ApplicationModel
   include HasAuditLogs
 
   PERFORMABLE_PATH = ['ai.ai_agent', 'ai_agent_id'].freeze
+
+  DEFAULT_RESULT_STRUCTURE = { 'content' => 'string' }.freeze
 
   validates :name, presence: true, uniqueness: { case_sensitive: false }
   validates :note, length: { maximum: 250 }
@@ -116,9 +118,15 @@ class AI::Agent < ApplicationModel
   end
 
   def execution_definition(context: {})
-    return definition if agent_type.blank?
+    merged_definition = if agent_type.blank?
+                          definition
+                        else
+                          agent_type_object.execution_definition(context:).deep_stringify_keys.deep_merge(definition)
+                        end
 
-    agent_type_object.execution_definition(context:).deep_stringify_keys.deep_merge(definition)
+    return merged_definition if merged_definition['result_structure'].present?
+
+    merged_definition.merge('result_structure' => DEFAULT_RESULT_STRUCTURE)
   end
 
   def execution_action_definition

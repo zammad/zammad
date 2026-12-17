@@ -6,6 +6,63 @@ require 'models/concerns/can_be_imported_examples'
 RSpec.describe History, type: :model do
   it_behaves_like 'CanBeImported'
 
+  describe '.add' do
+    let(:ticket) { create(:ticket) }
+    let(:data) do
+      {
+        history_type:      'updated',
+        history_object:    'Ticket',
+        history_attribute: 'title',
+        o_id:              ticket.id,
+        value_from:        'old',
+        value_to:          'new',
+        created_by_id:     1,
+        sourceable:,
+      }
+    end
+
+    context 'when the source keeps track of its entries' do
+      let(:sourceable) do
+        Class.new(SimpleDelegator) do
+          def history_added(history)
+            history_ids << history.id
+          end
+
+          def history_ids
+            @history_ids ||= []
+          end
+
+          def class
+            __getobj__.class
+          end
+        end.new(create(:trigger))
+      end
+
+      it 'tells the source about the new entry' do
+        described_class.add(data)
+
+        expect(sourceable.history_ids).to eq([described_class.last.id])
+      end
+    end
+
+    [
+      ['a trigger',           -> { create(:trigger) }],
+      ['a scheduler',         -> { create(:job) }],
+      ['a postmaster filter', -> { create(:postmaster_filter) }],
+      ['no source',           -> {}],
+    ].each do |name, source|
+      context "when the source is #{name}" do
+        let(:sourceable) { instance_exec(&source) }
+
+        before { data }
+
+        it 'adds the entry' do
+          expect { described_class.add(data) }.to change(described_class, :count).by(1)
+        end
+      end
+    end
+  end
+
   describe '.list' do
     context 'when given an object with no histories' do
       let!(:object) { create(:'cti/log') }

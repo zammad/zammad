@@ -177,7 +177,7 @@ class Service::AI::Feature < Service::Base
 
     AI::Analytics::Run.create(
       **lookup_attributes_with_version,
-      context:         { metadata: provider.metadata },
+      context:         { metadata: provider.metadata, **analytics_context },
       content:         result || {},
       payload:         { prompt_system:, prompt_user:, prompt_image: },
       error:           error_metadata || {},
@@ -192,6 +192,11 @@ class Service::AI::Feature < Service::Base
 
   def analytics?
     false
+  end
+
+  # What a feature wants to keep about how it asked, next to the provider metadata.
+  def analytics_context
+    {}
   end
 
   def lookup_attributes_with_version

@@ -128,6 +128,45 @@
         },
         {
           "kind": "OBJECT",
+          "name": "AIAgentExecution",
+          "description": "An execution of an AI agent, resolved from its AI::Analytics::Run",
+          "fields": [
+            {
+              "name": "analytics",
+              "description": "Analytics metadata of the execution, to give feedback on it",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "AIAnalyticsMetadata",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "statedReason",
+              "description": "The reason the AI agent gave for its result, if one is stored",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "enumValues": null,
+          "possibleTypes": null
+        },
+        {
+          "kind": "OBJECT",
           "name": "AIAnalyticsMetadata",
           "description": "AI Analytics Metadata type that returns related run ID and usage data if present",
           "fields": [
@@ -9963,6 +10002,18 @@
           "name": "HistoryRecord",
           "description": "History record",
           "fields": [
+            {
+              "name": "aiAgentExecution",
+              "description": "Execution of the AI agent that created the history record, if it is known and the user may see it",
+              "args": [],
+              "type": {
+                "kind": "OBJECT",
+                "name": "AIAgentExecution",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
             {
               "name": "events",
               "description": "Events of the history record",

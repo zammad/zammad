@@ -981,6 +981,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
 
       t.timestamps precision: 3
     end
+    add_index :ai_analytics_runs, %i[related_object_type related_object_id], name: 'index_ai_analytics_runs_on_related_object'
     add_index :ai_analytics_runs, %i[triggered_by_type triggered_by_id], name: 'index_ai_analytics_runs_on_triggered_by'
     add_index :ai_analytics_runs, [:locale_id]
     add_index :ai_analytics_runs, [:regeneration_of_id]

@@ -2,27 +2,26 @@
 
 class Service::AI::Agent::Run::Perform::Agent < SimpleDelegator
 
-  attr_reader :ai_result
+  attr_reader :ai_result, :history_ids
 
   def initialize(ai_agent:, ai_result:)
-    @ai_result = ai_result
+    @ai_result   = ai_result
+    @history_ids = []
 
     super(ai_agent)
   end
 
-  # Returns true if the provider response shape matches the configured result structure.
-  #
-  # - If result_structure is present, we expect a Hash with all required keys.
+  def history_added(history)
+    history_ids << history.id
+  end
+
+  # Returns true if the provider response is a Hash with all keys of the result structure.
   def result_structure_matches_content?
     content = ai_result_content
 
     return true if content.blank?
 
     structure = execution_definition['result_structure']
-
-    # If no structure is configured, the AI provider result is expected to be a plain string
-    # (accessible via `ai_agent_result.content`).
-    return content.is_a?(String) if structure.blank?
 
     # In this context we expect both structure and content to use string keys.
     return false if !structure.is_a?(Hash)
@@ -102,14 +101,9 @@ class Service::AI::Agent::Run::Perform::Agent < SimpleDelegator
   # The interpolated mapping values are rendered as notification templates later on,
   #   so placeholders in the AI result have to stay literal text.
   def literal_ai_result_content
-    case ai_result_content
-    when String
-      escape_template_placeholders(ai_result_content)
-    when Hash
-      ai_result_content.transform_values { |value| value.is_a?(String) ? escape_template_placeholders(value) : value }
-    else
-      ai_result_content
-    end
+    return ai_result_content if !ai_result_content.is_a?(Hash)
+
+    ai_result_content.transform_values { |value| value.is_a?(String) ? escape_template_placeholders(value) : value }
   end
 
   def escape_template_placeholders(value)
