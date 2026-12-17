@@ -8,11 +8,12 @@
 # An MR's issue is the first GitHub issue URL of the board's organization in the MR
 #   description (the template's "Issue Link"). An MR without one is skipped with a warning.
 #
-# Every run looks at the MRs merged within the last UAT_BOARD_SINCE_DAYS days, so a
-#   missed run is caught up by the next one. The default of 5 covers a weekday schedule
-#   over the weekend plus one missed run. That makes reruns the normal case: an issue
-#   already on the board moves only from no Status or from "Todo", the Status the board's
-#   "Item added to project" workflow sets; any other Status stays untouched.
+# Runs after every merge into develop (see .gitlab/ci/automate.yml). Every run looks at
+#   the MRs merged within the last UAT_BOARD_SINCE_DAYS days, so a failed run is caught up
+#   by the next merge; the default of 5 also covers a weekend without merges. That makes
+#   reruns the normal case: an issue already on the board moves only from no Status or
+#   from "Todo", the Status the board's "Item added to project" workflow sets; any other
+#   Status stays untouched.
 #
 # Usage:
 #   ruby .gitlab/uat_board.rb [--dry-run]

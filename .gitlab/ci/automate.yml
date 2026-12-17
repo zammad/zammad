@@ -101,8 +101,11 @@
 
 # Puts the GitHub issues of merged MRs with the label "UAT" on a GitHub project board (UAT hand-over).
 #
-# Schedule variable (set on the pipeline schedule / manual web run):
-#   JOB_FILTER="uat board"          - required; selects this job and suppresses all others
+# Runs in every develop pipeline after a merge, without waiting for the other jobs. A failure
+#   does not fail the pipeline: the next merge, or the daily develop schedule that runs all
+#   jobs anyway, catches the missed issues up. To catch up by hand, start a pipeline on
+#   develop with JOB_FILTER="uat board"; it also starts the jobs that ignore JOB_FILTER
+#   (caches, assets, packager.io, supabase).
 #
 # CI/CD variables, protected so that only pipelines of protected branches see them - see
 #   .gitlab/uat_board.rb for the meaning of each:
@@ -115,10 +118,13 @@
   rules:
     - !reference [.rule_fragments, main_repository_only]
     - !reference [.rule_fragments, variable_filters_without_force]
-    # Runs only when explicitly selected via JOB_FILTER, see the comment above.
-    - if: $JOB_FILTER == $CI_JOB_NAME && ($CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web") && $CI_COMMIT_REF_NAME == "develop"
+    - if: ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule") && $CI_COMMIT_REF_NAME == "develop"
+      when: on_success
+    - if: $JOB_FILTER == $CI_JOB_NAME && $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_REF_NAME == "develop"
       when: on_success
     - when: never
+  needs: []
+  allow_failure: true
   # The script is stdlib-only, so no bundle_install - but Ruby comes from RVM
   #   in the default CI image and has to be put on PATH.
   before_script:
