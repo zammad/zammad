@@ -2,6 +2,64 @@
 
 ## Upcoming releases
 
+### The Docker Compose stack will move the datastores to an internal network
+
+**Who is affected?** Admins of `zammad-docker-compose` installations that publish a datastore port,
+reach the datastores from containers added to the stack, pin `VERSION` to an image older than
+Zammad 7.2.4 or build their own image from such a version, or reach Elasticsearch from other hosts
+through `scenarios/add-hostport-to-elasticsearch.yml` without setting `ELASTICSEARCH_EXPOSE_HTTP_PORT`.
+
+With the release of [zammad-docker-compose](https://github.com/zammad/zammad-docker-compose) that
+updates to Zammad 7.5, its `docker-compose.yml` will attach PostgreSQL, Redis, Memcached and
+Elasticsearch only to a new internal network `zammad-backend`, which has no route to the internet.
+nginx will stay on the `default` network only and will no longer receive the datastore settings. The
+Zammad application containers will be attached to both networks. As a result:
+
+- Datastore ports published through an own override will no longer answer.
+- Containers added to the stack on the `default` network, such as pgAdmin or a metrics exporter, will
+  no longer resolve or reach the datastores.
+- The nginx container of images older than Zammad 7.2.4, or of custom images built from an older
+  version, waits until it can reach the database before it starts nginx. It will no longer reach it:
+  the container will keep running, but Zammad will not answer, and its log will repeat
+  `waiting for init container to finish install or update...`.
+- The first `docker compose up -d` after the update will recreate all containers of the stack because
+  their networks or environment change, which means a short downtime. The data in the volumes is
+  kept.
+- `scenarios/add-hostport-to-elasticsearch.yml` will bind Elasticsearch to `127.0.0.1:9200` by
+  default, because it runs without authentication. A value that is only a port, like `9200`, will
+  keep binding all interfaces. The scenario will also attach Elasticsearch to the `default` network,
+  because its port could not be published otherwise, so nginx and the other containers on `default`
+  will reach it, and it will have internet access.
+
+⚠️ When updating to the zammad-docker-compose release that updates to Zammad 7.5:
+
+- Make sure a current backup exists before the update, for example the latest one of the
+  `zammad-backup` service.
+- If you only publish a datastore port to run admin tools such as `psql` or `redis-cli` from the host,
+  run them in the container instead, for example
+  `docker compose exec zammad-postgresql psql --username zammad zammad_production`, and drop the
+  published port.
+- Otherwise, attach every datastore whose port you publish to the `default` network as well. nginx and
+  the other containers on `default` can then reach it again, and it regains internet access:
+
+  ```yaml
+  services:
+    zammad-postgresql:
+      networks:
+        - default
+        - zammad-backend
+      ports:
+        - "127.0.0.1:5432:5432"
+  ```
+
+- Add `zammad-backend` to the networks of your own containers that use the datastores, and keep the
+  networks they already have, usually `default`.
+- Update an image pinned with `VERSION`, or rebuild a custom image, from Zammad 7.2.4 or newer.
+- If you reach Elasticsearch from other hosts and have not set `ELASTICSEARCH_EXPOSE_HTTP_PORT`, set it
+  to `0.0.0.0:9200`. A value you already set is kept.
+
+**Related issue:** [zammad-docker-compose#661](https://github.com/zammad/zammad-docker-compose/issues/661)
+
 ### The Massenversand SMS provider will be removed
 
 **Who is affected?** Admins who send SMS notifications through the Massenversand provider.
