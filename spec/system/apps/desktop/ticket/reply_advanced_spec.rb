@@ -276,6 +276,8 @@ RSpec.describe 'Desktop > Ticket > Editor and Advanced Features', app: :desktop_
     wait_until('Reply not created') { ticket.articles.reload.count == 2 }
     expect(ticket.articles.last.ticket_time_accounting).to have_attributes(time_unit: 15)
 
+    # The reply shows above the button and moves it down, a click while it renders can miss it.
+    expect(ticket_article('First reply text.')).to be_visible
     add_internal_note_button.click
     mention_in_editor('Text', agent2)
     page.get_by_role('button', name: 'Update', exact: true).click
