@@ -98,7 +98,7 @@ class TicketPolicy < ApplicationPolicy
   def agent_access?(access)
     return false if !user.permissions?('ticket.agent')
 
-    user.group_access?(record.group.id, access)
+    user.group_access?(record.group_id, access)
   end
 
   def customer_access?
