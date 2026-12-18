@@ -322,6 +322,18 @@ describe TicketPolicy do
 
       it { is_expected.to permit_actions(%i[update agent_read_access agent_update_access agent_create_access]) }
     end
+
+    context 'when ticket is not preloaded' do
+      subject(:policy) { described_class.new(user, Ticket.find(record.id)) }
+
+      let(:user) { create(:agent, groups: [record.group]) }
+
+      it 'does not load the group association', :aggregate_failures do
+        expect(policy.show?).to be(true)
+        expect(policy.update?).to be(true)
+        expect(policy.record.association(:group)).not_to be_loaded
+      end
+    end
   end
 
   describe '#create_mentions?' do
