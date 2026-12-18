@@ -15,7 +15,7 @@ module Whatsapp::Webhook
       @channel = channel
       @data = JSON.parse(json).deep_symbolize_keys
 
-      raise ProcessableError, __('Mismatching phone number id.') if !phone_number_id?
+      raise ProcessableError, __('Mismatching phone number id.') if subscription_message? && !phone_number_id?
     end
 
     def process
@@ -60,7 +60,7 @@ module Whatsapp::Webhook
     end
 
     def phone_number_id?
-      @data[:entry].first[:changes].first[:value][:metadata][:phone_number_id] == @channel.options[:phone_number_id]
+      @data.dig(:entry, 0, :changes, 0, :value, :metadata, :phone_number_id) == @channel.options[:phone_number_id]
     end
 
     def subscription_message?
