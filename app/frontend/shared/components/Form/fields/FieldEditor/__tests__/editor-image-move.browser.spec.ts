@@ -1,50 +1,22 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import { afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished } from 'vitest'
+import { beforeEach, describe, expect, it, onTestFinished } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
-import { EDITOR_IMAGE, editorElements, mountImage, selectImage } from './browser-utils.ts'
+import {
+  addFileToImageDrops,
+  createImageFile,
+  dragToFieldEdge,
+  EDITOR_IMAGE,
+  editorElements,
+  mountImage,
+  selectImage,
+} from './browser-utils.ts'
 
 const imageInParagraph = (index: number) =>
   editorElements('p')[index]?.querySelector<HTMLImageElement>(EDITOR_IMAGE) ?? null
 
-let imageFile: File
-
-beforeAll(async () => {
-  const canvas = document.createElement('canvas')
-  canvas.width = 20
-  canvas.height = 20
-
-  imageFile = new File([await (await fetch(canvas.toDataURL())).blob()], 'image.png', {
-    type: 'image/png',
-  })
-})
-
-// A browser drops a dragged image along with its file, which Playwright's drag leaves out.
-const dropWithImageFile = (event: DragEvent) => {
-  if (!event.isTrusted || !event.dataTransfer) return
-
-  event.stopImmediatePropagation()
-  event.preventDefault()
-
-  const dataTransfer = new DataTransfer()
-
-  event.dataTransfer.types
-    .filter((type) => type !== 'Files')
-    .forEach((type) => dataTransfer.setData(type, event.dataTransfer!.getData(type)))
-  dataTransfer.items.add(imageFile)
-
-  event.target?.dispatchEvent(
-    new DragEvent('drop', {
-      bubbles: true,
-      cancelable: true,
-      clientX: event.clientX,
-      clientY: event.clientY,
-      ctrlKey: event.ctrlKey,
-      dataTransfer,
-    }),
-  )
-}
+const imageFile = createImageFile()
 
 const dragImageToSecondParagraph = async (image: HTMLImageElement) => {
   const target = editorElements('p')[1]
@@ -83,8 +55,7 @@ const dropOnSecondParagraph = (dataTransfer: DataTransfer) => {
 }
 
 describe('moving image within editor', () => {
-  beforeEach(() => document.addEventListener('drop', dropWithImageFile, { capture: true }))
-  afterEach(() => document.removeEventListener('drop', dropWithImageFile, { capture: true }))
+  beforeEach(() => addFileToImageDrops(imageFile))
 
   it('moves the image to where it is dropped instead of copying it', async () => {
     const { image } = await mountImage({ width: 200, following: '<p>Target paragraph</p>' })
@@ -109,6 +80,16 @@ describe('moving image within editor', () => {
     expect(editorElements(EDITOR_IMAGE)).toHaveLength(1)
     expect(imageInParagraph(0)).toBeNull()
     expect(imageInParagraph(1)!.src).toBe(src)
+  })
+
+  it('moves the image when dropped between the edge of the field and the text', async () => {
+    const { image } = await mountImage({ width: 200, following: '<p>Target paragraph</p>' })
+
+    await dragToFieldEdge(image, editorElements('p')[1])
+
+    await expect.poll(() => imageInParagraph(1)).toBeTruthy()
+    expect(editorElements(EDITOR_IMAGE)).toHaveLength(1)
+    expect(imageInParagraph(0)).toBeNull()
   })
 
   // Control is the copy modifier on Linux, where the test browser runs.

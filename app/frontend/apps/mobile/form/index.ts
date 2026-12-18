@@ -80,8 +80,8 @@ export const initializeFormFields = () => {
       },
     },
     input: {
-      container: 'p-2',
-      inlineContainer: '',
+      container: '',
+      footer: '-mt-2 px-2 pb-2',
     },
     tableMenu: {
       triggerButton: 'w-7 h-7 flex items-center justify-center bg-blue/80 text-white',

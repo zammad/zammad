@@ -31,7 +31,7 @@ const enableInlineEdit = computed(
     :classes="{
       outer: 'w-full',
       inner: 'dark:bg-transparent bg-transparent outline-0!',
-      input: 'min-h-7!',
+      input: 'min-h-8! px-1.5! pt-0! pb-1!',
     }"
     type="editor"
     :meta="{

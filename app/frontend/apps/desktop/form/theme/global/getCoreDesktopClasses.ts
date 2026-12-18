@@ -115,7 +115,7 @@ export const getCoreDesktopClasses: FormThemeExtension = (classes: FormThemeClas
     editor: extendClasses(classes.editor, {
       wrapper: 'max-w-full',
       input:
-        'min-h-[76px] text-sm text-(--editor-text-color) outline-hidden formkit-disabled:pointer-events-auto dark:text-(--editor-text-color-dark)',
+        'min-h-[92px] px-2.5 py-2 text-sm text-(--editor-text-color) outline-hidden formkit-disabled:pointer-events-auto dark:text-(--editor-text-color-dark)',
       inner:
         'group rounded-t-none bg-blue-200 dark:bg-gray-700 formkit-alternative-background:bg-neutral-50 dark:formkit-alternative-background:bg-gray-500',
     }),

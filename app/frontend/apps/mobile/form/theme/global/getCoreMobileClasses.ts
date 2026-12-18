@@ -45,7 +45,7 @@ const getCoreClasses: FormThemeExtension = (classes: FormThemeClasses) => {
     datetime: addAbsoluteFloatingLabel(classes.datetime),
     editor: addFloatingTextareaLabel(
       extendClasses(classes.editor, {
-        input: 'min-h-[80px]',
+        input: 'min-h-[96px] p-2',
       }),
     ),
     textarea: addFloatingTextareaLabel(

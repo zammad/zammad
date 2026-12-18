@@ -2,16 +2,27 @@
 
 import { Slice } from '@tiptap/pm/model'
 import { config } from '@vue/test-utils'
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, onTestFinished } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 
+import { mountComponent } from '#tests/browser/utils.ts'
+import { getGraphQLMockCalls } from '#tests/graphql/builders/mocks.ts'
+
 import {
+  createImageDataUrl,
+  createImageFile,
+  EDITOR_IMAGE,
+  editorElements,
   fileDataTransfer,
   findEditor,
+  findImage,
   mountEditor as mountEditorWithOptions,
   mountEditorWithAttachments as mountEditorWithAttachmentsAndOptions,
   tiptapEditor,
 } from '#shared/components/Form/fields/FieldEditor/__tests__/browser-utils.ts'
+import { FormUploadCacheAddDocument } from '#shared/components/Form/fields/FieldFile/graphql/mutations/uploadCache/add.api.ts'
+import { mockFormUploadCacheAddMutation } from '#shared/components/Form/fields/FieldFile/graphql/mutations/uploadCache/add.mocks.ts'
+import Form from '#shared/components/Form/Form.vue'
 import { dataURLToBlob } from '#shared/utils/files.ts'
 import { waitForAnimationFrame } from '#shared/utils/helpers.ts'
 
@@ -83,9 +94,41 @@ describe('Form - Field - Editor - drop zone', () => {
     // eslint-disable-next-line no-restricted-syntax -- the editor zone has no fill, the text shows through
     expect(editorZone()).not.toHaveClass('bg-blue-600')
 
-    dispatchDrag(editorContent(), 'dragleave', { relatedTarget: document.body })
+    dispatchDrag(editor.element(), 'dragleave', { relatedTarget: document.body })
 
     await expect.poll(() => editorZone()?.classList.contains('border-muted')).toBe(true)
+  })
+
+  it('stays revealed over the footer, which takes no drop', async () => {
+    await mountEditor({ meta: { footer: { maxlength: 100 } } })
+    const editor = await findEditor()
+    const footer = page.getByTestId('editor-footer').element()
+
+    dispatchDrag(document.body, 'dragenter')
+    await expect.poll(editorZone).not.toBeNull()
+
+    dispatchDrag(footer, 'dragenter')
+    dispatchDrag(footer, 'dragover')
+    await new Promise((resolve) => requestAnimationFrame(resolve))
+
+    // eslint-disable-next-line no-restricted-syntax -- the revealed and active states differ only in colour
+    expect(editorZone()).toHaveClass('border-muted')
+
+    dispatchDrag(editor.element(), 'dragenter')
+    await expect.poll(() => editorZone()?.classList.contains('border-blue-800')).toBe(true)
+
+    dispatchDrag(editor.element(), 'dragleave', { relatedTarget: footer })
+    await expect.poll(() => editorZone()?.classList.contains('border-muted')).toBe(true)
+  })
+
+  // The positioned editable element lies over the footer, so the footer needs no `pointer-events-none`.
+  it('takes a drop in the bottom padding of the editor under the footer', async () => {
+    await mountEditor({ meta: { footer: { maxlength: 100 } } })
+    const editor = await findEditor()
+    const footerBox = page.getByTestId('editor-footer').element().getBoundingClientRect()
+
+    expect(editor.element().getBoundingClientRect().bottom).toBeGreaterThan(footerBox.top + 1)
+    expect(document.elementFromPoint(footerBox.left + 10, footerBox.top + 1)).toBe(editor.element())
   })
 
   describe('look', () => {
@@ -365,6 +408,72 @@ describe('Form - Field - Editor - drop zone', () => {
 
     await expect.poll(dropCursor).not.toBeNull()
     expect(dropCursor()).toBeVisible()
+  })
+
+  it('leaves the attachment field dark for an inline image dragged out of the editor', async () => {
+    const imageSource = createImageDataUrl()
+    const imageFile = createImageFile(imageSource)
+
+    mockFormUploadCacheAddMutation({ formUploadCacheAdd: { uploadedFiles: [] } })
+
+    await mountComponent(Form, {
+      schema: [
+        { name: 'editor', type: 'editor', value: `<p><img src="${imageSource}" alt="Image"></p>` },
+        { name: 'attachments', type: 'file', props: { multiple: true } },
+      ],
+    })
+    await findEditor()
+    const image = await findImage()
+
+    const attachButton = page.getByRole('button', { name: 'Attach files' })
+    const attachmentField = attachButton.element().closest<HTMLElement>('[data-type="file"]')!
+
+    let zoneShown = false
+    const zoneObserver = new MutationObserver(() => {
+      if (allZones().length) zoneShown = true
+    })
+    zoneObserver.observe(document.body, { childList: true, subtree: true })
+    onTestFinished(() => zoneObserver.disconnect())
+
+    // Chrome reports an image dragged from the page as a file, which Playwright's drag leaves out.
+    const dragTypes = ['dragenter', 'dragover', 'dragleave', 'drop'] as const
+    const dropEffects: string[] = []
+    const withImageFile = (event: DragEvent) => {
+      if (!event.isTrusted || !attachmentField.contains(event.target as Node)) return
+
+      event.stopImmediatePropagation()
+      // Lets Playwright finish its drag with a drop on the field.
+      event.preventDefault()
+
+      const dataTransfer = fileDataTransfer(imageFile)
+      const written = recordDropEffects(dataTransfer)
+
+      dispatchDrag(event.target!, event.type as (typeof dragTypes)[number], {
+        dataTransfer,
+        clientX: event.clientX,
+        clientY: event.clientY,
+        relatedTarget: event.relatedTarget,
+      })
+
+      if (event.type === 'dragenter' || event.type === 'dragover') dropEffects.push(...written)
+    }
+
+    const listeners = new AbortController()
+    dragTypes.forEach((type) =>
+      document.addEventListener(type, withImageFile, { capture: true, signal: listeners.signal }),
+    )
+    onTestFinished(() => listeners.abort())
+
+    await userEvent.dragAndDrop(image, attachButton)
+
+    // A taken file is read before its upload starts.
+    await new Promise((resolve) => setTimeout(resolve, 100))
+
+    expect(getGraphQLMockCalls(FormUploadCacheAddDocument)).toHaveLength(0)
+    expect(dropEffects.length).toBeGreaterThan(0)
+    expect(dropEffects).not.toContain('copy')
+    expect(zoneShown).toBe(false)
+    expect(editorElements(EDITOR_IMAGE)).toHaveLength(1)
   })
 
   it('lets the editor take a dragged file', async () => {

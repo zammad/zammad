@@ -319,7 +319,8 @@ export type FieldEditorClass = {
   }
   input: {
     container: string
-    inlineContainer: string
+    /** Over the bottom padding of the editable element, right below the text. */
+    footer: string
   }
   /** The line that shows where a dragged file lands. Without it, the line takes the text colour. */
   dropCursor?: string

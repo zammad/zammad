@@ -19,7 +19,7 @@ let editorClasses: FieldEditorClass = {
   },
   input: {
     container: '',
-    inlineContainer: '',
+    footer: '',
   },
   tableMenu: {
     triggerButton: '',

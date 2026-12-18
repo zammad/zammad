@@ -320,6 +320,7 @@ const editor = useEditor({
       'aria-multiline': 'true',
       name: props.context.node.name,
       id: props.context.id,
+      // Carries the field's padding: in the container's padding, a drop or a click would miss the editor.
       class: props.context.classes.input,
       'data-value': editorValue.value, // for testing, do not delete
       'data-form-id': props.context.formId,
@@ -632,14 +633,15 @@ watch(isEditing, (editing) => {
   editor.value?.storage?.characterCount?.clearWarnings?.()
 })
 
-const contentElement = useTemplateRef('content')
-
 const isDropZoneRevealed = ref(false)
 
 const isFileDragged = ref(false)
 
-const { isOver: isFileOverContent, isRefused: isFileRefusedByContent } = useFileDragOverElement(
-  () => (isDropZone.value ? contentElement.value : null),
+const editorContentComponent = useTemplateRef('editorContent')
+
+// Only over the editable element does a drop have a position; the footer below it takes none.
+const { isOver: isFileOverEditor, isRefused: isFileRefusedByEditor } = useFileDragOverElement(
+  () => (isDropZone.value ? (editorContentComponent.value?.$el as HTMLElement | undefined) : null),
   { accepts: (event) => !editor.value || !refusesFileDrag(editor.value.view, event) },
 )
 
@@ -681,13 +683,11 @@ const reclaimEditorFocus = (event: MouseEvent) => {
     <!-- We don't need to make thi div a11y, since it affects only no SR users.    -->
     <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events   -->
     <div
-      ref="content"
       class="relative"
       :class="[
         classes.input.container,
         wrapperInlineDesktopClasses,
         {
-          [classes.input.inlineContainer]: isInlineMode,
           // No action bar above it to fit the outline to.
           'rounded-t-lg': isReduced,
           // The focus and hover outline would run along the dashed one of the drop zone, and offer
@@ -695,13 +695,14 @@ const reclaimEditorFocus = (event: MouseEvent) => {
           'outline-none!': isDropZoneRevealed || isFileDragged,
           // ProseMirror's drop cursor listens to the drag itself, also to one the editor refuses.
           '[&_.prosemirror-dropcursor-block]:hidden [&_.prosemirror-dropcursor-inline]:hidden':
-            isFileRefusedByContent,
+            isFileRefusedByEditor,
         },
       ]"
       data-field="wrapper"
       @click="reclaimEditorFocus"
     >
       <EditorContent
+        ref="editorContent"
         class="cursor-text text-base"
         data-test-id="field-editor"
         :editor="editor"
@@ -710,15 +711,17 @@ const reclaimEditorFocus = (event: MouseEvent) => {
 
       <FieldEditorFooter
         v-if="context.meta?.footer && !context.meta.footer.disabled && editor"
+        :class="classes.input.footer"
         :footer="context.meta.footer"
         :characters="characters"
       />
 
       <!-- BUTTON group is only implemented in DESKTOP -->
+      <!-- Over the bottom padding of the editable element, right below the text, inset by its padding. -->
       <component
         :is="buttonGroup"
         v-if="isInlineMode && buttonGroup"
-        class="sticky bottom-0 float-right"
+        class="sticky bottom-0 float-right mx-1.5 -mt-1 mb-1"
         :class="{ invisible: !isEditing }"
         :submit-disabled="isSubmitting"
         :cancel-disabled="isSubmitting"
@@ -732,7 +735,7 @@ const reclaimEditorFocus = (event: MouseEvent) => {
         v-if="isDropZone"
         variant="outline"
         :accept="imageTypes"
-        :active="isFileOverContent"
+        :active="isFileOverEditor"
         @reveal="isDropZoneRevealed = $event"
         @file-drag="isFileDragged = $event"
       />

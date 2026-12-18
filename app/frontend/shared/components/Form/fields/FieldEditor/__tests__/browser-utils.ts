@@ -2,7 +2,7 @@
 
 import { getNode } from '@formkit/core'
 import { FormKit } from '@formkit/vue'
-import { expect } from 'vitest'
+import { expect, onTestFinished } from 'vitest'
 import { page, userEvent, type Locator } from 'vitest/browser'
 
 import type { MountOptions } from '#tests/browser/types.ts'
@@ -12,6 +12,7 @@ import type { FieldEditorContext } from '#shared/components/Form/fields/FieldEdi
 import { FormUploadCacheAddDocument } from '#shared/components/Form/fields/FieldFile/graphql/mutations/uploadCache/add.api.ts'
 import Form from '#shared/components/Form/Form.vue'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
+import { dataURLToBlob } from '#shared/utils/files.ts'
 
 import type { TiptapEditorHTMLElement } from '@tiptap/core'
 
@@ -193,6 +194,61 @@ export const findImage = async () => {
   return document.querySelector<HTMLImageElement>(EDITOR_IMAGE)!
 }
 
+export const createImageDataUrl = () => {
+  const canvas = document.createElement('canvas')
+  canvas.width = 20
+  canvas.height = 20
+
+  return canvas.toDataURL()
+}
+
+export const createImageFile = (dataUrl = createImageDataUrl()) =>
+  new File([dataURLToBlob(dataUrl)], 'image.png', { type: 'image/png' })
+
+// A browser drops a dragged image along with its file, which Playwright's drag leaves out.
+export const addFileToImageDrops = (file: File) => {
+  const dropWithFile = (event: DragEvent) => {
+    if (!event.isTrusted || !event.dataTransfer) return
+
+    event.stopImmediatePropagation()
+    event.preventDefault()
+
+    const dataTransfer = new DataTransfer()
+
+    event.dataTransfer.types
+      .filter((type) => type !== 'Files')
+      .forEach((type) => dataTransfer.setData(type, event.dataTransfer!.getData(type)))
+    dataTransfer.items.add(file)
+
+    event.target?.dispatchEvent(
+      new DragEvent('drop', {
+        bubbles: true,
+        cancelable: true,
+        clientX: event.clientX,
+        clientY: event.clientY,
+        ctrlKey: event.ctrlKey,
+        dataTransfer,
+      }),
+    )
+  }
+
+  document.addEventListener('drop', dropWithFile, { capture: true })
+  onTestFinished(() => document.removeEventListener('drop', dropWithFile, { capture: true }))
+}
+
+// Into the field's padding, between its edge and the start of the paragraph.
+export const dragToFieldEdge = async (source: Element, paragraph: Element) => {
+  const field = paragraph.closest('[data-field="wrapper"]')!
+  const fieldBox = field.getBoundingClientRect()
+  const paragraphBox = paragraph.getBoundingClientRect()
+
+  expect(paragraphBox.left - fieldBox.left).toBeGreaterThan(2)
+
+  await userEvent.dragAndDrop(source, field, {
+    targetPosition: { x: 2, y: paragraphBox.top - fieldBox.top + paragraphBox.height / 2 },
+  })
+}
+
 export const mountImage = async ({
   // Wider than any editor by default, so that the maximum size is the editor's width.
   naturalWidth = IMAGE_WIDTH,
@@ -237,8 +293,11 @@ export const selectImage = async () => {
   return document.querySelector<HTMLElement>('.vdr-container')!
 }
 
-export const clickBesideImage = (editor: Element) =>
-  page.elementLocator(editor).click({ position: { x: editor.clientWidth - 2, y: 2 } })
+export const clickBesideImage = (editor: Element) => {
+  const paragraph = editor.querySelector('p')!
+
+  return page.elementLocator(paragraph).click({ position: { x: paragraph.clientWidth - 2, y: 2 } })
+}
 
 export const expectAspectRatio = (element: Element) => {
   const { width, height } = element.getBoundingClientRect()
