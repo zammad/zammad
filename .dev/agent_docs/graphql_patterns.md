@@ -23,6 +23,10 @@ Multiple layers, applied declaratively:
 
 - `requires_permission('ticket.agent')` — static permission check at resolver level
 - `allow_public_access!` — opt-out of authentication
+- `allow_foreign_origin_access!` — public, and also served to a cable connection
+  from a foreign website (an embedded widget); without it such a connection is
+  refused every operation. There is no controller in that context: a mutation
+  also needs `skip_csrf_verification!` and cannot use `throttle!`.
 - `loads_pundit_method: :update?` — authorize loaded objects via Pundit
   at argument level
 - `requires_enabled_setting('some_feature')` /

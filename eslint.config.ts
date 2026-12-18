@@ -181,6 +181,23 @@ export default defineConfigWithVueTs(
               target: './app/frontend/apps/mobile',
               from: './app/frontend/apps/desktop',
             },
+            // The chat widget runs on other websites and is built on its own, without the apps.
+            {
+              target: './app/frontend/apps/chat-widget',
+              from: [
+                './app/frontend/shared',
+                './app/frontend/apps/desktop',
+                './app/frontend/apps/mobile',
+              ],
+            },
+            {
+              target: [
+                './app/frontend/shared',
+                './app/frontend/apps/desktop',
+                './app/frontend/apps/mobile',
+              ],
+              from: './app/frontend/apps/chat-widget',
+            },
             // restrict imports between different pages folder
             ...mobilePagesFolder.map((page) => {
               return {
@@ -265,6 +282,20 @@ export default defineConfigWithVueTs(
           extensions: ['.js', '.jsx', '.ts', '.tsx', '.vue'],
         },
       },
+    },
+  },
+
+  {
+    name: 'app/override/chat-widget',
+    files: ['app/frontend/apps/chat-widget/**'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        {
+          name: '__',
+          message: 'Import __ from i18n.ts: the global of the apps does not exist on a website.',
+        },
+      ],
     },
   },
 

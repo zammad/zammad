@@ -476,6 +476,7 @@ class CreateTicket < ActiveRecord::Migration[4.2]
       t.text    :preferences, limit: 100.kilobytes + 1, null: true
       t.integer :updated_by_id,                       null: true
       t.integer :created_by_id,                       null: true
+      t.timestamp :visitor_heartbeat_at, precision: 3, null: true
       t.timestamps precision: 3, null: false
     end
     add_index :chat_sessions, [:session_id]

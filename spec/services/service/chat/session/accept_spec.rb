@@ -111,10 +111,20 @@ RSpec.describe Service::Chat::Session::Accept do
     context 'when the conversation has messages already' do
       before { create(:'chat/message', chat_session: older_session) }
 
-      it 'stays quiet' do
+      it 'sends the legacy clients nothing, the old widget would empty its conversation' do
         service
 
         expect(chat_messages_to_customer).to be_empty
+      end
+
+      it 'names the agent to the subscription of the visitor' do
+        allow(Gql::Subscriptions::Chat::Visitor::SessionUpdates).to receive(:trigger)
+
+        service
+
+        expect(Gql::Subscriptions::Chat::Visitor::SessionUpdates)
+          .to have_received(:trigger)
+          .with({ agent: { name: 'Chat Agent', avatar: nil } }, arguments: { session_token: older_session.session_id })
       end
     end
   end

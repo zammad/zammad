@@ -28,36 +28,45 @@ module PlaywrightNative
     # Another user in a browser of their own, signed in through the login form. The helpers in
     #   the block act on that user's page, like with on_tab, and tabs opened there are that
     #   user's. The browser is closed afterwards.
+    def as_user(user, password: 'test')
+      in_own_browser(name: user.login) do
+        RSpec.current_example.metadata[:app] == :mobile ? open_mobile('/login') : open_desktop('/login')
+        sign_in(username: user.login, password:)
+        wait_for_test_flag('useSessionUserStore.getCurrentUser.loaded', skip_clearing: true)
+        expect(page).to not_have_url(%r{/login$})
+
+        yield
+      end
+    end
+
+    # A browser of its own, without the cookies and the storage of the example's page, e.g. for a
+    #   visitor of a website. The helpers in the block act on its page, like with on_tab. The
+    #   browser is closed afterwards, `name` tells its screenshot and trace apart.
     #
     # The fake login of the example's user signs in every session without a user, so it is off
     #   meanwhile. The example's page keeps its user, its session got one with its first request.
-    def as_user(user, password: 'test')
+    def in_own_browser(name:)
+      fake_login_user_id = ENV.delete('FAKE_LOGIN_USER_ID')
       previous_page      = page
       previous_context   = browser_context
       example            = RSpec.current_example
-      fake_login_user_id = ENV.delete('FAKE_LOGIN_USER_ID')
       context            = PlaywrightNative::Page.new_context(example)
       passed             = false
 
       PlaywrightNative::Page.collect_js_errors(context, @js_errors)
       @browser_context = context
-      @page            = user_page = context.new_page
-
-      example.metadata[:app] == :mobile ? open_mobile('/login') : open_desktop('/login')
-      sign_in(username: user.login, password:)
-      wait_for_test_flag('useSessionUserStore.getCurrentUser.loaded', skip_clearing: true)
-      expect(page).to not_have_url(%r{/login$})
+      @page            = own_page = context.new_page
 
       yield.tap { passed = true }
     ensure
       # Restored first, so a browser that fails to close leaves the example with its own.
-      @page            = previous_page
-      @browser_context = previous_context
       ENV['FAKE_LOGIN_USER_ID'] = fake_login_user_id
+      @page                     = previous_page
+      @browser_context          = previous_context
 
       # A JavaScript error fails the example later on, its trace is wanted as well.
       failed = !passed || @js_errors.grep(PlaywrightNative::Page::JS_ERROR).any?
-      PlaywrightNative::Page.close_context(context, example, user_page, failed:, name: user.login) if context
+      PlaywrightNative::Page.close_context(context, example, own_page, failed:, name:) if context
     end
   end
 end

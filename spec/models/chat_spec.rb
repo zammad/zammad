@@ -667,6 +667,60 @@ RSpec.describe Chat, type: :model do
         expect(described_class).to have_received(:broadcast_agent_state_update).with([chat.id], agent_ids: [agent.id])
       end
     end
+
+    # The widget of the new stack is no client of the legacy websocket either, its beat keeps the session.
+    context 'with a session of a visitor without a client' do
+      let(:agent) { create(:agent) }
+      let(:state) { 'running' }
+      let!(:session) do
+        create(:'chat/session', chat:, state:, user: agent, preferences: { participants: [] }).tap do |record|
+          record.update_columns(updated_at: 10.minutes.ago, visitor_heartbeat_at: 1.minute.ago)
+        end
+      end
+
+      before { create(:'chat/agent', updated_by: agent).update_columns(updated_at: 1.minute.ago) if agent }
+
+      it 'keeps it open while the visitor beats', :aggregate_failures do
+        described_class.cleanup_close
+
+        expect(session.reload.state).to eq('running')
+        expect(described_class).not_to have_received(:broadcast_agent_state_update)
+      end
+
+      it 'closes it once the beat of the visitor is stale and tells the agent', :aggregate_failures do
+        session.update_columns(visitor_heartbeat_at: 3.minutes.ago)
+
+        described_class.cleanup_close
+
+        expect(session.reload.state).to eq('closed')
+        expect(described_class).to have_received(:broadcast_agent_state_update).with([chat.id], agent_ids: [agent.id])
+      end
+
+      context 'when it still waits for an agent' do
+        let(:agent) { nil }
+        let(:state) { 'waiting' }
+
+        before { allow(Gql::Subscriptions::Chat::Visitor::SessionUpdates).to receive(:trigger) }
+
+        it 'keeps it on the waiting list while the visitor beats', :aggregate_failures do
+          described_class.cleanup_close
+
+          expect(session.reload.state).to eq('waiting')
+          expect(Gql::Subscriptions::Chat::Visitor::SessionUpdates).not_to have_received(:trigger)
+        end
+
+        it 'closes it once the beat of the visitor is stale, and tells the visitor', :aggregate_failures do
+          session.update_columns(visitor_heartbeat_at: 3.minutes.ago)
+
+          described_class.cleanup_close
+
+          expect(session.reload.state).to eq('closed')
+          expect(Gql::Subscriptions::Chat::Visitor::SessionUpdates)
+            .to have_received(:trigger)
+            .with({ closed_by: 'System' }, arguments: { session_token: session.session_id })
+        end
+      end
+    end
   end
 
   describe '#blocked_ip?' do
@@ -695,8 +749,8 @@ RSpec.describe Chat, type: :model do
     let(:chat) { create(:chat, name: 'country test', block_country: 'AU;CH;DE') }
 
     before do
-      allow(Service::GeoIp).to receive(:location).with('127.0.0.1').and_return({})
-      allow(Service::GeoIp).to receive(:location).with('116.203.82.166').and_return({ 'country_code' => 'DE' })
+      allow(Service::GeoIp).to receive(:location).with('127.0.0.1', timeout: nil).and_return({})
+      allow(Service::GeoIp).to receive(:location).with('116.203.82.166', timeout: nil).and_return({ 'country_code' => 'DE' })
     end
 
     it 'does not block IP addresses without a country' do
@@ -705,6 +759,12 @@ RSpec.describe Chat, type: :model do
 
     it 'blocks IP addresses from a blocked country' do
       expect(chat.blocked_country?('116.203.82.166')).to be(true)
+    end
+
+    it 'looks the country up within the given time' do
+      allow(Service::GeoIp).to receive(:location).with('116.203.82.166', timeout: 2).and_return({ 'country_code' => 'DE' })
+
+      expect(chat.blocked_country?('116.203.82.166', timeout: 2)).to be(true)
     end
   end
 end

@@ -6,6 +6,7 @@ module Gql::Concerns::HandlesAuthorization
   included do
     class_attribute :required_permissions, default: []
     class_attribute :require_authentication, default: true
+    class_attribute :foreign_origin_access, default: false
 
     #
     # Custom static authorization handling.
@@ -24,12 +25,18 @@ module Gql::Concerns::HandlesAuthorization
 
       # This method is used by GraphQL to perform authorization on the various objects.
       # This may be called with 2 or 3 params, context is last.
-      def authorized?(*)
+      def authorized?(*args)
         begin
-          authorize(*)
+          foreign_origin_allowed?(args.last) && authorize(*args)
         rescue Pundit::NotAuthorizedError # Some old code may raise this instead of returning false
           false
         end || raise(Exceptions::Forbidden, "Access forbidden by #{name}")
+      end
+
+      # A connection from a foreign website (see ApplicationCable::Connection#foreign_origin?)
+      #   is served only the operations made for it, also not the other public ones.
+      def foreign_origin_allowed?(ctx)
+        !ctx[:foreign_origin] || foreign_origin_access
       end
     end
 
@@ -63,10 +70,14 @@ module Gql::Concerns::HandlesAuthorization
       self.require_authentication = false
     end
 
+    # Such a connection never has a user, so this includes public access.
+    def allow_foreign_origin_access!
+      allow_public_access!
+      self.foreign_origin_access = true
+    end
+
     def evaluate_require_authentication(ctx, obj)
-      if require_authentication.is_a?(Proc)
-        return require_authentication.call(ctx, obj)
-      end
+      return require_authentication.call(ctx, obj) if require_authentication.is_a?(Proc)
 
       !!require_authentication
     end

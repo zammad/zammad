@@ -37,6 +37,7 @@ assets:build:
       - public/assets/knowledge_base*
       - public/assets/print-*
       - public/assets/frontend/vite
+      - public/assets/chat/widget
   cache: !reference [.cache, read_only_full]
   variables:
     RAILS_ENV: 'production'

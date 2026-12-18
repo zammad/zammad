@@ -124,6 +124,9 @@ Capybara replaces its Capybara version, never keep both.
   with `open_tab`, the helpers act on it inside `on_tab(tab) { … }`.
 - Another user acts inside `as_user(user) { … }`: a browser of their own,
   signed in through the login form (password `test`), closed afterwards.
+  `in_own_browser(name:) { … }` is the same without a sign-in, e.g. for the
+  visitor of a chat widget. The old chat widget also needs `websocket: true`,
+  which starts the legacy websocket server on `WS_PORT`.
 - The system is set up once per process, in a transaction that stays open;
   each example is a savepoint inside it (sequences are not rolled back). A
   group or example with `set_up: false` or of another type ends it, and so

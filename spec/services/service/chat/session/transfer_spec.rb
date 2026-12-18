@@ -65,6 +65,15 @@ RSpec.describe Service::Chat::Session::Transfer do
                                             ])
   end
 
+  it 'tells the visitor of the new widget' do
+    allow(Gql::Subscriptions::Chat::Visitor::SessionUpdates).to receive(:trigger)
+
+    service
+
+    expect(Gql::Subscriptions::Chat::Visitor::SessionUpdates).to have_received(:trigger)
+      .with({ notice: 'Conversation is transferred into another chat. Please stay tuned.' }, arguments: { session_token: session.session_id })
+  end
+
   context 'with a session of another agent' do
     let(:session_owner) { create(:agent) }
 

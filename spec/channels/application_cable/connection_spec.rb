@@ -183,6 +183,36 @@ RSpec.describe ApplicationCable::Connection, type: :channel do
       end
     end
 
+    context 'when connecting from a foreign origin' do
+      let(:user)   { create(:agent) }
+      let(:config) { ActionCable::Server::Configuration.new.tap { it.allowed_request_origins = ['https://support.example.org'] } }
+
+      before do
+        allow(ActionCable.server).to receive(:config).and_return(config)
+      end
+
+      it 'connects but sets no user or sid, despite the session cookie' do
+        connect '/cable', headers: { 'Origin' => 'https://website.example.com' }
+
+        expect(connection).to have_attributes(current_user: be_nil, sid: be_nil, foreign_origin?: true, origin: 'https://website.example.com', remote_ip: be_present)
+      end
+
+      it 'logs that the session was ignored' do
+        messages = []
+        allow_any_instance_of(ActionCable::Connection::TaggedLoggerProxy).to receive(:info) { |_, &block| messages << block.call }
+
+        connect '/cable', headers: { 'Origin' => 'https://website.example.com' }
+
+        expect(messages).to contain_exactly(include('https://website.example.com'))
+      end
+
+      it 'sets current user for an own origin' do
+        connect '/cable', headers: { 'Origin' => 'https://support.example.org' }
+
+        expect(connection).to have_attributes(current_user: user, sid: session_id, foreign_origin?: false)
+      end
+    end
+
     context 'when session contains no user' do
       let(:user) { nil }
 

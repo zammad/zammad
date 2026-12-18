@@ -3,11 +3,10 @@
 require 'rails_helper'
 
 RSpec.describe ApplicationCable::Connection, 'origin configuration' do
-  subject(:origin_allowed) { connection.send(:allow_request_origin?) }
+  subject(:foreign_origin) { connection.foreign_origin? }
 
   let(:config)           { ActionCable::Server::Configuration.new }
   let(:connection)       { described_class.allocate }
-  let(:server)           { instance_double(ActionCable::Server::Base, config: config) }
   let(:alternative_fqdn) { 'tenant.example.org' }
   let(:origin)           { 'https://tenant.example.org' }
   let(:host)             { 'upstream.internal' }
@@ -24,33 +23,48 @@ RSpec.describe ApplicationCable::Connection, 'origin configuration' do
 
     load Rails.root.join('config/initializers/zzz_action_cable_preferences.rb')
 
+    allow(ActionCable.server).to receive(:config).and_return(config)
+
     allow(connection).to receive_messages(
-      server: server,
       logger: Rails.logger,
       env:    { 'HTTP_ORIGIN' => origin, 'HTTP_HOST' => host, 'rack.url_scheme' => 'https' },
     )
   end
 
-  it 'accepts the alternative origin when the proxy rewrites the host' do
-    expect(origin_allowed).to be true
+  it 'takes the alternative origin as own when the proxy rewrites the host' do
+    expect(foreign_origin).to be false
+  end
+
+  it 'accepts the connection' do
+    expect(connection.send(:allow_request_origin?)).to be true
   end
 
   context 'with the canonical origin' do
     let(:origin) { 'https://support.example.org' }
 
-    it { is_expected.to be true }
+    it { is_expected.to be false }
   end
 
   context 'with a same-origin request outside the explicit allowlist' do
     let(:origin) { 'https://another.example.org' }
     let(:host)   { 'another.example.org' }
 
-    it { is_expected.to be true }
+    it { is_expected.to be false }
   end
 
   context 'with a foreign origin' do
     let(:origin) { 'https://evil.example.org' }
 
-    it { is_expected.to be false }
+    it { is_expected.to be true }
+
+    it 'accepts the connection' do
+      expect(connection.send(:allow_request_origin?)).to be true
+    end
+  end
+
+  context 'without an origin' do
+    let(:origin) { nil }
+
+    it { is_expected.to be true }
   end
 end

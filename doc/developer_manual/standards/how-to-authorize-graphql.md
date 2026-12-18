@@ -13,6 +13,21 @@ class Query
 end
 ```
 
+## Allow Access From a Foreign Website
+
+A script embedded in another website, like a chat widget, reaches GraphQL through the cable only. Such a connection
+never has a user, whatever cookies the browser sends, and is refused every operation, also the public ones. An operation
+made for it has to say so, which includes public access:
+
+```ruby
+class Query
+  allow_foreign_origin_access!
+end
+```
+
+The context of such an operation holds `remote_ip`, `origin` and `foreign_origin`, but no controller. A mutation
+therefore also needs `skip_csrf_verification!`, and cannot use `throttle!`.
+
 ## Check User Permissions
 
 This is a simple check of the current user’s permissions. It supports multiple permissions using OR logic. As well as a

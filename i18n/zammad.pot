@@ -646,6 +646,7 @@ msgstr ""
 msgid "5 hours"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1549,7 +1550,7 @@ msgstr ""
 msgid "Add tag"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr ""
 
@@ -1805,6 +1806,7 @@ msgstr ""
 msgid "All chats have been answered."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:628
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr ""
@@ -1969,7 +1971,7 @@ msgstr ""
 msgid "An error occurred during the operation."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 msgid "An error occurred while fetching the website preview."
 msgstr ""
 
@@ -2781,7 +2783,7 @@ msgstr ""
 msgid "Automatically enrich your customers and organizations with fresh, up-to-date intel. Map data directly to object fields."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid "Automatically loads the chat.css file. If you want to use your own css, just set it to false."
 msgstr ""
 
@@ -3206,7 +3208,11 @@ msgstr ""
 msgid "CSRF token verification failed."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid "CSS background of the chat header, the buttons and the visitor's messages, like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits the font-size of the website."
 msgstr ""
 
@@ -3698,6 +3704,7 @@ msgstr ""
 msgid "Chat availability"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -3724,7 +3731,7 @@ msgstr ""
 msgid "Chat settings"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr ""
 
@@ -4238,6 +4245,7 @@ msgstr ""
 msgid "Completed Tasks"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:428
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr ""
@@ -4421,6 +4429,7 @@ msgstr ""
 msgid "Connected."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr ""
@@ -4434,11 +4443,13 @@ msgstr ""
 msgid "Connection failed."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:762
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:749
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -4567,6 +4578,7 @@ msgstr ""
 msgid "Conversation Summary"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5435,7 +5447,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6538,7 +6550,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -7686,7 +7698,7 @@ msgstr ""
 msgid "Enables button for user authentication via %s. The button will redirect to /auth/sso on user interaction. The allowed IP addresses are matched against the client address of each SSO request. The login source defines where Zammad reads the user login from; all other sources are ignored."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr ""
 
@@ -9746,7 +9758,7 @@ msgstr ""
 msgid "Identifier"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr ""
 
@@ -9762,10 +9774,6 @@ msgstr ""
 msgid "If a user is found in two (or more) configured LDAP sources, the last synchronisation will win."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid "If left empty, the host gets auto-detected - in this case %s. The auto-detection reads out the host from the <script> tag. If you don't include it via a <script> tag you need to specify the host."
-msgstr ""
-
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/monit.coffee:7
@@ -9779,10 +9787,6 @@ msgstr ""
 
 #: db/seeds/settings.rb:3639
 msgid "If this regex matches, no notification will be sent to the sender."
-msgstr ""
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid "If you don't already use jQuery on your website, you can add it like this:"
 msgstr ""
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
@@ -9816,7 +9820,7 @@ msgstr ""
 msgid "If you want to move already stored attachments from one backend to another, you need to execute the following rails/rake task."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid "If you want to open the chat by clicking a button, set the option §show§ to §false§ and add the class §open-zammad-chat§ to the button."
 msgstr ""
 
@@ -11360,8 +11364,8 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid "Location of an external chat.css file. If left undefined, the chat.css file of Zammad is loaded."
 msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
@@ -11816,7 +11820,7 @@ msgstr ""
 msgid "Management"
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr ""
 
@@ -13727,6 +13731,7 @@ msgstr ""
 msgid "October"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr ""
@@ -13780,6 +13785,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -14010,7 +14016,7 @@ msgid "Operating system"
 msgstr ""
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -15846,7 +15852,7 @@ msgstr ""
 msgid "Removes the formatting"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr ""
 
@@ -15997,7 +16003,6 @@ msgstr ""
 msgid "Required parameter 'profile' is missing."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr ""
@@ -16607,6 +16612,7 @@ msgid "Scroll down to see %s new replies"
 msgstr ""
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -17191,6 +17197,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:429
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -17660,7 +17667,7 @@ msgstr ""
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr ""
 
@@ -17720,7 +17727,7 @@ msgstr ""
 msgid "Show the BETA switch between the old and the new UI in the primary navigation"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr ""
 
@@ -17949,10 +17956,12 @@ msgstr ""
 msgid "Sina Weibo Open Portal"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:827
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:834
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid "Since you didn't respond in the last %s minutes your conversation with <strong>%s</strong> was closed."
 msgstr ""
@@ -18182,6 +18191,7 @@ msgstr ""
 msgid "Start new"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:813
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -19107,6 +19117,10 @@ msgstr ""
 msgid "The account link was successfully removed!"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+msgid "The address of Zammad. If left empty, it gets auto-detected - in this case %s. The auto-detection reads out the address from the <script> tag. If you don't include it via a <script> tag you need to specify it."
+msgstr ""
+
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
 msgid "The admin consent request was sent to your administrator."
@@ -19193,7 +19207,7 @@ msgstr ""
 msgid "The avatar could not be uploaded."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid "The browser is outdated. It does not support WebSocket - the technology we use for the chat."
 msgstr ""
 
@@ -19308,7 +19322,7 @@ msgstr ""
 msgid "The chat could not be transferred."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr ""
 
@@ -19316,7 +19330,7 @@ msgstr ""
 msgid "The chat settings could not be loaded."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid "The chat will show up once the connection to the server got established and if there is an operator online to chat with."
 msgstr ""
 
@@ -19710,6 +19724,7 @@ msgid "The login is not possible."
 msgstr ""
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 msgid "The message must not be empty."
 msgstr ""
 
@@ -20553,11 +20568,11 @@ msgstr ""
 msgid "There are no enabled two-factor authentication methods."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr ""
 
@@ -20587,7 +20602,7 @@ msgstr ""
 msgid "There is no Google app configured."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr ""
 
@@ -20743,7 +20758,7 @@ msgstr ""
 msgid "This category is empty"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid "This class gets added to the button on initialization and will be removed once the chat connection is established."
 msgstr ""
 
@@ -21922,6 +21937,7 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:441
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -22351,7 +22367,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -23490,6 +23506,7 @@ msgstr ""
 msgid "Warning title"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 msgid "We are sorry, it is taking longer than expected to get a slot. Please try again later or send us an email. Thank you!"
 msgstr ""
@@ -23593,7 +23610,7 @@ msgstr ""
 msgid "Weibo App Credentials"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr ""
 
@@ -23668,7 +23685,7 @@ msgstr ""
 msgid "When should the job run?"
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 msgid "When you turn on debugging by setting the option §debug§ to §true§ the reason gets printed to the JavaScript console."
 msgstr ""
 
@@ -23676,11 +23693,11 @@ msgstr ""
 msgid "Where"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr ""
 
@@ -23858,6 +23875,7 @@ msgstr ""
 msgid "You are not running this chat session."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:630
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr ""
@@ -24773,7 +24791,7 @@ msgstr ""
 msgid "deactivated"
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr ""

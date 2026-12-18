@@ -4,12 +4,79 @@ require 'rails_helper'
 
 RSpec.describe Chat::Session, type: :model do
 
+  describe '.find_open_by_token' do
+    let(:state)   { 'waiting' }
+    let(:session) { create(:'chat/session', chat: create(:chat), state:) }
+
+    it 'finds a waiting session by its token' do
+      expect(described_class.find_open_by_token(session.session_id)).to eq(session)
+    end
+
+    context 'with a running session' do
+      let(:state) { 'running' }
+
+      it 'finds it' do
+        expect(described_class.find_open_by_token(session.session_id)).to eq(session)
+      end
+    end
+
+    context 'with a closed session' do
+      let(:state) { 'closed' }
+
+      it 'finds nothing' do
+        expect(described_class.find_open_by_token(session.session_id)).to be_nil
+      end
+    end
+
+    it 'finds nothing by an ID, an unknown token or no token', :aggregate_failures do
+      expect(described_class.find_open_by_token(session.id.to_s)).to be_nil
+      expect(described_class.find_open_by_token(session.to_global_id.to_s)).to be_nil
+      expect(described_class.find_open_by_token('0' * 32)).to be_nil
+      expect(described_class.find_open_by_token(nil)).to be_nil
+    end
+
+    it 'raises for a closed or unknown session when asked to', :aggregate_failures do
+      expect(described_class.find_open_by_token!(session.session_id)).to eq(session)
+      expect { described_class.find_open_by_token!('0' * 32) }.to raise_error(ActiveRecord::RecordNotFound, 'Could not find the chat session.')
+
+      session.update!(state: 'closed')
+
+      expect { described_class.find_open_by_token!(session.session_id) }.to raise_error(ActiveRecord::RecordNotFound, 'Could not find the chat session.')
+    end
+
+    it 'does not ask the database for a string it refuses' do
+      expect(described_class.find_open_by_token("#{session.session_id}\u0000")).to be_nil
+    end
+  end
+
+  describe '#position' do
+    let(:topic)       { create(:chat) }
+    let(:other_topic) { create(:chat) }
+    let(:session)     { create(:'chat/session', chat: topic, state: 'waiting') }
+
+    before do
+      travel_to(2.minutes.ago) { create(:'chat/session', chat: other_topic, state: 'waiting') }
+      travel_to(1.minute.ago) { create(:'chat/session', chat: topic, state: 'waiting') }
+      travel_to(1.minute.ago) { create(:'chat/session', chat: topic, state: 'running') }
+    end
+
+    it 'counts the waiting sessions of the topic up to the session' do
+      expect(session.position).to eq(2)
+    end
+
+    it 'is none for a session that does not wait' do
+      session.update!(state: 'running')
+
+      expect(session.position).to be_nil
+    end
+  end
+
   describe '.search_index_attribute_lookup' do
     subject(:chat_session) { create(:'chat/session', user: chat_user, chat: chat) }
 
     let(:chat_message) { create(:'chat/message', chat_session: chat_session) }
 
-    let(:chat) { create(:chat) }
+    let(:chat)      { create(:chat) }
     let(:chat_user) { create(:agent) }
 
     before do
@@ -193,6 +260,95 @@ RSpec.describe Chat::Session, type: :model do
       end
     end
 
+    # The widget of the new stack is no client of the legacy websocket, its beat tells that the visitor is there.
+    context 'with a running session of a visitor without a client, whose widget beats' do
+      let(:participants) { [] }
+
+      def visitor_beat(time)
+        session.update_columns(visitor_heartbeat_at: time)
+      end
+
+      it 'is true while the visitor beats and the agent of the new UI beats' do
+        visitor_beat(1.minute.ago)
+        beat(1.minute.ago)
+
+        expect(session).to be_recipients_active
+      end
+
+      it 'is false once the beat of the visitor is older than two minutes' do
+        visitor_beat(3.minutes.ago)
+        beat(10.seconds.ago)
+
+        expect(session).not_to be_recipients_active
+      end
+
+      it 'is false without any beat of the visitor' do
+        visitor_beat(nil)
+        beat(10.seconds.ago)
+
+        expect(session).not_to be_recipients_active
+      end
+
+      it 'is false once the agent is gone, however fresh the beat of the visitor is' do
+        visitor_beat(10.seconds.ago)
+        beat(3.minutes.ago)
+
+        expect(session).not_to be_recipients_active
+      end
+
+      context 'with an agent of the old UI' do
+        let(:participants) { [agent_client] }
+
+        before { connect_agent }
+
+        it 'is true while the visitor beats' do
+          visitor_beat(1.minute.ago)
+
+          expect(session).to be_recipients_active
+        end
+
+        it 'is false once the beat of the visitor is stale' do
+          visitor_beat(3.minutes.ago)
+
+          expect(session).not_to be_recipients_active
+        end
+      end
+    end
+
+    context 'with a waiting session of a visitor without a client, whose widget beats' do
+      let(:state)        { 'waiting' }
+      let(:participants) { [] }
+
+      before { session.update_columns(visitor_heartbeat_at: 10.seconds.ago) }
+
+      it 'is true with the beat alone, whether an agent had it or not', :aggregate_failures do
+        expect(session).to be_recipients_active
+
+        session.update_columns(user_id: nil)
+
+        expect(session.reload).to be_recipients_active
+      end
+
+      # What takes an abandoned entry off the waiting list.
+      it 'is false once the beat of the visitor is stale' do
+        session.update_columns(visitor_heartbeat_at: 3.minutes.ago)
+
+        expect(session).not_to be_recipients_active
+      end
+
+      context 'when an agent of the old UI transferred it, whose client stays' do
+        let(:participants) { [previous_agent_client] }
+
+        before { connect_previous_agent }
+
+        it 'is false once the beat of the visitor is stale' do
+          session.update_columns(visitor_heartbeat_at: 3.minutes.ago)
+
+          expect(session).not_to be_recipients_active
+        end
+      end
+    end
+
     context 'without participants' do
       let(:session) { create(:'chat/session', chat:, state: 'running', user: agent) }
 
@@ -359,19 +515,32 @@ RSpec.describe Chat::Session, type: :model do
     let(:client_id)    { SecureRandom.uuid }
     let(:chat_session) { create(:'chat/session', chat: create(:chat), state: 'running', user: agent, preferences: { participants: [client_id] }) }
 
-    before { allow(Sessions).to receive(:send) }
+    let(:visitor_subscription)           { Gql::Subscriptions::Chat::Visitor::SessionUpdates }
+    let(:visitor_subscription_arguments) { { session_token: chat_session.session_id } }
+
+    before do
+      allow(Sessions).to receive(:send)
+      allow(visitor_subscription).to receive(:trigger)
+    end
 
     it 'tells the customer which agent answers and says so', :aggregate_failures do
       expect(chat_session.send_start_to_customer).to be(true)
       expect(Sessions).to have_received(:send).with(client_id, include(event: 'chat_session_start'))
     end
 
+    # An agent transferred it, and the next one accepts it.
     context 'when the conversation is underway' do
       before { create(:'chat/message', chat_session:) }
 
-      it 'tells nobody and says so', :aggregate_failures do
+      it 'starts nothing for the legacy clients and says so', :aggregate_failures do
         expect(chat_session.send_start_to_customer).to be(false)
-        expect(Sessions).not_to have_received(:send).with(client_id, include(event: 'chat_session_start'))
+        expect(Sessions).not_to have_received(:send)
+      end
+
+      it 'names the agent to the subscription of the visitor' do
+        chat_session.send_start_to_customer
+
+        expect(visitor_subscription).to have_received(:trigger).with({ agent: chat_session.agent_user }, arguments: visitor_subscription_arguments)
       end
     end
   end
@@ -386,9 +555,13 @@ RSpec.describe Chat::Session, type: :model do
     let(:subscription)           { Gql::Subscriptions::Chat::SessionUpdates }
     let(:subscription_arguments) { { session_id: Gql::ZammadSchema.id_from_object(chat_session) } }
 
+    let(:visitor_subscription)           { Gql::Subscriptions::Chat::Visitor::SessionUpdates }
+    let(:visitor_subscription_arguments) { { session_token: chat_session.session_id } }
+
     before do
       allow(Sessions).to receive(:send)
       allow(subscription).to receive(:trigger)
+      allow(visitor_subscription).to receive(:trigger)
     end
 
     it 'triggers the subscription of the session for a message' do
@@ -460,6 +633,76 @@ RSpec.describe Chat::Session, type: :model do
         chat_session.send_to_recipients({ event: 'chat_session_notice', data: { message: 'The customer moved on' } })
 
         expect(subscription).not_to have_received(:trigger)
+      end
+    end
+
+    describe 'the subscription of the visitor' do
+      it 'is triggered for a message, by the token of the session' do
+        chat_session.send_to_recipients({ event: 'chat_session_message', data: { message: chat_message } })
+
+        expect(visitor_subscription).to have_received(:trigger).with({ message: chat_message }, arguments: visitor_subscription_arguments)
+      end
+
+      {
+        'chat_session_queue'  => [{ state: 'queue', position: 2 }, { position: 2 }],
+        'chat_session_start'  => [{ state: 'ok', agent: { name: 'Erika', avatar: nil }, chat_id: 1 }, { agent: { name: 'Erika', avatar: nil } }],
+        'chat_session_typing' => [{ user_id: 2 }, { typing: true }],
+        'chat_session_left'   => [{ realname: 'Erika' }, { left_by: 'Erika' }],
+        'chat_session_closed' => [{ realname: 'System' }, { closed_by: 'System' }],
+      }.each do |event, (data, payload)|
+        it "is triggered for #{event}" do
+          chat_session.send_to_recipients({ event:, data: })
+
+          expect(visitor_subscription).to have_received(:trigger).with(payload, arguments: visitor_subscription_arguments)
+        end
+      end
+
+      it 'is not triggered for what the visitor types themself' do
+        chat_session.send_to_recipients({ event: 'chat_session_typing', data: { user_id: nil } })
+
+        expect(visitor_subscription).not_to have_received(:trigger)
+      end
+
+      it 'is triggered for a notice, e.g. of a transfer' do
+        chat_session.send_to_recipients({ event: 'chat_session_notice', data: { message: 'Conversation is transferred into another chat. Please stay tuned.' } })
+
+        expect(visitor_subscription).to have_received(:trigger).with({ notice: 'Conversation is transferred into another chat. Please stay tuned.' }, arguments: visitor_subscription_arguments)
+      end
+
+      it 'is not triggered for a notice the visitor caused, which is for the agent only' do
+        chat_session.send_to_recipients({ event: 'chat_session_notice', data: { message: 'https://website.example.com/contact', from_visitor: true } })
+
+        expect(visitor_subscription).not_to have_received(:trigger)
+      end
+
+      it 'is not triggered for a start without an agent to show' do
+        chat_session.send_to_recipients({ event: 'chat_session_start', data: { state: 'ok', agent: nil } })
+
+        expect(visitor_subscription).not_to have_received(:trigger)
+      end
+
+      # The position is sent exactly while the agent subscription stays silent.
+      context 'when no agent runs the session yet' do
+        let(:state) { 'waiting' }
+        let(:user)  { nil }
+
+        it 'is triggered, unlike the one of the agent', :aggregate_failures do
+          chat_session.send_to_recipients({ event: 'chat_session_queue', data: { state: 'queue', position: 1 } })
+
+          expect(visitor_subscription).to have_received(:trigger).with({ position: 1 }, arguments: visitor_subscription_arguments)
+          expect(subscription).not_to have_received(:trigger)
+        end
+      end
+
+      context 'when the session was sent back to a queue' do
+        let(:state) { 'waiting' }
+
+        it 'is triggered, unlike the one of the agent', :aggregate_failures do
+          chat_session.send_to_recipients({ event: 'chat_session_message', data: { message: chat_message } })
+
+          expect(visitor_subscription).to have_received(:trigger).with({ message: chat_message }, arguments: visitor_subscription_arguments)
+          expect(subscription).not_to have_received(:trigger)
+        end
       end
     end
   end

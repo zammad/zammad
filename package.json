@@ -27,6 +27,7 @@
     "test:browser": "TZ=utc vitest --project browser",
     "playwright:install": "playwright install chromium",
     "playwright:server": "docker run --rm --init --ipc=host -p 127.0.0.1:4444:4444 mcr.microsoft.com/playwright:v1.65.2-noble npx --yes playwright@1.65.2 run-server --host 0.0.0.0 --port 4444",
+    "build:chat-widget": "vite build --config vite.config.chat-widget.mjs",
     "analyse:vite-bundle": "pnpm exec vite-bundle-visualizer",
     "codegraph:install": "pnpm exec codegraph install",
     "codegraph:init": "pnpm exec codegraph init --yes",

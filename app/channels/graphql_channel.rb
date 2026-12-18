@@ -23,6 +23,9 @@ class GraphqlChannel < ApplicationCable::Channel
       channel:         self,
       # :browser_tab_id identifies the subscriber for Gql::ActionCableSubscriptions.
       browser_tab_id:  params[:browserTabId],
+      remote_ip:       connection.remote_ip,
+      origin:          connection.origin,
+      foreign_origin:  connection.foreign_origin?,
     }
 
     result = UserInfo.with_user_id(user&.id) do

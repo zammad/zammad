@@ -119,6 +119,7 @@
         - pnpm-workspace.yaml
         - 'tsconfig*.json'
         - vite.config.mjs
+        - vite.config.chat-widget.mjs
         - vitest.config.mjs
       when: on_success
 

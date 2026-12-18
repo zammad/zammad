@@ -9,6 +9,7 @@ module Service
 lookup location based on ip or hostname
 
   result = Service::GeoIp.location('172.0.0.1')
+  result = Service::GeoIp.location('172.0.0.1', timeout: 2) # seconds for the whole lookup, instead of the defaults
 
 returns
 
@@ -28,14 +29,14 @@ returns
 
 =end
 
-    def self.location(address)
+    def self.location(address, timeout: nil)
 
       # load backend
       backend = load_adapter_by_setting('geo_ip_backend')
       return if !backend
 
       # db lookup
-      backend.location(address)
+      backend.location(address, timeout:)
     end
   end
 end

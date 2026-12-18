@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de-de">
+<head>
+  <meta charset="utf-8">
+  <title>Zammad Chat Widget</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    .settings {
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="settings">
+  <button class="open-zammad-chat">Open Chat</button>
+  <p class="js-error"></p>
+</div>
+
+<script src="/chat/widget.js"></script>
+<script>
+  var params = new URLSearchParams(window.location.search);
+
+  var chat = new ZammadChat({
+    chatId: Number(params.get('chatId') || 1),
+    show: params.get('show') !== 'false',
+    debug: true,
+    background: '#494d52',
+    flat: true,
+    idleTimeout: Number(params.get('idleTimeout') || 6),
+    inactiveTimeout: Number(params.get('inactiveTimeout') || 8),
+    waitingListTimeout: Number(params.get('waitingListTimeout') || 4),
+    onError: function(message) {
+      document.querySelector('.js-error').textContent = message;
+    },
+  });
+</script>
+</body>
+</html>

@@ -60,6 +60,7 @@
 /public/assets/app
 /public/assets/custom
 /public/assets/chat/node_modules
+/public/assets/chat/widget/
 /tmp/*
 !/tmp/README.md
 !/tmp/pids

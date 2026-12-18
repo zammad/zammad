@@ -60,6 +60,10 @@ class GraphqlController < ApplicationController
       current_user_id: current_user&.id,
       # :controller is used by login/logout mutations and the CSRF verification, and MUST NOT be used otherwise.
       controller:      self,
+      remote_ip:       request.remote_ip,
+      origin:          request.origin,
+      # Only the channel serves foreign websites, see ApplicationCable::Connection#foreign_origin?.
+      foreign_origin:  false,
     }
   end
 

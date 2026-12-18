@@ -106,6 +106,54 @@ RSpec.describe 'GraphQL', type: :request do
     end
   end
 
+  # The chat widget uses the cable, but its operations are public over HTTP as well.
+  describe 'chat visitor operations' do
+    let(:topic)     { create(:chat) }
+    let(:remote_ip) { '203.0.113.5' }
+    let(:origin)    { 'https://website.example.com' }
+    let(:query) do
+      <<~QUERY
+        mutation chatVisitorStart($topicId: Int!) {
+          chatVisitorStart(topicId: $topicId) {
+            sessionToken
+          }
+        }
+      QUERY
+    end
+
+    before do
+      Setting.set('chat', true)
+
+      agent = create(:agent)
+      create(:'chat/agent', updated_by: agent, created_by: agent)
+
+      post '/graphql', params: { query:, variables: { topicId: topic.id } }, headers: { 'Origin' => origin }, env: { 'REMOTE_ADDR' => remote_ip }, as: :json
+    end
+
+    it 'starts a chat with the IP address of the request', :aggregate_failures do
+      expect(json_response.dig('data', 'chatVisitorStart', 'sessionToken')).to be_present
+      expect(Chat::Session.last.preferences).to include('remote_ip' => remote_ip)
+    end
+
+    context 'with a topic that blocks the IP address of the request' do
+      let(:topic) { create(:chat, block_ip: remote_ip) }
+
+      it 'refuses to start a chat', :aggregate_failures do
+        expect(json_response.dig('errors', 0, 'extensions', 'type')).to eq('Exceptions::Forbidden')
+        expect(Chat::Session).not_to exist
+      end
+    end
+
+    # Without an origin, a topic with allowed websites is offered to nobody.
+    context 'with a topic that is allowed for the website of the request only' do
+      let(:topic) { create(:chat, allowed_websites: origin) }
+
+      it 'starts a chat' do
+        expect(json_response.dig('data', 'chatVisitorStart', 'sessionToken')).to be_present
+      end
+    end
+  end
+
   describe 'session based authentication' do
     let(:user) { create(:agent, :with_valid_password) }
 

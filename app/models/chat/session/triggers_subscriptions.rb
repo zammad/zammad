@@ -6,12 +6,17 @@ module Chat::Session::TriggersSubscriptions
 
   private
 
+  def trigger_subscriptions(message)
+    trigger_agent_subscription(message)
+    trigger_visitor_subscription(message)
+  end
+
   # To everyone subscribed, the agent who caused the event included: their other windows have no
   #   reply channel, unlike the legacy client the message ignores. A transferred session keeps its agent.
-  def trigger_subscriptions(message)
+  def trigger_agent_subscription(message)
     return if user_id.blank? || state == 'waiting'
 
-    payload = subscription_payload(message)
+    payload = agent_subscription_payload(message)
     return if payload.blank?
 
     Gql::Subscriptions::Chat::SessionUpdates.trigger(
@@ -20,7 +25,19 @@ module Chat::Session::TriggersSubscriptions
     )
   end
 
-  def subscription_payload(message)
+  # In every state, unlike for agents: the position is sent while the session waits. What the visitor
+  #   causes comes back to them, a subscription has no sender to leave out.
+  def trigger_visitor_subscription(message)
+    payload = visitor_subscription_payload(message)&.compact
+    return if payload.blank?
+
+    Gql::Subscriptions::Chat::Visitor::SessionUpdates.trigger(
+      payload,
+      arguments: { session_token: session_id },
+    )
+  end
+
+  def agent_subscription_payload(message)
     data = message[:data]
 
     case message[:event]
@@ -31,6 +48,29 @@ module Chat::Session::TriggersSubscriptions
       { typing: true } if data[:user_id] != user_id
     when 'chat_session_notice'
       { notice: data[:message] }
+    when 'chat_session_left'
+      { left_by: data[:realname] }
+    when 'chat_session_closed'
+      { closed_by: data[:realname] }
+    end
+  end
+
+  def visitor_subscription_payload(message)
+    data = message[:data]
+
+    case message[:event]
+    when 'chat_session_queue'
+      { position: data[:position] }
+    when 'chat_session_start'
+      { agent: data[:agent] }
+    when 'chat_session_message'
+      { message: data[:message] }
+    when 'chat_session_typing'
+      # Only the agent's typing is pushed: the visitor's own goes to the agent.
+      { typing: true } if data[:user_id].present?
+    when 'chat_session_notice'
+      # A transfer, for example. The pages the visitor moves on to are for the agent.
+      { notice: data[:message] } if !data[:from_visitor]
     when 'chat_session_left'
       { left_by: data[:realname] }
     when 'chat_session_closed'

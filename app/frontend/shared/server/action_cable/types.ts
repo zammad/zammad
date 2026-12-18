@@ -8,6 +8,7 @@ declare module '@rails/actioncable' {
     }
     reopen: () => void
     reopenCalled?: boolean
+    webSocket?: WebSocket
     isOpen: () => boolean
     triedToReconnect: () => boolean
   }
@@ -16,8 +17,23 @@ declare module '@rails/actioncable' {
     reconnectionBackoffRate: number
   }
 
+  export interface Subscription {
+    perform: (action: string, data?: object) => boolean
+    unsubscribe: () => void
+  }
+
+  export interface SubscriptionCallbacks {
+    connected?: () => void
+    disconnected?: () => void
+    rejected?: () => void
+    received?(data: unknown): void
+  }
+
   export interface Consumer {
     connection: Connection
+    subscriptions: {
+      create: (channel: string | object, callbacks?: SubscriptionCallbacks) => Subscription
+    }
     connect: () => boolean
     disconnect: () => void
   }
@@ -29,7 +45,7 @@ declare module '@rails/actioncable' {
 
   export const ConnectionMonitor: ConnectionMonitor
 
-  export const createConsumer: () => Consumer
+  export const createConsumer: (url?: string) => Consumer
 
   export const adapters: { logger: Console }
   export const logger: { enabled: boolean }

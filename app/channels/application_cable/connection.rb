@@ -11,16 +11,31 @@ module ApplicationCable
     #   'ActionCable.server.remote_connections.where(current_user: user).disconnect'.
     attr_accessor :sid
 
+    attr_reader :remote_ip, :origin
+
     # current_user is stored in the context of GraphQL which is persistent
     #   for the scope of a subscription and cannot be changed from within
     #   other subscriptions.
     # Therefore, on login/logout, a new web socket connection must be made to
     #   reflect the changes within GraphQL.
     def connect
+      @remote_ip = request.remote_ip
+      @origin    = env['HTTP_ORIGIN']
+
+      return log_ignored_session if foreign_origin?
       return if session_id.blank?
 
       self.current_user = verified_user
       self.sid          = session_id
+    end
+
+    # A connection from a website other than Zammad itself, like the one of an embedded chat
+    #   widget. It is accepted, but must never act as a user: the browser may send the session
+    #   cookie along, and then any website could open a connection as the agent visiting it.
+    def foreign_origin?
+      return @foreign_origin if defined?(@foreign_origin)
+
+      @foreign_origin = !own_origin?
     end
 
     # Whether the connection may still be served as the user it was authenticated as. The user
@@ -35,6 +50,29 @@ module ApplicationCable
     end
 
     private
+
+    # Points at an own origin that is not recognized as such, e.g. behind a proxy rewriting the host.
+    def log_ignored_session
+      return if session_id.blank?
+
+      logger.info { "Session ignored for a connection from the foreign origin #{origin.inspect}." }
+    end
+
+    # Every origin may connect, what a foreign one gets is decided per connection.
+    def allow_request_origin?
+      true
+    end
+
+    # Same rules as ActionCable's own origin check, which would log an error for every foreign connection.
+    def own_origin?
+      config = ActionCable.server.config
+      return true if config.disable_request_forgery_protection
+
+      protocol = Rack::Request.new(env).ssl? ? 'https' : 'http'
+      return true if config.allow_same_origin_as_host && env['HTTP_ORIGIN'] == "#{protocol}://#{env['HTTP_HOST']}"
+
+      Array(config.allowed_request_origins).any? { |allowed_origin| allowed_origin === env['HTTP_ORIGIN'] } # rubocop:disable Style/CaseEquality
+    end
 
     # The user the session cookie authorizes right now, with the prerequisites of the HTTP
     #   transport applied (see ApplicationController::Authenticates#authentication_check_prerequesits),

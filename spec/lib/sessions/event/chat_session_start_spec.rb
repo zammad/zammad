@@ -166,6 +166,17 @@ RSpec.describe Sessions::Event::ChatSessionStart do
       expect { subject_as_agent.run }.to have_enqueued_job(SearchIndexJob).with('Chat::Session', chat_session.id)
     end
 
+    # The widget of the new stack has no legacy client, it is told through its subscription.
+    it 'tells the subscription of the visitor which agent answers' do
+      allow(Gql::Subscriptions::Chat::Visitor::SessionUpdates).to receive(:trigger)
+
+      subject_as_agent.run
+
+      expect(Gql::Subscriptions::Chat::Visitor::SessionUpdates)
+        .to have_received(:trigger)
+        .with({ agent: chat_session.reload.agent_user }, arguments: { session_token: chat_session.session_id })
+    end
+
     it 'tells the agents of the topic, the accepting agent included' do
       subject_as_agent.run
 
@@ -290,6 +301,18 @@ RSpec.describe Sessions::Event::ChatSessionStart do
           )
         )
       )
+    end
+
+    # The widget of the new stack swaps the agent it shows and keeps its conversation.
+    it 'names the agent to the subscription of the visitor' do
+      chat_message_history
+      allow(Gql::Subscriptions::Chat::Visitor::SessionUpdates).to receive(:trigger)
+
+      subject_as_agent.run
+
+      expect(Gql::Subscriptions::Chat::Visitor::SessionUpdates)
+        .to have_received(:trigger)
+        .with({ agent: chat_session.reload.agent_user }, arguments: { session_token: chat_session.session_id })
     end
   end
 

@@ -696,14 +696,15 @@ check if country is blocked for chat
 
   chat = Chat.find(123)
   chat.blocked_country?(ip)
+  chat.blocked_country?(ip, timeout: 2) # seconds for the lookup of the country
 
 =end
 
-  def blocked_country?(ip)
+  def blocked_country?(ip, timeout: nil)
     return false if ip.blank?
     return false if block_country.blank?
 
-    geo_ip = Service::GeoIp.location(ip)
+    geo_ip = Service::GeoIp.location(ip, timeout:)
     return false if geo_ip.blank?
     return false if geo_ip['country_code'].blank?
 

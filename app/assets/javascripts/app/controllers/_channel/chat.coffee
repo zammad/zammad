@@ -10,7 +10,6 @@ class ChannelChat extends App.ControllerSubContent
     'click .js-toggle-chat': 'toggleChat'
     'change .js-chatSetting input': 'toggleChatSetting'
     'click .js-eyedropper': 'pickColor'
-    'change .js-chat-jquery-widget': 'switchScriptPreview'
 
   elements:
     '.js-browser': 'browser'
@@ -44,15 +43,15 @@ class ChannelChat extends App.ControllerSubContent
     }
     {
       name: 'target'
-      default: "$('body')"
-      type: 'jQuery Object'
+      default: 'document.body'
+      type: 'Element'
       description: __('Where to append the chat to.')
     }
     {
       name: 'host'
       default: '(Empty)'
       type: 'String'
-      description: __("If left empty, the host gets auto-detected - in this case %s. The auto-detection reads out the host from the <script> tag. If you don't include it via a <script> tag you need to specify the host.")
+      description: __("The address of Zammad. If left empty, it gets auto-detected - in this case %s. The auto-detection reads out the address from the <script> tag. If you don't include it via a <script> tag you need to specify it.")
       descriptionSubstitute: window.location.origin
     }
     {
@@ -101,7 +100,13 @@ class ChannelChat extends App.ControllerSubContent
       name: 'cssUrl'
       default: 'undefined'
       type: 'String'
-      description: __('Location of an external chat.css file.')
+      description: __('Location of an external chat.css file. If left undefined, the chat.css file of Zammad is loaded.')
+    }
+    {
+      name: 'background'
+      default: 'undefined'
+      type: 'String'
+      description: __("CSS background of the chat header, the buttons and the visitor's messages, like #494d52. If left undefined, the color of the chat.css file is used.")
     }
   ]
 
@@ -321,10 +326,6 @@ class ChannelChat extends App.ControllerSubContent
     pixels = ctx.getImageData(relative_x, relative_y, 1, 1).data
 
     @colorField.val("rgb(#{pixels.slice(0,3).join(',')})").trigger('change')
-
-  switchScriptPreview: (e) ->
-    @$('.js-chat-jquery-widget-jquery').toggleClass('hide', !e.currentTarget.checked)
-    @$('.js-chat-jquery-widget-vanilla').toggleClass('hide', e.currentTarget.checked)
 
   toggleChat: =>
     @chat.toggleClass('is-open')

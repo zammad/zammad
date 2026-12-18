@@ -137,6 +137,19 @@ The login of the `authenticated_as` user is switched off inside the block, as it
 sign in the other browser as well. A failure inside the block keeps a screenshot and a
 trace of that browser, named after the user's login.
 
+`in_own_browser(name:)` is the same browser without a sign-in, for somebody who is not a
+user, e.g. the visitor of a website with the chat widget. Its screenshot and trace are named
+after `name`. The old chat widget talks to the legacy websocket server, which a Playwright
+example only gets with `websocket: true`:
+
+```ruby
+it 'chats with a visitor of the old widget', websocket: true do
+  in_own_browser(name: 'visitor') do
+    page.goto("/assets/chat/znuny-no-jquery.html?port=#{WS_PORT}")
+  end
+end
+```
+
 ### Finding elements
 
 Find elements like assistive technology does: by role and accessible name, form

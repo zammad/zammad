@@ -2,6 +2,7 @@
   "$schema": "./node_modules/fallow/schema.json",
   "entry": [
     "app/frontend/entrypoints/*.ts",
+    "app/frontend/apps/chat-widget/main.ts",
     "app/frontend/tests/vitest.setup.ts",
     "app/frontend/build/**/*.{js,mjs,ts}",
     "app/frontend/**/*.graphql",
