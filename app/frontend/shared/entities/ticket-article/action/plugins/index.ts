@@ -26,8 +26,15 @@ export const articleActionPlugins = Object.values(pluginsModules).sort(
 )
 
 const createFilter = (options: TicketTypeAddOptions, app: AppName) => {
-  return (object: { view: TicketViewPolicyMap; apps: AppName[] }) => {
+  const hiddenActions = options.config.ui_ticket_hide_article_actions || []
+  return (object: { view: TicketViewPolicyMap; apps: AppName[], name?: string, value?: string }) => {
     if (!object.apps.includes(app)) return false
+    let objname = object?.name || (object as any)!.value
+    // compatibility with old UI naming
+    if (objname == "changeVisibility") {
+      objname = "Internal"
+    }
+    if (hiddenActions.includes(objname)) return false
     const view = object.view[options.view.ticketView]
     if (!view || !view.length) return false
     if (view.includes('read')) return true
