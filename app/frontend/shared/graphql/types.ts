@@ -1139,6 +1139,11 @@ export type UserCurrentNotificationPreferencesUpdateMutationVariables = Exact<{
 
 export type UserCurrentNotificationPreferencesUpdateMutation = { userCurrentNotificationPreferencesUpdate: { __typename: 'UserCurrentNotificationPreferencesUpdatePayload', user: { __typename: 'User', id: string, personalSettings: { __typename: 'UserPersonalSettings', callerNotificationEnabled: boolean, notificationConfig: { __typename: 'UserPersonalSettingsNotificationConfig', groupIds: Array<number> | null | undefined, matrix: { __typename: 'UserPersonalSettingsNotificationMatrix', create: { __typename: 'UserPersonalSettingsNotificationMatrixRow', channel: { __typename: 'UserPersonalSettingsNotificationMatrixChannel', email: boolean | null | undefined, online: boolean | null | undefined } | null | undefined, criteria: { __typename: 'UserPersonalSettingsNotificationMatrixCriteria', no: boolean | null | undefined, ownedByMe: boolean | null | undefined, ownedByNobody: boolean | null | undefined, subscribed: boolean | null | undefined } | null | undefined } | null | undefined, escalation: { __typename: 'UserPersonalSettingsNotificationMatrixRow', channel: { __typename: 'UserPersonalSettingsNotificationMatrixChannel', email: boolean | null | undefined, online: boolean | null | undefined } | null | undefined, criteria: { __typename: 'UserPersonalSettingsNotificationMatrixCriteria', no: boolean | null | undefined, ownedByMe: boolean | null | undefined, ownedByNobody: boolean | null | undefined, subscribed: boolean | null | undefined } | null | undefined } | null | undefined, reminderReached: { __typename: 'UserPersonalSettingsNotificationMatrixRow', channel: { __typename: 'UserPersonalSettingsNotificationMatrixChannel', email: boolean | null | undefined, online: boolean | null | undefined } | null | undefined, criteria: { __typename: 'UserPersonalSettingsNotificationMatrixCriteria', no: boolean | null | undefined, ownedByMe: boolean | null | undefined, ownedByNobody: boolean | null | undefined, subscribed: boolean | null | undefined } | null | undefined } | null | undefined, update: { __typename: 'UserPersonalSettingsNotificationMatrixRow', channel: { __typename: 'UserPersonalSettingsNotificationMatrixChannel', email: boolean | null | undefined, online: boolean | null | undefined } | null | undefined, criteria: { __typename: 'UserPersonalSettingsNotificationMatrixCriteria', no: boolean | null | undefined, ownedByMe: boolean | null | undefined, ownedByNobody: boolean | null | undefined, subscribed: boolean | null | undefined } | null | undefined } | null | undefined } | null | undefined } | null | undefined, notificationSound: { __typename: 'UserPersonalSettingsNotificationSound', enabled: boolean | null | undefined, file: Types.EnumNotificationSoundFile | null | undefined } | null | undefined } | null | undefined }, errors: Array<{ __typename: 'UserError', message: string, messagePlaceholder: Array<string> | null | undefined, field: string | null | undefined, exception: Types.EnumUserErrorException | null | undefined }> | null | undefined } | null | undefined };
 
+export type UserCurrentOtherSessionTerminateMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type UserCurrentOtherSessionTerminateMutation = { userCurrentOtherSessionTerminate: { __typename: 'UserCurrentOtherSessionTerminatePayload', success: boolean | null | undefined, errors: Array<{ __typename: 'UserError', message: string, messagePlaceholder: Array<string> | null | undefined, field: string | null | undefined, exception: Types.EnumUserErrorException | null | undefined }> | null | undefined } | null | undefined };
+
 export type UserCurrentOutOfOfficeMutationVariables = Exact<{
   input: Types.OutOfOfficeInput;
 }>;
@@ -1158,6 +1163,11 @@ export type UserCurrentOverviewUpdateOrderMutationVariables = Exact<{
 
 export type UserCurrentOverviewUpdateOrderMutation = { userCurrentOverviewUpdateOrder: { __typename: 'UserCurrentOverviewUpdateOrderPayload', success: boolean, errors: Array<{ __typename: 'UserError', message: string, messagePlaceholder: Array<string> | null | undefined, field: string | null | undefined, exception: Types.EnumUserErrorException | null | undefined }> | null | undefined } | null | undefined };
 
+export type UserCurrentAccessTokenExistsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type UserCurrentAccessTokenExistsQuery = { userCurrentAccessTokenExists: boolean };
+
 export type UserCurrentAvatarListQueryVariables = Exact<{ [key: string]: never; }>;
 
 
@@ -1172,6 +1182,11 @@ export type UserCurrentDeviceListQueryVariables = Exact<{ [key: string]: never; 
 
 
 export type UserCurrentDeviceListQuery = { userCurrentDeviceList: Array<{ __typename: 'UserDevice', id: string, userId: string, name: string, os: string | null | undefined, browser: string | null | undefined, location: string | null | undefined, deviceDetails: any, locationDetails: any, fingerprint: string | null | undefined, userAgent: string | null | undefined, ip: string | null | undefined, createdAt: string, updatedAt: string }> | null | undefined };
+
+export type UserCurrentOtherSessionListQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type UserCurrentOtherSessionListQuery = { userCurrentOtherSessionList: Array<{ __typename: 'UserSession', lastActiveAt: string, browser: string | null | undefined, os: string | null | undefined, location: string | null | undefined }> | null | undefined };
 
 export type UserCurrentOverviewListQueryVariables = Exact<{
   ignoreUserConditions: boolean;

@@ -1,0 +1,8 @@
+mutation userCurrentOtherSessionTerminate {
+  userCurrentOtherSessionTerminate {
+    success
+    errors {
+      ...errors
+    }
+  }
+}

@@ -39,6 +39,29 @@ curl http://localhost/api/v1/user_access_token -v -u #{login}:#{password}
 =begin
 
 Resource:
+GET /api/v1/user_access_token/exists
+
+Tells whether the current user has personal access tokens, which needs no permission to manage them.
+
+Response:
+{
+  "exists": true
+}
+
+Test:
+curl http://localhost/api/v1/user_access_token/exists -v -u #{login}:#{password}
+
+=end
+
+  def exists
+    render json: {
+      exists: Service::User::AccessToken::Exists.with_current_user(current_user).execute,
+    }, status: :ok
+  end
+
+=begin
+
+Resource:
 POST /api/v1/user_access_token
 
 Payload:

@@ -22,6 +22,15 @@ RSpec.describe User::TerminatesSessions do
   let(:disconnect_broadcasting) { "action_cable/#{user.to_gid_param}" }
   let(:disconnect_message)      { { type: 'disconnect', reconnect: true } }
 
+  let(:legacy_client_id) { SecureRandom.uuid }
+
+  after { Sessions.destroy(legacy_client_id) }
+
+  # What Sessions::Event::Login stores for a legacy web socket that logged in with the session.
+  def log_in_legacy_client(stored_session)
+    Sessions.create(legacy_client_id, { 'id' => user.id, 'session_id' => stored_session.session_id }, { type: 'websocket' })
+  end
+
   shared_examples 'revoking what the account holds' do
     it 'destroys the stored sessions of the user' do
       revoke_access
@@ -39,6 +48,14 @@ RSpec.describe User::TerminatesSessions do
       revoke_access
 
       expect(ActionCable.server).to have_received(:broadcast).with(disconnect_broadcasting, disconnect_message)
+    end
+
+    it 'logs out the legacy web socket client of a destroyed session' do
+      log_in_legacy_client(session)
+
+      revoke_access
+
+      expect(Sessions.get(legacy_client_id)[:user]).to be_empty
     end
   end
 
@@ -133,6 +150,34 @@ RSpec.describe User::TerminatesSessions do
     end
   end
 
+  context 'when the other sessions are terminated after a password change' do
+    let!(:current_session) { create(:active_session, user: user) }
+
+    def revoke_access
+      user.terminate_other_sessions(current_session.session_id)
+    end
+
+    include_examples 'revoking what the account holds'
+
+    it 'keeps the session the password was changed in' do
+      revoke_access
+
+      expect(Session).to exist(current_session.id)
+    end
+
+    it 'keeps the legacy web socket client of the session the password was changed in' do
+      log_in_legacy_client(current_session)
+
+      revoke_access
+
+      expect(Sessions.get(legacy_client_id)[:user]).to include('id' => user.id)
+    end
+
+    it 'lists the sessions it destroys beforehand' do
+      expect(user.other_sessions(current_session.session_id).map(&:id)).to contain_exactly(session.id)
+    end
+  end
+
   # SessionsController#switch_to_user puts the switched-to user in the session's 'user_id', so
   #   such a row matches this user while belonging to the admin who switched in.
   context 'with a session an admin switched into the account from' do
@@ -146,6 +191,16 @@ RSpec.describe User::TerminatesSessions do
       user.update!(active: false)
 
       expect(Session).to exist(session.id)
+    end
+
+    it 'keeps the session of the switched-in admin after a password change' do
+      user.terminate_other_sessions(create(:active_session, user: user).session_id)
+
+      expect(Session).to exist(session.id)
+    end
+
+    it 'does not list the session of the switched-in admin as one a password change destroys' do
+      expect(user.other_sessions(create(:active_session, user: user).session_id)).to be_empty
     end
   end
 
@@ -199,6 +254,18 @@ RSpec.describe User::TerminatesSessions do
         revoke_access
 
         expect(Session).not_to exist(session.id)
+      end
+    end
+
+    context 'when the other sessions are terminated after a password change' do
+      def revoke_access
+        user.terminate_other_sessions(session.session_id)
+      end
+
+      include_examples 'revoking what the switched session holds'
+
+      it 'lists the switched session beforehand' do
+        expect(user.other_sessions(session.session_id).map(&:id)).to contain_exactly(switched_session.id)
       end
     end
 

@@ -110,6 +110,55 @@ RSpec.describe Sessions::Store::File do
     end
   end
 
+  describe '#touch' do
+    let(:client_id) { '190385' }
+
+    before do
+      instance.create(client_id, { user: { 'id' => 1 }, meta: { last_ping: 1 } }.to_json)
+    end
+
+    after do
+      instance.destroy(client_id)
+    end
+
+    it 'updates the ping' do
+      instance.touch(client_id, 2)
+
+      expect(instance.get(client_id)).to include(user: { 'id' => 1 }, meta: { last_ping: 2 })
+    end
+
+    it 'leaves only the session file' do
+      instance.touch(client_id, 2)
+
+      expect(Dir.children(instance.send(:safe_session_path, client_id))).to eq(['session'])
+    end
+
+    it 'returns false without a session' do
+      expect(instance.touch('190386', 2)).to be(false)
+    end
+
+    # A sign-out logs the client out by creating its session again, in another process or thread.
+    it 'keeps a session created again while the ping is written' do
+      content = { user: {}, meta: { last_ping: 3 } }.to_json
+      creator = nil
+
+      allow(JSON).to receive(:parse).and_wrap_original do |original, *args|
+        original.call(*args).tap do
+          next if creator
+
+          creator = Thread.new { instance.create(client_id, content) }
+          # Done at once, unless it has to wait for the ping to be written.
+          creator.join(0.5)
+        end
+      end
+
+      instance.touch(client_id, 2)
+      creator.join
+
+      expect(instance.get(client_id)).to include(user: {}, meta: { last_ping: 3 })
+    end
+  end
+
   describe '#send_data' do
     let(:client_id) { 'abc123' }
     let(:data)      { { event: 'test', payload: 'hello' } }

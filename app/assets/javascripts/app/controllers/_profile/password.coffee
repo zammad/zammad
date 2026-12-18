@@ -125,6 +125,96 @@ class ProfilePassword extends App.ControllerSubContent
       msg:  __('Password changed successfully!')
     )
 
+    @offerToTerminateOtherSessions()
+
+  offerToTerminateOtherSessions: =>
+    @loadOtherSessions (sessions) =>
+      @mayHaveAccessTokens (showTokenHint) =>
+        # A list that could not be loaded may hold something as well.
+        canTerminate = sessions?.length isnt 0
+        return if !canTerminate && !showTokenHint
+
+        @askToTerminateOtherSessions(sessions, showTokenHint, canTerminate)
+
+  # null stands for a list that could not be loaded, which the dialog asks about without showing it.
+  loadOtherSessions: (callback) =>
+    if !@permissionCheck('user_preferences.device')
+      callback(null)
+      return
+
+    @ajax(
+      id:      'password_change_other_sessions'
+      type:    'GET'
+      url:     @apiPath + '/users/other_sessions'
+      # A failure is answered here alone: the global handling would show its own error, or leave
+      #   for the login page.
+      failResponseNoTrigger: true
+      success: (list) -> callback(list)
+      error: (xhr, statusText) ->
+        # Aborted because the user left the page.
+        return if statusText is 'abort'
+
+        callback(null)
+    )
+
+  # Asked without the permission to manage tokens, since their owner may have lost it and kept them.
+  mayHaveAccessTokens: (callback) =>
+    if !App.Config.get('api_token_access')
+      callback(false)
+      return
+
+    @ajax(
+      id:      'password_change_access_tokens'
+      type:    'GET'
+      url:     @apiPath + '/user_access_token/exists'
+      failResponseNoTrigger: true
+      success: (data) -> callback(data.exists)
+      error: (xhr, statusText) ->
+        return if statusText is 'abort'
+
+        # A failed lookup counts as well: a hint too many does less harm than a missing one.
+        callback(true)
+    )
+
+  askToTerminateOtherSessions: (sessions, showTokenHint, canTerminate) =>
+    new App.ControllerConfirm(
+      head:         __('Password changed')
+      small:        false
+      buttonSubmit: if canTerminate then __('Sign out everywhere else') else __('OK')
+      buttonClass:  'btn--primary'
+      buttonCancel: if canTerminate then __('Stay signed in') else false
+      content: ->
+        App.view('profile/password_change_confirm')(
+          sessions:              sessions
+          showTokenHint:         showTokenHint
+          canManageAccessTokens: @permissionCheck('user_preferences.access_token')
+          canTerminate:          canTerminate
+        )
+      callback: =>
+        @terminateOtherSessions() if canTerminate
+    )
+
+  terminateOtherSessions: =>
+    @ajax(
+      id:   'password_change_terminate_other_sessions'
+      type: 'DELETE'
+      url:  @apiPath + '/users/other_sessions'
+      failResponseNoTrigger: true
+      success: =>
+        @notify(
+          type: 'success'
+          msg:  __('You are signed out everywhere else.')
+        )
+      error: (xhr, statusText) =>
+        # Aborted by leaving the page or by a second click, which the server carries out all the same.
+        return if statusText is 'abort'
+
+        @notify(
+          type: 'error'
+          msg:  __('Signing out everywhere else failed.')
+        )
+    )
+
   error: (xhr, status, error) =>
     return if xhr.status != 422
 

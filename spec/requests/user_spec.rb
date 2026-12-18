@@ -949,6 +949,81 @@ RSpec.describe 'User', performs_jobs: true, type: :request do
       end
     end
 
+    # What is terminated is covered in spec/services/service/user/other_session/terminate_spec.rb.
+    #   This pins the form the session id reaches the service in: a wrong one would end the session
+    #   the request comes from as well.
+    context 'terminating the other sessions in a browser session' do
+      let(:user)           { create(:customer, password: 'Test1234#.') }
+      let!(:other_session) { create(:active_session, user: user) }
+
+      before { authenticated_as(user, via: :browser, password: 'Test1234#.') }
+
+      it 'keeps only the session the request comes from', :aggregate_failures do
+        delete '/api/v1/users/other_sessions', as: :json
+
+        expect(response).to have_http_status(:ok)
+        expect(Session).not_to exist(other_session.id)
+
+        get '/api/v1/users/me', as: :json
+
+        expect(response).to have_http_status(:ok)
+      end
+
+      context 'without the permission to change the password' do
+        let(:user) { create(:customer, roles: [create(:role, permission_names: 'ticket.customer')], password: 'Test1234#.') }
+
+        it 'is forbidden', :aggregate_failures do
+          delete '/api/v1/users/other_sessions', as: :json
+
+          expect(response).to have_http_status(:forbidden)
+          expect(Session).to exist(other_session.id)
+        end
+      end
+    end
+
+    # An API client has no session of its own that could be kept.
+    context 'terminating the other sessions as an API client', authenticated_as: :user do
+      let(:user)     { create(:customer) }
+      let!(:session) { create(:active_session, user: user) }
+
+      it 'ends all sessions of the user', :aggregate_failures do
+        delete '/api/v1/users/other_sessions', as: :json
+
+        expect(response).to have_http_status(:ok)
+        expect(Session).not_to exist(session.id)
+      end
+    end
+
+    # What is read from a session is covered in spec/services/service/user/other_session/list_spec.rb.
+    #   This pins the form the session id reaches the service in: a wrong one would list the session
+    #   the request comes from as well.
+    context 'other sessions in a browser session' do
+      let(:user) { create(:agent, password: 'Test1234#.') }
+
+      before do
+        create(:active_session, user: user)
+
+        authenticated_as(user, via: :browser, password: 'Test1234#.')
+      end
+
+      it 'returns the other session only', :aggregate_failures do
+        get '/api/v1/users/other_sessions', as: :json
+
+        expect(response).to have_http_status(:ok)
+        expect(json_response).to match([include('browser' => 'Chrome', 'os' => 'Windows')])
+      end
+
+      context 'without the permission to see the own devices' do
+        let(:user) { create(:customer, password: 'Test1234#.') }
+
+        it 'is forbidden' do
+          get '/api/v1/users/other_sessions', as: :json
+
+          expect(response).to have_http_status(:forbidden)
+        end
+      end
+    end
+
     context 'ultra long password', authenticated_as: :user do
       let(:user)        { create(:agent, :with_valid_password) }
       let(:long_string) { "asd1ASDasd!#{Faker::Lorem.characters(number: 1_000)}" }

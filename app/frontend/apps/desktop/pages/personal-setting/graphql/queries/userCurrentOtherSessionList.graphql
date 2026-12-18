@@ -1,0 +1,8 @@
+query userCurrentOtherSessionList {
+  userCurrentOtherSessionList {
+    lastActiveAt
+    browser
+    os
+    location
+  }
+}

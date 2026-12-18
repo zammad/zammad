@@ -108,5 +108,29 @@ RSpec.describe BackgroundServices::Service::ProcessSessionsJobs do
         end
       end
     end
+
+    context 'with a stored session' do
+      let(:user)              { create(:agent) }
+      let(:stored_session)    { create(:active_session, user: user) }
+      let(:session_user_data) { { 'id' => user.id, 'session_id' => stored_session.session_id } }
+
+      it 'starts a thread for the session' do
+        service.send(:start_threads_for_new_client_sessions)
+
+        expect(service).to have_received(:start_client_session_thread).with(client_id)
+      end
+
+      # Sessions::Client#fetch ends the thread of such a session once its record is gone, so it
+      #   must not be started again here, it would only be restarted over and over.
+      context 'when the stored session was terminated' do
+        before { stored_session.destroy! }
+
+        it 'starts no thread for the session' do
+          service.send(:start_threads_for_new_client_sessions)
+
+          expect(service).not_to have_received(:start_client_session_thread)
+        end
+      end
+    end
   end
 end

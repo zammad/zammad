@@ -184,12 +184,7 @@ returns
   def self.touch(client_id)
     return false if !valid_client_id?(client_id)
 
-    data = get(client_id)
-    return false if !data
-
-    data[:meta][:last_ping] = Time.now.utc.to_i
-    @store.set(client_id, data)
-    true
+    @store.touch(client_id, Time.now.utc.to_i) # rubocop:disable Rails/SkipsModelValidations
   end
 
 =begin

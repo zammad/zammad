@@ -33,7 +33,9 @@ To execute this manually, just paste the following into the browser console
     session = session_from_cookie
     if (user = session_user(session))
       new_session_data = {
-        'id' => user.id,
+        'id'         => user.id,
+        # The stored id, not the cookie value: re-checked while the session is served (see Auth::StoredSession).
+        'session_id' => session.session_id,
       }
 
       # Carried along because the prerequisites are re-checked while the session is served, and

@@ -47,6 +47,9 @@ class Sessions::Client
       return if Auth::SwitchedSession.revoked?(session_data[:user]['switched_from_user_id'])
       return if Auth::MaintenanceMode.blocks?(user, switched_from_user_id: session_data[:user]['switched_from_user_id'])
 
+      # Only every 15th run: an uncached query per client and run adds up with many open tabs.
+      return if (loop_count % 15).zero? && Auth::StoredSession.terminated?(session_data[:user]['session_id'])
+
       UserInfo.current_user_id = user.id
 
       # init new backends

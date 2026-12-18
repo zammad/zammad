@@ -217,23 +217,99 @@ RSpec.describe 'LongPolling', type: :request do
         expect(response).to have_http_status(:ok)
         expect(json_response['client_id']).to be_a_uuid
         expect(json_response['client_id']).not_to eq(client_id)
-        expect(Sessions.get(json_response['client_id'])).to include(user: { 'id' => other_agent.id })
+        expect(Sessions.get(json_response['client_id'])).to include(user: include('id' => other_agent.id))
         expect(Sessions.get(client_id)).to include(user: { 'id' => agent.id })
       end
     end
 
-    context 'when the session belongs to the current user' do
+    context 'with a client of the browser session' do
+      let(:client_id) do
+        authenticated_as(agent, via: :browser)
+        post '/api/v1/message_send', params: { data: { event: 'login' } }, as: :json
+
+        json_response['client_id']
+      end
+
+      before do
+        Sessions.send(client_id, message)
+
+        allow_any_instance_of(LongPollingController).to receive(:sleep)
+      end
+
+      def poll_messages
+        post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
+      end
+
+      it 'returns the queue', :aggregate_failures do
+        poll_messages
+
+        expect(response).to have_http_status(:ok)
+        expect(json_response).to include(message)
+      end
+
+      context 'when the browser session ends while a request is waiting' do
+        before do
+          # "Sign out everywhere else" in another browser ends this one's session.
+          allow(Sessions).to receive(:touch).and_wrap_original do |original, *args|
+            original.call(*args).tap { agent.terminate_other_sessions('another-session-id') }
+          end
+        end
+
+        it 'discards the queued updates', :aggregate_failures do
+          poll_messages
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(Sessions.get(client_id)).to include(user: {})
+          expect(Sessions.queue(client_id)).to eq([])
+        end
+      end
+
+      context 'when the browser session ends after the request read the queue' do
+        before do
+          allow(Sessions).to receive(:queue).and_wrap_original do |original, *args|
+            original.call(*args).tap { agent.terminate_other_sessions('another-session-id') }
+          end
+        end
+
+        it 'does not return the queue', :aggregate_failures do
+          poll_messages
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(json_response['error']).to eq('Invalid client_id in receive loop!')
+        end
+      end
+
+      context 'when the stored session is gone before the client is logged out' do
+        before do
+          allow(Sessions).to receive(:queue).and_wrap_original do |original, *args|
+            original.call(*args).tap do
+              Session.find_by(session_id: Sessions.get(client_id).dig(:user, 'session_id')).destroy
+            end
+          end
+        end
+
+        it 'does not return the queue', :aggregate_failures do
+          poll_messages
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(json_response['error']).to eq('Invalid client_id in receive loop!')
+        end
+      end
+    end
+
+    context 'when the session belongs to the current user, registered before the session was carried along' do
       before do
         Sessions.create(client_id, { 'id' => agent.id }, { type: 'ajax' })
         Sessions.send(client_id, message)
       end
 
-      it 'returns the queue', :aggregate_failures do
+      it 'asks the client to register again and keeps the queue', :aggregate_failures do
         authenticated_as(agent, via: :browser)
         post '/api/v1/message_receive', params: { client_id: client_id, data: {} }, as: :json
 
-        expect(response).to have_http_status(:ok)
-        expect(json_response).to include(message)
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(json_response['error']).to eq('Invalid client_id received!')
+        expect(Sessions.queue(client_id)).to include(message)
       end
     end
   end
@@ -246,7 +322,16 @@ RSpec.describe 'LongPolling', type: :request do
       post '/api/v1/message_send', params: { data: { event: 'login' } }, as: :json
       expect(response).to have_http_status(:ok)
       expect(json_response['client_id']).to be_a_uuid
-      expect(Sessions.get(json_response['client_id'])).to include(user: { 'id' => agent.id })
+      expect(Sessions.get(json_response['client_id'])).to include(user: include('id' => agent.id))
+    end
+
+    it 'binds the session to the stored browser session' do
+      authenticated_as(agent, via: :browser)
+      post '/api/v1/message_send', params: { data: { event: 'login' } }, as: :json
+
+      stored_session_id = Sessions.get(json_response['client_id']).dig(:user, 'session_id')
+
+      expect(Session.find_by(session_id: stored_session_id).data['user_id']).to eq(agent.id)
     end
 
     it 'rejects sending via API token' do

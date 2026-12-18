@@ -1,6 +1,7 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-# Revokes what a deactivated or deleted account still holds:
+# Revokes what a deactivated or deleted account still holds, and on the user's request everything
+#   but the session they are using, which is offered after a password change:
 #
 # - Its stored sessions, for a deactivated account. They would otherwise outlive the
 #   deactivation, so re-activating the account - a compromised one that is disabled and restored
@@ -30,6 +31,19 @@ module User::TerminatesSessions
     return if !persisted?
 
     note_change(:membership_changed)
+  end
+
+  # The connections of the session that is kept go as well, since they cannot be told apart from the
+  #   others, and simply come back: their session still exists.
+  def terminate_other_sessions(current_session_id)
+    destroy_stored_sessions(except_session_id: current_session_id)
+
+    terminate_realtime_connections(self)
+  end
+
+  # What #terminate_other_sessions destroys, to announce it beforehand.
+  def other_sessions(current_session_id)
+    owned_stored_sessions(except_session_id: current_session_id)
   end
 
   private
@@ -86,15 +100,10 @@ module User::TerminatesSessions
 
   def noted_changes = @noted_changes ||= {}
 
-  # The sessions table has no user column, and its data is stored as base64 encoded Marshal, so
-  #   there is nothing to filter on in SQL: every row has to be deserialized to find the ones
-  #   belonging to this user. Acceptable because revoking an account is rare, but it does make
-  #   bulk revocation - an LDAP sync, a CSV import, a data privacy task - scale with the number
-  #   of sessions.
-  def destroy_stored_sessions
-    Session.find_each do |session|
-      next if session_owner_id(session) != id
+  def destroy_stored_sessions(except_session_id: nil)
+    destroyed_session_ids = []
 
+    owned_stored_sessions(except_session_id:).each do |session|
       # This account owns the row, so a different user in 'user_id' is the one it switched to.
       switched_to_user_id = session.data['user_id'] if session.data['user_id'] != id
 
@@ -107,6 +116,32 @@ module User::TerminatesSessions
       terminate_switched_realtime_connections(switched_to_user_id)
 
       session.destroy
+      destroyed_session_ids << session.session_id
+    end
+
+    log_out_legacy_clients(destroyed_session_ids)
+  end
+
+  # A legacy web socket keeps its user in the Sessions store and gets pushes by that user alone
+  #   (see Sessions.recipient?), so it is reset to the state of a socket that has not logged in.
+  def log_out_legacy_clients(session_ids)
+    return if session_ids.empty?
+
+    Sessions.list.each do |client_id, client_session|
+      next if session_ids.exclude?(client_session.dig(:user, 'session_id'))
+
+      Sessions.create(client_id, {}, client_session[:meta])
+    end
+  end
+
+  # The sessions table has no user column, and its data is stored as base64 encoded Marshal, so
+  #   there is nothing to filter on in SQL: every row has to be deserialized to find the ones
+  #   belonging to this user. Acceptable because revoking an account is rare, as is listing or
+  #   ending its sessions after a password change, but it does make bulk revocation - an LDAP sync, a CSV
+  #   import, a data privacy task - scale with the number of sessions.
+  def owned_stored_sessions(except_session_id: nil)
+    Session.find_each.select do |session|
+      session_owner_id(session) == id && session.session_id != except_session_id
     end
   end
 

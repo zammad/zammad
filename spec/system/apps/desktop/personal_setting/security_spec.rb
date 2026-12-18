@@ -49,7 +49,7 @@ RSpec.describe 'Desktop > Personal Setting > Security', app: :desktop_view, auth
   end
 
   describe 'password change' do
-    it 'user can change password' do
+    def submit_new_password
       open_security_section('Password')
 
       fill_field('Current password', 'test')
@@ -57,8 +57,44 @@ RSpec.describe 'Desktop > Personal Setting > Security', app: :desktop_view, auth
       fill_field('Confirm new password', 'testTEST1234')
 
       main_content.get_by_role('button', name: 'Change password', exact: true).click
+    end
+
+    it 'user can change password' do
+      submit_new_password
 
       expect(notification('Password changed successfully')).to be_visible
+    end
+
+    context 'with another session' do
+      let!(:other_session) { create(:active_session, user: agent) }
+
+      it 'lists it and signs it out once asked to', :aggregate_failures do
+        submit_new_password
+
+        expect(notification('Password changed successfully')).to be_visible
+
+        dialog = page.get_by_role('dialog', name: 'Password changed')
+        expect(dialog).to contain_text('Windows, Chrome')
+        dialog.get_by_role('button', name: 'Sign out everywhere else', exact: true).click
+
+        expect(notification('You are signed out everywhere else.')).to be_visible
+        expect(Session).not_to exist(other_session.id)
+      end
+    end
+
+    context 'with a personal access token, but without the permission to manage tokens' do
+      let(:agent) { create(:agent, password: 'test', roles: [create(:role, permission_names:)]) }
+      let(:permission_names) do
+        Permission.where('name LIKE ?', 'user_preferences.%').where.not(name: 'user_preferences.access_token').pluck(:name) << 'ticket.agent'
+      end
+
+      before { create(:token, user: agent) }
+
+      it 'directs to an administrator for the token' do
+        submit_new_password
+
+        expect(page.get_by_role('dialog', name: 'Password changed')).to contain_text('If you are in doubt about them, contact your administrator.')
+      end
     end
   end
 

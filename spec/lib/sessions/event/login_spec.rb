@@ -16,6 +16,7 @@ RSpec.describe Sessions::Event::Login do
   let(:client_id)          { 'sess_id' }
   let(:payload)            { { 'event' => 'login' } }
   let(:session_id)         { SecureRandom.hex(16) }
+  let(:private_session_id) { Rack::Session::SessionId.new(session_id).private_id }
   let(:extra_session_data) { {} }
   let(:user)               { create(:agent) }
 
@@ -27,7 +28,7 @@ RSpec.describe Sessions::Event::Login do
     allow(Sessions).to receive(:create)
     allow(Sessions).to receive(:send)
 
-    session = create(:active_session, session_id: Rack::Session::SessionId.new(session_id).private_id, user: user)
+    session = create(:active_session, session_id: private_session_id, user: user)
     session.update!(data: session.data.merge(extra_session_data)) if extra_session_data.present?
   end
 
@@ -35,13 +36,13 @@ RSpec.describe Sessions::Event::Login do
     it 'starts a session for the user' do
       run_event
 
-      expect(Sessions).to have_received(:create).with(client_id, { 'id' => user.id }, { type: 'websocket' })
+      expect(Sessions).to have_received(:create).with(client_id, { 'id' => user.id, 'session_id' => private_session_id }, { type: 'websocket' })
     end
 
     it 'stores the user in the client session' do
       run_event
 
-      expect(client[:session]).to eq({ 'id' => user.id })
+      expect(client[:session]).to eq({ 'id' => user.id, 'session_id' => private_session_id })
     end
   end
 
@@ -211,7 +212,7 @@ RSpec.describe Sessions::Event::Login do
 
         expect(Sessions)
           .to have_received(:create)
-          .with(client_id, { 'id' => user.id, 'switched_from_user_id' => switched_from_user_id }, { type: 'websocket' })
+          .with(client_id, { 'id' => user.id, 'session_id' => private_session_id, 'switched_from_user_id' => switched_from_user_id }, { type: 'websocket' })
       end
     end
   end

@@ -4,7 +4,7 @@ class UsersController < ApplicationController
   include ChecksUserAttributesByCurrentUserPermission
   include CanPaginate
 
-  prepend_before_action -> { authorize! }, only: %i[import_example import_start search history unlock]
+  prepend_before_action -> { authorize! }, only: %i[import_example import_start search history unlock other_sessions other_sessions_terminate]
   prepend_before_action :authentication_check, except: %i[create password_reset_send password_reset_verify image email_verify email_verify_send admin_password_auth_send admin_password_auth_verify]
   prepend_before_action :authentication_check_only, only: %i[create]
 
@@ -517,6 +517,60 @@ curl http://localhost/api/v1/users/password_change -v -u #{login}:#{password} -H
     end
 
     render json: { message: 'ok', user_login: current_user.login }, status: :ok
+  end
+
+=begin
+
+Resource:
+GET /api/v1/users/other_sessions
+
+Response:
+[
+  {
+    "last_active_at": "2026-12-01T10:00:00.000Z",
+    "browser": "Firefox",
+    "os": "Mac",
+    "location": "Germany, Berlin"
+  }
+]
+
+Test:
+curl http://localhost/api/v1/users/other_sessions -v -u #{login}:#{password}
+
+=end
+
+  def other_sessions
+    sessions = Service::User::OtherSession::List
+      .with_current_user(current_user)
+      .execute(current_session_id: session.id.private_id)
+
+    render json: sessions, status: :ok
+  end
+
+=begin
+
+Resource:
+DELETE /api/v1/users/other_sessions
+
+Ends the other sessions of the current user.
+Called without a browser session (basic auth, token, OAuth), it ends all sessions of the user.
+
+Response:
+{
+  :message => 'ok'
+}
+
+Test:
+curl http://localhost/api/v1/users/other_sessions -v -u #{login}:#{password} -X DELETE
+
+=end
+
+  def other_sessions_terminate
+    Service::User::OtherSession::Terminate
+      .with_current_user(current_user)
+      .execute(current_session_id: session.id.private_id)
+
+    render json: { message: 'ok' }, status: :ok
   end
 
   def password_check

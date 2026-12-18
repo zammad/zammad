@@ -43,6 +43,41 @@ RSpec.describe Sessions::Store::Redis do
     end
   end
 
+  describe '#touch' do
+    let(:client_id) { 'touch_client_id' }
+
+    before do
+      instance.create(client_id, { user: { 'id' => 1 }, meta: { last_ping: 1 } }.to_json)
+    end
+
+    after do
+      instance.destroy(client_id)
+    end
+
+    it 'updates the ping' do
+      instance.touch(client_id, 2)
+
+      expect(instance.get(client_id)).to include(user: { 'id' => 1 }, meta: { last_ping: 2 })
+    end
+
+    it 'returns false without a session' do
+      expect(instance.touch('missing_client_id', 2)).to be(false)
+    end
+
+    # A sign-out logs the client out by creating its session again, from another connection.
+    it 'keeps a session created again while the ping is written' do
+      other_instance = described_class.new
+
+      allow(instance.instance_variable_get(:@redis)).to receive(:get).and_wrap_original do |original, *args|
+        original.call(*args).tap { other_instance.create(client_id, { user: {}, meta: { last_ping: 3 } }.to_json) }
+      end
+
+      instance.touch(client_id, 2)
+
+      expect(other_instance.get(client_id)).to include(user: {}, meta: { last_ping: 3 })
+    end
+  end
+
   describe '#get_many' do
     let(:redis) { instance.instance_variable_get(:@redis) }
 

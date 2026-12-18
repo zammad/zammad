@@ -20,7 +20,11 @@ class LongPollingController < ApplicationController
     data = params['data'].permit!.to_h # rubocop:disable Rails/StrongParametersExpect
     session_data = {}
     if current_user&.id
-      session_data = { 'id' => current_user.id }
+      session_data = {
+        'id'         => current_user.id,
+        # The stored id, so that ending the session logs this client out (see User::TerminatesSessions).
+        'session_id' => session.id.private_id,
+      }
     end
 
     if data['event'] == 'login'
@@ -55,6 +59,12 @@ class LongPollingController < ApplicationController
     client_id = client_id_verify
     raise Exceptions::UnprocessableContent, __('Invalid client_id received!') if !client_id
 
+    # Messages are delivered only as long as the client keeps this identity: a sign-out logs it out
+    #   without removing it, and a client without a user passes the check of its owner.
+    identity = Sessions.get(client_id)&.dig(:user)
+    client_identity_verify!(identity)
+    session_binding_verify!(identity)
+
     # check queue to send
     begin
       # update last ping
@@ -72,13 +82,15 @@ class LongPollingController < ApplicationController
       loop do
         count -= 1
 
-        # The session may have been removed or bound to another user while this request was waiting.
-        client_id_verify!
+        # The session may have been removed, logged out or bound to another user while this request was waiting.
+        client_identity_verify!(identity)
 
         queue = Sessions.queue(client_id)
-        client_id_verify!
+        client_identity_verify!(identity)
 
         if queue && queue[0]
+          stored_session_verify!(identity)
+
           logger.debug { "send #{queue.inspect} to #{client_id}" }
           render json: queue
           return
@@ -89,7 +101,7 @@ class LongPollingController < ApplicationController
         # sleep 2
         next if !count.zero?
 
-        client_id_verify!
+        client_identity_verify!(identity)
 
         render json: { event: 'pong' }
         return
@@ -129,8 +141,26 @@ class LongPollingController < ApplicationController
     cid
   end
 
-  def client_id_verify!
-    raise Exceptions::UnprocessableContent, __('Invalid client_id in receive loop!') if !client_id_verify
+  def client_identity_verify!(identity)
+    raise Exceptions::UnprocessableContent, __('Invalid client_id in receive loop!') if !client_id_verify || Sessions.get(params[:client_id].to_s)&.dig(:user) != identity
+  end
+
+  # A client registered with its user alone, before the session was carried along, cannot be
+  #   logged out by a sign-out. The error makes the browser register a new one.
+  def session_binding_verify!(identity)
+    return if identity&.dig('id').blank? || identity['session_id'].present?
+
+    raise Exceptions::UnprocessableContent, __('Invalid client_id received!')
+  end
+
+  # The client is logged out only after its stored session has been removed (see
+  #   User::TerminatesSessions), and only a client of this very session gets its messages.
+  def stored_session_verify!(identity)
+    session_id = identity&.dig('session_id')
+    return if session_id.blank?
+    return if session_id == session.id&.private_id && !Auth::StoredSession.terminated?(session_id)
+
+    raise Exceptions::UnprocessableContent, __('Invalid client_id in receive loop!')
   end
 
   def log(data, client_id = '-')

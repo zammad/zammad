@@ -71,6 +71,7 @@ class BackgroundServices
         return false if !user
 
         return false if Auth::SwitchedSession.revoked?(session_user['switched_from_user_id'])
+        return false if Auth::StoredSession.terminated?(session_user['session_id'])
 
         !Auth::MaintenanceMode.blocks?(user, switched_from_user_id: session_user['switched_from_user_id'])
       end

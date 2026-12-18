@@ -1,6 +1,9 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 class Sessions::Event::TicketOverviewSelect < Sessions::Event::Base
+  # Needed for the re-check of the session user (see Base#restore_session_user), not for the
+  #   cache write below.
+  database_connection_required
 
 =begin
 

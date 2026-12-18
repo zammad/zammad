@@ -18,7 +18,7 @@ class Sessions::Store::File
 
     # The login creates the session of a connected client again. Destroying it first would let a
     #   concurrent #get find the directory without its file, take it as broken and destroy the new one.
-    return if File.exist?(path) && replace_session_file(path, content)
+    return if File.exist?(path) && with_session_lock(path) { replace_session_file(path, content) }
 
     path_tmp     = File.join(@path, 'tmp', File.basename(path))
     session_file = File.join(path_tmp, 'session')
@@ -66,9 +66,17 @@ class Sessions::Store::File
     Dir.glob("#{@nodes_path}/*.#{client_id}.session").each { FileUtils.rm_rf it }
   end
 
-  def set(client_id, data)
+  # Under the lock #create takes as well, so that a session created again in the meantime - by a
+  #   login, or a sign-out that logs the client out - is not overwritten with the copy read before.
+  def touch(client_id, last_ping)
     path = safe_session_path(client_id)
-    write_with_lock("#{path}/session", data.to_json)
+
+    with_session_lock(path) do
+      data = JSON.parse(File.binread("#{path}/session"))
+      data['meta']['last_ping'] = last_ping
+
+      replace_session_file(path, data.to_json)
+    end
   end
 
   def get(client_id)
@@ -261,6 +269,17 @@ class Sessions::Store::File
     raise ArgumentError, "Path traversal detected for client_id: #{client_id}" if !path.start_with?("#{@path}/")
 
     path
+  end
+
+  # On the directory, as #replace_session_file swaps the file. Returns false if the session was
+  #   destroyed in the meantime.
+  def with_session_lock(path)
+    File.open(path, File::RDONLY) do |directory|
+      directory.flock(File::LOCK_EX)
+      yield
+    end
+  rescue Errno::ENOENT
+    false
   end
 
   # Renaming over the old file is atomic, readers get either the old or the new session data.

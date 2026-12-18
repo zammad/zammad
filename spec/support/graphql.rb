@@ -218,7 +218,7 @@ module ZammadSpecSupportGraphql
       context[:current_user_id] ||= @graphql_current_user&.id
       if @graphql_current_user
         # TODO: we only fake a SID for now, create a real session?
-        context[:sid] = SecureRandom.hex(16)
+        context[:sid] ||= SecureRandom.hex(16)
 
         # we need to set the current_user_id in the UserInfo context as well
         UserInfo.current_user_id = context[:current_user].id

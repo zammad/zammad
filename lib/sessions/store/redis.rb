@@ -54,8 +54,25 @@ class Sessions::Store::Redis
     end
   end
 
-  def set(client_id, data)
-    @redis.set client_session_key(client_id), data.to_json
+  # Watched, so that a session created again in the meantime - by a login, or a sign-out that
+  #   logs the client out - is not overwritten with the copy read before. That one has a fresh
+  #   ping of its own.
+  def touch(client_id, last_ping)
+    key = client_session_key(client_id)
+
+    @redis.watch(key) do
+      session = @redis.get(key)
+      if !session
+        @redis.unwatch
+        next false
+      end
+
+      data = JSON.parse(session)
+      data['meta']['last_ping'] = last_ping
+      @redis.multi { it.set(key, data.to_json) }
+
+      true
+    end
   end
 
   def get(client_id)

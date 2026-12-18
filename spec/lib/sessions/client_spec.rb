@@ -113,4 +113,47 @@ RSpec.describe Sessions::Client do
       end
     end
   end
+
+  # A client session without the id, as in the contexts above, keeps being served.
+  context 'with a stored session' do
+    let(:user)              { create(:agent) }
+    let(:session)           { create(:active_session, user: user) }
+    let(:session_user_data) { { 'id' => user.id, 'session_id' => session.session_id } }
+
+    it 'pushes data to the client' do
+      described_class.new(client_id, 'node_id')
+
+      expect(overview_backend).to have_received(:push)
+    end
+
+    context 'when the session was terminated' do
+      before { session.destroy! }
+
+      it 'pushes no data to the client' do
+        described_class.new(client_id, 'node_id')
+
+        expect(overview_backend).not_to have_received(:push)
+      end
+    end
+
+    # The session is only looked up on every 15th run (see Sessions::Client#fetch).
+    context 'when the session is terminated while the client is being served' do
+      before do
+        allow(BackgroundServices).to receive(:shutdown_requested).and_return(*Array.new(30, false), true)
+        allow_any_instance_of(described_class).to receive(:sleep)
+
+        # From its second run on, the client hands the user to its back ends.
+        allow(overview_backend).to receive(:user=)
+        allow(activity_backend).to receive(:user=)
+
+        allow(overview_backend).to receive(:push) { session.destroy }
+      end
+
+      it 'stops pushing data to the client with the next lookup' do
+        described_class.new(client_id, 'node_id')
+
+        expect(overview_backend).to have_received(:push).exactly(15).times
+      end
+    end
+  end
 end

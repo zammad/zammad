@@ -98,6 +98,24 @@ RSpec.describe Sessions::Event::Base do
         end
       end
     end
+
+    context 'with a stored session' do
+      let(:user)    { create(:agent) }
+      let(:record)  { create(:active_session, user: user) }
+      let(:session) { { 'id' => user.id, 'session_id' => record.session_id } }
+
+      it 'keeps the user in the session' do
+        expect(event.run).to eq(session)
+      end
+
+      context 'when the session was terminated' do
+        before { record.destroy! }
+
+        it 'removes the user from the session' do
+          expect(event.run).to eq({ 'session_id' => record.session_id })
+        end
+      end
+    end
   end
 
   describe '#remote_ip' do

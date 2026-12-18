@@ -31,6 +31,8 @@ Zammad::Application.routes.draw do
   match api_path + '/users/password_reset',        to: 'users#password_reset_send',   via: :post
   match api_path + '/users/password_reset_verify', to: 'users#password_reset_verify', via: :post
   match api_path + '/users/password_change',       to: 'users#password_change',       via: :post
+  match api_path + '/users/other_sessions',        to: 'users#other_sessions',        via: :get
+  match api_path + '/users/other_sessions',        to: 'users#other_sessions_terminate', via: :delete
   match api_path + '/users/password_check',        to: 'users#password_check',        via: :post
   match api_path + '/users/preferences',           to: 'users#preferences',           via: :put
   match api_path + '/users/preferences_notifications_reset', to: 'users#preferences_notifications_reset', via: :post

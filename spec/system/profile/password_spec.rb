@@ -113,7 +113,7 @@ RSpec.describe 'Profile > Password', authenticated_as: :user, type: :system do
       expect(page).to have_text 'Invalid password'
     end
 
-    it 'allows to change password' do
+    it 'changes the password right away and asks whether to sign out everywhere else', :aggregate_failures do
       new_password = generate(:password_valid)
 
       fill_in 'password_old',         with: user.password_plain
@@ -123,6 +123,117 @@ RSpec.describe 'Profile > Password', authenticated_as: :user, type: :system do
       click '.btn--primary'
 
       expect(page).to have_text 'Password changed successfully!'
+
+      in_modal disappears: true do
+        expect(page).to have_text('Do you want to sign out everywhere else as well?')
+        expect(page).to have_no_table
+
+        click_on 'Stay signed in'
+      end
+    end
+  end
+
+  context 'when changing password with the permission to see the own devices' do
+    let(:user)         { create(:agent, :with_valid_password) }
+    let(:new_password) { generate(:password_valid) }
+
+    def submit_new_password
+      visit 'profile/password'
+
+      fill_in 'password_old',         with: user.password_plain
+      fill_in 'password_new',         with: new_password
+      fill_in 'password_new_confirm', with: new_password
+
+      click '.btn--primary'
+    end
+
+    it 'asks nothing when there is no other session', :aggregate_failures do
+      submit_new_password
+
+      expect(page).to have_text 'Password changed successfully!'
+      expect(page).to have_no_css('.modal')
+    end
+
+    context 'with a personal access token and no other session' do
+      before { create(:token, user: user) }
+
+      it 'shows the token hint alone', :aggregate_failures do
+        submit_new_password
+
+        in_modal disappears: true do
+          expect(page).to have_text('Your personal access tokens are not affected.')
+          expect(page).to have_no_table
+          expect(page).to have_no_button('Stay signed in')
+
+          click_on 'OK'
+        end
+      end
+    end
+
+    context 'with another session' do
+      let!(:other_session) { create(:active_session, user: user) }
+
+      it 'lists it and signs it out once asked to', :aggregate_failures do
+        submit_new_password
+
+        in_modal disappears: true do
+          expect(page).to have_text('Windows, Chrome')
+          expect(PasswordHash.verified?(user.reload.password, new_password)).to be(true)
+
+          click_on 'Sign out everywhere else'
+        end
+
+        expect(page).to have_text 'You are signed out everywhere else.'
+        expect(Session).not_to exist(other_session.id)
+      end
+
+      # A second request aborts the first one, which is no failure: the server carries out both.
+      it 'reports no failure when the button is clicked twice', :aggregate_failures do
+        submit_new_password
+
+        in_modal disappears: false do
+          expect(page).to have_text('Windows, Chrome')
+        end
+
+        # Recorded, since the success message takes the place of an error message at once.
+        page.execute_script("window.notifications = []; App.Event.bind('notify', (data) => window.notifications.push(data.type))")
+
+        # In one step, so that the first request is still open when the second one starts.
+        page.execute_script("const button = document.querySelector('.modal .js-submit'); button.click(); button.click()")
+
+        expect(page).to have_text 'You are signed out everywhere else.'
+        expect(page.evaluate_script('window.notifications')).to eq(['success'])
+      end
+
+      it 'keeps it when "Stay signed in" is clicked' do
+        submit_new_password
+
+        in_modal disappears: true do
+          click_on 'Stay signed in'
+        end
+
+        expect(Session).to exist(other_session.id)
+      end
+    end
+
+    context 'with another session and a personal access token, but without the permission to manage tokens' do
+      let(:user) { create(:agent, :with_valid_password, roles: [create(:role, permission_names: %w[ticket.agent user_preferences.password user_preferences.device])]) }
+
+      before do
+        create(:active_session, user: user)
+        create(:token, user: user)
+      end
+
+      it 'lists the session and directs to an administrator for the token', :aggregate_failures do
+        submit_new_password
+
+        in_modal disappears: true do
+          expect(page).to have_text('Windows, Chrome')
+          expect(page).to have_text('If you are in doubt about them, contact your administrator.')
+
+          click_on 'Stay signed in'
+        end
+      end
     end
   end
 
