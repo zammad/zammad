@@ -139,6 +139,105 @@ RSpec.describe 'Ticket zoom > History', authenticated_as: :authenticate, time_zo
       end
     end
 
+    context 'when the history is dismissed' do
+      it 'closes after an explanation was only read' do
+        open_history
+
+        in_modal do
+          click_on 'Explain'
+
+          send_keys :escape
+        end
+
+        expect(page).to have_no_css('.modal')
+      end
+
+      it 'asks before a comment being written gets lost' do
+        open_history
+
+        in_modal disappears: false do
+          click_on 'Explain'
+          click '.js-aiNegativeReaction'
+          fill_in 'comment', with: 'The printer is not urgent.'
+
+          dismiss_confirm 'The form content has been changed. Do you want to close it and lose your changes?' do
+            send_keys :escape
+          end
+
+          expect(page).to have_field('comment', with: 'The printer is not urgent.')
+        end
+      end
+
+      it 'closes after the comment was submitted' do
+        open_history
+
+        in_modal do
+          click_on 'Explain'
+          click '.js-aiNegativeReaction'
+          fill_in 'comment', with: 'The printer is not urgent.'
+          click '.js-aiCommentSubmit'
+
+          send_keys :escape
+        end
+
+        expect(page).to have_no_css('.modal')
+      end
+
+      it 'asks before a comment still being submitted gets lost' do
+        response_gate = Queue.new
+
+        open_history
+
+        in_modal disappears: false do
+          click_on 'Explain'
+          click '.js-aiNegativeReaction'
+          fill_in 'comment', with: 'The printer is not urgent.'
+
+          allow_any_instance_of(Service::AI::Analytics::UpsertUsage).to receive(:execute) do
+            response_gate.pop(timeout: 30)
+            raise Exceptions::UnprocessableContent, 'The comment could not be stored.'
+          end
+
+          # Past the helpers of the suite, which would wait for the request to be answered.
+          page.execute_script("$('.modal .js-aiCommentSubmit').trigger('click')")
+
+          expect(page).to have_text('Thank you for your feedback.')
+
+          dismiss_confirm 'The form content has been changed. Do you want to close it and lose your changes?' do
+            page.send_keys :escape
+          end
+
+          response_gate.push(true)
+
+          expect(page).to have_text('The comment could not be stored.')
+            .and have_field('comment', with: 'The printer is not urgent.')
+        end
+      end
+
+      it 'asks before a comment that could not be submitted gets lost' do
+        open_history
+
+        in_modal disappears: false do
+          click_on 'Explain'
+          click '.js-aiNegativeReaction'
+
+          allow_any_instance_of(Service::AI::Analytics::UpsertUsage)
+            .to receive(:execute)
+            .and_raise(Exceptions::UnprocessableContent, 'The comment could not be stored.')
+
+          fill_in 'comment', with: 'The printer is not urgent.'
+          click '.js-aiCommentSubmit'
+
+          expect(page).to have_text('The comment could not be stored.')
+            .and have_field('comment', with: 'The printer is not urgent.')
+
+          dismiss_confirm 'The form content has been changed. Do you want to close it and lose your changes?' do
+            send_keys :escape
+          end
+        end
+      end
+    end
+
     context 'when the order changes while a comment is being written' do
       def authenticate
         super.tap do

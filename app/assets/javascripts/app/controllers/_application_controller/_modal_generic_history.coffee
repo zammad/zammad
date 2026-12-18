@@ -38,11 +38,16 @@ class App.GenericHistory extends App.ControllerModal
     explanation.removeClass('hide')
 
     if runId
+      hasUnsavedChanges = !_.isEmpty(difference(@initalFormParams, @formParams()))
+
       new App.AIFeedbackWidget(
         el:                  explanation.find('.js-aiFeedback')
         runId:               runId
         hasProvidedFeedback: !!execution.data('has-provided-feedback')
       )
+
+      # The empty comment field is not a change, but a comment being written elsewhere stays one.
+      @initalFormParams = @formParams() if !hasUnsavedChanges
 
     explanation.trigger('focus')
 

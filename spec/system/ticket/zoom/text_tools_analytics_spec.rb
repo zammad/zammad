@@ -124,4 +124,71 @@ RSpec.describe 'Ticket Zoom > Text Tools Analytics', authenticated_as: :authenti
       },
     )
   end
+
+  context 'when the modal is dismissed', do_not_trigger_text_tools_modal: true do
+    let(:result_gate) { Queue.new }
+
+    # As with a real request, the result only arrives once the modal is shown.
+    before do
+      allow(Service::AIAssistance::TextTools).to receive(:execute) do
+        result_gate.pop(timeout: 30)
+        ai_service_text_tool_result
+      end
+
+      trigger_text_tools_modal
+      result_gate.push(true)
+    end
+
+    it 'closes after the result was only read' do
+      in_modal do
+        expect(page).to have_text('Any feedback on this result?')
+
+        send_keys :escape
+      end
+
+      expect(page).to have_no_css('.modal')
+    end
+
+    it 'asks before a comment being written gets lost' do
+      in_modal disappears: false do
+        click '.js-aiNegativeReaction'
+        fill_in 'comment', with: 'bad bot'
+
+        dismiss_confirm 'The form content has been changed. Do you want to close it and lose your changes?' do
+          send_keys :escape
+        end
+
+        expect(page).to have_field('comment', with: 'bad bot')
+      end
+    end
+
+    it 'closes after the comment was submitted' do
+      in_modal do
+        click '.js-aiNegativeReaction'
+        fill_in 'comment', with: 'bad bot'
+        click_on 'Submit Comment'
+
+        expect(page).to have_text('Thank you for your feedback.')
+
+        send_keys :escape
+      end
+
+      expect(page).to have_no_css('.modal')
+    end
+
+    it 'closes after regenerating the result failed' do
+      in_modal do
+        expect(page).to have_text('Any feedback on this result?')
+
+        allow(Service::AIAssistance::TextTools).to receive(:execute).and_raise(StandardError, 'Service unavailable')
+        click '.js-aiRegenerate'
+
+        expect(page).to have_text('Writing assistant could not generate text.')
+
+        send_keys :escape
+      end
+
+      expect(page).to have_no_css('.modal')
+    end
+  end
 end

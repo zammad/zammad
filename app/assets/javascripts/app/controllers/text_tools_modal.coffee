@@ -53,6 +53,10 @@ class App.TextToolsModal extends App.ControllerModal
       regenerateCallback: @retryTextTools
     )
 
+  # Each response renders the content anew, so a feedback form coming or going with it is not a change.
+  resetUnsavedChanges: =>
+    @initalFormParams = @formParams()
+
   startStripeAnimation: ->
     $('.modal-content .ai-modal-head-icon').addClass('ai-loading-stripe-animation')
 
@@ -82,6 +86,7 @@ class App.TextToolsModal extends App.ControllerModal
         @update()
         @enableSubmit()
         @renderFeedbackWidget(data.analytics.run_id) if data?.analytics?.run_id
+        @resetUnsavedChanges()
         @stopStripAnimation()
 
       error: (data) =>
@@ -93,6 +98,7 @@ class App.TextToolsModal extends App.ControllerModal
         @error = true
         @error_message = details.error
         @update()
+        @resetUnsavedChanges()
 
         @disableSubmit()
         @setupListenerForRetry()

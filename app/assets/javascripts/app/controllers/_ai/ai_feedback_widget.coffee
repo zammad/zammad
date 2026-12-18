@@ -102,15 +102,18 @@ class App.AIFeedbackWidget extends App.Controller
     @preventDefault(e)
 
     if commentText = @comment.find('textarea').val()
-      @recordUsage(comment: commentText, null, (data) =>
-        return false if @feedbackAlreadyProvided(data)
+      @recordUsage(comment: commentText, @clearComment, (data) =>
+        if @feedbackAlreadyProvided(data)
+          @clearComment()
+          return false
 
         @hideAcknowledgment()
         @hideToolbar()
         @showComment()
       )
 
-    @hideComment()
+    # The text stays until the request is answered, so a surrounding form still asks about a comment not stored yet.
+    @comment.addClass('hide')
     @showToolbar()
     @showAcknowledgment()
 
@@ -149,3 +152,8 @@ class App.AIFeedbackWidget extends App.Controller
 
   hideComment: ->
     @comment.addClass('hide')
+    @clearComment()
+
+  # Emptied, so a surrounding form does not take a finished comment for an unsaved change.
+  clearComment: =>
+    @comment.find('textarea').val('')
