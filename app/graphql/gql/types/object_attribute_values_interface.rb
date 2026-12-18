@@ -19,11 +19,15 @@ module Gql::Types
     end
 
     def find_object_attributes
-      ::ObjectManager::Object.new(@object.class.name).attributes(context.current_user, @object, data_only: false)
-        .reject { |oa| oa.attribute.internal }
+      non_internal_object_attributes.visible_elements(context.current_user, @object)
     end
 
     private
+
+    # A namespace is not carried into the context of later subscription updates, unlike context[] values.
+    def non_internal_object_attributes
+      context.namespace(:object_attribute_values)[@object.class.name] ||= ::ObjectManager::Object.new(@object.class.name, skip_internal: true)
+    end
 
     def attribute_hash(attribute)
       {

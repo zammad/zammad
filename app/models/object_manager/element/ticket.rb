@@ -53,7 +53,7 @@ class ObjectManager::Element::Ticket < ObjectManager::Element::Backend
 
   def customer_record_access?
     return false if !customer?
-    return true if record.customer == user
+    return true if user.persisted? && record.customer_id == user.id
 
     shared_organization_record_access?
   end
