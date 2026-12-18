@@ -133,5 +133,20 @@ RSpec.describe ScrubHtml::DivRemovingStreamParser do
         expect(result.scan('<div>').count).to eq(described_class::MAX_DIV_DEPTH)
       end
     end
+
+    describe 'handling character encoding' do
+      # https://github.com/zammad/zammad/issues/6221
+      it 'keeps non-ASCII characters of an UTF-8 string without a charset declaration' do
+        expect(described_class.parse('<div>Ačiū Привет</div>')).to eq('<div>Ačiū Привет</div>')
+      end
+
+      it 'keeps non-ASCII characters of a binary string' do
+        expect(described_class.parse('<div>Ačiū Привет</div>'.b)).to eq('<div>Ačiū Привет</div>')
+      end
+
+      it 'reads a string in another encoding as that encoding' do
+        expect(described_class.parse('<div>Ačiū</div>'.encode('windows-1257'))).to eq('<div>Ačiū</div>')
+      end
+    end
   end
 end

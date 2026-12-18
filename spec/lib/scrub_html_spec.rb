@@ -111,6 +111,20 @@ RSpec.describe ScrubHtml do
         end
       end
 
+      # https://github.com/zammad/zammad/issues/6221
+      context 'with UTF-8 HTML without a charset declaration' do
+        let(:input_html) { '<scrubit>Ačiū Привет</scrubit>' }
+
+        it 'keeps non-ASCII characters intact' do
+          scrubbed = described_class
+            .new(deeply_nested_html, scrubbers)
+            .scrub!
+            .to_html
+
+          expect(scrubbed).to eq('<div><scrub2_modified>Ačiū Привет</scrub2_modified></div>')
+        end
+      end
+
       # https://github.com/zammad/zammad/issues/6054
       context 'with charset that does not cover all characters in the document' do
         let(:input_html) { '<scrubit>Hello</scrubit>' }
