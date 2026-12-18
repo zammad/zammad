@@ -88,6 +88,14 @@ const useSelectOptions = <T extends SelectOption[] | FlatSelectOption[] | AutoCo
     })
   })
 
+  const optionIndexLookup = computed(() => {
+    const lookup = new Map<unknown, number>()
+    sortedOptions.value.forEach((option, index) => {
+      if (!lookup.has(option.value)) lookup.set(option.value, index)
+    })
+    return lookup
+  })
+
   const getSelectedOption = (selectedValue: AllowedSelectValue): T[number] => {
     if (typeof selectedValue === 'object' && selectedValue !== null)
       return selectedValue as unknown as T[number]
@@ -153,22 +161,15 @@ const useSelectOptions = <T extends SelectOption[] | FlatSelectOption[] | AutoCo
     if (optionIndex !== -1) selectedValues.splice(optionIndex, 1)
     else selectedValues.push(valueBuilder(option))
 
+    const getSortIndex = (selectedValue: AllowedSelectValue) =>
+      optionIndexLookup.value.get(
+        typeof selectedValue === 'object' && selectedValue !== null && 'value' in selectedValue
+          ? selectedValue.value
+          : selectedValue,
+      ) ?? -1
+
     selectedValues.sort(
-      (a: AllowedSelectValue, b: AllowedSelectValue) =>
-        sortedOptions.value.findIndex((option) => {
-          if (typeof a === 'object' && a !== null && 'value' in a) {
-            return a.value === option.value
-          }
-
-          return a === option.value
-        }) -
-        sortedOptions.value.findIndex((option) => {
-          if (typeof b === 'object' && b !== null && 'value' in b) {
-            return b.value === option.value
-          }
-
-          return b === option.value
-        }),
+      (a: AllowedSelectValue, b: AllowedSelectValue) => getSortIndex(a) - getSortIndex(b),
     )
 
     context.value.node.input(selectedValues)
