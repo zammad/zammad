@@ -51,8 +51,9 @@ export interface FieldFileVisualConfig {
   /** Renders the uploaded files, see `FieldFileListProps`. */
   listComponent: Component
   /**
-   * Revealed while a file is dragged, behind the field content. Takes the `active` and `label`
-   *   props and emits `reveal` with whether it is on screen. Without it, the field shows no drop zone.
+   * Revealed while a file is dragged, behind the field content. Takes the `accept`, `active` and
+   *   `label` props and emits `reveal` with whether it is on screen, and `file-drag` with whether a
+   *   file is dragged at all. Without it, the field shows no drop zone.
    */
   dropZoneComponent?: Component
   /**

@@ -12,17 +12,20 @@ const dispatchDragEvent = (
   {
     target = document.body,
     types = ['Files'],
+    fileTypes = [],
     relatedTarget = null,
     claimed = false,
   }: {
     target?: EventTarget
     types?: string[]
+    fileTypes?: string[]
     relatedTarget?: EventTarget | null
     claimed?: boolean
   } = {},
 ) => {
   const event = new Event(type, { bubbles: true, cancelable: true })
-  const dataTransfer = { types, dropEffect: 'copy' }
+  const items = fileTypes.map((type) => ({ kind: 'file', type }))
+  const dataTransfer = { types, items, dropEffect: 'copy' }
 
   Object.defineProperties(event, {
     dataTransfer: { value: dataTransfer },
@@ -38,7 +41,7 @@ const dispatchDragEvent = (
 }
 
 describe('useFileDragOverWindow', () => {
-  const { isFileDragged, isDragFromPage } = useFileDragOverWindow()
+  const { isFileDragged, draggedFileTypes, isDragFromPage } = useFileDragOverWindow()
 
   let scope: ReturnType<typeof effectScope>
   let child: HTMLElement
@@ -70,6 +73,20 @@ describe('useFileDragOverWindow', () => {
     expect(isFileDragged.value).toBe(true)
   })
 
+  it('names the types of the dragged files until the drag is over', () => {
+    dispatchDragEvent('dragenter', { fileTypes: ['image/png', 'text/plain'] })
+
+    expect(draggedFileTypes.value).toEqual(['image/png', 'text/plain'])
+
+    dispatchDragEvent('dragover', { fileTypes: [''] })
+
+    expect(draggedFileTypes.value).toEqual([''])
+
+    dispatchDragEvent('drop', { target: child })
+
+    expect(draggedFileTypes.value).toEqual([])
+  })
+
   it('ignores a drag without a file', () => {
     dispatchDragEvent('dragenter', { types: ['text/plain'] })
     dispatchDragEvent('dragover', { types: ['text/plain'] })
@@ -79,10 +96,11 @@ describe('useFileDragOverWindow', () => {
 
   it('ignores a drag that starts in the page, even when it carries a file', () => {
     dispatchDragEvent('dragstart', { target: child })
-    dispatchDragEvent('dragenter')
+    const { event: dragenter } = dispatchDragEvent('dragenter')
     const { event: dragover } = dispatchDragEvent('dragover')
 
     expect(isFileDragged.value).toBe(false)
+    expect(dragenter.defaultPrevented).toBe(false)
     expect(dragover.defaultPrevented).toBe(false)
 
     dispatchDragEvent('dragend', { target: child })
@@ -190,6 +208,13 @@ describe('useFileDragOverWindow', () => {
     expect(isDragFromPage()).toBe(false)
   })
 
+  it('refuses a file as soon as it enters an element outside every drop zone', () => {
+    const { event: dragenter, dataTransfer } = dispatchDragEvent('dragenter', { target: child })
+
+    expect(dragenter.defaultPrevented).toBe(true)
+    expect(dataTransfer.dropEffect).toBe('none')
+  })
+
   it('keeps the browser from opening a file dropped outside every drop zone', () => {
     const { event: dragover, dataTransfer } = dispatchDragEvent('dragover')
 
@@ -201,16 +226,21 @@ describe('useFileDragOverWindow', () => {
     expect(drop.defaultPrevented).toBe(true)
   })
 
-  it('leaves a file to the drop zone that claimed it', () => {
-    const { dataTransfer } = dispatchDragEvent('dragover', { claimed: true })
+  it.each(['dragenter', 'dragover'] as const)(
+    'leaves a file to the drop zone that claimed it on %s',
+    (type) => {
+      const { dataTransfer } = dispatchDragEvent(type, { claimed: true })
 
-    expect(dataTransfer.dropEffect).toBe('copy')
-  })
+      expect(dataTransfer.dropEffect).toBe('copy')
+    },
+  )
 
   it('leaves a drag without a file alone', () => {
+    const { event: dragenter } = dispatchDragEvent('dragenter', { types: ['text/plain'] })
     const { event: dragover } = dispatchDragEvent('dragover', { types: ['text/plain'] })
     const { event: drop } = dispatchDragEvent('drop', { types: ['text/plain'] })
 
+    expect(dragenter.defaultPrevented).toBe(false)
     expect(dragover.defaultPrevented).toBe(false)
     expect(drop.defaultPrevented).toBe(false)
   })

@@ -1,5 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import { Slice } from '@tiptap/pm/model'
 import { config } from '@vue/test-utils'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
@@ -7,13 +8,34 @@ import { page, userEvent } from 'vitest/browser'
 import {
   fileDataTransfer,
   findEditor,
-  mountEditor,
-  mountEditorWithAttachments,
+  mountEditor as mountEditorWithOptions,
+  mountEditorWithAttachments as mountEditorWithAttachmentsAndOptions,
+  tiptapEditor,
 } from '#shared/components/Form/fields/FieldEditor/__tests__/browser-utils.ts'
+import { dataURLToBlob } from '#shared/utils/files.ts'
+import { waitForAnimationFrame } from '#shared/utils/helpers.ts'
 
 import { listenToFileDrags } from '#desktop/composables/dragAndDrop/__tests__/support/listenToFileDrags.ts'
 
-const fileDrag = () => fileDataTransfer(new File(['notes'], 'notes.txt', { type: 'text/plain' }))
+// Dropped image files are only taken in when the system shows their type inline.
+const mountOptions = {
+  config: { 'active_storage.content_types_allowed_inline': ['image/png', 'image/jpeg'] },
+}
+
+const mountEditor = (props?: Record<string, unknown>) => mountEditorWithOptions(props, mountOptions)
+
+const mountEditorWithAttachments = () => mountEditorWithAttachmentsAndOptions({}, mountOptions)
+
+const PNG_DATA_URL =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+
+const imageFile = () => new File([dataURLToBlob(PNG_DATA_URL)], 'pixel.png', { type: 'image/png' })
+
+const textFile = () => new File(['notes'], 'notes.txt', { type: 'text/plain' })
+
+const fileDrag = () => fileDataTransfer(imageFile())
+
+const textFileDrag = () => fileDataTransfer(textFile())
 
 const dispatchDrag = (
   target: EventTarget,
@@ -104,6 +126,33 @@ describe('Form - Field - Editor - drop zone', () => {
       await expect.poll(() => getComputedStyle(editorContent()).outlineStyle).not.toBe('none')
     })
 
+    it('shows no outline of its own all through the drag of a file it cannot insert', async () => {
+      await mountEditor()
+      const editor = await findEditor()
+
+      await userEvent.click(editor)
+      await userEvent.hover(editor)
+      expect(getComputedStyle(editorContent()).outlineStyle).not.toBe('none')
+
+      dispatchDrag(document.body, 'dragenter', { dataTransfer: textFileDrag() })
+
+      await expect.poll(() => getComputedStyle(editorContent()).outlineStyle).toBe('none')
+      expect(editorZone()).toBeNull()
+
+      dispatchDrag(editor.element(), 'dragenter', { dataTransfer: textFileDrag() })
+      dispatchDrag(editorContent(), 'dragleave', {
+        dataTransfer: textFileDrag(),
+        relatedTarget: document.body,
+      })
+      await waitForAnimationFrame()
+
+      expect(getComputedStyle(editorContent()).outlineStyle).toBe('none')
+
+      window.dispatchEvent(new DragEvent('dragend'))
+
+      await expect.poll(() => getComputedStyle(editorContent()).outlineStyle).not.toBe('none')
+    })
+
     it('is round all round without a toolbar above it', async () => {
       await mountEditor({ extensionSet: 'reduced' })
       await findEditor()
@@ -161,6 +210,34 @@ describe('Form - Field - Editor - drop zone', () => {
     expect(attachmentZone).not.toHaveClass('border-blue-800')
   })
 
+  it('turns active for a drag with an image among other files', async () => {
+    await mountEditor()
+    const editor = await findEditor()
+
+    const dataTransfer = () => fileDataTransfer(textFile(), imageFile())
+
+    dispatchDrag(document.body, 'dragenter', { dataTransfer: dataTransfer() })
+    await expect.poll(editorZone).not.toBeNull()
+
+    dispatchDrag(editor.element(), 'dragenter', { dataTransfer: dataTransfer() })
+
+    await expect.poll(() => editorZone()?.classList.contains('border-blue-800')).toBe(true)
+  })
+
+  it('leaves a file it cannot insert to the attachment field', async () => {
+    await mountEditorWithAttachments()
+    const editor = await findEditor()
+
+    dispatchDrag(document.body, 'dragenter', { dataTransfer: textFileDrag() })
+    await expect.poll(() => allZones().length).toBe(1)
+
+    dispatchDrag(editor.element(), 'dragenter', { dataTransfer: textFileDrag() })
+    await waitForAnimationFrame()
+
+    expect(editorZone()).toBeNull()
+    expect(allZones()).toHaveLength(1)
+  })
+
   it.each([
     ['the basic set', { extensionSet: 'basic' }],
     ['plain text', { contentType: 'text/plain' }],
@@ -172,7 +249,7 @@ describe('Form - Field - Editor - drop zone', () => {
     dispatchDrag(document.body, 'dragenter')
     dispatchDrag(page.getByRole('textbox').element(), 'dragenter')
 
-    await new Promise((resolve) => requestAnimationFrame(resolve))
+    await waitForAnimationFrame()
 
     expect(allZones()).toHaveLength(0)
   })
@@ -204,6 +281,90 @@ describe('Form - Field - Editor - drop zone', () => {
     expect(event.defaultPrevented).toBe(true)
     expect(dropEffects).not.toContain('none')
     expect(allZones()).toHaveLength(0)
+  })
+
+  const dropCursor = () =>
+    document.querySelector<HTMLElement>(
+      '.prosemirror-dropcursor-block, .prosemirror-dropcursor-inline',
+    )
+
+  const dragOverText = (dataTransfer: DataTransfer) => {
+    const text = page.getByRole('textbox').element().querySelector('p')!
+    const { left, top, height } = text.getBoundingClientRect()
+
+    return dispatchDrag(text, 'dragover', {
+      dataTransfer,
+      clientX: left + 2,
+      clientY: top + height / 2,
+    })
+  }
+
+  it('shows where a dragged image lands', async () => {
+    await mountEditor({ value: '<p>first</p>' })
+    await findEditor()
+
+    dragOverText(fileDrag())
+
+    await expect.poll(dropCursor).not.toBeNull()
+    expect(dropCursor()).toBeVisible()
+  })
+
+  it('refuses a file it cannot insert, without a place for it to land', async () => {
+    await mountEditor({ value: '<p>first</p>' })
+    await findEditor()
+
+    const dataTransfer = textFileDrag()
+    const dropEffects = recordDropEffects(dataTransfer)
+
+    dragOverText(dataTransfer)
+
+    expect(dropEffects).toEqual(['none'])
+
+    await expect.poll(dropCursor).not.toBeNull()
+    await expect.poll(() => dropCursor()?.checkVisibility()).toBe(false)
+  })
+
+  it('refuses a file it cannot insert as soon as it enters the text', async () => {
+    await mountEditor({ value: '<p>first</p>' })
+    const editor = await findEditor()
+
+    const dataTransfer = textFileDrag()
+    const dropEffects = recordDropEffects(dataTransfer)
+
+    const event = dispatchDrag(editor.element().querySelector('p')!, 'dragenter', { dataTransfer })
+
+    expect(event.defaultPrevented).toBe(true)
+    expect(dropEffects).toEqual(['none'])
+  })
+
+  it('refuses a file it cannot insert after an editor drag that ended elsewhere', async () => {
+    await mountEditor({ value: '<p>first</p>' })
+    await findEditor()
+
+    // ProseMirror only forgets its own drag on a drop or end that reaches the editor.
+    tiptapEditor().view.dragging = { slice: Slice.empty, move: true }
+
+    const dataTransfer = textFileDrag()
+    const dropEffects = recordDropEffects(dataTransfer)
+
+    dragOverText(dataTransfer)
+
+    expect(dropEffects).toEqual(['none'])
+  })
+
+  it('shows where an image moved inside the editor lands, whatever its type', async () => {
+    await mountEditor({ value: '<p>first</p>' })
+    await findEditor()
+
+    tiptapEditor().view.dragging = { slice: Slice.empty, move: true }
+
+    const dataTransfer = fileDataTransfer(new File(['gif'], 'moved.gif', { type: 'image/gif' }))
+    dataTransfer.setData('text/html', '<img src="moved.gif">')
+
+    dragOverText(dataTransfer)
+
+    await expect.poll(dropCursor).not.toBeNull()
+    expect(dropCursor()).toBeVisible()
   })
 
   it('lets the editor take a dragged file', async () => {

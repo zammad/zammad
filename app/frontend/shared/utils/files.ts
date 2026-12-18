@@ -227,6 +227,19 @@ export const allowedImageTypes = () => {
   return allowedImageTypes.filter((type) => allowedInlineTypes.includes(type))
 }
 
+/**
+ * The types of the files a drag carries. Until the drop, the browser tells only the kind and type
+ *   of each item, not the files; the type comes from the extension and is empty when unknown.
+ */
+export const getDraggedFileTypes = (dataTransfer: DataTransfer | null | undefined) =>
+  Array.from(dataTransfer?.items || [])
+    .filter((item) => item.kind === 'file')
+    .map((item) => item.type)
+
+// A browser that names no file of the drag leaves the decision to the drop.
+export const canDropFileTypes = (draggedTypes: readonly string[], acceptedTypes: string[]) =>
+  !draggedTypes.length || draggedTypes.some((type) => acceptedTypes.includes(type))
+
 export const allowedImageTypesString = () => {
   return allowedImageTypes().join(',')
 }

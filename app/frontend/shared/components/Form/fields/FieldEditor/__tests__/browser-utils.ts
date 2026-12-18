@@ -96,7 +96,8 @@ export const editorElements = (selector: string) =>
   Array.from(page.getByRole('textbox').element().querySelectorAll<HTMLElement>(selector))
 
 // tiptap keeps its editor on the element for tests.
-const tiptapEditor = () => (page.getByRole('textbox').element() as TiptapEditorHTMLElement).editor!
+export const tiptapEditor = () =>
+  (page.getByRole('textbox').element() as TiptapEditorHTMLElement).editor!
 
 const editorSelection = () => tiptapEditor().state.selection
 

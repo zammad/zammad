@@ -8,11 +8,15 @@ import { defineComponent, h, onMounted, useTemplateRef } from 'vue'
 import { mountComponent } from '#tests/browser/utils.ts'
 
 import { useNotifications } from '#shared/components/CommonNotifications/useNotifications.ts'
-import { fileDataTransfer } from '#shared/components/Form/fields/FieldEditor/__tests__/browser-utils.ts'
+import {
+  EDITOR_IMAGE,
+  fileDataTransfer,
+} from '#shared/components/Form/fields/FieldEditor/__tests__/browser-utils.ts'
 import { mockKnowledgeBaseAnswerSuggestionContentTransformMutation } from '#shared/components/Form/fields/FieldEditor/graphql/mutations/knowledgeBase/suggestion/content/transform.mocks.ts'
 import { mockKnowledgeBaseAnswerSuggestionsQuery } from '#shared/components/Form/fields/FieldEditor/graphql/queries/knowledgeBase/answerSuggestions.mocks.ts'
 import { mockTextModuleSuggestionsQuery } from '#shared/components/Form/fields/FieldEditor/graphql/queries/textModule/textModuleSuggestions.mocks.ts'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
+import { waitForAnimationFrame } from '#shared/utils/helpers.ts'
 
 import { listenToFileDrags } from '#desktop/composables/dragAndDrop/__tests__/support/listenToFileDrags.ts'
 
@@ -84,13 +88,13 @@ const holdImageReading = () => {
 const dispatchFileDrag = (
   target: Element,
   type: 'dragenter' | 'drop',
-  file = new File(['%PDF'], 'invoice.pdf', { type: 'application/pdf' }),
+  files = [new File(['%PDF'], 'invoice.pdf', { type: 'application/pdf' })],
 ) => {
   const { left, top } = target.getBoundingClientRect()
 
   target.dispatchEvent(
     new DragEvent(type, {
-      dataTransfer: fileDataTransfer(file),
+      dataTransfer: fileDataTransfer(...files),
       clientX: left + 5,
       clientY: top + 5,
       bubbles: true,
@@ -144,37 +148,57 @@ describe('ChatComposer in the browser', () => {
     await expect.element(page.getByRole('textbox', { name: 'Message' })).toHaveFocus()
   })
 
-  it('reveals its drop zone while a file is dragged and turns active over the message', async () => {
+  it('reveals its drop zone while an image is dragged and turns active over the message', async () => {
     listenToFileDrags()
 
     const { field } = await mountComposer()
 
-    dispatchFileDrag(document.body, 'dragenter')
+    const image = [new File(['png'], 'pixel.png', { type: 'image/png' })]
+
+    dispatchFileDrag(document.body, 'dragenter', image)
 
     await expect.poll(dropZone).not.toBeNull()
     // eslint-disable-next-line no-restricted-syntax -- the revealed and active states differ only in colour
     expect(dropZone()).toHaveClass('border-muted')
 
-    dispatchFileDrag(field.element(), 'dragenter')
+    dispatchFileDrag(field.element(), 'dragenter', image)
 
     await expect.poll(() => dropZone()?.classList.contains('border-blue-800')).toBe(true)
   })
 
-  it('says why a dropped file other than an image is left out, and adds nothing', async () => {
+  it('reveals no drop zone for a dragged file other than an image', async () => {
+    listenToFileDrags()
+
+    const { field } = await mountComposer()
+
+    dispatchFileDrag(document.body, 'dragenter')
+    dispatchFileDrag(field.element(), 'dragenter')
+
+    await waitForAnimationFrame()
+
+    expect(dropZone()).toBeNull()
+  })
+
+  it('says why a file other than an image is left out of a drop with an image', async () => {
     listenToFileDrags()
     useNotifications().clearAllNotifications()
 
     const { field } = await mountComposer()
 
-    dispatchFileDrag(field.element(), 'dragenter')
-    dispatchFileDrag(field.element(), 'drop')
+    const blob = await (await fetch(PNG_DATA_URL)).blob()
+    const files = [
+      new File([blob], 'pixel.png', { type: 'image/png' }),
+      new File(['%PDF'], 'invoice.pdf', { type: 'application/pdf' }),
+    ]
+
+    dispatchFileDrag(field.element(), 'dragenter', files)
+    dispatchFileDrag(field.element(), 'drop', files)
 
     await expect
       .poll(() => useNotifications().notifications.value.map(({ message }) => message))
       .toEqual(['This file cannot be added. You can add images in these formats: %s.'])
     await expect.poll(dropZone).toBeNull()
-    expect(field.element().querySelector('img:not(.ProseMirror-separator)')).toBeNull()
-    await expect.element(page.getByRole('button', { name: 'Send' })).toBeDisabled()
+    await expect.poll(() => field.element().querySelectorAll(EDITOR_IMAGE).length).toBe(1)
   })
 
   it('offers no formatting toolbar', async () => {

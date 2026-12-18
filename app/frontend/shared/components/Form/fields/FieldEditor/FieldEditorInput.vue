@@ -39,7 +39,12 @@ import {
 } from '#shared/components/Form/initializeFieldEditor.ts'
 import type { FormFieldContext } from '#shared/components/Form/types/field.ts'
 import { useSessionStore } from '#shared/stores/session.ts'
-import { allowedImageTypes, humanizeImageTypes } from '#shared/utils/files.ts'
+import {
+  allowedImageTypes,
+  canDropFileTypes,
+  getDraggedFileTypes,
+  humanizeImageTypes,
+} from '#shared/utils/files.ts'
 import { htmlCleanup } from '#shared/utils/htmlCleanup.ts'
 import testFlags from '#shared/utils/testFlags.ts'
 
@@ -210,7 +215,9 @@ const { hasImageExtension, loadFiles, takeContentWithImagesOnTheirWay } = useAtt
 
 const { notify } = useNotifications()
 
-const isAllowedImage = (file: File) => allowedImageTypes().includes(file.type)
+const imageTypes = allowedImageTypes()
+
+const isAllowedImage = (file: File) => imageTypes.includes(file.type)
 
 // The reduced set has no attachments to take any other file, so it says so instead of ignoring it.
 const rejectFiles = () =>
@@ -218,7 +225,7 @@ const rejectFiles = () =>
     id: 'editor-file-not-added',
     type: NotificationTypes.Warn,
     message: __('This file cannot be added. You can add images in these formats: %s.'),
-    messagePlaceholder: [humanizeImageTypes(allowedImageTypes())],
+    messagePlaceholder: [humanizeImageTypes(imageTypes)],
   })
 
 const pasteFilesInstead = (event: ClipboardEvent, currentEditor: Editor | undefined) => {
@@ -259,6 +266,22 @@ const dropFilesInstead = (
 
   return true
 }
+
+const isDropZone = computed(
+  () => Boolean(dropZoneComponent) && hasImageExtension.value && !props.context.disabled,
+)
+
+// A dragged image carries its file too. A drag that ended outside of the editor can leave `dragging`
+//   set, an OS file drag has no HTML.
+const isDragFromEditor = (view: EditorView, event: DragEvent) =>
+  !!view.dragging && !!event.dataTransfer?.types.includes('text/html')
+
+// Only images go where they are dropped. ProseMirror claims every drag, one it skips is refused by
+//   the window, so no drop follows.
+const refusesFileDrag = (view: EditorView, event: DragEvent) =>
+  isDropZone.value &&
+  !isDragFromEditor(view, event) &&
+  !canDropFileTypes(getDraggedFileTypes(event.dataTransfer), imageTypes)
 
 // Where the drop cursor shows the files to land. ProseMirror asks before it moves the selection
 //   there, and the images are read only afterwards.
@@ -331,10 +354,13 @@ const editor = useEditor({
 
       return false
     },
+    handleDOMEvents: {
+      dragenter: refusesFileDrag,
+      dragover: refusesFileDrag,
+    },
     handleDrop(view, event) {
-      // A dragged image carries its file too: uploading it would leave the original in place. A drag
-      //   that ended outside of the editor can leave `dragging` set, an OS file drop has no HTML.
-      if (view.dragging && event.dataTransfer?.types.includes('text/html')) return false
+      // Uploading the file of a dragged image would leave the original in place.
+      if (isDragFromEditor(view, event)) return false
 
       if (!hasImageExtension.value) return
 
@@ -608,14 +634,13 @@ watch(isEditing, (editing) => {
 
 const contentElement = useTemplateRef('content')
 
-const isDropZone = computed(
-  () => Boolean(dropZoneComponent) && hasImageExtension.value && !props.context.disabled,
-)
-
 const isDropZoneRevealed = ref(false)
 
-const { isOver: isFileOverContent } = useFileDragOverElement(() =>
-  isDropZone.value ? contentElement.value : null,
+const isFileDragged = ref(false)
+
+const { isOver: isFileOverContent, isRefused: isFileRefusedByContent } = useFileDragOverElement(
+  () => (isDropZone.value ? contentElement.value : null),
+  { accepts: (event) => !editor.value || !refusesFileDrag(editor.value.view, event) },
 )
 
 const reclaimEditorFocus = (event: MouseEvent) => {
@@ -665,8 +690,12 @@ const reclaimEditorFocus = (event: MouseEvent) => {
           [classes.input.inlineContainer]: isInlineMode,
           // No action bar above it to fit the outline to.
           'rounded-t-lg': isReduced,
-          // The focus and hover outline would run along the dashed one of the drop zone.
-          'outline-none!': isDropZoneRevealed,
+          // The focus and hover outline would run along the dashed one of the drop zone, and offer
+          //   the editor to a file it refuses.
+          'outline-none!': isDropZoneRevealed || isFileDragged,
+          // ProseMirror's drop cursor listens to the drag itself, also to one the editor refuses.
+          '[&_.prosemirror-dropcursor-block]:hidden [&_.prosemirror-dropcursor-inline]:hidden':
+            isFileRefusedByContent,
         },
       ]"
       data-field="wrapper"
@@ -702,8 +731,10 @@ const reclaimEditorFocus = (event: MouseEvent) => {
         :is="dropZoneComponent"
         v-if="isDropZone"
         variant="outline"
+        :accept="imageTypes"
         :active="isFileOverContent"
         @reveal="isDropZoneRevealed = $event"
+        @file-drag="isFileDragged = $event"
       />
     </div>
 

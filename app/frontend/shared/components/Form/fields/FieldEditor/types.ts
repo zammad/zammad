@@ -280,3 +280,8 @@ export interface LoadImagesOptions {
   /** Where the images go, e.g. where the files were dropped. Without it, they go to the selection. */
   position?: number
 }
+
+export interface FileDragOverElementOptions {
+  /** Whether the element takes the dragged files. Without it, it takes any. */
+  accepts?: (event: DragEvent) => boolean
+}

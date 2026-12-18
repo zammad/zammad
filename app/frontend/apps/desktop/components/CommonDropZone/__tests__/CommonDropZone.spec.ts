@@ -8,14 +8,16 @@ import { renderComponent } from '#tests/support/components/index.ts'
 import CommonDropZone from '../CommonDropZone.vue'
 
 const isFileDragged = ref(false)
+const draggedFileTypes = ref<string[]>([])
 
 vi.mock('#desktop/composables/dragAndDrop/useFileDragOverWindow.ts', () => ({
-  useFileDragOverWindow: () => ({ isFileDragged }),
+  useFileDragOverWindow: () => ({ isFileDragged, draggedFileTypes }),
 }))
 
 describe('CommonDropZone.vue', () => {
   beforeEach(() => {
     isFileDragged.value = false
+    draggedFileTypes.value = []
   })
 
   it('stays hidden while no file is dragged', () => {
@@ -36,6 +38,50 @@ describe('CommonDropZone.vue', () => {
     expect(zone).toHaveClasses(['border-dashed', 'border-muted'])
     // eslint-disable-next-line no-restricted-syntax -- the revealed state has no fill, the field shows through
     expect(zone).not.toHaveClass('bg-blue-600')
+  })
+
+  it('stays hidden while the dragged files are none it takes', async () => {
+    isFileDragged.value = true
+    draggedFileTypes.value = ['text/plain']
+
+    const onReveal = vi.fn()
+    const view = renderComponent(CommonDropZone, {
+      props: { accept: ['image/png'], onReveal },
+    })
+
+    expect(view.queryByTestId('dropZone')).not.toBeInTheDocument()
+    expect(onReveal).not.toHaveBeenCalled()
+
+    draggedFileTypes.value = ['text/plain', 'image/png']
+
+    expect(await view.findByTestId('dropZone')).toBeInTheDocument()
+    expect(onReveal).toHaveBeenCalledWith(true)
+  })
+
+  it('tells of a dragged file it stays hidden for', async () => {
+    isFileDragged.value = true
+    draggedFileTypes.value = ['text/plain']
+
+    const onFileDrag = vi.fn()
+    const view = renderComponent(CommonDropZone, {
+      props: { accept: ['image/png'], onFileDrag },
+    })
+
+    expect(view.queryByTestId('dropZone')).not.toBeInTheDocument()
+    expect(onFileDrag).toHaveBeenLastCalledWith(true)
+
+    isFileDragged.value = false
+    await nextTick()
+
+    expect(onFileDrag).toHaveBeenLastCalledWith(false)
+  })
+
+  it('reveals itself for a drag that names no file type', () => {
+    isFileDragged.value = true
+
+    const view = renderComponent(CommonDropZone, { props: { accept: ['image/png'] } })
+
+    expect(view.getByTestId('dropZone')).toBeInTheDocument()
   })
 
   it('shows the active state while the file is over the zone', async () => {
@@ -124,10 +170,12 @@ describe('CommonDropZone.vue', () => {
 
     // The emitted events are gone with the unmounted wrapper.
     const onReveal = vi.fn()
-    const view = renderComponent(CommonDropZone, { props: { onReveal } })
+    const onFileDrag = vi.fn()
+    const view = renderComponent(CommonDropZone, { props: { onReveal, onFileDrag } })
 
     view.unmount()
 
     expect(onReveal.mock.calls).toEqual([[true], [false]])
+    expect(onFileDrag.mock.calls).toEqual([[true], [false]])
   })
 })

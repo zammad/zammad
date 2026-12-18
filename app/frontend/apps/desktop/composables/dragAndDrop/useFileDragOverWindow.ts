@@ -3,6 +3,8 @@
 import { useEventListener, useTimeoutFn } from '@vueuse/core'
 import { readonly, ref } from 'vue'
 
+import { getDraggedFileTypes } from '#shared/utils/files.ts'
+
 // Browsers repeat `dragover` every 350 ± 200 ms while a drag rests, except Firefox and WebKit on Linux,
 //   which fire it only while the cursor moves: there the next movement reveals the zones again.
 const WATCHDOG_DELAY = 1000
@@ -13,17 +15,21 @@ const LEAVE_DELAY = 100
 
 const isFileDragged = ref(false)
 
+const draggedFileTypes = ref<string[]>([])
+
 // A drag that starts in the page is never a file from outside, though Chrome reports a dragged
 //   image as one.
 let isInternalDrag = false
 
 /**
  * Whether a file from outside the browser is dragged over the window, for every drop zone on the
- *   screen to reveal itself at once. A zone stays hidden for a drag that starts in the page, so
- *   its field asks `isDragFromPage` and leaves that drag alone as well.
+ *   screen to reveal itself at once, and of which types, for a zone to stay hidden for files it
+ *   cannot take. A zone stays hidden for a drag that starts in the page, so its field asks
+ *   `isDragFromPage` and leaves that drag alone as well.
  */
 export const useFileDragOverWindow = () => ({
   isFileDragged: readonly(isFileDragged),
+  draggedFileTypes: readonly(draggedFileTypes),
   isDragFromPage: () => isInternalDrag,
 })
 
@@ -34,6 +40,7 @@ export const useFileDragOverWindow = () => ({
 export const useFileDragOverWindowListeners = () => {
   const hideZones = () => {
     isFileDragged.value = false
+    draggedFileTypes.value = []
   }
 
   const forgetInternalDrag = () => {
@@ -59,9 +66,10 @@ export const useFileDragOverWindowListeners = () => {
     forgetInternalDrag()
   }
 
-  const reveal = () => {
+  const reveal = (event: DragEvent) => {
     cancelHideAfterLeave()
     isFileDragged.value = true
+    draggedFileTypes.value = getDraggedFileTypes(event.dataTransfer)
   }
 
   const isExternalFileDrag = (event: DragEvent) =>
@@ -78,11 +86,23 @@ export const useFileDragOverWindowListeners = () => {
   //   internal drag whose source element left the DOM before its `dragend`.
   useEventListener(window, ['pointerdown', 'pointermove'], forgetInternalDrag, { passive: true })
 
+  // A drop zone that takes the file has claimed it already, the text editor included.
+  const refuseUnclaimed = (event: DragEvent) => {
+    if (event.defaultPrevented) return
+
+    event.preventDefault()
+    event.dataTransfer!.dropEffect = 'none'
+  }
+
   useEventListener(window, 'dragenter', (event) => {
     if (!isExternalFileDrag(event)) return
 
-    reveal()
+    reveal(event)
     armWatchdog()
+
+    // Entering an element comes without a `dragover` of its own: left alone, the browser shows the
+    //   file a caret in editable content until the next one.
+    refuseUnclaimed(event)
   })
 
   useEventListener(window, 'dragover', (event) => {
@@ -90,13 +110,8 @@ export const useFileDragOverWindowListeners = () => {
 
     if (!isExternalFileDrag(event)) return
 
-    reveal()
-
-    // A drop zone that takes the file has claimed it already, the text editor included.
-    if (event.defaultPrevented) return
-
-    event.preventDefault()
-    event.dataTransfer!.dropEffect = 'none'
+    reveal(event)
+    refuseUnclaimed(event)
   })
 
   useEventListener(window, 'dragleave', (event) => {

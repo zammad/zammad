@@ -13,6 +13,8 @@ import {
   convertFileList,
   humanizeImageTypes,
   isFileTypeAccepted,
+  getDraggedFileTypes,
+  canDropFileTypes,
 } from '#shared/utils/files.ts'
 
 describe('files utility', () => {
@@ -168,6 +170,42 @@ describe('files utility', () => {
       const type = 'application/octet-stream'
       const result = canPreviewFile(type)
       expect(result).toBe(false)
+    })
+  })
+
+  describe('getDraggedFileTypes', () => {
+    // jsdom has no `DataTransfer`.
+    const dragOf = (...items: { kind: string; type: string }[]) =>
+      ({ items }) as unknown as DataTransfer
+
+    it('names the types of the dragged files only', () => {
+      expect(
+        getDraggedFileTypes(
+          dragOf(
+            { kind: 'file', type: 'image/png' },
+            { kind: 'string', type: 'text/html' },
+            { kind: 'file', type: '' },
+          ),
+        ),
+      ).toEqual(['image/png', ''])
+    })
+
+    it('names nothing without a drag', () => {
+      expect(getDraggedFileTypes(null)).toEqual([])
+    })
+  })
+
+  describe('canDropFileTypes', () => {
+    const images = ['image/png', 'image/jpeg']
+
+    it.each([
+      ['an accepted file', ['image/png'], true],
+      ['an accepted file among others', ['text/plain', 'image/jpeg'], true],
+      ['no accepted file', ['text/plain'], false],
+      ['a file of unknown type', [''], false],
+      ['no file named', [], true],
+    ])('decides on a drag with %s', (_, draggedTypes, expected) => {
+      expect(canDropFileTypes(draggedTypes, images)).toBe(expected)
     })
   })
 
