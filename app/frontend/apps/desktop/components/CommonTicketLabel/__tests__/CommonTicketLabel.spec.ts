@@ -17,7 +17,7 @@ describe('CommonTicketLabel', () => {
     })
 
     expect(wrapper.getByText('Access denied')).toBeInTheDocument()
-    expect(wrapper.getByIconName('x-lg')).toBeInTheDocument()
+    expect(wrapper.getByIconName('no-ticket-access')).toBeInTheDocument()
   })
 
   it.each([

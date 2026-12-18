@@ -198,7 +198,7 @@ describe('ChecklistItems', () => {
     const wrapper = renderChecklistItems(checklistItems)
 
     expect(wrapper.getByText('Access denied')).toBeInTheDocument()
-    expect(wrapper.getByIconName('x-lg')).toBeInTheDocument()
+    expect(wrapper.getByIconName('no-ticket-access')).toBeInTheDocument()
   })
 
   it('displays denied access if authorization is not granted', () => {
@@ -218,7 +218,7 @@ describe('ChecklistItems', () => {
     const wrapper = renderChecklistItems(checklistItems)
 
     expect(wrapper.getByText('Access denied')).toBeInTheDocument()
-    expect(wrapper.getByIconName('x-lg')).toBeInTheDocument()
+    expect(wrapper.getByIconName('no-ticket-access')).toBeInTheDocument()
 
     expect(wrapper.queryByLabelText('Action menu button')).not.toBeInTheDocument()
 

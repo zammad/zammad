@@ -53,6 +53,7 @@
 - `assets/dash-circle.svg`
 - `assets/dash-square.svg`
 - `assets/download.svg`
+- `assets/emoji-dizzy.svg`
 - `assets/envelope.svg`
 - `assets/exclamation-triangle.svg`
 - `assets/eye-slash.svg`

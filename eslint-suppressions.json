@@ -266,7 +266,7 @@
   },
   "app/frontend/apps/desktop/components/UserTaskbarTabs/__tests__/UserTaskbarTabs.spec.ts": {
     "no-restricted-syntax": {
-      "count": 9
+      "count": 7
     }
   },
   "app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/__tests__/MenuContainer.spec.ts": {

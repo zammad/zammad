@@ -25,7 +25,15 @@ const { tabLinkInstance, taskbarTabActive } = useUserTaskbarTab(toRef(props, 'ta
     :link="taskbarTabLink"
     internal
   >
-    <CommonIcon name="x-lg" size="tiny" class="shrink-0 text-red-500" decorative />
+    <CommonIcon
+      name="emoji-dizzy"
+      size="tiny"
+      class="shrink-0 text-normal"
+      :class="{
+        'text-white!': taskbarTabActive,
+      }"
+      decorative
+    />
 
     <CommonLabel
       class="block! truncate text-gray-300 group-hover/tab:text-white dark:text-neutral-400"

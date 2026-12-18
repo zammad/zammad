@@ -311,7 +311,7 @@ describe('TicketSidebarChecklist', () => {
     const wrapper = await renderChecklist()
 
     expect(await wrapper.findByText('Access denied')).toBeInTheDocument()
-    expect(wrapper.getByIconName('x-lg')).toBeInTheDocument()
+    expect(wrapper.getByIconName('no-ticket-access')).toBeInTheDocument()
   })
 
   it('creates a empty checklist with a couple of items', async () => {

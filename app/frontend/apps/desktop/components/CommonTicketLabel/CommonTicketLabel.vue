@@ -40,7 +40,7 @@ const { getTicketNumberWithTitle } = useTicketNumberAndTitle()
 
 <template>
   <div v-if="unauthorized" class="flex grow items-center gap-2">
-    <CommonIcon class="shrink-0 text-red-500" size="tiny" name="x-lg" />
+    <CommonIcon class="shrink-0 text-red-500" size="tiny" name="no-ticket-access" />
     <CommonLabel class="text-contrast!">{{ $t('Access denied') }}</CommonLabel>
   </div>
   <component

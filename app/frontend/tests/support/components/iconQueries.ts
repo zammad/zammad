@@ -16,12 +16,14 @@ export const queryAllByIconName = (container: HTMLElement, matcher: Matcher) => 
   return queryAllByAttribute(`href`, container, id).map((el) => el.parentElement as HTMLElement)
 }
 
-export const [queryByIconName, getAllByIconName, getByIconName, findAllByIconName, findByIconName] =
+const [queryByIconName, getAllByIconName, getByIconName, findAllByIconName, findByIconName] =
   buildQueries(
     queryAllByIconName,
     (_, matcher) => `Several icons with the "${matcher}" matcher were found`,
     (_, matcher) => `No icons with the "${matcher}" search were found`,
   )
+
+export { queryByIconName, getByIconName, findByIconName }
 
 export default function buildIconsQueries(container: HTMLElement) {
   const queryFns = {

@@ -4,7 +4,7 @@ import { getByRole, waitFor } from '@testing-library/vue'
 import { toRef } from 'vue'
 import { type RouteRecordRaw } from 'vue-router'
 
-import { getAllByIconName, getByIconName } from '#tests/support/components/iconQueries.ts'
+import { getByIconName } from '#tests/support/components/iconQueries.ts'
 import { renderComponent } from '#tests/support/components/index.ts'
 import { getTestRouter } from '#tests/support/components/renderComponent.ts'
 import { mockApplicationConfig } from '#tests/support/mock-applicationConfig.ts'
@@ -190,7 +190,10 @@ describe('UserTaskbarTabs.vue', () => {
 
     const tab = wrapper.getByRole('treeitem')
 
-    expect(getAllByIconName(tab, 'x-lg')[1]).toHaveClass('text-red-500')
+    const icon = getByIconName(tab, 'no-ticket-access')
+
+    // eslint-disable-next-line no-restricted-syntax -- the active tab differs from the inactive one only in the icon colour
+    expect(icon).not.toHaveClass('text-white!')
     expect(tab).toHaveTextContent('Access denied')
 
     const link = getByRole(tab, 'link')
@@ -200,6 +203,11 @@ describe('UserTaskbarTabs.vue', () => {
     expect(link).toHaveAccessibleName('You have insufficient rights to view this object.')
 
     expect(getByRole(tab, 'button', { name: 'Close this tab' })).toBeInTheDocument()
+
+    toRef(useUserCurrentTaskbarTabsStore(), 'activeTaskbarTabEntityKey').value = 'Ticket-999'
+
+    // eslint-disable-next-line no-restricted-syntax -- the active tab differs from the inactive one only in the icon colour
+    await waitFor(() => expect(icon).toHaveClass('text-white!'))
   })
 
   it('renders not found tab', async () => {
@@ -222,7 +230,10 @@ describe('UserTaskbarTabs.vue', () => {
 
     const tab = wrapper.getByRole('treeitem')
 
-    expect(getAllByIconName(tab, 'x-lg')[1]).toHaveClass('text-red-500')
+    const icon = getByIconName(tab, 'emoji-dizzy')
+
+    // eslint-disable-next-line no-restricted-syntax -- the active tab differs from the inactive one only in the icon colour
+    expect(icon).not.toHaveClass('text-white!')
     expect(tab).toHaveTextContent('Not found')
 
     const link = getByRole(tab, 'link')
@@ -231,6 +242,11 @@ describe('UserTaskbarTabs.vue', () => {
     expect(link).toHaveAccessibleName('This object could not be found.')
 
     expect(getByRole(tab, 'button', { name: 'Close this tab' })).toBeInTheDocument()
+
+    toRef(useUserCurrentTaskbarTabsStore(), 'activeTaskbarTabEntityKey').value = 'Ticket-999'
+
+    // eslint-disable-next-line no-restricted-syntax -- the active tab differs from the inactive one only in the icon colour
+    await waitFor(() => expect(icon).toHaveClass('text-white!'))
   })
 
   it('renders popover button in collapsed mode', async () => {
