@@ -204,6 +204,45 @@ RSpec.describe 'Integration PGP', :aggregate_failures, authenticated_as: :user, 
             expect(PGPKey.count).to eq 1
           end
         end
+
+        context 'when importing a public key with non-ASCII characters in the UID' do
+          let(:public_key)  { Rails.root.join('spec/fixtures/files/pgp/umlautpgp1@example.com.pub.asc').read }
+          let(:fingerprint) { Rails.root.join('spec/fixtures/files/pgp/umlautpgp1@example.com.fingerprint').read }
+
+          before do
+            post '/api/v1/integration/pgp/key', params: { private_key: public_key }
+          end
+
+          it 'creates a new public key' do
+            expect(response).to have_http_status(:created)
+            expect(json_response).to include(
+              'fingerprint'     => fingerprint,
+              'name'            => 'Jörg Müller <umlautpgp1@example.com>',
+              'email_addresses' => ['umlautpgp1@example.com'],
+              'secret'          => false
+            )
+            expect(PGPKey.count).to eq 1
+          end
+        end
+
+        context 'when importing a public key with a UID that is not UTF-8 encoded' do
+          let(:public_key)  { Rails.root.join('spec/fixtures/files/pgp/latin1pgp1@example.com.pub.asc').read }
+          let(:fingerprint) { Rails.root.join('spec/fixtures/files/pgp/latin1pgp1@example.com.fingerprint').read }
+
+          before do
+            post '/api/v1/integration/pgp/key', params: { private_key: public_key }
+          end
+
+          it 'creates a new public key' do
+            expect(response).to have_http_status(:created)
+            expect(json_response).to include(
+              'fingerprint'     => fingerprint,
+              'email_addresses' => ['latin1pgp1@example.com'],
+              'secret'          => false
+            )
+            expect(PGPKey.count).to eq 1
+          end
+        end
       end
     end
 
