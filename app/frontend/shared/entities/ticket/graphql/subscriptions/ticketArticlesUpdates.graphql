@@ -4,6 +4,7 @@ subscription ticketArticleUpdates($ticketId: ID!) {
       id
       createdAt
       sender {
+        id
         name
       }
     }

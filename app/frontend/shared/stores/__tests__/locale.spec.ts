@@ -8,6 +8,7 @@ import { LocalesDocument } from '#shared/graphql/queries/locales.api.ts'
 import { TranslationsDocument } from '#shared/graphql/queries/translations.api.ts'
 import type { LocalesQuery } from '#shared/graphql/types.ts'
 import { EnumTextDirection } from '#shared/graphql/types.ts'
+import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 import { i18n } from '#shared/i18n.ts'
 import { createDeferred } from '#shared/utils/helpers.ts'
 
@@ -18,6 +19,7 @@ const mockQueryResult = (): LocalesQuery => {
     locales: [
       {
         __typename: 'Locale',
+        id: convertToGraphQLId('Locale', 1),
         locale: 'de-de',
         language: 'de',
         name: 'Deutsch',
@@ -27,6 +29,7 @@ const mockQueryResult = (): LocalesQuery => {
       },
       {
         __typename: 'Locale',
+        id: convertToGraphQLId('Locale', 2),
         locale: 'ar',
         language: 'ar',
         name: 'Arabic',

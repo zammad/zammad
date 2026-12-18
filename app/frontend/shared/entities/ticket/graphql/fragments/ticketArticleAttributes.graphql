@@ -65,16 +65,19 @@ fragment ticketArticleAttributes on TicketArticle {
     outOfOfficeStartAt
     outOfOfficeEndAt
     authorizations {
+      id
       provider
       uid
       username
     }
   }
   type {
+    id
     name
     communication
   }
   sender {
+    id
     name
   }
   securityState {
@@ -90,6 +93,7 @@ fragment ticketArticleAttributes on TicketArticle {
   detectedLanguage
   timeUnit
   accountedTimeType {
+    id
     name
   }
   highlightedTexts {

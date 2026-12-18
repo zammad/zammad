@@ -1,0 +1,22 @@
+# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Minimal schema fixture: two types with `id`, one of them only selected by
+# what an add-on extension adds, as a root field or as a union branch.
+
+type Query {
+  ticket(ticketId: ID!): Ticket
+  addonProjects: [AddonProject!]!
+  search(search: String!): [Item!]!
+}
+
+union Item = Ticket | AddonProject
+
+type Ticket {
+  id: ID!
+  title: String
+}
+
+# Stands in for a type an add-on registers on the backend.
+type AddonProject {
+  id: ID!
+  name: String
+}

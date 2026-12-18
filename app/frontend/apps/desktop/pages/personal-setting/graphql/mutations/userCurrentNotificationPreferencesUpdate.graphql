@@ -5,6 +5,7 @@ mutation userCurrentNotificationPreferencesUpdate(
 ) {
   userCurrentNotificationPreferencesUpdate(groupIds: $groupIds, matrix: $matrix, sound: $sound) {
     user {
+      id
       ...userPersonalSettings
     }
     errors {

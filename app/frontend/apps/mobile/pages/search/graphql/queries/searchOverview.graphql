@@ -13,6 +13,7 @@ query search($search: String!, $onlyIn: EnumSearchableModels!, $limit: Int = 30)
           name
         }
         priority {
+          id
           name
           defaultCreate
           uiColor

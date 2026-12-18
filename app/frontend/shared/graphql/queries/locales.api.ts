@@ -6,6 +6,7 @@ import * as VueApolloComposable from '@vue/apollo-composable';
 export const LocalesDocument = gql`
     query locales($onlyActive: Boolean = false) {
   locales(onlyActive: $onlyActive) {
+    id
     locale
     alias
     name

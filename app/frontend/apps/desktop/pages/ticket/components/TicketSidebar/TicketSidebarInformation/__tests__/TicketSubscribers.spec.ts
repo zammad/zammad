@@ -23,6 +23,7 @@ const provideTestTicket = (subscribed: boolean = false) => {
           cursor: 'AA',
           node: {
             __typename: 'Mention',
+            id: convertToGraphQLId('Mention', 2),
             user: {
               __typename: 'User',
               id: convertToGraphQLId('User', 2),
@@ -41,6 +42,7 @@ const provideTestTicket = (subscribed: boolean = false) => {
           cursor: 'AB',
           node: {
             __typename: 'Mention',
+            id: convertToGraphQLId('Mention', 3),
             user: {
               __typename: 'User',
               id: convertToGraphQLId('User', 3),
@@ -59,6 +61,7 @@ const provideTestTicket = (subscribed: boolean = false) => {
           cursor: 'AC',
           node: {
             __typename: 'Mention',
+            id: convertToGraphQLId('Mention', 4),
             user: {
               __typename: 'User',
               id: convertToGraphQLId('User', 4),

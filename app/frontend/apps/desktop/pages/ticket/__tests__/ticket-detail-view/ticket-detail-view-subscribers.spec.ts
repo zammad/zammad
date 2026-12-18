@@ -37,6 +37,7 @@ describe('Ticket detail view', () => {
               cursor: 'AA',
               node: {
                 __typename: 'Mention',
+                id: convertToGraphQLId('Mention', 1),
                 user: {
                   __typename: 'User',
                   id: convertToGraphQLId('User', 1),
@@ -55,6 +56,7 @@ describe('Ticket detail view', () => {
               cursor: 'AB',
               node: {
                 __typename: 'Mention',
+                id: convertToGraphQLId('Mention', 2),
                 user: {
                   __typename: 'User',
                   id: convertToGraphQLId('User', 2),
@@ -73,6 +75,7 @@ describe('Ticket detail view', () => {
               cursor: 'AC',
               node: {
                 __typename: 'Mention',
+                id: convertToGraphQLId('Mention', 3),
                 user: {
                   __typename: 'User',
                   id: convertToGraphQLId('User', 3),
@@ -197,6 +200,7 @@ describe('Ticket detail view', () => {
                   cursor: 'AD',
                   node: {
                     __typename: 'Mention',
+                    id: convertToGraphQLId('Mention', 4),
                     user: {
                       __typename: 'User',
                       id: convertToGraphQLId('User', 4),

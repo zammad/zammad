@@ -6,6 +6,7 @@ import { initializePiniaStore } from '#tests/support/components/renderComponent.
 import { nullableMock } from '#tests/support/utils.ts'
 
 import type { LocalesQuery } from '#shared/graphql/types.ts'
+import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 import { useLocaleStore } from '#shared/stores/locale.ts'
 
 import { useDateFnsLocale, importDateFnsLocale } from '../useDateFnsLocale.ts'
@@ -36,6 +37,7 @@ describe('useDateFnsLocale', () => {
 
     locale.localeData = nullableMock<LocalesQuery['locales'][number]>({
       __typename: 'Locale',
+      id: convertToGraphQLId('Locale', 'en-gb'),
       locale: 'en-gb',
     })
 
@@ -51,6 +53,7 @@ describe('useDateFnsLocale', () => {
 
     locale.localeData = nullableMock<LocalesQuery['locales'][number]>({
       __typename: 'Locale',
+      id: convertToGraphQLId('Locale', 'xx-xx'),
       locale: 'xx-xx',
     })
 

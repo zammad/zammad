@@ -1,6 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import { EnumTextDirection } from '#shared/graphql/types.ts'
+import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 
 import localeForBrowserLanguage from '../localeForBrowserLanguage.ts'
 
@@ -18,6 +19,7 @@ describe('localeFinder', () => {
   const locales = [
     {
       __typename: 'Locale' as const,
+      id: convertToGraphQLId('Locale', 1),
       active: true,
       alias: 'de',
       dir: EnumTextDirection.Ltr,
@@ -27,6 +29,7 @@ describe('localeFinder', () => {
     },
     {
       __typename: 'Locale' as const,
+      id: convertToGraphQLId('Locale', 2),
       active: true,
       alias: 'es',
       dir: EnumTextDirection.Ltr,
@@ -36,6 +39,7 @@ describe('localeFinder', () => {
     },
     {
       __typename: 'Locale' as const,
+      id: convertToGraphQLId('Locale', 3),
       active: true,
       alias: '',
       dir: EnumTextDirection.Ltr,

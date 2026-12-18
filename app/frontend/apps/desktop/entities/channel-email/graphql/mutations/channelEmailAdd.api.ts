@@ -8,6 +8,7 @@ export const ChannelEmailAddDocument = gql`
     mutation channelEmailAdd($input: ChannelEmailAddInput!) {
   channelEmailAdd(input: $input) {
     channel {
+      id
       options
       group {
         id

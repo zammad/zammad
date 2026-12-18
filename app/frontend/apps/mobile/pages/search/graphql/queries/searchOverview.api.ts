@@ -19,6 +19,7 @@ export const SearchDocument = gql`
           name
         }
         priority {
+          id
           name
           defaultCreate
           uiColor

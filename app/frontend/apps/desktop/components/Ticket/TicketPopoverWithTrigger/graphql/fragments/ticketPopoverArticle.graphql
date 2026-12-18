@@ -11,6 +11,7 @@ fragment ticketPopoverArticle on TicketArticle {
     image
   }
   sender {
+    id
     name
   }
 }

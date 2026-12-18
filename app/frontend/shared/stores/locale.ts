@@ -6,14 +6,11 @@ import { effectScope, ref } from 'vue'
 import { useLocalesLazyQuery } from '#shared/graphql/queries/locales.api.ts'
 import type { LocalesQuery, LocalesQueryVariables } from '#shared/graphql/types.ts'
 import localeForBrowserLanguage from '#shared/i18n/localeForBrowserLanguage.ts'
+import type { LocaleData } from '#shared/i18n/types.ts'
 import { QueryHandler } from '#shared/server/apollo/handler/index.ts'
 import log from '#shared/utils/log.ts'
 
 import { useTranslationsStore } from './translations.ts'
-
-import type { LastArrayElement } from 'type-fest'
-
-type Locale = LastArrayElement<LocalesQuery['locales']>
 
 let localesQuery: QueryHandler<LocalesQuery, LocalesQueryVariables>
 
@@ -36,7 +33,7 @@ const getLocalesQuery = () => {
 export const useLocaleStore = defineStore(
   'locale',
   () => {
-    const localeData = ref<Maybe<Locale>>(null)
+    const localeData = ref<Maybe<LocaleData>>(null)
     const locales = ref<Maybe<LocalesQuery['locales']>>(null)
 
     const translations = useTranslationsStore()
@@ -60,7 +57,7 @@ export const useLocaleStore = defineStore(
       return loadingLocales
     }
 
-    const applyLocale = (newLocaleData: NonNullable<Locale>) => {
+    const applyLocale = (newLocaleData: LocaleData) => {
       localeData.value = newLocaleData
 
       document.documentElement.setAttribute('dir', newLocaleData.dir)

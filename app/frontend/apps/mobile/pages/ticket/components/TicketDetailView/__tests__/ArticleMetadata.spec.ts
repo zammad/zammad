@@ -11,6 +11,7 @@ import { nullableMock } from '#tests/support/utils.ts'
 import { ObjectManagerFrontendAttributesDocument } from '#shared/entities/core/attributes/graphql/queries/objectManagerFrontendAttributes.api.ts'
 import type { TicketArticle } from '#shared/entities/ticket/types.ts'
 import { EnumSecurityStateType } from '#shared/graphql/types.ts'
+import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 import type { DeepPartial } from '#shared/types/utils.ts'
 
 import { ticketArticleObjectAttributes } from '#mobile/entities/ticket/__tests__/mocks/ticket-mocks.ts'
@@ -48,6 +49,7 @@ describe('visuals for metadata', () => {
       replyTo: getAddress('Arthur Miller <arthur.miller@zammad.org>'),
       type: {
         __typename: 'TicketArticleType',
+        id: convertToGraphQLId('TicketArticleType', 1),
         name: 'email',
         communication: true,
       },

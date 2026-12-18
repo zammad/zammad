@@ -11,6 +11,7 @@ export const TicketArticleUpdatesDocument = gql`
       id
       createdAt
       sender {
+        id
         name
       }
     }

@@ -55,10 +55,12 @@ export const articleContent = (
     bodyRenderingError: false,
     sender: {
       __typename: 'TicketArticleSender',
+      id: convertToGraphQLId('TicketArticleSender', 'Customer'),
       name: EnumTicketArticleSenderName.Customer,
     },
     type: {
       __typename: 'TicketArticleType',
+      id: convertToGraphQLId('TicketArticleType', 'article'),
       name: 'article',
       communication: false,
     },

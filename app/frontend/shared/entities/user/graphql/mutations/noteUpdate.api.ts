@@ -8,6 +8,7 @@ export const UserNoteUpdateDocument = gql`
     mutation userNoteUpdate($id: ID!, $note: String!) {
   userNoteUpdate(id: $id, note: $note) {
     user {
+      id
       note
     }
     errors {

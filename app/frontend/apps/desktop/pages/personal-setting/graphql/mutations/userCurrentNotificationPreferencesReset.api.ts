@@ -9,6 +9,7 @@ export const UserCurrentNotificationPreferencesResetDocument = gql`
     mutation userCurrentNotificationPreferencesReset {
   userCurrentNotificationPreferencesReset {
     user {
+      id
       ...userPersonalSettings
     }
     errors {

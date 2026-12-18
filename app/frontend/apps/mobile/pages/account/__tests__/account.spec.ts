@@ -13,11 +13,13 @@ import { ProductAboutDocument } from '#shared/graphql/queries/about.api.ts'
 import { TranslationsDocument } from '#shared/graphql/queries/translations.api.ts'
 import { EnumTextDirection } from '#shared/graphql/types.ts'
 import type { LocalesQuery } from '#shared/graphql/types.ts'
+import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 import { useLocaleStore } from '#shared/stores/locale.ts'
 
 const locales: Record<string, LocalesQuery['locales'][number]> = {
   de: {
     __typename: 'Locale',
+    id: convertToGraphQLId('Locale', 1),
     locale: 'de-de',
     language: 'de',
     name: 'Deutsch',
@@ -27,6 +29,7 @@ const locales: Record<string, LocalesQuery['locales'][number]> = {
   },
   ar: {
     __typename: 'Locale',
+    id: convertToGraphQLId('Locale', 2),
     locale: 'ar',
     language: 'ar',
     name: 'Arabic',

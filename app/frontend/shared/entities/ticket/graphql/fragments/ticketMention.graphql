@@ -1,4 +1,5 @@
 fragment ticketMention on Mention {
+  id
   user {
     id
     internalId

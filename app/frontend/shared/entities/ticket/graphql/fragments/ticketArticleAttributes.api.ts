@@ -69,16 +69,19 @@ export const TicketArticleAttributesFragmentDoc = gql`
     outOfOfficeStartAt
     outOfOfficeEndAt
     authorizations {
+      id
       provider
       uid
       username
     }
   }
   type {
+    id
     name
     communication
   }
   sender {
+    id
     name
   }
   securityState {
@@ -94,6 +97,7 @@ export const TicketArticleAttributesFragmentDoc = gql`
   detectedLanguage
   timeUnit
   accountedTimeType {
+    id
     name
   }
   highlightedTexts {

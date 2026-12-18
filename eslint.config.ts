@@ -45,6 +45,7 @@ export default defineConfigWithVueTs(
     'app/frontend/build/mocksGraphqlPlugin.js',
     'app/frontend/build/graphqlDocumentExtensions/transform.js',
     'app/frontend/build/graphqlDocumentExtensions/mergeDocument.js',
+    'app/frontend/build/graphqlRequiredIdSelection/*.js',
     'app/frontend/build/vueApolloV5Plugin.js',
     '.eslint-plugin-zammad/lib/index.js',
     '.eslint-plugin-zammad/tests/**/*.js',

@@ -45,6 +45,7 @@ describe('email permissions', () => {
       const article = createTicketArticle()
       article.type = {
         __typename: 'TicketArticleType',
+        id: convertToGraphQLId('TicketArticleType', 'email'),
         name: 'email',
       }
       const actions = createTestArticleActions(ticket, article)
@@ -63,10 +64,12 @@ describe('email permissions', () => {
       const article = createTicketArticle()
       article.type = {
         __typename: 'TicketArticleType',
+        id: convertToGraphQLId('TicketArticleType', 'phone'),
         name: 'phone',
       }
       article.sender = {
         __typename: 'TicketArticleSender',
+        id: convertToGraphQLId('TicketArticleSender', 'Customer'),
         name: EnumTicketArticleSenderName.Customer,
       }
       const actions = createTestArticleActions(ticket, article)
@@ -82,10 +85,12 @@ describe('email permissions', () => {
       const article = createTicketArticle()
       article.type = {
         __typename: 'TicketArticleType',
+        id: convertToGraphQLId('TicketArticleType', 'phone'),
         name: 'phone',
       }
       article.sender = {
         __typename: 'TicketArticleSender',
+        id: convertToGraphQLId('TicketArticleSender', 'Agent'),
         name: EnumTicketArticleSenderName.Agent,
       }
       const actions = createTestArticleActions(ticket, article)
@@ -100,10 +105,12 @@ describe('email permissions', () => {
       const article = createTicketArticle()
       article.type = {
         __typename: 'TicketArticleType',
+        id: convertToGraphQLId('TicketArticleType', 'email'),
         name: 'email',
       }
       article.sender = {
         __typename: 'TicketArticleSender',
+        id: convertToGraphQLId('TicketArticleSender', 'Agent'),
         name: EnumTicketArticleSenderName.Agent,
       }
       return {
@@ -164,6 +171,7 @@ describe('email permissions', () => {
       const { ticket, article } = setupAction()
       article.sender = {
         __typename: 'TicketArticleSender',
+        id: convertToGraphQLId('TicketArticleSender', 'Customer'),
         name: EnumTicketArticleSenderName.Customer,
       }
       article.from = {
@@ -186,6 +194,7 @@ describe('email permissions', () => {
       const { ticket, article } = setupAction()
       article.sender = {
         __typename: 'TicketArticleSender',
+        id: convertToGraphQLId('TicketArticleSender', 'Customer'),
         name: EnumTicketArticleSenderName.Customer,
       }
       article.to = {
@@ -204,6 +213,7 @@ describe('email permissions', () => {
       const { ticket, article } = setupAction()
       article.sender = {
         __typename: 'TicketArticleSender',
+        id: convertToGraphQLId('TicketArticleSender', 'Agent'),
         name: EnumTicketArticleSenderName.Agent,
       }
       article.to = {
@@ -224,6 +234,7 @@ describe('email permissions', () => {
       const { ticket, article } = setupAction()
       article.sender = {
         __typename: 'TicketArticleSender',
+        id: convertToGraphQLId('TicketArticleSender', 'Agent'),
         name: EnumTicketArticleSenderName.Agent,
       }
       article.to = {
@@ -242,6 +253,7 @@ describe('email permissions', () => {
       const { ticket, article } = setupAction()
       article.sender = {
         __typename: 'TicketArticleSender',
+        id: convertToGraphQLId('TicketArticleSender', 'Agent'),
         name: EnumTicketArticleSenderName.Agent,
       }
       article.to = {
@@ -259,10 +271,12 @@ describe('email permissions', () => {
       const { ticket, article } = setupAction()
       article.sender = {
         __typename: 'TicketArticleSender',
+        id: convertToGraphQLId('TicketArticleSender', 'Customer'),
         name: EnumTicketArticleSenderName.Customer,
       }
       article.type = {
         __typename: 'TicketArticleType',
+        id: convertToGraphQLId('TicketArticleType', 'web'),
         name: 'web',
         communication: true,
       }
@@ -309,6 +323,7 @@ describe('email permissions', () => {
       ticket.group.emailAddress = null
       article.type = {
         __typename: 'TicketArticleType',
+        id: convertToGraphQLId('TicketArticleType', 'email'),
         name: 'email',
       }
       const actions = createTestArticleActions(ticket, article)

@@ -13,6 +13,7 @@ export const UserCurrentNotificationPreferencesUpdateDocument = gql`
     sound: $sound
   ) {
     user {
+      id
       ...userPersonalSettings
     }
     errors {

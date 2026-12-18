@@ -24,6 +24,10 @@ preset, and both mocker presets). Extension files themselves are excluded
 from the codegen `documents` globs (`!**/*.extensions/**`), so they never
 generate their own `.api.ts`/`.mocks.ts`.
 
+An extension document is checked as part of the merged document. That
+includes the rule that an object of a type with `id` selects that `id` (see
+"Selecting `id` in Frontend Documents" in `.dev/agent_docs/graphql_patterns.md`).
+
 ## Convention
 
 For a base document `…/queries/quickSearch.graphql`, extensions live in
@@ -156,6 +160,7 @@ Extension — `detailSearch.extensions/projectBallerProject.graphql`:
 
 ```graphql
 fragment projectBallerProjectDetailSearch on ProjectBallerProject {
+  id
   name
   projectNumber
 }

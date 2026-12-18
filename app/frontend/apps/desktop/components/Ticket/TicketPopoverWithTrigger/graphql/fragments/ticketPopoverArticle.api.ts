@@ -15,6 +15,7 @@ export const TicketPopoverArticleFragmentDoc = gql`
     image
   }
   sender {
+    id
     name
   }
 }

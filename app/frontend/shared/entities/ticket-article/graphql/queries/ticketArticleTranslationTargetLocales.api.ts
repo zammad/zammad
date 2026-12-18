@@ -6,6 +6,7 @@ import * as VueApolloComposable from '@vue/apollo-composable';
 export const TicketArticleTranslationTargetLocalesDocument = gql`
     query ticketArticleTranslationTargetLocales {
   ticketArticleTranslationTargetLocales {
+    id
     locale
     alias
     name

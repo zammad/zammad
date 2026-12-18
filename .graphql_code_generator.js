@@ -81,6 +81,8 @@ const config = {
           },
         },
         'typescript-operations',
+        // Only here: this output is the one that gets all documents in a single call.
+        './app/frontend/build/graphqlRequiredIdSelection/plugin.js',
       ],
       documentTransforms: [graphqlDocumentExtensionsTransform],
     },

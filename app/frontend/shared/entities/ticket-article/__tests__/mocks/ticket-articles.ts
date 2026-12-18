@@ -44,6 +44,28 @@ export const defaultBodyWithUrls = '<p>Default test body</p>'
 type ArticleNode = NonNullable<LastArrayElement<TicketArticlesQuery['articles']['edges']>>['node']
 type ArticleNodeOptions = DeepPartial<ArticleNode>
 
+const dummyArticleType = (name = 'string') => ({
+  __typename: 'TicketArticleType' as const,
+  id: convertToGraphQLId('TicketArticleType', name),
+  name,
+  communication: false,
+})
+
+const dummyArticleSender = (name = EnumTicketArticleSenderName.Customer) => ({
+  __typename: 'TicketArticleSender' as const,
+  id: convertToGraphQLId('TicketArticleSender', name),
+  name,
+})
+
+const dummyTimeAccountingType = (name?: string) =>
+  name
+    ? {
+        __typename: 'TicketTimeAccountingType' as const,
+        id: convertToGraphQLId('TicketTimeAccountingType', name),
+        name,
+      }
+    : null
+
 export const createDummyArticle = (options?: {
   articleId?: number
   from?: ArticleNodeOptions['from']
@@ -85,21 +107,12 @@ export const createDummyArticle = (options?: {
     internal: !!options?.internal,
     createdAt: mockTicketCreateAtDate.toISOString(),
     author: options?.author === undefined ? defaultAuthor : options?.author,
-    type: {
-      __typename: 'TicketArticleType',
-      name: options?.articleType || 'string',
-      communication: false,
-    },
-    sender: {
-      __typename: 'TicketArticleSender',
-      name: options?.senderName || EnumTicketArticleSenderName.Customer,
-    },
+    type: dummyArticleType(options?.articleType),
+    sender: dummyArticleSender(options?.senderName),
     securityState: options?.securityState === undefined ? null : options.securityState,
     mediaErrorState: options?.mediaErrorState === undefined ? null : options.mediaErrorState,
     detectedLanguage: options?.detectedLanguage ?? null,
     timeUnit: options?.timeUnit ?? null,
-    accountedTimeType: options?.accountedTimeType
-      ? { __typename: 'TicketTimeAccountingType', name: options.accountedTimeType }
-      : null,
+    accountedTimeType: dummyTimeAccountingType(options?.accountedTimeType),
   })
 }

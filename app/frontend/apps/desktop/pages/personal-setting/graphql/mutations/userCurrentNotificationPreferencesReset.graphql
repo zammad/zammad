@@ -1,6 +1,7 @@
 mutation userCurrentNotificationPreferencesReset {
   userCurrentNotificationPreferencesReset {
     user {
+      id
       ...userPersonalSettings
     }
     errors {

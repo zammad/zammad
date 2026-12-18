@@ -1,5 +1,6 @@
 query emailAddresses($onlyActive: Boolean = false) {
   emailAddresses(onlyActive: $onlyActive) {
+    id
     name
     email
     active

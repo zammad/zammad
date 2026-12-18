@@ -6,6 +6,7 @@ import * as VueApolloComposable from '@vue/apollo-composable';
 export const EmailAddressesDocument = gql`
     query emailAddresses($onlyActive: Boolean = false) {
   emailAddresses(onlyActive: $onlyActive) {
+    id
     name
     email
     active

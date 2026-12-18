@@ -1,5 +1,6 @@
 query ticketArticleTranslationTargetLocales {
   ticketArticleTranslationTargetLocales {
+    id
     locale
     alias
     name
