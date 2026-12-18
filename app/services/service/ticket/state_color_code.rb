@@ -30,6 +30,19 @@ class Service::Ticket::StateColorCode < Service::Base
   end
 
   def state_type_name
-    ticket.state.state_type.name
+    state_type.name
+  end
+
+  # Lookups are request cached, whereas the associations would load the same few states anew for every ticket.
+  def state
+    return ticket.state if ticket.association(:state).loaded?
+
+    Ticket::State.lookup(id: ticket.state_id)
+  end
+
+  def state_type
+    return state.state_type if state.association(:state_type).loaded?
+
+    Ticket::StateType.lookup(id: state.state_type_id)
   end
 end
