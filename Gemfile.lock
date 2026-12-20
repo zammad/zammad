@@ -376,7 +376,7 @@ GEM
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
     jmespath (1.7.0)
-    json (3.3.0)
+    json (3.3.1)
     json-jwt (1.17.2)
       activesupport (>= 4.2)
       aes_key_wrap
