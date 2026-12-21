@@ -1,3 +1,12 @@
+# Sprockets writes its bundles to the top level of public/assets, Vite below frontend/vite. The
+#   other JavaScript and CSS files in public/assets are checked in and not served precompressed,
+#   and the service worker is served by Rails at /mobile/sw.js.
+.assets_build_check_gzip:
+  script:
+    - missing=$(find public/assets -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' \) -print; find public/assets/frontend/vite -type f \( -name '*.js' -o -name '*.css' \) ! -path public/assets/frontend/vite/sw.js -print)
+    - missing=$(for file in $missing; do [ -e "$file.gz" ] || echo "$file"; done)
+    - if [ -n "$missing" ]; then echo -e "JavaScript and CSS bundles without a gzip version:\n$missing"; exit 1; fi
+
 assets:build:
   stage: test
   needs:
@@ -49,6 +58,7 @@ assets:build:
     - node -v
     # Don't require Redis.
     - bundle exec rake assets:precompile
+    - !reference [.assets_build_check_gzip, script]
 
 # The job below builds a production-ready app, but without the test mode flag enabled (VITE_TEST_MODE).
 #   This is needed in order to check PWA build, which is skipped in test mode due to stability concerns.
@@ -85,3 +95,4 @@ assets:build:pwa:
     - node -v
     # Don't require Redis.
     - bundle exec rake assets:precompile
+    - !reference [.assets_build_check_gzip, script]

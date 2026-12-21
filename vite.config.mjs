@@ -13,6 +13,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 import { discoverAddonWeaveRules } from './app/frontend/build/addonWeave/discoverRules.mjs'
 import addonWeavePlugin from './app/frontend/build/addonWeave/plugin.mjs'
+import gzipPlugin from './app/frontend/build/gzipPlugin.mjs'
 import svgIconsPlugin from './app/frontend/build/iconsPlugin.mjs'
 import { discoverSkinMarkerClashes } from './app/frontend/build/skinMarker/discoverClashes.mjs'
 import skinMarkerPlugin from './app/frontend/build/skinMarker/plugin.mjs'
@@ -69,6 +70,7 @@ export default defineConfig(async ({ mode, command }) => {
       },
     }),
     svgIconsPlugin(),
+    gzipPlugin(),
   ]
 
   if (!isTesting || isBuild) {
