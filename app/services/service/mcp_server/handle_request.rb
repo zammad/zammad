@@ -26,12 +26,9 @@ class Service::MCPServer::HandleRequest < Service::Base
 
   private
 
-  # Revision 2026-07-28 asks to ignore a session id an older client still sends; the gem refuses it. The gem reads the
-  #   body itself, which Rails has read already.
+  # The gem reads the body itself, which Rails has read already.
   def rack_request
-    env = request.env.except('HTTP_MCP_SESSION_ID')
-
-    Rack::Request.new(env.merge('rack.input' => StringIO.new(request.raw_post)))
+    Rack::Request.new(request.env.merge('rack.input' => StringIO.new(request.raw_post)))
   end
 
   def transport
