@@ -115,7 +115,7 @@
     "vite-plugin-ruby": "^5.2.6",
     "vitest": "^5.1.2",
     "vitest-browser-vue": "^3.1.0",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.3"
   },
   "dependencies": {
     "@apollo/client": "^4.3.11",
@@ -168,7 +168,7 @@
     "loglevel": "^1.9.2",
     "lowlight": "^3.3.0",
     "mitt": "^3.0.1",
-    "pinia": "^4.1.0",
+    "pinia": "^4.1.1",
     "qrcode": "^1.5.4",
     "qs": "^6.17.2",
     "rxjs": "^7.8.2",
@@ -183,7 +183,7 @@
     "vue-drag-resize-kit": "1.4.0",
     "vue-easy-lightbox": "1.19.0",
     "vue-echarts": "^8.4.0",
-    "vue-router": "^5.7.1",
+    "vue-router": "^5.7.5",
     "workbox-core": "^7.4.1",
     "workbox-window": "^7.4.1"
   },
