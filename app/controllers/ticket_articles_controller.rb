@@ -162,7 +162,7 @@ class TicketArticlesController < ApplicationController
 
   # GET /ticket_attachment/:ticket_id/:article_id/:id
   def attachment
-    ticket = Ticket.lookup(id: params[:ticket_id])
+    ticket = Ticket.find(params.expect(:ticket_id))
     authorize!(ticket, :show?)
 
     article = Ticket::Article.find(params.expect(:article_id))

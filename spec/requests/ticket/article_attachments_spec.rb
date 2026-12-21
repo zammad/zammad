@@ -74,6 +74,13 @@ RSpec.describe 'Ticket Article Attachments', authenticated_as: -> { agent }, typ
         end
       end
 
+      context 'with an unknown ticket id' do
+        it 'returns not found' do
+          get "/api/v1/ticket_attachment/#{Ticket.maximum(:id) + 1}/#{article1.id}/#{store_file.id}", params: {}
+          expect(response).to have_http_status(:not_found)
+        end
+      end
+
       context 'with different file content types' do
         context 'without allowed inline file content type' do
           it 'disposition can not be inline' do
