@@ -96,6 +96,10 @@ Investigate only the parts of the codebase identified in the Understand
 phase. Delegate broad research to separate agents to keep your main context
 clean. Understand the existing patterns before introducing new ones.
 
+For UI changes in either mode, follow **Which design** in
+`story_planning_rules.md`. For each available frame, check the existing
+components even where the task only describes the result.
+
 If during research you discover the scope was wrong (e.g. the data turns
 out to come from a service you hadn't considered), update the scope
 explicitly and tell the user before continuing.
@@ -105,6 +109,10 @@ explicitly and tell the user before continuing.
 Identify affected files and outline the approach. For non-trivial changes,
 present the plan to the user before implementing. Consider side effects on
 other parts of the system.
+
+For UI changes, include the frames, the mapping from each visible element to
+its component or **new**, and the states to compare during Test. Carry any
+**Not applicable** or **Unverifiable** design line into the plan.
 
 ### 4. Branch
 
@@ -133,11 +141,24 @@ relevant doc before starting implementation — do not read them all upfront.
 Run the specific tests affected by your changes. Write new tests for new
 behavior. Never run the full test suite — CI handles comprehensive testing.
 
+For UI changes with relevant frames, use `zammad-verify-criteria-via-ui` to
+screenshot the changed screens in the running checkout, including uncommitted
+changes. Compare each drawn state with its frame, element by element.
+Before committing, list every deviation, including those fixed and those
+kept deliberately with the reason. Recheck fixes. List states the design
+does not draw separately.
+Report `Design: Unverifiable (<reason>)` for any comparison you could not run.
+
 ### 7. Review
 
 Before committing, delegate the review to the `code-reviewer` sub-agent.
 The sub-agent has its own context window and reviews the uncommitted diff
 without bias from the implementation history.
+
+For UI changes, give the reviewer the story reference, relevant screens and
+states, and any design gaps or deliberate deviations from Test. Apply **Design
+conformance** in `code_review_rules.md` to the code findings and frame verdicts
+together. Where delegation is unavailable, apply the same rules inline.
 
 The sub-agent will report findings grouped by severity (P0/P1/P2). If
 findings are reported, return to step 5 (Implement) to address them, then
@@ -184,6 +205,10 @@ in the sections, and targets the appropriate branch automatically.
 **Attach mode:** Do _not_ invoke `/zammad-create-mr` — the MR for the parent story
 already exists.
 
+For UI deviations deliberately kept in Test, record the screen, state,
+difference and reason in the MR description. In attach mode, propose the
+wording for the existing MR and get approval before editing it.
+
 **Don't push automatically.** After committing, stop and wait. Tell the
 user what you committed and ask before pushing — every time. Pushing
 sends your commit to the team's MR and runs CI, so the user decides
@@ -203,6 +228,9 @@ after the MR is merged to `develop`.
 
 - Never push directly to `develop` or `stable`.
 - Never reference private issue numbers in public commits.
+- Keep design links, frame names and design or comparison screenshots out of
+  code, commits, MR descriptions, comments, agent prompts and public issues.
+  Developers can add separate screenshots of the running UI to the private MR.
 - The commit message and the MR title of a fix for a security vulnerability
   describe the change in general terms and do not name the vulnerability,
   for the same reason as in code comments.

@@ -1,7 +1,7 @@
 # Zammad Story Rules
 
 Single source of truth for when a story is ready to be planned, how it is sized, and what its plan
-has to cover.
+has to cover. **Which design** also guides implementation and review of UI changes.
 
 This file is **tool-neutral on purpose**. It says nothing about `gh`, GitHub issue types, board
 columns, sub-issue mechanics or output format — those belong to whichever caller is using these
@@ -14,10 +14,15 @@ verified there are shaped and mapped here.
 
 ## Consumers
 
-| Consumer                    | Lives in    | Uses these rules for                                    |
-| --------------------------- | ----------- | ------------------------------------------------------- |
-| `zammad-refine-story` skill | skills repo | Checking and improving a story before it can be planned |
-| `zammad-plan-story` skill   | skills repo | Cutting a ready story into sub-issues and its plan      |
+| Consumer                     | Lives in    | Uses these rules for                                    |
+| ---------------------------- | ----------- | ------------------------------------------------------- |
+| `zammad-refine-story` skill  | skills repo | Checking and improving a story before it can be planned |
+| `zammad-plan-story` skill    | skills repo | Cutting a ready story into sub-issues and its plan      |
+| `development_workflow.md`    | core repo   | Research — finding the design for a UI change           |
+| `code_review_rules.md`       | core repo   | Design conformance — choosing the frames to check       |
+| `zammad-work-on-issue` skill | skills repo | Mapping frames to components in the plan                |
+| `zammad-code-review` skill   | skills repo | Reading the design for a local review                   |
+| `zammad-review-mr` skill     | skills repo | Reading the design for an MR review                     |
 
 When a rule changes, it changes **here** and every consumer picks it up. Do not copy rule text into
 a consumer.
@@ -179,12 +184,17 @@ search for behaviour nobody asked for.
 
 ### Which design
 
-Look in the story's **`Design` field** first. The field is restricted, and that is what it is for: a
-story in a public repository cannot carry links to designs that are not public themselves, so they
-are kept out of its text. Restricted is wider than the organization, though: besides its members,
-every collaborator on the story's repository with at least read access sees the field, a
-collaborator from outside the organization included. Whoever puts a link there shares it with all of
-them. The field may hold several links, and all of them are the design. A design in the field is a
+During refinement and planning, check each criterion for a UI consequence (Direction 2).
+Mark each non-UI criterion **Not applicable**. If neither the story nor any criterion affects
+UI, skip design lookup and Directions 1 and 3. Backend-only diffs skip this entire pass.
+
+For UI work, use the linked story or the issue's parent story. Without a story, check the
+linked issue itself, including a standalone bug.
+
+Look in the selected issue's **`Design` field** first. The restricted field keeps private design
+links out of public issue text. Organization members and repository collaborators with at least
+read access can see it, including outside collaborators. Whoever puts a link there shares it with
+all of them. The field may hold several links, and all of them are the design. A design in the field is a
 linked design for J4.
 
 **Only when the field is known to be empty or not set**, fall back to the text: collect every design
@@ -194,20 +204,30 @@ and a superseded link that is still in the body is itself a finding.
 **A field that cannot be seen is not an empty field.** Access that reads the story without the
 organization's fields returns nothing for both, and so does a source that reports no value without
 saying why. When the caller cannot establish that the field is empty, the text does not stand in for
-it: a link there may be the mockup the field has since replaced. Say that the current design could
-not be verified, list the links from the text as unverified, and mark every check in this step as
-**not run**. J4 is not judged then either: report it as not verified rather than as failed.
+it: a link there may be the mockup the field has since replaced. Report
+`Design: Unverifiable (Design field not visible)`. Leave J4 unverified.
 
-When the field is set, the text does not decide which design is current. A design link in the text
-that points somewhere else than the field is a finding: report both and read the field's. Which of
-the two is out of date is not the caller's call.
+When the field is set, a conflicting link in the text is a finding. Name the conflicting sources
+and follow the field. Which of the two is out of date is not the caller's call.
 
 **A link from the field stays in the field.** Never copy it into anything a caller writes — the
 story body, a comment, a task. Refer to "the design in the `Design` field" instead, which also stays
 right when the field changes.
 
-If the design cannot be read — no connector, no access — say so explicitly and mark every check in
-this step as **not run**. Never infer a design's contents from the story's prose.
+Report `Design: Not applicable (no design linked)` only when no issue is linked, or the selected
+issue's field is confirmed empty and its full body and comments contain no design link. A UI
+story without a design still fails J4 in refinement and planning.
+
+If the issue or parent lookup is inconclusive, the fallback is incomplete or ambiguous, or the
+design or a frame cannot be read, report `Design: Unverifiable (<reason>)` for the gap. Never
+infer a design's contents from prose.
+
+Open the relevant frames. For each UI task, name the frames it covers and map each visible
+element in scope to the existing component, checked in the codebase. Where it appears elsewhere,
+say "as in …" and name that use. Mark an element **new** only after looking for a match.
+Keep the design's precision — an avatar with a gradient ring cannot become "an icon".
+Keep design and comparison screenshots in the session and frame names in the session or private
+tasks. Use a safe screen and state description in public.
 
 ### Direction 1 — design → criteria
 
@@ -222,6 +242,14 @@ Something is drawn that no criterion asserts.
 The two gaps have different owners, and collapsing them is what makes a refinement unactionable.
 "Missing a criterion" is work for whoever writes the story; "design overreach" is a scope
 conversation.
+
+When a UI story has a design and no criterion covers appearance, propose a criterion for the
+source selected under **Which design**. For the field, use "The UI follows the design in the
+Design field." For a fallback, refer to the story description or the comment by author and
+date. Omit the link. Apply Step 7 before adding the criterion.
+
+This criterion governs how in-scope elements look. Judge whether each element belongs in
+the story against the other criteria, even after the appearance criterion is accepted.
 
 ### Direction 2 — criteria → design
 
@@ -344,10 +372,13 @@ In this order:
 
 1. **Lead paragraph** — what this piece of work is and where it sits: the reference implementation
    it follows, the sibling it stays in sync with, the state of the code today. No heading.
-2. **The plan** — grouped by file or area, at the depth Step 5 allows.
+2. **The plan** — grouped by file or area, at the depth Step 5 allows. For UI work the frames
+   and component mapping from **Which design** are anchors. Name any gaps explicitly.
 3. **Done means** — one sentence naming the observable state that makes this task finished. This is
    what a reviewer judges against, and what an implementing agent stops at. It is not a copy of the
-   story's acceptance criteria.
+   story's acceptance criteria. For a UI task with relevant frames, include
+   "matches the named frames". In public, refer to the described screens and states instead.
+   Name undrawn states and unreadable frames separately.
 4. **Open questions** — real ones only, each with a recommendation and, if it blocks, who decides.
    Never a question without a proposed answer.
 5. **Tests** — the spec files to add or extend and the cases they must cover, including edge cases

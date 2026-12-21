@@ -365,6 +365,40 @@ descriptive rather than assertive, so a verdict against one is weaker evidence t
 against a criterion — but dropping them entirely is worse. A contradiction _between_ two use cases
 is still a stop-and-ask.
 
+### Design conformance — `[ui]`
+
+Only for changes to the UI (including templates, styles and legacy views). A backend-only
+diff skips this pass even when the parent story has a design. Check independently of the
+criteria and use cases, even when all pass or none exist. Follow **Which design** in
+`story_planning_rules.md`. Carry forward `Design: Not applicable (no design linked)` if established.
+The full design is every frame the selected links point to, plus the other frames on the pages
+that hold them. Only after inspecting all of them, if no frame covers the changed UI, report
+`Design: Not applicable (changed UI not drawn)`. In either case skip both checks. Neither
+status blocks a clean verdict. If you could not inspect them all, report
+`Design: Unverifiable (design not fully inspected)` instead.
+For partial coverage, list undrawn states separately and check all covered states.
+Inaccessible frames remain **Unverifiable**.
+
+- **Code.** For each element, identify the component shown in the frame from existing uses in
+  the checkout. Trace what actually renders it. Both substituting another component (e.g. an icon
+  for an avatar) and rebuilding the expected one are findings, even without a visual check.
+  Cite the changed line and the component to reuse.
+- **Visual.** Give the caller the frames and states to compare with the running UI, one verdict
+  per frame. A state the design does not draw has no visual expectation.
+
+Raise one finding per confirmed mismatch, combining code and visual evidence. Apply Step 2 to
+deliberate choices documented in Test or the MR. Keep them in the verdict even when no comment
+is due.
+
+Always account for the design in a UI review, separately from Step 5's three items.
+Report `Design: Checked (<frames>)` only when both checks passed. Report
+`Design: Deviations found (<details>)` for mismatches and `Design: Unverifiable (<reason>)`
+for missing evidence, including a declined visual check. Show both when both apply.
+Never call a change clean with a deviation or an incomplete design check.
+
+If a criterion requires conformance, use the same evidence for its verdict. A proven mismatch
+means **Not met**. Without a mismatch, any missing comparison leaves it **Unverifiable**.
+
 ### UI principles — `[ui]`
 
 Only when the change touches Vue components/templates, stylesheets, or translatable strings. These
