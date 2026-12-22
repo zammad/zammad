@@ -65,16 +65,14 @@
 # Required CI/CD variables:
 #   DEPENDENCY_DIGEST_WEBHOOK_URL   - incoming webhook of the target chat channel (masked)
 #
-# Required for the AI summary (without both, a mechanical digest is posted):
-#   LLM_API_URL                     - Ollama base URL
-#   LLM_MODEL                       - model family and size; the newest installed model
-#                                     of that family is picked automatically
+# For the AI summary (without URL or token, a mechanical digest with a footnote is posted and the job passes with warnings):
+#   LLM_API_URL                     - Zammad AI service base URL; must use https (plain http only for localhost, 127.0.0.1 and ::1)
+#   LLM_API_KEY                     - token (masked); without it, ZAMMAD_AI_TOKEN, the one the review app uses
 #
 # Optional CI/CD variables:
-#   LLM_MODEL_FALLBACKS             - comma-separated models to try if nothing of the family is installed
-#   LLM_MODEL_PATTERN               - regex overriding the derived family pattern
-#   LLM_API_KEY                     - bearer token, if the LLM endpoint is put behind auth
-#   LLM_NUM_CTX / LLM_TIMEOUT       - context window (default 65536) / request timeout in s (default 900)
+#   LLM_MODEL                       - models in order of preference, comma-separated; the first one the API offers is used
+#                                     (default: the newest offered model that is no embedding model)
+#   LLM_TIMEOUT                     - request timeout in s (default 900)
 #   GITHUB_TOKEN                    - raises the GitHub API rate limit for release note fetching
 #   GITLAB_API_TOKEN                - read_api token for the MR query (defaults to RENOVATE_TOKEN)
 'dependency digest':
@@ -88,7 +86,8 @@
     - when: never
   variables:
     GIT_DEPTH: '500'
-  # Exit code 2 means the digest was posted, but without the configured LLM (endpoint down, model missing) - show the job as "passed with warnings".
+  # Exit code 2 means the digest was posted, but degraded: without the AI summary (not configured, unreachable, no suitable model)
+  #   or with an incomplete advisory check (OSV.dev not reachable) - show the job as "passed with warnings". The job log names the reason.
   allow_failure:
     exit_codes: [2]
   # The script is stdlib-only, so no bundle_install - but Ruby comes from RVM

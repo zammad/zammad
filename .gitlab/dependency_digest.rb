@@ -15,9 +15,10 @@
 #
 # All of this is assembled into a structured report, which is condensed into an
 # impact-ranked digest; if that fails, a mechanical fallback digest is composed
-# instead. Whenever the digest is degraded like that (LLM unreachable, or a
-# fallback model had to be used), the post carries a footnote saying so and the
-# script exits with code 2, which the CI job maps to "passed with warnings".
+# instead. Whenever the digest is degraded like that (LLM unreachable or not
+# configured), the post carries a footnote saying so; a failed OSV lookup is
+# reported as an incomplete advisory check, never as a clean one. Both make the
+# script exit with code 2, which the CI job maps to "passed with warnings".
 # The result is posted to an incoming webhook as an attachment whose color works
 # as a traffic light: red when an advisory affects a version now in use, yellow
 # when there are no security findings but major version jumps that deserve a
@@ -31,12 +32,12 @@
 #   CI_PROJECT_ID           GitLab project id or URL-encoded path (default: derived from the origin remote)
 #   GITLAB_API_TOKEN        GitLab token with read_api scope (falls back to RENOVATE_TOKEN)
 #   DEPENDENCY_DIGEST_WEBHOOK_URL  Incoming webhook (required unless --dry-run)
-#   LLM_API_URL             Ollama base URL
-#   LLM_MODEL               Ollama model family and size. The newest installed
-#                           version of that family is picked automatically.
-#   LLM_MODEL_PATTERN       optional regex overriding the derived family pattern
-#   LLM_MODEL_FALLBACKS     optional, comma-separated models to try if nothing of the family is installed
-#   LLM_API_KEY             optional bearer token, if the LLM endpoint is put behind auth
+#   LLM_API_URL             Zammad AI service base URL, e.g. https://ai.zammad.com; must use https, plain http
+#                           is accepted only for localhost, 127.0.0.1 and ::1
+#   LLM_API_KEY             token sent as bearer token (default: ZAMMAD_AI_TOKEN)
+#   ZAMMAD_AI_TOKEN         Zammad AI service token, used when LLM_API_KEY is not set
+#   LLM_MODEL               optional models in order of preference, comma-separated; the first one the API offers
+#                           is used - without it, the newest offered model that is no embedding model
 #   GITHUB_TOKEN            optional, raises the GitHub API rate limit for release notes
 
 require 'json'
@@ -50,17 +51,23 @@ class DependencyDigest
   GITLAB_PROJECT_ID  = ENV.fetch('CI_PROJECT_ID', nil) # dito, as URL-encoded project path
   GITLAB_TOKEN       = (ENV['GITLAB_API_TOKEN'] || ENV.fetch('RENOVATE_TOKEN', nil))&.strip
   MSG_MAX = 15_000 # post limit is 16383 chars, leave headroom.
-  LLM_INPUT_MAX      = 160_000 # chars of report handed to the model
+  # Chars of report handed to the model - about 10k tokens, so that the report, the model's thinking
+  #   and the answer fit a common context window. Release notes are shortened to fit, see #build_report.
+  LLM_INPUT_MAX      = 40_000
+  NOTE_LIMITS        = [2_000, 1_200, 800, 500, 300, 0].freeze # chars per release note, tried in order
+  NOTABLE_LINE       = %r{breaking|security|vulnerab|deprecat|CVE-|GHSA-}i
+  FALLBACK_HIGHLIGHTS_MAX = 8
+  FALLBACK_LINE_MAX       = 160
   GITHUB_FETCH_MAX   = 15 # release note lookups per run
   VERSION_KEYS       = %i[from to].freeze
   ATTACHMENT_COLORS  = { alert: '#d24b4e', warning: '#f0b429', ok: '#3db887' }.freeze
-  LLM_API_URL = ENV.fetch('LLM_API_URL', '') # no default - unset means mechanical digest
-  LLM_MODEL   = ENV.fetch('LLM_MODEL', '')
-  LLM_MODEL_FALLBACKS = ENV.fetch('LLM_MODEL_FALLBACKS', '').split(',').map(&:strip).reject(&:empty?).freeze
-  LLM_MODEL_PATTERN   = ENV.fetch('LLM_MODEL_PATTERN', '')
-  EXIT_DEGRADED = 2 # digest was posted, but without the configured LLM
-  LLM_NUM_CTX = Integer(ENV.fetch('LLM_NUM_CTX', '65536')) # context window requested from Ollama
-  LLM_TIMEOUT = Integer(ENV.fetch('LLM_TIMEOUT', '900')) # seconds; loading the model alone can take over a minute
+  LLM_API_URL = ENV.fetch('LLM_API_URL', '') # no default - unset means a degraded, mechanical digest
+  LLM_API_KEY = [ENV.fetch('LLM_API_KEY', ''), ENV.fetch('ZAMMAD_AI_TOKEN', '')].map(&:strip).find { |token| !token.empty? }.to_s
+  LLM_OPENAI_PATH = '/api/v1/open-ai'.freeze # the service's OpenAI-compatible API
+  LLM_MODELS = ENV.fetch('LLM_MODEL', '').split(',').map(&:strip).reject(&:empty?)
+  EMBEDDING_MODEL = %r{embed|bge}i # the model list does not say what a model can do, only its name does
+  EXIT_DEGRADED = 2 # digest was posted, but degraded: without the AI summary or with an incomplete advisory check
+  LLM_TIMEOUT = Integer(ENV.fetch('LLM_TIMEOUT', '900')) # seconds, the model thinks before it answers
   NOTEWORTHY_JUMPS = %i[major added].freeze # get release notes fetched
 
   LOCKFILES = {
@@ -82,25 +89,29 @@ class DependencyDigest
       3. Transitive major updates & new packages (release notes fetched from GitHub)
       4. Remaining transitive changes (version bumps only)
 
-    Produce a chat post in markdown, under 3500 characters,
-    with exactly this structure:
+    Produce a compact chat post in markdown, under 1500 characters, with exactly this
+    structure. Every bullet is a single line of at most 200 characters.
 
     #### :package: Dependency digest <date range from the input>
     One overview sentence: number of merged MRs, number of independent projects
     changed (group monorepo families before counting), and the security status.
 
-    **:rotating_light: Security** - always present. If section 1 lists advisories:
-    one bullet per finding with package, advisory id, and whether the update fixed
-    it or the new version is affected. Otherwise exactly one line:
-    "No known advisories affect any changed package."
+    **:rotating_light: Security** - always present. One bullet per advisory with
+    package, advisory id, and whether the update fixed it or the new version is
+    affected. Advisories come from section 1 and from advisory ids (GHSA-..., CVE-...)
+    that the release notes in sections 2 and 3 name as fixed. If section 1 says the
+    check is incomplete, add the line "Advisory check incomplete - OSV.dev could not
+    be queried." and never claim that no advisories affect the packages. Without any
+    advisories after a complete check, exactly one line: "No known advisories affect
+    any changed package."
 
-    **:warning: Worth checking** - breaking changes, deprecations and behavior
-    changes that plausibly affect this codebase. One bullet per item:
+    **:warning: Worth checking** - at most 5 bullets: breaking changes, deprecations
+    and behavior changes that plausibly affect this codebase. One bullet per item:
     **project** `old` -> `new` (MR link if available) - what changed, and what a
     developer should check. Judge relevance against the Zammad stack described
     above; skip changes to APIs Zammad cannot plausibly use.
 
-    **:eyes: Notable** - at most 6 bullets: new packages appearing in the lockfiles
+    **:eyes: Notable** - at most 3 bullets: new packages appearing in the lockfiles
     (always list these), major version jumps, and genuinely interesting features
     or fixes. Same bullet format.
 
@@ -140,8 +151,8 @@ class DependencyDigest
       return
     end
 
-    message = llm_digest(report) || fallback_digest(mrs, lock_diffs, changes, advisories)
-    message = [message, degradation_note].compact.join("\n\n")
+    ai_text = llm_digest(report)
+    message = [ai_text || fallback_digest(mrs, changes, advisories), *degradation_notes(ai_digest: !ai_text.nil?)].join("\n\n")
     message = "#{message[0, MSG_MAX]}\n\n_(truncated)_" if message.length > MSG_MAX
 
     if @dry_run
@@ -159,27 +170,30 @@ class DependencyDigest
     "#{@since.strftime('%Y-%m-%d')} -> #{Time.now.utc.strftime('%Y-%m-%d')}"
   end
 
-  # Footnote for the post when the digest did not come from an LLM. Which endpoint,
-  # model or error was involved is infrastructure detail and stays in the job log.
-  # Intentionally skipping the LLM (--no-llm) is not a degradation.
-  def degradation_note
-    return '_:warning: This digest was generated without AI summarization._' if @llm_failure
-
-    nil
+  # Footnotes for a degraded post. Which endpoint, model or error was involved is infrastructure
+  # detail and stays in the job log. Intentionally skipping the LLM (--no-llm) is not a degradation.
+  # The mechanical digest states an incomplete advisory check in its security section already;
+  # an AI digest only does so if the model follows the prompt.
+  def degradation_notes(ai_digest:)
+    notes = []
+    notes << '_:warning: This digest was generated without AI summarization._' if @llm_failure
+    notes << '_:warning: The advisory check is incomplete - OSV.dev could not be queried._' if @osv_failure && ai_digest
+    notes
   end
 
-  # Degraded runs (mechanical fallback or fallback model) exit with EXIT_DEGRADED so
-  # the CI job shows "passed with warnings"; the reason is only in the job log.
+  # Degraded runs (mechanical fallback, incomplete advisory check) exit with EXIT_DEGRADED so the
+  # CI job shows "passed with warnings"; the reason is only in the job log.
   def degraded?
-    !@llm_failure.nil? || !!@llm_fallback
+    !@llm_failure.nil? || !@osv_failure.nil?
   end
 
   # :alert   - an advisory affects a version that is now in use
-  # :warning - no security findings, but major version jumps worth checking
+  # :warning - no security findings, but major version jumps worth checking, or the advisory
+  #            check is incomplete
   # :ok      - routine updates only
   def digest_status(changes, advisories)
     return :alert   if advisories.any? { |finding| finding[:status] == :affected }
-    return :warning if changes.any? { |change| change[:jump] == :major }
+    return :warning if @osv_failure || changes.any? { |change| change[:jump] == :major }
 
     :ok
   end
@@ -361,13 +375,38 @@ class DependencyDigest
     return [] if queries.empty?
 
     response = Net::HTTP.post(URI('https://api.osv.dev/v1/querybatch'), { queries: queries }.to_json, 'Content-Type' => 'application/json')
-    return [] if !response.is_a?(Net::HTTPSuccess)
+    raise "HTTP #{response.code}" if !response.is_a?(Net::HTTPSuccess)
 
-    vulns_by_query = JSON.parse(response.body)['results'].map { |result| (result['vulns'] || []).map { |vuln| vuln['id'] } }
-    collect_osv_findings(changes, queries, vulns_by_query)
+    collect_osv_findings(changes, queries, osv_vulns_by_query(response.body, queries.size))
   rescue => e
-    warn "OSV lookup failed: #{e.class}: #{e.message}"
+    @osv_failure = "#{e.class}: #{e.message}"[0, 120]
+    warn "OSV lookup failed (#{@osv_failure}), the advisory check is incomplete"
     []
+  end
+
+  # Only a result for every query counts as a complete check. A result with a next page token
+  #   holds just the first part of the advisories of its package.
+  def osv_vulns_by_query(body, query_count)
+    results = JSON.parse(body)['results']
+    raise 'malformed response (no results list)' if !results.is_a?(Array)
+    raise "incomplete response (#{results.size} results for #{query_count} queries)" if results.size != query_count
+    raise 'malformed response (result is no object)' if !results.all?(Hash)
+    raise 'incomplete response (paginated result)' if results.any? { |result| result['next_page_token'] }
+
+    results.map { |result| osv_vuln_ids(result['vulns']) }
+  end
+
+  # OSV leaves out "vulns" for a package without advisories.
+  def osv_vuln_ids(vulns)
+    return [] if vulns.nil?
+    raise 'malformed response (vulns is no list)' if !vulns.is_a?(Array)
+
+    vulns.map do |vuln|
+      id = vuln['id'] if vuln.is_a?(Hash)
+      raise 'malformed response (advisory without id)' if !id.is_a?(String) || id.empty?
+
+      id
+    end
   end
 
   def collect_osv_findings(changes, queries, vulns_by_query)
@@ -460,15 +499,34 @@ class DependencyDigest
   # Report: the structured input handed to the LLM (or dumped via --payload)
   #
 
+  # Shortens the release notes until the report fits LLM_INPUT_MAX, so no section is lost; only a
+  #   report that does not fit even without any release notes is cut.
   def build_report(mrs, changes, advisories, notes)
-    sections = [
+    report = nil
+    NOTE_LIMITS.each do |note_limit|
+      report = compose_report(mrs, changes, advisories, notes, note_limit)
+      return report if report.length <= LLM_INPUT_MAX
+    end
+    report[0, LLM_INPUT_MAX]
+  end
+
+  def compose_report(mrs, changes, advisories, notes, note_limit)
+    [
       "# Dependency changes for zammad/zammad, #{date_range}",
       report_security_section(changes, advisories),
-      report_mr_section(mrs),
-      report_transitive_section(changes, advisories, notes),
+      report_mr_section(mrs, note_limit),
+      report_transitive_section(changes, advisories, notes, note_limit),
       report_remainder_section(changes),
-    ]
-    sections.join("\n\n")[0, LLM_INPUT_MAX]
+    ].join("\n\n")
+  end
+
+  # Lines that mention breaking changes, security or deprecations come first, the rest of the note
+  #   fills up what is left.
+  def note_excerpt(text, limit)
+    return text if text.length <= limit
+
+    notable, other = text.lines.partition { |line| line.match?(NOTABLE_LINE) }
+    (notable + other).join[0, limit].rstrip
   end
 
   def report_security_section(changes, advisories)
@@ -478,27 +536,31 @@ class DependencyDigest
       when :fixed    then "- #{finding[:name]}: the update to #{finding[:version]} fixes #{finding[:ids].join(', ')}"
       end
     end
+    if @osv_failure
+      return "## 1. Security advisories: CHECK INCOMPLETE\nThe OSV.dev lookup failed, so it is unknown whether any of the #{changes.size} changed/added packages is affected."
+    end
+
     lines = ['No known advisories affect any changed or added package version.'] if lines.empty?
 
     "## 1. Security advisories (OSV.dev, all #{changes.size} changed/added packages checked)\n#{lines.join("\n")}"
   end
 
-  def report_mr_section(mrs)
+  def report_mr_section(mrs, note_limit)
     parts = mrs.map do |mr|
       packages = mr[:packages].map { |package| "#{package[:name]} #{package[:from]} -> #{package[:to]}" }.join(', ')
-      notes    = mr[:notes].map { |note| "Release notes (#{note[:source]}):\n#{note[:text][0, 2000]}" }
+      notes    = note_limit.zero? ? [] : mr[:notes].map { |note| "Release notes (#{note[:source]}):\n#{note_excerpt(note[:text], note_limit)}" }
       ["### MR !#{mr[:iid]}: #{mr[:title]}", (packages.empty? ? nil : "Packages: #{packages}"), *notes].compact.join("\n")
     end
 
     "## 2. Direct updates (#{mrs.size} merged MRs, release notes mined by Renovate)\n\n#{parts.join("\n\n")}"
   end
 
-  def report_transitive_section(changes, advisories, notes)
+  def report_transitive_section(changes, advisories, notes, note_limit)
     parts = interesting_changes(changes, advisories).map do |change|
       heading = change[:kind] == :added ? "#{change[:name]} #{change[:to]} (NEW, #{change[:ecosystem]})" : "#{change[:name]} #{change[:from]} -> #{change[:to]} (#{change[:jump]}, #{change[:ecosystem]})"
       body    =
         if (fetched = notes[[change[:name], change[:to]]])
-          fetched[:releases].first(4).map { |release| "[#{release[:tag]}]\n#{release[:body]}" }.join("\n")
+          fetched[:releases].first(4).map { |release| "[#{release[:tag]}]\n#{note_excerpt(release[:body], note_limit)}" }.join("\n")
         else
           "(no release notes found - #{fallback_reference_link(change)})"
         end
@@ -538,112 +600,105 @@ class DependencyDigest
   #
 
   def llm_digest(report)
-    return nil if @no_llm || LLM_API_URL.empty? || LLM_MODEL.empty?
+    return nil if @no_llm
+    raise 'LLM_API_URL is not set' if LLM_API_URL.empty?
+    raise 'no token (LLM_API_KEY or ZAMMAD_AI_TOKEN) is set' if LLM_API_KEY.empty?
 
-    @llm_model = resolve_llm_model
-
-    uri      = URI("#{LLM_API_URL}/api/chat")
+    model    = llm_model
+    uri      = llm_uri('chat/completions')
     response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https', open_timeout: 30, read_timeout: LLM_TIMEOUT) do |http|
-      http.request(llm_request(uri, report))
+      http.request(llm_request(uri, model, report))
     end
     raise "HTTP #{response.code}: #{response.body[0, 200]}" if !response.is_a?(Net::HTTPSuccess)
 
-    result = JSON.parse(response.body)
-    report_llm_usage(result)
-
-    text = result.dig('message', 'content').to_s.strip
-    text.empty? ? nil : text
+    llm_response_text(response.body)
   rescue => e
-    @llm_failure = e.message[0, 120]
+    @llm_failure = e.message[0, 300]
     warn "LLM digest failed (#{@llm_failure}), falling back to the mechanical digest"
     nil
   end
 
-  def llm_request(uri, report)
-    request = Net::HTTP::Post.new(uri, 'Content-Type' => 'application/json')
-    request['Authorization'] = "Bearer #{ENV['LLM_API_KEY']}" if !ENV['LLM_API_KEY'].to_s.empty?
+  def llm_response_text(body)
+    result = JSON.parse(body)
+    raise "unexpected JSON payload (#{result.class})" if !result.is_a?(Hash)
+
+    error = result['error']
+    raise "API error: #{error.is_a?(Hash) ? error['message'] || error['code'] : error}" if error
+
+    report_llm_usage(result)
+    choice = Array(result['choices']).first
+    raise 'malformed response (no choice)' if !choice.is_a?(Hash)
+    # Anything but a regular end ("length", "content_filter", ...) leaves the answer cut off or withheld.
+    raise "incomplete response (finish reason: #{choice['finish_reason'].inspect})" if choice['finish_reason'] != 'stop'
+
+    text = choice.dig('message', 'content')
+    raise 'empty response' if !text.is_a?(String) || text.strip.empty?
+
+    text.strip
+  end
+
+  # Models come and go, so no model is fixed: newer models are assumed to summarize better. The job log
+  #   names the offered models when none fits.
+  def llm_model
+    offered = llm_offered_models
+    model   =
+      if LLM_MODELS.any?
+        LLM_MODELS.find { |candidate| offered.key?(candidate) }
+      else
+        offered.reject { |id, _created| id.match?(EMBEDDING_MODEL) }.max_by { |_id, created| created }&.first
+      end
+    model || raise("no suitable model offered (wanted: #{LLM_MODELS.any? ? LLM_MODELS.join(', ') : 'newest'}, available: #{offered.keys.join(', ')})")
+  end
+
+  # Model id => creation time
+  def llm_offered_models
+    uri      = llm_uri('models')
+    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https', open_timeout: 30, read_timeout: 60) do |http|
+      http.get(uri.request_uri, 'Authorization' => "Bearer #{LLM_API_KEY}")
+    end
+    raise "model list HTTP #{response.code}" if !response.is_a?(Net::HTTPSuccess)
+
+    Array(JSON.parse(response.body)['data'])
+      .select { |entry| entry.is_a?(Hash) && entry['id'].is_a?(String) }
+      .to_h { |entry| [entry['id'], entry['created'].to_i] }
+  end
+
+  # The API key must not travel in clear text; plain HTTP is fine only for a local service.
+  def llm_uri(endpoint)
+    uri = URI("#{LLM_API_URL.chomp('/')}#{LLM_OPENAI_PATH}/#{endpoint}")
+    raise "LLM_API_URL must use https (got #{uri.scheme}://#{uri.host})" if uri.scheme != 'https' && %w[localhost 127.0.0.1 ::1].none?(uri.hostname)
+
+    uri
+  end
+
+  def llm_request(uri, model, report)
+    request      = Net::HTTP::Post.new(uri, 'Content-Type' => 'application/json', 'Authorization' => "Bearer #{LLM_API_KEY}")
     request.body = {
-      model:    @llm_model,
-      stream:   false,
-      think:    false,
-      options:  { num_ctx: LLM_NUM_CTX, num_predict: 4_000, temperature: 0.2 },
-      messages: [
+      model:       model,
+      messages:    [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: "Here is this week's report:\n\n#{report}" },
       ],
+      temperature: 0.1,
     }.to_json
     request
   end
 
-  # Picks the newest installed model of the configured family (somemodel1.2:7b -> somemodel1.3:7b
-  # once that shows up), falling back to LLM_MODEL_FALLBACKS if nothing of the family is
-  # installed. If the tag list cannot be fetched, the configured model is tried as-is.
-  def resolve_llm_model
-    installed = installed_llm_models
-    return LLM_MODEL if installed.nil?
-
-    newest = newest_family_model(installed)
-    if newest
-      warn "using #{newest} (newest installed model of the #{LLM_MODEL} family)" if newest != LLM_MODEL
-      return newest
-    end
-
-    fallback = LLM_MODEL_FALLBACKS.find { |name| installed.include?(name) || installed.include?("#{name}:latest") }
-    if !fallback
-      warn "models installed on #{LLM_API_URL}: #{installed.join(', ')}"
-      fallbacks = LLM_MODEL_FALLBACKS.empty? ? 'no fallbacks configured' : "fallbacks #{LLM_MODEL_FALLBACKS.join(', ')}"
-      raise "nothing of the #{LLM_MODEL} family installed on #{URI(LLM_API_URL).host} (#{fallbacks})"
-    end
-
-    warn "nothing of the #{LLM_MODEL} family installed, using fallback #{fallback}"
-    @llm_fallback = true
-    fallback
-  end
-
-  def installed_llm_models
-    uri     = URI("#{LLM_API_URL}/api/tags")
-    request = Net::HTTP::Get.new(uri)
-    request['Authorization'] = "Bearer #{ENV['LLM_API_KEY']}" if !ENV['LLM_API_KEY'].to_s.empty?
-    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https', open_timeout: 30, read_timeout: 60) do |http|
-      http.request(request)
-    end
-    return nil if !response.is_a?(Net::HTTPSuccess)
-
-    JSON.parse(response.body).fetch('models', []).map { |model| model['name'] } # rubocop:disable Rails/Pluck
-  end
-
-  # "somemodel1.2:7b" -> /\Asomemodel\d+(?:\.\d+)*:7b\z/ - same name stem, any version, same size tag.
-  def llm_family_pattern
-    return Regexp.new(LLM_MODEL_PATTERN) if !LLM_MODEL_PATTERN.empty?
-
-    name, tag = LLM_MODEL.split(':', 2)
-    stem      = name[%r{\A(.*?)\d+(?:\.\d+)*\z}, 1]
-    return %r{\A#{Regexp.escape(LLM_MODEL)}\z}o if !stem
-
-    %r{\A#{Regexp.escape(stem)}\d+(?:\.\d+)*:#{Regexp.escape(tag.to_s)}\z}
-  end
-
-  def newest_family_model(installed)
-    installed
-      .grep(llm_family_pattern)
-      .max_by { |name| Gem::Version.new(name[%r{\d+(?:\.\d+)*(?=:|\z)}] || '0') }
-  end
-
   # Goes to stderr so the digest itself stays clean on stdout (--dry-run).
   def report_llm_usage(result)
-    warn format('LLM usage (%s): %d prompt tokens, %d generated tokens, %.0fs total (model load %.0fs)',
-                @llm_model, result['prompt_eval_count'].to_i, result['eval_count'].to_i,
-                result['total_duration'].to_i / 1e9, result['load_duration'].to_i / 1e9)
-    warn 'LLM output was cut off at num_predict - consider a shorter report or a higher limit' if result['done_reason'] == 'length'
+    usage = result['usage'].is_a?(Hash) ? result['usage'] : {}
+    warn format('LLM usage (%s): %d prompt tokens, %d generated tokens',
+                result['model'], usage['prompt_tokens'].to_i, usage['completion_tokens'].to_i)
   end
 
-  def fallback_digest(mrs, lock_diffs, changes, advisories)
+  # Kept as short as the AI digest: security, one line per release note that mentions breaking
+  #   changes, security or deprecations, and the rest as counts.
+  def fallback_digest(mrs, changes, advisories)
     [
       "#### :package: Dependency digest #{date_range}",
       fallback_security(changes, advisories),
-      compose_mrs(mrs),
       keyword_highlights(mrs),
-      compose_lock_diffs(lock_diffs, mrs),
+      fallback_routine(mrs, changes),
     ].compact.join("\n\n")
   end
 
@@ -653,61 +708,60 @@ class DependencyDigest
 
     lines = affected.map { |finding| "- :rotating_light: **#{finding[:name]}** #{finding[:version]} is affected by #{finding[:ids].join(', ')}" }
     lines += fixed.map { |finding| "- :white_check_mark: **#{finding[:name]}**: update to #{finding[:version]} fixes #{finding[:ids].join(', ')}" }
-    lines = ["No known advisories affect any changed package (#{changes.size} checked via OSV.dev)."] if lines.empty?
+    if @osv_failure
+      lines = [":warning: Advisory check incomplete - OSV.dev could not be queried for the #{changes.size} changed packages."]
+    elsif lines.empty?
+      lines = ["No known advisories affect any changed package (#{changes.size} checked via OSV.dev)."]
+    end
 
     "**:rotating_light: Security**\n#{lines.join("\n")}"
   end
 
-  def compose_mrs(mrs)
-    return 'No dependency MRs were merged in this period.' if mrs.empty?
-
-    rows = mrs.map do |mr|
-      changes = mr[:packages].map { |package| "#{package[:name]} `#{package[:from]}` → `#{package[:to]}`" }.join(', ')
-      changes = mr[:title] if changes.empty?
-      "| [!#{mr[:iid]}](#{mr[:url]}) | #{changes} |"
-    end
-
-    "**Merged dependency MRs (#{mrs.count})**\n\n| MR | Changes |\n|---|---|\n#{rows.join("\n")}"
-  end
-
   def keyword_highlights(mrs)
-    notes = mrs.flat_map { |mr| mr[:notes].map { |note| "## #{note[:source]} (#{mr[:title]})\n#{note[:text]}" } }
-    hits  = notes.filter_map do |note|
-      source = note.lines.first.to_s.delete_prefix('## ').strip
-      lines  = note.lines.grep(%r{breaking|security|vulnerab|deprecat|CVE-}i)
-      next if lines.empty?
+    hits = mrs.filter_map do |mr|
+      line = mr[:notes].lazy.filter_map { |note| notable_line(note[:text]) }.first
+      next if !line
 
-      "- **#{source}**:\n#{lines.uniq.first(3).map { |line| "  > #{line.strip}" }.join("\n")}"
+      "- [!#{mr[:iid]}](#{mr[:url]}) **#{mr_subject(mr)}**: #{line}"
     end
     return nil if hits.empty?
 
-    "**Highlights from release notes** _(keyword-based fallback, the LLM digest was unavailable)_\n#{hits.join("\n")}"
+    more = hits.size > FALLBACK_HIGHLIGHTS_MAX ? "\n_and #{hits.size - FALLBACK_HIGHLIGHTS_MAX} more_" : ''
+    "**:warning: From the release notes** _(keyword-based)_\n#{hits.first(FALLBACK_HIGHLIGHTS_MAX).join("\n")}#{more}"
   end
 
-  def compose_lock_diffs(lock_diffs, mrs)
-    return nil if lock_diffs.empty?
+  # The first line that mentions breaking changes, security or deprecations, as plain text. For a
+  #   bare heading like "Breaking Changes" the line below it says what changed.
+  def notable_line(text)
+    lines = text.lines.map { |line| plain_text(line) }.reject(&:empty?)
+    index = lines.index { |line| line.match?(NOTABLE_LINE) }
+    return nil if !index
 
-    known    = mrs.flat_map { |mr| mr[:packages].map { |package| package[:name] } }.to_set
-    sections = lock_diffs.map { |file, diff| compose_lock_diff_section(file, diff, known) }
-
-    "**Transitive/lockfile changes** (not part of an MR title)\n#{sections.join("\n")}"
+    line = lines[index]
+    line = "#{line}: #{lines[index + 1]}" if line.length < 30 && lines[index + 1]
+    line.length > FALLBACK_LINE_MAX ? "#{line[0, FALLBACK_LINE_MAX].sub(%r{\s+\S*\z}, '')} …" : line
   end
 
-  def compose_lock_diff_section(file, diff, known)
-    transitive = diff[:changed].reject { |change| known.include?(change[:name]) }
-    lines = []
-    lines << format_lock_entries(transitive) { |entry| "#{entry[:name]} `#{entry[:from]}` → `#{entry[:to]}`" }
-    lines << format_lock_entries(diff[:added], prefix: 'added: ') { |entry| "#{entry[:name]} `#{entry[:to]}`" }
-    lines << format_lock_entries(diff[:removed], prefix: 'removed: ') { |entry| "#{entry[:name]} `#{entry[:from]}`" }
-    "`#{file}`: #{lines.compact.join("\n")}"
+  # Without links, emphasis and code marks, so a shortened line cannot leave markup open.
+  def plain_text(line)
+    line
+      .gsub(%r{\[([^\]]*)\]\([^)]*\)}, '\\1')
+      .delete('`*\\')
+      .sub(%r{\A[\s\-#>]+}, '')
+      .gsub(%r{\p{So}}, '')
+      .gsub(%r{[[:space:]]+}, ' ')
+      .strip
   end
 
-  def format_lock_entries(entries, prefix: '', limit: 25, &)
-    return nil if entries.empty?
+  def mr_subject(merge_request)
+    return merge_request[:title] if merge_request[:packages].empty?
 
-    listed = entries.first(limit).map(&).join(', ')
-    more   = entries.count > limit ? " _and #{entries.count - limit} more_" : ''
-    "#{prefix}#{listed}#{more}"
+    merge_request[:packages].map { |package| "#{package[:name]} `#{package[:from]}` → `#{package[:to]}`" }.first(2).join(', ')
+  end
+
+  def fallback_routine(mrs, changes)
+    transitive = changes.count { |change| !change[:direct] }
+    "**Routine** #{mrs.size} dependency MRs merged, #{transitive} transitive lockfile changes."
   end
 
   #
