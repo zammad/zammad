@@ -194,8 +194,8 @@ importers:
         specifier: ^4.3.12
         version: 4.3.12(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2)
       '@floating-ui/dom':
-        specifier: ^1.8.0
-        version: 1.8.0
+        specifier: ^1.8.1
+        version: 1.8.1
       '@formkit/core':
         specifier: ^2.10.0
         version: 2.10.0
@@ -261,7 +261,7 @@ importers:
         version: 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
       '@tiptap/extension-mention':
         specifier: 3.35.3
-        version: 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/suggestion@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))
+        version: 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/suggestion@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))
       '@tiptap/extension-paragraph':
         specifier: 3.35.3
         version: 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))
@@ -282,10 +282,10 @@ importers:
         version: 3.35.3
       '@tiptap/suggestion':
         specifier: 3.35.3
-        version: 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
+        version: 3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
       '@tiptap/vue-3':
         specifier: 3.35.3
-        version: 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.47(typescript@6.0.3))
+        version: 3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.47(typescript@6.0.3))
       '@vue/apollo-composable':
         specifier: 5.0.0-beta.1
         version: 5.0.0-beta.1(@apollo/client@4.3.12(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(rxjs@7.8.2))(@vue/reactivity@3.5.47)(@vue/runtime-core@3.5.47)(@vueuse/core@15.1.0(vue@3.5.47(typescript@6.0.3)))(@wry/equality@0.5.7)(rxjs@7.8.2)
@@ -1398,14 +1398,14 @@ packages:
   '@fastify/busboy@3.2.7':
     resolution: {integrity: sha512-IVR+ecpSAJX1VOn0VsDccT8dIqgekrpzxgDrZxdZoz+DCYh3OyYyaBS52zsz+qu6ruPeMrFo2fjZoMvp8SLYnQ==}
 
-  '@floating-ui/core@1.8.0':
-    resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
+  '@floating-ui/core@1.8.1':
+    resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
 
-  '@floating-ui/dom@1.8.0':
-    resolution: {integrity: sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==}
+  '@floating-ui/dom@1.8.1':
+    resolution: {integrity: sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==}
 
-  '@floating-ui/utils@0.2.12':
-    resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+  '@floating-ui/utils@0.2.13':
+    resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
   '@formkit/core@2.10.0':
     resolution: {integrity: sha512-84/mhXdC/iSf4prRsTDfG/bMU7NOkEZdLX+HBliIDrTnNwMzh5ePMWxa/aL05VfSkCXN+2f9o6FkMja7c3vPzw==}
@@ -7595,16 +7595,16 @@ snapshots:
 
   '@fastify/busboy@3.2.7': {}
 
-  '@floating-ui/core@1.8.0':
+  '@floating-ui/core@1.8.1':
     dependencies:
-      '@floating-ui/utils': 0.2.12
+      '@floating-ui/utils': 0.2.13
 
-  '@floating-ui/dom@1.8.0':
+  '@floating-ui/dom@1.8.1':
     dependencies:
-      '@floating-ui/core': 1.8.0
-      '@floating-ui/utils': 0.2.12
+      '@floating-ui/core': 1.8.1
+      '@floating-ui/utils': 0.2.13
 
-  '@floating-ui/utils@0.2.12': {}
+  '@floating-ui/utils@0.2.13': {}
 
   '@formkit/core@2.10.0':
     dependencies:
@@ -8769,7 +8769,7 @@ snapshots:
 
   '@tiptap/extension-bubble-menu@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)':
     dependencies:
-      '@floating-ui/dom': 1.8.0
+      '@floating-ui/dom': 1.8.1
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
       '@tiptap/pm': 3.35.3
     optional: true
@@ -8811,9 +8811,9 @@ snapshots:
     dependencies:
       '@tiptap/extensions': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
 
-  '@tiptap/extension-floating-menu@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)':
+  '@tiptap/extension-floating-menu@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)':
     dependencies:
-      '@floating-ui/dom': 1.8.0
+      '@floating-ui/dom': 1.8.1
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
       '@tiptap/pm': 3.35.3
     optional: true
@@ -8862,11 +8862,11 @@ snapshots:
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
       '@tiptap/pm': 3.35.3
 
-  '@tiptap/extension-mention@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/suggestion@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))':
+  '@tiptap/extension-mention@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/suggestion@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))':
     dependencies:
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
       '@tiptap/pm': 3.35.3
-      '@tiptap/suggestion': 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
+      '@tiptap/suggestion': 3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
 
   '@tiptap/extension-ordered-list@3.35.3(@tiptap/extension-list@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3))':
     dependencies:
@@ -8949,21 +8949,21 @@ snapshots:
       '@tiptap/extensions': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
       '@tiptap/pm': 3.35.3
 
-  '@tiptap/suggestion@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)':
+  '@tiptap/suggestion@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)':
     dependencies:
-      '@floating-ui/dom': 1.8.0
+      '@floating-ui/dom': 1.8.1
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
       '@tiptap/pm': 3.35.3
 
-  '@tiptap/vue-3@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.47(typescript@6.0.3))':
+  '@tiptap/vue-3@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      '@floating-ui/dom': 1.8.0
+      '@floating-ui/dom': 1.8.1
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
       '@tiptap/pm': 3.35.3
       vue: 3.5.47(typescript@6.0.3)
     optionalDependencies:
       '@tiptap/extension-bubble-menu': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
-      '@tiptap/extension-floating-menu': 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
+      '@tiptap/extension-floating-menu': 3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
 
   '@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1':
     dependencies:

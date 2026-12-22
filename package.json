@@ -119,7 +119,7 @@
   },
   "dependencies": {
     "@apollo/client": "^4.3.12",
-    "@floating-ui/dom": "^1.8.0",
+    "@floating-ui/dom": "^1.8.1",
     "@formkit/core": "^2.10.0",
     "@formkit/dev": "^2.10.0",
     "@formkit/drag-and-drop": "^0.9.0",
