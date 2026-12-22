@@ -785,7 +785,7 @@ GEM
       rexml
     rubyntlm (0.6.8)
       base64
-    rubyzip (3.7.1)
+    rubyzip (3.9.0)
     safety_net_attestation (0.5.0)
       jwt (>= 2.0, < 4.0)
     samovar (2.5.1)
