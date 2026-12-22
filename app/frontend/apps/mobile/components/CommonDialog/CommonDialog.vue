@@ -50,6 +50,9 @@ const canCloseDialog = () => {
 }
 
 onKeyUp('Escape', (e) => {
+  // Escape while writing a text must not throw it away, closing skips the discard warning.
+  if ((e.target as HTMLElement | null)?.isContentEditable) return
+
   if (canCloseDialog()) {
     stopEvent(e)
     close()

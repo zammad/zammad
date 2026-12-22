@@ -82,6 +82,27 @@ const setEditorAttr = (editor: Editor, name: string, value: string | null) => {
   else dom.setAttribute(name, value)
 }
 
+// Dialogs and popovers close on the release of Escape, which follows the press to the editor. A
+//   release that happens elsewhere, after the focus left the editor, is not this one anymore.
+const stopEscapeRelease = (editorElement: HTMLElement) => {
+  const listeners = new AbortController()
+
+  editorElement.addEventListener(
+    'keyup',
+    (event) => {
+      if (event.key !== 'Escape') return
+
+      event.stopPropagation()
+      listeners.abort()
+    },
+    { signal: listeners.signal },
+  )
+
+  editorElement.addEventListener('focusout', () => listeners.abort(), {
+    signal: listeners.signal,
+  })
+}
+
 export default function buildMentionExtension<T>(
   options: MentionOptions<T>,
 ): Omit<SuggestionOptions, 'editor'> {
@@ -299,8 +320,10 @@ export default function buildMentionExtension<T>(
             removeAndCleanupPopover()
 
             // The press only closes the list. The page must not act on it as well, e.g. take the
-            //   focus off the editor, so that the next characters typed run shortcuts.
+            //   focus off the editor, so that the next characters typed run shortcuts, or close
+            //   the dialog around the editor on the release of the key.
             props.event.stopPropagation()
+            stopEscapeRelease(props.view.dom)
 
             return true
           }
