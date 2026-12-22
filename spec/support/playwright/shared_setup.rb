@@ -1,11 +1,13 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 module PlaywrightNative
-  # The auto wizard sets the system up once for the examples that follow, not in every one. It
-  #   runs inside a transaction that stays open on the pinned connection; the transaction of each
-  #   example nests in it as a savepoint (the pool counts its pins), so an example's rollback
-  #   keeps the setup, and nothing is ever committed.
+  # The auto wizard sets the system up once for the browser examples that follow, not in every
+  #   one. It runs inside a transaction that stays open on the pinned connection; the transaction
+  #   of each example nests in it as a savepoint (the pool counts its pins), so an example's
+  #   rollback keeps the setup, and nothing is ever committed.
   module SharedSetup
+    TYPES = %i[playwright system].freeze
+
     class << self
       def open
         close if open? && !intact?
@@ -36,9 +38,10 @@ module PlaywrightNative
       end
 
       # Examples performing jobs get the wizard's jobs and job locks of their own, from the
-      #   wizard in every example (capybara/set_up.rb) after the job helpers reset them.
+      #   wizard in every example (capybara/set_up.rb) after the job helpers reset them. Schema
+      #   changes (db_strategy: :reset) share as well: they roll back with the savepoint.
       def for?(metadata)
-        metadata[:type] == :playwright && metadata.fetch(:set_up, true) && !metadata[:performs_jobs]
+        TYPES.include?(metadata[:type]) && metadata.fetch(:set_up, true) && !metadata[:performs_jobs]
       end
 
       def shares?(example)
@@ -52,6 +55,11 @@ module PlaywrightNative
         Setting.reload
 
         Rake::Task['zammad:setup:auto_wizard'].execute if !Setting.get('system_init_done')
+      ensure
+        # The wizard leaves its user and model events on the thread, else only the first
+        #   example after a setup would see them.
+        UserInfo.current_user_id = nil
+        TransactionDispatcher.reset
       end
 
       # A reconnect ends the transaction and the setup with it, a failed statement outside of a
@@ -121,6 +129,10 @@ RSpec.configure do |config|
     end
 
     example.run
+
+    # Work of the app that ends after the example's rollback lands in the shared transaction.
+    #   A pending example keeps its failure apart from the exception.
+    PlaywrightNative::SharedSetup.close if example.exception || example.execution_result.pending_exception
   end
 
   # The job helpers clear the jobs and their locks in an around hook outside of this one

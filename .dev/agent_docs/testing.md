@@ -47,8 +47,9 @@ it: the run aborts when the database name does not contain `test`.
   a User, Symbol, or lambda
 - `performs_jobs: true` — required to run ActiveJob jobs
   outside of `spec/jobs/`
-- `db_strategy: :reset` — reset database after examples that modify
-  the schema
+- `db_strategy: :reset` — for examples that change the schema: the change
+  rolls back with the example, the strategy resets the cached column
+  information afterwards
 
 `PasswordHash.crypt` hashes each distinct password only once per process
 (`spec/support/password_hash_memo.rb`). Specs of `PasswordHash` itself, and
@@ -72,6 +73,15 @@ TEST_BROWSER_HEADLESS=1 RAILS_ENV=test VITE_TEST_MODE=1 bundle exec rspec spec/s
 To prove a flaky system spec stable, loop it in CI with the push option
 `-o ci.variable="BROWSER_TEST_FILTER=spec/system/path/to/file_spec.rb"`
 (see `doc/developer_manual/cookbook/how-to-run-filtered-ci-pipelines.md`).
+
+The system is set up once per process, for Playwright and Capybara specs
+alike, in a transaction that stays open; each example is a savepoint inside it
+(sequences are not rolled back), `db_strategy: :reset` examples included:
+their schema changes roll back with the savepoint. A group or example with
+`set_up: false` or of another type ends it, and so do a failed example and
+every run of context hooks (also of the configuration and of gems); the next
+browser example sets up again. `performs_jobs: true` examples and browser groups inside a group of
+another kind or a `set_up: false` group set up in every example.
 
 ### Stale legacy assets
 
@@ -127,14 +137,8 @@ Capybara replaces its Capybara version, never keep both.
   `in_own_browser(name:) { … }` is the same without a sign-in, e.g. for the
   visitor of a chat widget. The old chat widget also needs `websocket: true`,
   which starts the legacy websocket server on `WS_PORT`.
-- The system is set up once per process, in a transaction that stays open;
-  each example is a savepoint inside it (sequences are not rolled back). A
-  group or example with `set_up: false` or of another type ends it, and so
-  does every run of context hooks (also of the configuration and of gems);
-  the next native example sets up again. `performs_jobs: true` examples and
-  native groups inside a group of another kind or a `set_up: false` group
-  set up in every example. The `authenticated_as` user gets no password:
-  give it one for the login form.
+- The `authenticated_as` user gets no password: give it one for the login
+  form.
 - Page areas: `main_content`, `content_header`, `page_navigation`,
   `main_sidebar`, `taskbar_tabs`, `taskbar_tab(title)`, `content_sidebar`,
   `user_menu(user)`, `notifications_button`, `flyout(title)`,

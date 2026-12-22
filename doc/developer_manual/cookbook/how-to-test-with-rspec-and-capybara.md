@@ -120,10 +120,18 @@ Browser in CI is not affected.
 
 Example usage: `Rspec.describe :example, time_zone: 'Vilnius/Lithuania'`
 
+### `set_up`
+
+The examples run against a system set up by the auto wizard (`contrib/auto_wizard_test.json`). It runs once per process,
+in a transaction that stays open, and the examples share it with the native Playwright examples, see
+[Set-up system and isolation](how-to-test-with-playwright.md#set-up-system-and-isolation). `set_up: false` skips it, e.g.
+for the getting started wizard.
+
 ### `db_strategy: :reset`
 
-RSpec resets database using transaction after each example. But PostgreSQL can't handle some changes (e.g. altering schema)
-this way. Use `db_strategy: :reset` to reset database schema after each example.
+Examples that change the database schema (e.g. through `ObjectManager::Attribute.migration_execute`) need
+`db_strategy: :reset`. The schema change is rolled back with the transaction of the example, the strategy resets the
+cached column information of the models afterwards.
 
 Example usage: `Rspec.describe :example, db_strategy: :reset`
 
