@@ -25,14 +25,32 @@ RSpec.describe Gql::Queries::AutocompleteSearch::Agent, authenticated_as: :agent
         }
       QUERY
     end
-    let(:variables)    { { input: { query: query_string, limit: limit, exceptInternalId: except } } }
-    let(:query_string) { agents.last.lastname }
-    let(:limit)        { nil }
-    let(:except)       { nil }
+    let(:variables)       { { input: { query: query_string, limit: limit, exceptInternalId: except, organizationId: organization_id }.compact } }
+    let(:query_string)    { agents.last.lastname }
+    let(:limit)           { nil }
+    let(:except)          { nil }
+    let(:organization_id) { nil }
 
     before do
       agents && customers
       gql.execute(query, variables: variables)
+    end
+
+    context 'when limited to the members of an organization' do
+      let(:organization)    { create(:organization) }
+      let(:organization_id) { gql.id(organization) }
+      let(:agents) do
+        [
+          create(:agent, lastname: 'AutocompleteSearch', organization:),
+          create(:agent, lastname: 'AutocompleteSearch', organization: create(:organization), organizations: [organization]),
+          create(:agent, lastname: 'AutocompleteSearch'),
+        ]
+      end
+      let(:customers) { create_list(:customer, 1, lastname: 'AutocompleteSearch', organization:) } # must not be found
+
+      it 'finds its agents only' do
+        expect(gql.result.data.pluck('value')).to contain_exactly(agents.first.id, agents.second.id)
+      end
     end
 
     context 'without limit' do

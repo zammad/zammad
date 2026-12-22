@@ -203,10 +203,7 @@ returns
 =end
 
     def search(params)
-      # It's possible to search objects that don't have .search_preferences method.
-      # However, if .search_preferences exist and return falsey value, search is not authorized in a given context!
-      # Thus we need to check if method exist instead of using try()!
-      return if defined?(search_preferences) && !search_preferences(params[:current_user])
+      return if !search_permitted?(params)
 
       params = search_build_params(params)
 
@@ -223,6 +220,13 @@ returns
                                  end
 
       search_result(params, object_ids, object_count)
+    end
+
+    def search_permitted?(params)
+      # It's possible to search objects that don't have .search_preferences method.
+      # However, if .search_preferences exist and return falsey value, search is not authorized in a given context!
+      # Thus we need to check if method exist instead of using try()!
+      !defined?(search_preferences) || search_preferences(params[:current_user])
     end
 
     # Whether a search with these params runs on the search index, rather than on the database.

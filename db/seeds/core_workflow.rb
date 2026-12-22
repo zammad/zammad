@@ -61,6 +61,26 @@ CoreWorkflow.create_if_not_exists(
   updated_by_id:   1,
 )
 CoreWorkflow.create_if_not_exists(
+  name:            'base - admin organization sharing',
+  object:          'Organization',
+  condition_saved: {
+    'custom.module': {
+      operator: 'match all modules',
+      value:    [
+        'CoreWorkflow::Custom::AdminOrganizationSharing',
+      ],
+    },
+  },
+  perform:         {
+    'custom.module': {
+      execute: ['CoreWorkflow::Custom::AdminOrganizationSharing']
+    },
+  },
+  changeable:      false,
+  created_by_id:   1,
+  updated_by_id:   1,
+)
+CoreWorkflow.create_if_not_exists(
   name:            'base - core workflow',
   object:          'CoreWorkflow',
   condition_saved: {

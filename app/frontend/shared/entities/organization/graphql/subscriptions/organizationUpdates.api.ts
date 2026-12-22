@@ -12,6 +12,12 @@ export const OrganizationUpdatesDocument = gql`
     organization {
       ...organizationAttributes
       ...organizationMembersWithFetchMore
+      sharingRoles {
+        totalCount
+      }
+      sharingMembers {
+        totalCount
+      }
       policy {
         update
       }

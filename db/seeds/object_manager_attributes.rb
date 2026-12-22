@@ -1779,23 +1779,30 @@ ObjectManager::Attribute.add(
   position:    200,
 )
 
+sharing_mode_options = {
+  none:       __('None'),
+  per_role:   __('Per role'),
+  per_member: __('Per member'),
+  everyone:   __('Everyone'),
+}
+
 ObjectManager::Attribute.add(
   force:       true,
   object:      'Organization',
-  name:        'shared',
-  display:     __('Shared organization'),
-  data_type:   'boolean',
+  name:        'sharing_mode',
+  display:     __('Ticket sharing'),
+  data_type:   'select',
   data_option: {
-    null:       true,
-    default:    true,
-    note:       __("Customers in the organization can view each other's items."),
-    item_class: 'formGroup--halfSize',
-    options:    {
-      true:  'yes',
-      false: 'no',
-    },
-    translate:  true,
-    permission: ['admin.organization'],
+    default:            'none',
+    options:            sharing_mode_options,
+    # The desktop and mobile apps print a select from its historical options only.
+    historical_options: sharing_mode_options,
+    nulloption:         false,
+    null:               false,
+    note:               __('Which users of the organization can see and update the tickets of its other members.'),
+    item_class:         'formGroup--halfSize',
+    translate:          true,
+    permission:         ['admin.organization'],
   },
   editable:    false,
   internal:    true,
@@ -1812,18 +1819,15 @@ ObjectManager::Attribute.add(
       },
     },
     view:   {
-      'ticket.agent'    => {
+      'admin.organization' => {
         shown: true,
-      },
-      'ticket.customer' => {
-        shown: false,
       },
     },
   },
   to_create:   false,
   to_migrate:  false,
   to_delete:   false,
-  position:    1400,
+  position:    1401,
 )
 
 ObjectManager::Attribute.add(

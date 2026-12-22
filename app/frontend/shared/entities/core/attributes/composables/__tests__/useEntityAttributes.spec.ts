@@ -50,7 +50,7 @@ describe('Object Manager Frontend Attributes Store', () => {
       expect(meta.screens.value).toEqual({
         view: [
           'name',
-          'shared',
+          'sharing_mode',
           'domain_assignment',
           'domain',
           'note',
@@ -60,7 +60,7 @@ describe('Object Manager Frontend Attributes Store', () => {
         ],
         edit: [
           'name',
-          'shared',
+          'sharing_mode',
           'domain_assignment',
           'domain',
           'note',
@@ -99,6 +99,24 @@ describe('Object Manager Frontend Attributes Store', () => {
         isStatic: true,
         isInternal: true,
       })
+    })
+  })
+
+  it('keeps the ticket sharing selections out of the form fields and the filters', async () => {
+    await scope.run(async () => {
+      const meta = await getMeta()
+
+      expect(meta.attributesLookup.value.has('sharing_role_ids')).toBe(true)
+      expect(meta.attributesLookup.value.has('sharing_member_ids')).toBe(true)
+
+      expect(meta.formFieldAttributesLookup.value.has('sharing_role_ids')).toBe(false)
+      expect(meta.formFieldAttributesLookup.value.has('sharing_member_ids')).toBe(false)
+
+      const filterNames = meta.filterAttributes.value.map((attribute) => attribute.name)
+
+      expect(filterNames).toContain('organization.created_by_id')
+      expect(filterNames).not.toContain('organization.sharing_role_ids')
+      expect(filterNames).not.toContain('organization.sharing_member_ids')
     })
   })
 })

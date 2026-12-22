@@ -8,9 +8,9 @@ class Sequencer::Unit::Import::Zendesk::Organization::Mapping < Sequencer::Unit:
   def process
     provide_mapped do
       {
-        name:   resource.name,
-        note:   resource.note,
-        shared: resource.shared_tickets,
+        name:         resource.name,
+        note:         resource.note,
+        sharing_mode: resource.shared_tickets ? 'everyone' : 'none',
       }
     end
   end

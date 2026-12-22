@@ -62,7 +62,7 @@ class User < ApplicationModel
   before_save       :ensure_notification_preferences, if: :reset_notification_config_before_save
   before_create     :validate_preferences, :domain_based_assignment, :set_locale
   before_update     :validate_preferences, :reset_login_failed_after_password_change, :validate_agent_limit_by_attributes, :last_admin_check_by_attribute
-  before_destroy    :destroy_longer_required_objects, :destroy_move_dependency_ownership
+  before_destroy    :destroy_longer_required_objects, :destroy_move_dependency_ownership, :touch_sharing_organizations
   after_save        :track_caller_id_change
   after_commit      :update_caller_id
 
@@ -789,7 +789,7 @@ try to find correct name
   attr_accessor :skip_ensure_uniq_email, :name_from_channel_import
 
   def shared_organizations?
-    all_organizations.exists? shared: true
+    Organization.ticket_sharing_organization_ids(self).any?
   end
 
   def all_organizations
@@ -847,6 +847,12 @@ try to find correct name
   end
 
   private
+
+  # The foreign key removes the selection rows, but the organizations' cached association ids
+  #   expire only with their record.
+  def touch_sharing_organizations
+    Organization.joins(:sharing_members).where(users: { id: id }).find_each(&:touch)
+  end
 
   def organization_history_log(org, type)
     return if id.blank?

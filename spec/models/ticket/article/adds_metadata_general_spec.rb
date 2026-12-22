@@ -31,7 +31,7 @@ RSpec.describe Ticket::Article::AddsMetadataGeneral do
   end
 
   context 'when Agent-Customer in shared organization creates Article' do
-    let(:organization) { create(:organization, shared: true) }
+    let(:organization) { create(:organization, sharing_mode: 'everyone') }
     let(:agent_a) { create(:agent_and_customer, organization: organization) }
     let(:agent_b) { create(:agent_and_customer, organization: organization) }
     let(:group)   { create(:group) }
@@ -47,6 +47,40 @@ RSpec.describe Ticket::Article::AddsMetadataGeneral do
       article = create(:ticket_article, :inbound_web, ticket: ticket)
 
       expect(article.origin_by).to be_nil
+    end
+  end
+
+  context 'when Agent-Customer creates Article for a colleague', current_user_id: -> { agent_a.id } do
+    let(:organization) { create(:organization, sharing_mode: sharing_mode) }
+    let(:agent_a)      { create(:agent_and_customer, organization: organization) }
+    let(:agent_b)      { create(:agent_and_customer, organization: organization) }
+    let(:group)        { create(:group) }
+    let(:ticket)       { create(:ticket, group: group, owner: agent_a, customer: agent_b) }
+    let(:article)      { create(:ticket_article, :inbound_web, ticket: ticket) }
+
+    before do
+      [agent_a, agent_b].each do |elem|
+        elem.user_groups.create group: group, access: 'create'
+      end
+    end
+
+    # The author needs no grant of their own: any sharing makes them a colleague.
+    %w[per_role per_member].each do |mode|
+      context "with sharing mode #{mode} and no grant" do
+        let(:sharing_mode) { mode }
+
+        it 'leaves #origin_by empty' do
+          expect(article.origin_by).to be_nil
+        end
+      end
+    end
+
+    context 'with sharing mode none' do
+      let(:sharing_mode) { 'none' }
+
+      it 'sets #origin_by to the customer' do
+        expect(article.origin_by).to eq(agent_b)
+      end
     end
   end
 

@@ -11,6 +11,15 @@ export default (parent: any): DeepPartial<Organization> => {
     id: convertToGraphQLId('Organization', 1),
     domain: faker.internet.domainName(),
     objectAttributeValues: [],
+    sharingRoles: {
+      edges: [],
+      totalCount: 0,
+    },
+    // a generated selected member would join the organization's members
+    sharingMembers: {
+      edges: [],
+      totalCount: 0,
+    },
   }
   // to not go into an infine loop
   if (parent?.__typename === 'User') {

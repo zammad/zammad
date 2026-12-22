@@ -70,6 +70,7 @@ useInlineEditable(props, fields)
             :config="entityAttributesConfig"
             :mode="mode"
             :inline-editable="inlineEditable"
+            :object="object"
           />
         </CommonLink>
         <Component
@@ -80,6 +81,7 @@ useInlineEditable(props, fields)
           :config="entityAttributesConfig"
           :mode="mode"
           :inline-editable="inlineEditable"
+          :object="object"
         />
       </Component>
     </template>

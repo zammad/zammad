@@ -13,6 +13,14 @@ class TriggerWebhookJob::RecordPayload::Base
     authorizations
   ].freeze
 
+  # The selected roles and members stay out; the mode and the derived flag are handed to the receiver.
+  ORGANIZATION_ATTRIBUTE_FILTER = %w[
+    sharing_role_ids
+    sharing_roles
+    sharing_member_ids
+    sharing_members
+  ].freeze
+
   attr_reader :record
 
   def initialize(record)
@@ -47,9 +55,18 @@ class TriggerWebhookJob::RecordPayload::Base
     return {} if record.blank?
 
     attributes = attributes_with_association_names(record)
+    return organization_attributes(record, attributes) if record.instance_of?(::Organization)
     return attributes if !record.instance_of?(::User)
 
     attributes.except(*USER_ATTRIBUTE_FILTER)
+  end
+
+  # Set here, as the attributes of a context without a user leave out the ticket sharing altogether.
+  def organization_attributes(record, attributes)
+    attributes
+      .except(*ORGANIZATION_ATTRIBUTE_FILTER)
+      .merge('shared' => record.shared?, 'sharing_mode' => record.sharing_mode)
+      .sort.to_h
   end
 
   def attributes_with_association_names(record)

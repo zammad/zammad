@@ -821,7 +821,7 @@ AAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO
   end
 
   describe 'POST /api/v1/ticket_articles as an agent without access to the group of the ticket', authenticated_as: :agent_customer do
-    let(:organization) { create(:organization, shared: true) }
+    let(:organization) { create(:organization, sharing_mode: 'everyone') }
     let(:ticket)       { create(:ticket, group: group, customer: create(:customer, organization: organization)) }
 
     let(:agent_customer) do

@@ -260,6 +260,11 @@ returns
     }
   end
 
+  # Attributes whose changes the given user may not see in the history of this object.
+  def history_attributes_hidden_for(_user)
+    []
+  end
+
   def history_relation_object
     @history_relation_object ||= self.class.instance_variable_get(:@history_relation_object) || []
   end

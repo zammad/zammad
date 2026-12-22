@@ -32,7 +32,7 @@ RSpec.describe 'Mobile > Ticket > Update', app: :mobile, authenticated_as: :agen
   #  - policy says that only agent with "read" access, but not "change" access can view this
   #  - if user can view ticket, he can also change it
   context 'when user cannot update ticket', authenticated_as: :viewer do
-    let(:organization) { create(:organization, shared: true) }
+    let(:organization) { create(:organization, sharing_mode: 'everyone') }
     let(:viewer) do
       user = create(:agent, groups: [group], organization: organization)
       user.group_names_access_map = {

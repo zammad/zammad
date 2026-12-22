@@ -174,7 +174,7 @@ class CreateBase < ActiveRecord::Migration[4.2]
 
     create_table :organizations do |t|
       t.string :name,                   limit: 150, null: false
-      t.boolean :shared,                            null: false, default: true
+      t.string :sharing_mode,           limit: 50,  null: false, default: 'none'
       t.string :domain,                 limit: 250, null: true,  default: ''
       t.boolean :domain_assignment,                 null: false, default: false
       t.boolean :active,                            null: false, default: true
@@ -230,6 +230,18 @@ class CreateBase < ActiveRecord::Migration[4.2]
     add_index :organizations_users, [:organization_id]
     add_foreign_key :organizations_users, :users
     add_foreign_key :organizations_users, :organizations
+
+    create_table :organizations_sharing_roles, id: false do |t|
+      t.references :organization, null: false, foreign_key: { on_delete: :cascade }, index: false
+      t.references :role,         null: false, foreign_key: { on_delete: :cascade }, index: true
+    end
+    add_index :organizations_sharing_roles, %i[organization_id role_id], unique: true, name: 'index_organizations_sharing_roles_on_org_id_and_role_id'
+
+    create_table :organizations_sharing_members, id: false do |t|
+      t.references :organization, null: false, foreign_key: { on_delete: :cascade }, index: false
+      t.references :user,         null: false, foreign_key: { on_delete: :cascade }, index: true
+    end
+    add_index :organizations_sharing_members, %i[organization_id user_id], unique: true, name: 'index_organizations_sharing_members_on_org_id_and_user_id'
 
     create_table :authorizations do |t|
       t.string :provider,             limit: 250, null: false

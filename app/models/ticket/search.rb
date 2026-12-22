@@ -132,7 +132,7 @@ returns if user has no permissions to search
         query_or.push(access_condition)
       end
       if search_customer_access?(params)
-        organizations_query = params[:current_user].all_organizations.where(shared: true).map { |row| "organization_id:#{row.id}" }.join(' OR ')
+        organizations_query = Organization.ticket_sharing_organization_ids(params[:current_user]).map { |id| "organization_id:#{id}" }.join(' OR ')
         access_condition    = if organizations_query.present?
                                 {
                                   'query_string' => { 'query' => "customer_id:#{params[:current_user].id} OR #{organizations_query}" }

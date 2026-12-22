@@ -16,6 +16,11 @@ class App extends Spine.Controller
       attributes = {}
       if object.constructor.attributesGet
         attributes = object.constructor.attributesGet()
+
+    # The views of a single object may print a value with more than the attribute holds; a table keeps it plain.
+    if !table
+      printed = object.viewPrintAttribute?(attributeName, attributes)
+      return printed if printed?
     attributeConfig = attributes[attributeName]
     value           = object[attributeName]
     valueRef        = undefined

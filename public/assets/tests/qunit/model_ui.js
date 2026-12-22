@@ -207,4 +207,30 @@ window.onload = function() {
     user.active = null
     assert.equal( App.viewPrint(user, 'active'), '-')
   })
+
+  QUnit.test("Organization sharing mode is printed with the number of selected roles or members", assert => {
+    App.i18n.set('en-us')
+
+    App.Organization.configure_attributes.push({
+      name: 'sharing_mode',
+      display: 'Ticket sharing',
+      tag: 'select',
+      options: { none: 'None', per_role: 'Per role', per_member: 'Per member', everyone: 'Everyone' },
+      translate: true,
+    })
+
+    App.Organization.refresh([
+      { id: 1, name: 'Per role', sharing_mode: 'per_role', sharing_role_ids: [1, 2], sharing_member_ids: [] },
+      { id: 2, name: 'Per member', sharing_mode: 'per_member', sharing_role_ids: [], sharing_member_ids: [] },
+      { id: 3, name: 'Everyone', sharing_mode: 'everyone', sharing_role_ids: [], sharing_member_ids: [] },
+      { id: 4, name: 'None', sharing_mode: 'none', sharing_role_ids: [], sharing_member_ids: [] },
+    ])
+
+    assert.equal(App.viewPrint(App.Organization.find(1), 'sharing_mode'), 'Per role (2)')
+    assert.equal(App.viewPrint(App.Organization.find(2), 'sharing_mode'), 'Per member (0)')
+    assert.equal(App.viewPrint(App.Organization.find(3), 'sharing_mode'), 'Everyone')
+    assert.equal(App.viewPrint(App.Organization.find(4), 'sharing_mode'), 'None')
+    assert.equal(App.viewPrint(App.Organization.find(1), 'sharing_mode', undefined, true), 'Per role', 'a table prints the mode alone')
+    assert.equal(App.viewPrint(App.Organization.find(1), 'name'), 'Per role', 'other attributes are printed as before')
+  })
 }

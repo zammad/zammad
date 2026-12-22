@@ -90,5 +90,32 @@ RSpec.describe Service::History::List, current_user_id: -> { user.id } do
         )
       end
     end
+
+    context 'when the ticket sharing of the organization was changed' do
+      subject(:attributes) { described_class.with_current_user(user).execute(object:).pluck(:attribute) }
+
+      let(:sharing_attributes) { %w[sharing_mode sharing_roles sharing_members] }
+
+      before do
+        object.update!(sharing_mode: 'per_role', sharing_roles: [create(:role, :customer)])
+        object.update!(sharing_mode: 'per_member', sharing_members: [create(:customer, organization: object)], note: 'Changed')
+      end
+
+      context 'with an admin of organizations' do
+        let(:user) { create(:agent, roles: [Role.find_by(name: 'Agent'), create(:role, permission_names: 'admin.organization')]) }
+
+        it 'lists the changes of the ticket sharing' do
+          expect(attributes).to include(*sharing_attributes, 'note')
+        end
+      end
+
+      context 'with an agent' do
+        let(:user) { create(:agent) }
+
+        it 'leaves out the changes of the ticket sharing' do
+          expect(attributes).to include('note').and(not_include(*sharing_attributes))
+        end
+      end
+    end
   end
 end

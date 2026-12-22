@@ -76,49 +76,6 @@ that send SMS notifications keep working without changes.
 
 **Related issue:** [#6521](https://github.com/zammad/zammad/issues/6521)
 
-### The organization `shared` attribute will be replaced by a sharing mode
-
-**Who is affected?** API clients, imports, integrations and third-party packages that read or write the
-`shared` attribute of organizations, create organizations without setting it, or create conditions on
-it.
-
-The "Shared organization" setting is a boolean today: `true` lets every customer of the organization see
-and update the tickets of all other members, and `false` limits customers to their own tickets. Starting
-with Zammad 7.4, it will be replaced with a sharing mode offering four modes, "None", "Per role",
-"Per member" and "Everyone", so that wider ticket visibility can be granted to selected roles or
-customers only. For the attribute this means:
-
-- The sharing mode will be stored in a new attribute `sharing_mode` with the values `none`, `per_role`,
-  `per_member` and `everyone`, and the selected roles or members will be stored and returned through the
-  API with it. The `shared` database column and the `shared` field of the GraphQL API will be removed.
-- The REST API will keep `shared` beside `sharing_mode`, as a boolean derived from the mode. Reads will
-  return `false` for "None" and `true` for every other mode, so `true` will no longer mean that every
-  member sees the tickets of all other members: under "Per role" and "Per member" only the selected ones
-  will.
-- Writing `false` to `shared` through the REST API will set the mode to "None", and writing `true` will
-  set it to "Everyone", also for an organization set to "Per role" or "Per member", whose selected roles
-  or members will then be discarded. When a request carries both attributes, `sharing_mode` will decide
-  and `shared` will be ignored. The CSV import of organizations will accept a `shared` column by the same
-  rule.
-- Organizations created without `shared` and `sharing_mode` will default to "None" instead of today's
-  `true`, so their customers will no longer see each other's tickets.
-- `sharing_mode`, its selections and `shared` will be readable and writable only by users with the
-  `admin.organization` permission, in every interface and through the API. Agents without that
-  permission, who receive the flag in API responses today, and customers will no longer receive them.
-
-Existing organizations will be migrated automatically (`true` becomes "Everyone", `false` becomes
-"None"), and so will stored conditions on "Organization › Shared organization" in overviews, triggers,
-SLAs, scheduler jobs, core workflows, report profiles and settings, together with core workflow actions
-on it. Conditions created through the API afterwards will have to use `sharing_mode`.
-
-⚠️ Before updating to Zammad 7.4, set `shared` explicitly when creating organizations whose customers
-should see each other's tickets, and run clients and imports with an account that has the
-`admin.organization` permission. With the update, switch GraphQL clients and code that reads the database
-column to `sharing_mode`, and make sure REST clients no longer write `shared: true` back to organizations
-that use "Per role" or "Per member".
-
-**Related issue:** [#6364](https://github.com/zammad/zammad/issues/6364)
-
 ### `String#utf8_encode` and `Object#to_utf8` will be removed
 
 **Who is affected?** Developers of third-party packages, patches or add-ons that still call
@@ -276,6 +233,65 @@ breaking the installation.
 Zammad 7.4.
 
 **Related issue:** [#6664](https://github.com/zammad/zammad/issues/6664)
+
+### The organization `shared` attribute was replaced by a sharing mode
+
+**Who is affected?** API clients, imports, integrations, webhook receivers and third-party packages that
+read or write the `shared` attribute of organizations, create organizations without setting it, or
+create conditions on it, and admins who use it in placeholders.
+
+The "Shared organization" setting was a boolean: `true` let every customer of the organization see and
+update the tickets of all other members, and `false` limited customers to their own tickets. It was
+replaced with a sharing mode offering four modes, "None", "Per role", "Per member" and "Everyone", so
+that wider ticket visibility can be granted to selected roles or customers only. For the attribute this
+means:
+
+- The sharing mode is stored in a new attribute `sharing_mode` with the values `none`, `per_role`,
+  `per_member` and `everyone`, and the selected roles or members are stored and returned through the API
+  with it. The `shared` database column and the `shared` field of the GraphQL API were removed.
+- The REST API keeps `shared` beside `sharing_mode`, as a boolean derived from the mode. Reads return
+  `false` for "None" and `true` for every other mode, so `true` no longer means that every member sees
+  the tickets of all other members: under "Per role" and "Per member" only the selected ones do.
+- Writing `false` to `shared` through the REST API sets the mode to "None", and writing `true` sets it to
+  "Everyone", also for an organization set to "Per role" or "Per member", whose selected roles or members
+  are then discarded. When a request carries both attributes, `sharing_mode` decides and `shared` is
+  ignored.
+- Organizations created without `shared` and `sharing_mode` default to "None" instead of the former
+  `true`, so their customers no longer see each other's tickets. On new installations, this also applies
+  to the demo organization "Zammad Foundation".
+- `sharing_mode`, its selections and `shared` are readable and writable only by users with the
+  `admin.organization` permission, in every interface and through the API. Agents without that
+  permission, who received the flag in API responses before, and customers no longer receive them.
+  Through the REST API and the CSV import, a client without the permission that sends back the values it
+  read keeps working: values equal to the stored ones are ignored, also `shared: true` for an
+  organization set to "Per role" or "Per member", and only an actual change is rejected. The GraphQL API
+  rejects any sharing field from a user without the permission, even one equal to the stored value.
+- The CSV export and the import example of organizations list `sharing_mode` instead of `shared`. The CSV
+  import still accepts a `shared` column, by the same rules as the REST API: a row that changes the
+  sharing fails when the importing user lacks the `admin.organization` permission.
+- Webhook payloads and placeholders (`#{ticket.organization.shared}` and the like, in trigger
+  notifications, text modules, signatures, link templates and custom webhook payloads) keep `shared` by
+  the same rule and gained `sharing_mode`, so there too `true` no longer means that every member sees all
+  tickets. They are the one exception to the permission rule: Zammad fills them in whoever receives the
+  result. The selected roles and members are never part of them. Only in the legacy interface, where text
+  modules and signatures are filled in by the browser, do the two placeholders resolve for agents with
+  the `admin.organization` permission only, and show "-" for others.
+
+Existing organizations were migrated automatically (`true` became "Everyone", `false` became "None"), and
+so were stored conditions on "Organization › Shared organization" in overviews, triggers, SLAs, scheduler
+jobs, core workflows, report profiles and settings, together with core workflow actions on it. Conditions
+created through the API have to use `sharing_mode`. Conditions that are evaluated on the search index,
+such as those of report profiles, and searches for `sharing_mode` match only once the search index has
+been rebuilt.
+
+⚠️ Switch GraphQL clients and code that reads the database column to `sharing_mode`, run REST clients and
+imports that write the sharing with an account that has the `admin.organization` permission, set the
+sharing explicitly when creating organizations whose customers should see each other's tickets, make sure
+REST clients no longer write `shared: true` back to organizations that use "Per role" or "Per member", and
+check webhook receivers and placeholders that rely on `shared`. Rebuild the search index after the update:
+`zammad run rake zammad:searchindex:rebuild`
+
+**Related issue:** [#6364](https://github.com/zammad/zammad/issues/6364)
 
 ### Zammad removed `'unsafe-eval'` from its production Content Security Policy
 

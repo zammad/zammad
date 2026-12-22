@@ -8,7 +8,7 @@ import { waitUntil } from '#tests/support/utils.ts'
 
 import { OrganizationDocument } from '#shared/entities/organization/graphql/queries/organization.api.ts'
 import { OrganizationUpdatesDocument } from '#shared/entities/organization/graphql/subscriptions/organizationUpdates.api.ts'
-import type { OrganizationQuery } from '#shared/graphql/types.ts'
+import { EnumOrganizationSharingMode, type OrganizationQuery } from '#shared/graphql/types.ts'
 import type { ConfidentTake } from '#shared/types/utils.ts'
 
 import {
@@ -92,6 +92,28 @@ describe('static organization', () => {
     })
 
     expect(view.getByText('Updated Organization')).toBeInTheDocument()
+  })
+
+  it('shows the sharing mode with the number of selected members', async () => {
+    const { view } = await visitTicketOrganization({
+      ...defaultOrganization(),
+      sharingMode: EnumOrganizationSharingMode.PerMember,
+      sharingMembers: { __typename: 'UserConnection', totalCount: 3 },
+    })
+
+    expect(view.getByRole('region', { name: 'Ticket sharing' })).toHaveTextContent('Per member (3)')
+  })
+
+  it('shows no sharing mode without the attribute', async () => {
+    const { view } = await visitTicketOrganization({
+      ...defaultOrganization(),
+      sharingMode: null,
+      sharingRoles: null,
+      sharingMembers: null,
+    })
+
+    expect(view.getByRole('region', { name: 'Note' })).toBeInTheDocument()
+    expect(view.queryByRole('region', { name: 'Ticket sharing' })).not.toBeInTheDocument()
   })
 
   it('shows organization members', async () => {

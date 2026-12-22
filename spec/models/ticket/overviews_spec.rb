@@ -378,6 +378,7 @@ RSpec.describe Ticket::Overviews do
     let(:organization1) do
       Organization.create_or_update(
         name:          'Overview Org',
+        sharing_mode:  'everyone',
         updated_at:    '2015-02-05 16:37:00',
         updated_by_id: 1,
         created_by_id: 1,
@@ -1011,6 +1012,7 @@ RSpec.describe Ticket::Overviews do
     let(:organization1) do
       Organization.create_or_update(
         name:          'Overview Org',
+        sharing_mode:  'everyone',
         updated_at:    '2015-02-05 16:37:00',
         updated_by_id: 1,
         created_by_id: 1,

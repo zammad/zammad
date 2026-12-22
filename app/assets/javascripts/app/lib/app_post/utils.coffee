@@ -915,7 +915,10 @@ class App.Utils
       levels  = key.split(/\./)
       dataRef = objects
       dataRefLast = undefined
-      for level in levels
+      for level, position in levels
+        if App.Utils.replaceTagsWithheld(dataRef, levels[position - 1], level)
+          dataRef = ''
+          break
         if _.isObject(dataRef) && dataRef && level of dataRef
           dataRefLast = dataRef
           dataRef = dataRef[level]
@@ -1001,6 +1004,15 @@ class App.Utils
       value = encodeURIComponent(value) if encodeLink
       value
     )
+
+  # A model keeps the attributes it lists in @replaceTagsWithheld out of placeholders, as if they were missing.
+  @replaceTagsWithheld: (object, objectName, attributeName) ->
+    className = object?.constructor?.className
+    if !className && objectName
+      className = objectName.charAt(0).toUpperCase() + objectName.slice(1)
+    return false if !className
+
+    _.contains(App[className]?.replaceTagsWithheld || [], attributeName)
 
   # string = App.Utils.removeEmptyLines(stringWithEmptyLines)
   @removeEmptyLines: (string) ->

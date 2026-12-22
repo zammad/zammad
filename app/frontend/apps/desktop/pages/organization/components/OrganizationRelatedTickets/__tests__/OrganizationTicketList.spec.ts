@@ -8,6 +8,7 @@ import { getTestRouter } from '#tests/support/components/renderComponent.ts'
 
 import { createDummyTicket } from '#shared/entities/ticket-article/__tests__/mocks/ticket.ts'
 import {
+  EnumOrganizationSharingMode,
   EnumTicketStateTypeCategory,
   type Organization,
   type TicketEdge,
@@ -29,7 +30,7 @@ const organization: Organization = {
   id: convertToGraphQLId('Organization', 1),
   internalId: 1,
   name: 'Zammad Foundation',
-  shared: true,
+  sharingMode: EnumOrganizationSharingMode.Everyone,
   policy: {
     update: true,
     destroy: false,

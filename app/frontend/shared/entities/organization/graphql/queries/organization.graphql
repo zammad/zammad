@@ -2,6 +2,12 @@ query organization($organizationId: ID!, $first: Int, $after: String) {
   organization(organizationId: $organizationId) {
     ...organizationAttributes
     ...organizationMembersWithFetchMore
+    sharingRoles {
+      totalCount
+    }
+    sharingMembers {
+      totalCount
+    }
     policy {
       update
     }

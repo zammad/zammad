@@ -6,7 +6,7 @@ export const OrganizationAttributesFragmentDoc = gql`
   id
   internalId
   name
-  shared
+  sharingMode
   domain
   domainAssignment
   active

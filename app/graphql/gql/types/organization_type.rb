@@ -15,7 +15,6 @@ module Gql::Types
     scoped_fields do
       field :name, String
       field :active, Boolean
-      field :shared, Boolean
       field :vip, Boolean
       field :domain, String
       field :domain_assignment, Boolean
@@ -25,6 +24,28 @@ module Gql::Types
       field :tickets_count, Gql::Types::TicketCountType, method: :itself
     end
 
+    field :sharing_mode, Gql::Types::Enum::OrganizationSharingModeType, description: 'Which users can see the tickets of the other members, for admins of organizations only'
+    field :sharing_roles, Gql::Types::Organization::SharingRoleType.connection_type, description: 'Roles selected for ticket sharing, for admins of organizations only'
+    field :sharing_members, Gql::Types::UserType.connection_type, description: 'Members selected for ticket sharing, for admins of organizations only'
+
     field :policy, Gql::Types::Policy::DefaultType, null: false, method: :itself
+
+    def sharing_mode
+      object.sharing_mode if sharing_visible?
+    end
+
+    def sharing_roles
+      object.sharing_roles.reorder(:name) if sharing_visible?
+    end
+
+    def sharing_members
+      object.sharing_members.reorder(:firstname, :lastname, :id) if sharing_visible?
+    end
+
+    private
+
+    def sharing_visible?
+      context.current_user.permissions?('admin.organization')
+    end
   end
 end

@@ -8,9 +8,13 @@ module PlaywrightNative
       within.locator('.formkit-outer', has: page.locator('label').get_by_text(label, exact: true)).filter(visible: true)
     end
 
-    # The selected options of a select, autocomplete or tree select.
+    # The selected options of a select, autocomplete or tree select, or the entries of a selection
+    #   list, which lists them outside of its add field.
     def selected_options(label, within: page)
-      field(label, within:).get_by_role('combobox').get_by_role('listitem')
+      outer = field(label, within:)
+      return outer.get_by_role('list', name: label).get_by_role('listitem') if selection_list?(outer)
+
+      outer.get_by_role('combobox').get_by_role('listitem')
     end
 
     def fill_field(label, value, within: page)
@@ -94,6 +98,10 @@ module PlaywrightNative
     end
 
     private
+
+    def selection_list?(outer)
+      outer.get_attribute('data-type') == 'selectionList'
+    end
 
     # Checked every frame, Playwright's expectations would wait up to a second between checks.
     def wait_for_quiet_forms

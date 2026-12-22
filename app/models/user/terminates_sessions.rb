@@ -23,6 +23,18 @@ module User::TerminatesSessions
     after_commit :terminate_sessions, on: :destroy
   end
 
+  class_methods do
+    # For a change that affects the memberships of many accounts at once, like the ticket sharing of
+    #   an organization: the accounts are not loaded, a connection is addressed by the id alone.
+    def note_membership_change_of(user_ids)
+      return if user_ids.blank?
+
+      current_transaction.after_commit do
+        user_ids.each { |id| ActionCable.server.remote_connections.where(current_user: instantiate('id' => id)).disconnect }
+      end
+    end
+  end
+
   # For the membership changes that leave no trace in saved_changes, like the ones written through
   #   an association.
   def note_membership_change(_record = nil)

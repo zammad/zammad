@@ -36,8 +36,9 @@ module Ticket::Article::AddsMetadataOriginById
   end
 
   def metadata_origin_by_customer_and_creator_colleagues?
-    created_by_organizations = created_by.all_organizations.where(shared: true)
-    customer_organizations   = ticket.customer.all_organizations.where(shared: true)
+    # Any sharing at all, not a grant of the author: a colleague counts without one.
+    created_by_organizations = created_by.all_organizations.where.not(sharing_mode: 'none')
+    customer_organizations   = ticket.customer.all_organizations.where.not(sharing_mode: 'none')
 
     created_by_organizations.ids.intersect? customer_organizations.ids
   end

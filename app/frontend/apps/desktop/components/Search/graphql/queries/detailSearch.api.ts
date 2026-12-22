@@ -74,7 +74,7 @@ export const DetailSearchDocument = gql`
         id
         internalId
         name
-        shared
+        sharingMode
         active
       }
       ... on ChatSession {

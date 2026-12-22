@@ -147,8 +147,8 @@ RSpec.describe 'HasSearchIndexBackend', performs_jobs: true, searchindex: true, 
   end
 
   describe 'Search doesnt show tickets belonging to secondary organization #4425' do
-    let(:organization_a) { create(:organization, shared: true) }
-    let(:organization_b) { create(:organization, shared: false) }
+    let(:organization_a) { create(:organization, sharing_mode: 'everyone') }
+    let(:organization_b) { create(:organization, sharing_mode: 'none') }
 
     let(:customer_a) { create(:customer, :with_org, organizations: [organization_a, organization_b]) }
     let(:customer_b) { create(:customer, :with_org, organizations: [organization_a, organization_b]) }

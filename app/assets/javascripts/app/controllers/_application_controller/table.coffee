@@ -679,6 +679,7 @@ class App.ControllerTable extends App.Controller
         callback: (id) =>
           item = @model.find(id)
           item.name = App.i18n.translatePlain('Clone: %s', item.name)
+          item.prepareClone?()
 
           if @cloneCallback
             @cloneCallback(item)

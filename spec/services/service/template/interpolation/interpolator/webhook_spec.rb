@@ -149,6 +149,30 @@ RSpec.describe Service::Template::Interpolation::Interpolator::Webhook do
       end
     end
 
+    context 'when the placeholder contains the ticket sharing of the organization' do
+      let(:organization) { create(:organization, sharing_mode: 'per_member') }
+      let(:ticket)       { create(:ticket, customer: create(:customer, organization:)) }
+      let(:template) do
+        {
+          'shared'       => '#{ticket.organization.shared}',
+          'sharing_mode' => '#{ticket.organization.sharing_mode}',
+          'members'      => '#{ticket.organization.sharing_members}',
+          'member_ids'   => '#{ticket.organization.sharing_member_ids}',
+        }.to_json
+      end
+
+      before { organization.update!(sharing_members: [ticket.customer]) }
+
+      it 'returns the flag and the mode, but no selection' do
+        expect(service_result).to eq(
+          'shared'       => true,
+          'sharing_mode' => 'per_member',
+          'members'      => '#{ticket.organization.sharing_members / no such method}',
+          'member_ids'   => '#{ticket.organization.sharing_member_ids / no such method}',
+        )
+      end
+    end
+
     context 'when the placeholder contains multiple valid object and method' do
       let(:template) do
         {
@@ -610,6 +634,12 @@ RSpec.describe Service::Template::Interpolation::Interpolator::Webhook do
     it 'returns a hash with the replacement variables', :aggregate_failures do
       expect(replacements).to be_a(Hash)
       expect(replacements.keys).to include(:article, :ticket, :notification, :webhook)
+    end
+
+    it 'offers the ticket sharing of the organization without its selection' do
+      expect(replacements[:'ticket.organization'])
+        .to include('shared', 'sharing_mode')
+        .and not_include('sharing_roles', 'sharing_role_ids', 'sharing_members', 'sharing_member_ids')
     end
   end
 end

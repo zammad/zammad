@@ -1362,7 +1362,7 @@ RSpec.describe Ticket, type: :model do
         let(:customer) { create(:customer, organization: organization) }
 
         context 'when Organization is shared' do
-          let(:organization) { create(:organization, shared: true) }
+          let(:organization) { create(:organization, sharing_mode: 'everyone') }
 
           context 'for unrelated Agent' do
             let(:current_user) { create(:agent) }
@@ -1384,7 +1384,7 @@ RSpec.describe Ticket, type: :model do
         end
 
         context 'when Organization is not shared' do
-          let(:organization) { create(:organization, shared: false) }
+          let(:organization) { create(:organization, sharing_mode: 'none') }
 
           context 'for unrelated Agent' do
             let(:current_user) { create(:agent) }

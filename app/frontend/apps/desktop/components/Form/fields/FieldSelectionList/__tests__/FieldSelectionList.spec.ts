@@ -15,6 +15,7 @@ import {
 } from '#shared/components/Form/fields/FieldCustomer/graphql/queries/autocompleteSearch/user.mocks.ts'
 import type { AutocompleteSearchUserEntry } from '#shared/graphql/types.ts'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
+import { i18n } from '#shared/i18n.ts'
 
 import type { SelectionListOption } from '../types.ts'
 
@@ -103,6 +104,29 @@ describe('Form - Field - SelectionList', () => {
     expect(view.getByRole('list', { name: 'Roles Selected 3' })).toHaveTextContent(
       'Logistics dispatch',
     )
+  })
+
+  it('shows the secondary text of a candidate in the add field', async () => {
+    const view = await renderSelectionList({ value: [3] })
+
+    const menu = await openAddField(view)
+
+    expect(
+      within(menu)
+        .getAllByRole('option')
+        .map((option) => option.textContent?.trim()),
+    ).toEqual(['Customer (12)', 'Customer team lead (2)', 'Logistics dispatch'])
+  })
+
+  it('translates the name of a candidate before its secondary text', async () => {
+    i18n.setTranslationMap(new Map([['Customer', 'Kunde']]))
+    onTestFinished(() => i18n.setTranslationMap(new Map()))
+
+    const view = await renderSelectionList({ value: [2, 3, 4] })
+
+    const menu = await openAddField(view)
+
+    expect(within(menu).getByRole('option')).toHaveTextContent('Kunde (12)')
   })
 
   it('offers only the candidates not selected yet', async () => {

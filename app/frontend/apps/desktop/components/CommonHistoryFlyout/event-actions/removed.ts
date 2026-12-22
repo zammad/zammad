@@ -1,11 +1,11 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import type { TicketArticle } from '#shared/graphql/types.ts'
-import { capitalize } from '#shared/utils/formatter.ts'
 import { textTruncate } from '#shared/utils/helpers.ts'
 
 import HistoryEventDetailsReaction from '../HistoryEventDetails/HistoryEventDetailsReaction.vue'
 import { getEntityNameFromObject } from '../utils/eventHelpers.ts'
+import { getAttributeNameFromEvent } from '../utils/historyEventAttributeNames.ts'
 
 import type { EventActionModule } from '../types.ts'
 
@@ -32,7 +32,7 @@ export default <EventActionModule>{
 
     return {
       entityName: getEntityNameFromObject(event.object),
-      attributeName: event.attribute ? capitalize(event.attribute) : '',
+      attributeName: getAttributeNameFromEvent(event),
       details,
     }
   },

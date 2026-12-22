@@ -4,4 +4,8 @@ class Service::Template::Interpolation::Engine::Track::Organization < Service::T
   def self.klass
     'Organization'
   end
+
+  def self.functions
+    super + %w[shared]
+  end
 end

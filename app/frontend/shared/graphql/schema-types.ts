@@ -391,6 +391,8 @@ export type AutocompleteSearchRecipientInput = {
   exceptInternalId?: InputMaybe<Scalars['Int']['input']>;
   /** Limit for the amount of entries */
   limit?: InputMaybe<Scalars['Int']['input']>;
+  /** Optional organization ID to find its members only, primary or secondary */
+  organizationId?: InputMaybe<Scalars['ID']['input']>;
   /** Query from the autocomplete field */
   query: Scalars['String']['input'];
 };
@@ -447,6 +449,8 @@ export type AutocompleteSearchUserInput = {
   exceptInternalId?: InputMaybe<Scalars['Int']['input']>;
   /** Limit for the amount of entries */
   limit?: InputMaybe<Scalars['Int']['input']>;
+  /** Optional organization ID to find its members only, primary or secondary */
+  organizationId?: InputMaybe<Scalars['ID']['input']>;
   /** Query from the autocomplete field */
   query: Scalars['String']['input'];
 };
@@ -1580,6 +1584,18 @@ export enum EnumOrderDirection {
   Ascending = 'ASCENDING',
   /** Sort with descending order */
   Descending = 'DESCENDING'
+}
+
+/** Which users of an organization can see and update the tickets of its other members */
+export enum EnumOrganizationSharingMode {
+  /** Every user of the organization. */
+  Everyone = 'everyone',
+  /** No user. */
+  None = 'none',
+  /** The selected members. */
+  PerMember = 'per_member',
+  /** Users with one of the selected roles. */
+  PerRole = 'per_role'
 }
 
 /** Different user access levels */
@@ -4282,7 +4298,12 @@ export type Organization = ObjectAttributeValuesInterface & {
   policy: PolicyDefault;
   /** Users assigned via secondary organization */
   secondaryMembers?: Maybe<UserConnection>;
-  shared?: Maybe<Scalars['Boolean']['output']>;
+  /** Members selected for ticket sharing, for admins of organizations only */
+  sharingMembers?: Maybe<UserConnection>;
+  /** Which users can see the tickets of the other members, for admins of organizations only */
+  sharingMode?: Maybe<EnumOrganizationSharingMode>;
+  /** Roles selected for ticket sharing, for admins of organizations only */
+  sharingRoles?: Maybe<OrganizationSharingRoleConnection>;
   ticketsCount?: Maybe<TicketCount>;
   /** Last update date/time of the record */
   updatedAt: Scalars['ISO8601DateTime']['output'];
@@ -4312,6 +4333,24 @@ export type OrganizationMembersArgs = {
 
 /** Organizations that users can belong to */
 export type OrganizationSecondaryMembersArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+/** Organizations that users can belong to */
+export type OrganizationSharingMembersArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+/** Organizations that users can belong to */
+export type OrganizationSharingRolesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
   first?: InputMaybe<Scalars['Int']['input']>;
@@ -4352,8 +4391,12 @@ export type OrganizationInput = {
   note?: InputMaybe<Scalars['String']['input']>;
   /** Additional custom attributes (names + values) */
   objectAttributeValues?: InputMaybe<Array<ObjectAttributeValueInput>>;
-  /** The organization shared flag */
-  shared?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The members selected for ticket sharing, for admins of organizations only */
+  sharingMemberIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** Which users can see the tickets of the other members, for admins of organizations only */
+  sharingMode?: InputMaybe<EnumOrganizationSharingMode>;
+  /** The roles selected for ticket sharing, for admins of organizations only */
+  sharingRoleIds?: InputMaybe<Array<Scalars['ID']['input']>>;
   /** The organization VIP flag */
   vip?: InputMaybe<Scalars['Boolean']['input']>;
 };
@@ -4365,6 +4408,35 @@ export type OrganizationNoteUpdatePayload = {
   errors?: Maybe<Array<UserError>>;
   /** The updated organization. */
   organization?: Maybe<Organization>;
+};
+
+/** A role selected for ticket sharing in an organization */
+export type OrganizationSharingRole = {
+  __typename?: 'OrganizationSharingRole';
+  id: Scalars['ID']['output'];
+  /** Internal database ID */
+  internalId: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+};
+
+/** The connection type for OrganizationSharingRole. */
+export type OrganizationSharingRoleConnection = {
+  __typename?: 'OrganizationSharingRoleConnection';
+  /** A list of edges. */
+  edges: Array<OrganizationSharingRoleEdge>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** Indicates the total number of available records. */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** An edge in a connection. */
+export type OrganizationSharingRoleEdge = {
+  __typename?: 'OrganizationSharingRoleEdge';
+  /** A cursor for use in pagination. */
+  cursor: Scalars['String']['output'];
+  /** The item at the end of the edge. */
+  node: OrganizationSharingRole;
 };
 
 /** Autogenerated return type of OrganizationUpdate. */

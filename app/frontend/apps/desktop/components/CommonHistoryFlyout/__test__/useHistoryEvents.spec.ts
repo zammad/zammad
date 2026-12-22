@@ -282,6 +282,33 @@ describe('useHistoryEvents', () => {
           details: 'dummy',
         })
       })
+
+      it('names a ticket sharing selection as the forms do', () => {
+        const event: HistoryRecordEvent = {
+          __typename: 'HistoryRecordEvent',
+          action: 'added',
+          createdAt: '2022-01-01T00:00:00Z',
+          changes: {
+            from: '',
+            to: 'Nicole Braun',
+          },
+          object: {
+            __typename: 'ObjectClass',
+            klass: 'Organization',
+          },
+          attribute: 'sharing_members',
+        }
+
+        const { getEventOutput } = useHistoryEvents()
+
+        expect(getEventOutput(event)).toEqual({
+          actionName: 'added',
+          component: undefined,
+          entityName: 'Organization',
+          attributeName: 'Shared with members',
+          details: 'Nicole Braun',
+        })
+      })
     })
 
     describe('checklist-item-checked', () => {
@@ -663,6 +690,32 @@ describe('useHistoryEvents', () => {
           attributeName: '',
           entityName: 'Checklist item',
           details: 'dummy',
+        })
+      })
+
+      it('names a ticket sharing selection as the forms do', () => {
+        const event: HistoryRecordEvent = {
+          __typename: 'HistoryRecordEvent',
+          action: 'removed',
+          createdAt: '2022-01-01T00:00:00Z',
+          changes: {
+            from: '',
+            to: 'Customer',
+          },
+          object: {
+            __typename: 'ObjectClass',
+            klass: 'Organization',
+          },
+          attribute: 'sharing_roles',
+        }
+
+        const { getEventOutput } = useHistoryEvents()
+
+        expect(getEventOutput(event)).toEqual({
+          actionName: 'removed',
+          attributeName: 'Shared with roles',
+          entityName: 'Organization',
+          details: 'Customer',
         })
       })
     })

@@ -1816,6 +1816,26 @@ QUnit.test("check replace tags", assert => {
   }
   verify = App.Utils.replaceTags(message, data)
   assert.equal(verify, result)
+
+  message = "#{ticket.organization.shared} #{ticket.organization.sharing_mode}"
+  result  = 'true per_member'
+  data    = { ticket: { organization: { shared: true, sharing_mode: 'per_member' } } }
+  verify  = App.Utils.replaceTags(message, data)
+  assert.equal(verify, result, 'ticket sharing of an admin of organizations')
+
+  result  = '- -'
+  data    = { ticket: { organization: { name: 'Org' } } }
+  verify  = App.Utils.replaceTags(message, data)
+  assert.equal(verify, result, 'ticket sharing of an agent without admin.organization')
+
+  message = "#{ticket.organization.sharing_member_ids} #{ticket.organization.sharing_member_ids.0} #{organization.sharing_role_ids}"
+  result  = '- - -'
+  data    = {
+    ticket:       { organization: { sharing_member_ids: [12, 13] } },
+    organization: new App.Organization({ id: 5, sharing_role_ids: [3] }),
+  }
+  verify  = App.Utils.replaceTags(message, data)
+  assert.equal(verify, result, 'selected members and roles of the ticket sharing')
 });
 
 // check attribute validation

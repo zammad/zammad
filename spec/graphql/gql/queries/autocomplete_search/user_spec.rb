@@ -5,9 +5,9 @@ require 'rails_helper'
 RSpec.describe Gql::Queries::AutocompleteSearch::User, authenticated_as: :agent, type: :graphql do
 
   context 'when searching for users' do
-    let(:agent)        { create(:agent) }
-    let(:users)        { create_list(:customer, 3, lastname: 'AutocompleteSearch') }
-    let(:query)        do
+    let(:agent) { create(:agent) }
+    let(:users) { create_list(:customer, 3, lastname: 'AutocompleteSearch') }
+    let(:query) do
       <<~QUERY
         query autocompleteSearchUser($input: AutocompleteSearchUserInput!)  {
           autocompleteSearchUser(input: $input) {
@@ -22,10 +22,11 @@ RSpec.describe Gql::Queries::AutocompleteSearch::User, authenticated_as: :agent,
         }
       QUERY
     end
-    let(:variables)    { { input: { query: query_string, limit: limit, exceptInternalId: except } } }
-    let(:query_string) { users.last.lastname }
-    let(:limit)        { nil }
-    let(:except)       { nil }
+    let(:variables) { { input: { query: query_string, limit: limit, exceptInternalId: except, organizationId: organization_id }.compact } }
+    let(:query_string)    { users.last.lastname }
+    let(:limit)           { nil }
+    let(:except)          { nil }
+    let(:organization_id) { nil }
 
     before do
       gql.execute(query, variables: variables)
@@ -101,6 +102,31 @@ RSpec.describe Gql::Queries::AutocompleteSearch::User, authenticated_as: :agent,
 
       it 'filters out provided user' do
         expect(gql.result.data).to eq([third_user_payload, second_user_payload])
+      end
+    end
+
+    context 'when limited to the members of an organization' do
+      let(:organization)    { create(:organization) }
+      let(:organization_id) { gql.id(organization) }
+
+      let(:users) do
+        [
+          create(:customer, lastname: 'AutocompleteSearch', organization:),
+          create(:customer, lastname: 'AutocompleteSearch', organization: create(:organization), organizations: [organization]),
+          create(:customer, lastname: 'AutocompleteSearch'),
+        ]
+      end
+
+      it 'finds its primary and secondary members only' do
+        expect(gql.result.data.pluck('value')).to contain_exactly(users.first.id, users.second.id)
+      end
+
+      context 'with an admin of organizations', authenticated_as: :organization_admin do
+        let(:organization_admin) { create(:user, roles: [create(:role, permission_names: 'admin.organization')]) }
+
+        it 'finds its primary and secondary members only' do
+          expect(gql.result.data.pluck('value')).to contain_exactly(users.first.id, users.second.id)
+        end
       end
     end
 

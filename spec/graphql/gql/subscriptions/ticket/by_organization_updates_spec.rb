@@ -106,7 +106,7 @@ RSpec.describe Gql::Subscriptions::Ticket::ByOrganizationUpdates, performs_jobs:
     end
 
     context 'when the organization has tickets only in inaccessible groups, but is shared and the agent belongs to it' do
-      let(:organization) { create(:organization, shared: true) }
+      let(:organization) { create(:organization, sharing_mode: 'everyone') }
       let(:agent_user)   { create(:agent_and_customer, groups: [group_a], organization: organization) }
 
       before do

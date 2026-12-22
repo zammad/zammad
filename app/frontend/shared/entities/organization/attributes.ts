@@ -40,5 +40,31 @@ export const clientAttributes: EntityClientAttributes = {
       isStatic: true,
       isInternal: true,
     },
+    // The ticket sharing selections are no object-manager attributes: the form updater delivers their
+    //   data and the forms name their own fields, these only submit them, as ids of their relation.
+    {
+      name: 'sharing_role_ids',
+      display: __('Roles'),
+      dataOption: {
+        relation: 'Role',
+        multiple: true,
+      },
+      dataType: 'multiselect',
+      isStatic: true,
+      isInternal: true,
+      isFilterable: false,
+    },
+    {
+      name: 'sharing_member_ids',
+      display: __('Members'),
+      dataOption: {
+        relation: 'User',
+        multiple: true,
+      },
+      dataType: 'autocompletion_ajax',
+      isStatic: true,
+      isInternal: true,
+      isFilterable: false,
+    },
   ],
 }

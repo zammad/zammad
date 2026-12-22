@@ -5,12 +5,13 @@ module Gql::Queries
 
     description 'Search for agents'
 
-    def find_users(query:, limit:)
+    def find_users(query:, limit:, organization: nil)
       ::User.search(
         query:,
         limit:,
-        current_user: context.current_user,
-        permissions:  ['ticket.agent'],
+        current_user:    context.current_user,
+        permissions:     ['ticket.agent'],
+        organization_id: organization&.id,
       )
     end
   end

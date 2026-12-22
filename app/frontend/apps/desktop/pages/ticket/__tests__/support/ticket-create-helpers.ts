@@ -10,6 +10,7 @@ import {
 import { mockFormUpdaterQuery } from '#shared/components/Form/graphql/queries/formUpdater.mocks.ts'
 import { mockOrganizationQuery } from '#shared/entities/organization/graphql/queries/organization.mocks.ts'
 import { mockUserQuery } from '#shared/entities/user/graphql/queries/user.mocks.ts'
+import { EnumOrganizationSharingMode } from '#shared/graphql/types.ts'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 import getUuid from '#shared/utils/getUuid.ts'
 
@@ -127,7 +128,7 @@ export const handleMockUserQuery = () => {
       organization: {
         id: convertToGraphQLId('Organization', 1),
         internalId: 1,
-        shared: null,
+        sharingMode: null,
         name: 'Zammad Foundation',
         active: true,
         vip: false,
@@ -154,7 +155,7 @@ export const handleMockOrganizationQuery = () => {
     organization: nullableMock({
       internalId: 1,
       name: 'Zammad Foundation',
-      shared: false,
+      sharingMode: EnumOrganizationSharingMode.None,
       domain: null,
       domainAssignment: false,
       allMembers: {

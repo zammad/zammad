@@ -39,7 +39,7 @@ class TicketPolicy < ApplicationPolicy
     def shared_organization_ids
       return [] if !user.permissions?('ticket.customer') || user.all_organization_ids.blank?
 
-      @shared_organization_ids ||= Organization.where(id: user.all_organization_ids, shared: true).pluck(:id)
+      @shared_organization_ids ||= Organization.ticket_sharing_organization_ids(user)
     end
 
     # #resolve is UNDEFINED BEHAVIOR for the abstract base class (but not its subclasses)

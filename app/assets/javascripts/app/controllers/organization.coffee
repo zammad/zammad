@@ -18,7 +18,7 @@ class Organization extends App.ControllerSubContent
       searchQuery: @search_query
       searchShortcuts: [
         { query: 'active:false', label: __('Inactive only') }
-        { query: 'shared:true', label: __('Shared organizations') }
+        { query: 'sharing_mode:(per_role OR per_member OR everyone)', label: __('Shared organizations') }
         { query: 'created_at:>now-1M', label: __('Created within last month') }
       ]
       pageData:

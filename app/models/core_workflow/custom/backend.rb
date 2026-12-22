@@ -44,6 +44,19 @@ class CoreWorkflow::Custom::Backend
     @result_object.user
   end
 
+  def form_updater?
+    @result_object.form_updater
+  end
+
+  # The validation of a save and the form updater of the apps request no assets.
+  def assets?
+    @result_object.assets != false
+  end
+
+  def last_changed_attribute
+    @condition_object.payload['last_changed_attribute']
+  end
+
   def params
     @condition_object.payload['params']
   end

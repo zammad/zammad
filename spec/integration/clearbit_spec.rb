@@ -64,9 +64,9 @@ RSpec.describe 'Clearbit', aggregate_failures: true, current_user_id: 1, integra
       expect(ExternalSync).to exist(source: 'clearbit', object: 'Organization', o_id: customer.organization.id)
 
       expect(customer.organization).to have_attributes(
-        name:   'Uber, Inc.',
-        shared: false,
-        note:   'Uber is a mobile app connecting passengers with drivers for hire.'
+        name:         'Uber, Inc.',
+        sharing_mode: 'none',
+        note:         'Uber is a mobile app connecting passengers with drivers for hire.'
       )
     end
 
@@ -75,8 +75,8 @@ RSpec.describe 'Clearbit', aggregate_failures: true, current_user_id: 1, integra
 
       it 'creates organization with enriched data' do
         expect(customer.organization).to have_attributes(
-          name:   'Uber, Inc.',
-          shared: true,
+          name:         'Uber, Inc.',
+          sharing_mode: 'everyone',
         )
       end
     end

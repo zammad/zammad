@@ -11,6 +11,12 @@ export const OrganizationInfoForPopoverDocument = gql`
   organization(organizationId: $organizationId) {
     ...organizationAttributes
     ...organizationMembers
+    sharingRoles {
+      totalCount
+    }
+    sharingMembers {
+      totalCount
+    }
   }
 }
     ${OrganizationAttributesFragmentDoc}

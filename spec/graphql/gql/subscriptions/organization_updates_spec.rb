@@ -69,6 +69,50 @@ RSpec.describe Gql::Subscriptions::OrganizationUpdates, type: :graphql do
     it_behaves_like 'graphql responds with error if unauthenticated'
   end
 
+  context 'with an admin of organizations', authenticated_as: :organization_admin do
+    let(:organization_admin) { create(:agent, roles: [Role.find_by(name: 'Agent'), create(:role, permission_names: 'admin.organization')]) }
+    let(:role)               { create(:role, :customer) }
+    let(:subscription) do
+      <<~QUERY
+        subscription organizationUpdates($organizationId: ID!) {
+          organizationUpdates(organizationId: $organizationId) {
+            organization {
+              sharingMode
+              sharingRoles {
+                totalCount
+                edges {
+                  node {
+                    name
+                  }
+                }
+              }
+            }
+          }
+        }
+      QUERY
+    end
+
+    def broadcasted_organization
+      mock_channel.mock_broadcasted_messages.last.dig(:result, 'data', 'organizationUpdates', 'organization')
+    end
+
+    it 'receives the mode and the selection' do
+      organization.update!(sharing_mode: 'per_role', sharing_roles: [role])
+
+      expect(broadcasted_organization).to eq('sharingMode' => 'per_role', 'sharingRoles' => { 'totalCount' => 1, 'edges' => [{ 'node' => { 'name' => role.name } }] })
+    end
+
+    context 'when only the selection changes' do
+      let(:organization) { create(:organization, sharing_mode: 'per_role') }
+
+      it 'receives the selection' do
+        organization.sharing_roles << role
+
+        expect(broadcasted_organization).to include('sharingRoles' => { 'totalCount' => 1, 'edges' => [{ 'node' => { 'name' => role.name } }] })
+      end
+    end
+  end
+
   context 'with a customer', authenticated_as: :customer do
     let(:customer) { create(:customer, organization: organization) }
 

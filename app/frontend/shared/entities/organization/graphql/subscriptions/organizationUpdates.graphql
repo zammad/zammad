@@ -8,6 +8,12 @@ subscription organizationUpdates(
     organization {
       ...organizationAttributes
       ...organizationMembersWithFetchMore
+      sharingRoles {
+        totalCount
+      }
+      sharingMembers {
+        totalCount
+      }
       policy {
         update
       }

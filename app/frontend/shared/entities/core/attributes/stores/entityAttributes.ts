@@ -149,6 +149,8 @@ export const useEntityAttributesStore = defineStore('entityAttributes', () => {
       // Only attributes whose resolver support operators are filterable
       const filterAttributes = computed<FilterAttribute[]>(() =>
         attributes.value.flatMap((attribute) => {
+          if (attribute.isFilterable === false) return []
+
           const resolver = getFieldResolver(object, attribute)
 
           const operators = resolver.getFieldFilterOperators()

@@ -16,6 +16,10 @@ class FormUpdater::ApplyValue::UserAutocomplete < FormUpdater::ApplyValue::Base
     user = Pundit.policy_scope!(current_user, User).find_by(id: id)
     return if !user
 
+    option(user, current_user:)
+  end
+
+  def self.option(user, current_user:)
     {
       value:   user.id,
       label:   user.fullname.presence || user.login,

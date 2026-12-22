@@ -179,7 +179,7 @@ RSpec.describe Gql::RecordLoader, :aggregate_failures, authenticated_as: :agent,
           organization(organizationId: $organizationId) {
             id
             name
-            shared
+            sharingMode
             domain
             domainAssignment
             active

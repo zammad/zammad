@@ -4,6 +4,7 @@ import { renderComponent } from '#tests/support/components/index.ts'
 import { mockPermissions } from '#tests/support/mock-permissions.ts'
 import { mockRouterHooks } from '#tests/support/mock-vue-router.ts'
 
+import { EnumOrganizationSharingMode } from '#shared/graphql/types.ts'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 
 import { TicketSidebarScreenType } from '../../../../types/sidebar.ts'
@@ -12,7 +13,24 @@ import TicketSidebarOrganizationContent from '../TicketSidebarOrganizationConten
 
 mockRouterHooks()
 
-const renderTicketSidebarOrganizationContent = async (options: any = {}) => {
+const sharingModeAttribute = {
+  name: 'sharing_mode',
+  display: 'Ticket sharing',
+  dataType: 'select',
+  dataOption: {
+    options: { none: 'None', per_role: 'Per role', per_member: 'Per member', everyone: 'Everyone' },
+    historical_options: {
+      none: 'None',
+      per_role: 'Per role',
+      per_member: 'Per member',
+      everyone: 'Everyone',
+    },
+    translate: true,
+  },
+  isInternal: true,
+}
+
+const renderTicketSidebarOrganizationContent = async ({ props, ...options }: any = {}) => {
   const result = renderComponent(TicketSidebarOrganizationContent, {
     props: {
       sidebarPlugin: organizationSidebarPlugin,
@@ -55,6 +73,7 @@ const renderTicketSidebarOrganizationContent = async (options: any = {}) => {
       context: {
         screenType: TicketSidebarScreenType.TicketCreate,
       },
+      ...props,
     },
     router: true,
     ...options,
@@ -86,5 +105,49 @@ describe('TicketSidebarOrganizationContent.vue', () => {
     ).toHaveAttribute('href', '/users/2')
 
     expect(wrapper.getByRole('button', { name: 'Show more' })).toBeInTheDocument()
+  })
+
+  it('renders the sharing mode with the number of selected roles', async () => {
+    mockPermissions(['ticket.agent', 'admin.organization'])
+
+    const wrapper = await renderTicketSidebarOrganizationContent({
+      props: {
+        organization: {
+          __typename: 'Organization',
+          name: 'Zammad Foundation',
+          active: true,
+          policy: { update: true },
+          sharingMode: EnumOrganizationSharingMode.PerRole,
+          sharingRoles: { totalCount: 1 },
+          sharingMembers: { totalCount: 0 },
+        },
+        entityAttributes: [sharingModeAttribute],
+      },
+    })
+
+    expect(wrapper.getByText('Ticket sharing').parentElement).toHaveTextContent('Per role (1)')
+  })
+
+  it('renders no sharing mode without the attribute', async () => {
+    mockPermissions(['ticket.agent'])
+
+    const wrapper = await renderTicketSidebarOrganizationContent({
+      props: {
+        organization: {
+          __typename: 'Organization',
+          name: 'Zammad Foundation',
+          domain: 'zammad.org',
+          active: true,
+          policy: { update: true },
+          sharingMode: null,
+          sharingRoles: null,
+          sharingMembers: null,
+        },
+        entityAttributes: [sharingModeAttribute],
+      },
+    })
+
+    expect(wrapper.getByText('Zammad Foundation')).toBeInTheDocument()
+    expect(wrapper.queryByText('Ticket sharing')).not.toBeInTheDocument()
   })
 })

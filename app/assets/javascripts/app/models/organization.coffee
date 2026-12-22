@@ -1,38 +1,69 @@
 class App.Organization extends App.Model
-  @configure 'Organization', 'name', 'shared', 'vip', 'note', 'active', 'updated_at'
+  @configure 'Organization', 'name', 'sharing_role_ids', 'sharing_member_ids', 'vip', 'note', 'active', 'updated_at'
   @extend Spine.Model.Ajax
   @url: @apiPath + '/organizations'
   @configure_attributes = [
     { name: 'name',           display: __('Name'),                tag: 'input',     type: 'text', limit: 100, null: false, info: true },
-    { name: 'shared',         display: __('Shared organization'), tag: 'boolean',   note: __("Customers in the organization can view each other's items."), type: 'boolean', default: true, null: false, info: false },
+    # No object-manager attributes: Core Workflow shows the picker of the sharing mode and fills in its options.
+    { name: 'sharing_role_ids',   display: __('Roles'), tag: 'organization_sharing_picker', candidates: 'sharing_role_options', multiple: true, null: true, translate: true, info: false, screen: { create: { shown: false }, edit: { shown: false } } },
+    { name: 'sharing_member_ids', display: __('Select members for shared permissions'), tag: 'organization_sharing_picker', candidates: 'sharing_member_options', multiple: true, null: true, info: false, screen: { create: { shown: false }, edit: { shown: false } } },
     { name: 'created_by_id',  display: __('Created by'),    relation: 'User', readonly: 1, info: false },
     { name: 'created_at',     display: __('Created at'),    tag: 'datetime',  readonly: 1, info: false },
     { name: 'updated_by_id',  display: __('Updated by'),    relation: 'User', readonly: 1, info: false },
     { name: 'updated_at',     display: __('Updated at'),    tag: 'datetime',  readonly: 1, info: false },
   ]
   @configure_clone = true
+
+  # Who may see the others' tickets is for admins of organizations: a placeholder prints the mode, never the selection.
+  @replaceTagsWithheld = ['sharing_role_ids', 'sharing_member_ids', 'sharing_roles', 'sharing_members']
+
   @configure_overview = [
     'name',
-    'shared',
+    'sharing_mode',
   ]
   @configure_preview = [
     'name',
-    'shared',
     'created_at',
   ]
+
+  # The pickers follow the sharing mode, which comes with the attributes of the server.
+  @updateAttributes: (attributes) ->
+    super
+
+    pickers = _.filter(@configure_attributes, (attribute) -> attribute.tag is 'organization_sharing_picker')
+    others  = _.reject(@configure_attributes, (attribute) -> attribute.tag is 'organization_sharing_picker')
+    mode    = _.findIndex(others, (attribute) -> attribute.name is 'sharing_mode')
+    return if mode is -1
+
+    others.splice(mode + 1, 0, pickers...)
+    @configure_attributes = others
 
   @description = __('''
 Using **organizations** you can **group** customers. This has two main benefits:
 
 1. As an **agent** you don't just have an overview of the open tickets for one person but an **overview over their whole organization**.
-2. As a **customer** you can also check the **tickets which your colleagues created** and modify their tickets (if your organization is set to "shared", which can be defined per organization).
+2. As a **customer** you can also check the **tickets which your colleagues created** and modify their tickets (if the ticket sharing of the organization allows it, which can be defined per organization).
 ''')
 
   uiUrl: ->
     "#organization/profile/#{@id}"
 
+  # A clone keeps the sharing mode only: it starts without members, to whom a selection could belong.
+  prepareClone: ->
+    @sharing_role_ids   = []
+    @sharing_member_ids = []
+
   icon: ->
     'organization'
+
+  # The selection itself is shown in the edit form only.
+  viewPrintAttribute: (attributeName, attributes) ->
+    return if attributeName isnt 'sharing_mode'
+
+    selection = { per_role: @sharing_role_ids, per_member: @sharing_member_ids }[@sharing_mode]
+    return if !selection
+
+    "#{App.viewPrintItem(@sharing_mode, attributes[attributeName], undefined, false, @)} (#{selection.length})"
 
   members: (offset, limit, callback) ->
     member_ids         = @member_ids.slice(offset, limit)

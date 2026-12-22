@@ -287,6 +287,43 @@ describe('common entity attributes interface', () => {
     expect(view.queryByRole('region', { name: 'skip' })).not.toBeInTheDocument()
   })
 
+  describe('with an attribute with a display of its own', () => {
+    const attribute = {
+      ...attributesByKey.single_select,
+      name: 'sharing_mode',
+      display: 'Ticket sharing',
+      dataOption: {
+        ...attributesByKey.single_select.dataOption,
+        historical_options: { per_role: 'Per role' },
+      },
+    }
+
+    const renderSharingMode = (typename: string) =>
+      renderComponent(EntityAttributes, {
+        props: {
+          object: {
+            __typename: typename,
+            sharingMode: 'per_role',
+            sharingRoles: { totalCount: 4 },
+          },
+          attributes: [attribute],
+        },
+        router: true,
+      })
+
+    it('renders it with that display for its entity', () => {
+      expect(
+        renderSharingMode('Organization').getByRole('region', { name: 'Ticket sharing' }),
+      ).toHaveTextContent('Per role (4)')
+    })
+
+    it('renders the same attribute name of another entity with the display of its data type', () => {
+      expect(
+        renderSharingMode('User').getByRole('region', { name: 'Ticket sharing' }),
+      ).toHaveTextContent(/^Ticket sharingPer role$/)
+    })
+  })
+
   it('renders links', () => {
     const object = {
       objectAttributeValues: [

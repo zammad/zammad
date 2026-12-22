@@ -6,7 +6,7 @@ require 'services/service/ai/tool/field_scope_examples'
 RSpec.describe Service::AI::Tool::GetOrganization, :aggregate_failures do
   let(:group)        { create(:group) }
   let(:agent)        { create(:agent, groups: [group]) }
-  let(:organization) { create(:organization, name: 'Example Corp', vip: true, domain: 'example.com', domain_assignment: true, shared: true, note: 'Contract until 2027.') }
+  let(:organization) { create(:organization, name: 'Example Corp', vip: true, domain: 'example.com', domain_assignment: true, sharing_mode: 'everyone', note: 'Contract until 2027.') }
   let(:token)        { create(:token, user: agent, preferences: { permission: %w[ticket.agent] }) }
   let!(:anna)        { create(:customer, firstname: 'Anna', lastname: 'Example', email: 'anna@example.com', organization:, vip: true) }
   let!(:ben)         { create(:customer, firstname: 'Ben', lastname: 'Example', email: 'ben@example.com', organization: create(:organization), organizations: [organization], active: false) }
@@ -44,7 +44,6 @@ RSpec.describe Service::AI::Tool::GetOrganization, :aggregate_failures do
         'name'              => 'Example Corp',
         'domain'            => 'example.com',
         'domain_assignment' => true,
-        'shared'            => true,
         'member_count'      => 2,
         'members'           => [
           { 'type' => 'User', 'id' => anna.id, 'name' => 'Anna Example', 'email' => 'anna@example.com', 'vip' => true, 'url' => "#{base}user/profile/#{anna.id}" },
@@ -67,7 +66,7 @@ RSpec.describe Service::AI::Tool::GetOrganization, :aggregate_failures do
 
   it 'gives the model the same facts as text, the note marked and the way to the members' do
     expect(perform({ organization_id: organization.id }).text).to eq(<<~TEXT.chomp)
-      Organization Example Corp (ID #{organization.id}) · domain example.com · new users of the domain join it · members see each other's tickets · VIP · 2 members
+      Organization Example Corp (ID #{organization.id}) · domain example.com · new users of the domain join it · VIP · 2 members
 
       #{AI::PromptText.marked_text('Contract until 2027.', source: 'organization', field: 'note')}
 
@@ -97,9 +96,65 @@ RSpec.describe Service::AI::Tool::GetOrganization, :aggregate_failures do
   end
 
   it 'names an organization without members, domain and record' do
-    empty = create(:organization, name: 'Quiet Ltd', active: false, shared: false)
+    empty = create(:organization, name: 'Quiet Ltd', active: false, sharing_mode: 'none')
 
     expect(perform({ organization_id: empty.id }).text).to eq("Organization Quiet Ltd (ID #{empty.id}) · inactive · 0 members")
+  end
+
+  context 'with an admin of organizations' do
+    let(:agent) { create(:agent, groups: [group], roles: [Role.find_by(name: 'Agent'), create(:role, permission_names: 'admin.organization')]) }
+    let(:token) { create(:token, user: agent, preferences: { permission: %w[ticket.agent admin.organization] }) }
+
+    {
+      'none'       => nil,
+      'per_role'   => "members with a selected role see the others' tickets",
+      'per_member' => "the selected members see the others' tickets",
+      'everyone'   => "every member sees the others' tickets",
+    }.each do |mode, sharing_text|
+      context "with the mode #{mode}" do
+        before { organization.update!(sharing_mode: mode) }
+
+        it 'returns the mode, and says what it means in the text' do
+          result = perform({ organization_id: organization.id })
+
+          expect(result.content[:organization]).to include(sharing_mode: mode)
+          expect(result.text.lines.first.chomp).to eq(
+            ["Organization Example Corp (ID #{organization.id})", 'domain example.com', 'new users of the domain join it', sharing_text, 'VIP', '2 members'].compact.join(' · ')
+          )
+        end
+      end
+    end
+
+    it 'returns the mode in both layers, fitting its output schema' do
+      %w[detailed concise].each do |response_format|
+        content = call({ organization_id: organization.id, response_format: })[:structuredContent]
+
+        expect(content.dig('organization', 'sharing_mode')).to eq('everyone'), response_format
+        expect(output_schema_errors(described_class.tool_output_schema, content)).to be_empty, response_format
+      end
+    end
+
+    context 'when the token does not allow it' do
+      let(:token) { create(:token, user: agent, preferences: { permission: %w[ticket.agent] }) }
+
+      it 'returns no sharing information' do
+        result = perform({ organization_id: organization.id })
+
+        expect(result.content[:organization]).not_to have_key(:sharing_mode)
+        expect(result.text).not_to include('the others\' tickets')
+      end
+    end
+  end
+
+  it 'returns no sharing information to an agent who is no admin of organizations, in either layer, whatever the token lists' do
+    token = create(:token, user: agent, preferences: { permission: %w[ticket.agent admin.organization] })
+
+    %w[detailed concise].each do |response_format|
+      result = perform({ organization_id: organization.id, response_format: }, token:)
+
+      expect(result.content[:organization]).not_to have_key(:sharing_mode), response_format
+      expect(result.text).not_to include('the others\' tickets'), response_format
+    end
   end
 
   it 'answers an organization that does not exist as not found, and needs its ID' do

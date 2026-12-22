@@ -41,6 +41,7 @@ const { field } = useDisplayEntityAttribute(props)
         :value="field.value"
         :config="entityAttributesConfig"
         :mode="mode"
+        :object="object"
       />
     </CommonLink>
     <Component
@@ -51,6 +52,7 @@ const { field } = useDisplayEntityAttribute(props)
       :value="field.value"
       :config="entityAttributesConfig"
       :mode="mode"
+      :object="object"
     />
   </template>
   <template v-else>

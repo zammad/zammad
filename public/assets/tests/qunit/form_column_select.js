@@ -63,3 +63,33 @@ QUnit.test( "column_select check", assert => {
   }, 400);
 
 });
+
+QUnit.test( "column_select search box", assert => {
+  $('#forms').append('<hr><h1>column_select search box</h1><form id="form2"></form>')
+  var el = $('#form2')
+  var options = []
+  for (var i = 1; i <= 11; i++) {
+    options.push({ value: i, name: 'Option ' + (12 - i) })
+  }
+
+  new App.ControllerForm({
+    el: el,
+    model: {
+      configure_attributes: [
+        { name: 'column_select_few', display: 'ColumnSelectFew', tag: 'column_select', options: options.slice(0, 10), null: true },
+        { name: 'column_select_many', display: 'ColumnSelectMany', tag: 'column_select', options: options, null: true },
+      ]
+    },
+  })
+
+  assert.equal(el.find('[data-attribute-name="column_select_few"] .js-search').length, 0, 'no search box up to ten options')
+  assert.equal(el.find('[data-attribute-name="column_select_many"] .js-search').length, 1, 'search box from eleven options on')
+
+  var pool = el.find('[data-attribute-name="column_select_many"] .js-pool .js-option')
+  assert.deepEqual(pool.map(function() { return $(this).text() }).get().slice(0, 2), ['Option 11', 'Option 10'], 'keeps the order of an option list')
+
+  el.find('[data-attribute-name="column_select_many"] .js-search').val('option 1').trigger('input')
+
+  var shown = pool.not('.is-filtered').map(function() { return $(this).data('value') }).get()
+  assert.deepEqual(shown, [1, 2, 11], 'filters the options by the search')
+});

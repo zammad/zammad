@@ -13,6 +13,8 @@ import type { ComputedRef, Ref } from 'vue'
 export interface EntityAttribute extends ObjectManagerFrontendAttribute {
   id?: string
   isStatic?: boolean
+  // Kept out of the advanced search filters, e.g. a selection that only a form submits.
+  isFilterable?: boolean
   dataOption?: {
     display_config?: string
     translate?: boolean

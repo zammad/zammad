@@ -99,4 +99,50 @@ RSpec.describe User, '.search', :aggregate_failures do
       it_behaves_like 'filtering by role'
     end
   end
+
+  describe 'organization filter' do
+    let(:firstname)         { "OrganizationFilter#{SecureRandom.hex(8)}" }
+    let(:organization)      { create(:organization) }
+    let!(:primary_member)   { create(:customer, firstname:, organization:) }
+    let!(:secondary_member) { create(:customer, firstname:, organization: create(:organization), organizations: [organization]) }
+    let!(:agent_member)     { create(:agent, firstname:, organization:) }
+    let!(:non_member)       { create(:customer, firstname:, organization: create(:organization)) }
+
+    shared_examples 'filtering by organization' do
+      it 'returns the primary and secondary members only' do
+        expect(search(firstname)).to include(non_member.id)
+        expect(search(firstname, organization_id: organization.id)).to contain_exactly(primary_member.id, secondary_member.id, agent_member.id)
+      end
+
+      it 'combines with the role filter' do
+        expect(search(firstname, organization_id: organization.id, permissions: ['ticket.customer'])).to contain_exactly(primary_member.id, secondary_member.id)
+      end
+
+      it 'returns nobody for an organization without members' do
+        expect(search(firstname, organization_id: create(:organization).id)).to be_empty
+      end
+
+      context 'with an admin of organizations' do
+        let(:organization_admin) { create(:user, roles: [create(:role, permission_names: 'admin.organization')]) }
+
+        it 'finds the members of an organization only' do
+          expect(described_class.search(current_user: organization_admin, query: firstname, organization_id: organization.id, full: false).map(&:to_i))
+            .to contain_exactly(primary_member.id, secondary_member.id, agent_member.id)
+          expect(described_class.search(current_user: organization_admin, query: firstname, full: false)).to be_nil
+        end
+      end
+    end
+
+    context 'with the database' do
+      it_behaves_like 'filtering by organization'
+    end
+
+    context 'with Elasticsearch', searchindex: true do
+      before do
+        searchindex_model_reload([described_class])
+      end
+
+      it_behaves_like 'filtering by organization'
+    end
+  end
 end

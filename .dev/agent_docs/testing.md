@@ -147,7 +147,8 @@ Capybara replaces its Capybara version, never keep both.
   knowledge base: inside `content_header`, as a ticket's header not in use only
   turns `inert`, which role locators do not skip.
 - Forms: `fill_field`, `select_option`, `search_for_option` (autocomplete and
-  tree select), `selected_options`, all with `within:`. They wait for the form
+  tree select), `selected_options` (also the entries of a selection list),
+  `add_to_selection_list`, `remove_from_selection_list`, all with `within:`. They wait for the form
   updater themselves — never count form updater calls. `type_in_editor` types
   into a rich text editor, `mention_in_editor` mentions a user. `pick_date`,
   `type_date`, `pick_date_time`, `type_date_time` and `date_input` handle date

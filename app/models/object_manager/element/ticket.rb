@@ -63,6 +63,6 @@ class ObjectManager::Element::Ticket < ObjectManager::Element::Backend
     return false if user.organization_id.blank?
     return false if !user.organization_id?(record.organization_id)
 
-    record.organization.shared?
+    Organization.ticket_sharing_organization_ids(user).include?(record.organization_id)
   end
 end

@@ -131,8 +131,8 @@ RSpec.describe Ticket::Search do
   end
 
   describe 'access check' do
-    let(:shared) { true }
-    let(:organization)   { create(:organization, shared:) }
+    let(:sharing_mode) { 'everyone' }
+    let(:organization)   { create(:organization, sharing_mode:) }
     let(:group)          { create(:group) }
     let(:agent)          { create(:agent, groups: [group]) }
     let(:customer)       { create(:customer, organization: organization) }
@@ -169,7 +169,7 @@ RSpec.describe Ticket::Search do
         end
 
         context 'when organization is not shared' do
-          let(:shared) { false }
+          let(:sharing_mode) { 'none' }
 
           it 'finds accessible tickets' do
             expect(results).to contain_exactly(ticket_1)
@@ -423,10 +423,51 @@ RSpec.describe Ticket::Search do
     end
   end
 
+  describe '.search_query_extension' do
+    let(:organization) { create(:organization, sharing_mode: sharing_mode) }
+    let(:customer)     { create(:customer, organization: organization) }
+
+    let(:access_query) { Ticket.search_query_extension(current_user: customer).to_json }
+
+    context 'with sharing mode everyone' do
+      let(:sharing_mode) { 'everyone' }
+
+      it 'includes the tickets of the organization' do
+        expect(access_query).to include("organization_id:#{organization.id}")
+      end
+    end
+
+    context 'with sharing mode per role and no selected role' do
+      let(:sharing_mode) { 'per_role' }
+
+      it 'leaves out the tickets of the organization' do
+        expect(access_query).not_to include("organization_id:#{organization.id}")
+      end
+    end
+
+    context 'with sharing mode per member and the customer not selected' do
+      let(:sharing_mode) { 'per_member' }
+
+      it 'leaves out the tickets of the organization' do
+        expect(access_query).not_to include("organization_id:#{organization.id}")
+      end
+    end
+
+    context 'with sharing mode per member and the customer selected' do
+      let(:sharing_mode) { 'per_member' }
+
+      before { organization.update!(sharing_members: [customer]) }
+
+      it 'includes the tickets of the organization' do
+        expect(access_query).to include("organization_id:#{organization.id}")
+      end
+    end
+  end
+
   describe 'internal article access' do
     let(:group)          { create(:group) }
     let(:other_group)    { create(:group) }
-    let(:organization)   { create(:organization, shared: true, note: organization_note) }
+    let(:organization)   { create(:organization, sharing_mode: 'everyone', note: organization_note) }
     let(:customer)       { create(:customer, organization:) }
     let(:colleague)      { create(:customer, organization:) }
     let(:owner)          { create(:agent, groups: [group], note: owner_note) }

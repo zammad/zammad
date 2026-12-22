@@ -27,7 +27,7 @@ RSpec.describe Ticket::OverviewsPolicy::Scope do
     end
 
     context 'with customer' do
-      let(:user) { create(:customer, organization: create(:organization, shared: false)) }
+      let(:user) { create(:customer, organization: create(:organization, sharing_mode: 'none')) }
 
       it 'returns base' do
         expect(scope.resolve).to contain_exactly(overview_a)
@@ -35,10 +35,44 @@ RSpec.describe Ticket::OverviewsPolicy::Scope do
 
       context 'with shared organization' do
         before do
-          user.organization.update! shared: true
+          user.organization.update! sharing_mode: 'everyone'
         end
 
         it 'returns base and shared' do
+          expect(scope.resolve).to contain_exactly(overview_a, overview_b)
+        end
+      end
+
+      context 'with per role organization' do
+        let(:customer_role) { create(:role, :customer) }
+
+        before do
+          user.organization.update! sharing_mode: 'per_role', sharing_roles: [customer_role]
+        end
+
+        it 'returns base without a selected role' do
+          expect(scope.resolve).to contain_exactly(overview_a)
+        end
+
+        it 'returns base and shared with a selected role' do
+          user.roles << customer_role
+
+          expect(scope.resolve).to contain_exactly(overview_a, overview_b)
+        end
+      end
+
+      context 'with per member organization' do
+        before do
+          user.organization.update! sharing_mode: 'per_member'
+        end
+
+        it 'returns base without being selected' do
+          expect(scope.resolve).to contain_exactly(overview_a)
+        end
+
+        it 'returns base and shared when selected' do
+          user.organization.update! sharing_members: [user]
+
           expect(scope.resolve).to contain_exactly(overview_a, overview_b)
         end
       end
@@ -68,7 +102,7 @@ RSpec.describe Ticket::OverviewsPolicy::Scope do
     end
 
     context 'with agent-customer' do
-      let(:user) { create(:agent_and_customer, organization: create(:organization, shared: false)) }
+      let(:user) { create(:agent_and_customer, organization: create(:organization, sharing_mode: 'none')) }
 
       it 'returns base' do
         expect(scope.resolve).to contain_exactly(overview_a)
@@ -76,7 +110,7 @@ RSpec.describe Ticket::OverviewsPolicy::Scope do
 
       context 'with shared organization' do
         before do
-          user.organization.update! shared: true
+          user.organization.update! sharing_mode: 'everyone'
         end
 
         it 'returns base and shared' do

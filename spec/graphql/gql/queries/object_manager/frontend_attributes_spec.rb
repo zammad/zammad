@@ -139,17 +139,25 @@ RSpec.describe Gql::Queries::ObjectManager::FrontendAttributes, type: :graphql d
             },
 
             {
-              'name'       => 'shared',
-              'display'    => 'Shared organization',
-              'dataType'   => 'boolean',
-              'dataOption' => { 'null'       => true,
-                                'default'    => true,
-                                'note'       => "Customers in the organization can view each other's items.",
-                                'item_class' => 'formGroup--halfSize',
-                                'options'    => { 'true'  => 'yes',
-                                                  'false' => 'no' },
-                                'translate'  => true,
-                                'permission' => ['admin.organization'] },
+              'name'       => 'sharing_mode',
+              'display'    => 'Ticket sharing',
+              'dataType'   => 'select',
+              'dataOption' => { 'default'            => 'none',
+                                'options'            => { 'none'       => 'None',
+                                                          'per_role'   => 'Per role',
+                                                          'per_member' => 'Per member',
+                                                          'everyone'   => 'Everyone' },
+                                'historical_options' => { 'none'       => 'None',
+                                                          'per_role'   => 'Per role',
+                                                          'per_member' => 'Per member',
+                                                          'everyone'   => 'Everyone' },
+                                'nulloption'         => false,
+                                'null'               => false,
+                                'maxlength'          => 255,
+                                'note'               => 'Which users of the organization can see and update the tickets of its other members.',
+                                'item_class'         => 'formGroup--halfSize',
+                                'translate'          => true,
+                                'permission'         => ['admin.organization'] },
               'isInternal' => true,
             },
 
@@ -217,15 +225,15 @@ RSpec.describe Gql::Queries::ObjectManager::FrontendAttributes, type: :graphql d
           'screens'    => [
             {
               'name'       => 'create',
-              'attributes' => %w[name shared domain_assignment domain vip note active],
+              'attributes' => %w[name sharing_mode domain_assignment domain vip note active],
             },
             {
               'name'       => 'edit',
-              'attributes' => %w[name shared domain_assignment domain vip note active],
+              'attributes' => %w[name sharing_mode domain_assignment domain vip note active],
             },
             {
               'name'       => 'view',
-              'attributes' => %w[name shared domain_assignment domain note],
+              'attributes' => %w[name sharing_mode domain_assignment domain note],
             }
           ],
         }
@@ -286,6 +294,16 @@ RSpec.describe Gql::Queries::ObjectManager::FrontendAttributes, type: :graphql d
       end
 
       include_context 'when fetching frontend attributes as agent and customer'
+
+      context 'with an admin of organizations only', authenticated_as: :user do
+        let(:user) { create(:user, roles: [create(:role, permission_names: 'admin.organization')]) }
+
+        it 'shows the ticket sharing on the view screen' do
+          gql.execute(query, variables: variables)
+
+          expect(gql.result.data['screens'].find { |screen| screen['name'] == 'view' }['attributes']).to include('sharing_mode')
+        end
+      end
     end
 
     context 'with object "Ticket"' do

@@ -104,7 +104,7 @@ module ApplicationController::RendersModels
     order_by   = sql_helper.get_order_by(params, 'ASC')
     order_sql  = sql_helper.get_order(sort_by, order_by)
 
-    generic_objects = object.reorder(Arel.sql(order_sql)).offset(pagination.offset).limit(pagination.limit)
+    generic_objects = model_list_records(object.reorder(Arel.sql(order_sql)).offset(pagination.offset).limit(pagination.limit).to_a)
 
     if response_expand?
       list = mask_attributes_with_association_names(generic_objects)
@@ -149,6 +149,7 @@ module ApplicationController::RendersModels
     paginate_with(max: 200, default: 50)
 
     generic_objects = object.search(model_search_params(params)) || { objects: [], total_count: 0 }
+    generic_objects[:objects] = model_list_records(generic_objects[:objects].to_a) if generic_objects[:objects]
 
     if response_only_total_count?
       model_search_render_result_only_total_count(generic_objects[:total_count])
@@ -262,6 +263,11 @@ module ApplicationController::RendersModels
   # model response shape.
   def model_item_render_attributes(_object, attrs)
     attrs
+  end
+
+  # Hook for controllers that prepare the records of a list at once, before each one is rendered.
+  def model_list_records(records)
+    records
   end
 
   def mask_attributes_with_association_ids(list)

@@ -50,6 +50,20 @@ const definitionsByType = Object.values(attributesDeclarations).reduce(
   {} as Record<string, Component>,
 )
 
+const definitionsByAttribute = Object.values(attributesDeclarations).reduce(
+  (acc, declaration) => {
+    declaration.attributes?.forEach((name) => {
+      acc[name] = declaration.component
+    })
+    return acc
+  },
+  {} as Record<string, Component>,
+)
+
+const getComponent = (attribute: EntityAttribute, object: ObjectLike) =>
+  definitionsByAttribute[`${object.__typename}.${attribute.name}`] ??
+  definitionsByType[attribute.dataType]
+
 export const useDisplayEntityAttribute = (options: EntityAttributeDisplayOptions) => {
   const attributesObject = computed<Dictionary<ObjectAttributeValue>>(() => {
     return keyBy(options.object.objectAttributeValues || {}, 'attribute.name')
@@ -60,7 +74,7 @@ export const useDisplayEntityAttribute = (options: EntityAttributeDisplayOptions
 
     return {
       attribute,
-      component: definitionsByType[attribute.dataType],
+      component: getComponent(attribute, object),
       value: getValue(attribute.name, object, attributesObject.value, attribute),
       link: getLink(attribute.name, attributesObject.value),
     }
@@ -81,7 +95,7 @@ export const useDisplayEntityAttributes = (options: EntityAttributesDisplayOptio
           ...attribute,
           id: `${attribute.name}-${options.object.internalId}`,
         },
-        component: definitionsByType[attribute.dataType],
+        component: getComponent(attribute, options.object),
         value: getValue(attribute.name, options.object, attributesObject.value, attribute),
         link: getLink(attribute.name, attributesObject.value),
       }))

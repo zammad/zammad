@@ -7,6 +7,7 @@ import { mockApplicationConfig } from '#tests/support/mock-applicationConfig.ts'
 import { mockPermissions } from '#tests/support/mock-permissions.ts'
 
 import { mockOrganizationQuery } from '#shared/entities/organization/graphql/queries/organization.mocks.ts'
+import { EnumOrganizationSharingMode } from '#shared/graphql/types.ts'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 
 import { mockOrganizationHistoryQuery } from '#desktop/entities/organization/graphql/queries/history.mocks.ts'
@@ -16,7 +17,7 @@ const organization = {
   id: 'gid://zammad/Organization/2',
   internalId: 2,
   name: 'Apple',
-  shared: true,
+  sharingMode: EnumOrganizationSharingMode.Everyone,
   domain: '',
   domainAssignment: false,
   active: true,

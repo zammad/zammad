@@ -202,8 +202,9 @@ before opening one.
 
 ### Forms
 
-The form helpers (`spec/support/playwright/form_helpers.rb`) find a field by its
-label and take `within:` to look inside a flyout or dialog:
+The form helpers (`spec/support/playwright/form_helpers.rb`, the selection list ones in
+`selection_list_helpers.rb`) find a field by its label and take `within:` to look inside
+a flyout or dialog:
 
 ```ruby
 fill_field('First name', 'Erika', within: flyout('New user'))
@@ -211,6 +212,10 @@ select_option('Priority', '3 high')
 search_for_option('Group', group.name)                  # autocompletes and tree selects
 search_for_option('CC', email) { |menu| menu.get_by_role('button').click }
 expect(selected_options('Priority')).to have_text('3 high')
+add_to_selection_list('Roles', 'Customer', add: 'Add role')            # a selection list
+add_to_selection_list('Members', /Nicole/, add: 'Add member', query: 'Nic')
+remove_from_selection_list('Roles', 'Customer', remove: 'Remove role')
+expect(selected_options('Roles')).to have_text(['Customer (12)'])       # its entries
 type_in_editor('Text', 'Bold text', :enter)             # a symbol presses that key
 mention_in_editor('Text', agent)                        # picks the user from the suggestions
 expect(editor('Text')).to contain_text('Bold text')

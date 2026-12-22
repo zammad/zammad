@@ -21,12 +21,29 @@ module Gql::Mutations
       params = Gql::Types::Input::OrganizationInputType.merge_object_attribute_values!(input.to_h)
 
       set_core_workflow_information(params, ::Organization, 'edit')
+      convert_sharing_selection_ids(params)
 
-      current_organization.with_lock do
-        current_organization.update!(params)
+      Service::Organization::Update
+        .with_current_user(context.current_user)
+        .execute(organization: current_organization, organization_data: params)
+    end
+
+    # The roles and members are not loaded through their types: a role type is hidden from admins
+    #   of organizations who may not manage roles.
+    def convert_sharing_selection_ids(params)
+      { sharing_role_ids: ::Role, sharing_member_ids: ::User }.each do |key, type|
+        next if !params.key?(key)
+
+        params[key] = internal_ids(params[key], type)
       end
+    end
 
-      current_organization
+    def internal_ids(ids, type)
+      Array(ids).map do |id|
+        internal_id = GlobalID.parse(id) && Gql::ZammadSchema.internal_id_from_id(id, type:)
+
+        internal_id || raise(ActiveRecord::RecordNotFound, "Could not find #{type} #{id}")
+      end
     end
   end
 end

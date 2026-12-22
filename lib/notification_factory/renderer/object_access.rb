@@ -7,7 +7,7 @@ class NotificationFactory::Renderer::ObjectAccess
     'Ticket'                  => %w[tag_list current_state_color],
     'Ticket::Article'         => %w[body_as_html body_as_text body_as_text_with_quote],
     'User'                    => %w[fullname longname avatar],
-    'Organization'            => [],
+    'Organization'            => %w[shared],
     'Group'                   => %w[fullname],
     'Ticket::State'           => [],
     'Ticket::Priority'        => [],
@@ -16,6 +16,11 @@ class NotificationFactory::Renderer::ObjectAccess
   }.freeze
 
   WITHHELD_COLUMNS = %w[password preferences].freeze
+
+  # Who may see the others' tickets is for admins of organizations: a template prints the mode, never the selection.
+  WITHHELD_ASSOCIATIONS = {
+    'Organization' => %w[sharing_members],
+  }.freeze
 
   OBJECTS = {
     'ExternalDataSource' => %w[term],
@@ -70,6 +75,6 @@ class NotificationFactory::Renderer::ObjectAccess
     klass.reflect_on_all_associations
       .reject { |reflection| reflection.options[:polymorphic] }
       .select { |reflection| MODELS.key?(reflection.class_name) }
-      .map { |reflection| reflection.name.to_s }
+      .map { |reflection| reflection.name.to_s } - WITHHELD_ASSOCIATIONS.fetch(klass.name, [])
   end
 end

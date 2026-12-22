@@ -478,8 +478,17 @@ RSpec.describe 'Organization', performs_jobs: true, searchindex: true, type: :re
       rows = CSV.parse(response.body)
       header = rows.shift
 
-      expect(header).to start_with('id', 'name', 'shared', 'domain', 'domain_assignment', 'active', 'vip', 'note')
-      expect(header).to include('members')
+      expect(header).to start_with('id', 'name', 'sharing_mode', 'domain', 'domain_assignment', 'active', 'vip', 'note')
+      expect(header).to include('members').and(not_include('sharing_roles', 'sharing_members'))
+    end
+
+    it 'answers a header-only csv import with its errors' do
+      authenticated_as(admin)
+      post '/api/v1/organizations/import', params: { data: "name\n", col_sep: ';' }, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(json_response).to include('result' => 'failed', 'errors' => ['No records found in file/string for Organization.'])
+      expect(json_response).not_to have_key('records')
     end
 
     it 'does csv import - admin access' do

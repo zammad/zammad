@@ -16,16 +16,17 @@ module Gql::Queries
 
       return [] if query.strip.empty?
 
-      users = find_users(query:, limit:)
+      users = find_users(query:, limit:, organization: input[:organization])
       users = reject_user(users, input:)
       post_process(users, input:)
     end
 
-    def find_users(query:, limit:)
+    def find_users(query:, limit:, organization: nil)
       ::User.search(
         query:,
         limit:,
-        current_user: context.current_user,
+        current_user:    context.current_user,
+        organization_id: organization&.id,
       )
     end
 

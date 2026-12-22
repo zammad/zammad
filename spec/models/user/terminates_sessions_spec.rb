@@ -641,4 +641,127 @@ RSpec.describe User::TerminatesSessions do
       include_examples 'leaving the account alone'
     end
   end
+
+  # The ticket sharing of an organization decides which tickets of other members its customers may
+  #   see, so a connection is made anew once it changes.
+  context 'with an organization sharing tickets' do
+    subject(:user) { create(:customer, organization: organization) }
+
+    let(:organization)  { create(:organization, :sharing_per_role) }
+    let(:customer_role) { create(:role, :customer) }
+
+    context 'when its mode changes' do
+      def change_membership
+        organization.update!(sharing_mode: 'everyone')
+      end
+
+      include_examples 'renewing the connections of the account'
+    end
+
+    context 'when a role is added to its selection' do
+      def change_membership
+        organization.update!(sharing_roles: [customer_role])
+      end
+
+      include_examples 'renewing the connections of the account'
+    end
+
+    context 'when a role is added to its selection through the association alone' do
+      def change_membership
+        organization.sharing_roles << customer_role
+      end
+
+      include_examples 'renewing the connections of the account'
+    end
+
+    context 'when a role is removed from its selection' do
+      let(:organization) { create(:organization, :sharing_per_role, sharing_roles: [customer_role]) }
+
+      def change_membership
+        organization.update!(sharing_roles: [])
+      end
+
+      include_examples 'renewing the connections of the account'
+    end
+
+    context 'when it is renamed' do
+      def leave_access
+        organization.update!(name: 'Renamed')
+      end
+
+      include_examples 'leaving the account alone'
+    end
+
+    context 'when the user is a secondary member' do
+      subject(:user) { create(:customer, organization: create(:organization), organizations: [organization]) }
+
+      context 'when its mode changes' do
+        def change_membership
+          organization.update!(sharing_mode: 'everyone')
+        end
+
+        include_examples 'renewing the connections of the account'
+      end
+
+      context 'when a role is added to its selection' do
+        def change_membership
+          organization.update!(sharing_roles: [customer_role])
+        end
+
+        include_examples 'renewing the connections of the account'
+      end
+    end
+
+    context 'when sharing per member' do
+      let(:organization) { create(:organization, :sharing_per_member) }
+
+      context 'when the user is added to its selection' do
+        def change_membership
+          organization.update!(sharing_members: [user])
+        end
+
+        include_examples 'renewing the connections of the account'
+      end
+
+      context 'when the user is removed from its selection' do
+        before { organization.update!(sharing_members: [user]) }
+
+        def change_membership
+          organization.update!(sharing_members: [])
+        end
+
+        it 'terminates the established connections of the user again' do
+          change_membership
+
+          expect(ActionCable.server).to have_received(:broadcast).with(disconnect_broadcasting, disconnect_message).twice
+        end
+      end
+    end
+
+    context 'with many members' do
+      let!(:members) { create_list(:customer, 3, organization:) }
+
+      it 'terminates the established connections of each without loading them', :aggregate_failures do
+        user_loads = []
+        callback   = ->(*, payload) { user_loads << payload[:sql] if payload[:name] == 'User Load' }
+
+        ActiveSupport::Notifications.subscribed(callback, 'sql.active_record') do
+          organization.update!(sharing_mode: 'everyone')
+        end
+
+        expect(user_loads).to be_empty
+        [user, *members].each do |member|
+          expect(ActionCable.server).to have_received(:broadcast).with("action_cable/#{member.to_gid_param}", disconnect_message)
+        end
+      end
+    end
+
+    context 'when the mode and the selection change in one save' do
+      it 'terminates the established connections of the user once' do
+        organization.update!(sharing_mode: 'per_member', sharing_members: [user])
+
+        expect(ActionCable.server).to have_received(:broadcast).with(disconnect_broadcasting, disconnect_message).once
+      end
+    end
+  end
 end

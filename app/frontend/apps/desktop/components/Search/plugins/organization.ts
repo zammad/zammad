@@ -16,6 +16,6 @@ export default <SearchPlugin>{
   quickSearchResultLabel: __('Found organizations'),
   quickSearchComponent: Organization,
   permissions: ['ticket.agent', 'admin.organization'],
-  detailSearchHeaders: ['name', 'shared'],
+  detailSearchHeaders: ['name', 'sharing_mode'],
   detailSearchComponent: OrganizationListTable,
 }

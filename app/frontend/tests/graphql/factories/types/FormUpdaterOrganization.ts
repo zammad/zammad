@@ -12,19 +12,27 @@ export default (): DeepPartial<FormUpdaterResult> => {
         disabled: false,
         required: true,
       },
-      shared: {
+      sharing_mode: {
         show: true,
         hidden: false,
         rejectNonExistentValues: true,
         clearable: false,
         options: [
           {
-            value: 'true',
-            label: 'yes',
+            value: 'none',
+            label: 'None',
           },
           {
-            value: 'false',
-            label: 'no',
+            value: 'per_role',
+            label: 'Per role',
+          },
+          {
+            value: 'per_member',
+            label: 'Per member',
+          },
+          {
+            value: 'everyone',
+            label: 'Everyone',
           },
         ],
         disabled: false,

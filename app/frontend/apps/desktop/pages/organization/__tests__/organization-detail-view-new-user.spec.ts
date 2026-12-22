@@ -19,6 +19,7 @@ import { mockOrganizationQuery } from '#shared/entities/organization/graphql/que
 import { waitForUserAddMutationCalls } from '#shared/entities/user/graphql/mutations/add.mocks.ts'
 import {
   EnumFormUpdaterId,
+  EnumOrganizationSharingMode,
   type FormUpdaterQuery,
   type Organization,
 } from '#shared/graphql/types.ts'
@@ -28,7 +29,7 @@ const organization: Organization = {
   id: convertToGraphQLId('Organization', 1),
   internalId: 1,
   name: 'Zammad Foundation',
-  shared: true,
+  sharingMode: EnumOrganizationSharingMode.Everyone,
   domain: '',
   domainAssignment: false,
   active: true,

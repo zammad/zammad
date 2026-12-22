@@ -27,7 +27,7 @@ RSpec.describe Gql::Queries::Tickets::ByCustomer, type: :graphql do
   end
   let(:variables)           { { customerId: gql.id(customer), stateTypeCategory: state_type_category } }
   let(:group)               { create(:group) }
-  let(:organization)        { create(:organization, shared: true) }
+  let(:organization)        { create(:organization, sharing_mode: 'everyone') }
   let(:customer)            { create(:customer, organization:) }
   let!(:customer_ticket)    { create(:ticket, group:, customer:, organization:) }
   let(:user)                { create(:agent, groups: [group]) }

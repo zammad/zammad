@@ -37,11 +37,13 @@ const isAvailable = computed(() => props.itemCount >= MINIMUM_ITEM_COUNT)
 
 let runningAnimations: Animation[] = []
 
-// Clipping is needed only while the contents swap places, it would cut the focus ring off otherwise.
+// Clipping is needed only while the contents swap places. It leaves room for the focus ring of the
+//   button, which goes back to it while the box still shrinks.
 const isMorphing = ref(false)
 
 // The button and the open filter are the same box: it grows out of the button into the whole row
 //   and shrinks back into it. Neither size is known to CSS, so both are measured around the change.
+//   The open filter keeps the height of the button, so the box does not jump in height as it morphs.
 watch(
   filterFieldOpen,
   async () => {
@@ -158,19 +160,20 @@ const onFocusOut = (event: FocusEvent) => {
       </div>
     </Transition>
 
+    <!-- The outline color is transitioned, without one of its own it would fade in from black. -->
     <div
       v-if="isAvailable"
       ref="field"
-      class="relative flex items-center rounded-lg motion-safe:transition-colors motion-safe:duration-200 ltr:ml-auto rtl:mr-auto"
+      class="relative flex items-center rounded-lg outline-transparent motion-safe:transition-colors motion-safe:duration-200 ltr:ml-auto rtl:mr-auto"
       :class="
         filterFieldOpen
           ? [
-              'grow self-stretch overflow-hidden has-[input:focus]:outline-1 has-[input:focus]:outline-blue-800 has-[input:hover]:outline-1 has-[input:hover]:outline-blue-600 dark:has-[input:focus]:outline-blue-800 dark:has-[input:hover]:outline-blue-900',
+              'h-7 grow overflow-hidden has-[input:focus]:outline-1 has-[input:focus]:outline-blue-800 has-[input:hover]:outline-1 has-[input:hover]:outline-blue-600 dark:has-[input:focus]:outline-blue-800 dark:has-[input:hover]:outline-blue-900',
               alternativeBackground
                 ? 'bg-neutral-50 dark:bg-gray-500'
                 : 'bg-blue-200 dark:bg-gray-700',
             ]
-          : ['shrink-0', { 'overflow-hidden': isMorphing }]
+          : ['shrink-0', { '[clip-path:inset(-2px)]': isMorphing }]
       "
     >
       <!-- Both contents start at the left edge of the box and fade into each other while it grows

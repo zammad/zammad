@@ -116,7 +116,7 @@ class TicketPolicy < ApplicationPolicy
     return false if record.organization_id.blank?
     return false if user.organization_id.blank?
     return false if !user.organization_id?(record.organization_id)
-    return false if !record.organization.shared?
+    return false if Organization.ticket_sharing_organization_ids(user).exclude?(record.organization_id)
 
     customer_field_scope
   end

@@ -5,7 +5,6 @@ module FormUpdater::Graphql::Serializers::Organization
   # Organization fields that match Gql::Types::OrganizationType
   FIELDS = %w[
     name
-    shared
     domain
     domain_assignment
     active

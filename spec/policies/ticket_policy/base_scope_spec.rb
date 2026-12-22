@@ -24,9 +24,9 @@ RSpec.describe TicketPolicy::BaseScope do
   end
 
   describe '#shared_organization_ids' do
-    let(:shared_organization)           { create(:organization, shared: true) }
-    let(:secondary_shared_organization) { create(:organization, shared: true) }
-    let(:organizations)                 { [secondary_shared_organization, create(:organization, shared: false)] }
+    let(:shared_organization)           { create(:organization, sharing_mode: 'everyone') }
+    let(:secondary_shared_organization) { create(:organization, sharing_mode: 'everyone') }
+    let(:organizations)                 { [secondary_shared_organization, create(:organization, sharing_mode: 'none')] }
 
     context 'with a customer' do
       let(:user) { create(:customer, organization: shared_organization, organizations:) }

@@ -76,7 +76,7 @@ query detailSearch(
         id
         internalId
         name
-        shared
+        sharingMode
         active
       }
       ... on ChatSession {

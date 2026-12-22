@@ -499,6 +499,38 @@ RSpec.describe 'Search', authenticated_as: :authenticate, searchindex: true, typ
       end
     end
 
+    context 'with the shortcut for shared organizations' do
+      let(:before_authenticate) do
+        create(:organization, :sharing_per_member, name: 'Testing Shared Org')
+        create(:organization, :sharing_none, name: 'Testing Private Org')
+      end
+
+      before do
+        find('.detail-search [data-tab-content=Organization]').click
+        find('.detail-search .js-shortcutsDropdown [data-toggle="dropdown"]').click
+      end
+
+      it 'is not offered to agents without the permission to administrate organizations' do
+        within '.detail-search' do
+          expect(page).to have_css('.js-shortcut', text: 'Active only')
+          expect(page).to have_no_css('.js-shortcut', text: 'Shared organizations')
+        end
+      end
+
+      context 'when user is admin' do
+        let(:authenticate_user) { create(:admin, groups: Group.all) }
+
+        it 'finds the organizations which share tickets' do
+          find('.detail-search .js-shortcut', text: 'Shared organizations').click
+
+          within '.detail-search' do
+            expect(page).to have_text('Testing Shared Org')
+            expect(page).to have_no_text('Testing Private Org')
+          end
+        end
+      end
+    end
+
     context 'when user is customer' do
       let(:customer)            { create(:customer) }
       let(:authenticate_user)   { customer }

@@ -68,11 +68,11 @@ RSpec.describe Ticket::Overviews::CachePartition, :aggregate_failures do
     end
 
     context 'with an agent who is a customer in shared organizations' do
-      let(:shared_organization)           { create(:organization, shared: true) }
-      let(:secondary_shared_organization) { create(:organization, shared: true) }
+      let(:shared_organization)           { create(:organization, sharing_mode: 'everyone') }
+      let(:secondary_shared_organization) { create(:organization, sharing_mode: 'everyone') }
       let(:user) do
         create(:agent_and_customer, groups: [group], organization: shared_organization,
-                                    organizations: [secondary_shared_organization, create(:organization, shared: false)])
+                                    organizations: [secondary_shared_organization, create(:organization, sharing_mode: 'none')])
       end
 
       it 'is keyed by the shared organizations' do
@@ -97,6 +97,26 @@ RSpec.describe Ticket::Overviews::CachePartition, :aggregate_failures do
       end
     end
 
+    context 'with an agent who is a customer in organizations shared per role or per member' do
+      let(:customer_role) { create(:role, :customer) }
+      let(:per_role_organization)   { create(:organization, sharing_mode: 'per_role', sharing_roles: [customer_role]) }
+      let(:per_member_organization) { create(:organization, sharing_mode: 'per_member') }
+      let(:user) do
+        create(:agent_and_customer, groups: [group], organization: per_role_organization, organizations: [per_member_organization])
+      end
+
+      it 'is not keyed by organizations without a grant' do
+        expect(partition.key).not_to include('sharedOrganizations')
+      end
+
+      it 'is keyed by the organizations with a grant' do
+        user.roles << customer_role
+        per_member_organization.update!(sharing_members: [user])
+
+        expect(partition.key).to end_with("sharedOrganizations:#{[per_role_organization.id, per_member_organization.id].sort}")
+      end
+    end
+
     context 'with a customer' do
       let(:user) { create(:customer) }
 
@@ -113,7 +133,7 @@ RSpec.describe Ticket::Overviews::CachePartition, :aggregate_failures do
       end
 
       context 'with a shared organization' do
-        let(:organization) { create(:organization, shared: true) }
+        let(:organization) { create(:organization, sharing_mode: 'everyone') }
         let(:user)         { create(:customer, organization:) }
 
         before { create(:ticket, customer: user) }
@@ -153,7 +173,7 @@ RSpec.describe Ticket::Overviews::CachePartition, :aggregate_failures do
 
   describe '#tickets' do
     let(:user)                 { create(:agent_and_customer, groups: [group], organization:) }
-    let(:organization)         { create(:organization, shared: true) }
+    let(:organization)         { create(:organization, sharing_mode: 'everyone') }
     let!(:group_ticket)        { create(:ticket, group:) }
     let!(:organization_ticket) { create(:ticket, group: foreign_group, customer: create(:customer, organization:)) }
 
@@ -181,10 +201,10 @@ RSpec.describe Ticket::Overviews::CachePartition, :aggregate_failures do
       end
 
       it 'leaves out the tickets of an organization that got shared' do
-        other_organization = create(:organization, shared: false)
+        other_organization = create(:organization, sharing_mode: 'none')
         user.update!(organizations: [other_organization])
         create(:ticket, group: foreign_group, customer: create(:customer, organization: other_organization))
-        other_organization.update!(shared: true)
+        other_organization.update!(sharing_mode: 'everyone')
         expect(partition.tickets).to contain_exactly(group_ticket, organization_ticket)
       end
 

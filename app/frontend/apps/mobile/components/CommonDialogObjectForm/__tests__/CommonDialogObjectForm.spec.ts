@@ -28,7 +28,7 @@ const renderForm = () => {
   const organization = {
     id: 'faked-id',
     name: 'Some Organization',
-    shared: true,
+    sharingMode: 'everyone',
     domainAssignment: false,
     domain: '',
     note: '',
@@ -86,7 +86,7 @@ test('can update default object', async () => {
   const attributeValues = keyBy(organization.objectAttributeValues, 'attribute.name')
 
   const name = view.getByLabelText('Name')
-  const shared = view.getByLabelText('Shared organization')
+  const sharingMode = view.getByLabelText('Ticket sharing')
   const domainAssignment = view.getByLabelText('Domain based assignment')
   const domain = view.getByLabelText('Domain')
   const active = view.getByLabelText('Active')
@@ -97,7 +97,7 @@ test('can update default object', async () => {
   expect(name).toHaveFocus()
 
   expect(name).toHaveValue(organization.name)
-  expect(shared).toBeChecked()
+  expect(sharingMode).toHaveTextContent('Everyone')
   expect(domainAssignment).not.toBeChecked()
   expect(domain).toHaveValue(organization.domain)
   expect(active).not.toBeChecked()
@@ -107,7 +107,6 @@ test('can update default object', async () => {
 
   await view.events.type(name, ' 2')
 
-  await view.events.click(shared)
   await view.events.click(domainAssignment)
 
   await view.events.type(domain, 'some-domain@domain.me')
@@ -123,7 +122,7 @@ test('can update default object', async () => {
     id: organization.id,
     input: {
       name: 'Some Organization 2',
-      shared: false,
+      sharingMode: 'everyone',
       domain: 'some-domain@domain.me',
       domainAssignment: true,
       active: true,

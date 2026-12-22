@@ -1,7 +1,7 @@
 {
   "name": "get_organization",
   "title": "Get organization",
-  "description": "Read one organization of Zammad in detail, by organization_id — a ticket's organization as get_ticket names it, or one another tool listed, such as search_organizations, which finds one by name: its domain, VIP flag, note and custom fields, whether its members see each other's tickets, and its members: how many, and the first 10 by name and email. With response_format \"concise\" without the free-text fields and the member list.",
+  "description": "Read one organization of Zammad in detail, by organization_id — a ticket's organization as get_ticket names it, or one another tool listed, such as search_organizations, which finds one by name: its domain, VIP flag, note and custom fields, for admins of organizations also its ticket sharing mode, and its members: how many, and the first 10 by name and email. With response_format \"concise\" without the free-text fields and the member list.",
   "inputSchema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -51,9 +51,14 @@
             "type": "boolean",
             "description": "Whether a new user with an email of the domain joins the organization."
           },
-          "shared": {
-            "type": "boolean",
-            "description": "Whether its members see each other's tickets."
+          "sharing_mode": {
+            "enum": [
+              "none",
+              "per_role",
+              "per_member",
+              "everyone"
+            ],
+            "description": "Which members see the others' tickets: none, those with a selected role, the selected members, or every member. Only for admins of organizations."
           },
           "active": {
             "const": false,

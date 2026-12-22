@@ -166,6 +166,24 @@ RSpec.describe 'User Profile', type: :system do
     end
   end
 
+  context 'with the ticket sharing in the organization popover' do
+    let(:organizations) { [create(:organization, :sharing_per_role)] }
+
+    before do
+      organizations.first.update!(sharing_role_ids: [Role.find_by(name: 'Customer').id])
+    end
+
+    it 'shows the mode with the number of selected roles' do
+      visit "#user/profile/#{customer.id}"
+
+      page.find('.profile-organization .organization-popover').hover
+
+      within '.popover' do
+        expect(page).to have_css('.popover-block', text: %r{Ticket sharing\s+Per role \(1\)}i, wait: 30)
+      end
+    end
+  end
+
   describe 'resend verification email action' do
     let(:customer) { create(:customer, source: 'signup', verified: false, active: active) }
 

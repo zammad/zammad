@@ -64,12 +64,12 @@ RSpec.describe Ticket::Article::AddsMetadataOriginById do
   end
 
   context 'when creator and customer share an organization' do
-    let(:organization) { create(:organization, shared:) }
+    let(:organization) { create(:organization, sharing_mode:) }
     let(:customer)     { create(:customer, organization:) }
     let(:agent)        { create(:agent_and_customer, organization:, groups: [ticket.group]) }
 
     context 'with a shared organization' do
-      let(:shared) { true }
+      let(:sharing_mode) { 'everyone' }
 
       it 'does not set origin_by' do
         expect(article.origin_by_id).to be_nil
@@ -77,7 +77,7 @@ RSpec.describe Ticket::Article::AddsMetadataOriginById do
     end
 
     context 'with a non-shared organization' do
-      let(:shared) { false }
+      let(:sharing_mode) { 'none' }
 
       it 'sets origin_by to the ticket customer' do
         expect(article.origin_by_id).to eq(customer.id)

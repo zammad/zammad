@@ -2,5 +2,11 @@ query organizationInfoForPopover($organizationId: ID!, $membersCount: Int) {
   organization(organizationId: $organizationId) {
     ...organizationAttributes
     ...organizationMembers
+    sharingRoles {
+      totalCount
+    }
+    sharingMembers {
+      totalCount
+    }
   }
 }

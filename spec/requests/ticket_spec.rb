@@ -2472,7 +2472,7 @@ RSpec.describe 'Ticket', type: :request do
     let(:ticket2)      { create(:ticket, customer: customer, organization: organization, group: ticket_group) }
     let(:ticket3)      { create(:ticket, customer: customer, organization: organization, group: ticket_group) }
     let(:customer)     { create(:customer, organization: organization) }
-    let(:organization) { create(:organization, shared: false) }
+    let(:organization) { create(:organization, sharing_mode: 'none') }
 
     before do
       authenticated_as(admin)
@@ -3358,7 +3358,7 @@ RSpec.describe 'Ticket', type: :request do
     end
 
     context 'when an agent without access to the group is a member of the shared organization of the ticket', authenticated_as: :agent_customer do
-      let(:organization) { create(:organization, shared: true) }
+      let(:organization) { create(:organization, sharing_mode: 'everyone') }
       let(:agent_group)  { create(:group) }
       let(:ticket)       { create(:ticket, group: ticket_group, customer: create(:customer, organization: organization)) }
 

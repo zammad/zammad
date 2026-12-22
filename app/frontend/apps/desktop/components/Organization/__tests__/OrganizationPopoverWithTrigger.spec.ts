@@ -19,8 +19,9 @@ const dummyOrganization = {
     edges: [
       {
         node: {
-          id: convertToGraphQLId('User', 1),
-          internalId: 1,
+          // No id the mock generates for the other members, which would render this one twice.
+          id: convertToGraphQLId('User', 100),
+          internalId: 100,
           fullname: 'Nicole Braun',
           vip: false,
         },

@@ -144,7 +144,7 @@ RSpec.shared_examples 'for agent user' do |access_type|
     end
 
     context 'with a non-shared #organization' do
-      let(:organization) { create(:organization, shared: false) }
+      let(:organization) { create(:organization, sharing_mode: 'none') }
 
       it 'returns no tickets' do
         expect(scope.resolve).to be_empty
@@ -152,7 +152,7 @@ RSpec.shared_examples 'for agent user' do |access_type|
     end
 
     context 'with a shared #organization (default)' do
-      let(:organization) { create(:organization, shared: true) }
+      let(:organization) { create(:organization, sharing_mode: 'everyone') }
 
       it 'returns no tickets' do
         expect(scope.resolve).to be_empty
@@ -193,7 +193,7 @@ RSpec.shared_examples 'for customer user' do
   end
 
   context 'with a non-shared #organization' do
-    let(:organization) { create(:organization, shared: false) }
+    let(:organization) { create(:organization, sharing_mode: 'none') }
 
     it 'returns only the customer’s tickets' do
       expect(scope.resolve).to match_array(user_tickets)
@@ -201,18 +201,49 @@ RSpec.shared_examples 'for customer user' do
   end
 
   context 'with a shared #organization (default)' do
-    let(:organization) { create(:organization, shared: true) }
+    let(:organization) { create(:organization, sharing_mode: 'everyone') }
 
     it 'returns only the customer’s or organization’s tickets' do
       expect(scope.resolve).to match_array(user_tickets | teammate_tickets)
     end
   end
 
+  context 'with a per role #organization' do
+    let(:organization)  { create(:organization, sharing_mode: 'per_role', sharing_roles: [customer_role]) }
+    let(:customer_role) { create(:role, :customer) }
+
+    it 'returns only the customer’s tickets without a selected role' do
+      expect(scope.resolve).to match_array(user_tickets)
+    end
+
+    it 'returns the customer’s or organization’s tickets with a selected role' do
+      user.roles << customer_role
+
+      expect(scope.resolve).to match_array(user_tickets | teammate_tickets)
+    end
+  end
+
+  context 'with a per member #organization' do
+    let(:organization) { create(:organization, sharing_mode: 'per_member') }
+
+    it 'returns only the customer’s tickets without being selected' do
+      organization.update!(sharing_members: [teammate])
+
+      expect(scope.resolve).to match_array(user_tickets)
+    end
+
+    it 'returns the customer’s or organization’s tickets when selected' do
+      organization.update!(sharing_members: [user])
+
+      expect(scope.resolve).to match_array(user_tickets | teammate_tickets)
+    end
+  end
+
   context 'with a multi #organization (shared false)' do
     let(:user)         { create(:customer, organization: organization, organizations: [secondary_organization]) }
-    let(:organization) { create(:organization, shared: true) }
+    let(:organization) { create(:organization, sharing_mode: 'everyone') }
 
-    let(:secondary_organization) { create(:organization, shared: false) }
+    let(:secondary_organization) { create(:organization, sharing_mode: 'none') }
     let(:secondarymate)         { create(:customer, organization: secondary_organization) }
     let(:secondarymate_tickets) { create_list(:ticket, 2, customer: secondarymate) }
 
@@ -227,9 +258,9 @@ RSpec.shared_examples 'for customer user' do
 
   context 'with a multi #organization (shared true)' do
     let(:user) { create(:customer, organization: organization, organizations: [secondary_organization]) }
-    let(:organization) { create(:organization, shared: false) }
+    let(:organization) { create(:organization, sharing_mode: 'none') }
 
-    let(:secondary_organization) { create(:organization, shared: true) }
+    let(:secondary_organization) { create(:organization, sharing_mode: 'everyone') }
     let(:secondarymate)         { create(:customer, organization: secondary_organization) }
     let(:secondarymate_tickets) { create_list(:ticket, 2, customer: secondarymate) }
 

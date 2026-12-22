@@ -26,6 +26,11 @@ class User
           statement = statement.joins(:roles).where('roles.id' => params[:role_ids])
         end
 
+        if params[:organization_id].present?
+          organization = Organization.find_by(id: params[:organization_id])
+          statement    = organization ? statement.where(id: organization.all_members.reorder(nil).reselect(:id)) : statement.none
+        end
+
         if params[:group_ids]
           user_ids = []
           params[:group_ids].each do |group_id, access|
@@ -74,6 +79,11 @@ returns if user has no permissions to search
         }
       end
 
+      # Admins of organizations find the members of an organization, to select them for its ticket sharing.
+      def search_permitted?(params)
+        super || (params[:organization_id].present? && params[:current_user]&.permissions?('admin.organization'))
+      end
+
       def search_default_sort_by
         %w[active updated_at]
       end
@@ -101,6 +111,21 @@ returns if user has no permissions to search
             'query_string' => { 'default_field' => 'role_ids', 'query' => "\"#{params[:role_ids].join('" OR "')}\"" }
           }
           query_extension['bool']['must'].push access_condition
+        end
+
+        # Members of the organization, primary or secondary.
+        if params[:organization_id].present?
+          query_extension['bool'] ||= {}
+          query_extension['bool']['must'] ||= []
+          query_extension['bool']['must'].push({
+                                                 'bool' => {
+                                                   'should'               => [
+                                                     { 'term' => { 'organization_id' => params[:organization_id].to_i } },
+                                                     { 'term' => { 'organization_ids' => params[:organization_id].to_i } },
+                                                   ],
+                                                   'minimum_should_match' => 1,
+                                                 }
+                                               })
         end
 
         if params[:group_ids].present?

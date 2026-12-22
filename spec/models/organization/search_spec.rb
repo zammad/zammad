@@ -5,9 +5,9 @@ require 'rails_helper'
 RSpec.describe Organization::Search do
   describe 'access check' do
     let(:organization_1) { create(:organization, name: 'search 1') }
-    let(:organization_2) { create(:organization, name: 'search 2', shared: false) }
+    let(:organization_2) { create(:organization, name: 'search 2', sharing_mode: 'none') }
     let(:organization_3) { create(:organization, name: 'search 3') }
-    let(:organization_4) { create(:organization, name: 'search 4', shared: false) }
+    let(:organization_4) { create(:organization, name: 'search 4', sharing_mode: 'none') }
     let(:customer)       { create(:customer, organization: organization_1, organizations: [organization_2]) }
 
     before do

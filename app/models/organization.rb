@@ -21,6 +21,7 @@ class Organization < ApplicationModel
   include Organization::Search
   include Organization::SearchIndex
   include Organization::TriggersSubscriptions
+  include Organization::Sharing
 
   default_scope { order(:id) }
 
@@ -49,10 +50,24 @@ class Organization < ApplicationModel
   validates :name,   presence: true, uniqueness: { case_sensitive: false }
   validates :domain, presence: { message: 'required when Domain Based Assignment is enabled' }, if: :domain_assignment
 
-  # secondary_members will break eager_load of attributes_with_association_ids because it mixes up with the members relation.
-  # so it will get added afterwards
-  association_attributes_ignored :secondary_members, :tickets, :created_by, :updated_by
+  # secondary_members and sharing_members will break eager_load of attributes_with_association_ids because they mix up with the members relation.
+  # so they will get added afterwards
+  association_attributes_ignored :secondary_members, :sharing_members, :tickets, :created_by, :updated_by
   deep_destroy_associations_include :members, :tickets
+
+  csv_attributes_ignored :sharing_roles
+  csv_export_attributes_ignored :shared
+
+  # A row takes the ticket sharing as the REST API does. Without a requesting user, as from the console, it is not checked.
+  def self.csv_import_attributes(attributes, record)
+    changes = if UserInfo.current_user
+                Service::Organization::SharingChanges.with_current_user(UserInfo.current_user).execute(organization: record || new, data: attributes)
+              else
+                sharing_changes(record || new, attributes)
+              end
+
+    attributes.except(*SHARING_ATTRIBUTES.map(&:to_sym)).merge(changes.symbolize_keys)
+  end
 
   activity_stream_permission 'admin.role'
 
@@ -84,9 +99,24 @@ class Organization < ApplicationModel
   def attributes_with_association_ids
     attributes = super
     attributes['secondary_member_ids'] = secondary_member_ids
+    attributes['sharing_member_ids']   = visible_sharing_member_ids
+    attributes['shared']               = shared?
 
     # `super` filters before this attribute is merged in, so run the filter over the result again.
     filter_unauthorized_attributes(attributes)
+  end
+
+  # The member selection is kept out of the generic handling, see association_attributes_ignored.
+  def associations_from_param(params)
+    super
+
+    return if !params.key?(:sharing_member_ids)
+
+    ids     = Array(params[:sharing_member_ids]).compact_blank
+    unknown = ids.find { |id| !User.lookup(id:) }
+    raise Exceptions::UnprocessableContent, "No value found for 'sharing_members' with id #{unknown.inspect}" if unknown
+
+    self.sharing_member_ids = ids
   end
 
   private

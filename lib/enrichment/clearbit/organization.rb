@@ -92,7 +92,7 @@ module Enrichment
         return organization if organization
 
         organization = ::Organization.new(
-          shared: @config['organization_shared'],
+          sharing_mode: ActiveModel::Type::Boolean.new.cast(@config['organization_shared']) ? 'everyone' : 'none',
         )
 
         return organization if !ExternalSync.changed?(

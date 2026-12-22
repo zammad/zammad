@@ -310,7 +310,7 @@ RSpec.describe ObjectManager::Object do
 
       # https://github.com/zammad/zammad/issues/5993
       describe 'with a shared organization' do
-        let(:organization)   { create(:organization, shared: true) }
+        let(:organization)   { create(:organization, sharing_mode: 'everyone') }
         let(:user)           { create(:customer, organization: organization) }
         let(:other_customer) { create(:customer, organization: organization) }
         let(:record)         { create(:ticket, customer: other_customer, organization: organization) }
@@ -338,16 +338,44 @@ RSpec.describe ObjectManager::Object do
         end
 
         context 'when organization is not shared' do
-          let(:organization) { create(:organization, shared: false) }
+          let(:organization) { create(:organization, sharing_mode: 'none') }
 
           it 'does not include customer-permissioned attributes' do
             expect(attribute).to be_nil
           end
         end
 
+        context 'when organization is shared per role without a selected role of the customer' do
+          let(:organization) { create(:organization, sharing_mode: 'per_role', sharing_roles: [create(:role, :customer)]) }
+
+          it 'does not include customer-permissioned attributes' do
+            expect(attribute).to be_nil
+          end
+        end
+
+        context 'when organization is shared per member without the customer selected' do
+          let(:organization) { create(:organization, sharing_mode: 'per_member') }
+
+          it 'does not include customer-permissioned attributes' do
+            organization.update!(sharing_members: [other_customer])
+
+            expect(attribute).to be_nil
+          end
+        end
+
+        context 'when organization is shared per member with the customer selected' do
+          let(:organization) { create(:organization, sharing_mode: 'per_member') }
+
+          it 'includes customer-permissioned attributes' do
+            organization.update!(sharing_members: [user])
+
+            expect(attribute).to be_present
+          end
+        end
+
         context 'when customer is not in the same organization' do
-          let(:other_organization) { create(:organization, shared: true) }
-          let(:other_customer) { create(:customer, organization: other_organization) }
+          let(:other_organization) { create(:organization, sharing_mode: 'everyone') }
+          let(:other_customer)     { create(:customer, organization: other_organization) }
 
           it 'does not include customer-permissioned attributes' do
             expect(attribute).to be_nil

@@ -7,13 +7,14 @@ RSpec.describe Sequencer::Sequence::Import::Zendesk::Organization, db_strategy: 
 
   context 'when importing organizations from Zendesk' do
 
+    let(:shared_tickets) { false }
     let(:resource) do
       ZendeskAPI::Organization.new(
         nil,
         {
           'id'                  => 154_755_561,
           'name'                => 'Test Foundation',
-          'shared_tickets'      => false,
+          'shared_tickets'      => shared_tickets,
           'shared_comments'     => false,
           'external_id'         => nil,
           'created_at'          => '2015-07-19 22:41:40 UTC',
@@ -56,6 +57,7 @@ RSpec.describe Sequencer::Sequence::Import::Zendesk::Organization, db_strategy: 
       {
         name:            'Test Foundation',
         note:            nil,
+        sharing_mode:    'none',
         domain:          '',
         api_key:         'my api öäüß',
         custom_dropdown: 'b',
@@ -77,6 +79,15 @@ RSpec.describe Sequencer::Sequence::Import::Zendesk::Organization, db_strategy: 
     it 'adds correct organization data' do
       process(process_payload)
       expect(Organization.last).to have_attributes(imported_organization)
+    end
+
+    context 'with shared tickets' do
+      let(:shared_tickets) { true }
+
+      it 'shares the tickets with every member' do
+        process(process_payload)
+        expect(Organization.last).to have_attributes(sharing_mode: 'everyone')
+      end
     end
   end
 end

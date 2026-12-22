@@ -64,12 +64,16 @@ class Service::History::List < Service::Base
   private
 
   def fetch_list(object)
+    hidden_attributes = object.history_attributes_hidden_for(current_user)
+
     History.list(
       object.class.name,
       object.id,
       object.history_relation_object,
       raw: true
-    ).map { |entry| event(entry) }
+    )
+      .reject { |entry| hidden_attributes.include?(entry.history_attribute&.name) }
+      .map { |entry| event(entry) }
   end
 
   def event(entry)

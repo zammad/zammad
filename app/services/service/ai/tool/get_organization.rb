@@ -1,16 +1,22 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-# Reads one organization in detail, named by the ID another tool's row gives: its domain, whether its members see each
-#   other's tickets, what its record notes — the VIP flag, the note and the custom fields, as get_ticket gives them
-#   (Service::AI::Tool::Output::Record) —, and its members: how many, and in the detailed layer the first of them, as
-#   Zammad's own pages list them. Each field only as the organization's policy shows it.
+# Reads one organization in detail, named by the ID another tool's row gives: its domain, for admins of organizations
+#   also its ticket sharing mode, what its record notes — the VIP flag, the note and the custom fields, as get_ticket
+#   gives them (Service::AI::Tool::Output::Record) —, and its members: how many, and in the detailed layer the first of
+#   them, as Zammad's own pages list them. Each field only as the organization's policy shows it.
 class Service::AI::Tool::GetOrganization < Service::AI::Tool
   MEMBER_ROWS = 10
 
-  DETAIL_FIELDS = %i[domain domain_assignment shared].freeze
+  DETAIL_FIELDS = %i[domain domain_assignment].freeze
 
   # Written for the model, like every text a tool returns, so not translated.
   # rubocop:disable Zammad/DetectTranslatableString
+  SHARING_TEXTS = {
+    'per_role'   => 'members with a selected role see the others\' tickets',
+    'per_member' => 'the selected members see the others\' tickets',
+    'everyone'   => 'every member sees the others\' tickets',
+  }.freeze
+
   MEMBER_SCHEMA = Service::AI::Tool::Output::User::SCHEMA.merge(
     properties: Service::AI::Tool::Output::User::SCHEMA[:properties].merge(vip: { type: 'boolean' }, active: { const: false }),
   ).freeze
@@ -23,7 +29,11 @@ class Service::AI::Tool::GetOrganization < Service::AI::Tool
         properties: Service::AI::Tool::Output::Organization::SCHEMA[:properties].merge(
           domain:            { type: 'string', description: 'The email domain of its members.' },
           domain_assignment: { type: 'boolean', description: 'Whether a new user with an email of the domain joins the organization.' },
-          shared:            { type: 'boolean', description: 'Whether its members see each other\'s tickets.' },
+          sharing_mode:      {
+            enum:        ::Organization::SHARING_MODES,
+            description: 'Which members see the others\' tickets: none, those with a selected role, the selected ' \
+                         'members, or every member. Only for admins of organizations.',
+          },
           active:            { const: false, description: 'Only where the organization is inactive.' },
           member_count:      { type: 'integer' },
           members:           { type: 'array', description: 'The first members, in the detailed layer.', items: MEMBER_SCHEMA },
@@ -37,9 +47,9 @@ class Service::AI::Tool::GetOrganization < Service::AI::Tool
 
   description 'Read one organization of Zammad in detail, by organization_id — a ticket\'s organization as ' \
               'get_ticket names it, or one another tool listed, such as search_organizations, which finds one by ' \
-              'name: its domain, VIP flag, note and custom fields, whether its members see each other\'s tickets, ' \
-              'and its members: how many, and the first 10 by name and email. With response_format "concise" ' \
-              'without the free-text fields and the member list.',
+              'name: its domain, VIP flag, note and custom fields, for admins of organizations also its ticket ' \
+              'sharing mode, and its members: how many, and the first 10 by name and email. With response_format ' \
+              '"concise" without the free-text fields and the member list.',
               harness: 'Only an organization a tool returned here or the agent named by ID.'
   title 'Get organization'
   # rubocop:enable Zammad/DetectTranslatableString
@@ -68,6 +78,7 @@ class Service::AI::Tool::GetOrganization < Service::AI::Tool
     @content ||= {
       **Service::AI::Tool::Output::Organization.row(organization).content,
       **details,
+      sharing_mode:,
       active:       (false if !organization.active),
       member_count:,
       members:      (member_rows if !concise?),
@@ -77,6 +88,11 @@ class Service::AI::Tool::GetOrganization < Service::AI::Tool
 
   def details
     @details ||= DETAIL_FIELDS.select { |field| field_visible?(organization, field) }.index_with { |field| detail_value(field) }.compact
+  end
+
+  # As the API withholds it: only to admins of organizations, and only where a token allows it too.
+  def sharing_mode
+    organization.sharing_mode if current_user.permissions?('admin.organization') && field_visible?(organization, :sharing_mode)
   end
 
   def detail_value(field)
@@ -120,7 +136,7 @@ class Service::AI::Tool::GetOrganization < Service::AI::Tool
       "Organization #{content[:name]} (ID #{organization.id})",
       ("domain #{content[:domain]}" if content[:domain]),
       ('new users of the domain join it' if content[:domain_assignment]),
-      ('members see each other\'s tickets' if content[:shared]),
+      SHARING_TEXTS[content[:sharing_mode]],
       ('inactive' if content[:active] == false),
       *record&.facts,
       "#{member_count} #{'member'.pluralize(member_count)}",

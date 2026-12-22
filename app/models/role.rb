@@ -33,7 +33,7 @@ class Role < ApplicationModel
   before_save    :cleanup_groups_if_not_agent
   before_create  :check_default_at_signup_permissions
   before_update  :last_admin_check_by_attribute, :validate_agent_limit_by_attributes, :check_default_at_signup_permissions
-  before_destroy :note_users_membership_change
+  before_destroy :note_users_membership_change, :touch_sharing_organizations
   after_commit   :note_users_membership_change, on: :create
 
   # workflow checks should run after before_create and before_update callbacks
@@ -217,6 +217,12 @@ returns
 
   def note_users_membership_change
     users.find_each(&:note_membership_change)
+  end
+
+  # The foreign key removes the selection rows, but the organizations' cached association ids
+  #   expire only with their record.
+  def touch_sharing_organizations
+    Organization.joins(:sharing_roles).where(roles: { id: id }).find_each(&:touch)
   end
 
   def audit_log_permission_add(permission)

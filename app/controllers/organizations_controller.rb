@@ -18,6 +18,9 @@ Example:
   "note":"",
   "active":true,
   "shared":true,
+  "sharing_mode":"everyone",
+  "sharing_role_ids":[],
+  "sharing_member_ids":[],
   "updated_at":"2012-09-14T17:51:53Z",
   "created_at":"2012-09-14T17:51:53Z",
   "created_by_id":2,
@@ -109,7 +112,8 @@ Payload:
   "name": "some_name",
   "active": true,
   "note": "some note",
-  "shared": true
+  "sharing_mode": "per_role",
+  "sharing_role_ids": [3]
 }
 
 Response:
@@ -120,12 +124,12 @@ Response:
 }
 
 Test:
-curl http://localhost/api/v1/organizations -v -u #{login}:#{password} -H "Content-Type: application/json" -X POST -d '{"name": "some_name","active": true,"shared": true,"note": "some note"}'
+curl http://localhost/api/v1/organizations -v -u #{login}:#{password} -H "Content-Type: application/json" -X POST -d '{"name": "some_name","active": true,"sharing_mode": "everyone","note": "some note"}'
 
 =end
 
   def create
-    model_create_render(Organization, params)
+    model_create_render(Organization, sharing_params { Organization.new })
   end
 
 =begin
@@ -139,7 +143,8 @@ Payload:
   "name": "some_name",
   "active": true,
   "note": "some note",
-  "shared": true
+  "sharing_mode": "per_role",
+  "sharing_role_ids": [3]
 }
 
 Response:
@@ -150,12 +155,12 @@ Response:
 }
 
 Test:
-curl http://localhost/api/v1/organizations -v -u #{login}:#{password} -H "Content-Type: application/json" -X PUT -d '{"id": 1,"name": "some_name","active": true,"shared": true,"note": "some note"}'
+curl http://localhost/api/v1/organizations -v -u #{login}:#{password} -H "Content-Type: application/json" -X PUT -d '{"id": 1,"name": "some_name","active": true,"sharing_mode": "everyone","note": "some note"}'
 
 =end
 
   def update
-    model_update_render(Organization, params)
+    model_update_render(Organization, sharing_params { Organization.find(params.expect(:id)) })
   end
 
 =begin
@@ -183,11 +188,13 @@ curl http://localhost/api/v1/organization/{id} -v -u #{login}:#{password} -H "Co
 
   # GET /api/v1/organizations/history/1
   def history
-    # get organization data
-    organization = Organization.find(params.expect(:id))
+    organization      = Organization.find(params.expect(:id))
+    history           = organization.history_get(true)
+    hidden_attributes = organization.history_attributes_hidden_for(current_user)
 
-    # get history of organization
-    render json: organization.history_get(true)
+    history[:history].reject! { |item| hidden_attributes.include?(item['attribute']) }
+
+    render json: history
   end
 
   # @path    [GET] /organizations/import_example
@@ -231,7 +238,25 @@ curl http://localhost/api/v1/organization/{id} -v -u #{login}:#{password} -H "Co
       try:          params[:try],
       delete:       params[:delete],
     )
+    result[:records] = result[:records].map { |record| record.filter_unauthorized_attributes(record.as_json) } if result[:records]
+
     render json: result, status: :ok
   end
 
+  private
+
+  def model_list_records(organizations)
+    organizations.tap { Organization.preload_sharing_selections(it, role_names: response_expand?) }
+  end
+
+  # The ticket sharing is written as changes only, see Service::Organization::SharingChanges. The block gives the
+  #   organization, looked up only for a request that sends some of it.
+  def sharing_params
+    data = params.permit!.slice(*Organization::SHARING_ATTRIBUTES)
+    return params if data.empty?
+
+    changes = Service::Organization::SharingChanges.with_current_user(current_user).execute(organization: yield, data:)
+
+    params.except(*Organization::SHARING_ATTRIBUTES).merge(changes)
+  end
 end

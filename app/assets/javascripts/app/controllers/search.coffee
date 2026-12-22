@@ -32,7 +32,7 @@ class App.Search extends App.Controller
     ]
     Organization: [
       { query: 'active:true', label: __('Active only') }
-      { query: 'shared:true', label: __('Shared organizations') }
+      { query: 'sharing_mode:(per_role OR per_member OR everyone)', label: __('Shared organizations'), permission: 'admin.organization' }
       { query: 'created_at:>now-1M', label: __('Created within last month') }
     ]
 
@@ -509,7 +509,7 @@ class App.Search extends App.Controller
     App.TaskManager.touch(@taskKey)
 
   renderShortcuts: =>
-    shortcuts = @searchShortcuts[@model] || @searchShortcutsDefault
+    shortcuts = _.filter(@searchShortcuts[@model] || @searchShortcutsDefault, (shortcut) => !shortcut.permission || @permissionCheck(shortcut.permission))
     @$('.js-shortcutsDropdown .dropdown-menu').remove()
     @$('.js-shortcutsDropdown').append(App.view('search/shortcuts')(shortcuts: shortcuts))
 

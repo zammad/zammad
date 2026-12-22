@@ -15,13 +15,14 @@ RSpec.shared_examples 'CanCsvImport - Organization specific tests', :aggregate_f
     end
 
     context 'when no data avaiable' do
+      # As the example is requested: by an admin of organizations, who receives the sharing mode.
       let(:headers) do
-        CSV.parse(Organization.csv_example).shift
+        CSV.parse(UserInfo.with_user_id(create(:admin).id) { Organization.csv_example }).shift
       end
 
       it 'returns expected headers' do
-        expect(headers).to start_with('id', 'name', 'shared', 'domain', 'domain_assignment', 'active', 'vip', 'note')
-        expect(headers).to include('members')
+        expect(headers).to start_with('id', 'name', 'sharing_mode', 'domain', 'domain_assignment', 'active', 'vip', 'note')
+        expect(headers).to include('members').and(not_include('sharing_roles', 'sharing_members'))
       end
     end
   end
@@ -123,7 +124,7 @@ RSpec.shared_examples 'CanCsvImport - Organization specific tests', :aggregate_f
           expect { result }.to change(Organization, :count).by(2)
           expect(first_org).to have_attributes(
             name:              'org-simple-import1',
-            shared:            true,
+            sharing_mode:      'everyone',
             domain:            'org-simple-import1.example.com',
             domain_assignment: false,
             note:              'some note1',
@@ -131,7 +132,7 @@ RSpec.shared_examples 'CanCsvImport - Organization specific tests', :aggregate_f
           )
           expect(second_org).to have_attributes(
             name:              'org-simple-import2',
-            shared:            true,
+            sharing_mode:      'everyone',
             domain:            'org-simple-import2.example.com',
             domain_assignment: false,
             note:              'some note2',

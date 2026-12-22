@@ -126,6 +126,7 @@ returns
           end
 
           begin
+            attributes   = csv_import_attributes(attributes, record)
             clean_params = association_name_to_id_convert(attributes)
           rescue => e
             errors.push "Line #{i.next}: #{e.message}"
@@ -241,6 +242,7 @@ returns
         next if value.instance_of?(ActiveSupport::HashWithIndifferentAccess)
         next if value.instance_of?(Hash)
         next if csv_attributes_ignored&.include?(key.to_sym)
+        next if csv_export_attributes_ignored.include?(key.to_sym)
         next if key.end_with?('_id')
         next if key.end_with?('_ids')
         next if key == 'created_by'
@@ -317,6 +319,18 @@ end
       return @csv_attributes_ignored || [] if attributes.empty?
 
       @csv_attributes_ignored = attributes
+    end
+
+    # Attributes left out of the example only, e.g. a derived one that an import still takes.
+    def csv_export_attributes_ignored(*attributes)
+      return @csv_export_attributes_ignored || [] if attributes.empty?
+
+      @csv_export_attributes_ignored = attributes
+    end
+
+    # Adapts the attributes of one row before they are written, still as the requesting user; nil for a new record.
+    def csv_import_attributes(attributes, _record)
+      attributes
     end
 
 =begin

@@ -90,7 +90,15 @@ const visibleEntries = computed(() => {
 
 const isNotSelected = (option: SelectionListOption) => !selectedValueLookup.value.has(option.value)
 
-const addFieldOptions = computed(() => (context.value.options ?? []).filter(isNotSelected))
+// A candidate reads as its row would, secondary text included, so the labels are translated here
+//   and taken as they are. The options of the field itself keep their labels.
+const addFieldOptions = computed<SelectionListOption[]>(() =>
+  // oxlint-disable-next-line oxc/no-map-spread
+  (context.value.options ?? []).filter(isNotSelected).map((option) => ({
+    ...option,
+    label: [translateLabel(option.label ?? ''), option.secondaryLabel].filter(Boolean).join(' '),
+  })),
+)
 
 const withoutSelected = (options: SelectionListOption[]) => options.filter(isNotSelected)
 
@@ -204,7 +212,6 @@ const removeEntry = async (value: SelectValue) => {
         :label="__('Filter selected entries')"
         :item-count="entries.length"
         class="mx-3 min-h-7"
-        :class="{ 'h-9.5': isFilterOpen }"
         alternative-background
       >
         <CommonLabel :id="`${context.id}-heading`" class="text-contrast!">
@@ -275,7 +282,7 @@ const removeEntry = async (value: SelectValue) => {
         :auto-open-dropdown="true"
         :options="addFieldOptions"
         :filter-attributes="context.filterAttributes"
-        :no-options-label-translation="context.noOptionsLabelTranslation"
+        :no-options-label-translation="true"
         @node="bindAddField"
       />
     </template>

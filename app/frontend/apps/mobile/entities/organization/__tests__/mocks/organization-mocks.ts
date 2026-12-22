@@ -4,9 +4,10 @@ import { mockGraphQLApi } from '#tests/support/mock-graphql-api.ts'
 import { nullableMock } from '#tests/support/utils.ts'
 
 import { ObjectManagerFrontendAttributesDocument } from '#shared/entities/core/attributes/graphql/queries/objectManagerFrontendAttributes.api.ts'
-import type {
-  ObjectManagerFrontendAttributesPayload,
-  OrganizationQuery,
+import {
+  EnumOrganizationSharingMode,
+  type ObjectManagerFrontendAttributesPayload,
+  type OrganizationQuery,
 } from '#shared/graphql/types.ts'
 import { convertToGraphQLId } from '#shared/graphql/utils.ts'
 import type { ConfidentTake } from '#shared/types/utils.ts'
@@ -17,7 +18,15 @@ export const defaultOrganization = (): ConfidentTake<OrganizationQuery, 'organiz
     id: convertToGraphQLId('Organization', 100),
     internalId: 100,
     name: 'Some Organization',
-    shared: false,
+    sharingMode: EnumOrganizationSharingMode.None,
+    sharingRoles: {
+      __typename: 'OrganizationSharingRoleConnection',
+      totalCount: 0,
+    },
+    sharingMembers: {
+      __typename: 'UserConnection',
+      totalCount: 0,
+    },
     domain: 'some-domain@domain.me',
     domainAssignment: true,
     active: true,
@@ -77,18 +86,27 @@ export const organizationObjectAttributes = (): ObjectManagerFrontendAttributesP
     },
     {
       __typename: 'ObjectManagerFrontendAttribute',
-      name: 'shared',
-      display: 'Shared organization',
-      dataType: 'boolean',
+      name: 'sharing_mode',
+      display: 'Ticket sharing',
+      dataType: 'select',
       dataOption: {
-        null: true,
-        default: true,
-        note: "Customers in the organization can view each other's items.",
-        item_class: 'formGroup--halfSize',
+        default: 'none',
         options: {
-          true: 'yes',
-          false: 'no',
+          none: 'None',
+          per_role: 'Per role',
+          per_member: 'Per member',
+          everyone: 'Everyone',
         },
+        historical_options: {
+          none: 'None',
+          per_role: 'Per role',
+          per_member: 'Per member',
+          everyone: 'Everyone',
+        },
+        nulloption: false,
+        null: false,
+        note: 'Which users of the organization can see and update the tickets of its other members.',
+        item_class: 'formGroup--halfSize',
         translate: true,
         permission: ['admin.organization'],
       },
@@ -213,7 +231,7 @@ export const organizationObjectAttributes = (): ObjectManagerFrontendAttributesP
       name: 'view',
       attributes: [
         'name',
-        'shared',
+        'sharing_mode',
         'domain_assignment',
         'domain',
         'note',
@@ -227,7 +245,7 @@ export const organizationObjectAttributes = (): ObjectManagerFrontendAttributesP
       name: 'edit',
       attributes: [
         'name',
-        'shared',
+        'sharing_mode',
         'domain_assignment',
         'domain',
         'note',

@@ -2,7 +2,7 @@ fragment organizationAttributes on Organization {
   id
   internalId
   name
-  shared
+  sharingMode
   domain
   domainAssignment
   active

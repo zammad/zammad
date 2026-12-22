@@ -46,6 +46,19 @@ RSpec.describe NotificationFactory::Renderer::ObjectAccess do
       end
     end
 
+    context 'with the ticket sharing of an organization' do
+      it 'allows the mode and the derived flag', :aggregate_failures do
+        expect(described_class.allows?(Organization.new, 'sharing_mode')).to be(true)
+        expect(described_class.allows?(Organization.new, 'shared')).to be(true)
+      end
+
+      it 'refuses the selected members and roles', :aggregate_failures do
+        %w[sharing_members sharing_member_ids sharing_roles sharing_role_ids].each do |method|
+          expect(described_class.allows?(Organization.new, method)).to be(false)
+        end
+      end
+    end
+
     context 'with a model a template may not reach' do
       it 'refuses a column' do
         expect(described_class.allows?(Setting.new, 'name')).to be(false)

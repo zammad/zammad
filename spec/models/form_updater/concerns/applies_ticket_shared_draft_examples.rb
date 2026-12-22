@@ -289,7 +289,7 @@ RSpec.shared_examples 'FormUpdater::AppliesTicketSharedDraft' do |draft_type: 's
         let(:field_result) do
           {
             value:   search_organization.id,
-            options: [{ value: search_organization.id, label: search_organization.name, organization: search_organization.attributes.slice('name', 'shared', 'domain', 'domain_assignment', 'active', 'vip').to_h.transform_keys { |key| key.camelize(:lower) }.merge({ '__typename' => 'Organization', 'id' => Gql::ZammadSchema.id_from_internal_id('Organization', search_organization.id) }) }]
+            options: [{ value: search_organization.id, label: search_organization.name, organization: search_organization.attributes.slice('name', 'domain', 'domain_assignment', 'active', 'vip').to_h.transform_keys { |key| key.camelize(:lower) }.merge({ '__typename' => 'Organization', 'id' => Gql::ZammadSchema.id_from_internal_id('Organization', search_organization.id) }) }]
           }
         end
 

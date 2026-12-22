@@ -349,7 +349,7 @@ RSpec.describe Gql::Queries::Tickets::Cached::ByOverview, :aggregate_failures, t
           end
 
           context 'with a ticket of a shared organization outside the group permissions' do
-            let(:organization)    { create(:organization, shared: true) }
+            let(:organization)    { create(:organization, sharing_mode: 'everyone') }
             let(:agent)           { create(:agent_and_customer, groups: [ticket.group], organization:) }
             let(:customer_ticket) { create(:ticket, customer: create(:customer, organization:), group: create(:group)) }
 
@@ -357,7 +357,7 @@ RSpec.describe Gql::Queries::Tickets::Cached::ByOverview, :aggregate_failures, t
           end
 
           context 'with a ticket of a shared organization of both users outside the group permissions' do
-            let(:organization) { create(:organization, shared: true) }
+            let(:organization) { create(:organization, sharing_mode: 'everyone') }
             let(:agent)            { create(:agent_and_customer, groups: [ticket.group], organization:) }
             let(:other_agent)      { create(:agent_and_customer, groups: [ticket.group], organization:) }
             let!(:customer_ticket) { create(:ticket, customer: create(:customer, organization:), group: create(:group)) }
