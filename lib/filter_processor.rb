@@ -101,7 +101,7 @@ class FilterProcessor
   end
 
   def perform_filter_changes_tags(key:, meta:)
-    return if %w[x-zammad-ticket-tags x-zammad-ticket-followup-tags].exclude?(key.downcase)
+    return if Tag::Item::MAIL_HEADER_KEYS.exclude?(key.downcase)
 
     mail_header_key         = key.downcase.to_sym
     current_tags            = @mail[mail_header_key].to_s.split(',').map(&:strip).compact_blank

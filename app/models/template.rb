@@ -8,6 +8,9 @@ class Template < ApplicationModel
   include CanSearch
   include Template::Assets
   include Template::TriggersSubscriptions
+  include HasTagReferences
+
+  self.tag_reference_attributes = %i[options]
 
   scope :active, -> { where(active: true) }
   scope :sorted, -> { order(:name) }

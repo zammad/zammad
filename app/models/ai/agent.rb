@@ -61,6 +61,7 @@ class AI::Agent < ApplicationModel
   include AI::Agent::Assets
   include ChecksClientNotification
   include HasAuditLogs
+  include HasTagReferences
 
   PERFORMABLE_PATH = ['ai.ai_agent', 'ai_agent_id'].freeze
 
@@ -139,6 +140,19 @@ class AI::Agent < ApplicationModel
     @agent_type_object ||= agent_type_class&.new(
       type_enrichment_data:,
     )
+  end
+
+  # The action definition is plain JSON with string keys, its mappings are perform hashes.
+  def update_tag_references(old_name, new_name)
+    return false if !action_definition.is_a?(Hash)
+
+    definition = action_definition.with_indifferent_access
+    mappings   = [definition, *Array.wrap(definition[:conditions])].grep(Hash).pluck(:mapping).grep(Hash)
+    return false if mappings.map { |mapping| Tag::Item.update_condition_hash(mapping, old_name, new_name) }.none?
+
+    self.action_definition = definition.to_hash
+
+    true
   end
 
   # Merge the agent type's form-visible defaults into the serialized

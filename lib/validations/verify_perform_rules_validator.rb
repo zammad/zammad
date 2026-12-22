@@ -17,11 +17,7 @@ class Validations::VerifyPerformRulesValidator < ActiveModel::EachValidator
   #   `ticket.tags` is used by Trigger/Job/Macro, the `x-zammad-*` variants by
   #   PostmasterFilter. Other perform actions may legitimately clear a field
   #   with a blank value, so only tag actions are checked here.
-  CHECK_TAGS_PRESENT = %w[
-    ticket.tags
-    x-zammad-ticket-tags
-    x-zammad-ticket-followup-tags
-  ].freeze
+  CHECK_TAGS_PRESENT = Tag::Item::REFERENCING_KEYS
 
   CHECK_SPECIFIC_PRESENT = %w[
     ticket.customer_id

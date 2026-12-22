@@ -139,6 +139,12 @@ class Edit extends App.ControllerModal
       success: (data, status, xhr) =>
         @callback()
         @close()
+      error: (xhr) =>
+        details = xhr.responseJSON || {}
+        if details.unprocessable_content
+          @showAlert(App.i18n.translatePlain(details.error_human, details.unprocessable_content...))
+        else
+          @showAlert(details.error_human || details.error || __('The tag could not be renamed.'))
     )
 
 class DestroyConfirm extends App.ControllerModal
