@@ -370,6 +370,42 @@ RSpec.describe Ticket::Article, type: :model do
       end
     end
 
+    describe 'Lock order on destroy' do
+      let(:ticket)   { create(:ticket) }
+      let!(:article) { create(:ticket_article, ticket:) }
+
+      def statements_of(&)
+        statements = []
+        record     = ->(*, payload) { statements << payload[:sql] }
+
+        ActiveSupport::Notifications.subscribed(record, 'sql.active_record', &)
+
+        statements
+      end
+
+      def article_lock_in(statements)
+        statements.index { |sql| sql.match?(%r{FROM "ticket_articles".*FOR UPDATE}m) }
+      end
+
+      # Destroying the time accounting saves the ticket, in a callback ahead of the article's own.
+      context 'when time was accounted on the article' do
+        before { create(:ticket_time_accounting, ticket:, ticket_article: article) }
+
+        it 'locks the article row before it writes to the ticket' do
+          statements   = statements_of { article.destroy! }
+          ticket_write = statements.index { |sql| sql.start_with?('UPDATE "tickets"') }
+
+          expect(article_lock_in(statements)).to be < ticket_write
+        end
+      end
+
+      context 'when the ticket is destroyed' do
+        it 'does not lock the article row' do
+          expect(article_lock_in(statements_of { ticket.destroy! })).to be_nil
+        end
+      end
+    end
+
     describe 'Cti::CallerId cleanup on destroy' do
       let(:ticket)   { create(:ticket) }
       let!(:article) { create(:ticket_article, ticket: ticket, body: 'Please call me back on 0049 30 9876543.') }

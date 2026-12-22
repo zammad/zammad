@@ -363,6 +363,17 @@ returns
     [HtmlSanitizer::UNPROCESSABLE_HTML_MSG, Channel::EmailParser::EXCESSIVE_LINKS_MSG].include?(body)
   end
 
+  # A merge may have moved the article since it was loaded; the callbacks follow it. The lock comes ahead
+  #   of every callback, so the article row is locked before any ticket row, in the order a merge takes them.
+  def destroy
+    return super if destroyed_by_association
+
+    transaction do
+      lock_and_refresh_ticket_id
+      super
+    end
+  end
+
   private
 
   def add_time_unit_to_attributes(attributes)
@@ -459,6 +470,11 @@ returns
     {
       group_id: Ticket.find(ticket_id).group_id,
     }
+  end
+
+  def lock_and_refresh_ticket_id
+    current_ticket_id = self.class.where(id:).lock.pick(:ticket_id)
+    self.ticket_id = current_ticket_id if current_ticket_id
   end
 
   # delete attachments and mails of article

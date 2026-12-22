@@ -297,6 +297,61 @@ RSpec.describe Ticket, type: :model do
         end
       end
 
+      # Each request needs its own connection, which transactional tests do not give a second thread. The merge
+      #   is paused after it locked the article, until the delete waits for that lock.
+      context 'when an article of this ticket is deleted during the merge', :ensure_threads_exited, performs_jobs: true do
+        self.use_transactional_tests = false
+
+        let(:customer)       { create(:customer) }
+        let!(:ticket)        { create(:ticket, group: Group.first, customer:) }
+        let!(:target_ticket) { create(:ticket, group: Group.first, customer:) }
+        let!(:article)       { create(:ticket_article, ticket:, internal: true) }
+
+        before { create(:ticket_article, ticket: target_ticket, internal: true) }
+
+        after do
+          ticket_object_id = History::Object.lookup(name: 'Ticket').id
+          History.where(history_object_id: ticket_object_id, o_id: [ticket.id, target_ticket.id]).delete_all
+          History.where(related_history_object_id: ticket_object_id, related_o_id: [ticket.id, target_ticket.id]).delete_all
+          described_class.where(id: [ticket.id, target_ticket.id]).find_each(&:destroy!)
+          customer.destroy!
+          clear_jobs
+        end
+
+        it 'updates the article count of the target ticket' do
+          paused = false
+          delete = nil
+
+          pause_merge = lambda do |*, payload|
+            next if paused || !payload[:sql].start_with?('UPDATE "ticket_articles"')
+
+            paused = true
+            pids   = Queue.new
+            delete = Thread.new do
+              UserInfo.current_user_id = 1
+
+              ActiveRecord::Base.connection_pool.with_connection do |connection|
+                pids << connection.select_value('SELECT pg_backend_pid()')
+                Ticket::Article.find(article.id).destroy!
+              end
+            end
+
+            pid = pids.pop(timeout: 10) || raise('The delete never started.')
+            wait_until_backend_waits_for_lock(ActiveRecord::Base.connection, pid)
+          end
+
+          ActiveSupport::Notifications.subscribed(pause_merge, 'sql.active_record') do
+            ticket.merge_to(ticket_id: target_ticket.id, user_id: 1)
+          end
+          delete.join
+
+          expect(Ticket::Article).not_to exist(article.id)
+          expect(target_ticket.reload.article_count).to eq(target_ticket.articles.non_system.count)
+        ensure
+          delete&.join
+        end
+      end
+
       context 'when merging' do
         let(:merge_user) { create(:user) }
 
