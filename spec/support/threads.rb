@@ -79,13 +79,52 @@ module ThreadsHelper
     concurrent&.join
   end
 
+  # The counterpart: runs the block and pauses it behind its first statement that matches paused_after,
+  #   until write, started then on a second connection, waits for a lock or has run through. Returns what
+  #   write raised, if anything. Needs `self.use_transactional_tests = false` as well.
+  def with_concurrent_write_after(paused_after, write, &)
+    paused     = false
+    concurrent = nil
+    error      = nil
+    pids       = Queue.new
+
+    pause = lambda do |*, payload|
+      next if paused || !payload[:sql].match?(paused_after)
+
+      paused     = true
+      concurrent = Thread.new do
+        UserInfo.current_user_id = 1
+
+        ActiveRecord::Base.connection_pool.with_connection do |connection|
+          pids << connection.select_value('SELECT pg_backend_pid()')
+          write.call
+        rescue => e
+          error = e
+        end
+      end
+
+      pid = pids.pop(timeout: 10) || raise('The concurrent write never started.')
+      wait_until_backend_waits_for_lock(ActiveRecord::Base.connection, pid, until_finished: concurrent)
+    end
+
+    ActiveSupport::Notifications.subscribed(pause, 'sql.active_record', &)
+    raise 'The block never ran a statement to pause behind.' if !concurrent
+
+    concurrent.join
+    error
+  ensure
+    concurrent&.join
+  end
+
   private
 
-  def wait_until_backend_waits_for_lock(connection, pid)
+  # Returns early once until_finished ends, for a concurrent write that need not run into a lock.
+  def wait_until_backend_waits_for_lock(connection, pid, until_finished: nil)
     deadline = 10.seconds.from_now
     query    = ActiveRecord::Base.sanitize_sql_array(['SELECT wait_event_type FROM pg_stat_activity WHERE pid = ?', pid])
 
     until connection.select_value(query) == 'Lock'
+      return if until_finished && !until_finished.alive?
       raise 'The concurrent write was never waited for.' if Time.current > deadline
 
       sleep 0.01

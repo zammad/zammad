@@ -147,6 +147,62 @@ RSpec.describe Ticket, type: :model do
         end
       end
 
+      # Each request needs its own connection, which transactional tests do not give a second thread. The merge
+      #   of A into B is paused at the article read past its locks, until the concurrent write has either run
+      #   through or waits for a lock, so both overlap however fast either of them is.
+      context 'when another write runs at the same time', :ensure_threads_exited, performs_jobs: true do
+        self.use_transactional_tests = false
+
+        let(:customer)       { create(:customer) }
+        let!(:ticket)        { create(:ticket, group: Group.first, customer:) }
+        let!(:target_ticket) { create(:ticket, group: Group.first, customer:) }
+
+        after do
+          ticket_object_id = History::Object.lookup(name: 'Ticket').id
+          History.where(history_object_id: ticket_object_id, o_id: [ticket.id, target_ticket.id]).delete_all
+          History.where(related_history_object_id: ticket_object_id, related_o_id: [ticket.id, target_ticket.id]).delete_all
+          described_class.where(id: [ticket.id, target_ticket.id]).find_each(&:destroy!)
+          customer.destroy!
+          clear_jobs
+        end
+
+        def merge_while(paused_after: %r{SELECT "ticket_articles"\.\* FROM "ticket_articles"}, &write)
+          with_concurrent_write_after(paused_after, write) { ticket.merge_to(ticket_id: target_ticket.id, user_id: 1) }
+        end
+
+        context 'when the target ticket is merged into this ticket' do
+          it 'merges one ticket and refuses the other merge' do
+            reverse_error = merge_while { described_class.find(target_ticket.id).merge_to(ticket_id: ticket.id, user_id: 1) }
+
+            expect(reverse_error).to have_attributes(class: Exceptions::UnprocessableContent, message: 'It is not possible to merge into an already merged ticket.')
+            expect([ticket.reload.state.name, target_ticket.reload.state.name]).to eq(%w[merged new])
+          end
+
+          # Paused behind its first ticket row, the merge leaves the other row to the reverse merge, which
+          #   deadlocks both unless they take the rows in the same order.
+          it 'merges one ticket and refuses the other merge when both start at once' do
+            reverse_error = merge_while(paused_after: %r{\ASELECT "tickets"\.\* .* FOR NO KEY UPDATE\z}) do
+              described_class.find(target_ticket.id).merge_to(ticket_id: ticket.id, user_id: 1)
+            end
+
+            expect(reverse_error).to have_attributes(class: Exceptions::UnprocessableContent, message: 'It is not possible to merge into an already merged ticket.')
+            expect([ticket.reload.state.name, target_ticket.reload.state.name]).to eq(%w[merged new])
+          end
+        end
+
+        context 'when an article of this ticket is deleted' do
+          let!(:article) { create(:ticket_article, ticket:, internal: true) }
+
+          it 'merges the ticket and deletes the article' do
+            delete_error = merge_while { Ticket::Article.find(article.id).destroy! }
+
+            expect(delete_error).to be_nil
+            expect(ticket.reload.state.name).to eq('merged')
+            expect(Ticket::Article).not_to exist(article.id)
+          end
+        end
+      end
+
       context 'when attempting to self-merge (i.e., to merge A → A)' do
         it 'raises an error' do
           expect { ticket.merge_to(ticket_id: ticket.id, user_id: 1) }

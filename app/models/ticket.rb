@@ -354,16 +354,22 @@ returns
 
   def merge_to(data)
 
-    # prevent cross merging tickets
     target_ticket = Ticket.find_by(id: data[:ticket_id])
     raise 'no target ticket given' if !target_ticket
-    raise Exceptions::UnprocessableContent, __('It is not possible to merge into an already merged ticket.') if target_ticket.state.state_type.name == 'merged'
 
     # check different ticket ids
     raise Exceptions::UnprocessableContent, __('A ticket cannot be merged into itself.') if id == target_ticket.id
 
     # update articles
     Transaction.execute context: 'merge' do
+
+      # Deleting an article locks its row before the ticket row, so the merge takes them in that order too.
+      Ticket::Article.where(ticket_id: id).reorder(:id).lock('FOR NO KEY UPDATE').pluck(:id)
+
+      # A merge of the target into this ticket may run at the same time; locking both in id order
+      #   makes it wait here and see the state it left behind.
+      [self, target_ticket].sort_by(&:id).each { |ticket| ticket.lock!('FOR NO KEY UPDATE') }
+      raise Exceptions::UnprocessableContent, __('It is not possible to merge into an already merged ticket.') if target_ticket.state.state_type.name == 'merged'
 
       Ticket::Article.where(ticket_id: id).each(&:touch)
 
