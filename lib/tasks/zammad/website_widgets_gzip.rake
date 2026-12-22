@@ -21,6 +21,7 @@ namespace :zammad do
   end
 end
 
+# These names carry no digest, so in development a leftover .gz would be served instead of an edited widget.
 Rake::Task['assets:precompile'].enhance do
-  Rake::Task['zammad:website_widgets:gzip'].invoke
+  Rake::Task['zammad:website_widgets:gzip'].invoke if Rails.env.production?
 end
