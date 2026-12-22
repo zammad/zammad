@@ -61,6 +61,8 @@
 /public/assets/custom
 /public/assets/chat/node_modules
 /public/assets/chat/widget/
+/public/assets/chat/*.gz
+/public/assets/form/*.gz
 /tmp/*
 !/tmp/README.md
 !/tmp/pids
