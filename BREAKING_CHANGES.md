@@ -254,10 +254,10 @@ and RHEL load it by default. SLES and openSUSE do not load it, also not on new i
 with `a2enmod rewrite`, next to `proxy`, `proxy_http`, `proxy_wstunnel` and `headers`, which the
 configuration already needs. Without it, Apache keeps working, but sends the uncompressed files.
 
-Check the configuration before reloading the web server, for example with `nginx -t` or
-`apachectl configtest`. A
-JavaScript or CSS file under `/assets/` that is requested with `curl -sI -H 'Accept-Encoding: gzip'`
-is then answered with `Content-Encoding: gzip`.
+Check the configuration before reloading the web server, for example with `nginx -t`,
+`apachectl configtest`, or `start_apache2 -t` on SLES and openSUSE, where `apachectl` comes only with
+the `apache2-utils` package. A JavaScript or CSS file under `/assets/` that is requested with
+`curl -sI -H 'Accept-Encoding: gzip'` is then answered with `Content-Encoding: gzip`.
 
 **Related issue:** [#6668](https://github.com/zammad/zammad/issues/6668)
 
