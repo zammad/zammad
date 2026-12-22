@@ -242,9 +242,16 @@ RSpec.describe 'Chat widget for websites', authenticated_as: false, type: :syste
             const init = { bubbles: true, cancelable: true, clientX: rect.left + 5, clientY: rect.top + 5 }
 
             input.focus()
-            input.dispatchEvent(event === 'paste'
-              ? new ClipboardEvent('paste', { ...init, clipboardData: transfer })
-              : new DragEvent('drop', { ...init, dataTransfer: transfer }))
+
+            if (event === 'drop') {
+              input.dispatchEvent(new DragEvent('drop', { ...init, dataTransfer: transfer }))
+              return
+            }
+
+            // Firefox ignores the clipboardData given to the constructor of a ClipboardEvent.
+            const paste = new ClipboardEvent('paste', init)
+            Object.defineProperty(paste, 'clipboardData', { value: transfer })
+            input.dispatchEvent(paste)
           }
 
           if (html) {
