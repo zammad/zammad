@@ -251,11 +251,11 @@ class Selector::SearchIndex < Selector::Base
           #   More information: https://github.com/zammad/zammad/issues/6125
           t[wildcard_or_term][key_tmp] = if wildcard_or_term == 'wildcard'
                                            {
-                                             value:            search_term_value(value, data[:operator]),
+                                             value:            search_term_value(value, data[:operator], wildcard_or_term),
                                              case_insensitive: true,
                                            }
                                          else
-                                           search_term_value(value, data[:operator])
+                                           search_term_value(value, data[:operator], wildcard_or_term)
                                          end
 
           or_condition[:bool][:should] << t
@@ -263,7 +263,7 @@ class Selector::SearchIndex < Selector::Base
 
         data[:value] = or_condition
       else
-        data[:value] = search_term_value(data[:value], data[:operator])
+        data[:value] = search_term_value(data[:value], data[:operator], wildcard_or_term)
       end
     end
 
@@ -455,8 +455,15 @@ class Selector::SearchIndex < Selector::Base
     data
   end
 
-  def search_term_value(value, operator)
-    return value if operator == 'matches' && wildcard_value?(value)
+  def search_term_value(value, operator, wildcard_or_term)
+    literal = wildcard_or_term == 'wildcard'
+
+    if operator == 'matches' && wildcard_value?(value)
+      return literal ? value.to_s.gsub('\\') { '\\\\' } : value
+    end
+
+    value = value.to_s.gsub(%r{[\\*?]}) { |char| "\\#{char}" } if literal
+
     return "#{value}*" if operator == 'starts with one of'
     return "*#{value}" if operator == 'ends with one of'
 
