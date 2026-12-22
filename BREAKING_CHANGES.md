@@ -190,6 +190,77 @@ instead.
 
 ## 7.4
 
+### The shipped web server configurations were changed to serve the precompressed assets
+
+**Who is affected?** Admins of package installations that use an nginx or Apache configuration from an
+earlier Zammad version, and admins of SLES or openSUSE installations with Apache.
+
+Zammad writes a gzip version (`.gz`) next to every JavaScript and CSS bundle of both frontends under
+`public/assets/` when it builds its assets. The nginx and Apache configurations shipped in
+`contrib/nginx/` and `contrib/apache2/` were changed to serve these files to browsers that accept
+gzip, instead of sending the bundles uncompressed or compressing them again on every request. Package
+updates do not replace an existing web server configuration, so existing installations keep working,
+but keep sending the larger files. New package installations and the Docker images used with
+`zammad-docker-compose`, which rebuild their nginx configuration on every start, use the new
+configuration automatically. The Helm chart ships its own nginx configuration and is not covered by
+this change.
+
+⚠️ Add the following lines to your web server configuration and reload the web server. This is
+optional, but recommended. The package installs the configuration as `zammad.conf` in
+`/etc/nginx/sites-available/` or `/etc/apache2/sites-available/` (Debian, Ubuntu),
+`/etc/nginx/conf.d/` or `/etc/httpd/conf.d/` (CentOS, RHEL) and `/etc/nginx/vhosts.d/` or
+`/etc/apache2/vhosts.d/` (SLES, openSUSE). If it contains an HTTP and an HTTPS server, change both.
+
+For nginx, add them to the `location` that serves `/assets/`. `gzip_proxied` and `gzip_http_version`
+are needed, because `gzip_static` otherwise sends the uncompressed file to requests that came through
+a proxy (`Via` header) or use HTTP/1.0:
+
+```diff
+   location ~ ^/(assets/|robots.txt|humans.txt|favicon.ico|apple-touch-icon.png) {
+     expires max;
++    gzip_static on;
++    gzip_vary on;
++    gzip_proxied any;
++    gzip_http_version 1.0;
+   }
+```
+
+For Apache, add them to the `<Directory "/opt/zammad/public">` section:
+
+```diff
+   <Directory "/opt/zammad/public">
+     Options FollowSymLinks
+     Require all granted
++
++    <IfModule mod_rewrite.c>
++      RewriteEngine On
++      RewriteCond %{HTTP:Accept-Encoding} gzip
++      RewriteCond %{REQUEST_FILENAME}.gz -f
++      RewriteRule ^assets/.+\.(js|css)$ $0.gz
++      RewriteRule \.js\.gz$ - [T=text/javascript,E=no-gzip:1]
++      RewriteRule \.css\.gz$ - [T=text/css,E=no-gzip:1]
++    </IfModule>
++    <FilesMatch "\.(js|css)\.gz$">
++      Header set Content-Encoding gzip
++    </FilesMatch>
++    <FilesMatch "\.(js|css)(\.gz)?$">
++      Header append Vary Accept-Encoding
++    </FilesMatch>
+   </Directory>
+```
+
+The Apache rules need `mod_rewrite`. On Debian and Ubuntu, the package update enables it, and CentOS
+and RHEL load it by default. SLES and openSUSE do not load it, also not on new installations: enable it
+with `a2enmod rewrite`, next to `proxy`, `proxy_http`, `proxy_wstunnel` and `headers`, which the
+configuration already needs. Without it, Apache keeps working, but sends the uncompressed files.
+
+Check the configuration before reloading the web server, for example with `nginx -t`,
+`apachectl configtest`, or `start_apache2 -t` on SLES and openSUSE, where `apachectl` comes only with
+the `apache2-utils` package. A JavaScript or CSS file under `/assets/` that is requested with
+`curl -sI -H 'Accept-Encoding: gzip'` is then answered with `Content-Encoding: gzip`.
+
+**Related issue:** [#6668](https://github.com/zammad/zammad/issues/6668)
+
 ### The SLES 15 package requirement was raised to Service Pack 7
 
 **Who is affected?** Admins who run the Zammad package on SLES 15 SP6 or older.

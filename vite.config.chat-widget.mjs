@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url'
 
 import { defineConfig } from 'vite'
 
+import gzipPlugin from './app/frontend/build/gzipPlugin.mjs'
+
 const dir = dirname(fileURLToPath(import.meta.url))
 const sourceDir = resolve(dir, 'public/assets/chat')
 
@@ -54,6 +56,7 @@ export default defineConfig({
         })
       },
     },
+    gzipPlugin(),
   ],
   build: {
     outDir: resolve(sourceDir, 'widget'),

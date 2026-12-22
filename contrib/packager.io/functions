@@ -234,6 +234,7 @@ function create_webserver_config () {
       a2enmod proxy_http
       a2enmod proxy_wstunnel
       a2enmod headers
+      a2enmod rewrite
     fi
   else
     test -f ${WEBSERVER_CONF} || cp ${ZAMMAD_DIR}/contrib/${WEBSERVER}/zammad.conf ${WEBSERVER_CONF}

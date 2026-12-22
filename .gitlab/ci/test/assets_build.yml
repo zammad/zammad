@@ -1,3 +1,21 @@
+# Sprockets writes its bundles to the top level of public/assets, Vite below frontend/vite and
+#   chat/widget, and lib/tasks/zammad/website_widgets_gzip.rake compresses the checked-in chat and
+#   form widgets. The service worker is served by Rails at /mobile/sw.js.
+.assets_build_check_gzip:
+  script:
+    - |
+      missing=$(
+        for file in \
+          public/assets/*.js public/assets/*.css \
+          $(find public/assets/frontend/vite public/assets/chat/widget -name '*.js' -o -name '*.css') \
+          public/assets/chat/chat*.js public/assets/chat/chat.css \
+          public/assets/form/form.js public/assets/form/form.css
+        do
+          [ "$file" = public/assets/frontend/vite/sw.js ] || [ -e "$file.gz" ] || echo "$file"
+        done
+      )
+    - if [ -n "$missing" ]; then echo -e "JavaScript and CSS bundles without a gzip version:\n$missing"; exit 1; fi
+
 assets:build:
   stage: test
   needs:
@@ -49,6 +67,7 @@ assets:build:
     - node -v
     # Don't require Redis.
     - bundle exec rake assets:precompile
+    - !reference [.assets_build_check_gzip, script]
 
 # The job below builds a production-ready app, but without the test mode flag enabled (VITE_TEST_MODE).
 #   This is needed in order to check PWA build, which is skipped in test mode due to stability concerns.
@@ -85,3 +104,4 @@ assets:build:pwa:
     - node -v
     # Don't require Redis.
     - bundle exec rake assets:precompile
+    - !reference [.assets_build_check_gzip, script]
