@@ -446,7 +446,7 @@ RSpec.describe 'Manage > Overviews', type: :system do
   # Regression for https://github.com/zammad/zammad/issues/2235:
   #   the out of office setting must be applied on submit.
   context 'when toggling the out of office setting' do
-    let(:overview) { create(:overview) }
+    let!(:overview) { create(:overview) }
 
     def toggle_out_of_office(from:, to:)
       visit '/#manage/overviews'

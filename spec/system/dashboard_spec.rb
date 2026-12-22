@@ -314,6 +314,9 @@ RSpec.describe 'Dashboard', type: :system do
 
     context 'Logout by SessionTimeoutJob - frontend_timeout' do
       it 'does logout user', authenticated_as: :admin do
+        # The overviews task starts in the background after the page load. Its requests sent during the logout
+        #   fail as unauthenticated, and the app then shows the invalid session message instead.
+        wait.until { page.evaluate_script('!!App.TaskManager.worker("TicketOverview") && $.active === 0') }
 
         # because of the websocket server running in the same
         # process and the checks in the frontend it is really

@@ -15,6 +15,7 @@ RSpec.describe 'Knowledge Base role based access changing while open', authentic
     published_answer
 
     visit "#knowledge_base/#{knowledge_base.id}/locale/#{locale_name}/category/#{category.id}"
+    wait_for_authenticated_session
   end
 
   it 'stops offering the editor actions when the role loses the editor permission' do

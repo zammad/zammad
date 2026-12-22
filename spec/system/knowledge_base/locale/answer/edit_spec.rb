@@ -285,6 +285,7 @@ RSpec.describe 'Knowledge Base Locale Answer Edit', type: :system do
   context 'deleted by another user' do
     before do
       visit "#knowledge_base/#{knowledge_base.id}/locale/#{primary_locale.system_locale.locale}/answer/#{published_answer.id}/edit"
+      wait_for_authenticated_session
     end
 
     it 'shows not available', performs_jobs: true do
@@ -304,9 +305,8 @@ RSpec.describe 'Knowledge Base Locale Answer Edit', type: :system do
 
   context 'updated by another user' do
     before do
-      ensure_websocket do
-        visit "#knowledge_base/#{knowledge_base.id}/locale/#{primary_locale.system_locale.locale}/answer/#{published_answer.id}/edit"
-      end
+      visit "#knowledge_base/#{knowledge_base.id}/locale/#{primary_locale.system_locale.locale}/answer/#{published_answer.id}/edit"
+      wait_for_authenticated_session
 
       travel 1.minute
     end
