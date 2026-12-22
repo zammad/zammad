@@ -74,7 +74,7 @@
     "@types/sinonjs__fake-timers": "^15.0.1",
     "@types/ua-parser-js": "^0.7.39",
     "@typescript-eslint/parser": "^8.76.0",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/browser-playwright": "^5.1.2",
     "@vue/compiler-dom": "^3.5.47",
     "@vue/devtools-api": "^8.2.1",
