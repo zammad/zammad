@@ -22,6 +22,21 @@ export const TEXT_MODULE_ACTIVATOR = '::'
 
 const LIMIT_QUERY_MODULES = 10
 
+// Built once: TipTap's `extend()` keeps the new extension as `child` of the shared `Mention`, and
+//   nothing clears it again, so one built per editor would keep the last editor's form alive.
+const MentionExtension = Mention.extend({
+  name: EXTENSION_NAME,
+  addCommands: () => ({
+    openTextMention: () => openSuggestion(TEXT_MODULE_ACTIVATOR),
+  }),
+  addOptions() {
+    return {
+      ...(this as unknown as { parent: () => MentionOptions }).parent?.(),
+      permission: 'ticket.agent',
+    }
+  },
+})
+
 export default (context: Ref<FormFieldContext<FieldEditorProps>>) => {
   const queryHandler = new QueryHandler(useTextModuleSuggestionsLazyQuery())
 
@@ -54,18 +69,7 @@ export default (context: Ref<FormFieldContext<FieldEditorProps>>) => {
     return data?.textModuleSuggestions || []
   }
 
-  return Mention.extend({
-    name: EXTENSION_NAME,
-    addCommands: () => ({
-      openTextMention: () => openSuggestion(TEXT_MODULE_ACTIVATOR),
-    }),
-    addOptions() {
-      return {
-        ...(this as unknown as { parent: () => MentionOptions }).parent?.(),
-        permission: 'ticket.agent',
-      }
-    },
-  }).configure({
+  return MentionExtension.configure({
     suggestion: buildMentionSuggestion({
       activator: TEXT_MODULE_ACTIVATOR,
       type: 'text',

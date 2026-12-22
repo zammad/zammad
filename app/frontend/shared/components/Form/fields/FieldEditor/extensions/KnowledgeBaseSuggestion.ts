@@ -38,6 +38,59 @@ const toRelatedMention = (
   section: MentionKnowledgeBaseRelatedSection,
 ): MentionKnowledgeBaseRelatedItem => ({ ...answer, section })
 
+interface KnowledgeBaseMentionOptions extends MentionOptions {
+  permission: string | string[]
+  loadAnswerContent: (translationId: ID, isStillWanted: () => boolean) => Promise<string | Element>
+}
+
+// Built once, the editor's own functions come in through `configure()`: TipTap's `extend()` keeps
+//   the new extension as `child` of the shared `Mention`, and nothing clears it again, so one built
+//   per editor would keep the last editor's form alive.
+const KnowledgeBaseMention = Mention.extend<KnowledgeBaseMentionOptions>({
+  name: EXTENSION_NAME,
+  addCommands() {
+    const { loadAnswerContent } = this.options
+
+    return {
+      openKnowledgeBaseMention: () => openSuggestion(KNOWLEDGE_BASE_ACTIVATOR),
+      insertKnowledgeBaseAnswer:
+        (translationId: ID) =>
+        ({ editor, dispatch }: CommandProps) => {
+          if (!dispatch) return true
+
+          // Taken now, so the answer replaces the current selection. Text typed at either edge while the
+          //   content loads stays outside the replaced range.
+          let { from, to } = editor.state.selection
+
+          const trackPosition = ({
+            transaction,
+            appendedTransactions,
+          }: EditorEvents['transaction']) => {
+            ;[transaction, ...appendedTransactions].forEach((tr) => {
+              from = tr.mapping.map(from)
+              to = Math.max(from, tr.mapping.map(to, -1))
+            })
+          }
+
+          editor.on('transaction', trackPosition)
+
+          loadAnswerContent(translationId, () => !editor.isDestroyed)
+            .then((content) => {
+              if (!content || editor.isDestroyed) return
+
+              claimInlineImages(getEditorFormId(editor), content)
+              editor.chain().focus().insertContentAt({ from, to }, content).run()
+            })
+            // A failed request is already notified by the handler, and inserts nothing.
+            .catch(() => {})
+            .finally(() => editor.off('transaction', trackPosition))
+
+          return true
+        },
+    }
+  },
+})
+
 export default (context: Ref<FormFieldContext<FieldEditorProps>>) => {
   const queryHandler = new QueryHandler(useKnowledgeBaseAnswerSuggestionsLazyQuery())
 
@@ -98,53 +151,10 @@ export default (context: Ref<FormFieldContext<FieldEditorProps>>) => {
     return htmlCleanup(result?.knowledgeBaseAnswerSuggestionContentTransform?.body || '')
   }
 
-  return Mention.extend({
-    name: EXTENSION_NAME,
-    addCommands: () => ({
-      openKnowledgeBaseMention: () => openSuggestion(KNOWLEDGE_BASE_ACTIVATOR),
-      insertKnowledgeBaseAnswer:
-        (translationId: ID) =>
-        ({ editor, dispatch }: CommandProps) => {
-          if (!dispatch) return true
-
-          // Taken now, so the answer replaces the current selection. Text typed at either edge while the
-          //   content loads stays outside the replaced range.
-          let { from, to } = editor.state.selection
-
-          const trackPosition = ({
-            transaction,
-            appendedTransactions,
-          }: EditorEvents['transaction']) => {
-            ;[transaction, ...appendedTransactions].forEach((tr) => {
-              from = tr.mapping.map(from)
-              to = Math.max(from, tr.mapping.map(to, -1))
-            })
-          }
-
-          editor.on('transaction', trackPosition)
-
-          loadAnswerContent(translationId, () => !editor.isDestroyed)
-            .then((content) => {
-              if (!content || editor.isDestroyed) return
-
-              claimInlineImages(getEditorFormId(editor), content)
-              editor.chain().focus().insertContentAt({ from, to }, content).run()
-            })
-            // A failed request is already notified by the handler, and inserts nothing.
-            .catch(() => {})
-            .finally(() => editor.off('transaction', trackPosition))
-
-          return true
-        },
-    }),
-    addOptions() {
-      return {
-        ...(this as unknown as { parent: () => MentionOptions }).parent?.(),
-        // An editor outside of a ticket names who gets the list in it, like the chat composer.
-        permission: context.value.meta?.[EXTENSION_NAME]?.permission ?? ['ticket.agent'],
-      }
-    },
-  }).configure({
+  return KnowledgeBaseMention.configure({
+    // An editor outside of a ticket names who gets the list in it, like the chat composer.
+    permission: context.value.meta?.[EXTENSION_NAME]?.permission ?? ['ticket.agent'],
+    loadAnswerContent,
     suggestion: buildMentionSuggestion<MentionKnowledgeBaseItem | MentionKnowledgeBaseRelatedItem>({
       activator: KNOWLEDGE_BASE_ACTIVATOR,
       type: 'knowledge-base',
