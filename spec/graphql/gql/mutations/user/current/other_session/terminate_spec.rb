@@ -53,5 +53,13 @@ RSpec.describe Gql::Mutations::User::Current::OtherSession::Terminate, type: :gr
         expect(Session).not_to exist(other_session.id)
       end
     end
+
+    context 'when the request limit is exceeded', :rack_attack do
+      it 'returns an error' do
+        10.times { gql.execute(mutation, context: { sid: context_sid }) }
+
+        expect(gql.result.error_message).to eq('The request limit for this operation was exceeded.')
+      end
+    end
   end
 end

@@ -5,11 +5,9 @@ module Gql::Concerns::HandlesThrottling
 
   included do
     def throttle!(limit:, period:, by_identifier: nil)
-      ip = context[:controller].request.remote_ip
-
       OperationsRateLimiter
         .new(limit:, period:, operation: self.class.name)
-        .ensure_within_limits!(by_ip: ip, by_identifier: by_identifier)
+        .ensure_within_limits!(by_ip: context[:remote_ip], by_identifier: by_identifier)
     end
   end
 end

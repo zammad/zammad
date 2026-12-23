@@ -62,5 +62,13 @@ RSpec.describe Gql::Queries::User::Current::OtherSession::List, type: :graphql d
         expect(gql.result.data).to contain_exactly(include('browser' => 'Firefox'))
       end
     end
+
+    context 'when the request limit is exceeded', :rack_attack do
+      it 'returns an error' do
+        10.times { gql.execute(query, context: { sid: context_sid }) }
+
+        expect(gql.result.error_message).to eq('The request limit for this operation was exceeded.')
+      end
+    end
   end
 end

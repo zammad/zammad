@@ -2,12 +2,17 @@
 
 module Gql::Mutations
   class User::Current::OtherSession::Terminate < BaseMutation
+    include Gql::Concerns::HandlesThrottling
 
     description 'Log out the other sessions of the currently logged-in user.'
 
     field :success, Boolean, description: 'This indicates if the other sessions were terminated successfully.'
 
     requires_permission 'user_preferences.password'
+
+    def throttle_if_needed!(...)
+      throttle!(limit: 10, period: 1.minute, by_identifier: context.current_user.login)
+    end
 
     def resolve
       Service::User::OtherSession::Terminate

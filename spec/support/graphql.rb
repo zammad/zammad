@@ -213,6 +213,7 @@ module ZammadSpecSupportGraphql
                                    controller.request = ActionDispatch::Request.new({})
                                    controller.request.remote_ip = context[:REMOTE_IP] || '127.0.0.1'
                                  end
+      context[:remote_ip] ||= context[:REMOTE_IP] || '127.0.0.1'
 
       context[:current_user]    ||= @graphql_current_user
       context[:current_user_id] ||= @graphql_current_user&.id

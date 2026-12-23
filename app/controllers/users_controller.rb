@@ -3,10 +3,12 @@
 class UsersController < ApplicationController
   include ChecksUserAttributesByCurrentUserPermission
   include CanPaginate
+  include CanThrottle
 
   prepend_before_action -> { authorize! }, only: %i[import_example import_start search history unlock other_sessions other_sessions_terminate]
   prepend_before_action :authentication_check, except: %i[create password_reset_send password_reset_verify image email_verify email_verify_send admin_password_auth_send admin_password_auth_verify]
   prepend_before_action :authentication_check_only, only: %i[create]
+  before_action -> { throttle!(limit: 10, period: 1.minute, by_identifier: current_user.login) }, only: %i[other_sessions other_sessions_terminate]
 
   # @path       [GET] /users
   #

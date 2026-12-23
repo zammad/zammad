@@ -979,6 +979,15 @@ RSpec.describe 'User', performs_jobs: true, type: :request do
           expect(Session).to exist(other_session.id)
         end
       end
+
+      context 'when the request limit is exceeded', :rack_attack do
+        it 'is forbidden', :aggregate_failures do
+          11.times { delete '/api/v1/users/other_sessions', as: :json }
+
+          expect(response).to have_http_status(:forbidden)
+          expect(json_response['error']).to eq('The request limit for this operation was exceeded.')
+        end
+      end
     end
 
     # An API client has no session of its own that could be kept.
@@ -1020,6 +1029,15 @@ RSpec.describe 'User', performs_jobs: true, type: :request do
           get '/api/v1/users/other_sessions', as: :json
 
           expect(response).to have_http_status(:forbidden)
+        end
+      end
+
+      context 'when the request limit is exceeded', :rack_attack do
+        it 'is forbidden', :aggregate_failures do
+          11.times { get '/api/v1/users/other_sessions', as: :json }
+
+          expect(response).to have_http_status(:forbidden)
+          expect(json_response['error']).to eq('The request limit for this operation was exceeded.')
         end
       end
     end
