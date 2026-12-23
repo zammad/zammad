@@ -479,7 +479,7 @@ msgstr "%s ব্যবহারকারী আইডি |%s| মুছে ফ�
 msgid "%s created group |%s|"
 msgstr "%s |%s| গ্রুপ তৈরি করেছেন।"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "%s |%s| প্রতিষ্ঠান তৈরি করেছেন।"
@@ -743,7 +743,7 @@ msgstr "%s ব্যবহারকারী আইডি |%s| মুছে ফ�
 msgid "%s updated group |%s|"
 msgstr "%s |%s| গ্রুপ আপডেট করেছেন।"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "%s |%s| প্রতিষ্ঠান আপডেট করেছেন।"
@@ -1000,6 +1000,7 @@ msgstr "৪ সপ্তাহ"
 msgid "5 hours"
 msgstr "৫ ঘণ্টা"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1034,7 +1035,7 @@ msgstr "একটি কালার স্কিম যা হালকা ব�
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "একটি কালার স্কিম যা গাঢ় ব্যাকগ্রাউন্ডে হালকা রঙের এলিমেন্ট ব্যবহার করে।"
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1142,11 +1143,11 @@ msgid "AI"
 msgstr "AI"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "AI এজেন্ট"
 
@@ -1209,7 +1210,7 @@ msgstr "AI রাইটিং অ্যাসিস্ট্যান্ট: %s"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1389,7 +1390,7 @@ msgid "Accept next"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "অ্যাক্সেস প্রত্যাখ্যাত"
 
@@ -1524,7 +1525,7 @@ msgstr "সময় হিসাবের একক"
 msgid "Accounts"
 msgstr "অ্যাকাউন্ট"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -1918,7 +1919,7 @@ msgstr "হেডিং যোগ করুন"
 msgid "Add image"
 msgstr "ছবি যোগ করুন"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "ইন্টারনাল নোট যোগ করুন"
@@ -1928,6 +1929,12 @@ msgstr "ইন্টারনাল নোট যোগ করুন"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "লিংক যোগ করুন"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "বার্তা যোগ করুন"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -1948,12 +1955,18 @@ msgstr "ক্রমযুক্ত তালিকা যোগ করুন"
 msgid "Add phone call"
 msgstr "ফোন কল যোগ করুন"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "রিপ্লাই যোগ করুন"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "নোট যোগ করুন"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 msgid "Add schedule"
@@ -1978,11 +1991,11 @@ msgstr "সাব-ক্লজ যোগ করুন"
 msgid "Add tag"
 msgstr "ট্যাগ যোগ করুন"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr "আপনার পেজে যে বাটনটি চ্যাট খুলবে, সেটিতে এই ক্লাসটি যোগ করুন।"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 msgid "Add to existing tags"
 msgstr "বিদ্যমান ট্যাগে যোগ করুন"
 
@@ -2212,7 +2225,7 @@ msgstr "এজেন্ট চ্যাট"
 msgid "Agent idle timeout"
 msgstr "এজেন্ট নিষ্ক্রিয়তার টাইমআউট"
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr "এজেন্ট সীমা অতিক্রম করেছে, দয়া করে আপনার অ্যাকাউন্ট সেটিংস পরীক্ষা করুন।"
 
@@ -2309,6 +2322,7 @@ msgstr "টিকিট শ্রেণীবদ্ধ করার জন্য
 msgid "All chats have been answered."
 msgstr "%sটি অবজেক্ট তৈরি করা হয়েছে।"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "সব সহকর্মী ব্যস্ত আছেন।"
@@ -2397,7 +2411,7 @@ msgstr "অতীত তারিখ অনুমোদিত"
 msgid "Allow past dates toggle value is required."
 msgstr "অতীত তারিখ অনুমোদনের টগল মান আবশ্যক।"
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr "নির্দিষ্ট সময়ের মধ্যে টিকিট পুনরায় খোলার অনুমতি দিন।"
 
@@ -2509,7 +2523,7 @@ msgstr "একটি ত্রুটি ঘটেছে"
 msgid "An error occurred during the operation."
 msgstr "অপারেশন চলাকালীন একটি ত্রুটি ঘটেছে।"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 msgid "An error occurred while fetching the website preview."
 msgstr "ওয়েবসাইট প্রিভিউ আনার সময় একটি ত্রুটি ঘটেছে।"
 
@@ -2636,6 +2650,7 @@ msgid "Answer title"
 msgstr "উত্তরের শিরোনাম"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "উত্তরসমূহ"
@@ -2862,7 +2877,7 @@ msgid ""
 "matching objects."
 msgstr "আপনি কি নিশ্চিত এই অবজেক্টটি মুছে ফেলতে চান?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 msgid "Are you sure you want to set \"%s\" as default?"
 msgstr "আপনি কি নিশ্চিত \"%s\"-কে ডিফল্ট হিসেবে সেট করতে চান?"
 
@@ -2870,7 +2885,7 @@ msgstr "আপনি কি নিশ্চিত \"%s\"-কে ডিফল্�
 msgid "Are you sure you want to stop semantic search?"
 msgstr "আপনি কি নিশ্চিত সিমান্টিক সার্চ বন্ধ করতে চান?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr "আপনি কি নিশ্চিত \"%s\"-কে ডিফল্ট থেকে সরাতে চান?"
 
@@ -3023,12 +3038,12 @@ msgstr "বিশ্লেষণ করার জন্য আর্টিকে
 msgid "Articles"
 msgstr "আর্টিকেল"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr "ফলো-আপ নির্ধারণ করুন"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr "ফলো-আপ আবার সর্বশেষ এজেন্টের জন্য নির্ধারণ করুন।"
 
@@ -3045,7 +3060,7 @@ msgstr "সাইনআপ রোল নির্ধারণ করুন"
 msgid "Assign tickets"
 msgstr "টিকিট নির্ধারণ করুন"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "ব্যবহারকারীর ডোমেইনের ওপর ভিত্তি করে ব্যবহারকারীদের নির্ধারণ করুন।"
 
@@ -3062,7 +3077,7 @@ msgstr "দায়িত্বপ্রাপ্ত ব্যক্তি"
 msgid "Assignees"
 msgstr "দায়িত্বপ্রাপ্ত ব্যক্তিগণ"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr "অ্যাসাইনমেন্টের সময়সীমা শেষ"
 
@@ -3072,7 +3087,7 @@ msgid "Assignment timeout"
 msgstr "অ্যাসাইনমেন্টের সময়সীমা শেষ"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -3080,7 +3095,7 @@ msgstr ""
 "মিনিটে অ্যাসাইনমেন্টের সময়সীমা শেষ, যদি নির্ধারিত এজেন্ট এতে কাজ না করেন। "
 "টিকিটটি অনির্ধারিত হিসেবে দেখানো হবে।"
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3100,7 +3115,7 @@ msgstr "অন্তত একটি ম্যাচ রুল আবশ্য�
 msgid "At least one object must be selected."
 msgstr "অন্তত একটি অবজেক্ট নির্বাচন করতে হবে।"
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr "অন্তত একজন ব্যবহারকারীর অ্যাডমিন পারমিশন থাকা আবশ্যক।"
 
@@ -3402,7 +3417,7 @@ msgstr ""
 "স্বয়ংক্রিয়ভাবে আপনার গ্রাহক ও প্রতিষ্ঠানকে সাম্প্রতিক, আপ-টু-ডেট তথ্য দিয়ে সমৃদ্ধ করুন। "
 "ডেটা সরাসরি অবজেক্ট ফিল্ডে ম্যাপ করুন।"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3453,7 +3468,7 @@ msgstr ""
 msgid "Available packages"
 msgstr "উপলব্ধ প্যাকেজ"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3628,6 +3643,7 @@ msgstr "বেসিক সেটিংস"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3648,7 +3664,7 @@ msgstr ""
 "ইতিমধ্যে এই টিকিটের সমাধান কভার করে কিনা।"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr "কোনো ব্যবহারকারীকে উল্লেখ করার আগে, দয়া করে একটি গ্রুপ নির্বাচন করুন।"
 
@@ -3741,7 +3757,9 @@ msgstr "ব্র্যান্ডিং"
 msgid "Breadcrumb navigation"
 msgstr "ব্রেডক্রাম্ব নেভিগেশন"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "ব্রাউজার"
 
@@ -3869,7 +3887,13 @@ msgstr "আপনার নেটওয়ার্ক কম্পোনেন�
 msgid "CSRF token verification failed."
 msgstr "CSRF টোকেন যাচাইকরণ ব্যর্থ হয়েছে।"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4146,6 +4170,7 @@ msgstr "ক্যামেরা থেকে ক্যাপচার করু
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "ক্যাটাগরি"
 
@@ -4246,7 +4271,7 @@ msgstr "ভাষা পরিবর্তন করুন"
 msgid "Change order"
 msgstr "ক্রম পরিবর্তন করুন"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 msgid "Change password"
 msgstr "পাসওয়ার্ড পরিবর্তন করুন"
 
@@ -4379,6 +4404,7 @@ msgstr "চ্যাট শিরোনাম"
 msgid "Chat availability"
 msgstr "খসড়া উপলব্ধ"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4413,7 +4439,7 @@ msgstr "চ্যাট সেশন"
 msgid "Chat settings"
 msgstr "কল সেটিংস"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr "চ্যাট"
 
@@ -4457,7 +4483,7 @@ msgstr "চেক করা হয়েছে"
 msgid "Checklist"
 msgstr "চেকলিস্ট"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 msgid "Checklist Item"
 msgstr "চেকলিস্ট আইটেম"
 
@@ -4552,7 +4578,7 @@ msgstr "যে গ্রুপে বার্তা যোগ হবে তা 
 msgid "Choose the group to which page posts will get added."
 msgstr "যে গ্রুপে পেজ পোস্ট যোগ হবে তা নির্বাচন করুন।"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -4756,7 +4782,7 @@ msgstr "এখানে ক্লিক করুন"
 msgid "Click here to set up a two-factor authentication method."
 msgstr "টু-ফ্যাক্টর অথেনটিকেশন পদ্ধতি সেট আপ করতে এখানে ক্লিক করুন।"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr "এডিট করতে ক্লিক করুন…"
 
@@ -4958,7 +4984,7 @@ msgstr "নামে কমা ও তারকা চিহ্ন ব্যব�
 msgid "Comment"
 msgstr "মন্তব্য"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 msgid "Comments"
 msgstr "মন্তব্যসমূহ"
 
@@ -4996,6 +5022,7 @@ msgstr "সম্পূর্ণ অনুবাদ"
 msgid "Completed Tasks"
 msgstr "সম্পন্ন টাস্ক"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "আপনার বার্তা লিখুন…"
@@ -5079,7 +5106,7 @@ msgstr ""
 "করবেন না\" অ্যাকশনটি চালান। এটি প্রোভাইডারটিকে OCR টাস্কে ব্যবহৃত হওয়া থেকে বিরত "
 "রাখবে, তবে অন্যান্য AI ফিচারের জন্য এটি ব্যবহার করার সুযোগ থাকবে।"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5112,7 +5139,7 @@ msgstr "নিশ্চিতকরণ ডায়ালগ"
 msgid "Confirm merge"
 msgstr "একত্রীকরণ নিশ্চিত করুন"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 msgid "Confirm new password"
 msgstr "নতুন পাসওয়ার্ড নিশ্চিত করুন"
 
@@ -5158,7 +5185,7 @@ msgstr "নিশ্চিতকরণ/সাবমিট ডায়ালগ"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5228,6 +5255,7 @@ msgstr "সংযুক্ত।"
 msgid "Connected."
 msgstr "সংযুক্ত।"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "সংযুক্ত হচ্ছে"
@@ -5241,11 +5269,13 @@ msgstr "সংযুক্ত হচ্ছে…"
 msgid "Connection failed."
 msgstr "সংযোগ ব্যর্থ হয়েছে।"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr "সংযোগ বিচ্ছিন্ন হয়েছে"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5268,7 +5298,7 @@ msgstr "লগইন করতে কোনো সমস্যা হলে অ�
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "কনটেন্ট"
 
@@ -5321,7 +5351,7 @@ msgstr "কনটেন্ট"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr "কনটেক্সট"
 
@@ -5378,6 +5408,7 @@ msgstr "অনুবাদে অবদান"
 msgid "Conversation Summary"
 msgstr "কথোপকথনের সারাংশ"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5419,7 +5450,7 @@ msgstr "আর্টিকেলের পার্মালিংক কপি 
 msgid "Copy category title"
 msgstr "ক্যাটাগরির শিরোনাম কপি করুন"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 msgid "Copy codes"
 msgstr "কোড কপি করুন"
 
@@ -5555,7 +5586,7 @@ msgstr "এই ব্যবহারকারীর জন্য সব টু-�
 msgid "Could not remove the two-factor authentication method for this user."
 msgstr "এই ব্যবহারকারীর জন্য টু-ফ্যাক্টর অথেনটিকেশন পদ্ধতি সরানো যায়নি।"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr "টু-ফ্যাক্টর অথেনটিকেশন পদ্ধতি সরানো যায়নি"
 
@@ -5569,7 +5600,7 @@ msgid ""
 "Could not send user verification email because import_mode setting is on."
 msgstr "import_mode সেটিং চালু থাকায় ব্যবহারকারীর যাচাইকরণ ইমেল পাঠানো যায়নি।"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 msgid "Could not set two-factor authentication method as default"
 msgstr "টু-ফ্যাক্টর অথেনটিকেশন পদ্ধতি ডিফল্ট হিসেবে সেট করা যায়নি"
@@ -5829,7 +5860,7 @@ msgstr "তৈরি হওয়া আর্টিকেল"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr "তৈরি হওয়ার সময়"
 
@@ -5848,7 +5879,7 @@ msgstr "তৈরি হওয়া ইন্টারনাল আর্টি
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -5877,7 +5908,7 @@ msgstr "তৈরি হওয়ার সময়:"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -5955,7 +5986,7 @@ msgstr "বর্তমান ব্যবহারকারী"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "বর্তমান পাসওয়ার্ড"
 
@@ -6126,11 +6157,6 @@ msgid ""
 msgstr ""
 "টাস্ক এক্সিকিউট করা হলে ব্যবহারকারীর গ্রাহক টিকিট মুছে ফেলা হবে। কোনো রোলব্যাক "
 "সম্ভব নয়।"
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr "প্রতিষ্ঠানের গ্রাহকরা একে অপরের আইটেম দেখতে পারবেন।"
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6338,7 +6364,7 @@ msgstr "কনফিগ"
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6478,7 +6504,7 @@ msgstr ""
 "এজেন্টদের সেগুলোর সাথে ম্যাপ করুন। এর মাধ্যমে, Zammad আপনার এজেন্টদের শুধুমাত্র "
 "প্রাসঙ্গিক কল এন্ট্রি ও নোটিফিকেশন দেখিয়ে সহায়তা করতে পারে।"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr "সিস্টেমে ট্যাগ যোগ করার নিয়ম নির্ধারণ করুন।"
 
@@ -7505,7 +7531,7 @@ msgstr "মিলে যাওয়া টিকিটের ক্ষেত্
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -7749,7 +7775,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -8018,7 +8044,7 @@ msgstr "সংযোগ বিচ্ছিন্ন করুন"
 msgid "Disconnected"
 msgstr "সংযুক্ত"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 msgid "Dislikes count"
 msgstr "অপছন্দের সংখ্যা"
 
@@ -8091,7 +8117,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "আপনি কি সত্যিই এই খসড়া মুছে ফেলতে চান?"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "আপনি কি সত্যিই এই অবজেক্ট মুছে ফেলতে চান?"
 
@@ -8115,6 +8141,11 @@ msgstr "আপনি কি চালিয়ে যেতে চান?"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "এই টিকিট বন্ধ করার আগে আপনি কি সেগুলো সামলাতে চান?"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8132,7 +8163,7 @@ msgstr "বিদ্যমান নেই"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "ডোমেইন"
 
@@ -8141,7 +8172,7 @@ msgstr "ডোমেইন"
 msgid "Domain Alias"
 msgstr "ডোমেইন অ্যালিয়াস"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr "ডোমেইন ভিত্তিক নির্ধারণ"
 
@@ -8155,7 +8186,7 @@ msgid "Don't synchronize"
 msgstr "সিঙ্ক্রোনাইজ করবেন না"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8460,7 +8491,7 @@ msgstr "নলেজ বেস উত্তর এডিট করুন"
 msgid "Edit mask"
 msgstr "এডিট মাস্ক"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 msgid "Edit organization"
@@ -8559,7 +8590,7 @@ msgstr "Elasticsearch কনফিগার করা আবশ্যক!"
 msgid "Elasticsearch version"
 msgstr "Elasticsearch ভার্সন"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -8650,7 +8681,7 @@ msgstr "ইমেল অ্যাকাউন্ট"
 msgid "Email address"
 msgstr "ইমেল ঠিকানা"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr "'%{email}' ইমেল ঠিকানা ইতিমধ্যে অন্য একজন ব্যবহারকারীর জন্য ব্যবহৃত হচ্ছে।"
 
@@ -9054,7 +9085,7 @@ msgstr ""
 "কনফিগার করুন। যেকোনো আইপি থেকে গ্রহণ করতে খালি রাখুন (প্রোডাকশনের জন্য সুপারিশকৃত "
 "নয়)।"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr "কনসোল লগিং সক্রিয় করে।"
 
@@ -9371,7 +9402,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr "আপনার অ্যাডমিন ইন্টারফেস থেকে প্রাপ্ত আপনার Zendesk API টোকেন লিখুন।"
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr "আপনার বর্তমান পাসওয়ার্ড লিখুন, একটি নতুন পাসওয়ার্ড দিন এবং তা নিশ্চিত করুন।"
 
@@ -9592,6 +9623,10 @@ msgstr ""
 "যাই হোক না কেন, আপনি এটি ট্রিগার দিয়ে করতে পারেন: এমন অ্যাকশন যা টিকিটের "
 "নির্দিষ্ট পরিবর্তনগুলোর জন্য নজর রাখে, এবং সেই পরিবর্তনগুলো ঘটলেই সক্রিয় হয়।"
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr "ডাউনলোডের জন্য উদাহরণ CSV ফাইল।"
@@ -9731,6 +9766,11 @@ msgstr "মেয়াদ শেষ হবে"
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:14
 msgid "Expires at"
 msgstr "মেয়াদ শেষ হওয়ার সময়"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr ""
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -10108,12 +10148,12 @@ msgid "Follow up to all"
 msgstr "সবাইকে ফলো-আপ করুন"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr "বন্ধ টিকিটের জন্য ফলো-আপ সম্ভব কিনা।"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr "ফলো-আপ সম্ভব"
 
@@ -10196,7 +10236,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10428,7 +10468,7 @@ msgstr "গেটওয়ে"
 msgid "General communication error, maybe internet is not available!"
 msgstr "সাধারণ যোগাযোগ ত্রুটি, সম্ভবত ইন্টারনেট উপলব্ধ নেই!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr "সাধারণ ট্যাগিং নীতি"
 
@@ -10450,7 +10490,7 @@ msgstr "টোকেন তৈরি করুন"
 msgid "Generate knowledge base answer from this ticket"
 msgstr "এই টিকিট থেকে নলেজ বেস উত্তর তৈরি করুন"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 msgid "Generate recovery codes"
@@ -10464,7 +10504,7 @@ msgstr "রিকভারি কোড তৈরি করুন: %s"
 msgid "Generate user-based stats."
 msgstr "ব্যবহারকারী-ভিত্তিক পরিসংখ্যান তৈরি করুন।"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 msgid "Generating recovery codes…"
 msgstr "রিকভারি কোড তৈরি করা হচ্ছে…"
 
@@ -11172,7 +11212,7 @@ msgstr "বিদ্যমান টিকিটে আর্টিকেল য
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11355,7 +11395,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "শনাক্তকারী"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr "চ্যাট বিষয়ের শনাক্তকারী।"
 
@@ -11375,16 +11415,6 @@ msgid ""
 msgstr ""
 "যদি একজন ব্যবহারকারী দুই (বা ততোধিক) কনফিগার করা LDAP উৎসে পাওয়া যায়, তাহলে "
 "সর্বশেষ সিঙ্ক্রোনাইজেশন প্রাধান্য পাবে।"
-
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
-msgstr ""
-"খালি রাখলে, হোস্ট স্বয়ংক্রিয়ভাবে সনাক্ত হবে - এক্ষেত্রে %s। এই স্বয়ংক্রিয় সনাক্তকরণ "
-"<script> ট্যাগ থেকে হোস্ট পড়ে নেয়। আপনি যদি <script> ট্যাগের মাধ্যমে এটি অন্তর্ভুক্ত "
-"না করেন, তাহলে আপনাকে হোস্ট নির্দিষ্ট করতে হবে।"
 
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
@@ -11406,13 +11436,6 @@ msgstr ""
 #: db/seeds/settings.rb:3639
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr "এই regex মিলে গেলে, প্রেরকের কাছে কোনো নোটিফিকেশন পাঠানো হবে না।"
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr ""
-"আপনি যদি ইতিমধ্যে আপনার ওয়েবসাইটে jQuery ব্যবহার না করে থাকেন, তাহলে আপনি "
-"এভাবে এটি যোগ করতে পারেন:"
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -11469,7 +11492,7 @@ msgstr ""
 "আপনি যদি ইতিমধ্যে সংরক্ষিত সংযুক্তিসমূহ এক ব্যাকএন্ড থেকে অন্য ব্যাকএন্ডে স্থানান্তর "
 "করতে চান, তাহলে আপনাকে নিম্নলিখিত rails/rake টাস্ক কার্যকর করতে হবে।"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -11812,11 +11835,9 @@ msgid "Info: %s"
 msgstr "তথ্য: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -12100,15 +12121,15 @@ msgstr "অবৈধ AutoWizard ফাইল।"
 msgid "Invalid bot information from Telegram."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr "রিসিভ লুপে অবৈধ client_id!"
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr "অবৈধ client_id গ্রহণ করা হয়েছে!"
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr "অবৈধ ইমেল '%{email}'"
 
@@ -12545,7 +12566,7 @@ msgid ""
 msgstr ""
 "নির্দিষ্ট ID সহ নলেজ বেস উত্তর পাওয়া যায়নি। URL-এ ত্রুটি আছে কিনা পরীক্ষা করে দেখুন।"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 msgid "Knowledge base articles"
 msgstr "নলেজ বেস আর্টিকেলসমূহ"
 
@@ -12832,7 +12853,7 @@ msgstr "অনুবাদ"
 msgid "Light"
 msgstr "হালকা"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 msgid "Likes count"
 msgstr "লাইকের সংখ্যা"
 
@@ -13125,15 +13146,19 @@ msgstr "এক্সিকিউশন পরিবর্তনের স্থ�
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "অবস্থান"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
-msgstr "একটি বহিরাগত chat.css ফাইলের অবস্থান।"
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
+msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
 msgid "Log in to %s"
@@ -13225,7 +13250,7 @@ msgid "Machine-translated, some formatting may be lost."
 msgstr "মেশিন-অনূদিত, কিছু ফরম্যাটিং হারিয়ে যেতে পারে।"
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "ম্যাক্রো"
 
@@ -13615,7 +13640,7 @@ msgstr "আপনার বিজ্ঞপ্তি সেটিংস পরি
 msgid "Management"
 msgstr "ব্যবস্থাপনা"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "ম্যানুয়ালি চ্যাট খুলুন"
 
@@ -13812,6 +13837,7 @@ msgstr "মিডিয়া ডাউনলোড সফল হয়েছে
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "সদস্যগণ"
 
@@ -14132,7 +14158,7 @@ msgstr "মেজাজ"
 msgid "More information can be found here."
 msgstr "আরও তথ্য এখানে পাওয়া যাবে।"
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr "২৫০ টির বেশি সেকেন্ডারি প্রতিষ্ঠান অনুমোদিত নয়।"
 
@@ -14141,6 +14167,8 @@ msgid "More ticket overviews"
 msgstr "আরও টিকিট ওভারভিউ"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "সাম্প্রতিকতম কার্যকলাপ"
@@ -14376,7 +14404,7 @@ msgstr "সাহায্য প্রয়োজন? বিস্তারি
 msgid "Need session_id."
 msgstr "session_id প্রয়োজন।"
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr "প্যারামিটার হিসেবে user_id অথবা organization_id প্রয়োজন"
 
@@ -14608,7 +14636,7 @@ msgid "New organizations are shared."
 msgstr "নতুন প্রতিষ্ঠানসমূহ ভাগাভাগি করা হয়।"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "নতুন পাসওয়ার্ড"
 
@@ -14621,7 +14649,7 @@ msgstr "নতুন ব্যক্তিগত অ্যাক্সেস ট
 msgid "New tab"
 msgstr "নতুন ট্যাব"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 msgid "New tags strategy"
 msgstr "নতুন ট্যাগ কৌশল"
 
@@ -14629,7 +14657,7 @@ msgstr "নতুন ট্যাগ কৌশল"
 msgid "New text module"
 msgstr "নতুন টেক্সট মডিউল"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -15059,6 +15087,12 @@ msgstr "নির্বাচিত টিকিটসমূহের জন্�
 msgid "No macros available."
 msgstr "কোনো ম্যাক্রো উপলব্ধ নেই।"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No tags added yet."
+msgid "No members added yet."
+msgstr "এখনো কোনো ট্যাগ যুক্ত করা হয়নি।"
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
 msgstr "কোনো সদস্য পাওয়া যায়নি"
@@ -15090,6 +15124,13 @@ msgstr ""
 #| msgid "Reporting"
 msgid "No rating"
 msgstr "প্রতিবেদন"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+#, fuzzy
+#| msgid "No translation available for this locale"
+msgid "No reason is available for this change."
+msgstr "এই লোকেলের জন্য কোনো অনুবাদ উপলব্ধ নেই"
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 msgid "No recent searches"
@@ -15131,6 +15172,12 @@ msgstr "কোনো ফলাফল পাওয়া যায়নি"
 msgid "No results were found."
 msgstr "কোনো ফলাফল পাওয়া যায়নি।"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No links added yet."
+msgid "No roles added yet."
+msgstr "এখনো কোনো লিঙ্ক যুক্ত করা হয়নি।"
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 msgid "No search results for this query."
@@ -15162,8 +15209,8 @@ msgstr "এখনো কোনো শেয়ার করা খসড়া �
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr "কোনো উৎস ডেটা জমা দেওয়া হয়নি!"
 
@@ -15283,7 +15330,8 @@ msgstr "না, ধন্যবাদ"
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "কোনোটি না"
 
@@ -15358,7 +15406,7 @@ msgstr "নির্বাচিত ভাষায় উপলব্ধ নয
 msgid "Not configured"
 msgstr "কনফিগার করা নেই"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -15556,11 +15604,11 @@ msgstr ""
 "এমবেডিং মডেল একবারে যত ইনপুট টোকেন গ্রহণ করে তার সংখ্যা। যে মডেলের সীমা জানা "
 "আছে, তার জন্য এটি পূরণ করা থাকে।"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 msgid "Number of tags"
 msgstr "ট্যাগের সংখ্যা"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr "AI এজেন্ট যতগুলো ট্যাগ নির্ধারণ করতে পারে তার সংখ্যা।"
 
@@ -15592,6 +15640,7 @@ msgstr "OAuth2 টোকেনের মেয়াদ শেষ হয়ে �
 msgid "OCR Model"
 msgstr "OCR মডেল"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -15686,6 +15735,7 @@ msgstr "অক্টোবর"
 msgid "October"
 msgstr "অক্টোবর"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "অফলাইন"
@@ -15704,12 +15754,12 @@ msgid "On %s, %s wrote:"
 msgstr "%s তারিখে, %s লিখেছেন:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr "টিকিটের বিস্তারিত খোলার সময়"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr "টিকিট সারাংশ সাইডবার সক্রিয় হওয়ার সময়"
 
@@ -15741,8 +15791,9 @@ msgid ""
 "names."
 msgstr "একটি বা একাধিক সেলফ-হোস্টেড ভিডিও সার্ভার অবৈধ। হোস্ট নামগুলো যাচাই করুন।"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -15786,6 +15837,12 @@ msgstr "শুধুমাত্র এনক্রিপশন"
 msgid "Only Signing"
 msgstr "শুধুমাত্র স্বাক্ষরকরণ"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -15803,12 +15860,18 @@ msgstr ""
 msgid "Only available for users with shared organizations"
 msgstr "শুধুমাত্র শেয়ার্ড প্রতিষ্ঠান আছে এমন ব্যবহারকারীদের জন্য উপলব্ধ"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr "প্রতিষ্ঠানের গ্রাহকরা একে অপরের আইটেম দেখতে পারবেন।"
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
 msgstr "শুধুমাত্র পরিচিত, বিশ্বস্ত এবং যাচাইকৃত উৎস থেকে প্যাকেজ ইনস্টল করা উচিত।"
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -16002,7 +16065,7 @@ msgid "Operating system"
 msgstr "অপারেটিং সিস্টেম"
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -16113,8 +16176,8 @@ msgstr "প্রতিষ্ঠানের নাম"
 msgid "Organization Support"
 msgstr "প্রতিষ্ঠান সহায়তা"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 msgid "Organization could not be updated."
 msgstr "প্রতিষ্ঠান আপডেট করা যায়নি।"
 
@@ -16200,6 +16263,13 @@ msgstr "মূল অনুবাদ"
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:103
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
+msgstr "অন্যান্য সেটিংস"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+#, fuzzy
+#| msgid "Other Settings"
+msgid "Other sessions"
 msgstr "অন্যান্য সেটিংস"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
@@ -16442,7 +16512,7 @@ msgstr "মূল"
 msgid "Parent category"
 msgstr "মূল ক্যাটাগরি"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 msgid "Parent group"
 msgstr "মূল গ্রুপ"
 
@@ -16485,19 +16555,26 @@ msgstr "পাসওয়ার্ড অ্যাক্সেস"
 msgid "Password Login"
 msgstr "পাসওয়ার্ড লগইন"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr "প্রশাসক দ্বারা পাসওয়ার্ড পরিবর্তন নিষ্ক্রিয় করা হয়েছে।"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+#, fuzzy
+#| msgid "has changed"
+msgid "Password changed"
+msgstr "পরিবর্তিত হয়েছে"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr "পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে!"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 msgid "Password changed successfully."
 msgstr "পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে।"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 msgid "Password could not be changed."
 msgstr "পাসওয়ার্ড পরিবর্তন করা যায়নি।"
 
@@ -16567,7 +16644,7 @@ msgid "Paste key"
 msgstr "কী পেস্ট করুন"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 msgid "Payload"
 msgstr "পেলোড"
 
@@ -16598,6 +16675,16 @@ msgstr "পেন্ডিং পর্যন্ত"
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
 msgstr "যারা টিকিট তৈরি করেন তারা সাহায্য চান।"
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "আমাকে মনে রাখুন"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
+msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
 msgid "Perform actions"
@@ -16976,7 +17063,7 @@ msgstr "ইতিবাচক ফিডব্যাক"
 msgid "PostgresSQL server version"
 msgstr "PostgresSQL সার্ভার সংস্করণ"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr "পোস্টমাস্টার ফিল্টার"
@@ -17127,7 +17214,7 @@ msgstr "পূর্বে মালিকানাধীন টিকিটস�
 msgid "Print"
 msgstr "মুদ্রণ"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 msgid "Print codes"
 msgstr "কোডসমূহ মুদ্রণ করুন"
 
@@ -17154,7 +17241,7 @@ msgstr "অগ্রাধিকার আইকন"
 msgid "Priority rules"
 msgstr "অগ্রাধিকারের নিয়মসমূহ"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 msgid "Priority tagging rules"
 msgstr "অগ্রাধিকার ট্যাগিং নিয়মসমূহ"
 
@@ -17472,7 +17559,7 @@ msgstr "রেট লিমিট অতিক্রান্ত হয়েছ
 msgid "Rating can only be set once"
 msgstr "রেটিং কেবল একবারই নির্ধারণ করা যায়"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 #, fuzzy
 #| msgid "Waiting"
 msgid "Ratings"
@@ -17681,7 +17768,7 @@ msgid "Regenerate recovery codes"
 msgstr "রিকভারি কোড পুনরায় তৈরি করুন"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 msgid "Regeneration Of ID"
 msgstr "আইডি পুনরায় তৈরিকরণ"
 
@@ -17892,6 +17979,12 @@ msgstr "আইটেম সরিয়ে ফেলুন"
 msgid "Remove link"
 msgstr "লিংক সরিয়ে ফেলুন"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove item"
+msgid "Remove member"
+msgstr "আইটেম সরিয়ে ফেলুন"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 msgid "Remove method"
 msgstr "পদ্ধতি সরিয়ে ফেলুন"
@@ -17899,6 +17992,12 @@ msgstr "পদ্ধতি সরিয়ে ফেলুন"
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover/NotificationList/NotificationItem.vue:84
 msgid "Remove notification"
 msgstr "বিজ্ঞপ্তি সরিয়ে ফেলুন"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "সব সরিয়ে ফেলুন"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -17922,7 +18021,7 @@ msgstr "এই নির্ধারিত দৃশ্যমানতা পর
 msgid "Remove this tag"
 msgstr "এই ট্যাগ সরিয়ে ফেলুন"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 msgid "Remove two-factor authentication"
 msgstr "টু-ফ্যাক্টর অথেনটিকেশন সরিয়ে ফেলুন"
 
@@ -17954,7 +18053,7 @@ msgstr "যেকোনো হাইপারলিংক সরিয়ে দ
 msgid "Removes the formatting"
 msgstr "ফরম্যাটিং সরিয়ে দেয়"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr "সমতল চেহারার জন্য ছায়াসমূহ সরিয়ে দেয়।"
 
@@ -17992,7 +18091,7 @@ msgid "Reopening rate"
 msgstr "পুনরায় খোলার হার"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 msgid "Reopening time in days"
 msgstr "পুনরায় খোলার সময়কাল (দিনে)"
 
@@ -18006,7 +18105,7 @@ msgstr "পুনরায় সাজান"
 msgid "Replace element"
 msgstr "উপাদান প্রতিস্থাপন করুন"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 msgid "Replace existing tags with"
 msgstr "বিদ্যমান ট্যাগগুলো এটি দিয়ে প্রতিস্থাপন করুন"
 
@@ -18109,7 +18208,6 @@ msgstr "প্রয়োজনীয় প্যারামিটার 'dow
 msgid "Required parameter 'profile' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'profile' পাওয়া যায়নি।"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "প্রয়োজনীয়তাসমূহ"
@@ -18422,7 +18520,9 @@ msgid "Role description"
 msgstr "রোলের বিবরণ"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "রোলসমূহ"
@@ -18775,7 +18875,7 @@ msgstr "নির্ধারিত দৃশ্যমানতা পরিব�
 msgid "Scheduled visibility: %s"
 msgstr "নির্ধারিত দৃশ্যমানতা: %s"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -18827,6 +18927,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "%sটি নতুন উত্তর দেখতে নিচে স্ক্রল করুন"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -18842,7 +18943,7 @@ msgstr "শেষে স্ক্রল করুন"
 msgid "Scroll to start"
 msgstr "শুরুতে স্ক্রল করুন"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 msgid "Scroll to unread article"
 msgstr "অপঠিত নিবন্ধে স্ক্রল করুন"
 
@@ -19117,18 +19218,18 @@ msgstr "অনুসন্ধান করুন…"
 msgid "Secondary organizations"
 msgstr "মাধ্যমিক প্রতিষ্ঠানসমূহ"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
 msgstr "প্রাথমিক প্রতিষ্ঠান দেওয়া থাকলেই কেবল মাধ্যমিক প্রতিষ্ঠান অনুমোদিত।"
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr "মাধ্যমিক প্রতিষ্ঠানের মধ্যে প্রাথমিক প্রতিষ্ঠান অন্তর্ভুক্ত করা যাবে না।"
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 #, fuzzy
 #| msgid "Secondary organizations cannot include the primary organization."
 msgid "Secondary organizations cannot include the same organization twice."
@@ -19330,6 +19431,12 @@ msgstr "আইটেম নির্বাচন করুন"
 msgid "Select locale…"
 msgstr "লোকেল নির্বাচন করুন…"
 
+#: app/assets/javascripts/app/models/organization.coffee:9
+#, fuzzy
+#| msgid "At least one user needs to have admin permissions."
+msgid "Select members for shared permissions"
+msgstr "অন্তত একজন ব্যবহারকারীর অ্যাডমিন পারমিশন থাকা আবশ্যক।"
+
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 #, fuzzy
 #| msgid "Unseen notifications count"
@@ -19456,6 +19563,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -19554,7 +19662,7 @@ msgstr "Reply-To হেডারের ভিত্তিতে প্রের�
 msgid "Sender of last article"
 msgstr "সর্বশেষ আর্টিকেলের প্রেরক"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 msgid "Sending Email Address"
 msgstr "প্রেরক ইমেল ঠিকানা"
 
@@ -19661,7 +19769,7 @@ msgid "Set as Default"
 msgstr "ডিফল্ট হিসেবে নির্ধারণ করুন"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 msgid "Set as default"
@@ -19819,7 +19927,7 @@ msgstr "শেয়ার করা"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 msgid "Shared Drafts"
 msgstr "শেয়ার করা খসড়াসমূহ"
 
@@ -19869,16 +19977,25 @@ msgstr "শেয়ার করা খসড়া সক্রিয় ক�
 msgid "Shared mailbox"
 msgstr "শেয়ার করা মেইলবক্স"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "শেয়ার করা প্রতিষ্ঠান"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 msgid "Shared organizations"
 msgstr "শেয়ার করা প্রতিষ্ঠানসমূহ"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared drafts enabled"
+msgid "Shared with members"
+msgstr "শেয়ার করা খসড়া সক্রিয় করা হয়েছে"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Search for roles"
+msgid "Shared with roles"
+msgstr "রোল অনুসন্ধান করুন"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
 msgid "Sharing draft…"
@@ -19944,7 +20061,7 @@ msgstr "অথেনটিকেটর অ্যাপ সিক্রেট দ
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr "তারিখ/তারিখ-সময় ফিল্ডের পিকারে ক্যালেন্ডার সপ্তাহ দেখান"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr "স্বয়ংক্রিয়ভাবে চ্যাট দেখান"
 
@@ -20011,7 +20128,7 @@ msgid ""
 "Show the BETA switch between the old and the new UI in the primary navigation"
 msgstr "প্রাথমিক নেভিগেশনে পুরনো এবং নতুন UI-এর মধ্যে BETA সুইচ দেখান"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr "প্রস্তুত হলে চ্যাট দেখান।"
 
@@ -20146,6 +20263,11 @@ msgstr ""
 msgid "Sign out"
 msgstr "সাইন আউট"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr ""
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
 msgid "Sign system notification emails"
@@ -20167,7 +20289,7 @@ msgstr "সাইন:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "স্বাক্ষর"
 
@@ -20196,6 +20318,11 @@ msgstr "স্বাক্ষরিত"
 #: db/seeds/settings.rb:2073
 msgid "Signing & Encrypting"
 msgstr "স্বাক্ষরকরণ ও এনক্রিপশন"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr ""
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 msgid "Signup Screen"
@@ -20240,11 +20367,13 @@ msgstr "Sina Weibo"
 msgid "Sina Weibo Open Portal"
 msgstr "Sina Weibo Open Portal"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr "আপনি গত %s মিনিটে সাড়া না দেওয়ায় আপনার কথোপকথন বন্ধ করে দেওয়া হয়েছে।"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
@@ -20501,6 +20630,7 @@ msgstr "ফর্মের জন্য মোডাল ডায়ালগ �
 msgid "Start new"
 msgstr "নতুন শুরু করুন"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -20522,12 +20652,12 @@ msgstr "সার্চ ফলাফল পেতে টাইপ করা শ�
 msgid "Start typing to find the ticket to merge into."
 msgstr "যে টিকিটে মিশিয়ে ফেলতে চান, সেটি খুঁজে পেতে টাইপ করা শুরু করুন।"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 msgid "Start typing to search for text modules…"
 msgstr "টেক্সট মডিউল সার্চ করতে টাইপ করা শুরু করুন…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "ব্যবহারকারী সার্চ করতে টাইপ করা শুরু করুন…"
 
@@ -20535,7 +20665,7 @@ msgstr "ব্যবহারকারী সার্চ করতে টাই
 msgid "Start typing to search in Knowledge Base…"
 msgstr "নলেজ বেসে সার্চ করতে টাইপ করা শুরু করুন…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 msgid "Start typing to search in knowledge base…"
 msgstr "নলেজ বেসে সার্চ করতে টাইপ করা শুরু করুন…"
 
@@ -20610,6 +20740,12 @@ msgstr "স্টেট"
 msgid "State icon"
 msgstr "অবস্থার আইকন"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#, fuzzy
+#| msgid "State icon"
+msgid "Stated Reason"
+msgstr "অবস্থার আইকন"
+
 #: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr "পরিসংখ্যান ব্যাকএন্ড"
@@ -20647,6 +20783,13 @@ msgstr "স্ট্যাটাস:"
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "ট্যাবে থাকুন"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+#, fuzzy
+#| msgid "Not Assigned"
+msgid "Stay signed in"
+msgstr "নির্ধারিত নয়"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -20870,7 +21013,7 @@ msgid "Summarize section to about half its current size"
 msgstr "সেকশনটি সংক্ষিপ্ত করে বর্তমান আকারের প্রায় অর্ধেক করুন"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 msgid "Summary Generation"
 msgstr "সারসংক্ষেপ তৈরি"
 
@@ -20956,8 +21099,8 @@ msgstr "কম্পিউটারের সাথে সিঙ্ক করু
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -21053,7 +21196,7 @@ msgstr "ট্যাগ \"%s\" ইতিমধ্যে বিদ্যমান
 msgid "Tag added successfully."
 msgstr "ট্যাগ সফলভাবে যোগ করা হয়েছে।"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 msgid "Tag assignment mode"
 msgstr "ট্যাগ অ্যাসাইনমেন্ট মোড"
 
@@ -21247,7 +21390,7 @@ msgstr "টেক্সট অনুপস্থিত"
 msgid "Text module"
 msgstr "টেক্সট মডিউল"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "টেক্সট মডিউলসমূহ"
 
@@ -21302,7 +21445,7 @@ msgstr "যোগ দেওয়ার জন্য ধন্যবাদ। \"
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr "মতামতের জন্য ধন্যবাদ। অনুগ্রহ করে ব্যাখ্যা করুন কী ভুল হয়েছে?"
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr "নির্বাচিত স্টেট অ্যাকশনের জন্য \"Pending till\" অ্যাট্রিবিউট আবশ্যক।"
@@ -21351,7 +21494,7 @@ msgstr ""
 "প্রোভাইডার কনফিগারেশনটি নিষ্ক্রিয় করা আছে। এগিয়ে যাওয়ার আগে, অনুগ্রহ করে |AI > "
 "Providers|-এ অন্তত একটি প্রোভাইডার সেট আপ করুন।"
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr "API টোকেন খুঁজে পাওয়া যায়নি।"
 
@@ -21512,6 +21655,21 @@ msgstr "অ্যাক্সেস টোকেন তৈরি করা য�
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:160
 msgid "The account link was successfully removed!"
 msgstr "অ্যাকাউন্ট লিংক সফলভাবে সরানো হয়েছে!"
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+#, fuzzy
+#| msgid ""
+#| "If left empty, the host gets auto-detected - in this case %s. The auto-"
+#| "detection reads out the host from the <script> tag. If you don't include "
+#| "it via a <script> tag you need to specify the host."
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+"খালি রাখলে, হোস্ট স্বয়ংক্রিয়ভাবে সনাক্ত হবে - এক্ষেত্রে %s। এই স্বয়ংক্রিয় সনাক্তকরণ "
+"<script> ট্যাগ থেকে হোস্ট পড়ে নেয়। আপনি যদি <script> ট্যাগের মাধ্যমে এটি অন্তর্ভুক্ত "
+"না করেন, তাহলে আপনাকে হোস্ট নির্দিষ্ট করতে হবে।"
 
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
@@ -21686,7 +21844,7 @@ msgstr "অ্যাভাটার নির্বাচন করা যায
 msgid "The avatar could not be uploaded."
 msgstr "অ্যাভাটার আপলোড করা যায়নি।"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -21842,7 +22000,7 @@ msgstr "ট্যাগ সরানো যায়নি।"
 msgid "The chat could not be transferred."
 msgstr "পরিবর্তনসমূহ সংরক্ষণ করা যায়নি।"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "চ্যাট বন্ধ আছে।"
 
@@ -21852,7 +22010,7 @@ msgstr "চ্যাট বন্ধ আছে।"
 msgid "The chat settings could not be loaded."
 msgstr "সেটিংস আপডেট করা যায়নি।"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid ""
 "The chat will show up once the connection to the server got established and "
 "if there is an operator online to chat with."
@@ -22047,7 +22205,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr "TicketHook ও টিকিট নম্বরের মধ্যেকার বিভাজক। যেমন: ': '।"
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 msgid "The download could not be started. Please try again later."
 msgstr "ডাউনলোড শুরু করা যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
 
@@ -22358,6 +22516,7 @@ msgid "The login is not possible."
 msgstr "লগইন করা সম্ভব নয়।"
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 #, fuzzy
 #| msgid "The issue could not be saved."
 msgid "The message must not be empty."
@@ -22457,7 +22616,7 @@ msgstr "প্যারেন্ট ইতিমধ্যে এই রোলক
 msgid "The parent denies this role access."
 msgstr "প্যারেন্ট এই রোলের অ্যাক্সেস প্রত্যাখ্যান করে।"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
 msgstr ""
@@ -22490,7 +22649,7 @@ msgid ""
 "The preview cannot be generated. The format is corrupted or not supported."
 msgstr "প্রাকদর্শন তৈরি করা যাচ্ছে না। ফরম্যাটটি ক্ষতিগ্রস্ত অথবা সমর্থিত নয়।"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -22656,7 +22815,7 @@ msgstr "এই অপারেশনের জন্য অনুরোধের
 msgid "The requested %s could not be found."
 msgstr "অনুরোধকৃত %s খুঁজে পাওয়া যায়নি।"
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr "'%{attribute}'-এর প্রয়োজনীয় মান %{key}, %{inner}-এর জন্য অনুপস্থিত!"
 
@@ -22664,7 +22823,7 @@ msgstr "'%{attribute}'-এর প্রয়োজনীয় মান %{key}
 msgid "The required PGP passphrase is missing."
 msgstr "প্রয়োজনীয় PGP পাসফ্রেজ অনুপস্থিত।"
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr "প্রয়োজনীয় অ্যাট্রিবিউট 'email' অনুপস্থিত।"
@@ -22736,7 +22895,7 @@ msgstr "প্রয়োজনীয় প্যারামিটার 'gro
 msgid "The required parameter 'group_id' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'group_id' অনুপস্থিত।"
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'id' অনুপস্থিত।"
 
@@ -22756,7 +22915,7 @@ msgstr "প্রয়োজনীয় প্যারামিটার 'loc
 msgid "The required parameter 'logout_token' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'logout_token' অনুপস্থিত।"
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'name' অনুপস্থিত।"
 
@@ -22768,7 +22927,7 @@ msgstr "প্রয়োজনীয় প্যারামিটার 'opt
 msgid "The required parameter 'params' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'params' অনুপস্থিত।"
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'password' অনুপস্থিত।"
 
@@ -22784,7 +22943,7 @@ msgstr "প্রয়োজনীয় প্যারামিটার 'pay
 msgid "The required parameter 'permission' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'permission' অনুপস্থিত।"
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr "প্রয়োজনীয় প্যারামিটার 'signup' অনুপস্থিত।"
 
@@ -22833,7 +22992,7 @@ msgstr "পুনঃপ্রচেষ্টাকৃত অ্যাটাচ�
 msgid "The retried security process failed!"
 msgstr "পুনঃপ্রচেষ্টাকৃত নিরাপত্তা প্রক্রিয়া ব্যর্থ হয়েছে!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr "নিয়মগুলো AI এজেন্টকে নির্দেশ দেয় যে সিস্টেমে ট্যাগ কীভাবে ব্যবহৃত হয়।"
 
@@ -22857,7 +23016,7 @@ msgstr ""
 "অগ্রাধিকার নির্ধারণ করতে হবে। কয়েকটি উদাহরণ ফরম্যাট এবং প্রয়োজনীয় যেকোনো অতিরিক্ত "
 "নির্দেশনা অন্তর্ভুক্ত করতে ভুলবেন না।"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -22984,7 +23143,7 @@ msgstr ""
 "আপনি এখানে যে সাজানোর মোড সংরক্ষণ করবেন তা পরে যোগ করা ক্যাটাগরিসমূহের ক্ষেত্রে "
 "প্রযোজ্য হবে।"
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 msgid "The source ticket could not be found."
 msgstr "উৎস টিকিট খুঁজে পাওয়া যায়নি।"
 
@@ -23082,7 +23241,19 @@ msgstr "ট্যাগ যোগ করা যায়নি।"
 msgid "The tag could not be removed."
 msgstr "ট্যাগ সরানো যায়নি।"
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "The tag could not be removed."
+msgid "The tag could not be renamed."
+msgstr "ট্যাগ সরানো যায়নি।"
+
+#: app/controllers/tickets_controller.rb:371
 msgid "The target ticket number could not be found."
 msgstr "টার্গেট টিকিট নম্বর খুঁজে পাওয়া যায়নি।"
 
@@ -23355,11 +23526,11 @@ msgstr "কোনো সক্রিয় থার্ড-পার্টি �
 msgid "There are no enabled two-factor authentication methods."
 msgstr "কোনো সক্রিয় টু-ফ্যাক্টর অথেনটিকেশন পদ্ধতি নেই।"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr "চ্যাট প্রদর্শিত না হওয়ার বেশ কয়েকটি সম্ভাব্য কারণ থাকতে পারে:"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "চ্যাট কিউতে অনেক বেশি মানুষ রয়েছে।"
 
@@ -23393,7 +23564,7 @@ msgstr "বিদ্যমান কনটেন্ট রয়েছে। আ
 msgid "There is no Google app configured."
 msgstr "কোনো Google অ্যাপ কনফিগার করা নেই।"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "কোনো এজেন্ট অনলাইনে নেই।"
 
@@ -23586,7 +23757,7 @@ msgstr "সাব-ক্যাটাগরিসহ এই ক্যাটাগ
 msgid "This category is empty"
 msgstr "এই ক্যাটাগরিটি খালি"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -23826,7 +23997,7 @@ msgid "This field was configured incorrectly and can't be submitted."
 msgstr "এই ফিল্ডটি ভুলভাবে কনফিগার করা হয়েছে এবং জমা দেওয়া যাবে না।"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -24393,6 +24564,12 @@ msgstr "টিকিট হুকের অবস্থান"
 msgid "Ticket Last Contact Behaviour"
 msgstr "টিকিটের সর্বশেষ যোগাযোগের আচরণ"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#, fuzzy
+#| msgid "Ticket number"
+msgid "Ticket Number"
+msgstr "টিকিট নম্বর"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "টিকিট নম্বরের ফরম্যাট"
@@ -24516,7 +24693,7 @@ msgstr "টিকিট ট্রিগার লুপ সুরক্ষার
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr "টিকিট ট্রিগার লুপ সুরক্ষার প্রতি টিকিটে আর্টিকেল"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr "টিকিট কার্যক্রম"
@@ -24538,7 +24715,7 @@ msgstr "টিকিট তৈরি"
 msgid "Ticket customer updated successfully."
 msgstr "টিকিটের গ্রাহক সফলভাবে আপডেট হয়েছে।"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -24546,7 +24723,7 @@ msgstr "টিকিটের গ্রাহক সফলভাবে আপড
 msgid "Ticket escalation"
 msgstr "টিকিট এসকেলেশন"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 #, fuzzy
 #| msgid "Ticket escalation"
@@ -24609,7 +24786,7 @@ msgstr "টিকিট ওভারভিউ সেটিংস সংরক্
 msgid "Ticket overviews"
 msgstr "টিকিট ওভারভিউসমূহ"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -24675,6 +24852,19 @@ msgstr ""
 "টিকিট সিলেক্টরে এক্সপার্ট শর্তাবলী রয়েছে. আপনি যদি এক্সপার্ট মোড বন্ধ করেন, তাহলে "
 "আপনার শর্ত অ্যাট্রিবিউটে ডেটা হারানোর সম্ভাবনা রয়েছে।"
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Ticket info"
+msgid "Ticket sharing"
+msgstr "টিকিট তথ্য"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 msgid "Ticket tags could not be updated."
 msgstr "টিকিট ট্যাগসমূহ আপডেট করা যায়নি।"
@@ -24687,7 +24877,7 @@ msgstr "টিকিট ট্যাগসমূহ সফলভাবে আপ
 msgid "Ticket title"
 msgstr "টিকিট শিরোনাম"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -24833,7 +25023,7 @@ msgid "Tickets bulk edit"
 msgstr "টিকিট বাল্ক সম্পাদনা"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr "সিস্টেম ইমপোর্ট মোডে থাকলে তবেই টিকিটসমূহ ইমপোর্ট করা যাবে।"
 
@@ -25097,6 +25287,7 @@ msgstr "প্রিভিউ সক্রিয় করতে, অনুগ�
 msgid "To work on Tickets."
 msgstr "টিকিটসমূহে কাজ করতে।"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -25209,7 +25400,7 @@ msgstr "মোট হিসাবকৃত সময়"
 msgid "Total display of the number of objects in a grouping."
 msgstr "গ্রুপিং-এ অবজেক্টের সংখ্যার মোট প্রদর্শন।"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 msgid "Total shouldn't exceed"
 msgstr "মোট অতিক্রম করা উচিত নয়"
 
@@ -25267,7 +25458,7 @@ msgstr "বিভাগটি ইংরেজিতে অনুবাদ কর
 msgid "Translated by AI, some formatting may be lost."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
 msgstr ""
 
@@ -25332,12 +25523,12 @@ msgid "Trigger"
 msgstr "ট্রিগার"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 msgid "Triggered By ID"
 msgstr "ট্রিগারকারী আইডি"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 msgid "Triggered By Type"
 msgstr "ট্রিগারকারী ধরন"
 
@@ -25521,13 +25712,13 @@ msgstr ""
 msgid "Two-factor authentication method could not be initiated."
 msgstr "টু-ফ্যাক্টর অথেনটিকেশন পদ্ধতি শুরু করা যায়নি।"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr "টু-ফ্যাক্টর অথেনটিকেশন পদ্ধতি সরিয়ে ফেলা হয়েছে।"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 msgid "Two-factor authentication method was set as default."
 msgstr "টু-ফ্যাক্টর অথেনটিকেশন পদ্ধতিকে ডিফল্ট হিসাবে সেট করা হয়েছে।"
@@ -25555,7 +25746,7 @@ msgstr "টু-ফ্যাক্টর পদ্ধতি সফলভাবে
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -25651,8 +25842,9 @@ msgid "Unit"
 msgstr "একক"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 msgid "Unknown"
@@ -25753,7 +25945,7 @@ msgstr "অদেখা বিজ্ঞপ্তির সংখ্যা"
 msgid "Unselect option"
 msgstr "বিকল্প নির্বাচন বাতিল করুন"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 msgid "Unset default"
 msgstr "ডিফল্ট বাতিল করুন"
 
@@ -25950,7 +26142,7 @@ msgstr "আপডেট করার সময়"
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -25968,7 +26160,7 @@ msgstr "আপডেট করার সময়"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -26210,7 +26402,7 @@ msgstr "আপলোড হচ্ছে…"
 msgid "Usage"
 msgstr "ব্যবহার"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 msgid "Usages count"
 msgstr "ব্যবহারের সংখ্যা"
 
@@ -26240,7 +26432,7 @@ msgstr "ছবির টেক্সট শনাক্তকরণের জন
 msgid "Use for semantic search"
 msgstr "সিমান্টিক সার্চের জন্য ব্যবহার করুন"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 msgid "Use global default"
 msgstr "গ্লোবাল ডিফল্ট ব্যবহার করুন"
 
@@ -26574,7 +26766,7 @@ msgstr "প্রক্সি সংযোগের জন্য ব্যবহ
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "ব্যবহারকারীগণ"
@@ -26595,6 +26787,16 @@ msgid "Users:"
 msgstr "ব্যবহারকারীগণ:"
 
 #: app/assets/javascripts/app/models/organization.coffee
+#, fuzzy
+#| msgid ""
+#| "Using **organizations** you can **group** customers. This has two main "
+#| "benefits:\n"
+#| "\n"
+#| "1. As an **agent** you don't just have an overview of the open tickets "
+#| "for one person but an **overview over their whole organization**.\n"
+#| "2. As a **customer** you can also check the **tickets which your "
+#| "colleagues created** and modify their tickets (if your organization is "
+#| "set to \"shared\", which can be defined per organization)."
 msgid ""
 "Using **organizations** you can **group** customers. This has two main "
 "benefits:\n"
@@ -26602,8 +26804,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 "**প্রতিষ্ঠান** ব্যবহার করে আপনি গ্রাহকদের **গ্রুপ** করতে পারেন। এর দুটি প্রধান সুবিধা "
 "রয়েছে:\n"
@@ -26788,7 +26990,6 @@ msgid "View public knowledge base"
 msgstr "পাবলিক নলেজ বেস দেখুন"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -26894,6 +27095,7 @@ msgstr "সতর্কতা বার্তা"
 msgid "Warning title"
 msgstr "সতর্কতার শিরোনাম"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 msgid ""
 "We are sorry, it is taking longer than expected to get a slot. Please try "
@@ -27018,7 +27220,7 @@ msgstr "Weibo"
 msgid "Weibo App Credentials"
 msgstr "Weibo অ্যাপ ক্রেডেনশিয়াল"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr "বন্ধ চ্যাটে প্রদর্শিত স্বাগতম শিরোনাম। এতে HTML থাকতে পারে।"
 
@@ -27103,7 +27305,7 @@ msgstr "যখন শর্তগুলো মিলে যায়"
 msgid "When should the job run?"
 msgstr "জবটি কখন চালানো উচিত?"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 msgid ""
 "When you turn on debugging by setting the option §debug§ to §true§ the "
 "reason gets printed to the JavaScript console."
@@ -27115,11 +27317,19 @@ msgstr ""
 msgid "Where"
 msgstr "কোথায়"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr "চ্যাটটি কোথায় যুক্ত করা হবে।"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr "প্রতিষ্ঠানের গ্রাহকরা একে অপরের আইটেম দেখতে পারবেন।"
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr "চ্যাট কেন দেখা যাচ্ছে না?"
 
@@ -27296,7 +27506,7 @@ msgstr "হলুদ"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -27330,6 +27540,7 @@ msgstr "এই %s খোলার অনুমতি আপনার নেই�
 msgid "You are not running this chat session."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "আপনি অপেক্ষমাণ তালিকায় <strong>%s</strong> নম্বর অবস্থানে আছেন।"
@@ -27358,6 +27569,11 @@ msgstr "আপনি এটি পাচ্ছেন কারণ আপনি �
 #: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "আপনি এটি পাচ্ছেন কারণ এই টিকিটে আপনাকে উল্লেখ করা হয়েছিল।"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
+msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
 msgid "You can always re-join later."
@@ -27959,13 +28175,33 @@ msgid ""
 "succeeded."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr "আপনার ফিডব্যাক রেকর্ড করা যায়নি, অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
 
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingNewAccessTokenFlyout.vue:143
 msgid "Your personal access token"
 msgstr "আপনার পার্সোনাল অ্যাক্সেস টোকেন"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+#, fuzzy
+#| msgid ""
+#| "Your user role is not allowed to create new tickets. Please contact your "
+#| "administrator."
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr ""
+"আপনার ব্যবহারকারী রোলের নতুন টিকিট তৈরি করার অনুমতি নেই। অনুগ্রহ করে আপনার "
+"অ্যাডমিনিস্ট্রেটরের সাথে যোগাযোগ করুন।"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -28252,7 +28488,7 @@ msgstr "এ"
 msgid "at least one letter is required"
 msgstr "কমপক্ষে একটি অক্ষর প্রয়োজন"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr "সংযুক্তি,সংযুক্ত,সংযুক্ত করা হয়েছে,সংলগ্নক"
@@ -28322,7 +28558,7 @@ msgstr "মূল ক্যাটাগরির উপ-ক্যাটাগর
 msgid "chat"
 msgstr "চ্যাট"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 msgid "checked checklist item '%s'"
 msgstr "চেকলিস্ট আইটেম '%s' চেক করা হয়েছে"
 
@@ -28477,7 +28713,7 @@ msgstr "দিনসমূহ"
 msgid "deactivated"
 msgstr "নিষ্ক্রিয় করা হয়েছে"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr "ডিফল্ট"
@@ -28520,12 +28756,12 @@ msgid "disconnect"
 msgstr "সংযোগ বিচ্ছিন্ন করুন"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "নির্দিষ্ট সময় পরে টিকিট পুনরায় খুলবেন না, বরং নতুন টিকিট তৈরি করুন"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr "টিকিট পুনরায় খুলবেন না, বরং নতুন টিকিট তৈরি করুন"
 
@@ -28566,7 +28802,7 @@ msgstr "খসড়া"
 msgid "drag here to cancel"
 msgstr "বাতিল করতে এখানে টেনে আনুন"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 msgid "due"
 msgstr "মেয়াদ"
 
@@ -28607,7 +28843,7 @@ msgstr "%s-এ আমি সম্পাদনা করেছি"
 msgid "email"
 msgstr "ইমেল"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr "'%s'-এ ইমেল পাঠানো হয়েছে"
 
@@ -28691,7 +28927,7 @@ msgstr "একজন এজেন্টের সাড়া দেওয়া
 msgid "forward"
 msgstr "ফরওয়ার্ড"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "থেকে"
 
@@ -28867,7 +29103,7 @@ msgid "in range"
 msgstr "সীমার মধ্যে"
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -29029,7 +29265,7 @@ msgstr "দৈর্ঘ্য সঠিক নয় (হওয়া উচি�
 msgid "is the wrong length (should be 1 character)"
 msgstr "দৈর্ঘ্য সঠিক নয় (হওয়া উচিত ১ অক্ষর)"
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr "অত্যধিক দীর্ঘ"
 
@@ -29325,11 +29561,11 @@ msgstr "সেট করা হয়নি (সংজ্ঞায়িত ক�
 msgid "note"
 msgstr "নোট"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 msgid "notification sent to '%s'"
 msgstr "'%s' এ বিজ্ঞপ্তি পাঠানো হয়েছে"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 #, fuzzy
 #| msgid "notification sent to '%s'"
 msgid "notification sent to '%s' (%s: %s)"
@@ -29421,7 +29657,7 @@ msgstr "চতুর্থাংশ ঘণ্টা"
 msgid "reached"
 msgstr "পৌঁছেছে"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 msgid "reacted with a %s to message from %s '%s'"
 msgstr "%s দিয়ে %s থেকে আসা বার্তায় প্রতিক্রিয়া জানানো হয়েছে '%s'"
 
@@ -29460,7 +29696,7 @@ msgstr "অপসারণ করুন"
 msgid "remove option"
 msgstr "বিকল্প অপসারণ করুন"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 msgid "removed reaction to message from %s '%s'"
 msgstr "%s থেকে বার্তায় প্রতিক্রিয়া অপসারণ করা হয়েছে '%s'"
 
@@ -29675,7 +29911,7 @@ msgstr "থিম,রং,স্টাইল,ডার্ক মোড,নাই�
 msgid "then"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 msgid "this ticket was merged into ticket %s"
 msgstr "এই টিকিটটি টিকিট %s-এর সাথে মিশিয়ে ফেলা হয়েছে"
 
@@ -29684,7 +29920,7 @@ msgstr "এই টিকিটটি টিকিট %s-এর সাথে ম�
 msgid "ticket"
 msgstr "টিকিট"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 msgid "ticket %s was merged into this ticket"
 msgstr "টিকিট %s এই টিকিটের সাথে মিশিয়ে ফেলা হয়েছে"
 
@@ -29724,15 +29960,15 @@ msgstr "-এ ট্র্যাক করা হয়েছে"
 msgid "translation,locale,localization"
 msgstr "অনুবাদ,লোকেল,লোকালাইজেশন"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr "'%s' ট্রিগারটি সম্পন্ন হয়েছে কারণ অপেক্ষমাণ অনুস্মারকের সময়সীমা পৌঁছে গেছে"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr "'%s' ট্রিগারটি সম্পন্ন হয়েছে কারণ টিকিটটি এসকেলেট করা হয়েছিল"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr "'%s' ট্রিগারটি সম্পন্ন হয়েছে কারণ টিকিটটি শীঘ্রই এসকেলেট হবে"
 
@@ -29761,7 +29997,7 @@ msgstr "টু-ফ্যাক্টর,2FA,সিকিউরিটি কী,�
 msgid "unassign user"
 msgstr "ব্যবহারকারীর নির্ধারণ বাতিল করুন"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 msgid "unchecked checklist item '%s'"
 msgstr "চেকলিস্ট আইটেম '%s' থেকে টিক তুলে দেওয়া হয়েছে"
 
@@ -29913,6 +30149,18 @@ msgstr "…সম্পূর্ণ টেক্সট এরিয়ার"
 #: app/assets/javascripts/app/controllers/_dashboard/stats/ticket_waiting_time.coffee:68
 msgid "∅ Waiting time today"
 msgstr "∅ আজকের অপেক্ষার সময়"
+
+#~ msgid "Shared organization"
+#~ msgstr "শেয়ার করা প্রতিষ্ঠান"
+
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr ""
+#~ "আপনি যদি ইতিমধ্যে আপনার ওয়েবসাইটে jQuery ব্যবহার না করে থাকেন, তাহলে আপনি "
+#~ "এভাবে এটি যোগ করতে পারেন:"
+
+#~ msgid "Location of an external chat.css file."
+#~ msgstr "একটি বহিরাগত chat.css ফাইলের অবস্থান।"
 
 #~ msgid "Show notifications"
 #~ msgstr "বিজ্ঞপ্তি দেখান"

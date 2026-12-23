@@ -543,7 +543,7 @@ msgstr "%s 建立了刪除用戶 |%s| 的資料隱私任務"
 msgid "%s created group |%s|"
 msgstr "%s 建立了群組 |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "%s 建立了機構 |%s|"
@@ -808,7 +808,7 @@ msgstr "%s 更新了刪除用戶 |%s| 的資料隱私任務"
 msgid "%s updated group |%s|"
 msgstr "%s 更新了群組 |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "%s 更新了機構 |%s|"
@@ -1058,6 +1058,7 @@ msgstr "4 週"
 msgid "5 hours"
 msgstr "5 小時"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1091,7 +1092,7 @@ msgstr "一種配色方案，在淺色背景上使用深色元素."
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "一種在深色背景上使用淺色元素的配色方案."
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1189,11 +1190,11 @@ msgid "AI"
 msgstr "AI"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "AI 代理"
 
@@ -1268,7 +1269,7 @@ msgstr "AI 寫作助理： %s"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1455,7 +1456,7 @@ msgid "Accept next"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "存取拒絕"
 
@@ -1590,7 +1591,7 @@ msgstr "會計時間單位"
 msgid "Accounts"
 msgstr "帳號"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -1996,7 +1997,7 @@ msgstr "新增標題"
 msgid "Add image"
 msgstr "新增圖片"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "新增內部註釋"
@@ -2006,6 +2007,12 @@ msgstr "新增內部註釋"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "新增連結"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "新增訊息"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -2026,12 +2033,18 @@ msgstr "新增排序清單"
 msgid "Add phone call"
 msgstr "新增電話通話"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "新增回覆"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "新增註記"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 #, fuzzy
@@ -2060,11 +2073,11 @@ msgstr "新增子句"
 msgid "Add tag"
 msgstr "新增標籤"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr "將此 class 新增到頁面的按鈕上即可開啟文字對談。"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 #, fuzzy
 #| msgid "Update existing records"
 msgid "Add to existing tags"
@@ -2291,7 +2304,7 @@ msgstr "客服人員交談"
 msgid "Agent idle timeout"
 msgstr "客服人員閒置逾時"
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr "超出客服人員的限制權限，請檢查您的帳號設置。"
 
@@ -2387,6 +2400,7 @@ msgstr "所有類別都將納入公單分類的考慮範圍。"
 msgid "All chats have been answered."
 msgstr "%s 個物件已建立。"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "所有服務人員都在忙碌中."
@@ -2472,7 +2486,7 @@ msgstr "允許過去"
 msgid "Allow past dates toggle value is required."
 msgstr "允許過去日期切換開關的值為必填。"
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr "允許在一定時間內重新開啟工單。"
 
@@ -2574,7 +2588,7 @@ msgstr "發生錯誤"
 msgid "An error occurred during the operation."
 msgstr "操作過程中出現錯誤。"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 msgid "An error occurred while fetching the website preview."
 msgstr "取得網站預覽時發生錯誤。"
 
@@ -2710,6 +2724,7 @@ msgid "Answer title"
 msgstr "複製秘密"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "回答"
@@ -2934,7 +2949,7 @@ msgid ""
 "matching objects."
 msgstr "您確定現在要執行此排程器嗎？它將處理所有符合的物件。"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 msgid "Are you sure you want to set \"%s\" as default?"
 msgstr "您確定要將「 %s 」設為預設嗎？"
 
@@ -2944,7 +2959,7 @@ msgstr "您確定要將「 %s 」設為預設嗎？"
 msgid "Are you sure you want to stop semantic search?"
 msgstr "您確定要將「 %s 」設為預設嗎？"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr "您確定要將「 %s 」取消預設嗎？"
 
@@ -3098,12 +3113,12 @@ msgstr "文章動作"
 msgid "Articles"
 msgstr "文章"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr "指派追蹤"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr "再次指派後續人員給上一位客服。"
 
@@ -3122,7 +3137,7 @@ msgstr "指派註冊角色"
 msgid "Assign tickets"
 msgstr "指派工單"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "根據使用者的網域分配使用者。"
 
@@ -3139,7 +3154,7 @@ msgstr "承辦人"
 msgid "Assignees"
 msgstr "承辦人"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr "指派逾時"
 
@@ -3149,7 +3164,7 @@ msgid "Assignment timeout"
 msgstr "指派逾時"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -3157,7 +3172,7 @@ msgstr ""
 "如果被指派的客服人員不在工作崗位上直到指派逾時 (以分鐘為單位)，工單將顯示為未"
 "指派。"
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3177,7 +3192,7 @@ msgstr "至少需要符合一個規則，但未提供。"
 msgid "At least one object must be selected."
 msgstr "至少選擇一個物件。"
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr "至少需要一名擁有管理員權限的使用者。"
 
@@ -3481,7 +3496,7 @@ msgid ""
 "intel. Map data directly to object fields."
 msgstr "自動使用最新的情報滿足您的客戶和機構。將資料直接對應到物件欄位上。"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3534,7 +3549,7 @@ msgstr ""
 msgid "Available packages"
 msgstr "可用群組"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3705,6 +3720,7 @@ msgstr "基本設定"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3723,7 +3739,7 @@ msgid ""
 msgstr ""
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr "在提及用戶之前，請選擇一個群組。"
 
@@ -3815,7 +3831,9 @@ msgstr "品牌"
 msgid "Breadcrumb navigation"
 msgstr "頁面路徑導覽"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "瀏覽器"
 
@@ -3943,7 +3961,13 @@ msgstr "CMDB 記載您的網路組件間的複雜關係。"
 msgid "CSRF token verification failed."
 msgstr "CSRF token 驗證失敗。"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4216,6 +4240,7 @@ msgstr "從相機拍攝"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "類別"
 
@@ -4330,7 +4355,7 @@ msgstr "目標語言"
 msgid "Change order"
 msgstr "變更排序"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 msgid "Change password"
 msgstr "變更密碼"
 
@@ -4463,6 +4488,7 @@ msgstr "文字對談標題"
 msgid "Chat availability"
 msgstr "BETA 版使用者介面可用性"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4497,7 +4523,7 @@ msgstr "文字對談階段"
 msgid "Chat settings"
 msgstr "來電設定"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr "文字對談"
 
@@ -4539,7 +4565,7 @@ msgstr "選擇項目"
 msgid "Checklist"
 msgstr "確認清單"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 msgid "Checklist Item"
 msgstr "確認清單項目"
 
@@ -4627,7 +4653,7 @@ msgstr "選擇要新增訊息的群組。"
 msgid "Choose the group to which page posts will get added."
 msgstr "選擇要新增頁面貼文的群組。"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -4821,7 +4847,7 @@ msgstr "點擊這裡"
 msgid "Click here to set up a two-factor authentication method."
 msgstr "點擊這裡來設定一個兩步驟驗證方式。"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr "點擊以編輯…"
 
@@ -5023,7 +5049,7 @@ msgstr "名稱中不允許使用逗號和星號。"
 msgid "Comment"
 msgstr "備註"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 msgid "Comments"
 msgstr "評論"
 
@@ -5060,6 +5086,7 @@ msgstr "完成翻譯"
 msgid "Completed Tasks"
 msgstr "完成的任務"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "撰寫您的訊息中…"
@@ -5133,7 +5160,7 @@ msgid ""
 "features."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5166,7 +5193,7 @@ msgstr "確認對話框"
 msgid "Confirm merge"
 msgstr "確認合併"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 msgid "Confirm new password"
 msgstr "確認新密碼"
 
@@ -5211,7 +5238,7 @@ msgstr "確認/提交 對話框"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5283,6 +5310,7 @@ msgstr "已連接"
 msgid "Connected."
 msgstr "已連接"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "連線中"
@@ -5298,11 +5326,13 @@ msgstr "正在連接…"
 msgid "Connection failed."
 msgstr "刪除失敗。"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5325,7 +5355,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "內含值"
 
@@ -5380,7 +5410,7 @@ msgstr "內容"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr ""
 
@@ -5437,6 +5467,7 @@ msgstr ""
 msgid "Conversation Summary"
 msgstr "交談摘要"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5482,7 +5513,7 @@ msgstr "複製文章永久鏈接"
 msgid "Copy category title"
 msgstr "複製秘密"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 msgid "Copy codes"
 msgstr "複製碼"
 
@@ -5620,7 +5651,7 @@ msgstr ""
 msgid "Could not remove the two-factor authentication method for this user."
 msgstr "登入失敗。您是否仔細檢查了您的憑證並完成郵件驗證步驟."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr ""
 
@@ -5634,7 +5665,7 @@ msgid ""
 "Could not send user verification email because import_mode setting is on."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 msgid "Could not set two-factor authentication method as default"
 msgstr "登入失敗。您是否仔細檢查了您的憑證並完成郵件驗證步驟"
@@ -5873,7 +5904,7 @@ msgstr "已建立的文章"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr "已建立在"
 
@@ -5892,7 +5923,7 @@ msgstr "已建立的內部文章"
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -5921,7 +5952,7 @@ msgstr "建立於："
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -6001,7 +6032,7 @@ msgstr "目前使用者"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "目前的密碼"
 
@@ -6166,11 +6197,6 @@ msgid ""
 "Customer tickets of the user will get deleted on execution of the task. No "
 "rollback possible."
 msgstr "使用者的客戶工單將在執行任務時被刪除。無法回復."
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr "機構內的客戶可以查看彼此的項目。"
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6375,7 +6401,7 @@ msgstr "配置"
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6513,7 +6539,7 @@ msgid ""
 "relevant call entries and notifications."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr ""
 
@@ -7431,7 +7457,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -7681,7 +7707,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -7944,7 +7970,7 @@ msgstr "中斷連線"
 msgid "Disconnected"
 msgstr "已連接"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 msgid "Dislikes count"
 msgstr "不喜歡計數"
 
@@ -8021,7 +8047,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "您確定要刪除這個草稿嗎？"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "您真的要刪除這個物件嗎？"
 
@@ -8047,6 +8073,11 @@ msgstr "您確定要繼續嗎？"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "您是否想在關閉此工單前處理這些問題？"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8064,7 +8095,7 @@ msgstr "不存在"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "網域"
 
@@ -8073,7 +8104,7 @@ msgstr "網域"
 msgid "Domain Alias"
 msgstr "網域別名"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr "根據網域指派"
 
@@ -8087,7 +8118,7 @@ msgid "Don't synchronize"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8404,7 +8435,7 @@ msgstr "插入知識庫解答"
 msgid "Edit mask"
 msgstr "編輯遮罩"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 msgid "Edit organization"
@@ -8501,7 +8532,7 @@ msgstr ""
 msgid "Elasticsearch version"
 msgstr "Elasticsearch 版本"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -8592,7 +8623,7 @@ msgstr "電子郵件帳號"
 msgid "Email address"
 msgstr "電子郵件地址"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr ""
 
@@ -8960,7 +8991,7 @@ msgid ""
 "Zammad reads the user login from; all other sources are ignored."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr "啟用控制台日誌記錄。"
 
@@ -9277,7 +9308,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr "輸入您從管理介面中獲得的 Zendesk API token。"
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr ""
 
@@ -9493,6 +9524,10 @@ msgstr ""
 "無論是什麼，您都可以使用觸發器來實現：觸發器可以監視工單的特定更改，並在這些"
 "更改發生時觸發相應的操作。"
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr "可供下載的範例 CSV 檔案."
@@ -9634,6 +9669,11 @@ msgstr "到期"
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:14
 msgid "Expires at"
 msgstr "到期在"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr ""
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -10017,12 +10057,12 @@ msgid "Follow up to all"
 msgstr "追蹤可能性"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr "已關閉的工單是否可以跟進。"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr "追蹤可能性"
 
@@ -10103,7 +10143,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10337,7 +10377,7 @@ msgstr "Gateway"
 msgid "General communication error, maybe internet is not available!"
 msgstr "一般通訊錯誤，可能是網路連線中斷！"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr ""
 
@@ -10363,7 +10403,7 @@ msgstr "產生Token"
 msgid "Generate knowledge base answer from this ticket"
 msgstr "插入知識庫解答"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 msgid "Generate recovery codes"
@@ -10377,7 +10417,7 @@ msgstr "產生復原碼： %s"
 msgid "Generate user-based stats."
 msgstr "產生基於使用者的統計資料。"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 msgid "Generating recovery codes…"
 msgstr "產生復原碼中…"
 
@@ -11075,7 +11115,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11253,7 +11293,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "識別碼"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr "Chat topic 的識別碼。"
 
@@ -11270,15 +11310,6 @@ msgid ""
 "If a user is found in two (or more) configured LDAP sources, the last "
 "synchronisation will win."
 msgstr ""
-
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
-msgstr ""
-"如果保留為空，則會自動偵測主機 - 在這種情況下為%s。 自動偵測是從<script>標記"
-"中讀取主機。 如果不包含<script>標記，則需要指定主機。"
 
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
@@ -11300,11 +11331,6 @@ msgstr "如果寄件人是客服人員，則將收件人列表中的第一個使
 #| msgid "If this regex matches, no notification will be sent by the sender."
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr "如果此正規表達式符合匹配，則不會有這個寄件人所發送的通知。"
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr "如果你的網站還沒有使用 jQuery，你可以像這樣加入它："
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -11355,7 +11381,7 @@ msgstr ""
 "如果要將已儲存的附件從一個後台移動到另一個後台，則需要通過 rails/rake 任務執"
 "行以下操作。"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -11698,11 +11724,9 @@ msgid "Info: %s"
 msgstr ""
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -11992,15 +12016,15 @@ msgstr "無效的自動導引文件。"
 msgid "Invalid bot information from Telegram."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr "接收到無效的 client_id！"
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr "無效的信箱 '%{email}'"
 
@@ -12460,7 +12484,7 @@ msgid ""
 "for errors."
 msgstr "找不到指定ID的使用者，請確認URL錯誤。"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 #, fuzzy
 #| msgid "Knowledge Base active"
 msgid "Knowledge base articles"
@@ -12768,7 +12792,7 @@ msgstr "翻譯"
 msgid "Light"
 msgstr ""
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 msgid "Likes count"
 msgstr "喜歡計數"
 
@@ -13065,15 +13089,19 @@ msgstr "本地化變更執行"
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "位置"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
-msgstr "自定義的外部 chat.css 檔案位置。"
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
+msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
 msgid "Log in to %s"
@@ -13164,7 +13192,7 @@ msgid "Machine-translated, some formatting may be lost."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "巨集"
 
@@ -13554,7 +13582,7 @@ msgstr "管理您的通知設置"
 msgid "Management"
 msgstr "管理"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "手動開啟文字對談"
 
@@ -13751,6 +13779,7 @@ msgstr "媒體已下載成功。"
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "成員"
 
@@ -14074,7 +14103,7 @@ msgstr "心情"
 msgid "More information can be found here."
 msgstr "可以在這裡找到更多資訊。"
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr "不允許超過250個次級機構。"
 
@@ -14083,6 +14112,8 @@ msgid "More ticket overviews"
 msgstr "更多工單總覽"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "近期活動"
@@ -14318,7 +14349,7 @@ msgstr "需要幫助？ 查看Zammad文件來獲得詳細導引。"
 msgid "Need session_id."
 msgstr "需要seesion_id。"
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr ""
 
@@ -14554,7 +14585,7 @@ msgid "New organizations are shared."
 msgstr "新增的機構是共享的。"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "新密碼"
 
@@ -14567,7 +14598,7 @@ msgstr "新增個人存取 Token"
 msgid "New tab"
 msgstr "新增頁籤"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 #, fuzzy
 #| msgid "New Category"
 msgid "New tags strategy"
@@ -14577,7 +14608,7 @@ msgstr "新增類別"
 msgid "New text module"
 msgstr "新增文字模組"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -15015,6 +15046,12 @@ msgstr "不適用於所選語言"
 msgid "No macros available."
 msgstr "無可用巨集。"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No tags added yet."
+msgid "No members added yet."
+msgstr "還沒有新增標籤。"
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
 msgstr "找不到成員"
@@ -15044,6 +15081,13 @@ msgstr ""
 #| msgid "Reporting"
 msgid "No rating"
 msgstr "統計報告"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+#, fuzzy
+#| msgid "No translation for this locale available"
+msgid "No reason is available for this change."
+msgstr "尚無此本地語系環境的翻譯"
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 msgid "No recent searches"
@@ -15087,6 +15131,12 @@ msgstr "未找到结果"
 msgid "No results were found."
 msgstr "沒有找到任何結果。"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No links added yet."
+msgid "No roles added yet."
+msgstr "還沒有加入連結。"
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 msgid "No search results for this query."
@@ -15118,8 +15168,8 @@ msgstr "還沒有共享草稿"
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr ""
 
@@ -15241,7 +15291,8 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "無"
 
@@ -15316,7 +15367,7 @@ msgstr "不適用於所選語言"
 msgid "Not configured"
 msgstr "未配置"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -15511,13 +15562,13 @@ msgid ""
 "model whose limit is known."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 #, fuzzy
 #| msgid "Number"
 msgid "Number of tags"
 msgstr "號碼"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr ""
 
@@ -15549,6 +15600,7 @@ msgstr "OAuth2 Token 已過期！"
 msgid "OCR Model"
 msgstr "OCR 模組"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -15644,6 +15696,7 @@ msgstr "十月"
 msgid "October"
 msgstr "十月"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "离线"
@@ -15662,12 +15715,12 @@ msgid "On %s, %s wrote:"
 msgstr "在 %s，%s 編輯:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr ""
 
@@ -15697,8 +15750,9 @@ msgid ""
 "names."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -15742,6 +15796,12 @@ msgstr "僅加密"
 msgid "Only Signing"
 msgstr "僅登入"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -15757,12 +15817,18 @@ msgstr "只適用於代理其他使用者。"
 msgid "Only available for users with shared organizations"
 msgstr "僅適用於屬於共享機構的使用者"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr "同一機構中的客戶可以互相查看項目。"
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 #, fuzzy
 #| msgid "Enables user authentication via Google."
 msgid "Only session based authentication is supported!"
@@ -15955,7 +16021,7 @@ msgid "Operating system"
 msgstr "作業系統"
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -16066,8 +16132,8 @@ msgstr "機構名稱"
 msgid "Organization Support"
 msgstr "機構支援"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 msgid "Organization could not be updated."
 msgstr "機構無法更新。"
 
@@ -16152,6 +16218,13 @@ msgstr "原始翻譯"
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:103
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
+msgstr "其他設定"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+#, fuzzy
+#| msgid "Other Settings"
+msgid "Other sessions"
 msgstr "其他設定"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
@@ -16402,7 +16475,7 @@ msgstr "父"
 msgid "Parent category"
 msgstr "編輯類別"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 msgid "Parent group"
 msgstr "父群組"
 
@@ -16445,19 +16518,26 @@ msgstr "密碼存取"
 msgid "Password Login"
 msgstr "密碼登入"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr "管理員已停用密碼變更功能。"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+#, fuzzy
+#| msgid "has changed"
+msgid "Password changed"
+msgstr "已經變更"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr "密碼已變更成功！"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 msgid "Password changed successfully."
 msgstr "密碼已變更成功。"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 msgid "Password could not be changed."
 msgstr "密碼無法變更。"
 
@@ -16527,7 +16607,7 @@ msgid "Paste key"
 msgstr "貼上金鑰"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 msgid "Payload"
 msgstr "Payload"
 
@@ -16558,6 +16638,16 @@ msgstr "維持待處理到"
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
 msgstr "建立工單的人尋求幫助。"
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "記住我 (請不要在公共電腦勾選此選項)"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
+msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
 msgid "Perform actions"
@@ -16929,7 +17019,7 @@ msgstr "正面反饋"
 msgid "PostgresSQL server version"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr "郵件管理過濾器"
@@ -17082,7 +17172,7 @@ msgstr "之前承辦的工單 (總計 %s)："
 msgid "Print"
 msgstr "列印"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 msgid "Print codes"
 msgstr "列印復原碼"
 
@@ -17111,7 +17201,7 @@ msgstr "優先等級圖示"
 msgid "Priority rules"
 msgstr "優先等級"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 #, fuzzy
 #| msgid "Priority"
 msgid "Priority tagging rules"
@@ -17438,7 +17528,7 @@ msgstr ""
 msgid "Rating can only be set once"
 msgstr "評分只能設定一次"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 #, fuzzy
 #| msgid "Waiting"
 msgid "Ratings"
@@ -17645,7 +17735,7 @@ msgid "Regenerate recovery codes"
 msgstr "生成復原碼"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 msgid "Regeneration Of ID"
 msgstr "再次生成 ID"
 
@@ -17875,6 +17965,12 @@ msgstr "移除項目"
 msgid "Remove link"
 msgstr "移除連結"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove item"
+msgid "Remove member"
+msgstr "移除項目"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 msgid "Remove method"
 msgstr "移除方法"
@@ -17882,6 +17978,12 @@ msgstr "移除方法"
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover/NotificationList/NotificationItem.vue:84
 msgid "Remove notification"
 msgstr "移除通知"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "移除全部"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -17905,7 +18007,7 @@ msgstr ""
 msgid "Remove this tag"
 msgstr "移除此標籤"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 msgid "Remove two-factor authentication"
 msgstr "移除兩步驟身份驗證"
 
@@ -17939,7 +18041,7 @@ msgstr "移除任何超連結"
 msgid "Removes the formatting"
 msgstr "移除格式"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr "移除陰影以獲得平坦外觀。"
 
@@ -17979,7 +18081,7 @@ msgid "Reopening rate"
 msgstr "重新開放比例"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 msgid "Reopening time in days"
 msgstr "重新開放所需時間（天）"
 
@@ -17995,7 +18097,7 @@ msgstr "重新排序"
 msgid "Replace element"
 msgstr "職務代理"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 #, fuzzy
 #| msgid "Replacement agent"
 msgid "Replace existing tags with"
@@ -18100,7 +18202,6 @@ msgstr ""
 msgid "Required parameter 'profile' is missing."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "需求"
@@ -18420,7 +18521,9 @@ msgid "Role description"
 msgstr "描述"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "角色"
@@ -18788,7 +18891,7 @@ msgstr "工單標籤移除成功。"
 msgid "Scheduled visibility: %s"
 msgstr "可見性限制"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -18839,6 +18942,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "向下滾動查看 %s 條新回覆"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -18858,7 +18962,7 @@ msgstr "向下捲動"
 msgid "Scroll to start"
 msgstr "向下捲動"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 #, fuzzy
 #| msgid "Scroll down"
 msgid "Scroll to unread article"
@@ -19151,18 +19255,18 @@ msgstr "搜尋…"
 msgid "Secondary organizations"
 msgstr "二級機構"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
 msgstr ""
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr "次要組織不能包含主要組織。"
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 #, fuzzy
 #| msgid "Secondary organizations cannot include the primary organization."
 msgid "Secondary organizations cannot include the same organization twice."
@@ -19371,6 +19475,12 @@ msgstr "選擇項目"
 msgid "Select locale…"
 msgstr "選擇語系…"
 
+#: app/assets/javascripts/app/models/organization.coffee:9
+#, fuzzy
+#| msgid "At least one user needs to have admin permissions."
+msgid "Select members for shared permissions"
+msgstr "至少需要一名擁有管理員權限的使用者。"
+
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 #, fuzzy
 #| msgid "Notification"
@@ -19498,6 +19608,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -19604,7 +19715,7 @@ msgstr "基於 Reply-To 標頭的寄件人"
 msgid "Sender of last article"
 msgstr "最後一篇文章的發送者"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 msgid "Sending Email Address"
 msgstr "發送電子郵件地址"
 
@@ -19713,7 +19824,7 @@ msgid "Set as Default"
 msgstr "設為預設值"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 msgid "Set as default"
@@ -19876,7 +19987,7 @@ msgstr "已分享"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 msgid "Shared Drafts"
 msgstr "共享草稿"
 
@@ -19932,17 +20043,26 @@ msgstr "共享草稿"
 msgid "Shared mailbox"
 msgstr "共享信箱"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "共享的機構"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 #, fuzzy
 #| msgid "Shared organization"
 msgid "Shared organizations"
+msgstr "共享的機構"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with members"
+msgstr "共享的機構"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with roles"
 msgstr "共享的機構"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
@@ -20009,7 +20129,7 @@ msgstr "顯示 Authenticator App 金鑰"
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr ""
 
@@ -20078,7 +20198,7 @@ msgid ""
 "Show the BETA switch between the old and the new UI in the primary navigation"
 msgstr "在主導覽列中顯示新舊版使用者介面之間的 BETA 切換按鈕"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr "準備好後顯示文字對談。"
 
@@ -20221,6 +20341,11 @@ msgstr ""
 msgid "Sign out"
 msgstr "登出"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr ""
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
 #, fuzzy
@@ -20244,7 +20369,7 @@ msgstr "標誌："
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "簽名"
 
@@ -20277,6 +20402,11 @@ msgstr ""
 #| msgid "or sign in using"
 msgid "Signing & Encrypting"
 msgstr "或登入使用"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr ""
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #, fuzzy
@@ -20327,6 +20457,7 @@ msgstr ""
 msgid "Sina Weibo Open Portal"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 #, fuzzy
 #| msgid ""
@@ -20336,6 +20467,7 @@ msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr "由於你超過 %s 分鐘沒有任何回應, 該對話已被關閉."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 #, fuzzy
 #| msgid ""
@@ -20623,6 +20755,7 @@ msgstr "以彈窗方式顯示表單。"
 msgid "Start new"
 msgstr "重新開始"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -20648,14 +20781,14 @@ msgstr "開始輸人以搜尋使用者..."
 msgid "Start typing to find the ticket to merge into."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 #, fuzzy
 #| msgid "Start typing to search for users…"
 msgid "Start typing to search for text modules…"
 msgstr "開始輸人以搜尋使用者…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "開始輸人以搜尋使用者…"
 
@@ -20663,7 +20796,7 @@ msgstr "開始輸人以搜尋使用者…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "開始輸人以搜尋知識庫…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 #, fuzzy
 #| msgid "Start typing to search in Knowledge Base…"
 msgid "Start typing to search in knowledge base…"
@@ -20742,6 +20875,12 @@ msgstr "狀態"
 msgid "State icon"
 msgstr "狀態"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#, fuzzy
+#| msgid "State"
+msgid "Stated Reason"
+msgstr "狀態"
+
 #: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr ""
@@ -20781,6 +20920,13 @@ msgstr "狀態："
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "留在頁籤"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+#, fuzzy
+#| msgid "Not Assigned"
+msgid "Stay signed in"
+msgstr "未被指派"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -21023,7 +21169,7 @@ msgid "Summarize section to about half its current size"
 msgstr "將段落縮減至約一半篇幅"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 #, fuzzy
 #| msgid "Start new conversation"
 msgid "Summary Generation"
@@ -21117,8 +21263,8 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -21217,7 +21363,7 @@ msgstr "Tag \"%s\" 已經存在。"
 msgid "Tag added successfully."
 msgstr "工單標籤已成功新增。"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 #, fuzzy
 #| msgid "Assignment Timeout"
 msgid "Tag assignment mode"
@@ -21427,7 +21573,7 @@ msgstr "文字遺漏"
 msgid "Text module"
 msgstr "文字模組"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "文字模組"
 
@@ -21481,7 +21627,7 @@ msgstr "感謝您的加入。電子郵件已寄送到 “%s”。"
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr "感謝您的反饋。 麻煩請說明哪裡出錯？"
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr ""
@@ -21519,7 +21665,7 @@ msgid ""
 "at least one provider in |AI > Providers|. %l"
 msgstr ""
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr "找不到API token。"
 
@@ -21700,6 +21846,20 @@ msgstr "%s 個物件已建立。"
 msgid "The account link was successfully removed!"
 msgstr "帳戶連結已成功移除！"
 
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+#, fuzzy
+#| msgid ""
+#| "If left empty, the host gets auto-detected - in this case %s. The auto-"
+#| "detection reads out the host from the <script> tag. If you don't include "
+#| "it via a <script> tag you need to specify the host."
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+"如果保留為空，則會自動偵測主機 - 在這種情況下為%s。 自動偵測是從<script>標記"
+"中讀取主機。 如果不包含<script>標記，則需要指定主機。"
+
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
 #, fuzzy
@@ -21843,7 +22003,7 @@ msgstr "無法選擇頭像。"
 msgid "The avatar could not be uploaded."
 msgstr "無法上傳頭像。"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -21994,7 +22154,7 @@ msgstr "工單標籤移除失敗。"
 msgid "The chat could not be transferred."
 msgstr "工單標籤移除失敗。"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "文字對談功能已關閉。"
 
@@ -22004,7 +22164,7 @@ msgstr "文字對談功能已關閉。"
 msgid "The chat settings could not be loaded."
 msgstr "%s 個物件已刪除。"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 #, fuzzy
 #| msgid ""
 #| "The chat will show up once the connection to the server got established "
@@ -22194,7 +22354,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 msgid "The download could not be started. Please try again later."
 msgstr "下載無法開始。 請稍後重試。"
 
@@ -22514,6 +22674,7 @@ msgid "The login is not possible."
 msgstr "無法登入。"
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 #, fuzzy
 #| msgid "The issue could not be saved."
 msgid "The message must not be empty."
@@ -22625,7 +22786,7 @@ msgstr ""
 msgid "The parent denies this role access."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 #, fuzzy
 #| msgid "Unable to verify email. Please contact your administrator."
@@ -22663,7 +22824,7 @@ msgid ""
 "The preview cannot be generated. The format is corrupted or not supported."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -22838,7 +22999,7 @@ msgstr "此操作的請求次數已超過限制。"
 msgid "The requested %s could not be found."
 msgstr "找不到請求的 %s。"
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr ""
 
@@ -22846,7 +23007,7 @@ msgstr ""
 msgid "The required PGP passphrase is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr ""
@@ -22918,7 +23079,7 @@ msgstr ""
 msgid "The required parameter 'group_id' is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr ""
 
@@ -22938,7 +23099,7 @@ msgstr ""
 msgid "The required parameter 'logout_token' is missing."
 msgstr ""
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr ""
 
@@ -22950,7 +23111,7 @@ msgstr ""
 msgid "The required parameter 'params' is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr ""
 
@@ -22966,7 +23127,7 @@ msgstr ""
 msgid "The required parameter 'permission' is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr ""
 
@@ -23017,7 +23178,7 @@ msgstr ""
 msgid "The retried security process failed!"
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr ""
 
@@ -23035,7 +23196,7 @@ msgid ""
 "additional instructions necessary."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -23163,7 +23324,7 @@ msgstr ""
 msgid "The sorting mode you save here will apply to categories added later."
 msgstr ""
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 #, fuzzy
 #| msgid "%s Object(s) are created."
 msgid "The source ticket could not be found."
@@ -23259,7 +23420,19 @@ msgstr "工單標籤新增失敗。"
 msgid "The tag could not be removed."
 msgstr "工單標籤移除失敗。"
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "Ticket tag could not be removed."
+msgid "The tag could not be renamed."
+msgstr "工單標籤移除失敗。"
+
+#: app/controllers/tickets_controller.rb:371
 #, fuzzy
 #| msgid "%s Object(s) are created."
 msgid "The target ticket number could not be found."
@@ -23548,11 +23721,11 @@ msgstr ""
 msgid "There are no enabled two-factor authentication methods."
 msgstr "尚未啟用任何兩階段認證方式."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr "文字對談無法顯示的原因可能有以下幾種可能："
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "文字對談排隊的人數過多。"
 
@@ -23586,7 +23759,7 @@ msgstr ""
 msgid "There is no Google app configured."
 msgstr "沒有設定Google APP。"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "沒有客服人員在線上."
 
@@ -23777,7 +23950,7 @@ msgstr "此類別包含子類別："
 msgid "This category is empty"
 msgstr "此類別為空值"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -24005,7 +24178,7 @@ msgid "This field was configured incorrectly and can't be submitted."
 msgstr "此欄位配置錯誤，無法提交。"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -24576,6 +24749,12 @@ msgstr "工單 Hook 位置"
 msgid "Ticket Last Contact Behaviour"
 msgstr "工單上一次聯繫行為"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#, fuzzy
+#| msgid "Ticket Owner"
+msgid "Ticket Number"
+msgstr "工單擁有者"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "工單號碼格式"
@@ -24706,7 +24885,7 @@ msgstr ""
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr "工單操作"
@@ -24730,7 +24909,7 @@ msgstr "工單建立"
 msgid "Ticket customer updated successfully."
 msgstr "工單客戶資料已成功更新。"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -24738,7 +24917,7 @@ msgstr "工單客戶資料已成功更新。"
 msgid "Ticket escalation"
 msgstr "工單提升等級"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 #, fuzzy
 #| msgid "Ticket escalation"
@@ -24811,7 +24990,7 @@ msgstr "工單總覽設定已儲存。"
 msgid "Ticket overviews"
 msgstr "工單總覽"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -24875,6 +25054,19 @@ msgid ""
 "it can lead to data loss in your condition attributes."
 msgstr ""
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Ticket info"
+msgid "Ticket sharing"
+msgstr "工單資訊"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 msgid "Ticket tags could not be updated."
 msgstr "工單標籤無法更新。"
@@ -24887,7 +25079,7 @@ msgstr "工單標籤成功更新。"
 msgid "Ticket title"
 msgstr "工單標題"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -25031,7 +25223,7 @@ msgid "Tickets bulk edit"
 msgstr "工單批次更新"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr ""
 
@@ -25313,6 +25505,7 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "去處理工單。"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -25437,7 +25630,7 @@ msgstr "佔用時間"
 msgid "Total display of the number of objects in a grouping."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 #, fuzzy
 #| msgid "Ticket could not be created."
 msgid "Total shouldn't exceed"
@@ -25499,7 +25692,7 @@ msgstr "將本節翻譯成英文"
 msgid "Translated by AI, some formatting may be lost."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
 msgstr ""
 
@@ -25570,14 +25763,14 @@ msgid "Trigger"
 msgstr "觸發器"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 #, fuzzy
 #| msgid "Trigger"
 msgid "Triggered By ID"
 msgstr "觸發器"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 #, fuzzy
 #| msgid "Trigger"
 msgid "Triggered By Type"
@@ -25774,13 +25967,13 @@ msgstr "需要啟用兩步驟驗證，但您沒有足夠的權限進行設定。
 msgid "Two-factor authentication method could not be initiated."
 msgstr "兩步驟驗證方法無法初始化。"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr "兩步驟驗證方法已被移除。"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 msgid "Two-factor authentication method was set as default."
 msgstr "兩步驟驗證方法已被重設。"
@@ -25808,7 +26001,7 @@ msgstr "兩步驟驗證方法已配置成功。"
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -25911,8 +26104,9 @@ msgid "Unit"
 msgstr "單位"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 msgid "Unknown"
@@ -26029,7 +26223,7 @@ msgstr "通知"
 msgid "Unselect option"
 msgstr "設定為可選"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 #, fuzzy
 #| msgid "Restore Defaults"
 msgid "Unset default"
@@ -26246,7 +26440,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -26264,7 +26458,7 @@ msgstr "更新在"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -26512,7 +26706,7 @@ msgstr "上傳中…"
 msgid "Usage"
 msgstr "使用量"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 msgid "Usages count"
 msgstr "使用量計數"
 
@@ -26544,7 +26738,7 @@ msgstr "設定新工單的預設值"
 msgid "Use for semantic search"
 msgstr "設定新工單的預設值"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 #, fuzzy
 #| msgid "Restore Defaults"
 msgid "Use global default"
@@ -26906,7 +27100,7 @@ msgstr "連接 Proxy 的使用者名稱."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "使用者"
@@ -26934,8 +27128,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 
 #: app/frontend/shared/components/CommonUserAvatar/CommonUserAvatar.vue:117
@@ -27127,7 +27321,6 @@ msgid "View public knowledge base"
 msgstr "刪除知識庫"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -27243,6 +27436,7 @@ msgstr "新增標籤"
 msgid "Warning title"
 msgstr "警告"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 #, fuzzy
 #| msgid ""
@@ -27370,7 +27564,7 @@ msgstr "微博"
 msgid "Weibo App Credentials"
 msgstr "微博 App 證書"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr "關閉的文字對談中顯示的歡迎標題。可以包含HTML。"
 
@@ -27453,7 +27647,7 @@ msgstr "當條件符合時"
 msgid "When should the job run?"
 msgstr "何時開始執行工作 ?"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 #, fuzzy
 #| msgid ""
 #| "When you turn on debugging by setting the option §debug§ to §true§ the "
@@ -27469,11 +27663,19 @@ msgstr ""
 msgid "Where"
 msgstr "何處"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr "文字對談附加的位置。"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr "同一機構中的客戶可以互相查看項目。"
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr "為什麼文字對談不會顯示？"
 
@@ -27653,7 +27855,7 @@ msgstr "黄色"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -27687,6 +27889,7 @@ msgstr "您沒有權限開啟本%s。"
 msgid "You are not running this chat session."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "你目前的等候位置是第 <strong>%s</strong> 順位."
@@ -27714,6 +27917,11 @@ msgstr ""
 
 #: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
@@ -28319,7 +28527,7 @@ msgid ""
 "succeeded."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr "無法記錄您的反饋，請稍後重試。"
 
@@ -28328,6 +28536,24 @@ msgstr "無法記錄您的反饋，請稍後重試。"
 #| msgid "Your New Personal Access Token"
 msgid "Your personal access token"
 msgstr "您的新個人存取權 Token"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+#, fuzzy
+#| msgid ""
+#| "Your user role is not allowed to create new tickets. Please contact your "
+#| "administrator."
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr "您的使用者角色不允許建立新工單。 請聯絡管理員。"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -28613,7 +28839,7 @@ msgstr "在"
 msgid "at least one letter is required"
 msgstr "至少需要一個字母"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr ""
@@ -28684,7 +28910,7 @@ msgstr ""
 msgid "chat"
 msgstr "文字對談"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 #, fuzzy
 #| msgid "Checksum"
 msgid "checked checklist item '%s'"
@@ -28851,7 +29077,7 @@ msgstr "天"
 msgid "deactivated"
 msgstr "已停用"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr "預設"
@@ -28898,12 +29124,12 @@ msgid "disconnect"
 msgstr "中斷連線"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr ""
 
@@ -28944,7 +29170,7 @@ msgstr "草稿"
 msgid "drag here to cancel"
 msgstr "拖曳至此以取消"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 msgid "due"
 msgstr "到期日"
 
@@ -28985,7 +29211,7 @@ msgstr "已由我編輯 %s"
 msgid "email"
 msgstr "電子郵件"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr "Email 寄給 '%s'"
 
@@ -29075,7 +29301,7 @@ msgstr ""
 msgid "forward"
 msgstr "轉寄"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "from"
 
@@ -29257,7 +29483,7 @@ msgid "in range"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -29425,7 +29651,7 @@ msgstr ""
 msgid "is the wrong length (should be 1 character)"
 msgstr ""
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr "太長"
 
@@ -29748,13 +29974,13 @@ msgstr "未設定 (未定義)"
 msgid "note"
 msgstr "備註"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 #, fuzzy
 #| msgid "Notification Sender"
 msgid "notification sent to '%s'"
 msgstr "傳送通知的寄件人"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 #, fuzzy
 #| msgid "Notification Sender"
 msgid "notification sent to '%s' (%s: %s)"
@@ -29854,7 +30080,7 @@ msgstr ""
 msgid "reached"
 msgstr "已到期"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 msgid "reacted with a %s to message from %s '%s'"
 msgstr "%s 已用 '%s' 回應 %s 訊息"
 
@@ -29897,7 +30123,7 @@ msgstr "移除"
 msgid "remove option"
 msgstr "移除選項"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 msgid "removed reaction to message from %s '%s'"
 msgstr "已從訊息 %s '%s' 移除反應"
 
@@ -30118,7 +30344,7 @@ msgstr ""
 msgid "then"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 msgid "this ticket was merged into ticket %s"
 msgstr "此工單已合併到工單 %s"
 
@@ -30127,7 +30353,7 @@ msgstr "此工單已合併到工單 %s"
 msgid "ticket"
 msgstr "工單"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 #, fuzzy
 #| msgid "Retweets are converted to Tickets"
 msgid "ticket %s was merged into this ticket"
@@ -30169,15 +30395,15 @@ msgstr ""
 msgid "translation,locale,localization"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr ""
 
@@ -30208,7 +30434,7 @@ msgstr ""
 msgid "unassign user"
 msgstr "不指派使用者"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 #, fuzzy
 #| msgid "Create new Customer"
 msgid "unchecked checklist item '%s'"
@@ -30383,6 +30609,19 @@ msgstr "...整個文字區域"
 msgid "∅ Waiting time today"
 msgstr "∅ 今日等待時間"
 
+#~ msgid "Customers in the organization can view each other's items."
+#~ msgstr "機構內的客戶可以查看彼此的項目。"
+
+#~ msgid "Shared organization"
+#~ msgstr "共享的機構"
+
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr "如果你的網站還沒有使用 jQuery，你可以像這樣加入它："
+
+#~ msgid "Location of an external chat.css file."
+#~ msgstr "自定義的外部 chat.css 檔案位置。"
+
 #~ msgid "Show notifications"
 #~ msgstr "顯示通知"
 
@@ -30533,11 +30772,6 @@ msgstr "∅ 今日等待時間"
 #~| msgid "Answer"
 #~ msgid "KB Answer"
 #~ msgstr "回答"
-
-#, fuzzy
-#~| msgid "Shared organization"
-#~ msgid "Shared with organizations"
-#~ msgstr "共享的機構"
 
 #~ msgid "Invalid permissions, do not lock yourself out."
 #~ msgstr "權限無效，請勿將自己鎖定。"
@@ -31957,9 +32191,6 @@ msgstr "∅ 今日等待時間"
 
 #~ msgid "Cc"
 #~ msgstr "Cc"
-
-#~ msgid "Customers in the organization can view each other items."
-#~ msgstr "同一機構中的客戶可以互相查看項目。"
 
 #~ msgid "Escalated"
 #~ msgstr "被提升層級的"

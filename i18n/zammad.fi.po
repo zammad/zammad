@@ -439,7 +439,7 @@ msgstr "%s loi tietosuojatehtävän käyttäjätunnuksen |%s| poistamiseksi"
 msgid "%s created group |%s|"
 msgstr "%s loi ryhmän |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "%s loi organisaation |%s|"
@@ -724,7 +724,7 @@ msgstr ""
 msgid "%s updated group |%s|"
 msgstr "%s ryhmä päivitetty |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "%s päivitti organisaatioon |%s|"
@@ -963,6 +963,7 @@ msgstr "4 viikkoa"
 msgid "5 hours"
 msgstr "1 tuntia"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -989,7 +990,7 @@ msgstr ""
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1095,11 +1096,11 @@ msgid "AI"
 msgstr "API"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "AI-agentti"
 
@@ -1186,7 +1187,7 @@ msgstr "Toisisijainen organisaatio"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1388,7 +1389,7 @@ msgid "Accept next"
 msgstr "Hyväksy seuraava"
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "Pääsy kielletty"
 
@@ -1529,7 +1530,7 @@ msgstr "Kirjattu aika"
 msgid "Accounts"
 msgstr "Tilit"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -1933,7 +1934,7 @@ msgstr "Lisää otsikko"
 msgid "Add image"
 msgstr "Lisää kuva"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "Lisää sisäinen muistiinpano"
@@ -1943,6 +1944,12 @@ msgstr "Lisää sisäinen muistiinpano"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "Lisää linkki"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "Lisää viesti"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -1963,12 +1970,18 @@ msgstr "Lisää järjestetty luettelo"
 msgid "Add phone call"
 msgstr "Lisää puhelu"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "Lisää vastaus"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "Lisää huomautus"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 msgid "Add schedule"
@@ -1993,11 +2006,11 @@ msgstr "Lisää alakohta"
 msgid "Add tag"
 msgstr "Lisää tagi"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr "Lisää tämä luokka nappiin sivullasi joka avaa chatin."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 msgid "Add to existing tags"
 msgstr "Lisää olemassaoleviin tageihin"
 
@@ -2228,7 +2241,7 @@ msgstr "Agentti"
 msgid "Agent idle timeout"
 msgstr ""
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr "Agenttiraja ylitetty, tarkista tiliasetuksesi."
 
@@ -2326,6 +2339,7 @@ msgstr ""
 msgid "All chats have been answered."
 msgstr "%s kohte(et) luotu."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "Kaikki kollegat ovat varattuja."
@@ -2422,7 +2436,7 @@ msgstr "Salli menneisyys"
 msgid "Allow past dates toggle value is required."
 msgstr "Käyttäjä vaadittu!"
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr ""
 
@@ -2520,7 +2534,7 @@ msgstr ""
 msgid "An error occurred during the operation."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 msgid "An error occurred while fetching the website preview."
 msgstr ""
 
@@ -2644,6 +2658,7 @@ msgid "Answer title"
 msgstr "Sovelluksen salaisuus"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "Vastaukset"
@@ -2900,7 +2915,7 @@ msgid ""
 "matching objects."
 msgstr "Haluatko todellakin poistaa tämän objektin?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 #, fuzzy
 #| msgid "Do you really want to delete \"%s\"?"
 msgid "Are you sure you want to set \"%s\" as default?"
@@ -2912,7 +2927,7 @@ msgstr "Haluatko todellakin poistaa \"%s\"?"
 msgid "Are you sure you want to stop semantic search?"
 msgstr "Haluatko todellakin poistaa \"%s\"?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 #, fuzzy
 #| msgid "Do you really want to delete \"%s\"?"
 msgid "Are you sure you want to unset \"%s\" as default?"
@@ -3069,12 +3084,12 @@ msgstr "Analysoitavat artikkelit"
 msgid "Articles"
 msgstr "Artikkeli"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr ""
 
@@ -3093,7 +3108,7 @@ msgstr ""
 msgid "Assign tickets"
 msgstr "Liitetyt tiketit"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "Määritä käyttäjät verkkotunnuksen perusteella."
 
@@ -3112,7 +3127,7 @@ msgstr ""
 msgid "Assignees"
 msgstr "Liitetty"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr ""
 
@@ -3124,13 +3139,13 @@ msgid "Assignment timeout"
 msgstr "Liitetyt tiketit"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
 msgstr ""
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3150,7 +3165,7 @@ msgstr ""
 msgid "At least one object must be selected."
 msgstr ""
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr ""
 
@@ -3482,7 +3497,7 @@ msgid ""
 "intel. Map data directly to object fields."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3543,7 +3558,7 @@ msgstr ""
 msgid "Available packages"
 msgstr "Poista kaikki"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3726,6 +3741,7 @@ msgstr "Perusasetukset"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3746,7 +3762,7 @@ msgid ""
 msgstr ""
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr ""
 
@@ -3845,7 +3861,9 @@ msgstr "Brändäys"
 msgid "Breadcrumb navigation"
 msgstr "Jaettu organisaatio"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "Selain"
 
@@ -3971,7 +3989,13 @@ msgstr ""
 msgid "CSRF token verification failed."
 msgstr "Allekirjoituksen varmistus epäonnistui!"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4256,6 +4280,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "Luokitukset"
 
@@ -4380,7 +4405,7 @@ msgstr "Kieli"
 msgid "Change order"
 msgstr "Muutospyyntö"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 #, fuzzy
 #| msgid "Change Your Password"
 msgid "Change password"
@@ -4541,6 +4566,7 @@ msgstr "Chatin Otsikko"
 msgid "Chat availability"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4575,7 +4601,7 @@ msgstr "Istunto"
 msgid "Chat settings"
 msgstr "Asetukset"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr ""
 
@@ -4623,7 +4649,7 @@ msgstr "Valitse"
 msgid "Checklist"
 msgstr "Tarkistesumma"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 #, fuzzy
 #| msgid "Checksum"
 msgid "Checklist Item"
@@ -4725,7 +4751,7 @@ msgstr "Valitse ryhmä johon viestit lisätään."
 msgid "Choose the group to which page posts will get added."
 msgstr "Valitse ryhmä johon sivulle postaukset lisätään."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -4935,7 +4961,7 @@ msgstr ""
 msgid "Click here to set up a two-factor authentication method."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr ""
 
@@ -5147,7 +5173,7 @@ msgstr ""
 msgid "Comment"
 msgstr "Kommentti"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 #, fuzzy
 #| msgid "Comment"
 msgid "Comments"
@@ -5184,6 +5210,7 @@ msgstr ""
 msgid "Completed Tasks"
 msgstr "Valmistuneet tehtävät"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "Kirjoita viesti…"
@@ -5263,7 +5290,7 @@ msgid ""
 "features."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5304,7 +5331,7 @@ msgstr "Vahvista/Lähetä Dialogi"
 msgid "Confirm merge"
 msgstr "Konfiguroi"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 #, fuzzy
 #| msgid "Bind Password"
 msgid "Confirm new password"
@@ -5343,7 +5370,7 @@ msgstr "Vahvista/Lähetä Dialogi"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5421,6 +5448,7 @@ msgstr "yhdistetty"
 msgid "Connected."
 msgstr "yhdistetty"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "Yhdistetään"
@@ -5436,11 +5464,13 @@ msgstr "Yhdistetään…"
 msgid "Connection failed."
 msgstr "Poisto epäonnistui."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5463,7 +5493,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "Sisältö"
 
@@ -5526,7 +5556,7 @@ msgstr "Sisältö"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr ""
 
@@ -5589,6 +5619,7 @@ msgstr ""
 msgid "Conversation Summary"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5638,7 +5669,7 @@ msgstr "Artikkeli"
 msgid "Copy category title"
 msgstr "Sovelluksen salaisuus"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 #, fuzzy
 #| msgid "Security"
 msgid "Copy codes"
@@ -5792,7 +5823,7 @@ msgstr ""
 msgid "Could not remove the two-factor authentication method for this user."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr ""
 
@@ -5808,7 +5839,7 @@ msgid ""
 "Could not send user verification email because import_mode setting is on."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 #, fuzzy
 #| msgid "Authentication"
@@ -6079,7 +6110,7 @@ msgstr "Luo testitiketti"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr ""
 
@@ -6102,7 +6133,7 @@ msgstr "Luo testitiketti"
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -6131,7 +6162,7 @@ msgstr "Luotu:"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -6211,7 +6242,7 @@ msgstr "Nykyinen käyttäjä"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "Nykyinen salasanasi"
 
@@ -6378,11 +6409,6 @@ msgid ""
 msgstr ""
 "Käyttäjän asiakastiketit poistetaan tehtävän suorittamisen yhteydessä. "
 "Toimintoa ei voi perua."
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr "Organisaation asiakkaat voivat tarkastella toistensa kohteita."
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6573,7 +6599,7 @@ msgstr "Konfiguraatio"
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6712,7 +6738,7 @@ msgstr ""
 "asiakaspalvelijat niihin. Näin Zammad voi näyttää asiakaspalvelijoille vain "
 "heidän työhönsä liittyvät puhelutiedot ja ilmoitukset."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr "Määritä säännöt tunnisteiden lisäämiselle järjestelmään."
 
@@ -7626,7 +7652,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -7916,7 +7942,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -8204,7 +8230,7 @@ msgstr "katkaise yhteys"
 msgid "Disconnected"
 msgstr "yhdistetty"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 #, fuzzy
 #| msgid "Linked Accounts"
 msgid "Dislikes count"
@@ -8289,7 +8315,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "Haluatko todellakin poistaa tämän luonnoksen?"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "Haluatko todellakin poistaa tämän objektin?"
 
@@ -8323,6 +8349,11 @@ msgstr "Haluatko todellakin poistaa \"%s\"?"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "Haluatko todellakin poistaa tämän objektin?"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8340,7 +8371,7 @@ msgstr "ei löydy"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "Toimialue"
 
@@ -8351,7 +8382,7 @@ msgstr "Toimialue"
 msgid "Domain Alias"
 msgstr "Toimialue"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr ""
 
@@ -8365,7 +8396,7 @@ msgid "Don't synchronize"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8705,7 +8736,7 @@ msgstr "Poista tietopankki"
 msgid "Edit mask"
 msgstr ""
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 #, fuzzy
@@ -8822,7 +8853,7 @@ msgstr ""
 msgid "Elasticsearch version"
 msgstr "Viimeisin synkronointi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -8917,7 +8948,7 @@ msgstr "Sähköpostitili"
 msgid "Email address"
 msgstr "Sähköpostiosoite"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr ""
 
@@ -9297,7 +9328,7 @@ msgid ""
 "Zammad reads the user login from; all other sources are ignored."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr ""
 
@@ -9616,7 +9647,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr ""
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr ""
 
@@ -9801,6 +9832,10 @@ msgid ""
 "certain changes, and then fire off whenever those changes occur."
 msgstr ""
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr ""
@@ -9970,6 +10005,11 @@ msgstr "Vanhenee"
 #| msgid "Expires"
 msgid "Expires at"
 msgstr "Vanhenee"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr ""
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -10391,12 +10431,12 @@ msgid "Follow up to all"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr ""
 
@@ -10473,7 +10513,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10731,7 +10771,7 @@ msgstr ""
 msgid "General communication error, maybe internet is not available!"
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr ""
 
@@ -10757,7 +10797,7 @@ msgstr ""
 msgid "Generate knowledge base answer from this ticket"
 msgstr "Poista tietopankki"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 #, fuzzy
@@ -10775,7 +10815,7 @@ msgstr "Poista tiedot"
 msgid "Generate user-based stats."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 #, fuzzy
 #| msgid "Delete records"
 msgid "Generating recovery codes…"
@@ -11523,7 +11563,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11702,7 +11742,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "Tiliä ei ole vielä vahvistettu"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr ""
 
@@ -11720,13 +11760,6 @@ msgstr "Linkitetyt tiketit"
 msgid ""
 "If a user is found in two (or more) configured LDAP sources, the last "
 "synchronisation will win."
-msgstr ""
-
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
@@ -11747,17 +11780,6 @@ msgstr ""
 #: db/seeds/settings.rb:3639
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr ""
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-#, fuzzy
-#| msgid ""
-#| "Zammad Chat requires jQuery. If you don't already use it on your website, "
-#| "you can add it like this:"
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr ""
-"Zammad Chat vaatii JQueryn. Jos et jo käytä sitä nettisivullasi lisää se "
-"näin:"
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -11802,7 +11824,7 @@ msgid ""
 "you need to execute the following rails/rake task."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -12179,11 +12201,9 @@ msgid "Info: %s"
 msgstr ""
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -12491,15 +12511,15 @@ msgstr ""
 msgid "Invalid bot information from Telegram."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr ""
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr ""
 
@@ -12971,7 +12991,7 @@ msgid ""
 "for errors."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 #, fuzzy
 #| msgid "Knowledge Base"
 msgid "Knowledge base articles"
@@ -13297,7 +13317,7 @@ msgstr "Käännökset"
 msgid "Light"
 msgstr ""
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 #, fuzzy
 #| msgid "Linked Accounts"
 msgid "Likes count"
@@ -13628,14 +13648,18 @@ msgstr "Massa-ajo suoritettu!"
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "Sijainti"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
 msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
@@ -13733,7 +13757,7 @@ msgid "Machine-translated, some formatting may be lost."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "Macro"
 
@@ -14166,7 +14190,7 @@ msgstr "Hallinnoi ilmoitusasetuksia"
 msgid "Management"
 msgstr "Ylläpito"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "Avaa chat manuaalisesti"
 
@@ -14372,6 +14396,7 @@ msgstr "Salauksen purku onnistui."
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "Jäsenet"
 
@@ -14729,7 +14754,7 @@ msgstr "Miltä tuntuu"
 msgid "More information can be found here."
 msgstr ""
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr ""
 
@@ -14740,6 +14765,8 @@ msgid "More ticket overviews"
 msgstr "Yleisnäkymät"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "Viimeisimmät tapahtumat"
@@ -14993,7 +15020,7 @@ msgstr ""
 msgid "Need session_id."
 msgstr ""
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr ""
 
@@ -15257,7 +15284,7 @@ msgid "New organizations are shared."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "Uusi salasana"
 
@@ -15272,7 +15299,7 @@ msgstr "Lisää henkilökohtainen pääsyoikeustunnus"
 msgid "New tab"
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 #, fuzzy
 #| msgid "Category"
 msgid "New tags strategy"
@@ -15282,7 +15309,7 @@ msgstr "Luokat"
 msgid "New text module"
 msgstr "Uusi vakiotekstimoduli"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -15734,6 +15761,12 @@ msgstr "Ei saatavana valitulla kielellä"
 msgid "No macros available."
 msgstr "Tälle lokaalille ei ole saatavana käännöksiä"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No template created yet."
+msgid "No members added yet."
+msgstr "Yhtään sapluunaa ei ole vielä luotu."
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 #, fuzzy
 #| msgid "No results found"
@@ -15771,6 +15804,13 @@ msgstr ""
 #| msgid "Reporting"
 msgid "No rating"
 msgstr "Raportointi"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+#, fuzzy
+#| msgid "No translation for this locale available"
+msgid "No reason is available for this change."
+msgstr "Tälle lokaalille ei ole saatavana käännöksiä"
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 #, fuzzy
@@ -15818,6 +15858,12 @@ msgstr "Tuloksia ei löytynyt"
 msgid "No results were found."
 msgstr "Tuloksia ei löytynyt."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No template created yet."
+msgid "No roles added yet."
+msgstr "Yhtään sapluunaa ei ole vielä luotu."
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 #, fuzzy
@@ -15855,8 +15901,8 @@ msgstr "Jaettu"
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr ""
 
@@ -15986,7 +16032,8 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "Ei mitään"
 
@@ -16065,7 +16112,7 @@ msgstr "Ei saatavana valitulla kielellä"
 msgid "Not configured"
 msgstr "Ei määritetty"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -16284,13 +16331,13 @@ msgid ""
 "model whose limit is known."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 #, fuzzy
 #| msgid "Number"
 msgid "Number of tags"
 msgstr "Numero"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr ""
 
@@ -16324,6 +16371,7 @@ msgstr ""
 msgid "OCR Model"
 msgstr "Tila"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -16424,6 +16472,7 @@ msgstr "Loka"
 msgid "October"
 msgstr "Lokakuu"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "Poissa"
@@ -16442,12 +16491,12 @@ msgid "On %s, %s wrote:"
 msgstr "%s, %s kirjoitti:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr ""
 
@@ -16479,8 +16528,9 @@ msgid ""
 "names."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -16530,6 +16580,12 @@ msgstr "Encrypt"
 msgid "Only Signing"
 msgstr "Kirjaudu sisään"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -16549,12 +16605,18 @@ msgstr "Saatavilla vain käyttäjille jotka ovat toisen käyttäjän sijaisia."
 msgid "Only available for users with shared organizations"
 msgstr "Saatavilla vain käyttäjille joilla on jaettu organisaatio"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr "Organisaation asiakkaat voivat tarkastella toistensa kohteita."
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 #, fuzzy
 #| msgid "Enables user authentication via GitHub."
 msgid "Only session based authentication is supported!"
@@ -16781,7 +16843,7 @@ msgid "Operating system"
 msgstr ""
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -16906,8 +16968,8 @@ msgstr "Organisaation nimi"
 msgid "Organization Support"
 msgstr "Organisaation tuki"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 #, fuzzy
 #| msgid "%s Object(s) are updated."
 msgid "Organization could not be updated."
@@ -17012,6 +17074,13 @@ msgstr "Alkuperäinen muotoilu"
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:103
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
+msgstr "Muut asetukset"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+#, fuzzy
+#| msgid "Other Settings"
+msgid "Other sessions"
 msgstr "Muut asetukset"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
@@ -17294,7 +17363,7 @@ msgstr "Ylempi"
 msgid "Parent category"
 msgstr "Luokat"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 #, fuzzy
 #| msgid "Parent"
 msgid "Parent group"
@@ -17343,21 +17412,28 @@ msgstr "Pääsy salasanalla"
 msgid "Password Login"
 msgstr "Salasana"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr ""
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+#, fuzzy
+#| msgid "has changed"
+msgid "Password changed"
+msgstr "on muuttunut"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 #, fuzzy
 #| msgid "The test run was successful."
 msgid "Password changed successfully."
 msgstr "Testiajo onnistui."
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 #, fuzzy
 #| msgid "%s Object(s) are created."
 msgid "Password could not be changed."
@@ -17435,7 +17511,7 @@ msgid "Paste key"
 msgstr ""
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 #, fuzzy
 #| msgid "Upload"
 msgid "Payload"
@@ -17471,6 +17547,16 @@ msgstr "Odottaa"
 
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
+msgstr ""
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "Muista minut"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
 msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
@@ -17853,7 +17939,7 @@ msgstr "Palaute"
 msgid "PostgresSQL server version"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr ""
@@ -18024,7 +18110,7 @@ msgstr "Poistetut tiketit (%s yhteensä)"
 msgid "Print"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 #, fuzzy
 #| msgid "Security"
 msgid "Print codes"
@@ -18057,7 +18143,7 @@ msgstr "Prioriteetti"
 msgid "Priority rules"
 msgstr "Prioriteetti"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 #, fuzzy
 #| msgid "Priority"
 msgid "Priority tagging rules"
@@ -18396,7 +18482,7 @@ msgstr ""
 msgid "Rating can only be set once"
 msgstr ""
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 #, fuzzy
 #| msgid "Waiting"
 msgid "Ratings"
@@ -18635,7 +18721,7 @@ msgid "Regenerate recovery codes"
 msgstr "Poista tiedot"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 #, fuzzy
 #| msgid "Reopening rate"
 msgid "Regeneration Of ID"
@@ -18895,6 +18981,12 @@ msgstr "Poista kaikki"
 msgid "Remove link"
 msgstr "Poista kaikki"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove member"
+msgstr "Poista kaikki"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 #, fuzzy
 #| msgid "Remove"
@@ -18906,6 +18998,12 @@ msgstr "Poista"
 #| msgid "Block Notifications"
 msgid "Remove notification"
 msgstr "Estä ilmoitukset"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "Poista kaikki"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -18933,7 +19031,7 @@ msgstr ""
 msgid "Remove this tag"
 msgstr "Poista kaikki"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 #, fuzzy
 #| msgid "Authentication"
 msgid "Remove two-factor authentication"
@@ -18973,7 +19071,7 @@ msgstr "Poistaa kaikki hyperlinkit"
 msgid "Removes the formatting"
 msgstr "Poistaa muotoilut"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr ""
 
@@ -19015,7 +19113,7 @@ msgid "Reopening rate"
 msgstr "Uudelleenavausten määrä"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 #, fuzzy
 #| msgid "Reopening rate"
 msgid "Reopening time in days"
@@ -19035,7 +19133,7 @@ msgstr "Tilaus"
 msgid "Replace element"
 msgstr "Korvaava"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 msgid "Replace existing tags with"
 msgstr "Korvaa olemassaolevat tagit"
 
@@ -19150,7 +19248,6 @@ msgstr ""
 msgid "Required parameter 'profile' is missing."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "Vaatimukset"
@@ -19452,7 +19549,9 @@ msgid "Role description"
 msgstr "Kuvaus"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "Roolit"
@@ -19828,7 +19927,7 @@ msgstr "Testiajo onnistui."
 msgid "Scheduled visibility: %s"
 msgstr "Näkyvyys"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -19883,6 +19982,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "Rullaa alas nähdäksesi uudet viestit"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -19902,7 +20002,7 @@ msgstr "Siirrä ylös ja alas"
 msgid "Scroll to start"
 msgstr "Siirrä ylös ja alas"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 #, fuzzy
 #| msgid "Move up and down"
 msgid "Scroll to unread article"
@@ -20255,18 +20355,18 @@ msgstr "Etsi…"
 msgid "Secondary organizations"
 msgstr "Toisisijainen organisaatio"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
 msgstr ""
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr ""
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 msgid "Secondary organizations cannot include the same organization twice."
 msgstr ""
 
@@ -20490,6 +20590,10 @@ msgstr "Valitse"
 msgid "Select locale…"
 msgstr "Valitse lokalisaatio…"
 
+#: app/assets/javascripts/app/models/organization.coffee:9
+msgid "Select members for shared permissions"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 #, fuzzy
 #| msgid "Notification"
@@ -20627,6 +20731,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -20741,7 +20846,7 @@ msgstr ""
 msgid "Sender of last article"
 msgstr "Lähettäjän muotoerotin"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 #, fuzzy
 #| msgid "Email Address"
 msgid "Sending Email Address"
@@ -20856,7 +20961,7 @@ msgid "Set as Default"
 msgstr "Aseta oletukseksi"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 #, fuzzy
@@ -21036,7 +21141,7 @@ msgstr "Jaettu"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 #, fuzzy
 #| msgid "Shared"
 msgid "Shared Drafts"
@@ -21104,17 +21209,26 @@ msgstr "Jaettu"
 msgid "Shared mailbox"
 msgstr "Lähetä sähköpostia"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "Jaettu organisaatio"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 #, fuzzy
 #| msgid "Shared organization"
 msgid "Shared organizations"
+msgstr "Jaettu organisaatio"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with members"
+msgstr "Jaettu organisaatio"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with roles"
 msgstr "Jaettu organisaatio"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
@@ -21185,7 +21299,7 @@ msgstr "Tunnistaudu käyttäen %s"
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr ""
 
@@ -21256,7 +21370,7 @@ msgid ""
 "Show the BETA switch between the old and the new UI in the primary navigation"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr ""
 
@@ -21405,6 +21519,11 @@ msgstr ""
 msgid "Sign out"
 msgstr "Kirjaudu ulos"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr ""
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
 #, fuzzy
@@ -21430,7 +21549,7 @@ msgstr "Allekirjoita"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "Allekirjoitus"
 
@@ -21463,6 +21582,11 @@ msgstr ""
 #| msgid "or sign in using"
 msgid "Signing & Encrypting"
 msgstr "tai kirjaudu käyttäen"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr ""
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #, fuzzy
@@ -21513,6 +21637,7 @@ msgstr "Weibo"
 msgid "Sina Weibo Open Portal"
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 #, fuzzy
 #| msgid ""
@@ -21522,6 +21647,7 @@ msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr "Koska et vastannut viimeiseen %s minuuttiin, keskustelusi suljettiin."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 #, fuzzy
 #| msgid ""
@@ -21803,6 +21929,7 @@ msgstr ""
 msgid "Start new"
 msgstr "Aloita uusi"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -21828,14 +21955,14 @@ msgstr "Etsi käyttäjiä…"
 msgid "Start typing to find the ticket to merge into."
 msgstr ""
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 #, fuzzy
 #| msgid "Start typing to search for users…"
 msgid "Start typing to search for text modules…"
 msgstr "Etsi käyttäjiä…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "Etsi käyttäjiä…"
 
@@ -21843,7 +21970,7 @@ msgstr "Etsi käyttäjiä…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Kirjoita haku tietämyskantaan…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 #, fuzzy
 #| msgid "Start typing to search in Knowledge Base…"
 msgid "Start typing to search in knowledge base…"
@@ -21934,6 +22061,12 @@ msgstr "Tila"
 msgid "State icon"
 msgstr "Tila"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#, fuzzy
+#| msgid "State"
+msgid "Stated Reason"
+msgstr "Tila"
+
 #: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr ""
@@ -21977,6 +22110,13 @@ msgstr "Tila"
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "Pysy välilehdellä"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+#, fuzzy
+#| msgid "Not Assigned"
+msgid "Stay signed in"
+msgstr "Osoittamaton"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -22221,7 +22361,7 @@ msgid "Summarize section to about half its current size"
 msgstr ""
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 #, fuzzy
 #| msgid "Start new conversation"
 msgid "Summary Generation"
@@ -22317,8 +22457,8 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -22423,7 +22563,7 @@ msgstr "Kohde poistettu"
 msgid "Tag added successfully."
 msgstr "Testiajo onnistui."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 #, fuzzy
 #| msgid "assign tickets"
 msgid "Tag assignment mode"
@@ -22619,7 +22759,7 @@ msgstr "Teksti puuttuu"
 msgid "Text module"
 msgstr "Vakiotekstimodulit"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "Vakiotekstimodulit"
 
@@ -22679,7 +22819,7 @@ msgstr ""
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr ""
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr ""
@@ -22719,7 +22859,7 @@ msgid ""
 "at least one provider in |AI > Providers|. %l"
 msgstr ""
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr ""
 
@@ -22904,6 +23044,13 @@ msgstr "Objekti luotu"
 msgid "The account link was successfully removed!"
 msgstr "Testiajo onnistui."
 
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
 msgid "The admin consent request was sent to your administrator."
@@ -23053,7 +23200,7 @@ msgstr "Kohde päivitetty"
 msgid "The avatar could not be uploaded."
 msgstr "Objekti luotu"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -23212,7 +23359,7 @@ msgstr "Objekti luotu"
 msgid "The chat could not be transferred."
 msgstr "Objekti luotu"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "Chat-toiminto ei ole käytettävissä."
 
@@ -23222,7 +23369,7 @@ msgstr "Chat-toiminto ei ole käytettävissä."
 msgid "The chat settings could not be loaded."
 msgstr "Kohde päivitetty"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid ""
 "The chat will show up once the connection to the server got established and "
 "if there is an operator online to chat with."
@@ -23406,7 +23553,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 #, fuzzy
 #| msgid "Article could not be deleted."
 msgid "The download could not be started. Please try again later."
@@ -23736,6 +23883,7 @@ msgid "The login is not possible."
 msgstr "Työajanseuranta"
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 #, fuzzy
 #| msgid "%s Object(s) are created."
 msgid "The message must not be empty."
@@ -23849,7 +23997,7 @@ msgstr ""
 msgid "The parent denies this role access."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
 msgstr ""
@@ -23887,7 +24035,7 @@ msgid ""
 "The preview cannot be generated. The format is corrupted or not supported."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -24065,7 +24213,7 @@ msgstr ""
 msgid "The requested %s could not be found."
 msgstr "Kohde päivitetty"
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr ""
 
@@ -24073,7 +24221,7 @@ msgstr ""
 msgid "The required PGP passphrase is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr ""
@@ -24145,7 +24293,7 @@ msgstr ""
 msgid "The required parameter 'group_id' is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr ""
 
@@ -24165,7 +24313,7 @@ msgstr ""
 msgid "The required parameter 'logout_token' is missing."
 msgstr ""
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr ""
 
@@ -24177,7 +24325,7 @@ msgstr ""
 msgid "The required parameter 'params' is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr ""
 
@@ -24193,7 +24341,7 @@ msgstr ""
 msgid "The required parameter 'permission' is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr ""
 
@@ -24244,7 +24392,7 @@ msgstr ""
 msgid "The retried security process failed!"
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr ""
 
@@ -24262,7 +24410,7 @@ msgid ""
 "additional instructions necessary."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -24388,7 +24536,7 @@ msgstr ""
 msgid "The sorting mode you save here will apply to categories added later."
 msgstr ""
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 #, fuzzy
 #| msgid "%s Object(s) are created."
 msgid "The source ticket could not be found."
@@ -24481,7 +24629,19 @@ msgstr "Objekti luotu"
 msgid "The tag could not be removed."
 msgstr "Objekti luotu"
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "%s Object(s) are created."
+msgid "The tag could not be renamed."
+msgstr "Objekti luotu"
+
+#: app/controllers/tickets_controller.rb:371
 #, fuzzy
 #| msgid "%s Object(s) are created."
 msgid "The target ticket number could not be found."
@@ -24768,11 +24928,11 @@ msgstr ""
 msgid "There are no enabled two-factor authentication methods."
 msgstr "Tunnistaudu"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "Chat-jonossa on liikaa ihmisiä."
 
@@ -24808,7 +24968,7 @@ msgstr ""
 msgid "There is no Google app configured."
 msgstr "Yhtään agenttia ei ole online."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "Yhtään agenttia ei ole online."
 
@@ -25013,7 +25173,7 @@ msgstr ""
 msgid "This category is empty"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -25262,7 +25422,7 @@ msgid "This field was configured incorrectly and can't be submitted."
 msgstr ""
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -25800,6 +25960,12 @@ msgstr ""
 msgid "Ticket Last Contact Behaviour"
 msgstr ""
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#, fuzzy
+#| msgid "Ticket Overviews"
+msgid "Ticket Number"
+msgstr "Yleisnäkymät"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "Tiketin numeroformaatti"
@@ -25950,7 +26116,7 @@ msgstr ""
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 #, fuzzy
 #| msgid "Ticket escalation"
@@ -25982,7 +26148,7 @@ msgstr "Tiketin eskalointi"
 msgid "Ticket customer updated successfully."
 msgstr "Testiajo onnistui."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -25990,7 +26156,7 @@ msgstr "Testiajo onnistui."
 msgid "Ticket escalation"
 msgstr "Tiketin eskalointi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 #, fuzzy
 #| msgid "Ticket escalation"
@@ -26079,7 +26245,7 @@ msgstr "Yleisnäkymät"
 msgid "Ticket overviews"
 msgstr "Yleisnäkymät"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -26125,6 +26291,19 @@ msgid ""
 "it can lead to data loss in your condition attributes."
 msgstr ""
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Block Notifications"
+msgid "Ticket sharing"
+msgstr "Estä ilmoitukset"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 #, fuzzy
 #| msgid "%s Object(s) are created."
@@ -26143,7 +26322,7 @@ msgstr "Testiajo onnistui."
 msgid "Ticket title"
 msgstr "Tiketin päivitys"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -26271,7 +26450,7 @@ msgid "Tickets bulk edit"
 msgstr "Tiketin päivitys"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr ""
 
@@ -26542,6 +26721,7 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -26670,7 +26850,7 @@ msgstr "Kirjattu aika"
 msgid "Total display of the number of objects in a grouping."
 msgstr "Ryhmittelyssä olevien kohteiden kokonaismäärän näyttäminen."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 #, fuzzy
 #| msgid "%s Object(s) are created."
 msgid "Total shouldn't exceed"
@@ -26734,7 +26914,7 @@ msgstr "Käännökset"
 msgid "Translated by AI, some formatting may be lost."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
 msgstr ""
 
@@ -26809,14 +26989,14 @@ msgid "Trigger"
 msgstr "Triggeri"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 #, fuzzy
 #| msgid "Trigger"
 msgid "Triggered By ID"
 msgstr "Triggeri"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 #, fuzzy
 #| msgid "Trigger"
 msgid "Triggered By Type"
@@ -27021,13 +27201,13 @@ msgstr ""
 msgid "Two-factor authentication method could not be initiated."
 msgstr "Tunnistaudu"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 #, fuzzy
 #| msgid "Authentication"
@@ -27061,7 +27241,7 @@ msgstr "Testiajo onnistui."
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -27172,8 +27352,9 @@ msgid "Unit"
 msgstr ""
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 #, fuzzy
@@ -27296,7 +27477,7 @@ msgstr "Ilmoitus"
 msgid "Unselect option"
 msgstr "aseta valinnaiseksi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 #, fuzzy
 #| msgid "Restore Defaults"
 msgid "Unset default"
@@ -27513,7 +27694,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -27531,7 +27712,7 @@ msgstr "Päivitetty"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -27702,7 +27883,7 @@ msgstr "Lataan"
 msgid "Usage"
 msgstr "Käyttö"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 #, fuzzy
 #| msgid "New User Accounts"
 msgid "Usages count"
@@ -27736,7 +27917,7 @@ msgstr "Luo ensimmäinen tikettisi"
 msgid "Use for semantic search"
 msgstr "Luo ensimmäinen tikettisi"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 #, fuzzy
 #| msgid "Restore Defaults"
 msgid "Use global default"
@@ -28106,7 +28287,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Käyttäjät"
@@ -28136,8 +28317,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 
 #: app/frontend/shared/components/CommonUserAvatar/CommonUserAvatar.vue:117
@@ -28341,7 +28522,6 @@ msgid "View public knowledge base"
 msgstr "Poista tietopankki"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -28457,6 +28637,7 @@ msgstr "Lisää kuva"
 msgid "Warning title"
 msgstr "Varoitus"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 #, fuzzy
 #| msgid ""
@@ -28578,7 +28759,7 @@ msgstr "Weibo"
 msgid "Weibo App Credentials"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr ""
 
@@ -28665,7 +28846,7 @@ msgstr "Tallennetut ehdot"
 msgid "When should the job run?"
 msgstr "Milloin jobi ajetaan?"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 msgid ""
 "When you turn on debugging by setting the option §debug§ to §true§ the "
 "reason gets printed to the JavaScript console."
@@ -28675,11 +28856,19 @@ msgstr ""
 msgid "Where"
 msgstr "Missä"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr ""
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr "Organisaation asiakkaat voivat tarkastella toistensa kohteita."
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr ""
 
@@ -28845,7 +29034,7 @@ msgstr "Keltainen"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -28883,6 +29072,7 @@ msgstr ""
 msgid "You are not running this chat session."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "Olet odotuslistalla sijalla <strong>%s</strong>."
@@ -28908,6 +29098,11 @@ msgstr ""
 
 #: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
@@ -29465,7 +29660,7 @@ msgid ""
 "succeeded."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr ""
 
@@ -29474,6 +29669,22 @@ msgstr ""
 #| msgid "Add a Personal Access Token"
 msgid "Your personal access token"
 msgstr "Lisää henkilökohtainen pääsyoikeustunnus"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+#, fuzzy
+#| msgid "Article could not be deleted."
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr "Artikkelia ei voitu poistaa."
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -29758,7 +29969,7 @@ msgstr ""
 msgid "at least one letter is required"
 msgstr "Käyttäjä vaadittu!"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr ""
@@ -29829,7 +30040,7 @@ msgstr ""
 msgid "chat"
 msgstr "chat-keskustelu"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 msgid "checked checklist item '%s'"
 msgstr "merkitsi tarkistuslistan kohdan '%s' tehdyksi"
 
@@ -29998,7 +30209,7 @@ msgstr "päivää"
 msgid "deactivated"
 msgstr "deaktivoitu"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr ""
@@ -30051,12 +30262,12 @@ msgid "disconnect"
 msgstr "katkaise yhteys"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr ""
 
@@ -30099,7 +30310,7 @@ msgstr "luonnos"
 msgid "drag here to cancel"
 msgstr "raahaa tänne peruuttaaksesi"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 #, fuzzy
 #| msgid "Tue"
 msgid "due"
@@ -30144,7 +30355,7 @@ msgstr ""
 msgid "email"
 msgstr "sähköposti"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr ""
 
@@ -30234,7 +30445,7 @@ msgstr ""
 msgid "forward"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "lähettäjä"
 
@@ -30430,7 +30641,7 @@ msgid "in range"
 msgstr "alueella"
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -30600,7 +30811,7 @@ msgstr ""
 msgid "is the wrong length (should be 1 character)"
 msgstr ""
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr ""
 
@@ -30925,13 +31136,13 @@ msgstr "ei asetettu (ei määritelty)"
 msgid "note"
 msgstr "muistiinpano"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 #, fuzzy
 #| msgid "Notification Sender"
 msgid "notification sent to '%s'"
 msgstr "Ilmoituksen lähettäjä"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 #, fuzzy
 #| msgid "Notification Sender"
 msgid "notification sent to '%s' (%s: %s)"
@@ -31029,7 +31240,7 @@ msgstr ""
 msgid "reached"
 msgstr "saavutti"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 #, fuzzy
 #| msgid "%s ended switch to |%s|!"
 msgid "reacted with a %s to message from %s '%s'"
@@ -31074,7 +31285,7 @@ msgstr "poista"
 msgid "remove option"
 msgstr "poista vaihtoehto"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 #, fuzzy
 #| msgid "%s ended switch to |%s|!"
 msgid "removed reaction to message from %s '%s'"
@@ -31315,7 +31526,7 @@ msgstr ""
 msgid "then"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 #, fuzzy
 #| msgid "Choose if retweets should also be converted to tickets."
 msgid "this ticket was merged into ticket %s"
@@ -31326,7 +31537,7 @@ msgstr "Valitse pitäisikö retweetien muodostua tiketeiksi."
 msgid "ticket"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 #, fuzzy
 #| msgid "Choose if retweets should also be converted to tickets."
 msgid "ticket %s was merged into this ticket"
@@ -31368,15 +31579,15 @@ msgstr ""
 msgid "translation,locale,localization"
 msgstr "käännös,kieli,lokalisointi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr "Laukaisin '%s' suoritettiin, koska muistutuksen ajankohta saavutettiin"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr "Laukaisin '%s' suoritettiin, koska tiketti eskaloitiin"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr "laukaisin '%s' suoritettiin, koska tiketti eskaloidaan pian"
 
@@ -31406,7 +31617,7 @@ msgstr ""
 msgid "unassign user"
 msgstr "poista käyttäjän kohdistus"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 msgid "unchecked checklist item '%s'"
 msgstr "merkitsi tarkistuslistan kohdan '%s' keskeneräiseksi"
 
@@ -31562,6 +31773,19 @@ msgstr "...koko tekstikehyksestä"
 #: app/assets/javascripts/app/controllers/_dashboard/stats/ticket_waiting_time.coffee:68
 msgid "∅ Waiting time today"
 msgstr "∅ Odotusaika tänään"
+
+#~ msgid "Shared organization"
+#~ msgstr "Jaettu organisaatio"
+
+#, fuzzy
+#~| msgid ""
+#~| "Zammad Chat requires jQuery. If you don't already use it on your "
+#~| "website, you can add it like this:"
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr ""
+#~ "Zammad Chat vaatii JQueryn. Jos et jo käytä sitä nettisivullasi lisää se "
+#~ "näin:"
 
 #, fuzzy
 #~| msgid "Block Notifications"
@@ -31746,11 +31970,6 @@ msgstr "∅ Odotusaika tänään"
 #~| msgid "Answers"
 #~ msgid "KB Answer"
 #~ msgstr "Vastaukset"
-
-#, fuzzy
-#~| msgid "Shared organization"
-#~ msgid "Shared with organizations"
-#~ msgstr "Jaettu organisaatio"
 
 #~ msgid "1 attached file"
 #~ msgstr "1 liitetty tiedosto"

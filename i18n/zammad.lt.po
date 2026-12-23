@@ -477,7 +477,7 @@ msgstr "%s sukūrė duomenų privatumo užduotį ištrinti naudotoją ID |%s|"
 msgid "%s created group |%s|"
 msgstr "%s sukūrė grupę |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "%s sukūrė organizaciją |%s|"
@@ -741,7 +741,7 @@ msgstr "%s atnaujino duomenų privatumo užduotį ištrinti naudotoją ID „%s�
 msgid "%s updated group |%s|"
 msgstr "%s atnaujino grupę „%s“"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "%s atnaujino organizaciją „%s“"
@@ -999,6 +999,7 @@ msgstr "4 savaitės"
 msgid "5 hours"
 msgstr "5 valandos"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1034,7 +1035,7 @@ msgstr "Spalvų schema naudojanti tamsius elementus šviesiame fone."
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "Spalvų schema naudojanti šviesius elementus tamsiame fone."
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1139,11 +1140,11 @@ msgid "AI"
 msgstr "DI"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "DI agentas"
 
@@ -1206,7 +1207,7 @@ msgstr "DI rašymo asistentas: %s"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1386,7 +1387,7 @@ msgid "Accept next"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "Prieigos nėra"
 
@@ -1520,7 +1521,7 @@ msgstr "Apskaičiuoto laiko matas"
 msgid "Accounts"
 msgstr "Paskyros"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -1912,7 +1913,7 @@ msgstr "Pridėti antraštę"
 msgid "Add image"
 msgstr "Pridėti paveiksliuką"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "Pridėti vidinę pastabą"
@@ -1922,6 +1923,12 @@ msgstr "Pridėti vidinę pastabą"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "Pridėti nuorodą"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "Pridėti žinutę"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -1942,12 +1949,18 @@ msgstr "Pridėti rikiuojamą sąrašą"
 msgid "Add phone call"
 msgstr "Pridėti telefono skambutį"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "Atsakyti"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "Pridėti pastabą"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 msgid "Add schedule"
@@ -1972,13 +1985,13 @@ msgstr "Pridėtį subsąlygą"
 msgid "Add tag"
 msgstr "Pridėti žymą"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr ""
 "Pridėkite šią klasę prie mygtuko savo puslapyje, kuris turėtų atverti "
 "pokalbių langelį."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 msgid "Add to existing tags"
 msgstr "Pridėti prie esamų žymų"
 
@@ -2209,7 +2222,7 @@ msgstr "Agento pokalbiai"
 msgid "Agent idle timeout"
 msgstr "Agento laikas be veiksmų"
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr "Išnaudotas agentų limitas. Patikrinkite savo paskyros nustatymus."
 
@@ -2302,6 +2315,7 @@ msgstr "Skirstant triktis bus parenkama iš visų kategorijų."
 msgid "All chats have been answered."
 msgstr "%s objektai buvo sukurti."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "Visi kolegos užimti."
@@ -2390,7 +2404,7 @@ msgstr "Leisti praeityje"
 msgid "Allow past dates toggle value is required."
 msgstr "Pasirinkimas ar leisti datas praeityje yra privalomas."
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr "Leisti per tam tikrą laiką iš naujo atidaryti triktis."
 
@@ -2495,7 +2509,7 @@ msgstr "Įvyko klaida"
 msgid "An error occurred during the operation."
 msgstr "Vykdant operaciją įvyko klaida."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 msgid "An error occurred while fetching the website preview."
 msgstr "Nepavyko gauti tinklalapio peržiūros."
 
@@ -2634,6 +2648,7 @@ msgid "Answer title"
 msgstr "Kopijuoti slaptuką"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "Atsakymai"
@@ -2862,7 +2877,7 @@ msgid ""
 "matching objects."
 msgstr "Ar tikrai norite ištrinti šį objektą?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 msgid "Are you sure you want to set \"%s\" as default?"
 msgstr "Ar tikrai norite pasirinkti „%s“ kaip numatytąjį?"
 
@@ -2872,7 +2887,7 @@ msgstr "Ar tikrai norite pasirinkti „%s“ kaip numatytąjį?"
 msgid "Are you sure you want to stop semantic search?"
 msgstr "Ar tikrai norite pasirinkti „%s“ kaip numatytąjį?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr "Ar tikrai norite nebenaudoti „%s“ kaip numatytojo?"
 
@@ -3029,12 +3044,12 @@ msgstr "Įrašai analizavimui"
 msgid "Articles"
 msgstr "Įrašas"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr "Priskirte tęsinius"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr "Priskirti tęsinį paskiausiam agentui."
 
@@ -3051,7 +3066,7 @@ msgstr "Priskirti roles užsiregistravus"
 msgid "Assign tickets"
 msgstr "Priskirti triktis"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "Priskirti naudotojus pagal naudotojo domeną."
 
@@ -3068,7 +3083,7 @@ msgstr "Priskirtasis"
 msgid "Assignees"
 msgstr "Priskirtieji"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr "Priskyrimo laiko limitas"
 
@@ -3078,7 +3093,7 @@ msgid "Assignment timeout"
 msgstr "Laikas automatiniam priskyrimui"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -3086,7 +3101,7 @@ msgstr ""
 "Priskyrimo laiko limitas minutėmis. Jei priskirtas agentas nedirba su "
 "triktimi, ji bus rodoma kaip nepriskirta."
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3106,7 +3121,7 @@ msgstr "Privaloma bent viena atitikties taisyklė. Tačiau ji nebuvo pateikta."
 msgid "At least one object must be selected."
 msgstr "Pasirinkite bent vieną triktį."
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr "Bent vienas naudotojas turi likti su administratoriaus teisėmis."
 
@@ -3416,7 +3431,7 @@ msgstr ""
 "Automatiškai papildykite savo klientų ir organizacijų informaciją "
 "naujausiais duomenimis. Įkelkite duomenis teisiai į objektų laukelius."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3469,7 +3484,7 @@ msgstr ""
 msgid "Available packages"
 msgstr "Galimos vertės"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3646,6 +3661,7 @@ msgstr "Pagrindiniai nustatymai"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3669,7 +3685,7 @@ msgstr ""
 "Susijusio žinių bazės atsakymo kūrimas šiai trikčiai jau buvo pradėtas."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr "Prieš paminėdami naudotoją, pasirinkite grupę."
 
@@ -3762,7 +3778,9 @@ msgstr "Individualizavimas"
 msgid "Breadcrumb navigation"
 msgstr "Trupininė navigacija"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "Naršyklė"
 
@@ -3893,7 +3911,13 @@ msgstr "CMDB tinklo komponentų ryšių dokumentavimui."
 msgid "CSRF token verification failed."
 msgstr "Nepavyko patikrinti CSRF žetono."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4169,6 +4193,7 @@ msgstr "Užfiksuoti iš fotoaparato"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "Kategorijos"
 
@@ -4283,7 +4308,7 @@ msgstr "Tikslinė kalba"
 msgid "Change order"
 msgstr "Pakeisti eiliškumą"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 msgid "Change password"
 msgstr "Keisti slaptažodį"
 
@@ -4416,6 +4441,7 @@ msgstr "Pokalbio pavadinimas"
 msgid "Chat availability"
 msgstr "Yra juodraštis"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4450,7 +4476,7 @@ msgstr "Pokalbių sesija"
 msgid "Chat settings"
 msgstr "Skambučių nustatymai"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr "Pokalbiai"
 
@@ -4494,7 +4520,7 @@ msgstr "Pažymėti punktą kaip nebaigtą"
 msgid "Checklist"
 msgstr "Kontrolinis sąrašas"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 msgid "Checklist Item"
 msgstr "Kontrolinio sąrašo punktas"
 
@@ -4588,7 +4614,7 @@ msgstr "Pasirinkite grupę, į kurią bus nukreiptos žinutės."
 msgid "Choose the group to which page posts will get added."
 msgstr "Pasirinkite grupę, į kurią bus nukreipti puslapio įrašai."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -4802,7 +4828,7 @@ msgstr "Spauskite čia"
 msgid "Click here to set up a two-factor authentication method."
 msgstr "Spauskite čia, kad pridėtumėte dviejų veiksnių autentifikavimo metodą."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr "Spustelėkite norėdami redaguoti…"
 
@@ -5010,7 +5036,7 @@ msgstr "Varduose negalima naudoti nei kablelių, nei žvaigdžučių."
 msgid "Comment"
 msgstr "Komentaras"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 msgid "Comments"
 msgstr "Komentarai"
 
@@ -5048,6 +5074,7 @@ msgstr "Prisidėti prie vertimo"
 msgid "Completed Tasks"
 msgstr "Įvykdytos užduotys"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "Rašykite žinutę…"
@@ -5121,7 +5148,7 @@ msgid ""
 "features."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5152,7 +5179,7 @@ msgstr "Patvirtinimas"
 msgid "Confirm merge"
 msgstr "Patvirtinkite prijungimą"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 msgid "Confirm new password"
 msgstr "Pakartokite naująjį slaptažodį"
 
@@ -5198,7 +5225,7 @@ msgstr "Patvirtinti arba sutikti su dialogo langeliu"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5270,6 +5297,7 @@ msgstr "sujungta"
 msgid "Connected."
 msgstr "sujungta"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "Jungiamasi"
@@ -5285,11 +5313,13 @@ msgstr "Jungiamasi …"
 msgid "Connection failed."
 msgstr "Nepavyko patvirtinti."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr "Dingo ryšys"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5312,7 +5342,7 @@ msgstr "Susisiekite su administratoriumi jei nepavyksta prisijungti."
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "Turinys"
 
@@ -5367,7 +5397,7 @@ msgstr "Turinys"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr "Kontekstas"
 
@@ -5424,6 +5454,7 @@ msgstr "Prisidėjimas prie vertimo"
 msgid "Conversation Summary"
 msgstr "Pokalbio santrauka"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5469,7 +5500,7 @@ msgstr "Kopijuoti nuorodą į įrašą"
 msgid "Copy category title"
 msgstr "Kopijuoti slaptuką"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 msgid "Copy codes"
 msgstr "Kopijuoti kodus"
 
@@ -5614,7 +5645,7 @@ msgid "Could not remove the two-factor authentication method for this user."
 msgstr ""
 "Nepavyko pašalinti šio naudotojo dviejų veiksnių autentifikavimo metodo."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr "Nepavyko pašalinti dviejų veiksnių autentifikavimo metodo"
 
@@ -5630,7 +5661,7 @@ msgstr ""
 "Nepavyko išsiųsti naudotojo patvirtinimo el. laiško, nes įjungtas "
 "import_mode nustatymas."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 msgid "Could not set two-factor authentication method as default"
 msgstr "Nepavyko nustatyti numatytojo dviejų veiksnių autentifikacijos metodo"
@@ -5891,7 +5922,7 @@ msgstr "Pridėjo įrašą"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr "Sukurta"
 
@@ -5910,7 +5941,7 @@ msgstr "Sukūrė vidinį įrašą"
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -5939,7 +5970,7 @@ msgstr "Sukurta:"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -6019,7 +6050,7 @@ msgstr "Dabartinis naudotojas"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "Dabartinis slaptažodis"
 
@@ -6191,13 +6222,6 @@ msgid ""
 msgstr ""
 "Naudotojo kliento triktys bus ištrintos vykdant šią užduotį. Jų atstatyti "
 "bus neįmanoma."
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr ""
-"Klientai priklausantys tai pačiai organizacijai gali matyti vienas kito "
-"triktis."
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6388,7 +6412,7 @@ msgstr "Konfigūracija"
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6533,7 +6557,7 @@ msgstr ""
 "priskiria atitinkamus agentus. Pagal tai Zammad gali rodyti agentams tik su "
 "jais susijusius skambučius ir pranešimus."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr "Nurodykite žymų pridėjimo taisykles."
 
@@ -7562,7 +7586,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -7814,7 +7838,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -8083,7 +8107,7 @@ msgstr "atsijungti"
 msgid "Disconnected"
 msgstr "sujungta"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 msgid "Dislikes count"
 msgstr "Nepatiktukų kiekis"
 
@@ -8160,7 +8184,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "Ar tikrai norite ištrinti šį juodraštį?"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "Ar tikrai norite ištrinti šį objektą?"
 
@@ -8186,6 +8210,11 @@ msgstr "Ar norite tęsti?"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "Ar norite juos atlikti prieš uždarydami šią triktį?"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8201,7 +8230,7 @@ msgstr "Neegzistuoja"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "Domenas"
 
@@ -8210,7 +8239,7 @@ msgstr "Domenas"
 msgid "Domain Alias"
 msgstr "Alternatyvus domenas"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr "Priskyrimas pagal domeną"
 
@@ -8224,7 +8253,7 @@ msgid "Don't synchronize"
 msgstr "Nesinchronizuoti"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8524,7 +8553,7 @@ msgstr "Redaguoti žinių bazės atsakymą"
 msgid "Edit mask"
 msgstr "Redagavimo sąsaja"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 msgid "Edit organization"
@@ -8623,7 +8652,7 @@ msgstr "Turite sukonfigūruoti Elasticsearch!"
 msgid "Elasticsearch version"
 msgstr "Elasticsearch versija"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -8714,7 +8743,7 @@ msgstr "El. pašto paskyra"
 msgid "Email address"
 msgstr "El. pašto adresas"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr "El. pašto adresas „%{email}“ jau naudojamas."
 
@@ -9117,7 +9146,7 @@ msgstr ""
 "Palikite tuščią jei norite priimti prisijungimus iš bet kokio IP "
 "(nerekomenduojama kasdieniam naudojimui)."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr "Įjungia registravimą į konsolę."
 
@@ -9437,7 +9466,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr "Įveskite savo Zendesk API žetoną, rastą administratoriaus sąsajoje."
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr "Įveskite dabartinį slaptažodį, naują slaptažodį ir jį patvirtinkite."
 
@@ -9668,6 +9697,10 @@ msgstr ""
 "Kas tai bebūtų, galite tai pasidaryti su paleistukais, stebinčiais triktis "
 "ir, kai jos atitinka tam tikras sąlygas, vykdančiais nurodytus veiksmus."
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr "Atsisiųsti pavyzdinį CSV failą."
@@ -9807,6 +9840,11 @@ msgstr "Baigiasi"
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:14
 msgid "Expires at"
 msgstr "Galioja iki"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr ""
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -10182,12 +10220,12 @@ msgid "Follow up to all"
 msgstr "Galima tęsti"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr "Ar galima tęsti uždarytą triktį."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr "Galima tęsti"
 
@@ -10273,7 +10311,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10507,7 +10545,7 @@ msgstr "Gateway"
 msgid "General communication error, maybe internet is not available!"
 msgstr "Bendrinė ryšio klaida. Gal nėra interneto!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr "Pagrindiniai žymėjimo principai"
 
@@ -10533,7 +10571,7 @@ msgstr "Generuoti žetoną"
 msgid "Generate knowledge base answer from this ticket"
 msgstr "Įterpia žinių bazės atsakymą"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 msgid "Generate recovery codes"
@@ -10547,7 +10585,7 @@ msgstr "Generuoti atsarginius prisijungimo kodus: %s"
 msgid "Generate user-based stats."
 msgstr "Generuoti naudotojų statistiką."
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 msgid "Generating recovery codes…"
 msgstr "Generuojami atsarginiai prisijungimo kodai…"
 
@@ -11262,7 +11300,7 @@ msgstr "Užuomina įrašo pridėjimui į jau esančią triktį."
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11445,7 +11483,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "Identifikatorius"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr "Pokalbio temos identifikatorius."
 
@@ -11464,16 +11502,6 @@ msgid ""
 msgstr ""
 "Jei naudotoajs rastas dviejuose (ar daugiau) sukonfigūruotuose LDAP "
 "šaltiniuose, laimi paskiausia sinchronizacija."
-
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
-msgstr ""
-"Jei paliekamas tuščias, serveris nustatomas automatiškai. Šiuo atveju - %s. "
-"Automatinis nustatymas naudoja serverį iš <script> žymos. Jei nepridėsite jo "
-"į <script> žymą, privalote nurodyti serverį."
 
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
@@ -11498,11 +11526,6 @@ msgstr ""
 #| msgid "If this regex matches, no notification will be sent by the sender."
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr "Jei šis regex sutampa, siuntėjas nesiųs jokių pranešimų."
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr "Jei nenaudojate jQuery, galite pridėti taip:"
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -11557,7 +11580,7 @@ msgstr ""
 "Jei norite perkelti esamus prisegtukus iš vienos talpyklos į kitą, turite "
 "paleisti šias rails/rake užduotis."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -11906,11 +11929,9 @@ msgid "Info: %s"
 msgstr "Informacija: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -12211,15 +12232,15 @@ msgstr "Netinkamas automatinio vedlio failas."
 msgid "Invalid bot information from Telegram."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr "Netinkamas client_id gavimo cikle!"
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr "Gautas netinkamas client_id!"
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr "Netinkamas el. pašto adresas „%{email}“"
 
@@ -12678,7 +12699,7 @@ msgid ""
 "for errors."
 msgstr "Naudotojas su šiuo ID nerastas. Patikrinkite adresą."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 #, fuzzy
 #| msgid "Knowledge Base active"
 msgid "Knowledge base articles"
@@ -12984,7 +13005,7 @@ msgstr "Vertimas"
 msgid "Light"
 msgstr "Šviesi"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 msgid "Likes count"
 msgstr "Patiktukų kiekis"
 
@@ -13282,15 +13303,19 @@ msgstr "Vykdomų pakeitimų lokalizacija"
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "Vieta"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
-msgstr "Išorinio chat.css failo vieta."
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
+msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
 msgid "Log in to %s"
@@ -13385,7 +13410,7 @@ msgid "Machine-translated, some formatting may be lost."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "Makrokomanda"
 
@@ -13780,7 +13805,7 @@ msgstr "Tvarkykite savo sistemos pranešimų nustatymus"
 msgid "Management"
 msgstr "Tvarkymas"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "Rankiniu būdu atidarykite pokalbį"
 
@@ -13979,6 +14004,7 @@ msgstr "Medija sėkmingai parsisiųsta."
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "Nariai"
 
@@ -14302,7 +14328,7 @@ msgstr "Nuotaika"
 msgid "More information can be found here."
 msgstr "Daugiau informacijos rasite čia."
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr "Galima pridėti iki 250 papildomų organizacijų."
 
@@ -14311,6 +14337,8 @@ msgid "More ticket overviews"
 msgstr "Daugiau trikčių apžvalgų"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "Paskutinis veiksmas"
@@ -14546,7 +14574,7 @@ msgstr "Reikia pagalbos? Išsamių instrukcijų ieškokite Zammad dokumentacijoj
 msgid "Need session_id."
 msgstr "Būtinas „session_id“ atributas."
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr "Reikia user_id arba organization_id kaip parametro"
 
@@ -14784,7 +14812,7 @@ msgid "New organizations are shared."
 msgstr "Naujos organizacijos yra bendrinančios."
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "Naujas slaptažodis"
 
@@ -14797,7 +14825,7 @@ msgstr "Naujas asmeninis prieigos žetonas"
 msgid "New tab"
 msgstr "Naujas skirtukas"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 msgid "New tags strategy"
 msgstr "Naujų žymų strategija"
 
@@ -14805,7 +14833,7 @@ msgstr "Naujų žymų strategija"
 msgid "New text module"
 msgstr "Naujas teksto modulis"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -15244,6 +15272,12 @@ msgstr "Nėra makrokomandų pasirinktoms triktims"
 msgid "No macros available."
 msgstr "Galimų makrokomandų nėra."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No tags added yet."
+msgid "No members added yet."
+msgstr "Dar nėra žymų."
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
 msgstr "Narių nerasta"
@@ -15276,6 +15310,13 @@ msgstr ""
 #| msgid "Change order"
 msgid "No rating"
 msgstr "Pakeisti tvarką"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+#, fuzzy
+#| msgid "No translation for this locale available"
+msgid "No reason is available for this change."
+msgstr "Vertimo į šią kalbą nėra"
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 msgid "No recent searches"
@@ -15320,6 +15361,12 @@ msgstr "Rezultatų nerasta"
 msgid "No results were found."
 msgstr "Nieko nerasta."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No links added yet."
+msgid "No roles added yet."
+msgstr "Dar nėra nuorodų."
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 msgid "No search results for this query."
@@ -15351,8 +15398,8 @@ msgstr "Bendrintų juodraščių kol kas nėra"
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr "Nepateikta duomenų!"
 
@@ -15477,7 +15524,8 @@ msgstr "Ne, ačiū"
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "Jokio"
 
@@ -15556,7 +15604,7 @@ msgstr "Turinys nepasiekiamas pasirinkta kalba"
 msgid "Not configured"
 msgstr "Nesukonfigūruota"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -15754,11 +15802,11 @@ msgid ""
 "model whose limit is known."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 msgid "Number of tags"
 msgstr "Žymų kiekis"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr "Žymų kiekis, kurį gali priskirti DI agentas."
 
@@ -15790,6 +15838,7 @@ msgstr "OAuth2 žetonas pasibaigęs!"
 msgid "OCR Model"
 msgstr "OCR modelis"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -15888,6 +15937,7 @@ msgstr "Spa"
 msgid "October"
 msgstr "Spalis"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "Atsijungęs"
@@ -15906,12 +15956,12 @@ msgid "On %s, %s wrote:"
 msgstr "%s, %s rašė:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr "Atidarant triktį"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr "Atidarant trikties santrauką"
 
@@ -15941,8 +15991,9 @@ msgid ""
 "names."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -15987,6 +16038,12 @@ msgstr "Tik šifruoti"
 msgid "Only Signing"
 msgstr "Tik pasirašyti"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -16002,13 +16059,21 @@ msgstr "Tik naudotojams, kurie pavaduoja kitus naudotojus."
 msgid "Only available for users with shared organizations"
 msgstr "Galima tik naudotojams su bendrinančiomis organizacijomis"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr ""
+"Klientai priklausantys tai pačiai organizacijai gali matyti vienas kito "
+"triktis."
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
 msgstr ""
 "Paketus patariama instaliuoti tik iš žinomų, patikimų ir patikrintų šaltinių."
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -16200,7 +16265,7 @@ msgid "Operating system"
 msgstr "Operacinė sistema"
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -16314,8 +16379,8 @@ msgstr "Organizacijos pavadinimas"
 msgid "Organization Support"
 msgstr "UAB klientų aptarnavimo skyrius"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 msgid "Organization could not be updated."
 msgstr "Nepavyko atnaujinti organizacijos."
 
@@ -16400,6 +16465,13 @@ msgstr "Originalus vertimas"
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:103
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
+msgstr "Kiti nustatymai"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+#, fuzzy
+#| msgid "Other Settings"
+msgid "Other sessions"
 msgstr "Kiti nustatymai"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
@@ -16650,7 +16722,7 @@ msgstr "Tėvas"
 msgid "Parent category"
 msgstr "Redaguoti kategoriją"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 msgid "Parent group"
 msgstr "Tėvinė grupė"
 
@@ -16693,19 +16765,26 @@ msgstr "Prieiga su slaptažodžiu"
 msgid "Password Login"
 msgstr "Slaptažodžio prisijungimas"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr "Slaptažodžio keitimas išjungtas administratoriaus."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+#, fuzzy
+#| msgid "has changed"
+msgid "Password changed"
+msgstr "buvo pakeista"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr "Slaptažodis pakeistas!"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 msgid "Password changed successfully."
 msgstr "Slaptažodis pakeistas."
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 msgid "Password could not be changed."
 msgstr "Nepavyko pakeisti slaptažodžio."
 
@@ -16775,7 +16854,7 @@ msgid "Paste key"
 msgstr "Įklijuokite raktą"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 msgid "Payload"
 msgstr "Siunčiamieji duomenys"
 
@@ -16806,6 +16885,16 @@ msgstr "Laukiantis iki"
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
 msgstr "Žmonės kuriantys triktis ir prašantys pagalbos."
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "Prisiminti mane"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
+msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
 msgid "Perform actions"
@@ -17184,7 +17273,7 @@ msgstr "Teigiamas atsiliepimas"
 msgid "PostgresSQL server version"
 msgstr "PostgresSQL serverio versija"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr "Postmaster filtras"
@@ -17341,7 +17430,7 @@ msgstr "Turėtos triktys (viso: %s):"
 msgid "Print"
 msgstr "Spausdinti"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 msgid "Print codes"
 msgstr "Atspausdinti kodus"
 
@@ -17368,7 +17457,7 @@ msgstr "Prioriteto ikonėlė"
 msgid "Priority rules"
 msgstr "Prioriteto taisyklės"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 msgid "Priority tagging rules"
 msgstr "Žymų prioritetizavimo taisyklės"
 
@@ -17694,7 +17783,7 @@ msgstr "Viršytas užklausų limitas - truputi palaukite"
 msgid "Rating can only be set once"
 msgstr "Įvertinti galima tik vieną kartą"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 #, fuzzy
 #| msgid "Waiting"
 msgid "Ratings"
@@ -17905,7 +17994,7 @@ msgid "Regenerate recovery codes"
 msgstr "Sugeneruoti naujus atsarginius prisijungimo kodus"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 msgid "Regeneration Of ID"
 msgstr "Regeneruotojo ID"
 
@@ -18131,6 +18220,12 @@ msgstr "Pašalinti elementą"
 msgid "Remove link"
 msgstr "Pašalinti nuorodą"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove item"
+msgid "Remove member"
+msgstr "Pašalinti elementą"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 msgid "Remove method"
 msgstr "Pašalinti metodą"
@@ -18138,6 +18233,12 @@ msgstr "Pašalinti metodą"
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover/NotificationList/NotificationItem.vue:84
 msgid "Remove notification"
 msgstr "Pašalinti pranešimą"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "Pašalinti viską"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -18161,7 +18262,7 @@ msgstr ""
 msgid "Remove this tag"
 msgstr "Pašalinti šią žymą"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 msgid "Remove two-factor authentication"
 msgstr "Pašalinti dviejų veiksnių autentifikavimąsi"
 
@@ -18195,7 +18296,7 @@ msgstr "Pašalina bet kokią nuorodą"
 msgid "Removes the formatting"
 msgstr "Pašalina formatavimą"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr "Pašalina šešėlius, kad atrodytų plokščiai."
 
@@ -18235,7 +18336,7 @@ msgid "Reopening rate"
 msgstr "Iš naujo atidarytų"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 msgid "Reopening time in days"
 msgstr "Atidarymo iš naujo laikas dienomis"
 
@@ -18251,7 +18352,7 @@ msgstr "Keisti eiliškumą"
 msgid "Replace element"
 msgstr "Pavaduotojantysis"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 msgid "Replace existing tags with"
 msgstr "Pakeisti esamas žymas su"
 
@@ -18354,7 +18455,6 @@ msgstr "Trūksta privalomo „downloadBackendSelected“ parametro."
 msgid "Required parameter 'profile' is missing."
 msgstr "Trūksta prilomo „profile“ parametro."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "Reikalavimai"
@@ -18663,7 +18763,9 @@ msgid "Role description"
 msgstr "Rolės aprašymas"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "Rolės"
@@ -19025,7 +19127,7 @@ msgstr "Trikties žyma panaikinta."
 msgid "Scheduled visibility: %s"
 msgstr "Ribotas matomumas"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -19078,6 +19180,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "Yra %s nauji atsakymai, slinkite žemyn"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -19093,7 +19196,7 @@ msgstr "Slinkti į pabaigą"
 msgid "Scroll to start"
 msgstr "Slinkti į pradžią"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 #, fuzzy
 #| msgid "Scroll to start"
 msgid "Scroll to unread article"
@@ -19394,7 +19497,7 @@ msgstr "Ieškoti…"
 msgid "Secondary organizations"
 msgstr "Papildomos organizacijos"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
@@ -19403,11 +19506,11 @@ msgstr ""
 "organizacija."
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr "Pagrindinė organizacija negali būti tarp papildomų organizacijų."
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 #, fuzzy
 #| msgid "Secondary organizations cannot include the primary organization."
 msgid "Secondary organizations cannot include the same organization twice."
@@ -19615,6 +19718,12 @@ msgstr "Pasirinkite elementą"
 msgid "Select locale…"
 msgstr "Pasirinkite localę…"
 
+#: app/assets/javascripts/app/models/organization.coffee:9
+#, fuzzy
+#| msgid "At least one user needs to have admin permissions."
+msgid "Select members for shared permissions"
+msgstr "Bent vienas naudotojas turi likti su administratoriaus teisėmis."
+
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 #, fuzzy
 #| msgid "Unseen notifications count"
@@ -19742,6 +19851,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -19840,7 +19950,7 @@ msgstr "Siuntėjas pagal „Reply-To“ antraštę"
 msgid "Sender of last article"
 msgstr "Paskutinio įrašo siuntėjas"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 msgid "Sending Email Address"
 msgstr "Siuntimui naudojamas el. pašto adresas"
 
@@ -19947,7 +20057,7 @@ msgid "Set as Default"
 msgstr "Nustatyti kaip numatytąjį"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 msgid "Set as default"
@@ -20111,7 +20221,7 @@ msgstr "Bendrinta"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 msgid "Shared Drafts"
 msgstr "Bendrinti juodraščiai"
 
@@ -20163,17 +20273,26 @@ msgstr "Bendrinti juodraščiai"
 msgid "Shared mailbox"
 msgstr "Bendrinta paštadėžė"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "Bendrinanti organizacija"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 #, fuzzy
 #| msgid "Shared organization"
 msgid "Shared organizations"
+msgstr "Bendrinanti organizacija"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with members"
+msgstr "Bendrinanti organizacija"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with roles"
 msgstr "Bendrinanti organizacija"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
@@ -20240,7 +20359,7 @@ msgstr "Rodyti autentifikatoriaus programėlės slaptuką"
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr "Rodyti kaleondorines savaites datos ar laiko įvestyje"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr "Automatiškai rodyti pokalbių langą"
 
@@ -20311,7 +20430,7 @@ msgstr ""
 "BETA jungiklis tarp senosios ir naujosios vartotojo sąsajos visada "
 "prieinamas pagrindinėje navigacijoje"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr "Rodyti pokalbių langą atidarius puslapį."
 
@@ -20445,6 +20564,11 @@ msgstr ""
 msgid "Sign out"
 msgstr "Atsijungti"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr ""
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
 #, fuzzy
@@ -20468,7 +20592,7 @@ msgstr "Pasirašymas:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "Parašas"
 
@@ -20497,6 +20621,11 @@ msgstr "Pasirašyta"
 #: db/seeds/settings.rb:2073
 msgid "Signing & Encrypting"
 msgstr "Pasirašymas ir šifravimas"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr ""
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 msgid "Signup Screen"
@@ -20541,11 +20670,13 @@ msgstr "Sina Weibo"
 msgid "Sina Weibo Open Portal"
 msgstr "Sina Weibo atviras portalas"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr "Jūsų pokalbis buvo uždarytas, nes nieko neatsakėte per %s minučių."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
@@ -20820,6 +20951,7 @@ msgstr "Rodyti formą modaliniame langelyje."
 msgid "Start new"
 msgstr "Pradėti naują"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -20845,12 +20977,12 @@ msgstr "Pradėkite rašyti paieškos užklausą."
 msgid "Start typing to find the ticket to merge into."
 msgstr "Rašykite čia norėdami rasti triktį prijungimui."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 msgid "Start typing to search for text modules…"
 msgstr "Ieškokite teksto modulių…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "Ieškokite naudotojo…"
 
@@ -20858,7 +20990,7 @@ msgstr "Ieškokite naudotojo…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Ieškokite Žinių bazėje…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 msgid "Start typing to search in knowledge base…"
 msgstr "Ieškokite žinių bazėje…"
 
@@ -20933,6 +21065,12 @@ msgstr "Būklė"
 msgid "State icon"
 msgstr "Būklės ikonėlė"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#, fuzzy
+#| msgid "State icon"
+msgid "Stated Reason"
+msgstr "Būklės ikonėlė"
+
 #: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr "Statistikos valdiklis"
@@ -20970,6 +21108,13 @@ msgstr "Statusas:"
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "Likti šiame skirtuke"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+#, fuzzy
+#| msgid "Not Assigned"
+msgid "Stay signed in"
+msgstr "Nepriskirta"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -21203,7 +21348,7 @@ msgid "Summarize section to about half its current size"
 msgstr "Sutraukia sekciją iki maždaug pusės esamo dydžio"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 msgid "Summary Generation"
 msgstr "Santraukos generavimas"
 
@@ -21291,8 +21436,8 @@ msgstr "Automatiškai pagal įrenginį"
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -21391,7 +21536,7 @@ msgstr "Žyma „%s“ jau egzistuoja."
 msgid "Tag added successfully."
 msgstr "Žyma pridėta prie trikties."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 msgid "Tag assignment mode"
 msgstr "Žymų priskyrimo būdas"
 
@@ -21589,7 +21734,7 @@ msgstr "Reikia teksto"
 msgid "Text module"
 msgstr "Teksto modulis"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "Teksto moduliai"
 
@@ -21643,7 +21788,7 @@ msgstr "Ačiū, kad prisijungėti. Laiškas išsiųstas į „%s“."
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr "Ačiū už atsiliepimą. Paaiškinkite, kas nutiko ne taip?"
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr "„Laukiantis iki“ atributas yra būtinas pasirinktai būklei."
@@ -21693,7 +21838,7 @@ msgstr ""
 "DI tiekėjo konfigūracija išungta. Prieš tęsdami, sukonfigūruokite tiekėją "
 "„DI > Tiekėjai“."
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr "Nepavyko rasti API žetono."
 
@@ -21852,6 +21997,21 @@ msgstr "Nepavyko sukurti prieigos žetono."
 msgid "The account link was successfully removed!"
 msgstr "Paskyros sąsaja buvo pašalinta!"
 
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+#, fuzzy
+#| msgid ""
+#| "If left empty, the host gets auto-detected - in this case %s. The auto-"
+#| "detection reads out the host from the <script> tag. If you don't include "
+#| "it via a <script> tag you need to specify the host."
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+"Jei paliekamas tuščias, serveris nustatomas automatiškai. Šiuo atveju - %s. "
+"Automatinis nustatymas naudoja serverį iš <script> žymos. Jei nepridėsite jo "
+"į <script> žymą, privalote nurodyti serverį."
+
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
 msgid "The admin consent request was sent to your administrator."
@@ -21984,7 +22144,7 @@ msgstr "Nepavyko pasirinkti avataro."
 msgid "The avatar could not be uploaded."
 msgstr "Nepavyko įkelti avataro."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -22137,7 +22297,7 @@ msgstr "Nepavyko panaikinti trikties žymos."
 msgid "The chat could not be transferred."
 msgstr "Nepavyko išsaugoti pakeitimų."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "Pokalbiai išjungti."
 
@@ -22147,7 +22307,7 @@ msgstr "Pokalbiai išjungti."
 msgid "The chat settings could not be loaded."
 msgstr "Nepavyko atnaujinti nustatymo."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid ""
 "The chat will show up once the connection to the server got established and "
 "if there is an operator online to chat with."
@@ -22343,7 +22503,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr "Skirtukas tarp Trikties identifikatoriaus ir numerio. Pvz „:“."
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 msgid "The download could not be started. Please try again later."
 msgstr "Nepavyko parsisiųsti. Bandykite vėliau."
 
@@ -22658,6 +22818,7 @@ msgid "The login is not possible."
 msgstr "Prisijungti neįmanoma."
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 #, fuzzy
 #| msgid "The issue could not be saved."
 msgid "The message must not be empty."
@@ -22755,7 +22916,7 @@ msgstr ""
 msgid "The parent denies this role access."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
 msgstr "Nepavyko pakeisti slaptažodžio. Susisiekite su savo administratoriumi."
@@ -22787,7 +22948,7 @@ msgid ""
 "The preview cannot be generated. The format is corrupted or not supported."
 msgstr "Nepavyko sugeneruoti peržiūros. Formatas sugadintas arba nepalaikomas."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -22961,7 +23122,7 @@ msgstr "Buvo viršytas šios operacijos užklausų limitas."
 msgid "The requested %s could not be found."
 msgstr "Ieškomas %s nerastas."
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr "Trūksta „%{attribute}“ reikšmės. „%{key}“ yra privalomas „%{inner}“!"
 
@@ -22969,7 +23130,7 @@ msgstr "Trūksta „%{attribute}“ reikšmės. „%{key}“ yra privalomas „%
 msgid "The required PGP passphrase is missing."
 msgstr "PGP slapta frazė privaloma."
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr "Būtinas „email“ atributas."
@@ -23041,7 +23202,7 @@ msgstr "Būtinas „group_id“ parametras."
 msgid "The required parameter 'group_id' is missing."
 msgstr "Būtinas „group_id“ parametras."
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr "Būtinas „id“ parametras."
 
@@ -23061,7 +23222,7 @@ msgstr "Būtinas „locale“ parametras."
 msgid "The required parameter 'logout_token' is missing."
 msgstr "Būtimas „logout_token“ parametras."
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr "Būtinas „name“ parametras."
 
@@ -23073,7 +23234,7 @@ msgstr "Būtinas „options.adapter“ parametras."
 msgid "The required parameter 'params' is missing."
 msgstr "Būtinas „params“ parametras."
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr "Būtinas „password“ parametras."
 
@@ -23089,7 +23250,7 @@ msgstr "Būtinas „payload.screen“ parametras."
 msgid "The required parameter 'permission' is missing."
 msgstr "Būtinas „permission“ parametras."
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr "Būtinas „signup“ parametras."
 
@@ -23140,7 +23301,7 @@ msgstr "Pakartotinis bandymas atsisiųsti prisegtuką nepavyko."
 msgid "The retried security process failed!"
 msgstr "Pakartotinis saugumo apdorojimas nepavyko!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr "Taisyklės nurodo DI agentui kaip sistemoje naudojamos žymos."
 
@@ -23163,7 +23324,7 @@ msgstr ""
 "kelias ištraukas. Įtraukite kelis pavyzdinius formatus ir papildomas "
 "instrukcijas."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -23291,7 +23452,7 @@ msgstr ""
 msgid "The sorting mode you save here will apply to categories added later."
 msgstr ""
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 msgid "The source ticket could not be found."
 msgstr "Nepavyko rasti prijungiamosios trikties."
 
@@ -23399,7 +23560,19 @@ msgstr "Nepavyko pridėti žymos prie trikties."
 msgid "The tag could not be removed."
 msgstr "Nepavyko panaikinti trikties žymos."
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "Ticket tag could not be removed."
+msgid "The tag could not be renamed."
+msgstr "Nepavyko panaikinti trikties žymos."
+
+#: app/controllers/tickets_controller.rb:371
 msgid "The target ticket number could not be found."
 msgstr "Nepavyko rasti trikties prie kurios prijungti."
 
@@ -23681,11 +23854,11 @@ msgstr "Nėra nei vieno įjungto išorinio autentifikacijos tiekėjo."
 msgid "There are no enabled two-factor authentication methods."
 msgstr "Nėra nei vieno įjungto dviejų veiksnių autentifikacijos metodo."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr "Yra keli variantai, kodėl pokalbių langas neveikia:"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "Per daug laukiančiųjų pokalbių eilėje."
 
@@ -23719,7 +23892,7 @@ msgstr "Jau yra pakeitimų. Ar norite perrašyti juos?"
 msgid "There is no Google app configured."
 msgstr "Nėra sukonfigūruotos Google programėlės."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "Nėra prisijungusių agentų."
 
@@ -23905,7 +24078,7 @@ msgstr "Šios kategorijos, įskaitant subkategorijas, srautas:"
 msgid "This category is empty"
 msgstr "Ši kategorija tuščia"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -24146,7 +24319,7 @@ msgstr ""
 "Šis laukelis buvo sukonfigūruotas neteisingai ir negali būti pateiktas."
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -24750,6 +24923,12 @@ msgstr "Trikties identifikatoriaus pozicija"
 msgid "Ticket Last Contact Behaviour"
 msgstr "Trikties paskutinio kontakto elgesys"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#, fuzzy
+#| msgid "Ticket Owner"
+msgid "Ticket Number"
+msgstr "Trikties savininkas"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "Trikties numerio formatas"
@@ -24875,7 +25054,7 @@ msgstr "Trikties paleistuko ciklo apsauga - iš viso straipsnių"
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr "Trikties paleistuko ciklo apsauga - straipsnių triktyje"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr "Trikties veiksmai"
@@ -24899,7 +25078,7 @@ msgstr "Trikties sukūrimas"
 msgid "Ticket customer updated successfully."
 msgstr "Trikties klientas atnaujintas."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -24907,7 +25086,7 @@ msgstr "Trikties klientas atnaujintas."
 msgid "Ticket escalation"
 msgstr "Trikties eskalacija"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 #, fuzzy
 #| msgid "5. Ticket Escalation Warning"
@@ -24974,7 +25153,7 @@ msgstr "Trikčių apžvalgos nustatymai išsaugoti."
 msgid "Ticket overviews"
 msgstr "Trikčių apžvalgos"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -25040,6 +25219,19 @@ msgstr ""
 "Trikčių parinkiklyje yra ekspertinių sąlygų. Jeigu išjungsite eksperto "
 "režimą, dalis sąlygų gali būti prarasta."
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Ticket info"
+msgid "Ticket sharing"
+msgstr "Trikties informacija"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 msgid "Ticket tags could not be updated."
 msgstr "Nepavyko atnaujinti trikties žymų."
@@ -25052,7 +25244,7 @@ msgstr "Trikties žymos atnaujintos."
 msgid "Ticket title"
 msgstr "Trikties pavadinimas"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -25194,7 +25386,7 @@ msgid "Tickets bulk edit"
 msgstr "Trikčių masinis redagavimas"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr "Triktys gali būti importuotos tik kai sistema yra importavimo režime."
 
@@ -25465,6 +25657,7 @@ msgstr "Norėdami paleisti peržiūrą, įrašykite pavyzdinį paieškos termin�
 msgid "To work on Tickets."
 msgstr "Dirbantys su triktimis."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -25577,7 +25770,7 @@ msgstr "Visas apskaitytas laikas"
 msgid "Total display of the number of objects in a grouping."
 msgstr "Rodyti objektų kiekį grupėje."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 msgid "Total shouldn't exceed"
 msgstr "Suma neturėtų viršyti"
 
@@ -25635,7 +25828,7 @@ msgstr "Išversti šią dalį į anglų kalbą"
 msgid "Translated by AI, some formatting may be lost."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
 msgstr ""
 
@@ -25708,12 +25901,12 @@ msgid "Trigger"
 msgstr "Paleistukas"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 msgid "Triggered By ID"
 msgstr "Paleidusiojo ID"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 msgid "Triggered By Type"
 msgstr "Paleidusiojo tipas"
 
@@ -25896,13 +26089,13 @@ msgstr ""
 msgid "Two-factor authentication method could not be initiated."
 msgstr "Nepavyko paleisti dviejų veiksnių autentifikacijos metodo."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr "Dviejų veiksnių autentifikacijos metodas ištrintas."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 msgid "Two-factor authentication method was set as default."
 msgstr "Dviejų veiksnių autentifikacijos metodas nustatytas kaip numatytasis."
@@ -25931,7 +26124,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -26029,8 +26222,9 @@ msgid "Unit"
 msgstr "Matas"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 msgid "Unknown"
@@ -26136,7 +26330,7 @@ msgstr "Nematytų pranešimų kiekis"
 msgid "Unselect option"
 msgstr "Atšaukti pasirinkimą"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 msgid "Unset default"
 msgstr "Nunulinti numatytąjį"
 
@@ -26337,7 +26531,7 @@ msgstr "Atnaujinta"
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -26355,7 +26549,7 @@ msgstr "Atnaujinta"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -26598,7 +26792,7 @@ msgstr "Įkėliama…"
 msgid "Usage"
 msgstr "Naudojimas"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 msgid "Usages count"
 msgstr "Naudojimų kiekis"
 
@@ -26632,7 +26826,7 @@ msgstr "Pasirinkti numatytąjį naujoms triktims"
 msgid "Use for semantic search"
 msgstr "Pasirinkti numatytąjį naujoms triktims"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 msgid "Use global default"
 msgstr "Naudoti visuotinius nustatymus"
 
@@ -26970,7 +27164,7 @@ msgstr "Proxy prisijungimo vardas."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Naudotojai"
@@ -26991,6 +27185,16 @@ msgid "Users:"
 msgstr "Naudotojai:"
 
 #: app/assets/javascripts/app/models/organization.coffee
+#, fuzzy
+#| msgid ""
+#| "Using **organizations** you can **group** customers. This has two main "
+#| "benefits:\n"
+#| "\n"
+#| "1. As an **agent** you don't just have an overview of the open tickets "
+#| "for one person but an **overview over their whole organization**.\n"
+#| "2. As a **customer** you can also check the **tickets which your "
+#| "colleagues created** and modify their tickets (if your organization is "
+#| "set to \"shared\", which can be defined per organization)."
 msgid ""
 "Using **organizations** you can **group** customers. This has two main "
 "benefits:\n"
@@ -26998,8 +27202,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 "Naudodami **organizacijas** galite **grupuoti** klientus. Tai suteikia du "
 "pagrindinius privalumus:\n"
@@ -27197,7 +27401,6 @@ msgid "View public knowledge base"
 msgstr "Ištrinti Žinių bazę"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -27303,6 +27506,7 @@ msgstr "Įspėjimo žinutė"
 msgid "Warning title"
 msgstr "Įspėjamo pavadinimas"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 msgid ""
 "We are sorry, it is taking longer than expected to get a slot. Please try "
@@ -27427,7 +27631,7 @@ msgstr "Weibo"
 msgid "Weibo App Credentials"
 msgstr "Weibo programėlės prisijungimai"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr "Pasisveikinimo žinutė rodoma uždarytame pokalbyje. Gali būti HTML."
 
@@ -27512,7 +27716,7 @@ msgstr "Kai sąlygos atitinka"
 msgid "When should the job run?"
 msgstr "Kada turėtų būti paleistas darbas?"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 msgid ""
 "When you turn on debugging by setting the option §debug§ to §true§ the "
 "reason gets printed to the JavaScript console."
@@ -27524,11 +27728,21 @@ msgstr ""
 msgid "Where"
 msgstr "Kur"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr "Kur pridėti pokalbių langą."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr ""
+"Klientai priklausantys tai pačiai organizacijai gali matyti vienas kito "
+"triktis."
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr "Kodėl pokalbių langas nerodomas?"
 
@@ -27707,7 +27921,7 @@ msgstr "Geltona"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -27741,6 +27955,7 @@ msgstr "Jūs neturite prieigos prie šio %s."
 msgid "You are not running this chat session."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "Esate <strong>%s</strong> eilėje."
@@ -27767,6 +27982,11 @@ msgstr "Gaunate šį pranešimą, nes esate šios trikties savininkas."
 #: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Gaunate šį pranešimą, nes esate paminėtas šioje triktyje."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
+msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
 msgid "You can always re-join later."
@@ -28372,13 +28592,33 @@ msgid ""
 "succeeded."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr "Nepavyko išsaugoti jūsų atsiliepimo, bandykite vėliau."
 
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingNewAccessTokenFlyout.vue:143
 msgid "Your personal access token"
 msgstr "Jūsų asmeninis prieigos žetonas"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+#, fuzzy
+#| msgid ""
+#| "Your user role is not allowed to create new tickets. Please contact your "
+#| "administrator."
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr ""
+"Jūsų naudotojo rolė neturi prieigos kurti naujas triktis. Susisiekite su "
+"savo administratoriumi."
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -28664,7 +28904,7 @@ msgstr "@"
 msgid "at least one letter is required"
 msgstr "reikia bent vienos raidės"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr "prisegu,failas,pridedu,prisegamas,prisegtas,failai,prisegti,prisegami"
@@ -28733,7 +28973,7 @@ msgstr "negali būti tėvinės kategorijos subkategorija"
 msgid "chat"
 msgstr "pokalbis"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 msgid "checked checklist item '%s'"
 msgstr "Kontrolinio sąrašo punktas „%s“ pažymėtas kaip baigtas"
 
@@ -28892,7 +29132,7 @@ msgstr "dienos"
 msgid "deactivated"
 msgstr "deaktyvuota"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr "numatytasis"
@@ -28937,12 +29177,12 @@ msgid "disconnect"
 msgstr "atsijungti"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "po tam tikro laiko nebeatidaryti trikties iš naujo, bet kurti naują"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr "nebeatidaryti trikties iš naujo, bet kurti naują"
 
@@ -28983,7 +29223,7 @@ msgstr "juodraštis"
 msgid "drag here to cancel"
 msgstr "tempkite čia, kad atšauktumėte"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 msgid "due"
 msgstr "laikas suėjo"
 
@@ -29024,7 +29264,7 @@ msgstr "redagavau %s"
 msgid "email"
 msgstr "el. paštas"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr "laiškas išsiųstas „%s“"
 
@@ -29108,7 +29348,7 @@ msgstr "agentui atssakyti"
 msgid "forward"
 msgstr "persiųsti"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "nuo"
 
@@ -29284,7 +29524,7 @@ msgid "in range"
 msgstr "ribose"
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -29442,7 +29682,7 @@ msgstr "turi būti %{count} ilgio"
 msgid "is the wrong length (should be 1 character)"
 msgstr "turi būti 1 ženklas"
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr "per ilgas"
 
@@ -29742,11 +29982,11 @@ msgstr "nenustatyta (neapibūdinta)"
 msgid "note"
 msgstr "pastaba"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 msgid "notification sent to '%s'"
 msgstr "pranešimas nusiųstas „%s“"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 msgid "notification sent to '%s' (%s: %s)"
 msgstr "pranešimas nusiųstas „%s“ (%s: %s)"
 
@@ -29838,7 +30078,7 @@ msgstr "valandos ketvirtis(čiai)"
 msgid "reached"
 msgstr "atėjo laikas"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 msgid "reacted with a %s to message from %s '%s'"
 msgstr "sureagavo su %s į žinutę iš %s „%s“"
 
@@ -29877,7 +30117,7 @@ msgstr "pašalinti"
 msgid "remove option"
 msgstr "pašalinti parinktį"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 msgid "removed reaction to message from %s '%s'"
 msgstr "panaikinta reakcija į žinutę iš %s „%s“"
 
@@ -30094,7 +30334,7 @@ msgstr ""
 msgid "then"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 msgid "this ticket was merged into ticket %s"
 msgstr "ši triktis buvo prijungta prie trikties %s"
 
@@ -30103,7 +30343,7 @@ msgstr "ši triktis buvo prijungta prie trikties %s"
 msgid "ticket"
 msgstr "triktis"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 msgid "ticket %s was merged into this ticket"
 msgstr "triktis %s buvo prijungta prie šios trikties"
 
@@ -30143,15 +30383,15 @@ msgstr "stebima"
 msgid "translation,locale,localization"
 msgstr "vertimas,localizacija,lokalė,kalba"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr "Paleistukas „%s“ buvo paleistas, nes suėjo laukimo laikas"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr "Paleistukas „%s“ buvo paleistas, nes triktis buvo eskaluota"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr "Paleistukas „%s“ buvo paleistas, nes triktis tuoj eskaluosis"
 
@@ -30180,7 +30420,7 @@ msgstr "2fa,saugumas,passkey,authenticator,autentifikacija,twofactor"
 msgid "unassign user"
 msgstr "panaikinti naudotojo priskyrimą"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 msgid "unchecked checklist item '%s'"
 msgstr "Kontrolinio sąrašo punktas „%s“ pažymėtas kaip nebaigtas"
 
@@ -30339,6 +30579,16 @@ msgstr "...viso teksto laukelio"
 msgid "∅ Waiting time today"
 msgstr "∅ Laukimo laikas šiandien"
 
+#~ msgid "Shared organization"
+#~ msgstr "Bendrinanti organizacija"
+
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr "Jei nenaudojate jQuery, galite pridėti taip:"
+
+#~ msgid "Location of an external chat.css file."
+#~ msgstr "Išorinio chat.css failo vieta."
+
 #~ msgid "Show notifications"
 #~ msgstr "Rodyti pranešimus"
 
@@ -30492,11 +30742,6 @@ msgstr "∅ Laukimo laikas šiandien"
 #~| msgid "Answer"
 #~ msgid "KB Answer"
 #~ msgstr "Atsakymas"
-
-#, fuzzy
-#~| msgid "Shared organization"
-#~ msgid "Shared with organizations"
-#~ msgstr "Bendrinanti organizacija"
 
 #~ msgid "Invalid permissions, do not lock yourself out."
 #~ msgstr "Netinkami leidimai, neužsiblokuokite savęs."

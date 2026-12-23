@@ -474,7 +474,7 @@ msgstr "أنشأ %s مهمة خصوصية بيانات لحذف معرّف ال�
 msgid "%s created group |%s|"
 msgstr "أنشأ %s المجموعة |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "أنشأ %s المنظمة |%s|"
@@ -738,7 +738,7 @@ msgstr "حدّث %s مهمة خصوصية بيانات لحذف معرّف ال�
 msgid "%s updated group |%s|"
 msgstr "حدّث %s المجموعة |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "حدّث %s المنظمة |%s|"
@@ -991,6 +991,7 @@ msgstr "4 أسابيع"
 msgid "5 hours"
 msgstr "5 ساعات"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1025,7 +1026,7 @@ msgstr "نظام ألوان يستخدم عناصر داكنة اللون على
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "نظام ألوان يستخدم عناصر فاتحة اللون على خلفية داكنة."
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1125,11 +1126,11 @@ msgid "AI"
 msgstr "الذكاء الاصطناعي"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "وكيل الذكاء الاصطناعي"
 
@@ -1192,7 +1193,7 @@ msgstr "مساعد الكتابة بالذكاء الاصطناعي: %s"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1372,7 +1373,7 @@ msgid "Accept next"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "تم رفض الوصول"
 
@@ -1505,7 +1506,7 @@ msgstr "وحدة الوقت المحتسب"
 msgid "Accounts"
 msgstr "الحسابات"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -1899,7 +1900,7 @@ msgstr "إضافة عنوان"
 msgid "Add image"
 msgstr "إضافة صورة"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "إضافة ملاحظة داخلية"
@@ -1909,6 +1910,12 @@ msgstr "إضافة ملاحظة داخلية"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "إضافة رابط"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "إضافة رسالة"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -1929,12 +1936,18 @@ msgstr "إضافة قائمة مرقّمة"
 msgid "Add phone call"
 msgstr "إضافة مكالمة هاتفية"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "إضافة رد"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "إضافة ملاحظة"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 msgid "Add schedule"
@@ -1959,11 +1972,11 @@ msgstr "إضافة شرط فرعي"
 msgid "Add tag"
 msgstr "إضافة وسم"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr "أضف هذه الفئة (class) إلى زر في صفحتك ليفتح الدردشة."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 msgid "Add to existing tags"
 msgstr "الإضافة إلى الوسوم الموجودة"
 
@@ -2191,7 +2204,7 @@ msgstr "دردشة الوكيل"
 msgid "Agent idle timeout"
 msgstr "مهلة خمول الوكيل"
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr "تم تجاوز حد الوكلاء، يرجى التحقق من إعدادات الحساب."
 
@@ -2285,6 +2298,7 @@ msgstr "ستؤخذ جميع الفئات في الاعتبار عند تصنيف
 msgid "All chats have been answered."
 msgstr "تم إنشاء %s من الكائنات."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "جميع الزملاء مشغولون."
@@ -2371,7 +2385,7 @@ msgstr "السماح بتواريخ سابقة"
 msgid "Allow past dates toggle value is required."
 msgstr "قيمة خيار السماح بالتواريخ السابقة مطلوبة."
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr "السماح بإعادة فتح التذاكر خلال مدة محددة."
 
@@ -2475,7 +2489,7 @@ msgstr "حدث خطأ"
 msgid "An error occurred during the operation."
 msgstr "حدث خطأ أثناء العملية."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 msgid "An error occurred while fetching the website preview."
 msgstr "حدث خطأ أثناء جلب معاينة الموقع."
 
@@ -2601,6 +2615,7 @@ msgid "Answer title"
 msgstr "عنوان الإجابة"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "الإجابات"
@@ -2826,7 +2841,7 @@ msgid ""
 "matching objects."
 msgstr "هل تريد بالتأكيد حذف هذا الكائن؟"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 msgid "Are you sure you want to set \"%s\" as default?"
 msgstr "هل أنت متأكد من تعيين \"%s\" كافتراضي؟"
 
@@ -2834,7 +2849,7 @@ msgstr "هل أنت متأكد من تعيين \"%s\" كافتراضي؟"
 msgid "Are you sure you want to stop semantic search?"
 msgstr "هل تريد فعلًا إيقاف البحث الدلالي؟"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr "هل أنت متأكد من إلغاء تعيين \"%s\" كافتراضي؟"
 
@@ -2987,12 +3002,12 @@ msgstr "الرسائل المراد تحليلها"
 msgid "Articles"
 msgstr "الرسالة"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr "تعيين المتابعات"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr "إعادة تكليف آخر وكيل بالمتابعة."
 
@@ -3009,7 +3024,7 @@ msgstr "تعيين أدوار التسجيل"
 msgid "Assign tickets"
 msgstr "تعيين التذاكر"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "تعيين المستخدمين بناءً على نطاق المستخدم."
 
@@ -3026,7 +3041,7 @@ msgstr "المكلَّف"
 msgid "Assignees"
 msgstr "المكلَّفون"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr "مهلة التعيين"
 
@@ -3036,7 +3051,7 @@ msgid "Assignment timeout"
 msgstr "مهلة التعيين"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -3044,7 +3059,7 @@ msgstr ""
 "مهلة التعيين بالدقائق إذا لم يكن الوكيل المعيّن يعمل على التذكرة. ستظهر "
 "التذكرة كغير معيّنة."
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3064,7 +3079,7 @@ msgstr "يلزم وجود قاعدة مطابقة واحدة على الأقل،
 msgid "At least one object must be selected."
 msgstr "يجب تحديد عنصر واحد على الأقل."
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr "يجب أن يملك مستخدم واحد على الأقل صلاحيات المسؤول."
 
@@ -3367,7 +3382,7 @@ msgstr ""
 "إثراء عملائك ومنظماتك تلقائياً بمعلومات حديثة ومحدّثة. ربط البيانات مباشرة "
 "بحقول الكائن."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3417,7 +3432,7 @@ msgstr ""
 msgid "Available packages"
 msgstr "الحزم المتاحة"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3591,6 +3606,7 @@ msgstr "الإعدادات الأساسية"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3611,7 +3627,7 @@ msgstr ""
 "موجودة تغطي حل هذه التذكرة."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr "قبل الإشارة إلى مستخدم، يرجى اختيار مجموعة."
 
@@ -3704,7 +3720,9 @@ msgstr "العلامة التجارية"
 msgid "Breadcrumb navigation"
 msgstr "مسار التنقل"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "المتصفح"
 
@@ -3829,7 +3847,13 @@ msgstr "CMDB لتوثيق العلاقات المعقدة لمكونات الش�
 msgid "CSRF token verification failed."
 msgstr "فشل التحقق من رمز CSRF."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4098,6 +4122,7 @@ msgstr "التقاط بالكاميرا"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "الفئات"
 
@@ -4198,7 +4223,7 @@ msgstr "تغيير اللغة"
 msgid "Change order"
 msgstr "تغيير الترتيب"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 msgid "Change password"
 msgstr "تغيير كلمة المرور"
 
@@ -4331,6 +4356,7 @@ msgstr "عنوان الدردشة"
 msgid "Chat availability"
 msgstr "توجد مسودة"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4365,7 +4391,7 @@ msgstr "جلسة الدردشة"
 msgid "Chat settings"
 msgstr "إعدادات المكالمات"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr "الدردشات"
 
@@ -4409,7 +4435,7 @@ msgstr "حدد البند"
 msgid "Checklist"
 msgstr "قائمة التحقق"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 msgid "Checklist Item"
 msgstr "عنصر قائمة التحقق"
 
@@ -4502,7 +4528,7 @@ msgstr "اختر المجموعة التي ستتم إضافة الرسائل إ
 msgid "Choose the group to which page posts will get added."
 msgstr "اختر المجموعة التي ستتم إضافة منشورات الصفحة إليها."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -4701,7 +4727,7 @@ msgstr "انقر هنا"
 msgid "Click here to set up a two-factor authentication method."
 msgstr "اضغط هنا لإعداد طريقة المصادقة الثنائية."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr "انقر للتعديل…"
 
@@ -4903,7 +4929,7 @@ msgstr "لا يُسمح بالفواصل والنجوم في الاسم."
 msgid "Comment"
 msgstr "التعليق"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 msgid "Comments"
 msgstr "التعليقات"
 
@@ -4942,6 +4968,7 @@ msgstr "إكمال الترجمات"
 msgid "Completed Tasks"
 msgstr "المهام المكتملة"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "اكتب رسالتك…"
@@ -5025,7 +5052,7 @@ msgstr ""
 "مهام التعرف الضوئي على الحروف (OCR)، مع بقاء استخدامه متاحًا لميزات الذكاء "
 "الاصطناعي الأخرى."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5058,7 +5085,7 @@ msgstr "مربع حوار التأكيد"
 msgid "Confirm merge"
 msgstr "تأكيد الدمج"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 msgid "Confirm new password"
 msgstr "تأكيد كلمة المرور الجديدة"
 
@@ -5103,7 +5130,7 @@ msgstr "مربع حوار التأكيد/الإرسال"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5171,6 +5198,7 @@ msgstr "متصل"
 msgid "Connected."
 msgstr "تم الاتصال."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "جارٍ الاتصال"
@@ -5184,11 +5212,13 @@ msgstr "جارٍ الاتصال …"
 msgid "Connection failed."
 msgstr "فشل الاتصال."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr "انقطع الاتصال"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5211,7 +5241,7 @@ msgstr "تواصل مع المسؤول إذا واجهت أي مشكلة في ت
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "المحتوى"
 
@@ -5265,7 +5295,7 @@ msgstr "المحتويات"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr "السياق"
 
@@ -5322,6 +5352,7 @@ msgstr "المساهمة في الترجمات"
 msgid "Conversation Summary"
 msgstr "ملخص المحادثة"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5363,7 +5394,7 @@ msgstr "نسخ الرابط الدائم للرسالة"
 msgid "Copy category title"
 msgstr "نسخ عنوان الفئة"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 msgid "Copy codes"
 msgstr "نسخ الرموز"
 
@@ -5497,7 +5528,7 @@ msgstr "تعذّرت إزالة جميع طرق المصادقة الثنائي�
 msgid "Could not remove the two-factor authentication method for this user."
 msgstr "تعذرت إزالة طريقة المصادقة الثنائية لهذا المستخدم."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr "تعذّرت إزالة طريقة المصادقة الثنائية"
 
@@ -5511,7 +5542,7 @@ msgid ""
 "Could not send user verification email because import_mode setting is on."
 msgstr "تعذّر إرسال رسالة التحقق إلى المستخدم لأن إعداد import_mode مفعّل."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 msgid "Could not set two-factor authentication method as default"
 msgstr "تعذر تعيين طريقة المصادقة الثنائية كافتراضية"
@@ -5770,7 +5801,7 @@ msgstr "الرسالة المنشأة"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr "تاريخ الإنشاء"
 
@@ -5789,7 +5820,7 @@ msgstr "الرسالة الداخلية المنشأة"
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -5818,7 +5849,7 @@ msgstr "تاريخ الإنشاء:"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -5896,7 +5927,7 @@ msgstr "المستخدم الحالي"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "كلمة المرور الحالية"
 
@@ -6063,11 +6094,6 @@ msgid ""
 "rollback possible."
 msgstr ""
 "سيتم حذف تذاكر العميل الخاصة بالمستخدم عند تنفيذ المهمة. لا يمكن التراجع."
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr "يمكن لعملاء المنظمة عرض عناصر بعضهم."
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6274,7 +6300,7 @@ msgstr "التكوين"
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6411,7 +6437,7 @@ msgstr ""
 "وبذلك يستطيع Zammad دعم وكلائك بعرض إدخالات المكالمات والإشعارات ذات الصلة "
 "فقط."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr "حدد قواعد إضافة الوسوم في النظام."
 
@@ -7423,7 +7449,7 @@ msgstr "تحدد أدوار المستخدمين التي ستتلقى تحذي�
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -7667,7 +7693,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -7935,7 +7961,7 @@ msgstr "قطع الاتصال"
 msgid "Disconnected"
 msgstr "متصل"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 msgid "Dislikes count"
 msgstr "عدد مرات عدم الإعجاب"
 
@@ -8008,7 +8034,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "هل تريد فعلاً حذف هذه المسودة؟"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "هل تريد فعلاً حذف هذا الكائن؟"
 
@@ -8032,6 +8058,11 @@ msgstr "هل تريد المتابعة؟"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "هل ترغب في معالجتها قبل إغلاق هذه التذكرة؟"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8047,7 +8078,7 @@ msgstr "غير موجود"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "نطاق"
 
@@ -8056,7 +8087,7 @@ msgstr "نطاق"
 msgid "Domain Alias"
 msgstr "اسم نطاق مستعار"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr "التعيين حسب النطاق"
 
@@ -8070,7 +8101,7 @@ msgid "Don't synchronize"
 msgstr "عدم المزامنة"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8372,7 +8403,7 @@ msgstr "تعديل إجابة قاعدة المعرفة"
 msgid "Edit mask"
 msgstr "شاشة التعديل"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 msgid "Edit organization"
@@ -8471,7 +8502,7 @@ msgstr "يجب إعداد Elasticsearch!"
 msgid "Elasticsearch version"
 msgstr "إصدار Elasticsearch"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -8562,7 +8593,7 @@ msgstr "حساب البريد الإلكتروني"
 msgid "Email address"
 msgstr "عنوان البريد الإلكتروني"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr "عنوان البريد الإلكتروني '%{email}' مستخدم بالفعل لدى مستخدم آخر."
 
@@ -8965,7 +8996,7 @@ msgstr ""
 "ترويسات المصادقة (%s، %s، %s). اتركه فارغًا لقبولها من أي عنوان IP (غير موصى "
 "به في بيئة الإنتاج)."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr "تمكين تسجيل الأحداث في وحدة التحكم."
 
@@ -9277,7 +9308,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr "أدخل رمز API الخاص بـ Zendesk الذي حصلت عليه من واجهة الإدارة."
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr "أدخل كلمة المرور الحالية، ثم كلمة المرور الجديدة وأكّدها."
 
@@ -9493,6 +9524,10 @@ msgstr ""
 "مهما كان الغرض، يمكنك تحقيقه عبر المحفزات: وهي إجراءات ترصد تغييرات معينة في "
 "التذاكر ثم تُنفَّذ كلما حدثت تلك التغييرات."
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr "ملف CSV نموذجي للتنزيل."
@@ -9632,6 +9667,11 @@ msgstr "تنتهي الصلاحية"
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:14
 msgid "Expires at"
 msgstr "تاريخ انتهاء الصلاحية"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr ""
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -10003,12 +10043,12 @@ msgid "Follow up to all"
 msgstr "متابعة للجميع"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr "إمكانية المتابعة على التذكرة المغلقة من عدمها."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr "المتابعة ممكنة"
 
@@ -10089,7 +10129,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10321,7 +10361,7 @@ msgstr "البوابة"
 msgid "General communication error, maybe internet is not available!"
 msgstr "خطأ عام في الاتصال، قد يكون الإنترنت غير متاح!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr "مبادئ الوسم العامة"
 
@@ -10343,7 +10383,7 @@ msgstr "إنشاء رمز وصول"
 msgid "Generate knowledge base answer from this ticket"
 msgstr "إنشاء إجابة لقاعدة المعرفة من هذه التذكرة"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 msgid "Generate recovery codes"
@@ -10357,7 +10397,7 @@ msgstr "إنشاء رموز الاسترداد: %s"
 msgid "Generate user-based stats."
 msgstr "إنشاء إحصاءات المستخدمين."
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 msgid "Generating recovery codes…"
 msgstr "جارٍ إنشاء رموز الاسترداد…"
 
@@ -11060,7 +11100,7 @@ msgstr "تلميح عند إضافة رسالة إلى تذكرة موجودة."
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11243,7 +11283,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "المعرّف"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr "معرّف موضوع الدردشة."
 
@@ -11263,16 +11303,6 @@ msgstr ""
 "إذا وُجد مستخدم في مصدرين (أو أكثر) من مصادر LDAP المُعدّة، فستكون الأولوية "
 "لآخر مزامنة."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
-msgstr ""
-"إذا ترك فارغًا، يتم اكتشاف المضيف تلقائيًا، وهو في هذه الحالة %s. يقرأ "
-"الاكتشاف التلقائي المضيف من وسم <script>. إذا لم يتم تضمينه عبر وسم <script> "
-"فيلزم تحديد المضيف."
-
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/monit.coffee:7
@@ -11291,13 +11321,6 @@ msgstr "إذا كان المرسل وكيلًا، يُعيَّن أول مستخ
 #: db/seeds/settings.rb:3639
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr "إذا طابق هذا التعبير النمطي، فلن يُرسل أي إشعار إلى المرسل."
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr ""
-"إذا لم تكن تستخدم jQuery في موقعك الإلكتروني، فيمكنك إضافتها على النحو "
-"التالي:"
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -11355,7 +11378,7 @@ msgstr ""
 "لنقل المرفقات المخزنة مسبقًا من واجهة تخزين إلى أخرى، نفّذ مهمة rails/rake "
 "التالية."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -11692,11 +11715,9 @@ msgid "Info: %s"
 msgstr "معلومات: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -11979,15 +12000,15 @@ msgstr "ملف المعالج التلقائي غير صالح."
 msgid "Invalid bot information from Telegram."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr "client_id غير صالح في حلقة الاستلام!"
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr "تم استلام client_id غير صالح!"
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr "بريد إلكتروني غير صالح '%{email}'"
 
@@ -12426,7 +12447,7 @@ msgstr ""
 "لم يتم العثور على إجابة قاعدة المعرفة ذات المعرّف المحدد. يرجى التحقق من صحة "
 "الرابط."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 msgid "Knowledge base articles"
 msgstr "مقالات قاعدة المعرفة"
 
@@ -12708,7 +12729,7 @@ msgstr "LibreTranslate"
 msgid "Light"
 msgstr "فاتح"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 msgid "Likes count"
 msgstr "عدد الإعجابات"
 
@@ -13000,15 +13021,19 @@ msgstr "توطين تغييرات التنفيذ"
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "الموقع"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
-msgstr "موقع ملف chat.css خارجي."
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
+msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
 msgid "Log in to %s"
@@ -13099,7 +13124,7 @@ msgid "Machine-translated, some formatting may be lost."
 msgstr "ترجمة آلية، وقد يتأثر بعض التنسيق."
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "ماكرو"
 
@@ -13488,7 +13513,7 @@ msgstr "إدارة إعدادات الإشعارات"
 msgid "Management"
 msgstr "الإدارة"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "فتح الدردشة يدويًا"
 
@@ -13678,6 +13703,7 @@ msgstr "تم تنزيل الوسائط بنجاح."
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "الأعضاء"
 
@@ -13999,7 +14025,7 @@ msgstr "المزاج"
 msgid "More information can be found here."
 msgstr "يمكن الاطلاع على مزيد من المعلومات هنا."
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr "لا يُسمح بأكثر من 250 منظمة ثانوية."
 
@@ -14008,6 +14034,8 @@ msgid "More ticket overviews"
 msgstr "المزيد من النظرات العامة للتذاكر"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "أحدث نشاط"
@@ -14241,7 +14269,7 @@ msgstr "هل تحتاج إلى مساعدة؟ راجع وثائق Zammad للح�
 msgid "Need session_id."
 msgstr "session_id مطلوب."
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr "يلزم تمرير user_id أو organization_id كمعامل"
 
@@ -14473,7 +14501,7 @@ msgid "New organizations are shared."
 msgstr "المنظمات الجديدة مشتركة."
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "كلمة مرور جديدة"
 
@@ -14486,7 +14514,7 @@ msgstr "رمز وصول شخصي جديد"
 msgid "New tab"
 msgstr "تبويب جديد"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 msgid "New tags strategy"
 msgstr "استراتيجية الوسوم الجديدة"
 
@@ -14494,7 +14522,7 @@ msgstr "استراتيجية الوسوم الجديدة"
 msgid "New text module"
 msgstr "وحدة نص جديدة"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -14917,6 +14945,12 @@ msgstr "لا توجد ماكروهات متاحة للتذاكر المحددة"
 msgid "No macros available."
 msgstr "لا توجد ماكروهات متاحة."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No tags added yet."
+msgid "No members added yet."
+msgstr "لم تُضف وسوم بعد."
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
 msgstr "لم يتم العثور على أعضاء"
@@ -14949,6 +14983,13 @@ msgstr ""
 #| msgid "Reporting"
 msgid "No rating"
 msgstr "إعداد التقارير"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+#, fuzzy
+#| msgid "No translation available for this locale"
+msgid "No reason is available for this change."
+msgstr "لا تتوفر ترجمة لهذه اللغة"
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 msgid "No recent searches"
@@ -14990,6 +15031,12 @@ msgstr "لم يتم العثور على نتائج"
 msgid "No results were found."
 msgstr "لا توجد نتائج."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No links added yet."
+msgid "No roles added yet."
+msgstr "لم تُضف روابط بعد."
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 msgid "No search results for this query."
@@ -15021,8 +15068,8 @@ msgstr "لا توجد مسودات مشتركة بعد"
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr "لم يتم إرسال بيانات المصدر!"
 
@@ -15140,7 +15187,8 @@ msgstr "لا، شكرًا"
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "لا شيء"
 
@@ -15217,7 +15265,7 @@ msgstr "غير متوفر في اللغة المختارة"
 msgid "Not configured"
 msgstr "غير مكوَّن"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -15413,11 +15461,11 @@ msgstr ""
 "عدد رموز الإدخال التي يقبلها نموذج التضمين دفعة واحدة. يُعبَّأ تلقائياً عندما "
 "يكون حد النموذج معروفاً."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 msgid "Number of tags"
 msgstr "عدد الوسوم"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr "عدد الوسوم التي يمكن لوكيل الذكاء الاصطناعي تعيينها."
 
@@ -15449,6 +15497,7 @@ msgstr "انتهت صلاحية رمز OAuth2!"
 msgid "OCR Model"
 msgstr "نموذج OCR"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -15543,6 +15592,7 @@ msgstr "أكتوبر"
 msgid "October"
 msgstr "أكتوبر"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "غير متصل"
@@ -15561,12 +15611,12 @@ msgid "On %s, %s wrote:"
 msgstr "في %s، كتب %s:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr "عند فتح تفاصيل التذكرة"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr "عند تفعيل الشريط الجانبي لملخص التذكرة"
 
@@ -15597,8 +15647,9 @@ msgid ""
 msgstr ""
 "خادم فيديو مستضاف ذاتيًا واحد أو أكثر غير صالح. يرجى التحقق من أسماء المضيفين."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -15641,6 +15692,12 @@ msgstr "التشفير فقط"
 msgid "Only Signing"
 msgstr "التوقيع فقط"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -15657,12 +15714,18 @@ msgstr "متاح فقط للمستخدمين الذين ينوبون عن مست
 msgid "Only available for users with shared organizations"
 msgstr "متاح فقط للمستخدمين المنتمين إلى منظمات مشتركة"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr "يمكن للعملاء في المؤسسة عرض العناصر الأخرى."
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
 msgstr "يجب تثبيت الحزم من مصادر معروفة وموثوقة ومتحقق منها فقط."
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -15852,7 +15915,7 @@ msgid "Operating system"
 msgstr "نظام التشغيل"
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -15963,8 +16026,8 @@ msgstr "اسم المنظمة"
 msgid "Organization Support"
 msgstr "دعم المنظمة"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 msgid "Organization could not be updated."
 msgstr "تعذر تحديث المنظمة."
 
@@ -16050,6 +16113,13 @@ msgstr "الترجمة الأصلية"
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:103
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
+msgstr "إعدادات أخرى"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+#, fuzzy
+#| msgid "Other Settings"
+msgid "Other sessions"
 msgstr "إعدادات أخرى"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
@@ -16292,7 +16362,7 @@ msgstr "الأصل"
 msgid "Parent category"
 msgstr "الفئة الرئيسية"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 msgid "Parent group"
 msgstr "المجموعة الأم"
 
@@ -16335,19 +16405,26 @@ msgstr "الوصول إلى كلمة المرور"
 msgid "Password Login"
 msgstr "تسجيل الدخول بكلمة المرور"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr "عطّل المسؤول إمكانية تغيير كلمة المرور."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+#, fuzzy
+#| msgid "has changed"
+msgid "Password changed"
+msgstr "تغير"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr "تم تغيير كلمة المرور بنجاح!"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 msgid "Password changed successfully."
 msgstr "تم تغيير كلمة المرور بنجاح."
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 msgid "Password could not be changed."
 msgstr "تعذر تغيير كلمة المرور."
 
@@ -16417,7 +16494,7 @@ msgid "Paste key"
 msgstr "لصق المفتاح"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 msgid "Payload"
 msgstr "الحمولة (Payload)"
 
@@ -16448,6 +16525,16 @@ msgstr "معلّق حتى"
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
 msgstr "الأشخاص الذين ينشئون تذاكر يطلبون المساعدة."
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "تذكرني"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
+msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
 msgid "Perform actions"
@@ -16819,7 +16906,7 @@ msgstr "ملاحظات إيجابية"
 msgid "PostgresSQL server version"
 msgstr "إصدار خادم PostgresSQL"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr "مرشح مدير البريد"
@@ -16968,7 +17055,7 @@ msgstr "التذاكر المملوكة سابقًا (%s في المجموع):"
 msgid "Print"
 msgstr "طباعة"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 msgid "Print codes"
 msgstr "طباعة الرموز"
 
@@ -16995,7 +17082,7 @@ msgstr "أيقونة الأولوية"
 msgid "Priority rules"
 msgstr "قواعد الأولوية"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 msgid "Priority tagging rules"
 msgstr "قواعد وسم الأولوية"
 
@@ -17312,7 +17399,7 @@ msgstr "تم تجاوز الحد المسموح من الطلبات - يرجى �
 msgid "Rating can only be set once"
 msgstr "لا يمكن تعيين التقييم إلا مرة واحدة"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -17520,7 +17607,7 @@ msgid "Regenerate recovery codes"
 msgstr "إعادة إنشاء رموز الاسترداد"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 msgid "Regeneration Of ID"
 msgstr "معرف إعادة التوليد"
 
@@ -17730,6 +17817,12 @@ msgstr "إزالة العنصر"
 msgid "Remove link"
 msgstr "إزالة الرابط"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove item"
+msgid "Remove member"
+msgstr "إزالة العنصر"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 msgid "Remove method"
 msgstr "إزالة الطريقة"
@@ -17737,6 +17830,12 @@ msgstr "إزالة الطريقة"
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover/NotificationList/NotificationItem.vue:84
 msgid "Remove notification"
 msgstr "إزالة الإشعار"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "إزالة الكل"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -17760,7 +17859,7 @@ msgstr "إزالة هذا التغيير المجدول للظهور"
 msgid "Remove this tag"
 msgstr "إزالة هذا الوسم"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 msgid "Remove two-factor authentication"
 msgstr "إزالة المصادقة الثنائية"
 
@@ -17792,7 +17891,7 @@ msgstr "يزيل أي ارتباط تشعبي"
 msgid "Removes the formatting"
 msgstr "يزيل التنسيق"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr "يزيل الظلال للحصول على مظهر مسطح."
 
@@ -17830,7 +17929,7 @@ msgid "Reopening rate"
 msgstr "معدل إعادة الفتح"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 msgid "Reopening time in days"
 msgstr "مدة إعادة الفتح بالأيام"
 
@@ -17844,7 +17943,7 @@ msgstr "إعادة الترتيب"
 msgid "Replace element"
 msgstr "استبدال عنصر"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 msgid "Replace existing tags with"
 msgstr "استبدال الوسوم الموجودة بـ"
 
@@ -17947,7 +18046,6 @@ msgstr "المعامل المطلوب 'downloadBackendSelected' مفقود."
 msgid "Required parameter 'profile' is missing."
 msgstr "المعامل المطلوب 'profile' مفقود."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "المتطلبات"
@@ -18250,7 +18348,9 @@ msgid "Role description"
 msgstr "وصف الدور"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "الأدوار"
@@ -18602,7 +18702,7 @@ msgstr "تمت إزالة التغيير المجدول للظهور بنجاح.
 msgid "Scheduled visibility: %s"
 msgstr "الظهور المجدول: %s"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -18653,6 +18753,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "مرر لأسفل لعرض %s رد جديد"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -18668,7 +18769,7 @@ msgstr "التمرير إلى النهاية"
 msgid "Scroll to start"
 msgstr "التمرير إلى البداية"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 msgid "Scroll to unread article"
 msgstr "الانتقال إلى الرسالة غير المقروءة"
 
@@ -18941,18 +19042,18 @@ msgstr "بحث…"
 msgid "Secondary organizations"
 msgstr "المنظمات الثانوية"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
 msgstr "لا يُسمح بالمنظمات الثانوية إلا عند تحديد المنظمة الأساسية."
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr "لا يمكن أن تتضمن المنظمات الثانوية المنظمة الأساسية."
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 #, fuzzy
 #| msgid "Secondary organizations cannot include the primary organization."
 msgid "Secondary organizations cannot include the same organization twice."
@@ -19154,6 +19255,12 @@ msgstr "حدد عنصرًا"
 msgid "Select locale…"
 msgstr "اختر اللغة والمنطقة…"
 
+#: app/assets/javascripts/app/models/organization.coffee:9
+#, fuzzy
+#| msgid "At least one user needs to have admin permissions."
+msgid "Select members for shared permissions"
+msgstr "يجب أن يملك مستخدم واحد على الأقل صلاحيات المسؤول."
+
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 #, fuzzy
 #| msgid "Unseen notifications count"
@@ -19275,6 +19382,7 @@ msgstr "سيتوقف البحث الدلالي عن العمل إلى حين ا�
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -19375,7 +19483,7 @@ msgstr "المرسل بناءً على ترويسة Reply-To"
 msgid "Sender of last article"
 msgstr "مرسل آخر رسالة"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 msgid "Sending Email Address"
 msgstr "عنوان البريد الإلكتروني للإرسال"
 
@@ -19482,7 +19590,7 @@ msgid "Set as Default"
 msgstr "تعيين كافتراضي"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 msgid "Set as default"
@@ -19638,7 +19746,7 @@ msgstr "مشترك"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 msgid "Shared Drafts"
 msgstr "المسودات المشتركة"
 
@@ -19688,16 +19796,25 @@ msgstr "المسودات المشتركة مفعّلة"
 msgid "Shared mailbox"
 msgstr "صندوق بريد مشترك"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "منظمة مشتركة"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 msgid "Shared organizations"
 msgstr "المنظمات المشتركة"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with members"
+msgstr "منظمة مشتركة"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with roles"
+msgstr "منظمة مشتركة"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
 msgid "Sharing draft…"
@@ -19763,7 +19880,7 @@ msgstr "إظهار المفتاح السري لتطبيق المصادقة"
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr "إظهار أرقام الأسابيع في منتقي حقول التاريخ/التاريخ والوقت"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr "إظهار الدردشة تلقائياً"
 
@@ -19829,7 +19946,7 @@ msgid ""
 msgstr ""
 "إظهار زر التبديل (BETA) بين الواجهة القديمة والجديدة في قائمة التنقل الرئيسية"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr "عرض الدردشة عند الجاهزية."
 
@@ -19964,6 +20081,11 @@ msgstr ""
 msgid "Sign out"
 msgstr "تسجيل الخروج"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr ""
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
 msgid "Sign system notification emails"
@@ -19985,7 +20107,7 @@ msgstr "التوقيع:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "التوقيع"
 
@@ -20014,6 +20136,11 @@ msgstr "موقّعة"
 #: db/seeds/settings.rb:2073
 msgid "Signing & Encrypting"
 msgstr "التوقيع والتشفير"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr ""
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 msgid "Signup Screen"
@@ -20056,11 +20183,13 @@ msgstr "Sina Weibo"
 msgid "Sina Weibo Open Portal"
 msgstr "بوابة Sina Weibo المفتوحة"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr "نظرًا لعدم ردكم خلال آخر %s دقيقة، تم إغلاق محادثتكم."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
@@ -20314,6 +20443,7 @@ msgstr "فتح نافذة منبثقة للنموذج."
 msgid "Start new"
 msgstr "ابدأ من جديد"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -20335,12 +20465,12 @@ msgstr "ابدأ الكتابة أو طبّق عوامل التصفية للحص
 msgid "Start typing to find the ticket to merge into."
 msgstr "ابدأ الكتابة للعثور على التذكرة المراد الدمج فيها."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 msgid "Start typing to search for text modules…"
 msgstr "ابدأ الكتابة للبحث عن وحدات النص…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "ابدأ الكتابة للبحث عن المستخدمين…"
 
@@ -20348,7 +20478,7 @@ msgstr "ابدأ الكتابة للبحث عن المستخدمين…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "ابدأ الكتابة للبحث في قاعدة المعرفة…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 msgid "Start typing to search in knowledge base…"
 msgstr "ابدأ الكتابة للبحث في قاعدة المعرفة…"
 
@@ -20421,6 +20551,12 @@ msgstr "الحالة"
 msgid "State icon"
 msgstr "أيقونة الحالة"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#, fuzzy
+#| msgid "State icon"
+msgid "Stated Reason"
+msgstr "أيقونة الحالة"
+
 #: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr "واجهة الإحصاءات"
@@ -20458,6 +20594,13 @@ msgstr "الحالة:"
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "البقاء في علامة التبويب"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+#, fuzzy
+#| msgid "Not Assigned"
+msgid "Stay signed in"
+msgstr "غير مكلَّف"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -20681,7 +20824,7 @@ msgid "Summarize section to about half its current size"
 msgstr "تلخيص القسم إلى نحو نصف حجمه الحالي"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 msgid "Summary Generation"
 msgstr "إنشاء الملخص"
 
@@ -20767,8 +20910,8 @@ msgstr "مزامنة مع الحاسوب"
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -20863,7 +21006,7 @@ msgstr "الوسم \"%s\" موجود مسبقًا."
 msgid "Tag added successfully."
 msgstr "تمت إضافة الوسم بنجاح."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 msgid "Tag assignment mode"
 msgstr "وضع تعيين الوسوم"
 
@@ -21054,7 +21197,7 @@ msgstr "النص مفقود"
 msgid "Text module"
 msgstr "وحدة نص"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "وحدات النص"
 
@@ -21108,7 +21251,7 @@ msgstr "شكرًا للانضمام. تم إرسال بريد إلكتروني �
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr "شكرًا على ملاحظاتك. هل يمكنك توضيح الخطأ الذي حدث؟"
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr "السمة \"Pending till\" مطلوبة لإجراء الحالة المحدد."
@@ -21150,7 +21293,7 @@ msgstr ""
 "تهيئة مزوّد الذكاء الاصطناعي معطلة. يرجى إعداد مزوّد واحد على الأقل في |الذكاء "
 "الاصطناعي > المزوّدون| قبل المتابعة. %l"
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr "تعذر العثور على رمز API."
 
@@ -21307,6 +21450,21 @@ msgstr "تعذر إنشاء رمز الوصول."
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:160
 msgid "The account link was successfully removed!"
 msgstr "تمت إزالة ربط الحساب بنجاح!"
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+#, fuzzy
+#| msgid ""
+#| "If left empty, the host gets auto-detected - in this case %s. The auto-"
+#| "detection reads out the host from the <script> tag. If you don't include "
+#| "it via a <script> tag you need to specify the host."
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+"إذا ترك فارغًا، يتم اكتشاف المضيف تلقائيًا، وهو في هذه الحالة %s. يقرأ "
+"الاكتشاف التلقائي المضيف من وسم <script>. إذا لم يتم تضمينه عبر وسم <script> "
+"فيلزم تحديد المضيف."
 
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
@@ -21480,7 +21638,7 @@ msgstr "تعذر تحديد الصورة الرمزية."
 msgid "The avatar could not be uploaded."
 msgstr "تعذر رفع الصورة الرمزية."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -21623,7 +21781,7 @@ msgstr "تعذرت إزالة الوسم."
 msgid "The chat could not be transferred."
 msgstr "تعذّر حفظ التغييرات."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "تم إيقاف الدردشة."
 
@@ -21633,7 +21791,7 @@ msgstr "تم إيقاف الدردشة."
 msgid "The chat settings could not be loaded."
 msgstr "تعذر تحديث الإعداد."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid ""
 "The chat will show up once the connection to the server got established and "
 "if there is an operator online to chat with."
@@ -21818,7 +21976,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr "الفاصل بين TicketHook ورقم التذكرة، مثل: ': '."
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 msgid "The download could not be started. Please try again later."
 msgstr "تعذر بدء التنزيل. يرجى المحاولة لاحقًا."
 
@@ -22127,6 +22285,7 @@ msgid "The login is not possible."
 msgstr "تسجيل الدخول غير ممكن."
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 #, fuzzy
 #| msgid "The issue could not be saved."
 msgid "The message must not be empty."
@@ -22226,7 +22385,7 @@ msgstr "العنصر الأصل يمنح هذا الدور صلاحية التح
 msgid "The parent denies this role access."
 msgstr "العنصر الأصل يمنع هذا الدور من الوصول."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
 msgstr "تعذّر تعيين كلمة المرور. يرجى التواصل مع المسؤول."
@@ -22256,7 +22415,7 @@ msgid ""
 "The preview cannot be generated. The format is corrupted or not supported."
 msgstr "تعذر إنشاء المعاينة. التنسيق تالف أو غير مدعوم."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -22420,7 +22579,7 @@ msgstr "تم تجاوز الحد المسموح به للطلبات في هذه 
 msgid "The requested %s could not be found."
 msgstr "تعذر العثور على %s المطلوب."
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr "القيمة المطلوبة '%{attribute}' للمفتاح %{key}، %{inner} مفقودة!"
 
@@ -22428,7 +22587,7 @@ msgstr "القيمة المطلوبة '%{attribute}' للمفتاح %{key}، %{i
 msgid "The required PGP passphrase is missing."
 msgstr "عبارة مرور PGP المطلوبة مفقودة."
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr "الخاصية المطلوبة 'email' مفقودة."
@@ -22500,7 +22659,7 @@ msgstr "المعامل المطلوب 'group_id' غير صالح."
 msgid "The required parameter 'group_id' is missing."
 msgstr "المعامل المطلوب 'group_id' مفقود."
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr "المعامل المطلوب 'id' مفقود."
 
@@ -22520,7 +22679,7 @@ msgstr "المعامل المطلوب 'locale' مفقود."
 msgid "The required parameter 'logout_token' is missing."
 msgstr "المعامل المطلوب 'logout_token' مفقود."
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr "المعامل المطلوب 'name' مفقود."
 
@@ -22532,7 +22691,7 @@ msgstr "المعامل المطلوب 'options.adapter' مفقود."
 msgid "The required parameter 'params' is missing."
 msgstr "المعامل المطلوب 'params' مفقود."
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr "المعامل المطلوب 'password' مفقود."
 
@@ -22548,7 +22707,7 @@ msgstr "المعامل المطلوب 'payload->screen' مفقود."
 msgid "The required parameter 'permission' is missing."
 msgstr "المعامل المطلوب 'permission' مفقود."
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr "المعامل المطلوب 'signup' مفقود."
 
@@ -22597,7 +22756,7 @@ msgstr "فشلت محاولة تنزيل المرفق مجددًا."
 msgid "The retried security process failed!"
 msgstr "فشلت إعادة محاولة العملية الأمنية!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr "تُرشد القواعد وكيل الذكاء الاصطناعي إلى كيفية استخدام الوسوم في النظام."
 
@@ -22620,7 +22779,7 @@ msgstr ""
 "للنص المستخرج. احرص على تضمين بعض الأمثلة على التنسيقات وأي تعليمات إضافية "
 "لازمة."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -22740,7 +22899,7 @@ msgstr "سيُطبَّق وضع الترتيب المحفوظ هنا على ال
 msgid "The sorting mode you save here will apply to categories added later."
 msgstr "سيُطبَّق وضع الترتيب المحفوظ هنا على الفئات التي تُضاف لاحقًا."
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 msgid "The source ticket could not be found."
 msgstr "تعذّر العثور على التذكرة المصدر."
 
@@ -22831,7 +22990,19 @@ msgstr "تعذرت إضافة الوسم."
 msgid "The tag could not be removed."
 msgstr "تعذرت إزالة الوسم."
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "The tag could not be removed."
+msgid "The tag could not be renamed."
+msgstr "تعذرت إزالة الوسم."
+
+#: app/controllers/tickets_controller.rb:371
 msgid "The target ticket number could not be found."
 msgstr "تعذّر العثور على رقم التذكرة الهدف."
 
@@ -23088,11 +23259,11 @@ msgstr "لا توجد جهات مصادقة خارجية مفعّلة."
 msgid "There are no enabled two-factor authentication methods."
 msgstr "لا توجد طرق مصادقة ثنائية مفعّلة."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr "هناك عدة أسباب محتملة لعدم ظهور الدردشة:"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "هناك عدد كبير جدًا من الأشخاص في طابور الدردشة."
 
@@ -23126,7 +23297,7 @@ msgstr "يوجد محتوى حالي. هل تريد استبداله؟"
 msgid "There is no Google app configured."
 msgstr "لم يتم إعداد تطبيق Google."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "لا يوجد وكيل متصل."
 
@@ -23315,7 +23486,7 @@ msgstr "موجز هذه الفئة وفئاتها الفرعية:"
 msgid "This category is empty"
 msgstr "هذه الفئة فارغة"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -23553,7 +23724,7 @@ msgid "This field was configured incorrectly and can't be submitted."
 msgstr "إعداد هذا الحقل غير صحيح ولا يمكن إرساله."
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -24117,6 +24288,12 @@ msgstr "موضع معرّف التذكرة"
 msgid "Ticket Last Contact Behaviour"
 msgstr "سلوك آخر تواصل للتذكرة"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#, fuzzy
+#| msgid "Ticket number"
+msgid "Ticket Number"
+msgstr "رقم التذكرة"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "تنسيق رقم التذكرة"
@@ -24239,7 +24416,7 @@ msgstr "حماية حلقة المحفزات: إجمالي الرسائل"
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr "حماية حلقة المحفزات: عدد الرسائل لكل تذكرة"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr "إجراءات التذكرة"
@@ -24261,7 +24438,7 @@ msgstr "إنشاء التذكرة"
 msgid "Ticket customer updated successfully."
 msgstr "تم تحديث عميل التذكرة بنجاح."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -24269,7 +24446,7 @@ msgstr "تم تحديث عميل التذكرة بنجاح."
 msgid "Ticket escalation"
 msgstr "تصعيد التذكرة"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 #, fuzzy
 #| msgid "Ticket escalation"
@@ -24332,7 +24509,7 @@ msgstr "تم حفظ إعدادات النظرات العامة للتذاكر."
 msgid "Ticket overviews"
 msgstr "النظرات العامة للتذاكر"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -24398,6 +24575,19 @@ msgstr ""
 "يحتوي محدد التذاكر على شروط متقدمة. قد يؤدي إيقاف الوضع المتقدم إلى فقدان "
 "البيانات في سمات الشروط."
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Ticket info"
+msgid "Ticket sharing"
+msgstr "معلومات التذكرة"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 msgid "Ticket tags could not be updated."
 msgstr "تعذر تحديث وسوم التذكرة."
@@ -24410,7 +24600,7 @@ msgstr "تم تحديث وسوم التذكرة بنجاح."
 msgid "Ticket title"
 msgstr "عنوان التذكرة"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -24554,7 +24744,7 @@ msgid "Tickets bulk edit"
 msgstr "تعديل مجمّع للتذاكر"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr "لا يمكن استيراد التذاكر إلا عندما يكون النظام في وضع الاستيراد."
 
@@ -24813,6 +25003,7 @@ msgstr "لعرض المعاينة، يرجى إدخال مصطلح بحث واح
 msgid "To work on Tickets."
 msgstr "للعمل على التذاكر."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -24925,7 +25116,7 @@ msgstr "إجمالي الوقت المحتسب"
 msgid "Total display of the number of objects in a grouping."
 msgstr "العرض الإجمالي لعدد العناصر في كل مجموعة."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 msgid "Total shouldn't exceed"
 msgstr "يجب ألا يتجاوز الإجمالي"
 
@@ -24979,7 +25170,7 @@ msgstr "ترجمة القسم إلى الإنجليزية"
 msgid "Translated by AI, some formatting may be lost."
 msgstr "تمت الترجمة بالذكاء الاصطناعي، وقد يتأثر بعض التنسيق."
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
 msgstr ""
 
@@ -25040,12 +25231,12 @@ msgid "Trigger"
 msgstr "المحفز"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 msgid "Triggered By ID"
 msgstr "معرف مُشغِّل الإجراء"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 msgid "Triggered By Type"
 msgstr "نوع مُشغِّل الإجراء"
 
@@ -25229,13 +25420,13 @@ msgstr ""
 msgid "Two-factor authentication method could not be initiated."
 msgstr "تعذر بدء طريقة المصادقة الثنائية."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr "تمت إزالة طريقة المصادقة الثنائية."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 msgid "Two-factor authentication method was set as default."
 msgstr "تم تعيين طريقة المصادقة الثنائية كافتراضية."
@@ -25263,7 +25454,7 @@ msgstr "تم إعداد طريقة المصادقة الثنائية بنجاح.
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -25358,8 +25549,9 @@ msgid "Unit"
 msgstr "الوحدة"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 msgid "Unknown"
@@ -25457,7 +25649,7 @@ msgstr "عدد الإشعارات غير المقروءة"
 msgid "Unselect option"
 msgstr "إلغاء تحديد الخيار"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 msgid "Unset default"
 msgstr "إلغاء الافتراضي"
 
@@ -25654,7 +25846,7 @@ msgstr "تاريخ التحديث"
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -25672,7 +25864,7 @@ msgstr "تم التحديث في"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -25914,7 +26106,7 @@ msgstr "جارٍ الرفع…"
 msgid "Usage"
 msgstr "الاستخدام"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 msgid "Usages count"
 msgstr "عدد مرات الاستخدام"
 
@@ -25944,7 +26136,7 @@ msgstr "استخدامه للتعرف على النص في الصور"
 msgid "Use for semantic search"
 msgstr "استخدامه للبحث الدلالي"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 msgid "Use global default"
 msgstr "استخدام الإعداد الافتراضي العام"
 
@@ -26273,7 +26465,7 @@ msgstr "اسم المستخدم لاتصال الخادم الوكيل."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "المستخدمون"
@@ -26294,6 +26486,16 @@ msgid "Users:"
 msgstr "المستخدمون:"
 
 #: app/assets/javascripts/app/models/organization.coffee
+#, fuzzy
+#| msgid ""
+#| "Using **organizations** you can **group** customers. This has two main "
+#| "benefits:\n"
+#| "\n"
+#| "1. As an **agent** you don't just have an overview of the open tickets "
+#| "for one person but an **overview over their whole organization**.\n"
+#| "2. As a **customer** you can also check the **tickets which your "
+#| "colleagues created** and modify their tickets (if your organization is "
+#| "set to \"shared\", which can be defined per organization)."
 msgid ""
 "Using **organizations** you can **group** customers. This has two main "
 "benefits:\n"
@@ -26301,8 +26503,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 "باستخدام **المنظمات** يمكنك **تجميع** العملاء. ولهذا فائدتان رئيسيتان:\n"
 "\n"
@@ -26485,7 +26687,6 @@ msgid "View public knowledge base"
 msgstr "عرض قاعدة المعرفة العامة"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -26589,6 +26790,7 @@ msgstr "رسالة تحذير"
 msgid "Warning title"
 msgstr "عنوان التحذير"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 msgid ""
 "We are sorry, it is taking longer than expected to get a slot. Please try "
@@ -26712,7 +26914,7 @@ msgstr "Weibo"
 msgid "Weibo App Credentials"
 msgstr "بيانات اعتماد تطبيق Weibo"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr "عنوان الترحيب يظهر في الدردشة المغلقة. يمكن أن يحتوي على HTML."
 
@@ -26795,7 +26997,7 @@ msgstr "عند تحقق الشروط"
 msgid "When should the job run?"
 msgstr "متى يجب تشغيل المهمة؟"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 msgid ""
 "When you turn on debugging by setting the option §debug§ to §true§ the "
 "reason gets printed to the JavaScript console."
@@ -26807,11 +27009,19 @@ msgstr ""
 msgid "Where"
 msgstr "أين"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr "مكان إلحاق الدردشة."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr "يمكن للعملاء في المؤسسة عرض العناصر الأخرى."
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr "لماذا لا تظهر الدردشة؟"
 
@@ -26989,7 +27199,7 @@ msgstr "الأصفر"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -27023,6 +27233,7 @@ msgstr "غير مصرّح لك بفتح هذا %s."
 msgid "You are not running this chat session."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "ترتيبكم في قائمة الانتظار: <strong>%s</strong>."
@@ -27049,6 +27260,11 @@ msgstr "تصلك هذه الرسالة لأنك مالك هذه التذكرة."
 #: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "تصلك هذه الرسالة لأنه تمت الإشارة إليك في هذه التذكرة."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
+msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
 msgid "You can always re-join later."
@@ -27630,13 +27846,32 @@ msgid ""
 "succeeded."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr "تعذر تسجيل ملاحظاتك، يرجى المحاولة لاحقاً."
 
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingNewAccessTokenFlyout.vue:143
 msgid "Your personal access token"
 msgstr "رمز الوصول الشخصي الخاص بك"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+#, fuzzy
+#| msgid ""
+#| "Your user role is not allowed to create new tickets. Please contact your "
+#| "administrator."
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr ""
+"لا يسمح دور المستخدم الخاص بكم بإنشاء تذاكر جديدة. يرجى التواصل مع المسؤول."
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -27921,7 +28156,7 @@ msgstr "في"
 msgid "at least one letter is required"
 msgstr "يلزم وجود حرف واحد على الأقل"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr "مرفق,مرفقات,مرفق طيه,مرفقة,ملف مرفق"
@@ -27990,7 +28225,7 @@ msgstr "لا يمكن أن تكون فئة فرعية من الفئة الأصل
 msgid "chat"
 msgstr "الدردشة"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 msgid "checked checklist item '%s'"
 msgstr "تم تحديد عنصر قائمة التحقق '%s'"
 
@@ -28145,7 +28380,7 @@ msgstr "أيام"
 msgid "deactivated"
 msgstr "معطّل"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr "افتراضي"
@@ -28188,12 +28423,12 @@ msgid "disconnect"
 msgstr "قطع الاتصال"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "عدم إعادة فتح التذكرة بعد مدة معينة وإنشاء تذكرة جديدة"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr "عدم إعادة فتح التذكرة وإنشاء تذكرة جديدة"
 
@@ -28234,7 +28469,7 @@ msgstr "مسودة"
 msgid "drag here to cancel"
 msgstr "اسحب هنا للإلغاء"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 msgid "due"
 msgstr "مستحق"
 
@@ -28275,7 +28510,7 @@ msgstr "عُدّل %s بواسطتي"
 msgid "email"
 msgstr "البريد الإلكتروني"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr "تم إرسال بريد إلكتروني إلى '%s'"
 
@@ -28359,7 +28594,7 @@ msgstr "لرد الوكيل"
 msgid "forward"
 msgstr "إعادة توجيه"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "من"
 
@@ -28535,7 +28770,7 @@ msgid "in range"
 msgstr "ضمن النطاق"
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -28697,7 +28932,7 @@ msgstr "طوله غير صحيح (يجب أن يكون %{count} حرفًا)"
 msgid "is the wrong length (should be 1 character)"
 msgstr "طوله غير صحيح (يجب أن يكون حرفًا واحدًا)"
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr "طويل جدًا"
 
@@ -28995,11 +29230,11 @@ msgstr "غير معيّن (غير محدد)"
 msgid "note"
 msgstr "ملاحظة"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 msgid "notification sent to '%s'"
 msgstr "تم إرسال إشعار إلى '%s'"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 #, fuzzy
 #| msgid "notification sent to '%s'"
 msgid "notification sent to '%s' (%s: %s)"
@@ -29091,7 +29326,7 @@ msgstr "ربع ساعة"
 msgid "reached"
 msgstr "تم الوصول"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 msgid "reacted with a %s to message from %s '%s'"
 msgstr "تفاعل بـ %s مع رسالة من %s '%s'"
 
@@ -29130,7 +29365,7 @@ msgstr "إزالة"
 msgid "remove option"
 msgstr "إزالة خيار"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 msgid "removed reaction to message from %s '%s'"
 msgstr "أزال التفاعل مع رسالة من %s '%s'"
 
@@ -29345,7 +29580,7 @@ msgstr "سمة,لون,نمط,الوضع الداكن,الوضع الليلي,ا�
 msgid "then"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 msgid "this ticket was merged into ticket %s"
 msgstr "تم دمج هذه التذكرة في التذكرة %s"
 
@@ -29354,7 +29589,7 @@ msgstr "تم دمج هذه التذكرة في التذكرة %s"
 msgid "ticket"
 msgstr "تذكرة"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 msgid "ticket %s was merged into this ticket"
 msgstr "تم دمج التذكرة %s في هذه التذكرة"
 
@@ -29394,15 +29629,15 @@ msgstr "مُتابَع في"
 msgid "translation,locale,localization"
 msgstr "ترجمة,لغة,توطين"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr "تم تنفيذ المحفز '%s' لحلول موعد التذكير المعلّق"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr "تم تنفيذ المحفز '%s' بسبب تصعيد التذكرة"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr "تم تنفيذ المحفز '%s' لقرب تصعيد التذكرة"
 
@@ -29431,7 +29666,7 @@ msgstr "ثنائية,2fa,مفتاح الأمان,مفتاح المرور,تطب�
 msgid "unassign user"
 msgstr "إلغاء تعيين المستخدم"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 msgid "unchecked checklist item '%s'"
 msgstr "تم إلغاء تحديد عنصر قائمة التحقق '%s'"
 
@@ -29584,6 +29819,21 @@ msgstr "…لكامل منطقة النص"
 msgid "∅ Waiting time today"
 msgstr "∅ وقت الانتظار اليوم"
 
+#~ msgid "Customers in the organization can view each other's items."
+#~ msgstr "يمكن لعملاء المنظمة عرض عناصر بعضهم."
+
+#~ msgid "Shared organization"
+#~ msgstr "منظمة مشتركة"
+
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr ""
+#~ "إذا لم تكن تستخدم jQuery في موقعك الإلكتروني، فيمكنك إضافتها على النحو "
+#~ "التالي:"
+
+#~ msgid "Location of an external chat.css file."
+#~ msgstr "موقع ملف chat.css خارجي."
+
 #~ msgid "Show notifications"
 #~ msgstr "عرض الإشعارات"
 
@@ -29730,11 +29980,6 @@ msgstr "∅ وقت الانتظار اليوم"
 #~| msgid "Answers"
 #~ msgid "KB Answer"
 #~ msgstr "الإجابات"
-
-#, fuzzy
-#~| msgid "Shared organization"
-#~ msgid "Shared with organizations"
-#~ msgstr "منظمة مشتركة"
 
 #, fuzzy
 #~| msgid "Attached Files"
@@ -31153,9 +31398,6 @@ msgstr "∅ وقت الانتظار اليوم"
 
 #~ msgid "Cc"
 #~ msgstr "نسخة"
-
-#~ msgid "Customers in the organization can view each other items."
-#~ msgstr "يمكن للعملاء في المؤسسة عرض العناصر الأخرى."
 
 #~ msgid "Escalated"
 #~ msgstr "تصعيد"

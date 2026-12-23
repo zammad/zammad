@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-17 06:33+0000\n"
-"Last-Translator: Martin Edenhofer <me@edenhofer.de>\n"
+"PO-Revision-Date: 2026-12-21 09:13+0000\n"
+"Last-Translator: Anntoo <jdoomm@gmail.com>\n"
 "Language-Team: Ukrainian <https://translations.zammad.org/projects/zammad/"
 "zammad-development/uk/>\n"
 "Language: uk\n"
@@ -478,7 +478,7 @@ msgstr ""
 msgid "%s created group |%s|"
 msgstr "%s створив(-ла) групу |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "%s створив(-ла) організацію |%s|"
@@ -739,7 +739,7 @@ msgstr ""
 msgid "%s updated group |%s|"
 msgstr "%s оновив(ла) групу |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "%s оновив(ла) організацію |%s|"
@@ -990,6 +990,7 @@ msgstr "4 тижні"
 msgid "5 hours"
 msgstr "5 годин"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1028,7 +1029,7 @@ msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr ""
 "Колірна схема, де використовуються елементи світлих тонів на темному тлі."
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1140,11 +1141,11 @@ msgid "AI"
 msgstr "ШІ"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "ШІ-агент"
 
@@ -1205,7 +1206,7 @@ msgstr "Асистент ШІ: %s"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1386,7 +1387,7 @@ msgid "Accept next"
 msgstr "Прийняти, далі"
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "У доступі відмовлено"
 
@@ -1520,7 +1521,7 @@ msgstr "Облікова одиниця часу"
 msgid "Accounts"
 msgstr "Облікові записи"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -1900,7 +1901,7 @@ msgstr "Додати заголовок"
 msgid "Add image"
 msgstr "Додати зображення"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "Додати внутрішню примітку"
@@ -1910,6 +1911,12 @@ msgstr "Додати внутрішню примітку"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "Додати посилання"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "Додати повідомлення"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -1930,12 +1937,18 @@ msgstr "Додати впорядкований список"
 msgid "Add phone call"
 msgstr "Додати телефонний дзвінок"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "Додати відповідь"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "Додати примітку"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 msgid "Add schedule"
@@ -1960,11 +1973,11 @@ msgstr "Додати підпункт"
 msgid "Add tag"
 msgstr "Додати тег"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr "Додати цей клас до кнопки на Вашій сторінці, яка відкриватиме чат."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 msgid "Add to existing tags"
 msgstr "Додати до існуючих тегів"
 
@@ -2200,7 +2213,7 @@ msgstr "Агентський чат"
 msgid "Agent idle timeout"
 msgstr "Час простою агента"
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr ""
 "Ліміт агента перевищено, будь ласка, перевірте налаштування свого облікового "
@@ -2293,6 +2306,7 @@ msgstr "Всі категорії будуть розглянуті для ка�
 msgid "All chats have been answered."
 msgstr "На всі повідомлення у чаті надано відповіді."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "Всі колеги зайняті."
@@ -2383,7 +2397,7 @@ msgstr "Дозволити в минулому"
 msgid "Allow past dates toggle value is required."
 msgstr "Потрібне значення ознаки \"Дозволити минулі дати\"."
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr "Дозволити повторне відкриття заявок протягом певного часу."
 
@@ -2494,7 +2508,7 @@ msgstr "Виникла помилка"
 msgid "An error occurred during the operation."
 msgstr "Під час операції сталася помилка."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 msgid "An error occurred while fetching the website preview."
 msgstr "Під час отримання попереднього перегляду веб-сайту сталася помилка."
 
@@ -2621,6 +2635,7 @@ msgid "Answer title"
 msgstr "Заголовок відповіді"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "Відповіді"
@@ -2847,7 +2862,7 @@ msgstr ""
 "Ви впевнені, що хочете запустити цей Планувальник зараз? Він обробить усі "
 "об’єкти, що відповідають критеріям."
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 msgid "Are you sure you want to set \"%s\" as default?"
 msgstr "Ви впевнені, що хочете встановити «%s» за замовчуванням?"
 
@@ -2855,7 +2870,7 @@ msgstr "Ви впевнені, що хочете встановити «%s» з�
 msgid "Are you sure you want to stop semantic search?"
 msgstr "Ви впевнені, що хочете вимкнути семантичний пошук?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr "Ви впевнені, що хочете скинути «%s» як значення за замовчуванням?"
 
@@ -3005,12 +3020,12 @@ msgstr "Повідомлення для аналізу"
 msgid "Articles"
 msgstr "Статті"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr "Призначення на вимогу"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr "Знову призначте заявку за останнім агентом."
 
@@ -3027,7 +3042,7 @@ msgstr "Призначення ролей під час реєстрації"
 msgid "Assign tickets"
 msgstr "Призначити заявки"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "Призначати користувачів на основі домену користувачів."
 
@@ -3044,7 +3059,7 @@ msgstr "Представник"
 msgid "Assignees"
 msgstr "Відповідальні"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr "Час очікування призначення"
 
@@ -3054,7 +3069,7 @@ msgid "Assignment timeout"
 msgstr "Час очікування призначення"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -3062,7 +3077,7 @@ msgstr ""
 "Час очікування призначення у хвилинах, якщо призначений агент не працює над "
 "заявкою. Заявка буде відображатись як «не призначена»."
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3082,7 +3097,7 @@ msgstr "Потрібно хоча б одне правило відповідн�
 msgid "At least one object must be selected."
 msgstr "Принаймні один об'єкт має бути обраний."
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr "Принаймні один користувач повинен мати права адміністратора."
 
@@ -3385,7 +3400,7 @@ msgstr ""
 "Автоматично постачайте своїх клієнтів та організації свіжою та актуальною "
 "інформацією. Зіставте дані безпосередньо з полями об'єкта."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3430,13 +3445,13 @@ msgstr "Доступні методи"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleActionList.vue:164
 msgid "Available once the ticket has loaded."
-msgstr ""
+msgstr "Стане доступним після завантаження заявки."
 
 #: app/assets/javascripts/app/views/package.jst.eco:120
 msgid "Available packages"
 msgstr "Доступні пакети"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3609,6 +3624,7 @@ msgstr "Основні налаштування"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3630,7 +3646,7 @@ msgstr ""
 "не міститься Рішення щодо цієї заявки вже в існуючій відповіді."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr "Перш ніж Ви згадаєте користувача, будь ласка, виберіть групу."
 
@@ -3725,7 +3741,9 @@ msgstr "Брендинг"
 msgid "Breadcrumb navigation"
 msgstr "Навігація по хлібних крихтах"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "Браузер"
 
@@ -3859,7 +3877,16 @@ msgstr ""
 msgid "CSRF token verification failed."
 msgstr "Перевірка токена CSRF не вдалася."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+"Колір фону заголовка чату, кнопок та повідомлень відвідувачів у CSS, "
+"наприклад #494d52. Якщо цей параметр не вказано, використовується колір із "
+"файлу chat.css."
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4130,6 +4157,7 @@ msgstr "Захоплення з камери"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "Категорії"
 
@@ -4230,7 +4258,7 @@ msgstr "Змінити мову"
 msgid "Change order"
 msgstr "Змінити порядок"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 msgid "Change password"
 msgstr "Змінити пароль"
 
@@ -4361,6 +4389,7 @@ msgstr "Заголовок чату"
 msgid "Chat availability"
 msgstr "Доступність чату"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4388,7 +4417,7 @@ msgstr "Сесія чату"
 msgid "Chat settings"
 msgstr "Налаштування чату"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr "Чати"
 
@@ -4431,7 +4460,7 @@ msgstr "Відмічено"
 msgid "Checklist"
 msgstr "Чеклист"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 msgid "Checklist Item"
 msgstr "Елемент чеклисту"
 
@@ -4530,7 +4559,7 @@ msgstr "Виберіть групу, до якої буде додано пов�
 msgid "Choose the group to which page posts will get added."
 msgstr "Виберіть групу, до якої будуть додаватися дописи на сторінці."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -4736,7 +4765,7 @@ msgstr "Натисніть тут"
 msgid "Click here to set up a two-factor authentication method."
 msgstr "Натисніть тут, щоб налаштувати двофакторну автентифікацію."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr "Натисніть, щоб редагувати…"
 
@@ -4932,7 +4961,7 @@ msgstr "Кома та зірочки в назві не допускаються
 msgid "Comment"
 msgstr "Коментар"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 msgid "Comments"
 msgstr "Коментарі"
 
@@ -4971,6 +5000,7 @@ msgstr "Завершені переклади"
 msgid "Completed Tasks"
 msgstr "Виконані завдання"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "Складіть ваше повідомлення…"
@@ -5056,7 +5086,7 @@ msgstr ""
 "постачальника для завдань OCR, але дозволить продовжувати використовувати "
 "його для інших функцій штучного інтелекту."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5089,7 +5119,7 @@ msgstr "Підтвердити діалог"
 msgid "Confirm merge"
 msgstr "Підтвердити об'єднання"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 msgid "Confirm new password"
 msgstr "Підтвердьте новий пароль"
 
@@ -5136,7 +5166,7 @@ msgstr "Підтвердити/надіслати діалог"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5204,6 +5234,7 @@ msgstr "Підключено"
 msgid "Connected."
 msgstr "Підключено."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "Підключення"
@@ -5217,11 +5248,13 @@ msgstr "Підключення…"
 msgid "Connection failed."
 msgstr "Помилка підключення."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr "Підключення втрачено"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5244,7 +5277,7 @@ msgstr "Якщо у вас виникли проблеми з входом, зв
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "Зміст"
 
@@ -5299,7 +5332,7 @@ msgstr "Вміст"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr "Контекст"
 
@@ -5356,6 +5389,7 @@ msgstr "Вклад в переклади"
 msgid "Conversation Summary"
 msgstr "Підсумок розмови"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5397,7 +5431,7 @@ msgstr "Скопіювати посилання на статтю"
 msgid "Copy category title"
 msgstr "Скопіювати назву категорії"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 msgid "Copy codes"
 msgstr "Копіювати коди"
 
@@ -5539,7 +5573,7 @@ msgid "Could not remove the two-factor authentication method for this user."
 msgstr ""
 "Не вдалося видалити метод двофакторної автентифікації для цього користувача."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr "Не вдалося видалити метод двофакторної автентифікації"
 
@@ -5555,7 +5589,7 @@ msgstr ""
 "Не вдалося надіслати листа для верифікації, оскільки увімкнено режим імпорту "
 "(import_mode)."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 msgid "Could not set two-factor authentication method as default"
 msgstr "Не вдалося встановити двофакторну автентифікацію за замовчуванням"
@@ -5815,7 +5849,7 @@ msgstr "Створено повідомлення"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr "Створено о"
 
@@ -5834,7 +5868,7 @@ msgstr "Створено внутрішнє повідомлення"
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -5863,7 +5897,7 @@ msgstr "Створено о:"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -5941,7 +5975,7 @@ msgstr "Поточний користувач"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "Поточний пароль"
 
@@ -6110,11 +6144,6 @@ msgid ""
 msgstr ""
 "Клієнтські заявки будуть видалені після виконання завдання видалення. Відкат "
 "неможливий."
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr "Клієнти однієї організації можуть переглядати заявки одне одного."
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6305,7 +6334,7 @@ msgstr "Налаштування DeepL"
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6449,7 +6478,7 @@ msgstr ""
 "підтримувати ваших агентів, показуючи їм лише релевантні записи та "
 "сповіщення про виклики."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr "Визначте правила додавання тегів до системи."
 
@@ -7538,7 +7567,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -7780,7 +7809,7 @@ msgstr "Опишіть зображення для тих, хто не може 
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -8046,7 +8075,7 @@ msgstr "Відключити"
 msgid "Disconnected"
 msgstr "Відключено"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 msgid "Dislikes count"
 msgstr "Кількість дизлайків"
 
@@ -8119,7 +8148,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "Ви дійсно хочете видалити цю чернетку?"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "Ви впевнені, що бажаєте видалити цей об’єкт?"
 
@@ -8144,6 +8173,11 @@ msgstr "Хочете продовжити?"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "Ви хочете обробити їх перед закриттям цієї заявки?"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr "Чи хочете ви також вийти з усіх інших облікових записів?"
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8159,7 +8193,7 @@ msgstr "Не існує"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr "Чи цей поштовий сервер доставляє листи лише внутрішнім адресатам?"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "Домен"
 
@@ -8168,7 +8202,7 @@ msgstr "Домен"
 msgid "Domain Alias"
 msgstr "Псевдонім домену"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr "Призначення на основі домену"
 
@@ -8184,7 +8218,7 @@ msgid "Don't synchronize"
 msgstr "Не синхронізувати"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8484,7 +8518,7 @@ msgstr "Редагувати відповідь у Базі знань"
 msgid "Edit mask"
 msgstr "Маска редагування"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 msgid "Edit organization"
@@ -8581,7 +8615,7 @@ msgstr "Elasticsearch потрібно налаштувати!"
 msgid "Elasticsearch version"
 msgstr "Версія Elasticsearch"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -8672,7 +8706,7 @@ msgstr "Обліковий запис електронної пошти"
 msgid "Email address"
 msgstr "Адреса електронної пошти"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr ""
 "Адреса електронної пошти '%{email}' вже використовується для іншого "
@@ -9078,7 +9112,7 @@ msgstr ""
 "входу визначає, звідки Zammad зчитує ім’я користувача для входу; усі інші "
 "джерела ігноруються."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr "Увімкнути журнал консолі."
 
@@ -9403,7 +9437,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr "Введіть Токен API Zendesk, отриманий з інтерфейсу адміністратора."
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr "Введіть ваш поточний пароль, вставте новий і підтвердіть його."
 
@@ -9630,6 +9664,10 @@ msgstr ""
 "відстежують заявки на певні зміни, а потім спрацьовують, коли ці зміни "
 "відбуваються."
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr "Орієнтовний файл CSV для завантаження."
@@ -9769,6 +9807,11 @@ msgstr "Минає"
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:14
 msgid "Expires at"
 msgstr "Закінчується"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr "Пояснити"
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -10139,12 +10182,12 @@ msgid "Follow up to all"
 msgstr "Слідкувати за всіма"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr "Можливе чи ні відстеження закритих заявок."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr "Чи можливо перевідкрити заявку"
 
@@ -10241,7 +10284,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10467,7 +10510,7 @@ msgstr "Шлюз"
 msgid "General communication error, maybe internet is not available!"
 msgstr "Загальна помилка зв'язку, можливо, інтернет недоступний!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr "Загальні принципи тегування"
 
@@ -10489,7 +10532,7 @@ msgstr "Згенерувати Токен"
 msgid "Generate knowledge base answer from this ticket"
 msgstr "Створити відповідь у Базі знань на основі цієї заявки"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 msgid "Generate recovery codes"
@@ -10503,7 +10546,7 @@ msgstr "Згенерувати коди відновлення: %s"
 msgid "Generate user-based stats."
 msgstr "Створити користувальницьку статистику."
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 msgid "Generating recovery codes…"
 msgstr "Генерування кодів відновлення…"
 
@@ -11216,7 +11259,7 @@ msgstr "Підказка для додавання повідомлення до
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11408,7 +11451,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "Ідентифікатор"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr "Ідентифікатор теми чату."
 
@@ -11429,16 +11472,6 @@ msgid ""
 msgstr ""
 "Якщо користувача знайдено у двох (або більше) налаштованих джерелах LDAP, "
 "остання синхронізація буде мати пріоритет."
-
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
-msgstr ""
-"Якщо поле залишити порожнім, хост визначається автоматично – у цьому випадку "
-"%s. Під час авто-визначення хост зчитується з тегу <script>. Якщо Ви не "
-"включили хост у тег <script>, Вам необхідно задати його вручну."
 
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
@@ -11462,13 +11495,6 @@ msgid "If this regex matches, no notification will be sent to the sender."
 msgstr ""
 "Якщо цей регулярний вираз збігається, відправнику не буде надіслано жодного "
 "повідомлення."
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr ""
-"Якщо ви ще не використовуєте jQuery на своєму веб-сайті, ви можете додати "
-"його ось так:"
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -11527,7 +11553,7 @@ msgstr ""
 "Якщо Ви хочете перемістити вже збережені вкладення з однієї серверної "
 "частини (backend) в іншу, Вам потрібно виконати наступне завдання rails/rake."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -11886,11 +11912,9 @@ msgid "Info: %s"
 msgstr "Інформація: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -12176,15 +12200,15 @@ msgstr "Файл майстра автоматизації пошкоджено.
 msgid "Invalid bot information from Telegram."
 msgstr "Неправильні дані про бота з Telegram."
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr "Невірний ідентифікатор клієнта (client_id) у циклі прийому!"
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr "Отримано невірний ідентифікатор клієнта (client_id)!"
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr "Невірно вказано email '%{email}'"
 
@@ -12626,7 +12650,7 @@ msgstr ""
 "Відповідь із зазначеним ідентифікатором у Базі знань не знайдено. Спробуйте "
 "перевірити URL-адресу на наявність помилок."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 msgid "Knowledge base articles"
 msgstr "Статті бази знань"
 
@@ -12906,7 +12930,7 @@ msgstr "Налаштування LibreTranslate"
 msgid "Light"
 msgstr "Світла"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 msgid "Likes count"
 msgstr "Кількість лайків"
 
@@ -13199,15 +13223,21 @@ msgstr "Локалізація виконуваних дій"
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "Розташування"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
-msgstr "Розташування зовнішнього файлу chat.css."
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
+msgstr ""
+"Розташування зовнішнього файлу chat.css. Якщо це поле залишити порожнім, "
+"завантажуватиметься файл chat.css із Zammad."
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
 msgid "Log in to %s"
@@ -13300,7 +13330,7 @@ msgstr ""
 "бути втрачені."
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "Макрос"
 
@@ -13687,7 +13717,7 @@ msgstr "Керувати параметрами сповіщень"
 msgid "Management"
 msgstr "Керування"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "Відкрити чат вручну"
 
@@ -13881,6 +13911,7 @@ msgstr "Завантаження медіа-файлів успішно заве
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "Користувачі"
 
@@ -14200,7 +14231,7 @@ msgstr "Ескальованих заявок"
 msgid "More information can be found here."
 msgstr "Більше інформації можна знайти тут."
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr "Кількість додаткових організацій не може перевищувати 250."
 
@@ -14209,6 +14240,8 @@ msgid "More ticket overviews"
 msgstr "Більше оглядів заявок"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "Останні дії"
@@ -14444,7 +14477,7 @@ msgstr ""
 msgid "Need session_id."
 msgstr "Необхідний ідентифікатор сеансу (session_id)."
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr ""
 "Необхідний ідентифікатор користувача (user_id) або ідентифікатор організації "
@@ -14676,7 +14709,7 @@ msgid "New organizations are shared."
 msgstr "Нові спільні організації."
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "Новий пароль"
 
@@ -14689,7 +14722,7 @@ msgstr "Новий персональний токен доступу"
 msgid "New tab"
 msgstr "Нова вкладка"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 msgid "New tags strategy"
 msgstr "Нова стратегія тегів"
 
@@ -14697,7 +14730,7 @@ msgstr "Нова стратегія тегів"
 msgid "New text module"
 msgstr "Новий текстовий модуль"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -15114,6 +15147,12 @@ msgstr "Для вибраних заявок макроси недоступні
 msgid "No macros available."
 msgstr "Немає доступних макросів."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No tags added yet."
+msgid "No members added yet."
+msgstr "Ще не додано жодного тегу."
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
 msgstr "Учасників не знайдено"
@@ -15144,6 +15183,11 @@ msgstr ""
 #: app/frontend/apps/desktop/components/Form/fields/FieldRating/FieldRatingInput.vue:24
 msgid "No rating"
 msgstr "Оцінка відсутня"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+msgid "No reason is available for this change."
+msgstr "Причина цієї зміни невідома."
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 msgid "No recent searches"
@@ -15189,6 +15233,12 @@ msgstr "Результатів не знайдено"
 msgid "No results were found."
 msgstr "Ніяких результатів не знайдено."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No links added yet."
+msgid "No roles added yet."
+msgstr "Ще не додано жодного посилання."
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 msgid "No search results for this query."
@@ -15222,8 +15272,8 @@ msgstr "Ще немає спільних чернеток"
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr "Вихідні дані не надані!"
 
@@ -15335,7 +15385,8 @@ msgstr "Ні, дякую"
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "Немає"
 
@@ -15410,7 +15461,7 @@ msgstr "Недоступно вибраною мовою"
 msgid "Not configured"
 msgstr "Не сконфігуровано"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -15605,11 +15656,11 @@ msgstr ""
 "Кількість вхідних токенів, які модель вбудовування приймає одночасно. "
 "Вказується для моделі, обмеження якої відоме."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 msgid "Number of tags"
 msgstr "Кількість тегів"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr "Кількість тегів, які може призначити ШІ-агент."
 
@@ -15639,6 +15690,7 @@ msgstr "Токен OAuth2 скасовано!"
 msgid "OCR Model"
 msgstr "Модель OCR"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -15735,6 +15787,7 @@ msgstr "Жовт."
 msgid "October"
 msgstr "Жовтень"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "Не в мережі"
@@ -15753,12 +15806,12 @@ msgid "On %s, %s wrote:"
 msgstr "На %s, %s писав:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr "Відкриття деталей заявки"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr "При активації бічної панелі заявки"
 
@@ -15795,8 +15848,9 @@ msgstr ""
 "Один або кілька відеосерверів, розміщених на власних хостах, є недійсними. "
 "Будь ласка, перевірте імена хостів."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -15840,6 +15894,12 @@ msgstr "Тільки шифрування"
 msgid "Only Signing"
 msgstr "Тільки підписання"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -15858,13 +15918,19 @@ msgstr ""
 msgid "Only available for users with shared organizations"
 msgstr "Доступно лише користувачам зі спільною організацією"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr "Клієнти в організації можуть переглядати елементи один одного."
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
 msgstr ""
 "Слід встановлювати пакети лише з відомих, надійних та перевірених джерел."
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 msgid "Only session based authentication is supported!"
 msgstr "Підтримується лише сесійна аутентифікація!"
 
@@ -16051,7 +16117,7 @@ msgid "Operating system"
 msgstr "Операційна система"
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -16165,8 +16231,8 @@ msgstr "Назва організації"
 msgid "Organization Support"
 msgstr "Підтримка організації"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 msgid "Organization could not be updated."
 msgstr "Організацію не вдалося оновити."
 
@@ -16252,6 +16318,11 @@ msgstr "Оригінальний розмір"
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
 msgstr "Інші налаштування"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+msgid "Other sessions"
+msgstr "Інші сесії"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
 #: app/assets/javascripts/app/views/profile/out_of_office.jst.eco:2
@@ -16493,7 +16564,7 @@ msgstr "Джерело"
 msgid "Parent category"
 msgstr "Батьківська категорія"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 msgid "Parent group"
 msgstr "Батьківська група"
 
@@ -16536,19 +16607,24 @@ msgstr "Доступ за паролем"
 msgid "Password Login"
 msgstr "Вхід по паролю"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr "Зміна пароля відключена адміністратором."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+msgid "Password changed"
+msgstr "Пароль змінено"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr "Пароль успішно змінено!"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 msgid "Password changed successfully."
 msgstr "Пароль успішно змінено."
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 msgid "Password could not be changed."
 msgstr "Не вдалось змінити пароль."
 
@@ -16618,7 +16694,7 @@ msgid "Paste key"
 msgstr "Вставити ключ"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 msgid "Payload"
 msgstr "Корисне навантаження"
 
@@ -16649,6 +16725,16 @@ msgstr "Активно до"
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
 msgstr "Люди, які створюють заявки, просять про допомогу."
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "Запам’ятати мене"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
+msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
 msgid "Perform actions"
@@ -17035,7 +17121,7 @@ msgstr "Позитивні відгуки"
 msgid "PostgresSQL server version"
 msgstr "Версія сервера PostgresSQL"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr "Фільтр Postmaster"
@@ -17185,7 +17271,7 @@ msgstr "Раніше належали заявки (%s від загальної
 msgid "Print"
 msgstr "Друк"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 msgid "Print codes"
 msgstr "Друк кодів"
 
@@ -17212,7 +17298,7 @@ msgstr "Значок пріоритету"
 msgid "Priority rules"
 msgstr "Пріоритет правил"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 msgid "Priority tagging rules"
 msgstr "Правила пріоритетного тегування"
 
@@ -17532,7 +17618,7 @@ msgstr "Перевищено ліміт запитів - будь ласка, з
 msgid "Rating can only be set once"
 msgstr "Рейтинг можна встановити лише один раз"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 msgid "Ratings"
 msgstr "Оцінки"
 
@@ -17734,7 +17820,7 @@ msgid "Regenerate recovery codes"
 msgstr "Створити нові коди відновлення"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 msgid "Regeneration Of ID"
 msgstr "Відновлення ідентифікатора"
 
@@ -17947,6 +18033,12 @@ msgstr "Видалити елемент"
 msgid "Remove link"
 msgstr "Видалити посилання"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove item"
+msgid "Remove member"
+msgstr "Видалити елемент"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 msgid "Remove method"
 msgstr "Видалити метод"
@@ -17954,6 +18046,12 @@ msgstr "Видалити метод"
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover/NotificationList/NotificationItem.vue:84
 msgid "Remove notification"
 msgstr "Видалити сповіщення"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "Видалити все"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -17977,7 +18075,7 @@ msgstr "Скасувати цю заплановану зміну парамет
 msgid "Remove this tag"
 msgstr "Видалити цей тег"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 msgid "Remove two-factor authentication"
 msgstr "Вимкнути двофакторну автентифікацію"
 
@@ -18007,7 +18105,7 @@ msgstr "Видаляє будь-які гіперпосилання"
 msgid "Removes the formatting"
 msgstr "Видаляє форматування"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr "Видаляє тіні для плаского вигляду."
 
@@ -18045,7 +18143,7 @@ msgid "Reopening rate"
 msgstr "Періодичність повторного відкриття"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 msgid "Reopening time in days"
 msgstr "Час відновлення роботи в днях"
 
@@ -18059,7 +18157,7 @@ msgstr "Змінити порядок"
 msgid "Replace element"
 msgstr "Замінити елемент"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 msgid "Replace existing tags with"
 msgstr "Замінити існуючі теги на"
 
@@ -18162,7 +18260,6 @@ msgstr "Відсутній необхідний параметр 'downloadBacken
 msgid "Required parameter 'profile' is missing."
 msgstr "Немає обов'язкового параметра «профіль» (profile)."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "Вимоги"
@@ -18471,7 +18568,9 @@ msgid "Role description"
 msgstr "Опис ролі"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "Ролі"
@@ -18824,7 +18923,7 @@ msgstr "Запланована зміна видимості успішно ск
 msgid "Scheduled visibility: %s"
 msgstr "Планована видимість: %s"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -18873,6 +18972,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "Прокрутіть вниз, щоб побачити %s нових відповідей"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -18888,7 +18988,7 @@ msgstr "Прокрутити до кінця"
 msgid "Scroll to start"
 msgstr "Прокрутити до початку"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 msgid "Scroll to unread article"
 msgstr "Прокрутити до непрочитаної статті"
 
@@ -19167,18 +19267,18 @@ msgstr "Пошук…"
 msgid "Secondary organizations"
 msgstr "Другорядні організації"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
 msgstr "Можна вказати додаткові організації лише після встановлення основної."
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr "Вторинні організації не можуть включати первинну організацію."
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 msgid "Secondary organizations cannot include the same organization twice."
 msgstr ""
 "У списку підлеглих організацій не можна вказувати одну й ту саму організацію "
@@ -19378,6 +19478,12 @@ msgstr "Виберіть елемент"
 msgid "Select locale…"
 msgstr "Виберіть мовні параметри…"
 
+#: app/assets/javascripts/app/models/organization.coffee:9
+#, fuzzy
+#| msgid "At least one user needs to have admin permissions."
+msgid "Select members for shared permissions"
+msgstr "Принаймні один користувач повинен мати права адміністратора."
+
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 msgid "Select notification channel…"
 msgstr "Виберіть канал сповіщень…"
@@ -19502,6 +19608,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -19601,7 +19708,7 @@ msgstr "Відправник на основі заголовка «Reply-To»"
 msgid "Sender of last article"
 msgstr "Відправник останнього повідомлення"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 msgid "Sending Email Address"
 msgstr "Адреса вихідної електронної пошти"
 
@@ -19708,7 +19815,7 @@ msgid "Set as Default"
 msgstr "Встановити за замовчуванням"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 msgid "Set as default"
@@ -19869,7 +19976,7 @@ msgstr "Спільний"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 msgid "Shared Drafts"
 msgstr "Спільні чернетки"
 
@@ -19919,16 +20026,25 @@ msgstr "Увімкнено спільний доступ до чернеток"
 msgid "Shared mailbox"
 msgstr "Спільна поштова скринька"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "Спільна організація"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 msgid "Shared organizations"
 msgstr "Спільні організації"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared with organizations"
+msgid "Shared with members"
+msgstr "Спільне з організаціями"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Shared with organizations"
+msgid "Shared with roles"
+msgstr "Спільне з організаціями"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
 msgid "Sharing draft…"
@@ -19991,7 +20107,7 @@ msgstr "Показати секрет програми-автентифікат�
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr "Показувати календарні тижні в засобі вибору полів дати/часу"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr "Показувати чат автоматично"
 
@@ -20058,7 +20174,7 @@ msgstr ""
 "Показати перемикач BETA-версії між старим та новим інтерфейсом користувача в "
 "основній навігації"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr "Показати чат, коли буде готово."
 
@@ -20193,6 +20309,11 @@ msgstr "Увійти за допомогою облікового запису M
 msgid "Sign out"
 msgstr "Вийти із системи"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr "Вийти з усіх інших сеансів"
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
 msgid "Sign system notification emails"
@@ -20214,7 +20335,7 @@ msgstr "Увійти:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "Підпис"
 
@@ -20243,6 +20364,11 @@ msgstr "Підписано"
 #: db/seeds/settings.rb:2073
 msgid "Signing & Encrypting"
 msgstr "Підписання та шифрування"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr "Не вдалося вийти з усіх інших сеансів."
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 msgid "Signup Screen"
@@ -20286,6 +20412,7 @@ msgstr "Sina Weibo"
 msgid "Sina Weibo Open Portal"
 msgstr "Відкритий портал Sina Weibo"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
@@ -20293,6 +20420,7 @@ msgstr ""
 "Оскільки ви не відповіли протягом останніх %s хвилин, вашу розмову було "
 "закрито."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
@@ -20549,6 +20677,7 @@ msgstr "Запустити діалог для форми."
 msgid "Start new"
 msgstr "Розпочати новий"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -20571,12 +20700,12 @@ msgstr ""
 msgid "Start typing to find the ticket to merge into."
 msgstr "Почніть вводити текст, щоб знайти заявку, з якою потрібно об'єднати."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 msgid "Start typing to search for text modules…"
 msgstr "Почніть вводити текст для пошуку текстових модулів…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "Почніть вводити для пошуку користувачів…"
 
@@ -20584,7 +20713,7 @@ msgstr "Почніть вводити для пошуку користувачі
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Почніть набирати текст для пошуку в базі знань…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 msgid "Start typing to search in knowledge base…"
 msgstr "Почніть набирати текст для пошуку в базі знань…"
 
@@ -20657,6 +20786,10 @@ msgstr "Статус"
 msgid "State icon"
 msgstr "Значок стану"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+msgid "Stated Reason"
+msgstr "Зазначена причина"
+
 #: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr "Серверная часть (backend) статистики"
@@ -20694,6 +20827,11 @@ msgstr "Статус:"
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "Залишитись у вкладці"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+msgid "Stay signed in"
+msgstr "Залишатися в системі"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -20915,7 +21053,7 @@ msgid "Summarize section to about half its current size"
 msgstr "Скоротіть розділ приблизно до половини його поточного розміру"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 msgid "Summary Generation"
 msgstr "Генерація підсумків"
 
@@ -20997,8 +21135,8 @@ msgstr "Синхронізувати з комп'ютером"
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -21095,7 +21233,7 @@ msgstr "Тег \"%s\" вже існує."
 msgid "Tag added successfully."
 msgstr "Тег додано успішно."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 msgid "Tag assignment mode"
 msgstr "Режим призначення тегів"
 
@@ -21286,7 +21424,7 @@ msgstr "Текст відсутній"
 msgid "Text module"
 msgstr "Текстовий модуль"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "Текстові модулі"
 
@@ -21340,7 +21478,7 @@ msgstr "Дякуємо що приєдналися. Електронного л�
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr "Дякуємо за відгук. Поясніть, будь ласка, що пішло не так?"
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr "Атрибут \"Очікує до\" є обов'язковим для вибраної дії стану."
@@ -21382,7 +21520,7 @@ msgstr ""
 "Конфігурацію постачальника вимкнено. Перш ніж продовжити, налаштуйте "
 "принаймні одного постачальника в |ШІ > Постачальники|"
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr "Токен API не вдалося знайти."
 
@@ -21542,6 +21680,16 @@ msgstr "Токен доступу не вдалося створити."
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:160
 msgid "The account link was successfully removed!"
 msgstr "Посилання на обліковий запис успішно видалено!"
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+"Адреса Zammad. Якщо залишити поле порожнім, вона визначається автоматично — "
+"у цьому випадку %s. Автоматичне визначення зчитує адресу з тегу <script>. "
+"Якщо ви не вкажете її через тег <script>, вам потрібно буде її вказати."
 
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
@@ -21719,7 +21867,7 @@ msgstr "Не вдалося вибрати аватар."
 msgid "The avatar could not be uploaded."
 msgstr "Не вдалося завантажити аватарку."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -21863,7 +22011,7 @@ msgstr "Чат не вдалося перейменувати."
 msgid "The chat could not be transferred."
 msgstr "Чат не вдалося перенести."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "Чат вимкнено."
 
@@ -21871,7 +22019,7 @@ msgstr "Чат вимкнено."
 msgid "The chat settings could not be loaded."
 msgstr "Не вдалося завантажити налаштування чату."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid ""
 "The chat will show up once the connection to the server got established and "
 "if there is an operator online to chat with."
@@ -22058,7 +22206,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr "Розділювач між ідентифікатором та номером заявки. Наприклад ':'."
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 msgid "The download could not be started. Please try again later."
 msgstr "Не вдалося розпочати завантаження. Спробуйте ще раз пізніше."
 
@@ -22379,6 +22527,7 @@ msgid "The login is not possible."
 msgstr "Вхід неможливий."
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 msgid "The message must not be empty."
 msgstr "Повідомлення не повинно бути порожнім."
 
@@ -22472,7 +22621,7 @@ msgstr "Батьківська роль уже надає цій ролі пра
 msgid "The parent denies this role access."
 msgstr "Батьківський елемент забороняє доступ цій ролі."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
 msgstr "Не вдалося встановити пароль. Зверніться до адміністратора."
@@ -22504,7 +22653,7 @@ msgstr ""
 "Попередній перегляд не може бути створено. Формат пошкоджено або не "
 "підтримується."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -22671,7 +22820,7 @@ msgstr "Було перевищено ліміт запитів для цієї 
 msgid "The requested %s could not be found."
 msgstr "Запитувані %s не були знайдені."
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr "Необхідне значення '%{attribute}' для %{key}, %{inner} відсутнє!"
 
@@ -22679,7 +22828,7 @@ msgstr "Необхідне значення '%{attribute}' для %{key}, %{inne
 msgid "The required PGP passphrase is missing."
 msgstr "Відсутня обов'язкова парольна фраза (passphrase) PGP."
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr "Відсутній необхідний атрибут «email»."
@@ -22753,7 +22902,7 @@ msgstr ""
 msgid "The required parameter 'group_id' is missing."
 msgstr "Немає обов'язкового параметра «Ідентифікатор_групи» (group_id)."
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr "Немає обов'язкового параметра «Ідентифікатор» (id)."
 
@@ -22773,7 +22922,7 @@ msgstr "Відсутній обов'язковий параметр «Регіо
 msgid "The required parameter 'logout_token' is missing."
 msgstr "Обов'язковий параметр 'logout_token' відсутній."
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr "Немає обов'язкового параметра «Ім'я» (name)."
 
@@ -22786,7 +22935,7 @@ msgstr ""
 msgid "The required parameter 'params' is missing."
 msgstr "Відсутній обов'язковий параметр \"параметри\" (params)."
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr "Відсутній обов'язковий параметр \"Пароль\" (password)."
 
@@ -22806,7 +22955,7 @@ msgstr ""
 msgid "The required parameter 'permission' is missing."
 msgstr "Відсутній обов'язковий параметр «дозвіл» (permission)."
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr "Немає обов'язкового параметра «реєстрація» (signup)."
 
@@ -22859,7 +23008,7 @@ msgstr "Повторна спроба завантаження вкладенн�
 msgid "The retried security process failed!"
 msgstr "Збій у процесі відновлення системи безпеки!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr "Правила вказують ШІ-агенту, як використовувати теги в системі."
 
@@ -22884,7 +23033,7 @@ msgstr ""
 "прикладів форматів, а також будь-які додаткові інструкції, які можуть "
 "знадобитися."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -23011,7 +23160,7 @@ msgstr ""
 "Режим сортування, який ви збережете тут, застосовуватиметься до категорій, "
 "доданих пізніше."
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 msgid "The source ticket could not be found."
 msgstr "Заявку не вдалося знайти."
 
@@ -23113,7 +23262,19 @@ msgstr "Тег не вдалося додати."
 msgid "The tag could not be removed."
 msgstr "Тег не вдалося видалити."
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "The tag could not be removed."
+msgid "The tag could not be renamed."
+msgstr "Тег не вдалося видалити."
+
+#: app/controllers/tickets_controller.rb:371
 msgid "The target ticket number could not be found."
 msgstr "Номер цільової заявки знайти не вдалося."
 
@@ -23382,11 +23543,11 @@ msgstr "Сторонніх постачальників автентифікац
 msgid "There are no enabled two-factor authentication methods."
 msgstr "Немає ввімкнених методів двофакторної автентифікації."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr "Є кілька можливих причин, чому чат не показується:"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "У черзі до чату занадто багато людей."
 
@@ -23416,7 +23577,7 @@ msgstr "Вміст вже існує. Ви хочете його перепис�
 msgid "There is no Google app configured."
 msgstr "Не налаштовано жодного додатку Google."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "Немає агентів онлайн."
 
@@ -23606,7 +23767,7 @@ msgstr "Ця категорія включає канал підкатегорі
 msgid "This category is empty"
 msgstr "Ця категорія порожня"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -23842,7 +24003,7 @@ msgid "This field was configured incorrectly and can't be submitted."
 msgstr "Це поле було сконфігуровано неправильно і не може бути надіслано."
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 "Цей файл не можна додати. Ви можете додавати зображення у таких форматах: %s."
@@ -24429,6 +24590,10 @@ msgstr "Позиція обробника заявок"
 msgid "Ticket Last Contact Behaviour"
 msgstr "Дії із заявкою при останньому контакті"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+msgid "Ticket Number"
+msgstr "Номер заявки"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "Формат номера заявок"
@@ -24553,7 +24718,7 @@ msgstr "Захист від циклічного спрацювання триг
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr "Захист від циклічних тригерів Повідомлень для заявки"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr "Дії по заявці"
@@ -24575,7 +24740,7 @@ msgstr "Створення заявки"
 msgid "Ticket customer updated successfully."
 msgstr "Заявника успішно оновлено."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -24583,7 +24748,7 @@ msgstr "Заявника успішно оновлено."
 msgid "Ticket escalation"
 msgstr "Протермінування заявки"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 msgid "Ticket escalation warning"
 msgstr "Попередження про ескалацію проблеми з заявкою"
@@ -24644,7 +24809,7 @@ msgstr "Налаштування огляду заявки збережено."
 msgid "Ticket overviews"
 msgstr "Огляд заявок"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -24710,6 +24875,19 @@ msgstr ""
 "Селектор заявки містить експертні умови. Якщо вимкнути експертний режим, це "
 "може призвести до втрати даних в атрибутах умов."
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Ticket info"
+msgid "Ticket sharing"
+msgstr "Інформація про заявку"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 msgid "Ticket tags could not be updated."
 msgstr "Не вдалося поновити теги заявок."
@@ -24722,7 +24900,7 @@ msgstr "Теги заявки успішно оновлені."
 msgid "Ticket title"
 msgstr "Назва заявки"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -24868,7 +25046,7 @@ msgid "Tickets bulk edit"
 msgstr "Масове редагування заявок"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr ""
 "Заявки можна імпортувати, тільки якщо система знаходиться в режимі імпорту."
@@ -25148,6 +25326,7 @@ msgstr "Щоб запустити тригер, будь ласка, введі�
 msgid "To work on Tickets."
 msgstr "Працювати над заявками."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -25260,7 +25439,7 @@ msgstr "Загальний обліковий час"
 msgid "Total display of the number of objects in a grouping."
 msgstr "Загальне відображення кількості об'єктів у групі."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 msgid "Total shouldn't exceed"
 msgstr "Загальна сума не повинна перевищувати"
 
@@ -25312,7 +25491,7 @@ msgstr ""
 "Перекладено за допомогою ШІ, тому деякі елементи форматування можуть бути "
 "втрачені."
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
 msgstr ""
 "Перекладений текст не можна цитувати. Щоб процитувати його, покажіть "
@@ -25375,12 +25554,12 @@ msgid "Trigger"
 msgstr "Тригери"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 msgid "Triggered By ID"
 msgstr "Спрацьовує за ID"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 msgid "Triggered By Type"
 msgstr "Спрацьовує за типом"
 
@@ -25565,13 +25744,13 @@ msgstr ""
 msgid "Two-factor authentication method could not be initiated."
 msgstr "Не вдалося ініціювати метод двофакторної автентифікації."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr "Видалено метод двофакторної автентифікації."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 msgid "Two-factor authentication method was set as default."
 msgstr "Двофакторний метод автентифікації було встановлено за замовчуванням."
@@ -25599,7 +25778,7 @@ msgstr "Двофакторний метод був успішно налашто
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -25695,8 +25874,9 @@ msgid "Unit"
 msgstr "Одиниця"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 msgid "Unknown"
@@ -25793,7 +25973,7 @@ msgstr "Кількість непрочитаних сповіщень"
 msgid "Unselect option"
 msgstr "Вимкнути опцію"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 msgid "Unset default"
 msgstr "Зняти значення за замовчуванням"
 
@@ -25992,7 +26172,7 @@ msgstr "Оновлено о"
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -26010,7 +26190,7 @@ msgstr "Оновлено о"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -26228,7 +26408,7 @@ msgstr "Завантаження…"
 msgid "Usage"
 msgstr "Використання"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 msgid "Usages count"
 msgstr "Кількість використань"
 
@@ -26258,7 +26438,7 @@ msgstr "Використовувати для розпізнавання тек�
 msgid "Use for semantic search"
 msgstr "Використовувати для семантичного пошуку"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 msgid "Use global default"
 msgstr "Використовувати глобальне налаштування за замовчуванням"
 
@@ -26593,7 +26773,7 @@ msgstr "Ім’я користувача для з’єднання з прок�
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Користувачі"
@@ -26614,6 +26794,16 @@ msgid "Users:"
 msgstr "Користувачі:"
 
 #: app/assets/javascripts/app/models/organization.coffee
+#, fuzzy
+#| msgid ""
+#| "Using **organizations** you can **group** customers. This has two main "
+#| "benefits:\n"
+#| "\n"
+#| "1. As an **agent** you don't just have an overview of the open tickets "
+#| "for one person but an **overview over their whole organization**.\n"
+#| "2. As a **customer** you can also check the **tickets which your "
+#| "colleagues created** and modify their tickets (if your organization is "
+#| "set to \"shared\", which can be defined per organization)."
 msgid ""
 "Using **organizations** you can **group** customers. This has two main "
 "benefits:\n"
@@ -26621,8 +26811,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 "Використовуючи **організації**, ви можете **групувати** клієнтів. Це має дві "
 "основні переваги:\n"
@@ -26808,7 +26998,6 @@ msgid "View public knowledge base"
 msgstr "Переглянути публічну базу знань"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -26912,6 +27101,7 @@ msgstr "Попереджувальне повідомлення"
 msgid "Warning title"
 msgstr "Заголовок попередження"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 msgid ""
 "We are sorry, it is taking longer than expected to get a slot. Please try "
@@ -27036,7 +27226,7 @@ msgstr "Weibo"
 msgid "Weibo App Credentials"
 msgstr "Облікові дані додатку Weibo"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr ""
 "Відображення заголовка «Ласкаво просимо» для закритого чату. Може містити "
@@ -27121,7 +27311,7 @@ msgstr "Коли умови збігаються"
 msgid "When should the job run?"
 msgstr "Коли завдання має запускатися?"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 msgid ""
 "When you turn on debugging by setting the option §debug§ to §true§ the "
 "reason gets printed to the JavaScript console."
@@ -27133,11 +27323,19 @@ msgstr ""
 msgid "Where"
 msgstr "Куди"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr "Куди прилаштувати чат."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr "Клієнти в організації можуть переглядати елементи один одного."
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr "Чому чат не з’являється?"
 
@@ -27325,7 +27523,7 @@ msgstr "Жовтий"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -27359,6 +27557,7 @@ msgstr "Ви не маєте права відкривати цей %s."
 msgid "You are not running this chat session."
 msgstr "Ви не ведете цю сесію чату."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "Ви перебуваєте у списку очікування <strong>%s</strong>."
@@ -27388,6 +27587,11 @@ msgstr "Ви отримали це повідомлення, тому що ви 
 #: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Ви отримали це повідомлення, тому що ви були згадані в цій заявці."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
+msgstr "Ви вийшли з усіх інших сеансів."
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
 msgid "You can always re-join later."
@@ -27991,13 +28195,31 @@ msgstr ""
 "Поточні налаштування доставки сповіщень залишаються чинними доти, доки не "
 "відбудеться успішний вхід у систему."
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr "Ваш відгук не може бути записаний, будь ласка, спробуйте пізніше."
 
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingNewAccessTokenFlyout.vue:143
 msgid "Your personal access token"
 msgstr "Ваш персональний токен доступу"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr ""
+"Це не впливає на ваші особисті токени доступу. Якщо у вас виникли сумніви "
+"щодо них, зверніться до адміністратора."
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
+"Це не впливає на ваші особисті токени доступу. Якщо у вас виникли сумніви "
+"щодо них, видаліть їх у розділі «Токени доступу»."
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -28298,7 +28520,7 @@ msgstr "в"
 msgid "at least one letter is required"
 msgstr "принаймні одна літера потрібна"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr "вкладення, вкладений, прикріплений"
@@ -28368,7 +28590,7 @@ msgstr "не може бути підкатегорією батьківсько
 msgid "chat"
 msgstr "чат"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 msgid "checked checklist item '%s'"
 msgstr "зазначений елемент '%s' чеклиста"
 
@@ -28523,7 +28745,7 @@ msgstr "днів"
 msgid "deactivated"
 msgstr "деактивовано"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr "за замовчуванням"
@@ -28566,12 +28788,12 @@ msgid "disconnect"
 msgstr "відключити"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "не відкривати заявку через певний час, а створювати нову заявку"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr "не відкривати заявку повторно, а створити нову заявку"
 
@@ -28612,7 +28834,7 @@ msgstr "чернетка"
 msgid "drag here to cancel"
 msgstr "перетягніть сюди, щоб скасувати"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 msgid "due"
 msgstr "строк"
 
@@ -28653,7 +28875,7 @@ msgstr "відредаговано %s мною"
 msgid "email"
 msgstr "Email"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr "електронний лист надіслано до '%s'"
 
@@ -28737,7 +28959,7 @@ msgstr "щоб агент відповів"
 msgid "forward"
 msgstr "переслати"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "від"
 
@@ -28913,7 +29135,7 @@ msgid "in range"
 msgstr "в межах"
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -29071,7 +29293,7 @@ msgstr "має неправильну довжину (має бути %{count} �
 msgid "is the wrong length (should be 1 character)"
 msgstr "має неправильну довжину (має бути 1 символ)"
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr "занадто довгий(а)"
 
@@ -29372,11 +29594,11 @@ msgstr "не задано (не визначено)"
 msgid "note"
 msgstr "примітка"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 msgid "notification sent to '%s'"
 msgstr "сповіщення надіслано до '%s'"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 msgid "notification sent to '%s' (%s: %s)"
 msgstr "повідомлення надіслано на адресу «%s» (%s: %s)"
 
@@ -29466,7 +29688,7 @@ msgstr "чверть години (чверті години)"
 msgid "reached"
 msgstr "одержаний/досягнутий"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 msgid "reacted with a %s to message from %s '%s'"
 msgstr "відреагував %s на повідомлення від %s '%s'"
 
@@ -29505,7 +29727,7 @@ msgstr "видалити"
 msgid "remove option"
 msgstr "видалити опцію"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 msgid "removed reaction to message from %s '%s'"
 msgstr "видалено реакцію на повідомлення від %s '%s'"
 
@@ -29718,7 +29940,7 @@ msgstr "тема, колір, стиль, темний режим, нічний 
 msgid "then"
 msgstr "тоді"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 msgid "this ticket was merged into ticket %s"
 msgstr "ця заявка була об'єднана із заявкою %s"
 
@@ -29727,7 +29949,7 @@ msgstr "ця заявка була об'єднана із заявкою %s"
 msgid "ticket"
 msgstr "заявка"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 msgid "ticket %s was merged into this ticket"
 msgstr "заявка %s була об'єднана з цією заявкою"
 
@@ -29767,15 +29989,15 @@ msgstr "відстежується в"
 msgid "translation,locale,localization"
 msgstr "переклад,локаль,локалізація"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr "спрацював тригер '%s', оскільки було отримано очікуване нагадування"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr "спрацював тригер '%s', тому що заявку було протерміновано"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr "спрацював тригер '%s', тому що заявка скоро буде ескалована"
 
@@ -29804,7 +30026,7 @@ msgstr "двофакторний, 2fa, ключ безпеки, пароль, д
 msgid "unassign user"
 msgstr "скасувати призначення користувача"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 msgid "unchecked checklist item '%s'"
 msgstr "не вказаний елемент чеклиста '%s'"
 
@@ -29958,6 +30180,21 @@ msgstr "…від усієї текстової ділянки"
 #: app/assets/javascripts/app/controllers/_dashboard/stats/ticket_waiting_time.coffee:68
 msgid "∅ Waiting time today"
 msgstr "∅ Час очікування сьогодні"
+
+#~ msgid "Customers in the organization can view each other's items."
+#~ msgstr "Клієнти однієї організації можуть переглядати заявки одне одного."
+
+#~ msgid "Shared organization"
+#~ msgstr "Спільна організація"
+
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr ""
+#~ "Якщо ви ще не використовуєте jQuery на своєму веб-сайті, ви можете додати "
+#~ "його ось так:"
+
+#~ msgid "Location of an external chat.css file."
+#~ msgstr "Розташування зовнішнього файлу chat.css."
 
 #~ msgid "Show notifications"
 #~ msgstr "Показати сповіщення"
@@ -30120,9 +30357,6 @@ msgstr "∅ Час очікування сьогодні"
 
 #~ msgid "KB Answer"
 #~ msgstr "Відповідь у базі знань"
-
-#~ msgid "Shared with organizations"
-#~ msgstr "Спільне з організаціями"
 
 #~ msgid "Invalid permissions, do not lock yourself out."
 #~ msgstr "Недійсні дозволи, не блокуйте себе."
@@ -31590,9 +31824,6 @@ msgstr "∅ Час очікування сьогодні"
 
 #~ msgid "Cc"
 #~ msgstr "Копія"
-
-#~ msgid "Customers in the organization can view each other items."
-#~ msgstr "Клієнти в організації можуть переглядати елементи один одного."
 
 #~ msgid "Escalated"
 #~ msgstr "Передано на вищий рівень"

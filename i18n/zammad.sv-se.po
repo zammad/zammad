@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-17 06:33+0000\n"
-"Last-Translator: Martin Edenhofer <me@edenhofer.de>\n"
+"PO-Revision-Date: 2026-12-21 09:12+0000\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translations.zammad.org/projects/zammad/"
 "zammad-development/sv/>\n"
 "Language: sv-se\n"
@@ -46,10 +46,8 @@ msgid "FORMAT_DATETIME"
 msgstr "yyyy-mm-dd HH.MM"
 
 #: app/frontend/shared/components/Form/fields/FieldFile/FieldFileInput.vue:233
-#, fuzzy
-#| msgid "The file type %s is not allowed."
 msgid "\"%s\" cannot be added. This file type is not allowed here."
-msgstr "Filtypen %s är inte tillåten."
+msgstr "”%s” kunde inte läggas till. Den här filtypen är inte tillåten här."
 
 #: db/seeds/settings.rb:431
 msgid ""
@@ -392,10 +390,8 @@ msgid "%s (unknown)"
 msgstr "%s (okänd)"
 
 #: app/frontend/apps/mobile/components/CommonTicketStateIndicator/CommonTicketStateIndicator.vue:67
-#, fuzzy
-#| msgid "has reached"
 msgid "%s - reached"
-msgstr "har uppnåtts"
+msgstr "%s – uppnått"
 
 #: app/assets/javascripts/app/views/telegram/bot_add.jst.eco:9
 #: app/assets/javascripts/app/views/telegram/bot_edit.jst.eco:6
@@ -475,7 +471,7 @@ msgstr "%s skapade dataskyddsuppgiften för att radera användar-ID |%s|"
 msgid "%s created group |%s|"
 msgstr "%s skapade grupp |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "%s skapade organisation |%s|"
@@ -573,6 +569,8 @@ msgid ""
 "%s is the active translation provider. Turning on %s switches it off. Its "
 "configuration and logs are kept."
 msgstr ""
+"%s är den aktiva översättningstjänsten. Om du aktiverar %s stängs den av. "
+"Dess konfiguration och loggar behålls."
 
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:180
 msgid "%s left the conversation."
@@ -733,7 +731,7 @@ msgstr "%s updaterade dataskyddsuppgiften att radera |%s|"
 msgid "%s updated group |%s|"
 msgstr "%s uppdaterade grupp |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "%s uppdaterade organisation |%s|"
@@ -789,7 +787,7 @@ msgstr "%s år sedan"
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:138
 msgid "%s × %s pixels"
-msgstr ""
+msgstr "%s × %s pixlar"
 
 #: app/assets/javascripts/app/views/dashboard/stats/ticket_in_process.jst.eco:11
 msgid "%s% are currently in process"
@@ -816,10 +814,8 @@ msgid "'%s' is not a valid IP address or CIDR range."
 msgstr "'%s' är inte en giltig IP-adress eller ett giltigt CIDR-intervall."
 
 #: app/models/setting/validation/sso_login_source.rb:7
-#, fuzzy
-#| msgid "'%s' is not a valid backend for this setting."
 msgid "'%s' is not a valid SSO login source."
-msgstr "'%s' är inte en giltig backend för den här inställningen."
+msgstr "'%s' är inte en giltig SSO-inloggningskälla."
 
 #: app/models/setting/validation/backend_class.rb:19
 msgid "'%s' is not a valid backend for this setting."
@@ -983,6 +979,7 @@ msgstr "4 veckor"
 msgid "5 hours"
 msgstr "5 timmar"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1018,7 +1015,7 @@ msgstr "Ett färgschema som använder mörkfärgade element på en ljus bakgrund
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "Ett färgschema som använder ljusa element på en mörk bakgrund."
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1128,11 +1125,11 @@ msgid "AI"
 msgstr "AI"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "AI-agent"
 
@@ -1180,10 +1177,8 @@ msgid "AI Summary"
 msgstr "AI-Summering"
 
 #: db/seeds/permissions.rb:257
-#, fuzzy
-#| msgid "Translation"
 msgid "AI Translation"
-msgstr "Översättning"
+msgstr "AI-översättning"
 
 #: app/assets/javascripts/app/lib/mixins/richtext_bubble_menu.coffee:82
 msgid "AI Writing Assistant Tools"
@@ -1195,7 +1190,7 @@ msgstr "AI Skrivande assistent: %s"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1374,7 +1369,7 @@ msgid "Accept next"
 msgstr "Ta emot nästa"
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "Åtkomst nekad"
 
@@ -1463,10 +1458,8 @@ msgstr "Kontot är ej verifierat"
 
 #: app/assets/javascripts/app/views/channel/sms_account_overview.jst.eco:112
 #: app/models/channel/driver/sms/esendex.rb:43
-#, fuzzy
-#| msgid "Layout Reference"
 msgid "Account reference"
-msgstr "Layoutreferens"
+msgstr "Kontoreferens"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TimeAccountingFlyout.vue:63
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTimeAccountingDialog.vue:112
@@ -1510,7 +1503,7 @@ msgstr "Tidsredovisningsenhet"
 msgid "Accounts"
 msgstr "Konton"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -1747,28 +1740,20 @@ msgid "Add Certificate"
 msgstr "Lägg till certifikat"
 
 #: app/assets/javascripts/app/controllers/_channel/google.coffee:209
-#, fuzzy
-#| msgid "Hide notification"
 msgid "Add Google notifications"
-msgstr "Dölj avisering"
+msgstr "Lägg till Google-aviseringar"
 
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:171
-#, fuzzy
-#| msgid "Unread notifications"
 msgid "Add Graph notifications"
-msgstr "Olästa notifieringar"
+msgstr "Lägg till Graph-aviseringar"
 
 #: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:229
-#, fuzzy
-#| msgid "Hide notification"
 msgid "Add HVE notifications"
-msgstr "Dölj avisering"
+msgstr "Lägg till HVE-aviseringar"
 
 #: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:220
-#, fuzzy
-#| msgid "Hide notification"
 msgid "Add IMAP notifications"
-msgstr "Dölj avisering"
+msgstr "Lägg till IMAP-aviseringar"
 
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:5
 msgid "Add Key"
@@ -1898,7 +1883,7 @@ msgstr "Lägg till rubrik"
 msgid "Add image"
 msgstr "Lägg till bild"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "Lägg till intern anteckning"
@@ -1908,6 +1893,12 @@ msgstr "Lägg till intern anteckning"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "Lägg till länk"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "Lägg till meddelande"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -1928,12 +1919,18 @@ msgstr "Lägg till ordnad lista"
 msgid "Add phone call"
 msgstr "Lägg till telefonsamtal"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "Svara"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "Lägg till notering"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 msgid "Add schedule"
@@ -1958,11 +1955,11 @@ msgstr "Lägg till subclause"
 msgid "Add tag"
 msgstr "Lägg till tagg"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr "Lägg till denna css klass på en knapp på sidan som ska öppna chatten."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 msgid "Add to existing tags"
 msgstr "Lägg till i befintliga taggar"
 
@@ -2190,7 +2187,7 @@ msgstr "Agentchatt"
 msgid "Agent idle timeout"
 msgstr "Timeout för inaktiv agent"
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr "Handläggarbegränsning uppnådd, kontrollera dina kontoinställningar."
 
@@ -2282,6 +2279,7 @@ msgstr "Alla kategorier kommer att beaktas vid kategorisering av ärenden."
 msgid "All chats have been answered."
 msgstr "Alla chattar har besvarats."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "Alla kollegor är upptagna."
@@ -2372,7 +2370,7 @@ msgstr "Tillåt tidigare"
 msgid "Allow past dates toggle value is required."
 msgstr "Tillåt tidigare datum växlingsvärde är obligatoriskt."
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr "Tillåt återöppnande av ärende inom en viss tidsgräns."
 
@@ -2412,7 +2410,7 @@ msgstr "Tillåtna webbplatser (separera med semikolon \";\")"
 
 #: db/seeds/settings.rb:6395
 msgid "Allowed SSO IP addresses"
-msgstr ""
+msgstr "Tillåtna IP-adresser för SSO"
 
 #: app/assets/javascripts/app/views/generic/notification_matrix.jst.eco:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:64
@@ -2442,10 +2440,8 @@ msgstr "Alternativt namn"
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageAltForm.vue:42
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:273
-#, fuzzy
-#| msgid "Alternative name"
 msgid "Alternative text"
-msgstr "Alternativt namn"
+msgstr "Alternativtext"
 
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:9
 msgid "Alternatively, you can use the Zammad API to import data."
@@ -2479,7 +2475,7 @@ msgstr "Ett fel inträffade"
 msgid "An error occurred during the operation."
 msgstr "Det inträffade ett fel under åtgärden."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 msgid "An error occurred while fetching the website preview."
 msgstr "Ett fel inträffade när förhandsgranskningen av webbplatsen hämtades."
 
@@ -2606,6 +2602,7 @@ msgid "Answer title"
 msgstr "Svarsrubrik"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "Svar"
@@ -2624,7 +2621,7 @@ msgstr "Anticon"
 
 #: db/seeds/settings.rb:6433
 msgid "Any (REMOTE_USER, Remote-User, X-Forwarded-User)"
-msgstr ""
+msgstr "Valfri (REMOTE_USER, Remote-User, X-Forwarded-User)"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:8
 msgid "Any feedback on this result?"
@@ -2830,7 +2827,7 @@ msgstr ""
 "Är du säker på att du vill köra den här schemalagda uppgiften nu? Alla "
 "matchande objekt kommer att behandlas."
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 msgid "Are you sure you want to set \"%s\" as default?"
 msgstr "Vill du sätta \"%s\" som standard?"
 
@@ -2838,7 +2835,7 @@ msgstr "Vill du sätta \"%s\" som standard?"
 msgid "Are you sure you want to stop semantic search?"
 msgstr "Vill du verkligen stoppa den semantiska sökningen?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr "Vill du ta bort \"%s\" som standard?"
 
@@ -2940,10 +2937,8 @@ msgid "Article"
 msgstr "Artikel"
 
 #: db/seeds/settings.rb:196
-#, fuzzy
-#| msgid "Article Language Detection"
 msgid "Article - language detection service"
-msgstr "Detektering av språk i artiklar"
+msgstr "Språkidentifiering för artiklar"
 
 #: db/seeds/settings.rb:750
 msgid "Article - visibility confirmation dialog"
@@ -2990,17 +2985,15 @@ msgid "Article(s) to analyze"
 msgstr "Artikel/artiklar att analysera"
 
 #: app/assets/javascripts/app/controllers/_manage/ticket.coffee:15
-#, fuzzy
-#| msgid "Article"
 msgid "Articles"
-msgstr "Artikel"
+msgstr "Artiklar"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr "Tilldela uppföljning"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr "Tilldela uppföljning till den senaste agent."
 
@@ -3017,7 +3010,7 @@ msgstr "Tilldela registreringsroller"
 msgid "Assign tickets"
 msgstr "Tilldela ärenden"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "Tilldela användare baserat på användarens domän."
 
@@ -3034,7 +3027,7 @@ msgstr "Uppdragstagare"
 msgid "Assignees"
 msgstr "Uppdragstagare"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr "Uppdragets Timeout"
 
@@ -3044,7 +3037,7 @@ msgid "Assignment timeout"
 msgstr "Tilldelningens timeout"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -3052,7 +3045,7 @@ msgstr ""
 "Uppdragets timeout i minuter ifall tilldelad handläggare inte arbetar på "
 "den. Ärendet kommer att visas som ej tilldelad."
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3072,7 +3065,7 @@ msgstr "Åtminstone en regelmatchning krävs, men ingen var angiven."
 msgid "At least one object must be selected."
 msgstr "Åtminstone ett objekt måste väljas."
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr "Minst en användare behöver ha admin-rättigheter."
 
@@ -3222,6 +3215,7 @@ msgstr "Autentisera"
 #: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:6
 msgid "Authenticated SMTP has to be enabled for this mailbox in Microsoft 365."
 msgstr ""
+"Autentiserad SMTP måste vara aktiverad för den här postlådan i Microsoft 365."
 
 #: app/assets/javascripts/app/models/webhook.coffee:11
 #: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:50
@@ -3376,7 +3370,7 @@ msgstr ""
 "Berika automatiskt dina kunder och organisationer, med up-to-date "
 "information. Mappa data automatiskt till objektfält."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3421,13 +3415,13 @@ msgstr "Tillgängliga metoder"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleActionList.vue:164
 msgid "Available once the ticket has loaded."
-msgstr ""
+msgstr "Tillgänglig när ärendet har lästs in."
 
 #: app/assets/javascripts/app/views/package.jst.eco:120
 msgid "Available packages"
 msgstr "Tillgängliga paket"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3599,6 +3593,7 @@ msgstr "Basinställningar"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3619,7 +3614,7 @@ msgstr ""
 "redan omfattar lösningen för detta ärende."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr "Innan du nämner en användare, välj grupp."
 
@@ -3712,7 +3707,9 @@ msgstr "Varumärke"
 msgid "Breadcrumb navigation"
 msgstr "Navigering med brödsmulor"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "Webbläsare"
 
@@ -3843,7 +3840,13 @@ msgstr ""
 msgid "CSRF token verification failed."
 msgstr "Verifiering av CSRF-token misslyckades."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4112,6 +4115,7 @@ msgstr "Fånga från kamera"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "Kategorier"
 
@@ -4212,7 +4216,7 @@ msgstr "Byt språk"
 msgid "Change order"
 msgstr "Ändra ordning"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 msgid "Change password"
 msgstr "Byt lösenord"
 
@@ -4343,6 +4347,7 @@ msgstr "Chatt-titel"
 msgid "Chat availability"
 msgstr "Chattillgänglighet"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4369,7 +4374,7 @@ msgstr "Chattsession"
 msgid "Chat settings"
 msgstr "Chattinställningar"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr "Chattar"
 
@@ -4411,7 +4416,7 @@ msgstr "Markerad"
 msgid "Checklist"
 msgstr "Checklista"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 msgid "Checklist Item"
 msgstr "Checklistpost"
 
@@ -4506,7 +4511,7 @@ msgstr "Välj den grupp som meddelanden ska läggas till i."
 msgid "Choose the group to which page posts will get added."
 msgstr "Välj den grupp som sidpostningar ska läggas till i."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -4711,7 +4716,7 @@ msgstr "Klicka här"
 msgid "Click here to set up a two-factor authentication method."
 msgstr "Tryck här för att sätta upp en två-faktorautentiseringsmetod."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr "Klicka för att redigera …"
 
@@ -4891,15 +4896,11 @@ msgid "Combined subscription URL"
 msgstr "URL för kombinerad prenumeration"
 
 #: db/seeds/settings.rb:6398
-#, fuzzy
-#| msgid ""
-#| "Comma-separated list of trusted proxy IP addresses or CIDR ranges for SSO "
-#| "header acceptance."
 msgid ""
 "Comma-separated list of IP addresses or CIDR ranges that may sign in via SSO."
 msgstr ""
-"Kommaseparerad lista över betrodda proxy-IP-adresser eller CIDR-intervall "
-"för godkännande av SSO-rubriker."
+"Kommaseparerad lista över IP-adresser eller CIDR-intervall som får logga in "
+"via SSO."
 
 #: app/models/tag/item.rb:6
 msgid "Commas and stars are not allowed in name."
@@ -4911,7 +4912,7 @@ msgstr "Kommatecken och stjärnor är inte tillåtna i namn."
 msgid "Comment"
 msgstr "Kommentar"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 msgid "Comments"
 msgstr "Kommentar"
 
@@ -4950,6 +4951,7 @@ msgstr "Färdiga översättningar"
 msgid "Completed Tasks"
 msgstr "Slutförda uppgifter"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "Skriv ditt meddelande …"
@@ -5034,7 +5036,7 @@ msgstr ""
 "leverantören inte för OCR-uppgifter, men kan fortfarande användas för andra "
 "AI-funktioner."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5067,7 +5069,7 @@ msgstr "Bekräfta dialog"
 msgid "Confirm merge"
 msgstr "Bekräfta sammanslagning"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 msgid "Confirm new password"
 msgstr "Bekräfta nytt lösenord"
 
@@ -5113,7 +5115,7 @@ msgstr "Bekräfta/skicka dialog"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5181,6 +5183,7 @@ msgstr "Ansluten"
 msgid "Connected."
 msgstr "Ansluten."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "Ansluter"
@@ -5194,11 +5197,13 @@ msgstr "Ansluter …"
 msgid "Connection failed."
 msgstr "Anslutningen misslyckades."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr "Anslutningen försvann"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5221,7 +5226,7 @@ msgstr "Kontakta administratören om du har problem med att logga in."
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "Innehåll"
 
@@ -5274,7 +5279,7 @@ msgstr "Innehåll"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr "Kontext"
 
@@ -5331,6 +5336,7 @@ msgstr "Bidra till översättningar"
 msgid "Conversation Summary"
 msgstr "Summering av konversation"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5372,7 +5378,7 @@ msgstr "Kopiera artikel permalink"
 msgid "Copy category title"
 msgstr "Kopiera kategorirubrik"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 msgid "Copy codes"
 msgstr "Kopiera koder"
 
@@ -5514,7 +5520,7 @@ msgstr ""
 "Det gick inte att ta bort två-faktorautentiseringsmetoden för denna "
 "användare."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr "Det gick inte ta bort två-faktorautentiseringsmetod"
 
@@ -5530,16 +5536,14 @@ msgstr ""
 "Det gick inte att skicka e-post för verifiering av användare eftersom "
 "inställningen import_mode är på."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 msgid "Could not set two-factor authentication method as default"
 msgstr "Kunde inte sätta upp två-faktorautentiseringsmetoden som standard"
 
 #: lib/telegram_helper.rb:24
-#, fuzzy
-#| msgid "Could not identify the channel mailbox."
 msgid "Could not verify the bot with Telegram."
-msgstr "Kunde inte identifiera kanalens e-postlåda."
+msgstr "Det gick inte att verifiera boten med Telegram."
 
 #: app/assets/javascripts/app/controllers/widget/link.coffee:72
 #: app/assets/javascripts/app/controllers/widget/link/kb_answer.coffee:482
@@ -5791,7 +5795,7 @@ msgstr "Skapade Artikel"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr "Skapat"
 
@@ -5810,7 +5814,7 @@ msgstr "Skapade Intern Artikel"
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -5839,7 +5843,7 @@ msgstr "Skapat:"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -5917,18 +5921,18 @@ msgstr "Nuvarande användare"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "Nuvarande lösenord"
 
 #: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:4
 #: app/assets/javascripts/app/views/microsoft_graph/notification_connect.jst.eco:4
 msgid "Current sending limits of Exchange Online"
-msgstr ""
+msgstr "Aktuella sändningsgränser för Exchange Online"
 
 #: app/assets/javascripts/app/views/google/notification_connect.jst.eco:4
 msgid "Current sending limits of Google Workspace"
-msgstr ""
+msgstr "Aktuella sändningsgränser för Google Workspace"
 
 #: app/models/system_report/plugin/setting.rb:4
 msgid "Current state of configured settings (excluding passwords and tokens)"
@@ -6011,10 +6015,8 @@ msgstr "Den anpassade modulen '%s' är inte tillgänglig."
 #: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:244
 #: app/assets/javascripts/app/lib/mixins/email_notification_internal_only.coffee:30
 #: app/frontend/apps/desktop/pages/guided-setup/views/GuidedSetupManual/GuidedSetupManualEmailNotification.vue:51
-#, fuzzy
-#| msgid "Resend verification email"
 msgid "Custom verification email"
-msgstr "Skicka bekräftelsemail igen"
+msgstr "Anpassat verifieringsmeddelande"
 
 #: app/assets/javascripts/app/controllers/_application_controller/form.coffee:208
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:523
@@ -6090,11 +6092,6 @@ msgid ""
 msgstr ""
 "Kundärenden från användaren kommer att tas bort vid utförande av uppgifter. "
 "Detta går inte att ångras."
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr "Kunder i organisationen kan se varandras objekt."
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6276,15 +6273,13 @@ msgid "DeepL"
 msgstr "DeepL"
 
 #: db/seeds/settings.rb:6292
-#, fuzzy
-#| msgid "Config"
 msgid "DeepL Config"
-msgstr "Konfiguration"
+msgstr "DeepL-konfiguration"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6424,7 +6419,7 @@ msgstr ""
 "Zammad stödja dina agenter genom att visa dem endast relevanta samtalsinlägg "
 "och notiser."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr "Definiera regler för att lägga till taggar i systemet."
 
@@ -7463,6 +7458,8 @@ msgid ""
 "Defines which source Zammad reads the user login of an SSO request from. Any "
 "other source is ignored."
 msgstr ""
+"Anger varifrån Zammad läser användarens inloggningsnamn vid en SSO-begäran. "
+"Alla andra källor ignoreras."
 
 #: db/seeds/settings.rb:2823
 msgid "Defines which ticket attributes are checked before creating a ticket."
@@ -7475,10 +7472,8 @@ msgstr ""
 "Anger vilka ärenden som kan använda sidofältet för ärendesammanfattning."
 
 #: db/seeds/settings.rb:6280
-#, fuzzy
-#| msgid "Defines if a translation service is configured."
 msgid "Defines which translation provider is active."
-msgstr "Anger om en översättningstjänst är konfigurerad."
+msgstr "Anger vilken översättningstjänst som är aktiv."
 
 #: db/seeds/settings.rb:6353
 msgid "Defines which user roles automatic article translation applies to."
@@ -7495,7 +7490,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -7731,13 +7726,13 @@ msgstr "Avdelning"
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageAltForm.vue:61
 msgid "Describe the image for people who cannot see it."
-msgstr ""
+msgstr "Beskriv bilden för personer som inte kan se den."
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_description.coffee:5
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -8005,7 +8000,7 @@ msgstr "Koppla från"
 msgid "Disconnected"
 msgstr "Frånkopplad"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 msgid "Dislikes count"
 msgstr "Antal ogillanden"
 
@@ -8078,7 +8073,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "Vill du ta bort utkastet?"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "Vill du ta bort objektet?"
 
@@ -8102,6 +8097,11 @@ msgstr "Vill du fortsätta?"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "Vill du hantera dem innan du stänger ärendet?"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8115,9 +8115,9 @@ msgstr "Finns inte"
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:2
 #: app/frontend/apps/desktop/pages/guided-setup/views/GuidedSetupManual/GuidedSetupManualEmailNotification.vue:161
 msgid "Does this email server only deliver to internal recipients?"
-msgstr ""
+msgstr "Levererar den här e-postservern endast till interna mottagare?"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "Domän"
 
@@ -8126,7 +8126,7 @@ msgstr "Domän"
 msgid "Domain Alias"
 msgstr "Domän Alias"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr "Domänbaserad tilldelning"
 
@@ -8141,7 +8141,7 @@ msgid "Don't synchronize"
 msgstr "Synkronisera inte"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8440,7 +8440,7 @@ msgstr "Redigera kunskapsbassvar"
 msgid "Edit mask"
 msgstr "Rediga mask"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 msgid "Edit organization"
@@ -8537,7 +8537,7 @@ msgstr "Elasticsearch behöver konfigureras!"
 msgid "Elasticsearch version"
 msgstr "Elasticsearch version"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -8628,7 +8628,7 @@ msgstr "E-postkonto"
 msgid "Email address"
 msgstr "E-postadress"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr "E-postadress '%{email}' används redan för en annan användare."
 
@@ -8683,10 +8683,8 @@ msgid "Email sent to %s"
 msgstr "E-post skickat till '%s'"
 
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_match.coffee:74
-#, fuzzy
-#| msgid "Email Account"
 msgid "Email urgency"
-msgstr "E-postkonto"
+msgstr "E-postens angelägenhetsgrad"
 
 #: app/frontend/apps/desktop/pages/authentication/routes.ts:111
 #: app/frontend/apps/desktop/pages/authentication/views/SignupVerify.vue:90
@@ -8850,10 +8848,8 @@ msgid "Enable it in the chat channel settings."
 msgstr "Aktivera den i inställningarna för chattkanalen."
 
 #: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:62
-#, fuzzy
-#| msgid "Keyboard shortcuts"
 msgid "Enable keyboard shortcuts"
-msgstr "Tangentbordsgenvägar"
+msgstr "Aktivera kortkommandon"
 
 #: db/seeds/settings.rb:6940
 msgid ""
@@ -9019,25 +9015,19 @@ msgstr ""
 "ett ärende med samma attribut."
 
 #: db/seeds/settings.rb:6367
-#, fuzzy
-#| msgid ""
-#| "Enables button for user authentication via %s. The button will redirect "
-#| "to /auth/sso on user interaction. Configure trusted proxy IP addresses or "
-#| "CIDR ranges from which authentication headers (%s, %s, %s) are accepted. "
-#| "Leave empty to accept from any IP (not recommended for production)."
 msgid ""
 "Enables button for user authentication via %s. The button will redirect to /"
 "auth/sso on user interaction. The allowed IP addresses are matched against "
 "the client address of each SSO request. The login source defines where "
 "Zammad reads the user login from; all other sources are ignored."
 msgstr ""
-"Aktiverar en knapp för användarautentisering via %s. Knappen omdirigerar "
-"till /auth/sso när användaren interagerar med den. Konfigurera betrodda "
-"proxy-IP-adresser eller CIDR-intervall från vilka autentiseringsrubrikerna "
-"(%s, %s, %s) godtas. Lämna tomt för att godta från alla IP-adresser "
-"(rekommenderas inte i produktion)."
+"Aktiverar en knapp för användarautentisering via %s. När användaren trycker "
+"på knappen omdirigeras användaren till /auth/sso. De tillåtna IP-adresserna "
+"jämförs med klientadressen för varje SSO-begäran. Inloggningskällan anger "
+"varifrån Zammad läser användarens inloggningsnamn. Alla andra källor "
+"ignoreras."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr "Aktiverar konsolloggning."
 
@@ -9060,12 +9050,6 @@ msgstr ""
 "sitt konto med en tredjepartsapplikation."
 
 #: db/seeds/settings.rb:1351
-#, fuzzy
-#| msgid ""
-#| "Enables the automatic linking of an existing account on initial login via "
-#| "a third party application. If this is disabled, an existing user must "
-#| "first log into Zammad and then link his \"Third Party\" account to his "
-#| "Zammad account via Profile -> Linked Accounts."
 msgid ""
 "Enables the automatic linking of an existing account on initial login via a "
 "third party application. If this is disabled, an existing user must first "
@@ -9074,10 +9058,12 @@ msgid ""
 "identity provider is trusted as is, so only enable this if all configured "
 "identity providers verify email addresses."
 msgstr ""
-"Aktiverar automatisk länkning av ett befintligt konto vid första inloggning "
-"via en tredjepartsprogram. Om detta är inaktiverat måste en befintlig "
-"användare först logga in i Zammad och länka sedan sitt \"Tredje part\" "
-"-konto till sitt Zammad-konto via Profil -> Länkade konton."
+"Aktiverar automatisk länkning av ett befintligt konto vid den första "
+"inloggningen via en tredjepartsapplikation. Om detta är inaktiverat måste en "
+"befintlig användare först logga in i Zammad och sedan länka sitt "
+"tredjepartskonto till sitt Zammad-konto via Profil → Länkade konton. E-"
+"postadressen från identitetsleverantören godtas som den är, så aktivera bara "
+"detta om alla konfigurerade identitetsleverantörer verifierar e-postadresser."
 
 #: db/seeds/settings.rb:1285
 msgid "Enables user authentication via %s."
@@ -9359,7 +9345,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr "Ange din Zendesk API-token hämtad från ditt administratörsgränssnitt."
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr ""
 "Ange ditt nuvarande lösenord, ange ett nytt lösenord och bekräfta det nya "
@@ -9584,6 +9570,10 @@ msgstr ""
 "ärenden för vissa förändringar och sedan aktiveras när dessa förändringar "
 "inträffar."
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr "Exempel CSV-fil för nedladdning."
@@ -9723,6 +9713,11 @@ msgstr "Upphör"
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:14
 msgid "Expires at"
 msgstr "Upphör vid"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr ""
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -9935,10 +9930,8 @@ msgid "Filter"
 msgstr "Filter"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:204
-#, fuzzy
-#| msgid "Deselect all entries"
 msgid "Filter selected entries"
-msgstr "Avmarkera samtliga poster"
+msgstr "Filtrera markerade poster"
 
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:103
 msgid "Find a ticket"
@@ -10047,7 +10040,7 @@ msgstr "Anpassa till skärmen"
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:302
 msgid "Fit to width"
-msgstr ""
+msgstr "Anpassa till bredd"
 
 #: db/seeds/ai/text_tools.rb:4
 msgid "Fix spelling and grammar"
@@ -10094,12 +10087,12 @@ msgid "Follow up to all"
 msgstr "Följ upp till alla"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr "Uppföljning för stängt ärende möjligt eller inte möjligt."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr "Uppföljning möjlig"
 
@@ -10147,6 +10140,10 @@ msgid ""
 "reject notifications once a busy system reaches them. Notifications sent "
 "from a mailbox may also be filtered more often."
 msgstr ""
+"För e-post som skickas av applikationer erbjuder Google i stället SMTP-"
+"relätjänsten i Workspace. En postlåda har sändningsgränser, och Google kan "
+"fördröja eller avvisa aviseringar när ett system med hög belastning når dem. "
+"Aviseringar som skickas från en postlåda kan också filtreras oftare."
 
 #: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:3
 #: app/assets/javascripts/app/views/microsoft_graph/notification_connect.jst.eco:3
@@ -10157,6 +10154,11 @@ msgid ""
 "notifications once a busy system reaches them. Notifications sent from a "
 "mailbox may also be filtered more often."
 msgstr ""
+"För e-post som skickas av applikationer rekommenderar Microsoft High Volume "
+"Email (HVE) eller Azure Communication Services (ACS) och avråder från "
+"vanliga postlådor. En postlåda har sändningsgränser, och Microsoft kan "
+"fördröja eller avvisa aviseringar när ett system med hög belastning når dem. "
+"Aviseringar som skickas från en postlåda kan också filtreras oftare."
 
 #: app/assets/javascripts/app/views/settings/storage_provider.jst.eco:10
 msgid "For more details, please check out our online documentation %l."
@@ -10182,7 +10184,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10400,7 +10402,7 @@ msgstr "GID"
 
 #: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:92
 msgid "Game over! Press the up or down arrow key to try again."
-msgstr ""
+msgstr "Spelet är slut! Tryck på uppåt- eller nedåtpilen för att försöka igen."
 
 #: app/models/channel/driver/sms/massenversand.rb:43
 msgid "Gateway"
@@ -10412,7 +10414,7 @@ msgstr "Gateway"
 msgid "General communication error, maybe internet is not available!"
 msgstr "Allmänt kommunikationsfel, kanske är internet inte tillgängligt!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr "Allmänna principer för taggning"
 
@@ -10434,7 +10436,7 @@ msgstr "Generera token"
 msgid "Generate knowledge base answer from this ticket"
 msgstr "Generera kunskapsbassvar från detta ärende"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 msgid "Generate recovery codes"
@@ -10448,7 +10450,7 @@ msgstr "Generera återställningskoder: %s"
 msgid "Generate user-based stats."
 msgstr "Generera användarbaserad statistik."
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 msgid "Generating recovery codes…"
 msgstr "Genererar återställningskoder…"
 
@@ -10844,10 +10846,8 @@ msgid "HTTP type"
 msgstr "HTTP typ"
 
 #: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:241
-#, fuzzy
-#| msgid "Email account"
 msgid "HVE account"
-msgstr "E-postkonto"
+msgstr "HVE-konto"
 
 #: db/seeds/schedulers.rb:232
 msgid "Handle data privacy tasks."
@@ -11103,14 +11103,12 @@ msgid "High priority"
 msgstr "Hög prioritet"
 
 #: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:102
-#, fuzzy
-#| msgid "Highlighter color: %s"
 msgid "High score: %s"
-msgstr "Markeringsfärg: %s"
+msgstr "Poängrekord: %s"
 
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_match.coffee:276
 msgid "High urgency"
-msgstr ""
+msgstr "Hög angelägenhetsgrad"
 
 #: app/assets/javascripts/app/models/ticket_priority.coffee:7
 msgid "Highlight color"
@@ -11158,7 +11156,7 @@ msgstr "Tips för att lägga till en artikel i ett befintligt ärende."
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11307,6 +11305,9 @@ msgid ""
 "Matched against the client address Zammad determines for the request, so /"
 "auth/sso must only be reachable through the authenticating proxy."
 msgstr ""
+"Kommaseparerade IP-adresser eller CIDR-intervall som får logga in via SSO. "
+"De jämförs med klientadressen som Zammad fastställer för begäran, så /auth/"
+"sso får bara vara åtkomlig via den autentiserande proxyn."
 
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:3
 msgid "Icinga"
@@ -11344,7 +11345,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "Identifierare"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr "Identifierare för chatt-ämnet."
 
@@ -11364,16 +11365,6 @@ msgid ""
 msgstr ""
 "Om en användare finns i två (eller fler) konfigurerade LDAP-källor, kommer "
 "den senaste synkroniseringen att användas."
-
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
-msgstr ""
-"Om det lämnas tomt, blir värden automatiskt detekterad - i det här fallet "
-"%s. Autodetektering läser ut värden från taggen <script>. Om du inte "
-"inkluderar den via en <script>-kod måste du ange värden."
 
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
@@ -11397,13 +11388,6 @@ msgstr ""
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr ""
 "Om detta reguljära uttryck matchar skickas ingen avisering till avsändaren."
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr ""
-"Om du inte redan använder jQuery på din webbplats, kan du lägga till det så "
-"här:"
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -11460,7 +11444,7 @@ msgstr ""
 "Om du vill flytta redan lagrade bilagor från en backend till en annan måste "
 "du utföra följande via rails/rake uppgift."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -11806,11 +11790,9 @@ msgid "Info: %s"
 msgstr "Info: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -11998,10 +11980,8 @@ msgid "Internal attributes cannot be deleted"
 msgstr "Interna attribut kan inte tas bort"
 
 #: app/assets/javascripts/app/views/channel/email_notification_section.jst.eco:55
-#, fuzzy
-#| msgid "Internal error"
 msgid "Internal email server"
-msgstr "Internt fel"
+msgstr "Intern e-postserver"
 
 #: app/frontend/shared/errors/useErrorHandler.ts:33
 msgid "Internal error"
@@ -12049,10 +12029,8 @@ msgid "Invalid API key - please check your configuration"
 msgstr "Ogiltig API-nyckel - kontrollera din konfiguration"
 
 #: lib/telegram_helper.rb:21
-#, fuzzy
-#| msgid "Invalid GitHub GraphQL API token"
 msgid "Invalid API token."
-msgstr "Ogiltig GitHub GraphQL API-token"
+msgstr "Ogiltig API-token."
 
 #: app/controllers/application_controller/authenticates.rb:57
 msgid "Invalid BasicAuth credentials"
@@ -12094,17 +12072,17 @@ msgstr "Ogiltig fil för automatisk guide."
 
 #: lib/telegram_helper.rb:16
 msgid "Invalid bot information from Telegram."
-msgstr ""
+msgstr "Ogiltiga botuppgifter från Telegram."
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr "Ogiltigt client_id i mottagningsloop!"
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr "Ogiltigt client_id mottaget!"
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr "Ogiltigt email '%{email}'"
 
@@ -12544,7 +12522,7 @@ msgstr ""
 "Kunskapsbassvaret med angivet ID hittades inte. Kontrollera om det finns fel "
 "i webbadressen."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 msgid "Knowledge base articles"
 msgstr "Artiklar i kunskapsbasen"
 
@@ -12815,17 +12793,15 @@ msgid "LibreTranslate"
 msgstr "LibreTranslate"
 
 #: db/seeds/settings.rb:6307
-#, fuzzy
-#| msgid "LibreTranslate"
 msgid "LibreTranslate Config"
-msgstr "LibreTranslate"
+msgstr "LibreTranslate-konfiguration"
 
 #: app/assets/javascripts/app/views/profile/appearance.jst.eco:26
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingAppearance.vue:44
 msgid "Light"
 msgstr "Ljust"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 msgid "Likes count"
 msgstr "Antal Gillar"
 
@@ -13116,15 +13092,19 @@ msgstr "Lokalisering av åtgärdsändringar"
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "Plats"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
-msgstr "Plats för en extern chat.css-fil."
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
+msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
 msgid "Log in to %s"
@@ -13193,7 +13173,7 @@ msgstr "Låg prioritet"
 
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_match.coffee:278
 msgid "Low urgency"
-msgstr ""
+msgstr "Låg angelägenhetsgrad"
 
 #: app/models/system_report/plugin/mac_address.rb:4
 msgid "MAC address (unique identifier of the report)"
@@ -13206,17 +13186,15 @@ msgstr "MCP-server"
 
 #: app/assets/javascripts/app/controllers/_integration/deepl.coffee:18
 #: app/assets/javascripts/app/controllers/_integration/libre_translate.coffee:18
-#, fuzzy
-#| msgid "The translation service cannot be reached."
 msgid "Machine translation service to translate ticket articles."
-msgstr "Det går inte att nå översättningstjänsten."
+msgstr "Maskinöversättningstjänst för översättning av ärendeartiklar."
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleBody.vue:113
 msgid "Machine-translated, some formatting may be lost."
 msgstr "Maskinöversatt, viss formatering kan ha gått förlorad."
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "Makro"
 
@@ -13297,10 +13275,8 @@ msgid "Manage AI provider of your system."
 msgstr "Hantera AI-roller i ditt system."
 
 #: db/seeds/permissions.rb:258
-#, fuzzy
-#| msgid "Manage translations of your system."
 msgid "Manage AI translation of your system."
-msgstr "Hantera översättningar i ditt system."
+msgstr "Hantera AI-översättningen av ditt system."
 
 #: db/seeds/permissions.rb:288
 msgid "Manage API of your system."
@@ -13605,7 +13581,7 @@ msgstr "Hantera dina notifieringsinställningar"
 msgid "Management"
 msgstr "Administration"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "Öppna chatt manuellt"
 
@@ -13797,6 +13773,7 @@ msgstr "Nedladdningen av media lyckades."
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "Medlemmar"
 
@@ -13945,6 +13922,7 @@ msgid ""
 "Microsoft may reject notifications from another address than the address of "
 "the HVE account."
 msgstr ""
+"Microsoft kan avvisa aviseringar från en annan adress än HVE-kontots adress."
 
 #: app/assets/javascripts/app/views/import/freshdesk.jst.eco:56
 #: app/assets/javascripts/app/views/import/kayako.jst.eco:60
@@ -14114,7 +14092,7 @@ msgstr "Tillstånd"
 msgid "More information can be found here."
 msgstr "Mer information finns här."
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr "Fler än 250 sekundära organisationer är inte tillåtet."
 
@@ -14123,6 +14101,8 @@ msgid "More ticket overviews"
 msgstr "Fler ärendeöversikter"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "Senaste aktivitet"
@@ -14356,7 +14336,7 @@ msgstr "Behöver du hjälp? Se Zammad-dokumentationen för detaljerad väglednin
 msgid "Need session_id."
 msgstr "Behöver session_id."
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr "Behöver user_id eller organization_id som parameter"
 
@@ -14377,10 +14357,8 @@ msgid "Network"
 msgstr "Nätverk"
 
 #: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostDialog.vue:29
-#, fuzzy
-#| msgid "Lost network connection"
 msgid "Network connection restored"
-msgstr "Förlorade nätverksanslutningen"
+msgstr "Nätverksanslutningen har återställts"
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:66
 msgid "Never ask me again"
@@ -14588,7 +14566,7 @@ msgid "New organizations are shared."
 msgstr "Nya organisationer är delade."
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "Nytt lösenord"
 
@@ -14601,7 +14579,7 @@ msgstr "Ny Personlig åtkomsttoken"
 msgid "New tab"
 msgstr "Ny flik"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 msgid "New tags strategy"
 msgstr "Strategi för nya taggar"
 
@@ -14609,7 +14587,7 @@ msgstr "Strategi för nya taggar"
 msgid "New text module"
 msgstr "Ny textmodul"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -15025,6 +15003,12 @@ msgstr "Inga makron är tillgängliga för de valda ärendena"
 msgid "No macros available."
 msgstr "Inga macros tillgängliga."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No tags added yet."
+msgid "No members added yet."
+msgstr "Inga taggar har lagts till ännu."
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
 msgstr "Ingen medlemmar hittades"
@@ -15055,6 +15039,13 @@ msgstr ""
 #: app/frontend/apps/desktop/components/Form/fields/FieldRating/FieldRatingInput.vue:24
 msgid "No rating"
 msgstr "Ingen betygsättning"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+#, fuzzy
+#| msgid "No translation available for this locale"
+msgid "No reason is available for this change."
+msgstr "Ingen översättning är tillgänglig för den här språkinställningen"
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 msgid "No recent searches"
@@ -15097,6 +15088,12 @@ msgstr "Inga resultat hittades"
 msgid "No results were found."
 msgstr "Inga resultat hittades."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No links added yet."
+msgid "No roles added yet."
+msgstr "Inga länkar."
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 msgid "No search results for this query."
@@ -15128,8 +15125,8 @@ msgstr "Inga delade utkast ännu"
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr "Källdata har inte skickats!"
 
@@ -15241,7 +15238,8 @@ msgstr "Nej tack"
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "Ingen"
 
@@ -15256,10 +15254,8 @@ msgid "Normal"
 msgstr "Normal"
 
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_match.coffee:277
-#, fuzzy
-#| msgid "Normal"
 msgid "Normal urgency"
-msgstr "Normal"
+msgstr "Normal angelägenhetsgrad"
 
 #: app/assets/javascripts/app/views/generic/notification_matrix.jst.eco:6
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:64
@@ -15317,7 +15313,7 @@ msgstr "Ej tillgängligt i valt språk"
 msgid "Not configured"
 msgstr "Inte konfigurerad"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -15455,10 +15451,8 @@ msgid "Notification settings have been saved successfully."
 msgstr "Notifieringsinställningarna har sparats."
 
 #: app/assets/javascripts/app/controllers/_channel/_channel_account_overview.coffee:475
-#, fuzzy
-#| msgid "Notification sound"
 msgid "Notification sign-in failed"
-msgstr "Notifikationsljud"
+msgstr "Inloggning för aviseringar misslyckades"
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNotifications.vue:73
 msgid "Notification sound"
@@ -15516,11 +15510,11 @@ msgstr ""
 "Antal indata-token som inbäddningsmodellen tar emot åt gången. Fylls i för "
 "en modell vars gräns är känd."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 msgid "Number of tags"
 msgstr "Antal taggar"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr "Antal taggar som AI-agenten får tilldela."
 
@@ -15550,6 +15544,7 @@ msgstr "OAuth2-token har återkallats!"
 msgid "OCR Model"
 msgstr "OCR-modell"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -15646,6 +15641,7 @@ msgstr "okt"
 msgid "October"
 msgstr "oktober"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "Offline"
@@ -15664,12 +15660,12 @@ msgid "On %s, %s wrote:"
 msgstr "Den %s skrev %s:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr "Öppning av detaljer i ärendet"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr "Aktivering av sidofältet för sammanfattning av ärenden"
 
@@ -15700,8 +15696,9 @@ msgid ""
 msgstr ""
 "En eller flera självhostade videoservrar är ogiltiga. Kontrollera värdnamnen."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -15745,6 +15742,12 @@ msgstr "Endast kryptering"
 msgid "Only Signing"
 msgstr "Endast Signering"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -15762,13 +15765,19 @@ msgstr ""
 msgid "Only available for users with shared organizations"
 msgstr "Endast tillgänglig för användare med delad organisationer"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr "Kunder i organisationer kan se varandras objekt."
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
 msgstr ""
 "Endast paket från kända, pålitliga och verifierade källor bör installeras."
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 msgid "Only session based authentication is supported!"
 msgstr "Endast sessionsbaserad autentisering stöds!"
 
@@ -15953,7 +15962,7 @@ msgid "Operating system"
 msgstr "Operativsystem"
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -16067,8 +16076,8 @@ msgstr "Organisationsnamn"
 msgid "Organization Support"
 msgstr "Organisationsupport"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 msgid "Organization could not be updated."
 msgstr "Organisationen kunde inte uppdateras."
 
@@ -16146,15 +16155,20 @@ msgid "Original formatting"
 msgstr "Ursprunglig formattering"
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:294
-#, fuzzy
-#| msgid "Original Translation"
 msgid "Original size"
-msgstr "Ursprunglig översättning"
+msgstr "Originalstorlek"
 
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:86
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:103
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
+msgstr "Övriga inställningar"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+#, fuzzy
+#| msgid "Other Settings"
+msgid "Other sessions"
 msgstr "Övriga inställningar"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
@@ -16395,7 +16409,7 @@ msgstr "Förälder"
 msgid "Parent category"
 msgstr "Överordnad kategori"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 msgid "Parent group"
 msgstr "Föräldergrupp"
 
@@ -16438,19 +16452,26 @@ msgstr "Lösenordsåtkomst"
 msgid "Password Login"
 msgstr "Lösenordinloggning"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr "Byte av Lösenord har inaktiverats av administratören."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+#, fuzzy
+#| msgid "has changed"
+msgid "Password changed"
+msgstr "har ändrats"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr "Lösenordet har ändrats!"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 msgid "Password changed successfully."
 msgstr "Lösenordet har ändrats."
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 msgid "Password could not be changed."
 msgstr "Lösenordet kunde inte ändras."
 
@@ -16522,7 +16543,7 @@ msgid "Paste key"
 msgstr "Klistra in nyckel"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 msgid "Payload"
 msgstr "Payload"
 
@@ -16553,6 +16574,16 @@ msgstr "Väntande tills"
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
 msgstr "Folk som skapar Ärenden frågar efter hjälp."
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "Kom ihåg mig"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
+msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
 msgid "Perform actions"
@@ -16804,6 +16835,9 @@ msgid ""
 "reset, new device and similar system emails to recipients outside the "
 "organization."
 msgstr ""
+"Observera att en e-postserver som endast levererar internt kanske inte kan "
+"leverera systemmeddelanden om lösenordsåterställning, nya enheter och "
+"liknande till mottagare utanför organisationen."
 
 #: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:28
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:36
@@ -16929,7 +16963,7 @@ msgstr "Positiv feedback"
 msgid "PostgresSQL server version"
 msgstr "PostgresSQL server version"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr "Postmaster-filter"
@@ -16972,7 +17006,7 @@ msgstr "Klicka på knappen nedan för att slutföra installationen."
 
 #: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:91
 msgid "Press the up or down arrow key to start."
-msgstr ""
+msgstr "Tryck på uppåt- eller nedåtpilen för att börja."
 
 #: db/seeds/settings.rb:244
 msgid "Pretty Date"
@@ -17079,7 +17113,7 @@ msgstr "Tidigare hanterade ärenden (totalt %s stycken):"
 msgid "Print"
 msgstr "Skriv ut"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 msgid "Print codes"
 msgstr "Skriv ut koder"
 
@@ -17106,7 +17140,7 @@ msgstr "Prioritetsikon"
 msgid "Priority rules"
 msgstr "Prioritetsregler"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 msgid "Priority tagging rules"
 msgstr "Regler för prioritetstaggar"
 
@@ -17397,7 +17431,7 @@ msgstr "Kö finns redan!"
 
 #: db/seeds/settings.rb:6434
 msgid "REMOTE_USER variable"
-msgstr ""
+msgstr "REMOTE_USER-variabel"
 
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:12
 msgid ""
@@ -17423,7 +17457,7 @@ msgstr "Hastighetsgränsen överskriden - vänligen vänta ett ögonblick"
 msgid "Rating can only be set once"
 msgstr "Rating kan endast ställas in en gång"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 msgid "Ratings"
 msgstr "Omdömen"
 
@@ -17468,28 +17502,20 @@ msgid "Reauthenticate"
 msgstr "Autentisera på nytt"
 
 #: app/assets/javascripts/app/controllers/_channel/google.coffee:210
-#, fuzzy
-#| msgid "Default Ticket Agent Notifications"
 msgid "Reauthenticate Google notifications"
-msgstr "Standard Ärende Agent Notifieringar"
+msgstr "Autentisera Google-aviseringar på nytt"
 
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:172
-#, fuzzy
-#| msgid "Rocket Chat Notifications"
 msgid "Reauthenticate Graph notifications"
-msgstr "Rocket Chat Notifieringar"
+msgstr "Autentisera Graph-aviseringar på nytt"
 
 #: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:230
-#, fuzzy
-#| msgid "Rocket Chat Notifications"
 msgid "Reauthenticate HVE notifications"
-msgstr "Rocket Chat Notifieringar"
+msgstr "Autentisera HVE-aviseringar på nytt"
 
 #: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:221
-#, fuzzy
-#| msgid "Default Ticket Agent Notifications"
 msgid "Reauthenticate IMAP notifications"
-msgstr "Standard Ärende Agent Notifieringar"
+msgstr "Autentisera IMAP-aviseringar på nytt"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create.coffee:40
 msgid "Received Call"
@@ -17635,7 +17661,7 @@ msgid "Regenerate recovery codes"
 msgstr "Generera återställningskoder"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 msgid "Regeneration Of ID"
 msgstr "Regenerering av ID"
 
@@ -17740,7 +17766,7 @@ msgstr "Fjärråtkomst"
 
 #: db/seeds/settings.rb:6435
 msgid "Remote-User header"
-msgstr ""
+msgstr "HTTP-huvudet Remote-User"
 
 #: app/assets/javascripts/app/controllers/translation.coffee:108
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/security_keys.coffee:51
@@ -17849,6 +17875,12 @@ msgstr "Ta bort post"
 msgid "Remove link"
 msgstr "Ta bort länk"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove item"
+msgid "Remove member"
+msgstr "Ta bort post"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 msgid "Remove method"
 msgstr "Ta bort metod"
@@ -17856,6 +17888,12 @@ msgstr "Ta bort metod"
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover/NotificationList/NotificationItem.vue:84
 msgid "Remove notification"
 msgstr "Ta bort notifikation"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "Ta bort alla"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -17879,7 +17917,7 @@ msgstr "Ta bort denna schemalagda synlighetsändring"
 msgid "Remove this tag"
 msgstr "Ta bort denna tagg"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 msgid "Remove two-factor authentication"
 msgstr "Ta bort två-faktorautentisering"
 
@@ -17909,7 +17947,7 @@ msgstr "Tar bort alla länkar"
 msgid "Removes the formatting"
 msgstr "Tar bort formatering"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr "Tar bort skuggorna för ett plant utseende."
 
@@ -17947,7 +17985,7 @@ msgid "Reopening rate"
 msgstr "Återöppningsgrad"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 msgid "Reopening time in days"
 msgstr "Återöppningstid i dagar"
 
@@ -17961,7 +17999,7 @@ msgstr "Ändra ordning"
 msgid "Replace element"
 msgstr "Ersätt element"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 msgid "Replace existing tags with"
 msgstr "Ersätt befintliga taggar med"
 
@@ -18064,7 +18102,6 @@ msgstr "Den obligatoriska parametern \"downloadBackendSelected\" saknas."
 msgid "Required parameter 'profile' is missing."
 msgstr "Den obligatoriska parametern \"profil\" saknas."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "Krav"
@@ -18368,7 +18405,9 @@ msgid "Role description"
 msgstr "Rollbeskrivning"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "Roller"
@@ -18579,7 +18618,7 @@ msgstr "SSO"
 
 #: db/seeds/settings.rb:6421
 msgid "SSO login source"
-msgstr ""
+msgstr "SSO-inloggningskälla"
 
 #: app/controllers/sessions_controller.rb:297
 msgid "SSO request from untrusted IP address."
@@ -18720,7 +18759,7 @@ msgstr "Den schemalagda synlighetsändringen togs bort."
 msgid "Scheduled visibility: %s"
 msgstr "Schemalagd synlighet: %s"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -18745,10 +18784,8 @@ msgstr ""
 "anges används \"openid email profile\"."
 
 #: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostGame.vue:105
-#, fuzzy
-#| msgid "Clone: %s"
 msgid "Score: %s"
-msgstr "Klona: %s"
+msgstr "Poäng: %s"
 
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:6
 msgid "Screen"
@@ -18771,6 +18808,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "Scrolla ner för att se %s nya svar"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -18786,7 +18824,7 @@ msgstr "Rulla till slutet"
 msgid "Scroll to start"
 msgstr "Rulla till början"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 msgid "Scroll to unread article"
 msgstr "Rulla till oläst artikel"
 
@@ -19063,7 +19101,7 @@ msgstr "Sök …"
 msgid "Secondary organizations"
 msgstr "Sekundära organisationer"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
@@ -19072,12 +19110,12 @@ msgstr ""
 "är angiven."
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr ""
 "Sekundära organisationer kan inte inkludera den primära organisationen."
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 msgid "Secondary organizations cannot include the same organization twice."
 msgstr ""
 "Sekundära organisationer kan inte innehålla samma organisation flera gånger."
@@ -19276,11 +19314,15 @@ msgstr "Välj objekt"
 msgid "Select locale…"
 msgstr "Välj språk …"
 
-#: app/assets/javascripts/app/controllers/_channel/email.coffee:969
+#: app/assets/javascripts/app/models/organization.coffee:9
 #, fuzzy
-#| msgid "Unseen notifications count"
+#| msgid "At least one user needs to have admin permissions."
+msgid "Select members for shared permissions"
+msgstr "Minst en användare behöver ha admin-rättigheter."
+
+#: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 msgid "Select notification channel…"
-msgstr "Osedda notifieringar räknare"
+msgstr "Välj aviseringskanal…"
 
 #: app/frontend/apps/desktop/components/CommonTable/TableRow.vue:73
 msgid "Select table row"
@@ -19314,10 +19356,8 @@ msgid "Select this entry"
 msgstr "Markera denna post"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:211
-#, fuzzy
-#| msgid "Select"
 msgid "Selected"
-msgstr "Välj"
+msgstr "Markerad"
 
 #: app/assets/javascripts/app/views/generic/text_tools_modal.jst.eco:2
 msgid "Selected Text"
@@ -19400,6 +19440,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -19498,7 +19539,7 @@ msgstr "Avsändare baserat på Reply-To headern"
 msgid "Sender of last article"
 msgstr "Avsändare för senaste artikeln"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 msgid "Sending Email Address"
 msgstr "Avsändande E-postadress"
 
@@ -19605,7 +19646,7 @@ msgid "Set as Default"
 msgstr "Sätt som standard"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 msgid "Set as default"
@@ -19763,7 +19804,7 @@ msgstr "Delad"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 msgid "Shared Drafts"
 msgstr "Delade utkast"
 
@@ -19813,16 +19854,25 @@ msgstr "Delade utkast aktiverade"
 msgid "Shared mailbox"
 msgstr "Delad e-postbrevlåda"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "Delad organisation"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 msgid "Shared organizations"
 msgstr "Delade organisationer"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with members"
+msgstr "Delad organisation"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with roles"
+msgstr "Delad organisation"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
 msgid "Sharing draft…"
@@ -19885,7 +19935,7 @@ msgstr "Visa authenticator app secret"
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr "Visa kalenderveckor i datum/datumtidsfält"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr "Visa chatten automatiskt"
 
@@ -19943,7 +19993,7 @@ msgstr "Visa föregående flik"
 
 #: app/frontend/apps/desktop/components/KeyboardShortcutsDialog/KeyboardShortcutsDialog.vue:69
 msgid "Show shortcut hints when possible"
-msgstr ""
+msgstr "Visa kortkommandotips när det är möjligt"
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:69
 msgid ""
@@ -19952,7 +20002,7 @@ msgstr ""
 "Visa BETA väljaren mellan det gamla och det nya användargränssnittet i den "
 "primära navigeringen"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr "Visa chatten när den är tillgänglig."
 
@@ -20069,21 +20119,24 @@ msgid "Sign in using"
 msgstr "Logga in med"
 
 #: app/assets/javascripts/app/controllers/_channel/google.coffee:211
-#, fuzzy
-#| msgid "Sign in using"
 msgid "Sign in with Google"
-msgstr "Logga in med"
+msgstr "Logga in med Google"
 
 #: app/assets/javascripts/app/controllers/_channel/microsoft365.coffee:222
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:173
 msgid "Sign in with Microsoft"
-msgstr ""
+msgstr "Logga in med Microsoft"
 
 #: app/assets/javascripts/app/controllers/logout.coffee:6
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/plugins/logout.ts:7
 #: app/frontend/apps/mobile/pages/account/views/AccountOverview.vue:183
 msgid "Sign out"
 msgstr "Logga ut"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr ""
 
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
@@ -20106,7 +20159,7 @@ msgstr "Signera:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "Signatur"
 
@@ -20135,6 +20188,11 @@ msgstr "Signerad"
 #: db/seeds/settings.rb:2073
 msgid "Signing & Encrypting"
 msgstr "Signering & Kryptering"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr ""
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 msgid "Signup Screen"
@@ -20178,11 +20236,13 @@ msgstr "Sina Weibo"
 msgid "Sina Weibo Open Portal"
 msgstr "Sina Weibo Öppen Portal"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr "Din chatt avslutades då du inte svarade inom %s minuter."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
@@ -20224,10 +20284,8 @@ msgid "Skip"
 msgstr "Skippa"
 
 #: db/seeds/settings.rb:1400
-#, fuzzy
-#| msgid "No user creation on logon"
 msgid "Skip user creation on logon"
-msgstr "Användare skapas inte vid inloggning"
+msgstr "Hoppa över användarskapande vid inloggning"
 
 #: db/seeds/settings.rb:1403
 #, fuzzy
@@ -20243,7 +20301,7 @@ msgstr "Slack Notifieringar"
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:285
 msgid "Small size"
-msgstr ""
+msgstr "Liten storlek"
 
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:71
 #: app/assets/javascripts/app/views/popover/escalation.jst.eco:17
@@ -20441,6 +20499,7 @@ msgstr "Öppna ruta för formulär."
 msgid "Start new"
 msgstr "Starta ny"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -20463,12 +20522,12 @@ msgstr "Börja skriva eller använd filter för att få sökresultat."
 msgid "Start typing to find the ticket to merge into."
 msgstr "Börja skriv för att hitta ärendet som du vill sammanfoga med."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 msgid "Start typing to search for text modules…"
 msgstr "Börja skriva för att söka efter textmoduler …"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "Börja skriva för att söka efter användare …"
 
@@ -20476,7 +20535,7 @@ msgstr "Börja skriva för att söka efter användare …"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Börja skriva för att söka i kunskapsbasen …"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 msgid "Start typing to search in knowledge base…"
 msgstr "Börja skriva för att söka i kunskapsbasen …"
 
@@ -20514,7 +20573,7 @@ msgstr "Startat"
 
 #: app/frontend/apps/desktop/pages/chat/components/ChatThread.vue:240
 msgid "Started from %s"
-msgstr "Startad av %s"
+msgstr "Startad från %s"
 
 #: app/assets/javascripts/app/views/getting_started/finish.jst.eco:8
 msgid "Starting Zammad"
@@ -20547,6 +20606,12 @@ msgstr "Status"
 
 #: app/frontend/apps/desktop/components/Ticket/TicketListTable.vue:154
 msgid "State icon"
+msgstr "Statusikon"
+
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#, fuzzy
+#| msgid "State icon"
+msgid "Stated Reason"
 msgstr "Statusikon"
 
 #: db/seeds/settings.rb:5875
@@ -20586,6 +20651,13 @@ msgstr "Status:"
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "Stanna på flik"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+#, fuzzy
+#| msgid "Not Assigned"
+msgid "Stay signed in"
+msgstr "Ej tilldelad"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -20630,10 +20702,8 @@ msgid "Store"
 msgstr "Lagra"
 
 #: db/seeds/settings.rb:6295
-#, fuzzy
-#| msgid "Stores the GitLab configuration."
 msgid "Stores the DeepL configuration."
-msgstr "Lagrar GitLab-konfigurationen."
+msgstr "Lagrar DeepL-konfigurationen."
 
 #: db/seeds/settings.rb:5485
 msgid "Stores the GitHub configuration."
@@ -20644,10 +20714,8 @@ msgid "Stores the GitLab configuration."
 msgstr "Lagrar GitLab-konfigurationen."
 
 #: db/seeds/settings.rb:6310
-#, fuzzy
-#| msgid "Stores the translation service configuration."
 msgid "Stores the LibreTranslate configuration."
-msgstr "Lagrar konfigurationen för översättningstjänsten."
+msgstr "Lagrar LibreTranslate-konfigurationen."
 
 #: db/seeds/settings.rb:3316
 msgid ""
@@ -20811,7 +20879,7 @@ msgid "Summarize section to about half its current size"
 msgstr "Sammanfatta avsnittet till ungefär hälften av dess nuvarande storlek"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 msgid "Summary Generation"
 msgstr "Generera sammanfattning"
 
@@ -20864,10 +20932,8 @@ msgid "Switch here"
 msgstr "Byt här"
 
 #: app/assets/javascripts/app/controllers/_integration/_content_translation.coffee:133
-#, fuzzy
-#| msgid "AI provider"
 msgid "Switch provider"
-msgstr "AI-leverantör"
+msgstr "Byt leverantör"
 
 #: app/assets/javascripts/app/views/keyboard_shortcuts.jst.eco:14
 msgid "Switch to new layout"
@@ -20878,10 +20944,8 @@ msgid "Switch to old interface"
 msgstr "Växla till det gamla gränssnittet"
 
 #: app/assets/javascripts/app/controllers/_integration/_content_translation.coffee:132
-#, fuzzy
-#| msgid "Translation service provider"
 msgid "Switch translation provider"
-msgstr "Leverantör av översättningstjänst"
+msgstr "Byt översättningstjänst"
 
 #: db/seeds/schedulers.rb:142
 msgid "Sync calendars with iCal feeds."
@@ -20895,8 +20959,8 @@ msgstr "Synkronisera med dator"
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -20994,7 +21058,7 @@ msgstr "Etikett \"%s\" finns redan."
 msgid "Tag added successfully."
 msgstr "Taggen lades till."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 msgid "Tag assignment mode"
 msgstr "Taggtilldelningsläge"
 
@@ -21186,7 +21250,7 @@ msgstr "Text saknas"
 msgid "Text module"
 msgstr "Textmodul"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "Textmoduler"
 
@@ -21240,7 +21304,7 @@ msgstr "Tack för att du gick med. E-post skickas till \"%s\"."
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr "Tack för din feedback. Vänligen förklara vad som gick fel?"
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr "Attributet ”Väntande till” krävs för den valda statusåtgärden."
@@ -21281,7 +21345,7 @@ msgstr ""
 "AI-leverantörskonfigurationen är inaktiverad. Konfigurera minst en "
 "leverantör under |AI > Leverantörer| innan du fortsätter. %l"
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr "API-token kunde inte hittas."
 
@@ -21369,10 +21433,8 @@ msgstr ""
 "SSO-miljövariablerna och HTTP-huvudena innehåller olika användaridentiteter."
 
 #: app/controllers/sessions_controller.rb:290
-#, fuzzy
-#| msgid "The 'logout_token' does not contain any session information."
 msgid "The SSO login source '%s' does not contain a user login."
-msgstr "\"Logout_token\" innehåller ingen sessionsinformation."
+msgstr "SSO-inloggningskällan '%s' innehåller inget inloggningsnamn."
 
 #: app/assets/javascripts/app/controllers/_channel/telegram.coffee:159
 msgid "The Telegram bot could not be saved."
@@ -21400,7 +21462,7 @@ msgstr "URL-adressen till denna installation av Zammad."
 
 #: lib/whatsapp/client.rb:25
 msgid "The WhatsApp Cloud API responded with HTTP status %s."
-msgstr ""
+msgstr "WhatsApp Cloud API svarade med HTTP-status %s."
 
 #: lib/whatsapp/webhook/configuration.rb:25
 msgid "The WhatsApp channel webhook configuration could not be verified."
@@ -21445,6 +21507,21 @@ msgstr "Det gick inte att skapa en access-token."
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:160
 msgid "The account link was successfully removed!"
 msgstr "Länken till kontot har tagits bort!"
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+#, fuzzy
+#| msgid ""
+#| "If left empty, the host gets auto-detected - in this case %s. The auto-"
+#| "detection reads out the host from the <script> tag. If you don't include "
+#| "it via a <script> tag you need to specify the host."
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+"Om det lämnas tomt, blir värden automatiskt detekterad - i det här fallet "
+"%s. Autodetektering läser ut värden från taggen <script>. Om du inte "
+"inkluderar den via en <script>-kod måste du ange värden."
 
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
@@ -21620,7 +21697,7 @@ msgstr "Avataren kunde inte väljas."
 msgid "The avatar could not be uploaded."
 msgstr "Avataren kunde inte läsas in."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -21759,7 +21836,7 @@ msgstr "Det gick inte att ändra chattens namn."
 msgid "The chat could not be transferred."
 msgstr "Det gick inte att överföra chatten."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "Chatten är avstängd."
 
@@ -21767,7 +21844,7 @@ msgstr "Chatten är avstängd."
 msgid "The chat settings could not be loaded."
 msgstr "Det gick inte att läsa in chattinställningarna."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid ""
 "The chat will show up once the connection to the server got established and "
 "if there is an operator online to chat with."
@@ -21806,10 +21883,8 @@ msgid ""
 msgstr "Zammad-konfigurationen har ändrats. Ladda om din webbläsare."
 
 #: app/models/setting/validation/content_translation_backend_config.rb:25
-#, fuzzy
-#| msgid "The translation service cannot be reached."
 msgid "The configuration of the active translation service cannot be removed"
-msgstr "Det går inte att nå översättningstjänsten."
+msgstr "Konfigurationen för den aktiva översättningstjänsten kan inte tas bort"
 
 #: app/services/service/content_translation/base.rb:21
 msgid "The configured translation service is not available."
@@ -21959,7 +22034,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr "Avdelaren mellan TicketHook och ärendenummer. T.ex. ': '."
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 msgid "The download could not be started. Please try again later."
 msgstr "Nedladdningen kunde inte påbörjas. Vänligen försök igen senare."
 
@@ -21981,7 +22056,7 @@ msgstr "Email kunde inte skickas till användaren."
 
 #: app/models/postmaster_filter.rb:48
 msgid "The email urgency must be one of: %s."
-msgstr ""
+msgstr "E-postens angelägenhetsgrad måste vara ett av följande värden: %s."
 
 #: app/models/ai/provider_connection.rb:19
 msgid "The embedding dimensions must be a positive number."
@@ -22266,6 +22341,8 @@ msgid ""
 "The list of allowed SSO IP addresses is empty, so SSO logins are accepted "
 "from any address. Restrict it to the addresses that may sign in via SSO."
 msgstr ""
+"Listan över tillåtna IP-adresser för SSO är tom, så SSO-inloggningar godtas "
+"från alla adresser. Begränsa den till de adresser som får logga in via SSO."
 
 #: app/services/service/content_translation/base.rb:15
 msgid "The locale '%s' is not active."
@@ -22276,6 +22353,7 @@ msgid "The login is not possible."
 msgstr "Inloggning är inte möjlig."
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 msgid "The message must not be empty."
 msgstr "Meddelandet får inte vara tomt."
 
@@ -22339,13 +22417,11 @@ msgstr "Ordningen av ärendeöversikter återställdes."
 
 #: app/frontend/apps/desktop/pages/ticket/composables/useAnsweredArticleTranslationNotice.ts:64
 msgid "The original message was written in %s."
-msgstr ""
+msgstr "Originalmeddelandet skrevs på %s."
 
 #: app/frontend/apps/desktop/pages/ticket/composables/useAnsweredArticleTranslationNotice.ts:58
-#, fuzzy
-#| msgid "Translate ticket articles into another language."
 msgid "The original message was written in another language."
-msgstr "Översätt ärendeartiklar till ett annat språk."
+msgstr "Originalmeddelandet skrevs på ett annat språk."
 
 #: app/assets/javascripts/app/controllers/knowledge_base/agent_controller.coffee:255
 msgid "The page is not available anymore"
@@ -22371,7 +22447,7 @@ msgstr "Den överordnade posten ger redan den här rollen redigerarbehörighet."
 msgid "The parent denies this role access."
 msgstr "Den överordnade posten nekar den här rollen åtkomst."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
 msgstr "Lösenordet kunde inte sättas. Kontakta din administratör."
@@ -22402,7 +22478,7 @@ msgid ""
 msgstr ""
 "Förhandsgranskningen kan inte genereras. Formatet är skadat eller stöds inte."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -22571,7 +22647,7 @@ msgstr "Gränsen för begäranden överskreds för denna operation."
 msgid "The requested %s could not be found."
 msgstr "Den begärda %s kunde inte hittas."
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr "Det obligatoriska värdet '%{attribute}' för %{key}, %{inner} saknas!"
 
@@ -22579,7 +22655,7 @@ msgstr "Det obligatoriska värdet '%{attribute}' för %{key}, %{inner} saknas!"
 msgid "The required PGP passphrase is missing."
 msgstr "Obligatorisk PGP lösenord saknas."
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr "Den obligatoriska parametern 'email' saknas."
@@ -22651,7 +22727,7 @@ msgstr "Den obligatoriska parametern 'group_id' är ogiltig."
 msgid "The required parameter 'group_id' is missing."
 msgstr "Den obligatoriska parametern 'group_id' saknas."
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr "Den obligatoriska parametern 'id' saknas."
 
@@ -22671,7 +22747,7 @@ msgstr "Den obligatoriska parametern 'locale' saknas."
 msgid "The required parameter 'logout_token' is missing."
 msgstr "Den nödvändiga parametern 'logout_token' saknas."
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr "Den obligatoriska parametern 'name' saknas."
 
@@ -22683,7 +22759,7 @@ msgstr "Den obligatoriska parametern 'options.adapter' saknas."
 msgid "The required parameter 'params' is missing."
 msgstr "Den obligatoriska parametern 'params' saknas."
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr "Obligatorisk parameter 'password' saknas."
 
@@ -22699,7 +22775,7 @@ msgstr "Den obligatoriska parametern 'payload->screen' saknas."
 msgid "The required parameter 'permission' is missing."
 msgstr "Den obligatoriska parametern 'permission' saknas."
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr "Den obligatoriska parametern 'signup' saknas."
 
@@ -22750,7 +22826,7 @@ msgstr "Nedladdningen av bilagan misslyckades."
 msgid "The retried security process failed!"
 msgstr "Den återupptagna säkerhetsprocessen misslyckades!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr "Reglerna instruerar AI-agenten om hur taggar används i systemet."
 
@@ -22774,7 +22850,7 @@ msgstr ""
 "texten ska prioriteras. Se till att inkludera några exempel på format och "
 "alla ytterligare instruktioner som behövs."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -22861,6 +22937,8 @@ msgid ""
 "The sign-in could not be completed. Your current notification delivery stays "
 "in place."
 msgstr ""
+"Inloggningen kunde inte slutföras. Dina nuvarande aviseringsinställningar "
+"gäller fortfarande."
 
 #: app/assets/javascripts/app/controllers/getting_started/admin.coffee:96
 msgid "The sign-in failed. Please contact the Support team."
@@ -22895,7 +22973,7 @@ msgstr ""
 "Sorteringsläget som du sparar här tillämpas på kategorier som läggs till "
 "senare."
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 msgid "The source ticket could not be found."
 msgstr "Det ursprungliga ärendet kunde inte hittas."
 
@@ -22993,7 +23071,19 @@ msgstr "Taggen kunde inte läggas till."
 msgid "The tag could not be removed."
 msgstr "Taggen kunde inte tas bort."
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "The tag could not be removed."
+msgid "The tag could not be renamed."
+msgstr "Taggen kunde inte tas bort."
+
+#: app/controllers/tickets_controller.rb:371
 msgid "The target ticket number could not be found."
 msgstr "Mål-ärendenumret kunde inte hittas."
 
@@ -23116,6 +23206,8 @@ msgstr "Den privata nyckeln är av fel typ."
 msgid ""
 "The uploaded file is not a supported image or its dimensions are too large."
 msgstr ""
+"Den uppladdade filen är inte en bild i ett format som stöds eller så är "
+"bildmåtten för stora."
 
 #: app/controllers/settings_controller.rb:48
 msgid ""
@@ -23255,11 +23347,11 @@ msgstr "Det finns inga aktiverade tredjepartsautentiseringsleverantörer."
 msgid "There are no enabled two-factor authentication methods."
 msgstr "Det finns inga aktiverade metoder för tvåfaktorsautentisering."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr "Det kan finnas flera anledningar till att chatten inte visas:"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "Det är för många personer i kö för chatt."
 
@@ -23289,7 +23381,7 @@ msgstr "Det finns befintligt innehåll. Vill du skriva över det?"
 msgid "There is no Google app configured."
 msgstr "Inga Google-appar är konfigurerade."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "Inga agenter är online."
 
@@ -23468,10 +23560,8 @@ msgid "This browser does not support push notifications."
 msgstr "Den här webbläsaren stöder inte push-aviseringar."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:635
-#, fuzzy
-#| msgid "This knowledge base is not available in the selected language."
 msgid "This category has no content in the selected language."
-msgstr "Den här kunskapsbasen är inte tillgänglig på det valda språket."
+msgstr "Den här kategorin saknar innehåll på det valda språket."
 
 #: app/assets/javascripts/app/views/knowledge_base/feed_dialog.jst.eco:11
 msgid "This category including sub-categories feed:"
@@ -23481,7 +23571,7 @@ msgstr "Denna kategori inkluderar underkategorier feed:"
 msgid "This category is empty"
 msgstr "Denna kategori är tom"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -23716,7 +23806,7 @@ msgid "This field was configured incorrectly and can't be submitted."
 msgstr "Detta fält har konfigurerats felaktigt och kan inte skickas."
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 "Det går inte att lägga till den här filen. Du kan lägga till bilder i "
@@ -23931,10 +24021,8 @@ msgstr ""
 "rollbehörigheterna."
 
 #: app/controllers/external_credentials_controller.rb:81
-#, fuzzy
-#| msgid "This browser cannot register for push notifications."
 msgid "This provider cannot be used for notification delivery."
-msgstr "Den här webbläsaren kan inte registrera push-aviseringar."
+msgstr "Den här leverantören kan inte användas för aviseringar."
 
 #: app/controllers/ai/provider_connections_controller.rb:38
 #: app/services/service/ai/provider_connection/resolve_embedding_metadata.rb:37
@@ -23946,10 +24034,8 @@ msgid "This provider does not support model listing."
 msgstr "Den här leverantören stöder inte modellförteckning."
 
 #: lib/external_credential/microsoft365_hve.rb:12
-#, fuzzy
-#| msgid "This provider does not support model listing."
 msgid "This provider has no sign-in."
-msgstr "Den här leverantören stöder inte modellförteckning."
+msgstr "Den här leverantören saknar inloggning."
 
 #: app/services/service/execute_locked_block.rb:43
 msgid ""
@@ -24312,6 +24398,12 @@ msgstr "Ärendekrokens possition"
 msgid "Ticket Last Contact Behaviour"
 msgstr "Ärendets senaste kontakt-beteende"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#, fuzzy
+#| msgid "Ticket number"
+msgid "Ticket Number"
+msgstr "Ärendenummer"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "Format ärendenummer"
@@ -24436,7 +24528,7 @@ msgstr "Ärende Trigger Loop Skydd Artiklar Totalt"
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr "Ärende Trigger Loop Skydd Artiklar Per Ärende"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr "Ärendeåtgärder"
@@ -24458,7 +24550,7 @@ msgstr "Skapa ärende"
 msgid "Ticket customer updated successfully."
 msgstr "Kundärende har uppdaterats."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -24466,7 +24558,7 @@ msgstr "Kundärende har uppdaterats."
 msgid "Ticket escalation"
 msgstr "Ärende-eskalering"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 msgid "Ticket escalation warning"
 msgstr "Varning för ärendeeskalering"
@@ -24527,7 +24619,7 @@ msgstr "Översiktsinställningarna sparades."
 msgid "Ticket overviews"
 msgstr "Ärendeöversikter"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -24593,6 +24685,19 @@ msgstr ""
 "Ärendeväljaren innehåller expert villkor. Om du stänger av expertläget kan "
 "det leda till dataförlust i dina villkorsattribut."
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Ticket info"
+msgid "Ticket sharing"
+msgstr "Ärendeinfo"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 msgid "Ticket tags could not be updated."
 msgstr "Ärendeetiketter kunde inte uppdateras."
@@ -24605,7 +24710,7 @@ msgstr "Ärendeetiketter uppdaterades."
 msgid "Ticket title"
 msgstr "Ärendetitel"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -24749,7 +24854,7 @@ msgid "Tickets bulk edit"
 msgstr "Ärende massredigering"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr "Ärenden kan endast importeras om systemet är i importläge."
 
@@ -24990,6 +25095,9 @@ msgid ""
 "send-as alias in Google first. Otherwise Google sends the notifications from "
 "the mailbox address."
 msgstr ""
+"Om du vill skicka från en annan adress än postlådans måste du först lägga "
+"till den som ett alias för att skicka som i Google. Annars skickar Google "
+"aviseringarna från postlådans adress."
 
 #: app/assets/javascripts/app/controllers/_channel/email_notification_sender.coffee:24
 msgid ""
@@ -24997,6 +25105,9 @@ msgid ""
 "mailbox the Send As permission for it in Microsoft 365 first. Otherwise "
 "Microsoft rejects the notifications."
 msgstr ""
+"Om du vill skicka från en annan adress än postlådans måste du först ge "
+"postlådan behörigheten Skicka som för den i Microsoft 365. Annars avvisar "
+"Microsoft aviseringarna."
 
 #: app/assets/javascripts/app/views/widget/two_factor_configuration/authenticator_app.jst.eco:2
 msgid "To set up Authenticator App for your account, follow the steps below:"
@@ -25017,6 +25128,7 @@ msgstr "För att starta förhandsvisningen, ange några sökord ovan."
 msgid "To work on Tickets."
 msgstr "För att arbeta med Ärenden."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -25129,7 +25241,7 @@ msgstr "Total redovisad tid"
 msgid "Total display of the number of objects in a grouping."
 msgstr "Total visning av antalet objekt i en gruppering."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 msgid "Total shouldn't exceed"
 msgstr "Totalt får inte överskrida"
 
@@ -25179,9 +25291,9 @@ msgstr "Översätt fältinnehåll"
 msgid "Translated by AI, some formatting may be lost."
 msgstr "Översatt av AI, viss formatering kan ha gått förlorad."
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
-msgstr ""
+msgstr "Översatt text kan inte citeras. Visa originalet för att citera det."
 
 #: app/assets/javascripts/app/controllers/translation.coffee:3
 msgid "Translation"
@@ -25220,7 +25332,7 @@ msgstr "Översättningstjänsten stöds inte"
 
 #: app/models/setting/validation/content_translation_provider.rb:22
 msgid "Translation service must be switched off before its provider is removed"
-msgstr ""
+msgstr "Översättningstjänsten måste stängas av innan dess leverantör tas bort"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/components/ArticleTranslationTargetMenu.vue:79
 msgid "Translation to %s"
@@ -25240,12 +25352,12 @@ msgid "Trigger"
 msgstr "Trigger"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 msgid "Triggered By ID"
 msgstr "Utlöstes av Id"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 msgid "Triggered By Type"
 msgstr "Utlöstes efter typ"
 
@@ -25430,13 +25542,13 @@ msgstr ""
 msgid "Two-factor authentication method could not be initiated."
 msgstr "Två-faktorautentiseringsmetoden kunde inte initieras."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr "Metoden för tvåfaktorsautentisering har tagits bort."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 msgid "Two-factor authentication method was set as default."
 msgstr "Två-faktorautentiseringsmetoden sattes som standard."
@@ -25464,7 +25576,7 @@ msgstr "Två-faktorsmetoden har konfigurerats."
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -25560,8 +25672,9 @@ msgid "Unit"
 msgstr "Enhet"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 msgid "Unknown"
@@ -25659,7 +25772,7 @@ msgstr "Osedda notifieringar räknare"
 msgid "Unselect option"
 msgstr "Avmarkera alternativ"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 msgid "Unset default"
 msgstr "Avaktivera standard"
 
@@ -25856,7 +25969,7 @@ msgstr "Uppdaterades"
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -25874,7 +25987,7 @@ msgstr "Uppdaterat"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -26094,7 +26207,7 @@ msgstr "Laddar upp…"
 msgid "Usage"
 msgstr "Användning"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 msgid "Usages count"
 msgstr "Användning antal"
 
@@ -26124,7 +26237,7 @@ msgstr "Använd för textigenkänning i bilder"
 msgid "Use for semantic search"
 msgstr "Använd för semantisk sökning"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 msgid "Use global default"
 msgstr "Använd global standard"
 
@@ -26214,10 +26327,8 @@ msgid "Used when composing a text"
 msgstr "Används när du skriver en text"
 
 #: app/frontend/shared/composables/useKeyboardShortcut/keyboardShortcutCatalogue.ts:358
-#, fuzzy
-#| msgid "Used when composing a Ticket article"
 msgid "Used when composing a ticket article"
-msgstr "Används när du skriver en Ärendeartikel"
+msgstr "Används när du skriver en ärendeartikel"
 
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:460
 msgid "Used when viewing a Ticket"
@@ -26460,7 +26571,7 @@ msgstr "Användarnamn för proxy-anslutning."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Användare"
@@ -26481,6 +26592,16 @@ msgid "Users:"
 msgstr "Användare:"
 
 #: app/assets/javascripts/app/models/organization.coffee
+#, fuzzy
+#| msgid ""
+#| "Using **organizations** you can **group** customers. This has two main "
+#| "benefits:\n"
+#| "\n"
+#| "1. As an **agent** you don't just have an overview of the open tickets "
+#| "for one person but an **overview over their whole organization**.\n"
+#| "2. As a **customer** you can also check the **tickets which your "
+#| "colleagues created** and modify their tickets (if your organization is "
+#| "set to \"shared\", which can be defined per organization)."
 msgid ""
 "Using **organizations** you can **group** customers. This has two main "
 "benefits:\n"
@@ -26488,8 +26609,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 "Med hjälp av **organisationer** kan du **gruppera** kunder. Detta har två "
 "huvudsakliga fördelar:\n"
@@ -26675,7 +26796,6 @@ msgid "View public knowledge base"
 msgstr "Visa offentlig kunskapsbas"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -26777,6 +26897,7 @@ msgstr "Varningsmeddelande"
 msgid "Warning title"
 msgstr "Varningstitel"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 msgid ""
 "We are sorry, it is taking longer than expected to get a slot. Please try "
@@ -26792,6 +26913,8 @@ msgid ""
 "We recommend a different mailbox than the one that sends ticket emails to "
 "your customers."
 msgstr ""
+"Vi rekommenderar en annan postlåda än den som skickar ärendemejl till dina "
+"kunder."
 
 #: app/assets/javascripts/app/controllers/_channel/web.coffee:3
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/article-type/plugins/web.ts:7
@@ -26899,7 +27022,7 @@ msgstr "Weibo"
 msgid "Weibo App Credentials"
 msgstr "Weibo App Autentiseringsuppgifter"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr "Välkomst Titel som visas på den stängda chatten. Kan innehålla HTML."
 
@@ -26982,7 +27105,7 @@ msgstr "När villkor matchar"
 msgid "When should the job run?"
 msgstr "När ska jobbet köras?"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 msgid ""
 "When you turn on debugging by setting the option §debug§ to §true§ the "
 "reason gets printed to the JavaScript console."
@@ -26994,11 +27117,19 @@ msgstr ""
 msgid "Where"
 msgstr "Var"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr "Var du vill lägga till chatten."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr "Kunder i organisationer kan se varandras objekt."
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr "Varför visas inte chatten?"
 
@@ -27158,7 +27289,7 @@ msgstr ""
 
 #: db/seeds/settings.rb:6436
 msgid "X-Forwarded-User header"
-msgstr ""
+msgstr "HTTP-huvudet X-Forwarded-User"
 
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:2
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:100
@@ -27178,7 +27309,7 @@ msgstr "Gul"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -27212,6 +27343,7 @@ msgstr "Du är inte behörig att öppna %s."
 msgid "You are not running this chat session."
 msgstr "Du hanterar inte den här chattsessionen."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "Du är på väntelistan som position <strong>%s</strong>."
@@ -27241,13 +27373,18 @@ msgstr "Du får detta eftersom du är ägare till detta ärende."
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Du får detta eftersom du nämndes i detta ärende."
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
+msgstr ""
+
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
 msgid "You can always re-join later."
 msgstr "Du kan alltid gå med igen senare."
 
 #: app/frontend/apps/desktop/components/ConnectionLostDialog/ConnectionLostDialog.vue:43
 msgid "You can close this dialog and get back to work."
-msgstr ""
+msgstr "Du kan stänga den här dialogrutan och återgå till arbetet."
 
 #: app/assets/javascripts/app/views/exchange/oauth_intro.jst.eco:7
 #: app/assets/javascripts/app/views/facebook/index.jst.eco:9
@@ -27840,14 +27977,36 @@ msgid ""
 "Your current notification delivery stays in place until the sign-in has "
 "succeeded."
 msgstr ""
+"Dina nuvarande aviseringsinställningar gäller tills inloggningen har "
+"slutförts."
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr "Din feedback kunde inte registreras, vänligen försök igen senare."
 
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingNewAccessTokenFlyout.vue:143
 msgid "Your personal access token"
 msgstr "Din personliga åtkomsttoken"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+#, fuzzy
+#| msgid ""
+#| "Your user role is not allowed to create new tickets. Please contact your "
+#| "administrator."
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr ""
+"Enligt din användarroll kan du inte skapa nya ärenden. Kontakta din "
+"administratör."
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -27944,6 +28103,8 @@ msgid ""
 "Zammad suggests the address of the mailbox you signed in to. Notifications "
 "are sent from this sender."
 msgstr ""
+"Zammad föreslår adressen till postlådan som du loggade in på. Aviseringar "
+"skickas från den här avsändaren."
 
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
 msgid ""
@@ -27966,6 +28127,9 @@ msgid ""
 "Zammad will send its notifications, such as ticket assignments, password "
 "resets and invitations, from the Google mailbox you sign in to."
 msgstr ""
+"Zammad skickar sina aviseringar, till exempel ärendetilldelningar, "
+"lösenordsåterställningar och inbjudningar, från den Google-postlåda du "
+"loggar in på."
 
 #: app/assets/javascripts/app/views/microsoft365/notification_connect.jst.eco:1
 #: app/assets/javascripts/app/views/microsoft_graph/notification_connect.jst.eco:1
@@ -27974,6 +28138,9 @@ msgid ""
 "resets and invitations, from the Microsoft 365 mailbox you sign in to, or "
 "from a shared mailbox the account may send from."
 msgstr ""
+"Zammad skickar sina aviseringar, till exempel ärendetilldelningar, "
+"lösenordsåterställningar och inbjudningar, från Microsoft 365-postlådan du "
+"loggar in på eller från en delad postlåda som kontot får skicka från."
 
 #: app/assets/javascripts/app/views/microsoft365/notification_connect_hve.jst.eco:1
 msgid ""
@@ -27981,6 +28148,9 @@ msgid ""
 "resets and invitations, through a High Volume Email (HVE) account of your "
 "Microsoft 365 tenant."
 msgstr ""
+"Zammad skickar sina aviseringar, till exempel ärendetilldelningar, "
+"lösenordsåterställningar och inbjudningar, via ett High Volume Email-konto "
+"(HVE) i din Microsoft 365-klientorganisation."
 
 #: app/assets/javascripts/app/controllers/import_zendesk.coffee:191
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:11
@@ -28039,10 +28209,8 @@ msgid "absolute - e. g. \"Monday 09:30\" or \"Tuesday 23. Feb 14:20\""
 msgstr "absolut - t.ex. \"Måndag 09:30\" eller \"Tisdag 23. Feb 14:20\""
 
 #: app/frontend/apps/desktop/components/CommonSelect/useAcceptSelection.ts:18
-#, fuzzy
-#| msgid "Clear selection"
 msgid "accept selection"
-msgstr "Rensa urval"
+msgstr "Godkänn urval"
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:4
 msgid "active"
@@ -28136,7 +28304,7 @@ msgstr "kl"
 msgid "at least one letter is required"
 msgstr "åtminstone en bokstav krävs"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr "bilaga,bifogad,inkluderad,bilagd"
@@ -28206,7 +28374,7 @@ msgstr "får inte vara en underkategori till den överordnade kategorin"
 msgid "chat"
 msgstr "chatta"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 msgid "checked checklist item '%s'"
 msgstr "markerad checklistpost '%s'"
 
@@ -28361,7 +28529,7 @@ msgstr "dagar"
 msgid "deactivated"
 msgstr "inaktiverad"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr "standard"
@@ -28404,12 +28572,12 @@ msgid "disconnect"
 msgstr "koppla från"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "öppna inte ärendet igen efter en viss tid utan skapa ett nytt ärende"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr "Uppföljning i ett stängt ärende är inte möjlig. Skapa ett nytt ärende"
 
@@ -28450,7 +28618,7 @@ msgstr "utkast"
 msgid "drag here to cancel"
 msgstr "dra hit för att avbryta"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 msgid "due"
 msgstr "förfallen"
 
@@ -28491,7 +28659,7 @@ msgstr "redigerad %s av mig"
 msgid "email"
 msgstr "e-post"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr "e-post skickat till '%s'"
 
@@ -28575,7 +28743,7 @@ msgstr "för en agent att svara"
 msgid "forward"
 msgstr "vidarebefordra"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "från"
 
@@ -28751,7 +28919,7 @@ msgid "in range"
 msgstr "inom intervallet"
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -28909,7 +29077,7 @@ msgstr "har fel längd (ska vara %{count} tecken)"
 msgid "is the wrong length (should be 1 character)"
 msgstr "har fel längd (ska vara 1 tecken)"
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr "är för lång"
 
@@ -29207,11 +29375,11 @@ msgstr "inte angivet (ej definierad)"
 msgid "note"
 msgstr "notering"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 msgid "notification sent to '%s'"
 msgstr "notifiering skickad till '%s'"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 msgid "notification sent to '%s' (%s: %s)"
 msgstr "Notifiering skickad till '%s' (%s: %s)"
 
@@ -29301,7 +29469,7 @@ msgstr "kvart/kvartar"
 msgid "reached"
 msgstr "uppnådd"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 msgid "reacted with a %s to message from %s '%s'"
 msgstr "reagerade med en %s på meddelande från %s '%s'"
 
@@ -29342,7 +29510,7 @@ msgstr "radera"
 msgid "remove option"
 msgstr "raderingsalternativ"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 msgid "removed reaction to message from %s '%s'"
 msgstr "tog bort reaktion på meddelande från %s '%s'"
 
@@ -29367,10 +29535,8 @@ msgid "required"
 msgstr "krävs"
 
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/ImageHandler.vue:137
-#, fuzzy
-#| msgid "Content is not a resizable image."
 msgid "resizable image"
-msgstr "Innehållet är inte en bild vars storlek kan ändras."
+msgstr "Bild vars storlek kan ändras"
 
 #: db/seeds/settings.rb:2455
 msgid "right"
@@ -29555,9 +29721,9 @@ msgstr "tema,färg,stil,mörkt läge,nattläge,ljust läge"
 
 #: app/frontend/shared/components/CommonKeyboardShortcutKeys/CommonKeyboardShortcutKeys.vue:16
 msgid "then"
-msgstr ""
+msgstr "då"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 msgid "this ticket was merged into ticket %s"
 msgstr "Ärendet ihopslaget med ärendet %s"
 
@@ -29566,7 +29732,7 @@ msgstr "Ärendet ihopslaget med ärendet %s"
 msgid "ticket"
 msgstr "ärende"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 msgid "ticket %s was merged into this ticket"
 msgstr "Ärendet %s slogs ihop med det här ärendet"
 
@@ -29606,15 +29772,15 @@ msgstr "spåras in"
 msgid "translation,locale,localization"
 msgstr "översättning,plats,platsinställning"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr "trigger '%s' utfördes eftersom väntande påminnelse uppnåddes"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr "trigger '%s' utfördes eftersom ärendet eskalerades"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr "trigger '%s' utfördes eftersom ärendet kommer att eskaleras snart"
 
@@ -29643,7 +29809,7 @@ msgstr "tvåfaktor,2fa,säkerhetsnyckel,passnyckel,authenticator app"
 msgid "unassign user"
 msgstr "plocka bort användare från ärendet"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 msgid "unchecked checklist item '%s'"
 msgstr "avmarkerad checklistpost '%s'"
 
@@ -29797,6 +29963,21 @@ msgstr "...av hela textfältet"
 #: app/assets/javascripts/app/controllers/_dashboard/stats/ticket_waiting_time.coffee:68
 msgid "∅ Waiting time today"
 msgstr "∅ Väntetid idag"
+
+#~ msgid "Customers in the organization can view each other's items."
+#~ msgstr "Kunder i organisationen kan se varandras objekt."
+
+#~ msgid "Shared organization"
+#~ msgstr "Delad organisation"
+
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr ""
+#~ "Om du inte redan använder jQuery på din webbplats, kan du lägga till det "
+#~ "så här:"
+
+#~ msgid "Location of an external chat.css file."
+#~ msgstr "Plats för en extern chat.css-fil."
 
 #~ msgid "Show notifications"
 #~ msgstr "Visa notifieringar"
@@ -29957,11 +30138,6 @@ msgstr "∅ Väntetid idag"
 #~| msgid "Answer"
 #~ msgid "KB Answer"
 #~ msgstr "Svar"
-
-#, fuzzy
-#~| msgid "Shared organization"
-#~ msgid "Shared with organizations"
-#~ msgstr "Delad organisation"
 
 #~ msgid "Invalid permissions, do not lock yourself out."
 #~ msgstr "Ogiltiga behörigheter, lås inte ut dig själv."
@@ -31679,9 +31855,6 @@ msgstr "∅ Väntetid idag"
 
 #~ msgid "Cc"
 #~ msgstr "Kopia"
-
-#~ msgid "Customers in the organization can view each other items."
-#~ msgstr "Kunder i organisationer kan se varandras objekt."
 
 #~ msgid "Escalated"
 #~ msgstr "Eskalerade"

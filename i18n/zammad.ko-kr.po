@@ -543,7 +543,7 @@ msgstr "%s 사용자 ID를 삭제하는 데이터 개인 정보 보호 태스크
 msgid "%s created group |%s|"
 msgstr "%s 그룹 생성 |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "%s 조직 생성 |%s|"
@@ -819,7 +819,7 @@ msgstr ""
 msgid "%s updated group |%s|"
 msgstr "%s에 업데이트 된 그룹 |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "%s 업데이트 조직 |%s|"
@@ -1078,6 +1078,7 @@ msgstr "4주"
 msgid "5 hours"
 msgstr "2시간"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1112,7 +1113,7 @@ msgstr "밝은 배경 위에 어두운 색상의 요소를 사용하는 색 구�
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "어두운 배경 위에 밝은 색상의 요소를 사용하는 색 구성."
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1221,11 +1222,11 @@ msgid "AI"
 msgstr "AI"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "AI 에이전트"
 
@@ -1306,7 +1307,7 @@ msgstr "작성 도우미: %s"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1506,7 +1507,7 @@ msgid "Accept next"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "%s 액세스 거부"
 
@@ -1645,7 +1646,7 @@ msgstr "집계된 시간 단위"
 msgid "Accounts"
 msgstr "계정"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -2055,7 +2056,7 @@ msgstr "제목 추가"
 msgid "Add image"
 msgstr "이미지 추가"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "내부 메모 추가"
@@ -2065,6 +2066,12 @@ msgstr "내부 메모 추가"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "링크 추가"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "메세지 추가"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -2085,12 +2092,18 @@ msgstr "번호 매기기 목록 추가"
 msgid "Add phone call"
 msgstr "전화 통화 추가"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "답글 추가"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "메모 추가"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 #, fuzzy
@@ -2119,11 +2132,11 @@ msgstr "하위 조항 추가"
 msgid "Add tag"
 msgstr "태그 추가"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr "채팅을 열어야 페이지에 버튼에이 클래스를 추가합니다."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 #, fuzzy
 #| msgid "Update existing records"
 msgid "Add to existing tags"
@@ -2357,7 +2370,7 @@ msgstr "에이전트 채팅"
 msgid "Agent idle timeout"
 msgstr "상담원 유휴 시간 제한"
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr "에이전트 한도 초과, 계정 설정을 확인하시기 바랍니다."
 
@@ -2459,6 +2472,7 @@ msgstr "모든 카테고리가 티켓 분류에 고려됩니다."
 msgid "All chats have been answered."
 msgstr "%s 객체 (들)가 생성되었다."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "모든 동료가 바쁩니다."
@@ -2546,7 +2560,7 @@ msgstr "과거 허용"
 msgid "Allow past dates toggle value is required."
 msgstr "과거 날짜 허용 토글 값은 필수입니다."
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr "특정 기간 내에 티켓을 다시 열 수 있도록 허용합니다."
 
@@ -2652,7 +2666,7 @@ msgstr "에러가 발생했습니다"
 msgid "An error occurred during the operation."
 msgstr "작업 중 오류가 발생했습니다."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 #, fuzzy
 #| msgid "An error occured during the operation."
 msgid "An error occurred while fetching the website preview."
@@ -2791,6 +2805,7 @@ msgid "Answer title"
 msgstr "시크릿 복사"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "답변"
@@ -3025,7 +3040,7 @@ msgid ""
 "matching objects."
 msgstr "이 항목을 정말 삭제하시겠습니까?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 msgid "Are you sure you want to set \"%s\" as default?"
 msgstr "\"%s\"을(를) 기본값으로 설정하시겠습니까?"
 
@@ -3035,7 +3050,7 @@ msgstr "\"%s\"을(를) 기본값으로 설정하시겠습니까?"
 msgid "Are you sure you want to stop semantic search?"
 msgstr "\"%s\"을(를) 기본값으로 설정하시겠습니까?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr "\"%s\"의 기본값 설정을 해제하시겠습니까?"
 
@@ -3193,12 +3208,12 @@ msgstr "기사 작업"
 msgid "Articles"
 msgstr "기사"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr "후속 작업 할당"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr "후속 작업을 최근 에이전트에게 다시 할당합니다."
 
@@ -3217,7 +3232,7 @@ msgstr "가입 역할 할당"
 msgid "Assign tickets"
 msgstr "티켓 할당"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "사용자의 도메인을 기반으로 사용자를 할당합니다."
 
@@ -3234,7 +3249,7 @@ msgstr "담당자"
 msgid "Assignees"
 msgstr "담당자들"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr "지정 시간 초과"
 
@@ -3244,7 +3259,7 @@ msgid "Assignment timeout"
 msgstr "지정 시간 초과"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -3252,7 +3267,7 @@ msgstr ""
 "분 할당 시간 초과 할당 된 에이전트가 작동하지 않은 경우. Ticket은 unassigend"
 "로 표시됩니다."
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3274,7 +3289,7 @@ msgstr "최소 하나의 일치 규칙이 필요하지만 제공되지 않았습
 msgid "At least one object must be selected."
 msgstr "최소 하나의 항목을 선택해야 합니다."
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr "최소 한 명의 사용자가 관리자 권한을 가져야 합니다."
 
@@ -3583,7 +3598,7 @@ msgstr ""
 "최신 정보로 고객과 조직을 자동으로 풍부하게 만듭니다. 데이터를 객체 필드에 직"
 "접 매핑합니다."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3638,7 +3653,7 @@ msgstr ""
 msgid "Available packages"
 msgstr "사용 가능한 그룹"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3813,6 +3828,7 @@ msgstr "기본 설정"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3831,7 +3847,7 @@ msgid ""
 msgstr ""
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr "사용자를 언급하기 전에 그룹을 선택하세요."
 
@@ -3926,7 +3942,9 @@ msgstr "브랜딩"
 msgid "Breadcrumb navigation"
 msgstr "브레드크럼 네비게이션"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "브라우저"
 
@@ -4062,7 +4080,13 @@ msgstr "CMDB는 네트워크 구성 요소의 복잡한 관계를 문서화합�
 msgid "CSRF token verification failed."
 msgstr "보안 키 확인에 실패했습니다."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4343,6 +4367,7 @@ msgstr "카메라에서 캡처"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "범주"
 
@@ -4457,7 +4482,7 @@ msgstr "대상 언어"
 msgid "Change order"
 msgstr "순서 변경"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 #, fuzzy
 #| msgid "Change Password"
 msgid "Change password"
@@ -4592,6 +4617,7 @@ msgstr "채팅 제목"
 msgid "Chat availability"
 msgstr "사용 가능한 초안"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4626,7 +4652,7 @@ msgstr "세션"
 msgid "Chat settings"
 msgstr "통화 설정"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr "채팅"
 
@@ -4670,7 +4696,7 @@ msgstr "물품을 고르시 오"
 msgid "Checklist"
 msgstr "체크섬"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 msgid "Checklist Item"
 msgstr "체크섬"
 
@@ -4766,7 +4792,7 @@ msgstr "메시지가 추가될 그룹을 선택하세요."
 msgid "Choose the group to which page posts will get added."
 msgstr "페이지 게시물이 추가될 그룹을 선택하세요."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -4982,7 +5008,7 @@ msgstr "여기를 클릭하세요"
 msgid "Click here to set up a two-factor authentication method."
 msgstr "이중 인증 방법을 설정하려면 여기를 클릭하세요."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr "편집하려면 클릭하세요…"
 
@@ -5188,7 +5214,7 @@ msgstr "이름에 쉼표와 별표는 허용되지 않습니다."
 msgid "Comment"
 msgstr "코멘트"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 msgid "Comments"
 msgstr "코멘트"
 
@@ -5226,6 +5252,7 @@ msgstr "번역 완료"
 msgid "Completed Tasks"
 msgstr "완료된 작업"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "메시지를 작성하세요…"
@@ -5299,7 +5326,7 @@ msgid ""
 "features."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5332,7 +5359,7 @@ msgstr "대화 상자 확인"
 msgid "Confirm merge"
 msgstr "병합 확인"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 msgid "Confirm new password"
 msgstr "새 비밀번호 확인"
 
@@ -5377,7 +5404,7 @@ msgstr "대화 상자를 제출 / 확인"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5453,6 +5480,7 @@ msgstr "연결됨"
 msgid "Connected."
 msgstr "연결됨"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "연결 중"
@@ -5468,11 +5496,13 @@ msgstr "연결 중 …"
 msgid "Connection failed."
 msgstr "확인에 실패했습니다."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr "연결 끊김"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5495,7 +5525,7 @@ msgstr "로그인에 문제가 있으면 관리자에게 문의하세요."
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "컨텐츠"
 
@@ -5550,7 +5580,7 @@ msgstr "콘텐츠"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr "컨텍스트"
 
@@ -5607,6 +5637,7 @@ msgstr "번역 기여"
 msgid "Conversation Summary"
 msgstr "대화 요약"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5654,7 +5685,7 @@ msgstr "게시물 고유 링크 복사"
 msgid "Copy category title"
 msgstr "시크릿 복사"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 #, fuzzy
 #| msgid "Copy Codes"
 msgid "Copy codes"
@@ -5806,7 +5837,7 @@ msgstr "이 사용자의 모든 이중 인증 방법을 제거할 수 없습니�
 msgid "Could not remove the two-factor authentication method for this user."
 msgstr "이 사용자의 이중 인증 방법을 제거할 수 없습니다."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr "이중 인증 방법을 제거할 수 없습니다"
 
@@ -5820,7 +5851,7 @@ msgid ""
 "Could not send user verification email because import_mode setting is on."
 msgstr "import_mode 설정이 켜져 있어 사용자 확인 이메일을 보낼 수 없습니다."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 msgid "Could not set two-factor authentication method as default"
 msgstr "이중 인증 방법을 기본값으로 설정할 수 없습니다"
@@ -6083,7 +6114,7 @@ msgstr "생성된 게시물"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr "생성 시점"
 
@@ -6102,7 +6133,7 @@ msgstr "생성된 내부 게시물"
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -6131,7 +6162,7 @@ msgstr "생성 시점:"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -6213,7 +6244,7 @@ msgstr "현재 사용자"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "현재 비밀번호"
 
@@ -6382,11 +6413,6 @@ msgid ""
 "Customer tickets of the user will get deleted on execution of the task. No "
 "rollback possible."
 msgstr "작업 실행 시 사용자의 고객 티켓이 삭제됩니다. 되돌릴 수 없습니다."
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr "조직의 고객은 서로의 항목을 볼 수 있습니다."
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6595,7 +6621,7 @@ msgstr "구성"
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6736,7 +6762,7 @@ msgstr ""
 "큐 또는 통화 대상(PBX에 맞는 것)을 정의하고 에이전트를 매핑하세요. 이를 통해 "
 "Zammad는 관련 통화 항목과 알림만 표시하여 에이전트를 지원할 수 있습니다."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr ""
 
@@ -7759,7 +7785,7 @@ msgstr "일치하는 티켓이 있을 때 경고를 받을 사용자 역할을 �
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -8019,7 +8045,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -8296,7 +8322,7 @@ msgstr "연결 해제"
 msgid "Disconnected"
 msgstr "연결됨"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 msgid "Dislikes count"
 msgstr "싫어요 수"
 
@@ -8377,7 +8403,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "이 초안을 정말 삭제하시겠습니까?"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "이 개체를 정말 삭제하시겠습니까?"
 
@@ -8403,6 +8429,11 @@ msgstr "계속하시겠습니까?"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "이 티켓을 닫기 전에 해당 항목을 처리하시겠습니까?"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8420,7 +8451,7 @@ msgstr "존재하지 않음"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "도메인"
 
@@ -8429,7 +8460,7 @@ msgstr "도메인"
 msgid "Domain Alias"
 msgstr "도메인 별칭"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr "도메인 기반 할당"
 
@@ -8444,7 +8475,7 @@ msgid "Don't synchronize"
 msgstr "동기화하지 않음"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8772,7 +8803,7 @@ msgstr "지식 베이스 답변을 삽입"
 msgid "Edit mask"
 msgstr "마스크 편집"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 #, fuzzy
@@ -8875,7 +8906,7 @@ msgstr "Elasticsearch 구성이 필요합니다!"
 msgid "Elasticsearch version"
 msgstr "Elasticsearch 버전"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -8968,7 +8999,7 @@ msgstr "이메일 계정"
 msgid "Email address"
 msgstr "이메일 주소"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr "이메일 주소 '%{email}'는 이미 다른 사용자가 사용 중입니다."
 
@@ -9372,7 +9403,7 @@ msgid ""
 "Zammad reads the user login from; all other sources are ignored."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr "콘솔 로깅을 사용합니다."
 
@@ -9694,7 +9725,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr "관리자 인터페이스에서 발급받은 Zendesk API 토큰을 입력하세요."
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr "현재 비밀번호를 입력하고 새 비밀번호를 입력한 뒤 확인하세요."
 
@@ -9911,6 +9942,10 @@ msgid ""
 "certain changes, and then fire off whenever those changes occur."
 msgstr ""
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr "다운로드 가능한 CSV 예시 파일입니다."
@@ -10052,6 +10087,11 @@ msgstr "만료"
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:14
 msgid "Expires at"
 msgstr "만료 시각"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr ""
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -10456,12 +10496,12 @@ msgid "Follow up to all"
 msgstr "후속 처리 허용"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr "닫힌 티켓에서 후속 처리 허용 여부입니다."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr "후속 처리 허용"
 
@@ -10547,7 +10587,7 @@ msgstr "이 에이전트를 실행하려면 트리거나 스케줄러에 연결�
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10781,7 +10821,7 @@ msgstr "게이트웨이"
 msgid "General communication error, maybe internet is not available!"
 msgstr "일반 통신 오류입니다. 인터넷 연결을 확인하세요!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr ""
 
@@ -10807,7 +10847,7 @@ msgstr "토큰 생성"
 msgid "Generate knowledge base answer from this ticket"
 msgstr "지식 베이스 답변을 삽입"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 msgid "Generate recovery codes"
@@ -10823,7 +10863,7 @@ msgstr "복구 코드 생성: %s"
 msgid "Generate user-based stats."
 msgstr "사용자 기반 통계를 생성합니다."
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 msgid "Generating recovery codes…"
 msgstr "복구 코드를 생성하는 중…"
 
@@ -11546,7 +11586,7 @@ msgstr "기존 티켓에 아티클을 추가할 때 표시할 힌트입니다."
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11727,7 +11767,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "식별자"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr "채팅 주제의 식별자입니다."
 
@@ -11746,16 +11786,6 @@ msgid ""
 msgstr ""
 "사용자가 두 개(또는 그 이상)의 구성된 LDAP 소스에서 발견되면 마지막 동기화가 "
 "적용됩니다."
-
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
-msgstr ""
-"이 경우 %s에서 -가 비어 있으면 호스트가 자동으로 감지 가져옵니다. 자동 감지"
-"는 <script> 태그에서 호스트를 읽습니다. 당신이 <script>를 통해 그것을 포함하"
-"지 않는 경우 호스트를 지정해야합니다 태그."
 
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
@@ -11779,13 +11809,6 @@ msgstr ""
 #| msgid "If this regex matches, no notification will be sent by the sender."
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr "이 정규식과 일치하는 경우, 통지는 송신자가 전송되지 않습니다."
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr ""
-"Zammad 채팅 jQuery를 필요로한다. 당신은 이미 당신의 웹 사이트에 그것을 사용하"
-"지 않을 경우 이런 식으로 포함 :"
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -11840,7 +11863,7 @@ msgstr ""
 "다른 하나의 백엔드에서 이미 저장된 첨부 파일을 이동하려면, 당신은 콘솔을 통"
 "해 다음을 수행해야합니다."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -12189,11 +12212,9 @@ msgid "Info: %s"
 msgstr "정보: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -12497,15 +12518,15 @@ msgstr "자동 마법사 파일이 잘못되었습니다."
 msgid "Invalid bot information from Telegram."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr "수신 루프의 client_id가 잘못되었습니다!"
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr "잘못된 client_id를 받았습니다!"
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr "잘못된 이메일 '%{email}'"
 
@@ -12974,7 +12995,7 @@ msgid ""
 msgstr ""
 "지정된 ID의 사용자를 찾을 수 없습니다. URL에 오류가 있는지 확인해보세요."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 #, fuzzy
 #| msgid "Knowledge Base active"
 msgid "Knowledge base articles"
@@ -13286,7 +13307,7 @@ msgstr "번역"
 msgid "Light"
 msgstr "라이트"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 msgid "Likes count"
 msgstr "링크 된 계정"
 
@@ -13592,15 +13613,19 @@ msgstr "실행 변경의 로컬화"
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "위치"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
-msgstr "외부 chat.css 파일의 위치."
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
+msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
 msgid "Log in to %s"
@@ -13695,7 +13720,7 @@ msgid "Machine-translated, some formatting may be lost."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "매크로"
 
@@ -14094,7 +14119,7 @@ msgstr "알림 설정 관리"
 msgid "Management"
 msgstr "관리"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "수동으로 채팅 열기"
 
@@ -14294,6 +14319,7 @@ msgstr "미디어 다운로드가 성공했습니다."
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "멤버"
 
@@ -14625,7 +14651,7 @@ msgstr "기분"
 msgid "More information can be found here."
 msgstr "자세한 정보는 여기에서 확인할 수 있습니다."
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr "250개 이상의 보조 조직은 허용되지 않습니다."
 
@@ -14634,6 +14660,8 @@ msgid "More ticket overviews"
 msgstr "더 많은 티켓 개요"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "최근 활동"
@@ -14869,7 +14897,7 @@ msgstr "도움이 필요하신가요? 자세한 안내는 Zammad 문서를 확�
 msgid "Need session_id."
 msgstr "session_id가 필요합니다."
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr "user_id 또는 organization_id 매개변수가 필요합니다"
 
@@ -15112,7 +15140,7 @@ msgid "New organizations are shared."
 msgstr "새 조직이 공유됩니다."
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "새 비밀번호"
 
@@ -15127,7 +15155,7 @@ msgstr "새 개인 액세스 토큰"
 msgid "New tab"
 msgstr "새 탭"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 #, fuzzy
 #| msgid "New Category"
 msgid "New tags strategy"
@@ -15137,7 +15165,7 @@ msgstr "새 카테고리"
 msgid "New text module"
 msgstr "새 텍스트 모듈"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -15588,6 +15616,12 @@ msgstr "선택한 언어로 사용할 수 없음"
 msgid "No macros available."
 msgstr "사용 가능한 매크로 없음."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No tags added yet."
+msgid "No members added yet."
+msgstr "아직 태그가 추가되지 않았습니다."
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
 msgstr "멤버를 찾을 수 없음"
@@ -15619,6 +15653,13 @@ msgstr ""
 #| msgid "Reporting"
 msgid "No rating"
 msgstr "보고"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+#, fuzzy
+#| msgid "No translation for this locale available"
+msgid "No reason is available for this change."
+msgstr "이 로케일에 대한 번역을 사용할 수 없음"
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 msgid "No recent searches"
@@ -15662,6 +15703,12 @@ msgstr "결과를 찾을 수 없음"
 msgid "No results were found."
 msgstr "결과를 찾을 수 없습니다."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No links added yet."
+msgid "No roles added yet."
+msgstr "아직 링크가 추가되지 않았습니다."
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 msgid "No search results for this query."
@@ -15693,8 +15740,8 @@ msgstr "아직 공유 초안 없음"
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr "소스 데이터가 제출되지 않았습니다!"
 
@@ -15820,7 +15867,8 @@ msgstr "아니요, 괜찮습니다"
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "없음"
 
@@ -15897,7 +15945,7 @@ msgstr "선택한 언어로 사용할 수 없음"
 msgid "Not configured"
 msgstr "구성되지 않음"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -16095,13 +16143,13 @@ msgid ""
 "model whose limit is known."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 #, fuzzy
 #| msgid "Number"
 msgid "Number of tags"
 msgstr "번호"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr ""
 
@@ -16135,6 +16183,7 @@ msgstr "OAuth2 토큰이 만료되었습니다!"
 msgid "OCR Model"
 msgstr "모델"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -16233,6 +16282,7 @@ msgstr "10월"
 msgid "October"
 msgstr "10월"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "오프라인"
@@ -16251,12 +16301,12 @@ msgid "On %s, %s wrote:"
 msgstr "%s에서 %s님이 작성:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr "티켓 상세 열기 시"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr "티켓 요약 사이드바 활성화 시"
 
@@ -16286,8 +16336,9 @@ msgid ""
 "names."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -16333,6 +16384,12 @@ msgstr "암호화만"
 msgid "Only Signing"
 msgstr "서명만"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -16348,12 +16405,18 @@ msgstr "다른 사용자의 부재 대체 사용자에게만 사용 가능합니
 msgid "Only available for users with shared organizations"
 msgstr "공유 조직을 가진 사용자에게만 사용 가능합니다"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr "조직의 고객은 각각 다른 항목을 볼 수 있습니다."
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
 msgstr "알려진 신뢰할 수 있고 검증된 소스의 패키지만 설치해야 합니다."
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -16550,7 +16613,7 @@ msgid "Operating system"
 msgstr "운영 체제"
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -16661,8 +16724,8 @@ msgstr "조직 이름"
 msgid "Organization Support"
 msgstr "조직 지원"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 msgid "Organization could not be updated."
 msgstr "조직을 업데이트할 수 없습니다."
 
@@ -16751,6 +16814,13 @@ msgstr "원본 번역"
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:103
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
+msgstr "기타 설정"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+#, fuzzy
+#| msgid "Other Settings"
+msgid "Other sessions"
 msgstr "기타 설정"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
@@ -17019,7 +17089,7 @@ msgstr "상위"
 msgid "Parent category"
 msgstr "카테고리 편집"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 msgid "Parent group"
 msgstr "상위 그룹"
 
@@ -17062,19 +17132,26 @@ msgstr "암호 액세스"
 msgid "Password Login"
 msgstr "암호"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr "관리자에 의해 비밀번호 변경이 비활성화되었습니다."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+#, fuzzy
+#| msgid "has changed"
+msgid "Password changed"
+msgstr "변경됨"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr "비밀번호가 성공적으로 변경되었습니다!"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 msgid "Password changed successfully."
 msgstr "비밀번호가 성공적으로 변경되었습니다."
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 msgid "Password could not be changed."
 msgstr "비밀번호를 변경할 수 없습니다."
 
@@ -17144,7 +17221,7 @@ msgid "Paste key"
 msgstr "키 붙여넣기"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 msgid "Payload"
 msgstr "페이로드"
 
@@ -17177,6 +17254,16 @@ msgstr "대기 기한"
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
 msgstr "티켓을 만드는 사람들은 도움을 요청합니다."
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "로그인 상태 유지"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
+msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
 msgid "Perform actions"
@@ -17558,7 +17645,7 @@ msgstr "긍정적 피드백"
 msgid "PostgresSQL server version"
 msgstr "PostgreSQL 서버 버전"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr "Postmaster 필터"
@@ -17721,7 +17808,7 @@ msgstr "이전에 소유한 티켓(전체 %s개):"
 msgid "Print"
 msgstr "인쇄"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 #, fuzzy
 #| msgid "Print Codes"
 msgid "Print codes"
@@ -17754,7 +17841,7 @@ msgstr "우선순위 아이콘"
 msgid "Priority rules"
 msgstr "우선순위"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 #, fuzzy
 #| msgid "Priority"
 msgid "Priority tagging rules"
@@ -18086,7 +18173,7 @@ msgstr "속도 제한 초과 - 잠시만 기다려주세요"
 msgid "Rating can only be set once"
 msgstr "평가는 한 번만 설정할 수 있습니다"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 #, fuzzy
 #| msgid "Waiting"
 msgid "Ratings"
@@ -18305,7 +18392,7 @@ msgid "Regenerate recovery codes"
 msgstr "복구 코드 재생성"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 msgid "Regeneration Of ID"
 msgstr "ID 재생성"
 
@@ -18541,6 +18628,12 @@ msgstr "항목 제거"
 msgid "Remove link"
 msgstr "링크 제거"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove item"
+msgid "Remove member"
+msgstr "항목 제거"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 msgid "Remove method"
 msgstr "방법 제거"
@@ -18550,6 +18643,12 @@ msgstr "방법 제거"
 #| msgid "Remove Notification"
 msgid "Remove notification"
 msgstr "알림 제거"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "모두 제거"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -18573,7 +18672,7 @@ msgstr ""
 msgid "Remove this tag"
 msgstr "이 태그 제거"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 msgid "Remove two-factor authentication"
 msgstr "이중 인증 제거"
 
@@ -18609,7 +18708,7 @@ msgstr "모든 하이퍼링크 제거"
 msgid "Removes the formatting"
 msgstr "서식 제거"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr "평평한 모양을 위해 그림자를 제거합니다."
 
@@ -18649,7 +18748,7 @@ msgid "Reopening rate"
 msgstr "재오픈율"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 msgid "Reopening time in days"
 msgstr "재오픈 시간(일)"
 
@@ -18665,7 +18764,7 @@ msgstr "순서 변경"
 msgid "Replace element"
 msgstr "대체자"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 #, fuzzy
 #| msgid "Replacement agent"
 msgid "Replace existing tags with"
@@ -18772,7 +18871,6 @@ msgstr "필수 매개변수 'downloadBackendSelected'가 누락되었습니다."
 msgid "Required parameter 'profile' is missing."
 msgstr "필수 매개변수 'profile'이 누락되었습니다."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "요구사항"
@@ -19082,7 +19180,9 @@ msgid "Role description"
 msgstr "역할 설명"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "역할"
@@ -19450,7 +19550,7 @@ msgstr "티켓 태그가 성공적으로 제거되었습니다."
 msgid "Scheduled visibility: %s"
 msgstr "제한된 가시성"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -19503,6 +19603,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "%s개의 새 답변을 보려면 아래로 스크롤"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -19522,7 +19623,7 @@ msgstr "아래로 스크롤"
 msgid "Scroll to start"
 msgstr "아래로 스크롤"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 #, fuzzy
 #| msgid "Scroll down"
 msgid "Scroll to unread article"
@@ -19821,18 +19922,18 @@ msgstr "검색…"
 msgid "Secondary organizations"
 msgstr "보조 조직"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
 msgstr "보조 조직은 주 조직이 지정된 경우에만 허용됩니다."
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr "보조 조직에는 주 조직을 포함할 수 없습니다."
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 #, fuzzy
 #| msgid "Secondary organizations cannot include the primary organization."
 msgid "Secondary organizations cannot include the same organization twice."
@@ -20046,6 +20147,12 @@ msgstr "항목 선택"
 msgid "Select locale…"
 msgstr "로케일 선택…"
 
+#: app/assets/javascripts/app/models/organization.coffee:9
+#, fuzzy
+#| msgid "At least one user needs to have admin permissions."
+msgid "Select members for shared permissions"
+msgstr "최소 한 명의 사용자가 관리자 권한을 가져야 합니다."
+
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 #, fuzzy
 #| msgid "Unseen notifications count"
@@ -20179,6 +20286,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -20285,7 +20393,7 @@ msgstr "Reply-To 헤더 기반 발신자"
 msgid "Sender of last article"
 msgstr "마지막 게시물의 발신자"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 msgid "Sending Email Address"
 msgstr "발신 이메일 주소"
 
@@ -20394,7 +20502,7 @@ msgid "Set as Default"
 msgstr "기본값으로 설정"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 msgid "Set as default"
@@ -20562,7 +20670,7 @@ msgstr "공유"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 msgid "Shared Drafts"
 msgstr "공유"
 
@@ -20618,17 +20726,26 @@ msgstr "공유"
 msgid "Shared mailbox"
 msgstr "공유 사서함"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "공유 조직"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 #, fuzzy
 #| msgid "Shared organization"
 msgid "Shared organizations"
+msgstr "공유 조직"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with members"
+msgstr "공유 조직"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with roles"
 msgstr "공유 조직"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
@@ -20695,7 +20812,7 @@ msgstr "인증 앱 비밀번호 표시"
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr "날짜/날짜시간 필드 선택기에서 캘린더 주 표시"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr "채팅 자동 표시"
 
@@ -20770,7 +20887,7 @@ msgid ""
 "Show the BETA switch between the old and the new UI in the primary navigation"
 msgstr "주 내비게이션에 항상 구·신 UI 전환을 표시합니다"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr "준비되면 채팅 표시."
 
@@ -20905,6 +21022,11 @@ msgstr ""
 msgid "Sign out"
 msgstr "로그아웃"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr ""
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
 #, fuzzy
@@ -20928,7 +21050,7 @@ msgstr "서명:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "서명"
 
@@ -20957,6 +21079,11 @@ msgstr "서명됨"
 #: db/seeds/settings.rb:2073
 msgid "Signing & Encrypting"
 msgstr "서명 및 암호화"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr ""
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 msgid "Signup Screen"
@@ -20999,11 +21126,13 @@ msgstr "시나 웨이보"
 msgid "Sina Weibo Open Portal"
 msgstr "시나 웨이보 오픈 포털"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr "지난 %s분 동안 응답하지 않아 대화가 종료되었습니다."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
@@ -21296,6 +21425,7 @@ msgstr "양식 모달 대화상자 시작"
 msgid "Start new"
 msgstr "새로 시작"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -21321,12 +21451,12 @@ msgstr "검색 결과를 보려면 입력을 시작하세요."
 msgid "Start typing to find the ticket to merge into."
 msgstr "병합할 티켓을 찾기 위해 입력을 시작하세요."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 msgid "Start typing to search for text modules…"
 msgstr "텍스트 모듈을 검색하려면 입력을 시작하세요…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "사용자 검색을 위해 입력을 시작하세요…"
 
@@ -21334,7 +21464,7 @@ msgstr "사용자 검색을 위해 입력을 시작하세요…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "지식 베이스에서 검색하려면 입력을 시작하세요…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 #, fuzzy
 #| msgid "Start typing to search in Knowledge Base…"
 msgid "Start typing to search in knowledge base…"
@@ -21413,6 +21543,12 @@ msgstr "상태"
 msgid "State icon"
 msgstr "상태 아이콘"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#, fuzzy
+#| msgid "State Icon"
+msgid "Stated Reason"
+msgstr "상태 아이콘"
+
 #: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr "통계 백엔드"
@@ -21452,6 +21588,13 @@ msgstr "상태:"
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "탭에 유지"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+#, fuzzy
+#| msgid "Not Assigned"
+msgid "Stay signed in"
+msgstr "할당되지 않음"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -21686,7 +21829,7 @@ msgid "Summarize section to about half its current size"
 msgstr "섹션을 현재 크기의 약 절반으로 요약"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 msgid "Summary Generation"
 msgstr "요약 생성"
 
@@ -21774,8 +21917,8 @@ msgstr "컴퓨터와 동기화"
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -21878,7 +22021,7 @@ msgstr "태그 \"%s\"이(가) 이미 존재합니다."
 msgid "Tag added successfully."
 msgstr "티켓 태그가 성공적으로 추가되었습니다."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 #, fuzzy
 #| msgid "Assignment Timeout"
 msgid "Tag assignment mode"
@@ -22078,7 +22221,7 @@ msgstr "텍스트 누락"
 msgid "Text module"
 msgstr "텍스트 모듈"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "텍스트 모듈"
 
@@ -22132,7 +22275,7 @@ msgstr "가입해 주셔서 감사합니다. 이메일을 \"%s\"로 보냈습니
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr "피드백을 주셔서 감사합니다. 무엇이 잘못되었는지 설명해 주시겠습니까?"
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr ""
@@ -22180,7 +22323,7 @@ msgid ""
 msgstr ""
 "제공자 구성이 없습니다. |AI > 제공자|에서 진행하기 전에 제공자를 설정하세요."
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr "API 토큰을 찾을 수 없습니다."
 
@@ -22341,6 +22484,21 @@ msgstr "액세스 토큰을 생성할 수 없습니다."
 msgid "The account link was successfully removed!"
 msgstr "계정 링크가 성공적으로 제거되었습니다!"
 
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+#, fuzzy
+#| msgid ""
+#| "If left empty, the host gets auto-detected - in this case %s. The auto-"
+#| "detection reads out the host from the <script> tag. If you don't include "
+#| "it via a <script> tag you need to specify the host."
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+"이 경우 %s에서 -가 비어 있으면 호스트가 자동으로 감지 가져옵니다. 자동 감지"
+"는 <script> 태그에서 호스트를 읽습니다. 당신이 <script>를 통해 그것을 포함하"
+"지 않는 경우 호스트를 지정해야합니다 태그."
+
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
 msgid "The admin consent request was sent to your administrator."
@@ -22473,7 +22631,7 @@ msgstr "아바타를 선택할 수 없습니다."
 msgid "The avatar could not be uploaded."
 msgstr "아바타를 업로드할 수 없습니다."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -22624,7 +22782,7 @@ msgstr "티켓 태그를 제거할 수 없습니다."
 msgid "The chat could not be transferred."
 msgstr "변경 사항을 저장할 수 없습니다."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "채팅이 꺼져 있습니다."
 
@@ -22634,7 +22792,7 @@ msgstr "채팅이 꺼져 있습니다."
 msgid "The chat settings could not be loaded."
 msgstr "설정을 업데이트할 수 없습니다."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid ""
 "The chat will show up once the connection to the server got established and "
 "if there is an operator online to chat with."
@@ -22827,7 +22985,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr "TicketHook과 티켓 번호 사이의 구분자입니다. 예: ': '."
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 msgid "The download could not be started. Please try again later."
 msgstr "다운로드를 시작할 수 없습니다. 나중에 다시 시도하세요."
 
@@ -23138,6 +23296,7 @@ msgid "The login is not possible."
 msgstr "로그인이 불가능합니다."
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 #, fuzzy
 #| msgid "The issue could not be saved."
 msgid "The message must not be empty."
@@ -23235,7 +23394,7 @@ msgstr ""
 msgid "The parent denies this role access."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
 msgstr "이메일을 확인할 수 없습니다. 관리자에게 문의하시기 바랍니다."
@@ -23267,7 +23426,7 @@ msgid ""
 "The preview cannot be generated. The format is corrupted or not supported."
 msgstr "미리보기를 생성할 수 없습니다. 형식이 손상되었거나 지원되지 않습니다."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -23443,7 +23602,7 @@ msgstr "이 작업에 대한 요청 제한을 초과했습니다."
 msgid "The requested %s could not be found."
 msgstr "요청한 %s을(를) 찾을 수 없습니다."
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr "%{key}, %{inner}에 필요한 '%{attribute}' 값이 없습니다!"
 
@@ -23451,7 +23610,7 @@ msgstr "%{key}, %{inner}에 필요한 '%{attribute}' 값이 없습니다!"
 msgid "The required PGP passphrase is missing."
 msgstr "필수 PGP 암호문이 없습니다."
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr "필수 속성 'email'이(가) 없습니다."
@@ -23523,7 +23682,7 @@ msgstr "필수 매개변수 'group_id'이(가) 유효하지 않습니다."
 msgid "The required parameter 'group_id' is missing."
 msgstr "필수 매개변수 'group_id'이(가) 없습니다."
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr "필수 매개변수 'id'이(가) 없습니다."
 
@@ -23543,7 +23702,7 @@ msgstr "필수 매개변수 'locale'이(가) 없습니다."
 msgid "The required parameter 'logout_token' is missing."
 msgstr "필수 매개변수 'logout_token'이(가) 없습니다."
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr "필수 매개변수 'name'이(가) 없습니다."
 
@@ -23555,7 +23714,7 @@ msgstr "필수 매개변수 'options.adapter'이(가) 없습니다."
 msgid "The required parameter 'params' is missing."
 msgstr "필수 매개변수 'params'이(가) 없습니다."
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr "필수 매개변수 'password'이(가) 없습니다."
 
@@ -23571,7 +23730,7 @@ msgstr "필수 매개변수 'payload->screen'이(가) 없습니다."
 msgid "The required parameter 'permission' is missing."
 msgstr "필수 매개변수 'permission'이(가) 없습니다."
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr "필수 매개변수 'signup'이(가) 없습니다."
 
@@ -23622,7 +23781,7 @@ msgstr "재시도한 첨부 파일 다운로드가 실패했습니다."
 msgid "The retried security process failed!"
 msgstr "재시도한 보안 프로세스가 실패했습니다!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr ""
 
@@ -23640,7 +23799,7 @@ msgid ""
 "additional instructions necessary."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -23763,7 +23922,7 @@ msgstr ""
 msgid "The sorting mode you save here will apply to categories added later."
 msgstr ""
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 msgid "The source ticket could not be found."
 msgstr "소스 티켓을 찾을 수 없습니다."
 
@@ -23866,7 +24025,19 @@ msgstr "티켓 태그를 추가할 수 없습니다."
 msgid "The tag could not be removed."
 msgstr "티켓 태그를 제거할 수 없습니다."
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "Ticket tag could not be removed."
+msgid "The tag could not be renamed."
+msgstr "티켓 태그를 제거할 수 없습니다."
+
+#: app/controllers/tickets_controller.rb:371
 msgid "The target ticket number could not be found."
 msgstr "대상 티켓 번호를 찾을 수 없습니다."
 
@@ -24144,11 +24315,11 @@ msgstr "활성화된 타사 인증 제공자가 없습니다."
 msgid "There are no enabled two-factor authentication methods."
 msgstr "활성화된 이중 인증 방법이 없습니다."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr "채팅이 표시되지 않는 몇 가지 가능한 이유가 있습니다:"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "채팅 대기열에 너무 많은 사람이 있습니다."
 
@@ -24182,7 +24353,7 @@ msgstr "기존 콘텐츠가 있습니다. 덮어쓰시겠습니까?"
 msgid "There is no Google app configured."
 msgstr "구성된 Google 앱이 없습니다."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "온라인 에이전트가 없습니다."
 
@@ -24379,7 +24550,7 @@ msgstr "하위 카테고리 피드를 포함한 이 카테고리:"
 msgid "This category is empty"
 msgstr "이 카테고리가 비어 있습니다"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -24602,7 +24773,7 @@ msgid "This field was configured incorrectly and can't be submitted."
 msgstr "이 필드가 잘못 구성되어 제출할 수 없습니다."
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -25179,6 +25350,12 @@ msgstr "티켓 후크 위치"
 msgid "Ticket Last Contact Behaviour"
 msgstr "티켓 마지막 연락 동작"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#, fuzzy
+#| msgid "Ticket Owner"
+msgid "Ticket Number"
+msgstr "티켓 소유자"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "티켓 번호 형식"
@@ -25308,7 +25485,7 @@ msgstr "티켓 트리거 루프 보호 게시물 총계"
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr "티켓당 티켓 트리거 루프 보호 게시물"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr "티켓 작업"
@@ -25332,7 +25509,7 @@ msgstr "티켓 생성"
 msgid "Ticket customer updated successfully."
 msgstr "티켓 고객이 성공적으로 업데이트되었습니다."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -25340,7 +25517,7 @@ msgstr "티켓 고객이 성공적으로 업데이트되었습니다."
 msgid "Ticket escalation"
 msgstr "티켓 에스컬레이션"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 #, fuzzy
 #| msgid "Ticket escalation"
@@ -25415,7 +25592,7 @@ msgstr "티켓 개요 설정이 저장되었습니다."
 msgid "Ticket overviews"
 msgstr "티켓 개요"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -25481,6 +25658,19 @@ msgstr ""
 "티켓 선택기에 전문가 조건이 포함되어 있습니다. 전문가 모드를 끄면 조건 속성"
 "의 데이터 손실이 발생할 수 있습니다."
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Ticket info"
+msgid "Ticket sharing"
+msgstr "티켓 정보"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 msgid "Ticket tags could not be updated."
 msgstr "티켓 태그를 업데이트할 수 없습니다."
@@ -25493,7 +25683,7 @@ msgstr "티켓 태그가 성공적으로 업데이트되었습니다."
 msgid "Ticket title"
 msgstr "티켓 제목"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -25637,7 +25827,7 @@ msgid "Tickets bulk edit"
 msgstr "티켓 대량 수정"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr "시스템이 가져오기 모드일 때만 티켓을 가져올 수 있습니다."
 
@@ -25906,6 +26096,7 @@ msgstr "미리보기를 실행하려면 위에 검색어를 입력하세요."
 msgid "To work on Tickets."
 msgstr "티켓에서 작업합니다."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -26026,7 +26217,7 @@ msgstr "차지 시간"
 msgid "Total display of the number of objects in a grouping."
 msgstr "그룹화에서 객체 수의 총 표시."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 #, fuzzy
 #| msgid "Ticket could not be created."
 msgid "Total shouldn't exceed"
@@ -26088,7 +26279,7 @@ msgstr "필드 내용 번역"
 msgid "Translated by AI, some formatting may be lost."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
 msgstr ""
 
@@ -26161,12 +26352,12 @@ msgid "Trigger"
 msgstr "트리거"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 msgid "Triggered By ID"
 msgstr "ID로 트리거됨"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 msgid "Triggered By Type"
 msgstr "유형으로 트리거됨"
 
@@ -26357,13 +26548,13 @@ msgstr ""
 msgid "Two-factor authentication method could not be initiated."
 msgstr "이중 인증 방법을 시작할 수 없습니다."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr "이중 인증 방법이 제거되었습니다."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 msgid "Two-factor authentication method was set as default."
 msgstr "이중 인증 방법이 기본값으로 설정되었습니다."
@@ -26391,7 +26582,7 @@ msgstr "이중 인증 방법이 성공적으로 구성되었습니다."
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -26490,8 +26681,9 @@ msgid "Unit"
 msgstr "단위"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 msgid "Unknown"
@@ -26603,7 +26795,7 @@ msgstr "확인하지 않은 알림 수"
 msgid "Unselect option"
 msgstr "옵션 선택 해제"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 msgid "Unset default"
 msgstr "기본값 해제"
 
@@ -26820,7 +27012,7 @@ msgstr "업데이트 시간"
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -26838,7 +27030,7 @@ msgstr "업데이트 시간"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -27082,7 +27274,7 @@ msgstr "업로드 중…"
 msgid "Usage"
 msgstr "사용법"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 msgid "Usages count"
 msgstr "사용 횟수"
 
@@ -27116,7 +27308,7 @@ msgstr "새 티켓에 대한 기본값 설정"
 msgid "Use for semantic search"
 msgstr "새 티켓에 대한 기본값 설정"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 msgid "Use global default"
 msgstr "전역 기본값 사용"
 
@@ -27458,7 +27650,7 @@ msgstr "프록시 연결을위한 사용자 이름."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "사용자"
@@ -27479,6 +27671,16 @@ msgid "Users:"
 msgstr "사용자:"
 
 #: app/assets/javascripts/app/models/organization.coffee
+#, fuzzy
+#| msgid ""
+#| "Using **organizations** you can **group** customers. This has two main "
+#| "benefits:\n"
+#| "\n"
+#| "1. As an **agent** you don't just have an overview of the open tickets "
+#| "for one person but an **overview over their whole organization**.\n"
+#| "2. As a **customer** you can also check the **tickets which your "
+#| "colleagues created** and modify their tickets (if your organization is "
+#| "set to \"shared\", which can be defined per organization)."
 msgid ""
 "Using **organizations** you can **group** customers. This has two main "
 "benefits:\n"
@@ -27486,8 +27688,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 "**조직**을 사용하여 고객을 **그룹화**할 수 있습니다. 이것은 두 가지 주요 이점"
 "이 있습니다:\n"
@@ -27683,7 +27885,6 @@ msgid "View public knowledge base"
 msgstr "지식 베이스 삭제"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -27791,6 +27992,7 @@ msgstr "경고 메시지"
 msgid "Warning title"
 msgstr "경고 제목"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 msgid ""
 "We are sorry, it is taking longer than expected to get a slot. Please try "
@@ -27918,7 +28120,7 @@ msgstr "Weibo"
 msgid "Weibo App Credentials"
 msgstr "Weibo 앱 자격 증명"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr "닫힌 채팅에 표시되는 환영 제목입니다. HTML을 포함할 수 있습니다."
 
@@ -28003,7 +28205,7 @@ msgstr "조건이 일치할 때"
 msgid "When should the job run?"
 msgstr "작업이 언제 실행되어야 하나요?"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 #, fuzzy
 #| msgid ""
 #| "When you turn on debugging by setting the option §debug§ to §true§ the "
@@ -28019,11 +28221,19 @@ msgstr ""
 msgid "Where"
 msgstr "어디에"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr "채팅을 어디에 추가할지."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr "조직의 고객은 각각 다른 항목을 볼 수 있습니다."
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr "채팅이 왜 표시되지 않나요?"
 
@@ -28206,7 +28416,7 @@ msgstr "노란색"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -28240,6 +28450,7 @@ msgstr "이 %s을(를) 열 권한이 없습니다."
 msgid "You are not running this chat session."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "대기 목록 위치 <strong>%s</strong>에 있습니다."
@@ -28266,6 +28477,11 @@ msgstr "이 티켓의 소유자이기 때문에 이 알림을 받고 있습니�
 #: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "이 티켓에서 언급되었기 때문에 이 알림을 받고 있습니다."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
+msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
 msgid "You can always re-join later."
@@ -28873,7 +29089,7 @@ msgid ""
 "succeeded."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr "피드백을 기록할 수 없습니다. 나중에 다시 시도하세요."
 
@@ -28882,6 +29098,24 @@ msgstr "피드백을 기록할 수 없습니다. 나중에 다시 시도하세�
 #| msgid "Your Personal Access Token"
 msgid "Your personal access token"
 msgstr "개인 액세스 토큰"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+#, fuzzy
+#| msgid ""
+#| "Your user role is not allowed to create new tickets. Please contact your "
+#| "administrator."
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr "사용자 역할로는 새 티켓을 만들 수 없습니다. 관리자에게 문의하세요."
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -29163,7 +29397,7 @@ msgstr "에"
 msgid "at least one letter is required"
 msgstr "최소 하나의 문자가 필요합니다"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr "첨부,첨부됨,동봉,동봉물"
@@ -29235,7 +29469,7 @@ msgstr "상위 카테고리의 하위 카테고리가 될 수 없습니다"
 msgid "chat"
 msgstr "채팅"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 msgid "checked checklist item '%s'"
 msgstr "체크리스트 항목 '%s' 선택됨"
 
@@ -29397,7 +29631,7 @@ msgstr "일"
 msgid "deactivated"
 msgstr "비활성화됨"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr "기본값"
@@ -29444,12 +29678,12 @@ msgid "disconnect"
 msgstr "연결 해제"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "특정 시간 후 티켓을 다시 열지 않고 새 티켓 생성"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr "티켓을 다시 열지 않고 새 티켓 생성"
 
@@ -29490,7 +29724,7 @@ msgstr "초안"
 msgid "drag here to cancel"
 msgstr "취소하려면 여기로 드래그"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 msgid "due"
 msgstr "예정"
 
@@ -29531,7 +29765,7 @@ msgstr "내가 %s 편집함"
 msgid "email"
 msgstr "이메일"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr "'%s'에게 이메일 전송됨"
 
@@ -29619,7 +29853,7 @@ msgstr "에이전트가 응답하기 위해"
 msgid "forward"
 msgstr "전달"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "부터"
 
@@ -29797,7 +30031,7 @@ msgid "in range"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -29961,7 +30195,7 @@ msgstr "길이가 잘못되었습니다 (%{count}자여야 함)"
 msgid "is the wrong length (should be 1 character)"
 msgstr "길이가 잘못되었습니다 (1자여야 함)"
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr "너무 깁니다"
 
@@ -30278,11 +30512,11 @@ msgstr "설정되지 않음 (정의되지 않음)"
 msgid "note"
 msgstr "노트"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 msgid "notification sent to '%s'"
 msgstr "'%s'에게 알림 전송됨"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 #, fuzzy
 #| msgid "notification sent to '%s'"
 msgid "notification sent to '%s' (%s: %s)"
@@ -30376,7 +30610,7 @@ msgstr "15분"
 msgid "reached"
 msgstr "도달함"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 msgid "reacted with a %s to message from %s '%s'"
 msgstr "%s의 '%s' 메시지에 %s로 반응함"
 
@@ -30415,7 +30649,7 @@ msgstr "제거"
 msgid "remove option"
 msgstr "옵션 제거"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 msgid "removed reaction to message from %s '%s'"
 msgstr "%s의 '%s' 메시지에 대한 반응 제거됨"
 
@@ -30636,7 +30870,7 @@ msgstr "테마,색상,스타일,다크 모드,야간 모드,라이트 모드"
 msgid "then"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 msgid "this ticket was merged into ticket %s"
 msgstr "이 티켓이 티켓 %s로 병합되었습니다"
 
@@ -30645,7 +30879,7 @@ msgstr "이 티켓이 티켓 %s로 병합되었습니다"
 msgid "ticket"
 msgstr "티켓"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 msgid "ticket %s was merged into this ticket"
 msgstr "티켓 %s이(가) 이 티켓으로 병합되었습니다"
 
@@ -30685,15 +30919,15 @@ msgstr "추적됨"
 msgid "translation,locale,localization"
 msgstr "번역,로케일,지역화"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr "대기 중인 알림에 도달하여 트리거 '%s'이(가) 실행되었습니다"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr "티켓이 에스컬레이션되어 트리거 '%s'이(가) 실행되었습니다"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr "티켓이 곧 에스컬레이션될 예정이어서 트리거 '%s'이(가) 실행되었습니다"
 
@@ -30724,7 +30958,7 @@ msgstr "이중인증,2fa,보안 키,패스키,인증 앱"
 msgid "unassign user"
 msgstr "사용자 할당 해제"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 msgid "unchecked checklist item '%s'"
 msgstr "체크리스트 항목 '%s' 선택 해제됨"
 
@@ -30886,6 +31120,21 @@ msgstr "…전체 텍스트 영역의"
 #: app/assets/javascripts/app/controllers/_dashboard/stats/ticket_waiting_time.coffee:68
 msgid "∅ Waiting time today"
 msgstr "∅ 오늘 대기 시간"
+
+#~ msgid "Customers in the organization can view each other's items."
+#~ msgstr "조직의 고객은 서로의 항목을 볼 수 있습니다."
+
+#~ msgid "Shared organization"
+#~ msgstr "공유 조직"
+
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr ""
+#~ "Zammad 채팅 jQuery를 필요로한다. 당신은 이미 당신의 웹 사이트에 그것을 사"
+#~ "용하지 않을 경우 이런 식으로 포함 :"
+
+#~ msgid "Location of an external chat.css file."
+#~ msgstr "외부 chat.css 파일의 위치."
 
 #~ msgid "Show notifications"
 #~ msgstr "알림 표시"
@@ -31050,11 +31299,6 @@ msgstr "∅ 오늘 대기 시간"
 #~| msgid "Answer"
 #~ msgid "KB Answer"
 #~ msgstr "답변"
-
-#, fuzzy
-#~| msgid "Shared organization"
-#~ msgid "Shared with organizations"
-#~ msgstr "공유 조직"
 
 #~ msgid "Invalid permissions, do not lock yourself out."
 #~ msgstr "권한 설정이 잘못되었습니다. 자신을 잠그지 마세요."
@@ -32360,9 +32604,6 @@ msgstr "∅ 오늘 대기 시간"
 
 #~ msgid "Cc"
 #~ msgstr "참조"
-
-#~ msgid "Customers in the organization can view each other items."
-#~ msgstr "조직의 고객은 각각 다른 항목을 볼 수 있습니다."
 
 #~ msgid "Escalated"
 #~ msgstr "에스컬레이션"

@@ -554,7 +554,7 @@ msgstr ""
 msgid "%s created group |%s|"
 msgstr "%s kreirana grupa |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "%s kreirana organizacija |%s|"
@@ -830,7 +830,7 @@ msgstr ""
 msgid "%s updated group |%s|"
 msgstr "%s ažurirao grupu |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "%s ažurirao organizaciju |%s|"
@@ -1091,6 +1091,7 @@ msgstr "4 tjedna"
 msgid "5 hours"
 msgstr "5 sati"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1126,7 +1127,7 @@ msgstr "Shema boja koja koristi elemente tamne boje na svijetloj pozadini."
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "Shema boja koja koristi svijetle elemente na tamnoj pozadini."
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1234,11 +1235,11 @@ msgid "AI"
 msgstr "AI"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "AI-agent"
 
@@ -1313,7 +1314,7 @@ msgstr "AI alat za pisanje: %s"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1503,7 +1504,7 @@ msgid "Accept next"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "Pristup je odbijen"
 
@@ -1640,7 +1641,7 @@ msgstr "Unesena vremenska jedinica"
 msgid "Accounts"
 msgstr "Računi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -2048,7 +2049,7 @@ msgstr "Dodaj naslov"
 msgid "Add image"
 msgstr "Dodaj sliku"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "Dodaj internu bilješku"
@@ -2058,6 +2059,12 @@ msgstr "Dodaj internu bilješku"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "Dodaj poveznicu"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "Dodaj poruku"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -2078,12 +2085,18 @@ msgstr "Dodavanje sortiranog popisa"
 msgid "Add phone call"
 msgstr "Dodaj telefonski poziv"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "Dodaj odgovor"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "Dodaj bilješku"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 #, fuzzy
@@ -2112,11 +2125,11 @@ msgstr "Dodaj podstavku"
 msgid "Add tag"
 msgstr "Dodaj oznaku"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr "Dodaj ovu razinu gumbu na stranici koji bi trebao otvoriti chat."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 #, fuzzy
 #| msgid "Update existing records"
 msgid "Add to existing tags"
@@ -2352,7 +2365,7 @@ msgstr "Chat agenta"
 msgid "Agent idle timeout"
 msgstr "Prekoračenje vremena mirovanja agenta"
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr "Limit broja agenata prekoračen, provjerite postavke računa."
 
@@ -2455,6 +2468,7 @@ msgstr "Sve kategorije se uzimaju u obzir za kategorizaciju ticketa."
 msgid "All chats have been answered."
 msgstr "%s objek(a(t(a) je kreiran (je kreirano)."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "Svi agenti su zauzeti."
@@ -2544,7 +2558,7 @@ msgstr "Dozvoljene prošle vrijednosti"
 msgid "Allow past dates toggle value is required."
 msgstr "Gumb \"Dopusti prošli datum\" je obavezan."
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr "Dozvoli ponovno otvaranje ticketa unutar određenog vremena."
 
@@ -2650,7 +2664,7 @@ msgstr "Došlo je do greške"
 msgid "An error occurred during the operation."
 msgstr "Došlo je do greške pri radu."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 msgid "An error occurred while fetching the website preview."
 msgstr "Došlo je do greške prilikom dohvaćanja pretpregleda stranice."
 
@@ -2789,6 +2803,7 @@ msgid "Answer title"
 msgstr "Kopiraj tajnu"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "Odgovori"
@@ -3019,7 +3034,7 @@ msgid ""
 "matching objects."
 msgstr "Jeste li sigurni, da želite obrisati ovaj objekt?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 msgid "Are you sure you want to set \"%s\" as default?"
 msgstr "Jeste li sigurni da želite postaviti \"%s\" kao zadanu vrijednost?"
 
@@ -3029,7 +3044,7 @@ msgstr "Jeste li sigurni da želite postaviti \"%s\" kao zadanu vrijednost?"
 msgid "Are you sure you want to stop semantic search?"
 msgstr "Jeste li sigurni da želite postaviti \"%s\" kao zadanu vrijednost?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr "Jeste li sigurni da želite ukloniti \"%s\" kao zadanu vrijednost?"
 
@@ -3190,12 +3205,12 @@ msgstr "Radnje članaka"
 msgid "Articles"
 msgstr "Članak"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr "Dodijeli kod naknadnih upita"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr "Prilikom naknadnih upita, ponovno dodijeli zadnjem agentu."
 
@@ -3214,7 +3229,7 @@ msgstr "Dodjela uloga pri registraciji"
 msgid "Assign tickets"
 msgstr "dodijeli tickete"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "Dodijeli nove korisnike na temelju korisničke domene."
 
@@ -3231,7 +3246,7 @@ msgstr "Dodijeljeno"
 msgid "Assignees"
 msgstr "Dodijeljeni"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr "Prekoračenje vremenske dodjele"
 
@@ -3241,7 +3256,7 @@ msgid "Assignment timeout"
 msgstr "Prekoračenje vremena dodjele"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -3249,7 +3264,7 @@ msgstr ""
 "Prekoračenje vremena dodjele za nekoliko minuta ako dodijeljeni agent ne "
 "radi na tome. Ticket će biti prikazan kao nedodijeljen."
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3272,7 +3287,7 @@ msgstr ""
 msgid "At least one object must be selected."
 msgstr "Mora biti odabran barem jedan objekt."
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr "Barem jedan agent mora imati administratorske dozvole."
 
@@ -3583,7 +3598,7 @@ msgstr ""
 "Automatsko obogaćivanje Vaših klijenata i organizacija novim, ažurnim "
 "informacijama. Povežite podatke izravno sa poljima objekata."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3638,7 +3653,7 @@ msgstr ""
 msgid "Available packages"
 msgstr "Dostupne grupe"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3814,6 +3829,7 @@ msgstr "Osnovne postavke"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3834,7 +3850,7 @@ msgstr ""
 "već neki postojeći odgovor rješenje za ovaj zahtjev."
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr "Prije nego što spomenete korisnika, molimo, odaberite grupu."
 
@@ -3927,7 +3943,9 @@ msgstr "Brendiranje"
 msgid "Breadcrumb navigation"
 msgstr "Navigacija krušnim mrvicama"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "Preglednik"
 
@@ -4061,7 +4079,13 @@ msgstr "CMDB za dokumentiranje kompleksnih odnosa dijelova Vaše mreže."
 msgid "CSRF token verification failed."
 msgstr "Provjera CSRF tokena nije uspjela."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4338,6 +4362,7 @@ msgstr "Snimi kamerom"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "Kategorije"
 
@@ -4452,7 +4477,7 @@ msgstr "Ciljani jezik"
 msgid "Change order"
 msgstr "Promijeni poredak"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 msgid "Change password"
 msgstr "Promijenite lozinku"
 
@@ -4585,6 +4610,7 @@ msgstr "Naslov chata"
 msgid "Chat availability"
 msgstr "Skica dostupna"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4620,7 +4646,7 @@ msgstr "Sesija chata"
 msgid "Chat settings"
 msgstr "Postavke poziva"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr "Chatovi"
 
@@ -4665,7 +4691,7 @@ msgstr "označeno"
 msgid "Checklist"
 msgstr "Lista zadataka"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 msgid "Checklist Item"
 msgstr "Element liste zadataka"
 
@@ -4761,7 +4787,7 @@ msgstr "Odaberite grupu gdje će biti dodane poruke."
 msgid "Choose the group to which page posts will get added."
 msgstr "Odaberite grupu gdje će biti dodane objave stranice."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -4979,7 +5005,7 @@ msgstr "Kliknite ovdje"
 msgid "Click here to set up a two-factor authentication method."
 msgstr "Kliknite ovdje za postavljanje dvofaktorske autentifikacijske metode."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr "Kliknite za uređivanje…"
 
@@ -5189,7 +5215,7 @@ msgstr "Zarezi i zvijezdice nisu dopušteni u imenu."
 msgid "Comment"
 msgstr "Komentar"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 msgid "Comments"
 msgstr "Komentari"
 
@@ -5228,6 +5254,7 @@ msgstr "Potpuni prijevodi"
 msgid "Completed Tasks"
 msgstr "Dovršeni zadaci"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "Sastavite poruku…"
@@ -5315,7 +5342,7 @@ msgstr ""
 "prepoznavanja znakova (OCR), dok će on i dalje biti dostupan za druge AI "
 "značajke."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5350,7 +5377,7 @@ msgstr "Potvrdi odabir"
 msgid "Confirm merge"
 msgstr "Potvrdite spajanje"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 msgid "Confirm new password"
 msgstr "Potvrdite novu lozinku"
 
@@ -5396,7 +5423,7 @@ msgstr "Potvrdi/pošalji"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5468,6 +5495,7 @@ msgstr "povezani"
 msgid "Connected."
 msgstr "povezani"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "Povezivanje"
@@ -5483,11 +5511,13 @@ msgstr "Povezivanje…"
 msgid "Connection failed."
 msgstr "Potvrda nije uspjela."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr "Veza prekinuta"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5510,7 +5540,7 @@ msgstr "Ukoliko imate problema sa prijavom, kontaktirajte administratora."
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "Sadržaj"
 
@@ -5565,7 +5595,7 @@ msgstr "Sadržaji"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr "Kontekst"
 
@@ -5622,6 +5652,7 @@ msgstr "Doprinosi prijevodima"
 msgid "Conversation Summary"
 msgstr "Sažetak razgovora"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5667,7 +5698,7 @@ msgstr "Kopiraj poveznicu članka"
 msgid "Copy category title"
 msgstr "Kopiraj tajnu"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 msgid "Copy codes"
 msgstr "Kopiraj kodove"
 
@@ -5815,7 +5846,7 @@ msgid "Could not remove the two-factor authentication method for this user."
 msgstr ""
 "Nije moguće ukloniti dvofaktorsku autentifikacijsku metodu za ovog korisnika."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr "Nije moguće ukloniti dvofaktorsku autentifikacijsku metodu"
 
@@ -5830,7 +5861,7 @@ msgid ""
 msgstr ""
 "Nije moguće poslati potvrdni e-mail jer je postavka import_mode aktivna."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 msgid "Could not set two-factor authentication method as default"
 msgstr ""
@@ -6094,7 +6125,7 @@ msgstr "Stvoreni članak"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr "Stvoreno"
 
@@ -6113,7 +6144,7 @@ msgstr "Interni članak stvoren"
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -6142,7 +6173,7 @@ msgstr "Kreirano u:"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -6222,7 +6253,7 @@ msgstr "Trenutni korisnik"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "Trenutna lozinka"
 
@@ -6394,11 +6425,6 @@ msgid ""
 msgstr ""
 "Kupčevi ticketi će biti izbrisani prilikom izvršavanja zadatka. Ovaj "
 "postupak nije moguće poništiti."
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr "Kupci u organizaciji mogu međusobno pregledavati svoje stavke."
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6608,7 +6634,7 @@ msgstr "Konfiguracija"
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6754,7 +6780,7 @@ msgstr ""
 "i mapirajte svoje agente na njega. Na taj način Zammad može pomoći Vašim "
 "agentima pokazujući im samo relevantne unose poziva i obavijesti."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr "Odredite pravila za dodavanje oznaka u sustavu."
 
@@ -7843,7 +7869,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -8095,7 +8121,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -8365,7 +8391,7 @@ msgstr "isključi"
 msgid "Disconnected"
 msgstr "povezani"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 msgid "Dislikes count"
 msgstr "Broj negativnih reakcija"
 
@@ -8442,7 +8468,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "Želite li zaista obrisati ovu skicu?"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "Želite li zaista obrisati ovaj objekt?"
 
@@ -8468,6 +8494,11 @@ msgstr "Želite li nastaviti?"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "Želite li ih obraditi prije zatvaranja ovog ticketa?"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8485,7 +8516,7 @@ msgstr "ne postoji"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "Domena"
 
@@ -8494,7 +8525,7 @@ msgstr "Domena"
 msgid "Domain Alias"
 msgstr "Pseudonim domene"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr "Dodjela temeljena na domeni"
 
@@ -8509,7 +8540,7 @@ msgid "Don't synchronize"
 msgstr "Nemoj sinkronizirati"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8836,7 +8867,7 @@ msgstr "Dodaje odgovor iz baze podataka"
 msgid "Edit mask"
 msgstr "Prozor za uređivanje"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 msgid "Edit organization"
@@ -8935,7 +8966,7 @@ msgstr "Elasticsearch treba konfigurirati!"
 msgid "Elasticsearch version"
 msgstr "Elasticsearch verzija"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -9026,7 +9057,7 @@ msgstr "Račun e-pošte"
 msgid "Email address"
 msgstr "E-mail adresa"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr "E-adresa '%{email}' se već koristi kod drugog korisnika."
 
@@ -9445,7 +9476,7 @@ msgstr ""
 "zaglavlja (%s, %s, %s). Ostavite prazno za prihvaćanje bilo koje IP adrese "
 "(ne preporučuje se za produkcijsko okruženje)."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr "Omogućava zapisivanje konzole."
 
@@ -9777,7 +9808,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr "Unesite svoj Zendesk API token iz administratorskog sučelja."
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr "Unesite Vašu trenutnu lozinku, dodajte novu i potvrdite je."
 
@@ -10005,6 +10036,10 @@ msgstr ""
 "Što god to bilo, možete to postići okidačima: radnjama koje prate tickete "
 "radi određenih promjena, a zatim reagiraju kada se te promjene dogode."
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr "Primjer CSV datoteke za preuzimanje."
@@ -10146,6 +10181,11 @@ msgstr "Ističe"
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:14
 msgid "Expires at"
 msgstr "Ističe u"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr ""
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -10533,12 +10573,12 @@ msgid "Follow up to all"
 msgstr "Naknadni upit je moguć"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr "Naknadni upit za zatvoreni ticket: da ili ne."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr "Naknadni upit je moguć"
 
@@ -10624,7 +10664,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10858,7 +10898,7 @@ msgstr "Gateway"
 msgid "General communication error, maybe internet is not available!"
 msgstr "Opća greška u komunikaciji, možda internet nije dostupan!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr "Opća načela označavanja"
 
@@ -10884,7 +10924,7 @@ msgstr "Generirajte token"
 msgid "Generate knowledge base answer from this ticket"
 msgstr "Dodaje odgovor iz baze podataka"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 msgid "Generate recovery codes"
@@ -10898,7 +10938,7 @@ msgstr "Generiraj kodove oporavka: %s"
 msgid "Generate user-based stats."
 msgstr "Generirajte korisničku statistiku."
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 msgid "Generating recovery codes…"
 msgstr "Generiram kodove oporavka…"
 
@@ -11628,7 +11668,7 @@ msgstr "Savjet za dodavanje članka postojećem ticketu."
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11816,7 +11856,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "Identifikator"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr "Identifikator teme chata."
 
@@ -11837,16 +11877,6 @@ msgid ""
 msgstr ""
 "Ako je korisnik pronađen u više LDAP izvora, posljednja provedena "
 "sinkronizacija će biti korištena."
-
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
-msgstr ""
-"Ako ovo ostane prazno, host se automatski očitava - u ovom slučaju% s. "
-"Automatsko očitavanje hosta se odvija preko <script> oznake. Ako nije "
-"naveden putem <script> oznake, morate sami navesti hosta."
 
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
@@ -11871,12 +11901,6 @@ msgstr ""
 #| msgid "If this regex matches, no notification will be sent by the sender."
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr "Ako se regex podudara, obavijest neće biti poslana pošiljatelju."
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr ""
-"Ako već ne koristite jQuery na svojoj web-stranici, možete ga dodati ovako:"
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -11934,7 +11958,7 @@ msgstr ""
 "Ako želite premjestiti već pohranjene privitke iz jednog u drugi pozadinski "
 "sustav, morate upisati sljedeće rails/rake zapovijedi."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -12286,11 +12310,9 @@ msgid "Info: %s"
 msgstr "Info: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -12594,15 +12616,15 @@ msgstr "Neispravna datoteka automatskog asistenta."
 msgid "Invalid bot information from Telegram."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr "Neispravan client_id u prijemnoj petlji!"
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr "Zaprimljen neispravan client_id!"
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr "neispravan e-mail '%{email}'"
 
@@ -13072,7 +13094,7 @@ msgid ""
 msgstr ""
 "Korisnik s navedenim ID-om nije pronađen. Provjerite ima li grešaka u URL-u."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 #, fuzzy
 #| msgid "Knowledge Base active"
 msgid "Knowledge base articles"
@@ -13384,7 +13406,7 @@ msgstr "Prijevod"
 msgid "Light"
 msgstr "Svijetlo"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 msgid "Likes count"
 msgstr "Broj sviđanja"
 
@@ -13685,15 +13707,19 @@ msgstr "Lokalizacija promjena izvršenja"
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "Lokacija"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
-msgstr "Lokacija eksterne chat.css datoteke."
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
+msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
 msgid "Log in to %s"
@@ -13788,7 +13814,7 @@ msgid "Machine-translated, some formatting may be lost."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "Makronaredba"
 
@@ -14185,7 +14211,7 @@ msgstr "Upravljajte svojim postavkama obavijesti"
 msgid "Management"
 msgstr "Upravljanje"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "Ručno otvaranje chata"
 
@@ -14386,6 +14412,7 @@ msgstr "Preuzimanje multimedije je bilo uspješno."
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "Članovi"
 
@@ -14713,7 +14740,7 @@ msgstr "Raspoloženje"
 msgid "More information can be found here."
 msgstr "Više informacija možete pronaći ovdje."
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr "Nije moguće imati više od 250 sekundarnih organizacija."
 
@@ -14722,6 +14749,8 @@ msgid "More ticket overviews"
 msgstr "Više pregleda ticketa"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "Najnovija aktivnost"
@@ -14957,7 +14986,7 @@ msgstr "Trebate pomoć? Provjerite Zammad dokumentaciju za detaljnije upute."
 msgid "Need session_id."
 msgstr "Session_id je potreban."
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr "Potreban user_id ili organization_id kao parametar"
 
@@ -15195,7 +15224,7 @@ msgid "New organizations are shared."
 msgstr "Nove organizacije standardno dijele sadržaj."
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "Nova lozinka"
 
@@ -15208,7 +15237,7 @@ msgstr "Novi osobni pristupni token"
 msgid "New tab"
 msgstr "Nova kartica"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 #, fuzzy
 #| msgid "New Category"
 msgid "New tags strategy"
@@ -15218,7 +15247,7 @@ msgstr "Nova kategorija"
 msgid "New text module"
 msgstr "Novi tekstni modul"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -15662,6 +15691,12 @@ msgstr "Nije dostupno u odabranom jeziku"
 msgid "No macros available."
 msgstr "Nema dostupnih makronaredbi."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No tags added yet."
+msgid "No members added yet."
+msgstr "Još nema dodanih oznaka."
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
 msgstr "Nema pronađenih članova"
@@ -15691,6 +15726,13 @@ msgstr ""
 #| msgid "Reporting"
 msgid "No rating"
 msgstr "Izvješćivanje"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+#, fuzzy
+#| msgid "No translation for this locale available"
+msgid "No reason is available for this change."
+msgstr "Nema prijevoda za ovaj jezik"
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 msgid "No recent searches"
@@ -15734,6 +15776,12 @@ msgstr "Nema pronađenih rezultata"
 msgid "No results were found."
 msgstr "Nema pronađenih rezultata."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No links added yet."
+msgid "No roles added yet."
+msgstr "Zasad nema dodanih poveznica."
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 msgid "No search results for this query."
@@ -15765,8 +15813,8 @@ msgstr "Još nema zajedničkih skica"
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr "Nisu dostavljeni izvorišni podaci!"
 
@@ -15892,7 +15940,8 @@ msgstr "Ne, hvala"
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "Prazno"
 
@@ -15970,7 +16019,7 @@ msgstr "Nije dostupno u odabranom jeziku"
 msgid "Not configured"
 msgstr "Nije konfigurirano"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -16169,13 +16218,13 @@ msgid ""
 "model whose limit is known."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 #, fuzzy
 #| msgid "Number"
 msgid "Number of tags"
 msgstr "Broj"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr ""
 
@@ -16207,6 +16256,7 @@ msgstr "OAuth2 token je istekao!"
 msgid "OCR Model"
 msgstr "OCR model"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -16306,6 +16356,7 @@ msgstr "Lis"
 msgid "October"
 msgstr "listopad"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "Odsutan"
@@ -16324,12 +16375,12 @@ msgid "On %s, %s wrote:"
 msgstr "U %s, %s je napisao/la:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr "Prilikom otvaranja detalja ticketa"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr "Kod aktivacije bočne trake sažetka ticketa"
 
@@ -16360,8 +16411,9 @@ msgid ""
 "names."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -16407,6 +16459,12 @@ msgstr "Samo šifriranje"
 msgid "Only Signing"
 msgstr "Samo potpisivanje"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -16422,12 +16480,18 @@ msgstr "Dostupno samo korisnicima koji su zamjena odsutnih korisnika."
 msgid "Only available for users with shared organizations"
 msgstr "Dostupno samo korisnicima zajedničkih organizacija"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr "Kupci u organizaciji mogu međusobno pregledavati svoje stavke."
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
 msgstr "Instalirajte pakete samo iz poznatih, pouzdanih i provjerenih izvora."
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -16627,7 +16691,7 @@ msgid "Operating system"
 msgstr "Operativni sustav"
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -16738,8 +16802,8 @@ msgstr "Naziv organizacije"
 msgid "Organization Support"
 msgstr "Podrška organizacije"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 msgid "Organization could not be updated."
 msgstr "Organizaciju nije moguće ažurirati."
 
@@ -16826,6 +16890,13 @@ msgstr "Izvorni prijevod"
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:103
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
+msgstr "Ostale postavke"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+#, fuzzy
+#| msgid "Other Settings"
+msgid "Other sessions"
 msgstr "Ostale postavke"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
@@ -17079,7 +17150,7 @@ msgstr "Nadređeno"
 msgid "Parent category"
 msgstr "Uredi kategoriju"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 msgid "Parent group"
 msgstr "Nadređena grupa"
 
@@ -17122,19 +17193,26 @@ msgstr "Pristup lozinkom"
 msgid "Password Login"
 msgstr "Prijava lozinkom"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr "Mijenjanje lozinke je onemogućeno od strane administratora."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+#, fuzzy
+#| msgid "has changed"
+msgid "Password changed"
+msgstr "je promijenjeno"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr "Lozinka je uspješno promijenjena!"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 msgid "Password changed successfully."
 msgstr "Lozinka je uspješno promijenjena."
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 msgid "Password could not be changed."
 msgstr "Lozinku nije moguće promijeniti."
 
@@ -17204,7 +17282,7 @@ msgid "Paste key"
 msgstr "Dodaj ključ"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 msgid "Payload"
 msgstr "Payload"
 
@@ -17235,6 +17313,16 @@ msgstr "Čeka do"
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
 msgstr "Osobe koje kreiraju tickete i traže pomoć."
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "Zapamti me"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
+msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
 msgid "Perform actions"
@@ -17617,7 +17705,7 @@ msgstr "Pozitivna povratna informacija"
 msgid "PostgresSQL server version"
 msgstr "PostgreSQL server verzija"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr "Postmaster filter"
@@ -17775,7 +17863,7 @@ msgstr "Prethodni ticketi u vlasništvu (ukupno %s):"
 msgid "Print"
 msgstr "Ispiši"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 msgid "Print codes"
 msgstr "Ispiši kodove"
 
@@ -17804,7 +17892,7 @@ msgstr "Simbol prioriteta"
 msgid "Priority rules"
 msgstr "Prioritet"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 #, fuzzy
 #| msgid "Priority"
 msgid "Priority tagging rules"
@@ -18137,7 +18225,7 @@ msgstr "Maksimalan broj upita dosegnut - molimo, pričekajte"
 msgid "Rating can only be set once"
 msgstr "Ocjenu je moguće dati samo jednom"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 #, fuzzy
 #| msgid "Waiting"
 msgid "Ratings"
@@ -18348,7 +18436,7 @@ msgid "Regenerate recovery codes"
 msgstr "Ponovno izradi kodove za oporavak"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 msgid "Regeneration Of ID"
 msgstr "Ponovno korištenje ID-a"
 
@@ -18578,6 +18666,12 @@ msgstr "Ukloni stavku"
 msgid "Remove link"
 msgstr "Ukloni poveznicu"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove item"
+msgid "Remove member"
+msgstr "Ukloni stavku"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 msgid "Remove method"
 msgstr "Ukloni metodu"
@@ -18585,6 +18679,12 @@ msgstr "Ukloni metodu"
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover/NotificationList/NotificationItem.vue:84
 msgid "Remove notification"
 msgstr "Ukloni obavijest"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "Ukloni sve"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -18608,7 +18708,7 @@ msgstr ""
 msgid "Remove this tag"
 msgstr "Ukloni ovu oznaku"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 msgid "Remove two-factor authentication"
 msgstr "Ukloni dvofaktorsku autentifikaciju"
 
@@ -18642,7 +18742,7 @@ msgstr "Uklanja hiperveze"
 msgid "Removes the formatting"
 msgstr "Uklanja formatiranje"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr "Uklanja sjene za ravan dizajn."
 
@@ -18682,7 +18782,7 @@ msgid "Reopening rate"
 msgstr "Postotak ponovnog otvaranja"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 msgid "Reopening time in days"
 msgstr "Vrijeme ponovnog otvaranja u danima"
 
@@ -18698,7 +18798,7 @@ msgstr "Promijeni redoslijed"
 msgid "Replace element"
 msgstr "Zamjena"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 #, fuzzy
 #| msgid "Replacement agent"
 msgid "Replace existing tags with"
@@ -18803,7 +18903,6 @@ msgstr "Nedostaje obavezan parametar ’downloadBackendSelected’."
 msgid "Required parameter 'profile' is missing."
 msgstr "Nedostaje obavezan parametar ’profile’."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "Preduvjeti"
@@ -19116,7 +19215,9 @@ msgid "Role description"
 msgstr "Opis uloge"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "Uloge"
@@ -19478,7 +19579,7 @@ msgstr "Oznaka ticketa je uspješno uklonjena."
 msgid "Scheduled visibility: %s"
 msgstr "ograničena vidljivost"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -19531,6 +19632,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "Pomaknite se prema dolje da biste vidjeli %s nove poruke"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -19550,7 +19652,7 @@ msgstr "Pomakni dolje"
 msgid "Scroll to start"
 msgstr "Pomakni dolje"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 #, fuzzy
 #| msgid "Scroll down"
 msgid "Scroll to unread article"
@@ -19852,7 +19954,7 @@ msgstr "Traži…"
 msgid "Secondary organizations"
 msgstr "Sekundarne organizacije"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
@@ -19861,11 +19963,11 @@ msgstr ""
 "organizacija."
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr "Sekundarne organizacije ne mogu sadržavati primarnu organizaciju."
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 #, fuzzy
 #| msgid "Secondary organizations cannot include the primary organization."
 msgid "Secondary organizations cannot include the same organization twice."
@@ -20082,6 +20184,12 @@ msgstr "Odaberi stavku"
 msgid "Select locale…"
 msgstr "Odaberi jezik…"
 
+#: app/assets/javascripts/app/models/organization.coffee:9
+#, fuzzy
+#| msgid "At least one user needs to have admin permissions."
+msgid "Select members for shared permissions"
+msgstr "Barem jedan agent mora imati administratorske dozvole."
+
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 #, fuzzy
 #| msgid "Unseen notifications count"
@@ -20215,6 +20323,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -20314,7 +20423,7 @@ msgstr "Pošiljatelj na temelju \"Odgovori na\" zaglavlja"
 msgid "Sender of last article"
 msgstr "Pošiljatelj zadnjeg članka"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 msgid "Sending Email Address"
 msgstr "E-mail adresa odgovora"
 
@@ -20423,7 +20532,7 @@ msgid "Set as Default"
 msgstr "Postavi kao zadano"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 msgid "Set as default"
@@ -20585,7 +20694,7 @@ msgstr "Dijeljeni"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 msgid "Shared Drafts"
 msgstr "Zajedničke skice"
 
@@ -20637,17 +20746,26 @@ msgstr "Zajedničke skice"
 msgid "Shared mailbox"
 msgstr "Dijeljeni pretinac"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "Dijeljena organizacija"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 #, fuzzy
 #| msgid "Shared organization"
 msgid "Shared organizations"
+msgstr "Dijeljena organizacija"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with members"
+msgstr "Dijeljena organizacija"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with roles"
 msgstr "Dijeljena organizacija"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
@@ -20714,7 +20832,7 @@ msgstr "Pokaži tajnu autentifikacijske aplikacije"
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr "Prikaz tjedana kalendara u polju za odabir datuma (i vremena)"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr "Automatski pokaži chat"
 
@@ -20785,7 +20903,7 @@ msgstr ""
 "Pokaži BETA prekidač između starog i novog sučelja u glavnoj navigacijskoj "
 "traci"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr "Pokažite chat čim bude spreman."
 
@@ -20922,6 +21040,11 @@ msgstr ""
 msgid "Sign out"
 msgstr "Odjavi se"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr ""
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
 #, fuzzy
@@ -20945,7 +21068,7 @@ msgstr "Potpis:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "Potpis"
 
@@ -20974,6 +21097,11 @@ msgstr "Potpisano"
 #: db/seeds/settings.rb:2073
 msgid "Signing & Encrypting"
 msgstr "Potpisivanje & šifriranje"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr ""
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 msgid "Signup Screen"
@@ -21017,12 +21145,14 @@ msgstr "Sina Weibo"
 msgid "Sina Weibo Open Portal"
 msgstr "Sina Weibo otvoreni portal"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr ""
 "Budući da niste odgovorili u posljednjih %s minuta, Vaš je razgovor zatvoren."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
@@ -21308,6 +21438,7 @@ msgstr "Pokrenite dijaloški prozor za obrazac."
 msgid "Start new"
 msgstr "Započni novo"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -21333,12 +21464,12 @@ msgstr "Počnite pisati kako biste dobili rezultate pretrage."
 msgid "Start typing to find the ticket to merge into."
 msgstr "Počnite tipkati kako biste pronašli ticket za spajanje."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 msgid "Start typing to search for text modules…"
 msgstr "Počnite pisati kako biste pretražili tekstovne module…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "Počnite tipkati da biste pretražili korisnike…"
 
@@ -21346,7 +21477,7 @@ msgstr "Počnite tipkati da biste pretražili korisnike…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Počnite tipkati za pretraživanje Knowledge Base-a…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 msgid "Start typing to search in knowledge base…"
 msgstr "Počnite pisati za pretraživanje baze podataka…"
 
@@ -21421,6 +21552,12 @@ msgstr "Status"
 msgid "State icon"
 msgstr "Simbol statusa"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#, fuzzy
+#| msgid "State icon"
+msgid "Stated Reason"
+msgstr "Simbol statusa"
+
 #: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr "Statistika pozadinskog sustava"
@@ -21458,6 +21595,13 @@ msgstr "Status:"
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "Ostani unutar kartice"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+#, fuzzy
+#| msgid "Not Assigned"
+msgid "Stay signed in"
+msgstr "Nije dodijeljen"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -21691,7 +21835,7 @@ msgid "Summarize section to about half its current size"
 msgstr "Sažmi odlomak na otprilike pola trenutne veličine"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 msgid "Summary Generation"
 msgstr "Kreiraj sažetak"
 
@@ -21779,8 +21923,8 @@ msgstr "Sinkroniziraj sa računalom"
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -21883,7 +22027,7 @@ msgstr "Oznaka \"%s\" već postoji."
 msgid "Tag added successfully."
 msgstr "Oznaka ticketa je uspješno dodana."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 #, fuzzy
 #| msgid "Assignment Timeout"
 msgid "Tag assignment mode"
@@ -22082,7 +22226,7 @@ msgstr "Nedostaje tekst"
 msgid "Text module"
 msgstr "Tekstni modul"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "Tekstni moduli"
 
@@ -22136,7 +22280,7 @@ msgstr "Hvala na registraciji i dobrodošli. E-mail je poslan na \"%s\"."
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr "Hvala na informaciji. Možete li nam reći, što je pošlo po zlu?"
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr ""
@@ -22186,7 +22330,7 @@ msgstr ""
 "Nedostaje konfiguracija providera. Molimo, dodajte providera prije nego što "
 "nastavite u |AI > Providers|."
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr "API token nije moguće pronaći."
 
@@ -22345,6 +22489,21 @@ msgstr "Nije moguće stvoriti pristupni token."
 msgid "The account link was successfully removed!"
 msgstr "Poveznica računa je uspješno uklonjena!"
 
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+#, fuzzy
+#| msgid ""
+#| "If left empty, the host gets auto-detected - in this case %s. The auto-"
+#| "detection reads out the host from the <script> tag. If you don't include "
+#| "it via a <script> tag you need to specify the host."
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+"Ako ovo ostane prazno, host se automatski očitava - u ovom slučaju% s. "
+"Automatsko očitavanje hosta se odvija preko <script> oznake. Ako nije "
+"naveden putem <script> oznake, morate sami navesti hosta."
+
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
 msgid "The admin consent request was sent to your administrator."
@@ -22478,7 +22637,7 @@ msgstr "Avatar nije moguće odabrati."
 msgid "The avatar could not be uploaded."
 msgstr "Nije moguće učitati avatar."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -22633,7 +22792,7 @@ msgstr "Oznaku ticketa nije moguće ukloniti."
 msgid "The chat could not be transferred."
 msgstr "Promjene nisu spremljene."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "Chat je isključen."
 
@@ -22643,7 +22802,7 @@ msgstr "Chat je isključen."
 msgid "The chat settings could not be loaded."
 msgstr "Postavku nije moguće ažurirati."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid ""
 "The chat will show up once the connection to the server got established and "
 "if there is an operator online to chat with."
@@ -22841,7 +23000,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr "Razdjelnik između TicketHook-a i broja ticketa. Npr. ’: ’."
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 msgid "The download could not be started. Please try again later."
 msgstr "Nije moguće pokrenuti preuzimanje. Molimo, pokušajte kasnije."
 
@@ -23157,6 +23316,7 @@ msgid "The login is not possible."
 msgstr "Prijava nije moguća."
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 #, fuzzy
 #| msgid "The issue could not be saved."
 msgid "The message must not be empty."
@@ -23254,7 +23414,7 @@ msgstr ""
 msgid "The parent denies this role access."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
 msgstr "Lozinku nije moguće postaviti. Obratite se administratoru."
@@ -23286,7 +23446,7 @@ msgid ""
 "The preview cannot be generated. The format is corrupted or not supported."
 msgstr "Pretpregled se ne može generirati. Oblik nije valjan ili nije podržan."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -23457,7 +23617,7 @@ msgstr "Ograničenje zahtjeva za ovu operaciju je premašeno."
 msgid "The requested %s could not be found."
 msgstr "Traženi %s nije moguće pronaći."
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr "Potrebna vrijednost '%{attribute}' za %{key}, %{inner} nedostaje!"
 
@@ -23465,7 +23625,7 @@ msgstr "Potrebna vrijednost '%{attribute}' za %{key}, %{inner} nedostaje!"
 msgid "The required PGP passphrase is missing."
 msgstr "Nedostaje obavezna PGP pristupna fraza."
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr "Obavezni parametar ’email’ nije pronađen."
@@ -23537,7 +23697,7 @@ msgstr "Traženi parametar 'group_id' nije valjan."
 msgid "The required parameter 'group_id' is missing."
 msgstr "Obavezni parametar ’group_id’ nije pronađen."
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr "Obavezni parametar 'id' nije pronađen."
 
@@ -23557,7 +23717,7 @@ msgstr "Obavezni parametar 'link_type' nije pronađen."
 msgid "The required parameter 'logout_token' is missing."
 msgstr "Obavezni parametar 'logout_token' nije pronađen."
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr "Obavezni parametar 'name' nije pronađen."
 
@@ -23569,7 +23729,7 @@ msgstr "Obavezni parametar 'options.adapter' nije pronađen."
 msgid "The required parameter 'params' is missing."
 msgstr "Obavezni parametar 'params' nije pronađen."
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr "Obavezni parametar 'password' nije pronađen."
 
@@ -23585,7 +23745,7 @@ msgstr "Obavezni parametar 'payload->screen' nije pronađen."
 msgid "The required parameter 'permission' is missing."
 msgstr "Obavezni parametar 'permission' nije pronađen."
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr "Obavezni parametar 'signup' nije pronađen."
 
@@ -23636,7 +23796,7 @@ msgstr "Ponovljeno preuzimanje privitka nije uspjelo."
 msgid "The retried security process failed!"
 msgstr "Ponovljeni sigurnosni proces nije uspio!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr ""
 
@@ -23654,7 +23814,7 @@ msgid ""
 "additional instructions necessary."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -23779,7 +23939,7 @@ msgstr ""
 msgid "The sorting mode you save here will apply to categories added later."
 msgstr ""
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 msgid "The source ticket could not be found."
 msgstr "Izvorni ticket nije moguće pronaći."
 
@@ -23886,7 +24046,19 @@ msgstr "Oznaku ticketa nije moguće dodati."
 msgid "The tag could not be removed."
 msgstr "Oznaku ticketa nije moguće ukloniti."
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "Ticket tag could not be removed."
+msgid "The tag could not be renamed."
+msgstr "Oznaku ticketa nije moguće ukloniti."
+
+#: app/controllers/tickets_controller.rb:371
 msgid "The target ticket number could not be found."
 msgstr "Traženi broj ticketa nije moguće pronaći."
 
@@ -24168,11 +24340,11 @@ msgstr "Nema aktivnih autentifikacija trećih strana."
 msgid "There are no enabled two-factor authentication methods."
 msgstr "Nema aktivnih dvofaktorskih autentifikacijskih metoda."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr "Postoji nekoliko mogućih razloga zašto se chat ne pojavljuje:"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "Previše je ljudi u redu čekanja za chat."
 
@@ -24206,7 +24378,7 @@ msgstr "Sadržaj već postoji. Želite li ga prebrisati?"
 msgid "There is no Google app configured."
 msgstr "Ne postoji konfigurirana Googleova aplikacija."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "Nema dostupnih agenata."
 
@@ -24402,7 +24574,7 @@ msgstr "Ova kategorija sadrži sažetak sadržaja podkategorija:"
 msgid "This category is empty"
 msgstr "Ova kategorija je prazna"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -24647,7 +24819,7 @@ msgid "This field was configured incorrectly and can't be submitted."
 msgstr "Ovo polje nije ispravno konfigurirano i ne može se poslati."
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -25263,6 +25435,12 @@ msgstr "Položaj identifikatora ticketa"
 msgid "Ticket Last Contact Behaviour"
 msgstr "Ponašanje posljednjeg ažuriranja ticketa prilikom kontakta"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#, fuzzy
+#| msgid "Ticket Owner"
+msgid "Ticket Number"
+msgstr "Vlasnik ticketa"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "Oblik broja ticketa"
@@ -25393,7 +25571,7 @@ msgstr "Ukupan broj članaka zaštićenih od petlje okidača"
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr "Članci zaštićeni od petlje okidača po ticketu"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr "Radnje u ticketu"
@@ -25417,7 +25595,7 @@ msgstr "Kreiranje ticketa"
 msgid "Ticket customer updated successfully."
 msgstr "Klijent u ticketu je uspješno ažuriran."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -25425,7 +25603,7 @@ msgstr "Klijent u ticketu je uspješno ažuriran."
 msgid "Ticket escalation"
 msgstr "Eskalacija ticketa"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 #, fuzzy
 #| msgid "5. Ticket Escalation Warning"
@@ -25492,7 +25670,7 @@ msgstr "Postavke pregleda ticketa su spremljene."
 msgid "Ticket overviews"
 msgstr "Pregledi ticketa"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -25559,6 +25737,19 @@ msgstr ""
 "Ticket urednik sadrži napredne uvjete. Ako isključite napredni način rada, "
 "to može dovesti do gubitka podataka u postavkama uvjeta."
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Ticket info"
+msgid "Ticket sharing"
+msgstr "Informacije o ticketima"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 msgid "Ticket tags could not be updated."
 msgstr "Oznake ticketa nije moguće ažurirati."
@@ -25571,7 +25762,7 @@ msgstr "Oznake ticketa su uspješno ažurirane."
 msgid "Ticket title"
 msgstr "Naslov ticketa"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -25714,7 +25905,7 @@ msgid "Tickets bulk edit"
 msgstr "Višestruko ažuriranje ticketa"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr "Ticketi se mogu uvesti samo ako je sustav u načinu uvoza."
 
@@ -25989,6 +26180,7 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "Za rad na ticketima."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -26103,7 +26295,7 @@ msgstr "Ukupno obračunato vrijeme"
 msgid "Total display of the number of objects in a grouping."
 msgstr "Ukupan prikaz broja objekata u grupiranju."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 #, fuzzy
 #| msgid "Ticket could not be created."
 msgid "Total shouldn't exceed"
@@ -26163,7 +26355,7 @@ msgstr "Prevedi odlomak na engleski"
 msgid "Translated by AI, some formatting may be lost."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
 msgstr ""
 
@@ -26236,12 +26428,12 @@ msgid "Trigger"
 msgstr "Okidač"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 msgid "Triggered By ID"
 msgstr "Potaknuto ID-em"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 msgid "Triggered By Type"
 msgstr "Potaknuto tipom"
 
@@ -26425,13 +26617,13 @@ msgstr ""
 msgid "Two-factor authentication method could not be initiated."
 msgstr "Nije moguće pokrenuti metodu dvofaktorske autentifikacije."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr "Metoda dvofaktorske autentifikacije je uklonjena."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 msgid "Two-factor authentication method was set as default."
 msgstr "Metoda dvofaktorske autentifikacije je postavljena kao zadana."
@@ -26459,7 +26651,7 @@ msgstr "Metoda dvofaktorske autentifikacije je uspješno konfigurirana."
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -26558,8 +26750,9 @@ msgid "Unit"
 msgstr "Jedinica"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 msgid "Unknown"
@@ -26670,7 +26863,7 @@ msgstr "Broj nepročitanih obavijesti"
 msgid "Unselect option"
 msgstr "Poništi odabir opcije"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 msgid "Unset default"
 msgstr "Ukloni zadanu vrijednost"
 
@@ -26877,7 +27070,7 @@ msgstr "Ažurirano u"
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -26895,7 +27088,7 @@ msgstr "Ažurirano u"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -27140,7 +27333,7 @@ msgstr "Prenosim…"
 msgid "Usage"
 msgstr "Korištenje"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 msgid "Usages count"
 msgstr "Broj korištenja"
 
@@ -27174,7 +27367,7 @@ msgstr "Postavi zadano za nove tickete"
 msgid "Use for semantic search"
 msgstr "Postavi zadano za nove tickete"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 msgid "Use global default"
 msgstr "Koristi zadanu vrijednost"
 
@@ -27512,7 +27705,7 @@ msgstr "Korisničko ime za proxy vezu."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Korisnici"
@@ -27533,6 +27726,16 @@ msgid "Users:"
 msgstr "Korisnici:"
 
 #: app/assets/javascripts/app/models/organization.coffee
+#, fuzzy
+#| msgid ""
+#| "Using **organizations** you can **group** customers. This has two main "
+#| "benefits:\n"
+#| "\n"
+#| "1. As an **agent** you don't just have an overview of the open tickets "
+#| "for one person but an **overview over their whole organization**.\n"
+#| "2. As a **customer** you can also check the **tickets which your "
+#| "colleagues created** and modify their tickets (if your organization is "
+#| "set to \"shared\", which can be defined per organization)."
 msgid ""
 "Using **organizations** you can **group** customers. This has two main "
 "benefits:\n"
@@ -27540,8 +27743,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 "Korištenjem **organizacija** možete **grupirati** klijente. Ovo Vam daje "
 "dvije prednosti:\n"
@@ -27739,7 +27942,6 @@ msgid "View public knowledge base"
 msgstr "Obriši bazu podataka"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -27847,6 +28049,7 @@ msgstr "Poruka upozorenja"
 msgid "Warning title"
 msgstr "Naslov upozorenja"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 msgid ""
 "We are sorry, it is taking longer than expected to get a slot. Please try "
@@ -27971,7 +28174,7 @@ msgstr "Weibo"
 msgid "Weibo App Credentials"
 msgstr "Weibo prijavni podaci"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr ""
 "Naslov dobrodošlice prikazan na zatvorenom chatu. Može sadržavati HTML."
@@ -28057,7 +28260,7 @@ msgstr "Kada se uvjeti podudaraju"
 msgid "When should the job run?"
 msgstr "Kada zadatak treba biti pokrenut?"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 msgid ""
 "When you turn on debugging by setting the option §debug§ to §true§ the "
 "reason gets printed to the JavaScript console."
@@ -28069,11 +28272,19 @@ msgstr ""
 msgid "Where"
 msgstr "Gdje"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr "Gdje se prilaže chat."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr "Kupci u organizaciji mogu međusobno pregledavati svoje stavke."
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr "Zašto se chat ne pojavljuje?"
 
@@ -28257,7 +28468,7 @@ msgstr "Žuto"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -28291,6 +28502,7 @@ msgstr "Nemate dovoljno ovlasti za pristup %s."
 msgid "You are not running this chat session."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "Nalazite se u redu čekanja na poziciji <strong>%s</strong>."
@@ -28319,6 +28531,11 @@ msgstr "Primate ovo jer ste vlasnik ovog ticketa."
 #: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Primate ovo jer ste spomenuti u ovom ticketu."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
+msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
 msgid "You can always re-join later."
@@ -28931,7 +29148,7 @@ msgid ""
 "succeeded."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr ""
 "Vaša povratna informacija nije mogla biti zabilježena, molimo pokušajte "
@@ -28940,6 +29157,26 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingNewAccessTokenFlyout.vue:143
 msgid "Your personal access token"
 msgstr "Vaš osobni pristupni token"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+#, fuzzy
+#| msgid ""
+#| "Your user role is not allowed to create new tickets. Please contact your "
+#| "administrator."
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr ""
+"Vaša korisnička uloga nema dozvolu za kreiranje novih ticketa. Obratite se "
+"administratoru."
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -29228,7 +29465,7 @@ msgstr "u"
 msgid "at least one letter is required"
 msgstr "Potrebno je barem jedno slovo"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr "Privitak, priloženo, u prilogu, prikvačeno"
@@ -29298,7 +29535,7 @@ msgstr "ne može biti podkategorija nadređene kategorije"
 msgid "chat"
 msgstr "chat"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 msgid "checked checklist item '%s'"
 msgstr "označena stavka popisa zadataka '%s'"
 
@@ -29459,7 +29696,7 @@ msgstr "dani"
 msgid "deactivated"
 msgstr "deaktiviran"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr "standard"
@@ -29504,12 +29741,12 @@ msgid "disconnect"
 msgstr "isključi"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "ne otvaraj ponovno ticket nakon određenog vremena, nego stvori novi"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr "ne otvaraj ponovno ticket, već stvori novi"
 
@@ -29550,7 +29787,7 @@ msgstr "skica"
 msgid "drag here to cancel"
 msgstr "povucite ovdje da biste odustali"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 msgid "due"
 msgstr "rok"
 
@@ -29591,7 +29828,7 @@ msgstr "izmijenio sam %s"
 msgid "email"
 msgstr "e-mail"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr "e-mail poslan na ’%s’"
 
@@ -29677,7 +29914,7 @@ msgstr "dok agent ne odgovori"
 msgid "forward"
 msgstr "proslijedi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "od"
 
@@ -29853,7 +30090,7 @@ msgid "in range"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -30017,7 +30254,7 @@ msgstr "ima pogrešnu duljinu (treba imati %{count}znakova)"
 msgid "is the wrong length (should be 1 character)"
 msgstr "ima pogrešnu duljinu (treba imati 1 znak)"
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr "je predugačak"
 
@@ -30333,11 +30570,11 @@ msgstr "nije postavljeno"
 msgid "note"
 msgstr "bilješka"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 msgid "notification sent to '%s'"
 msgstr "obavijest poslana '%s'"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 #, fuzzy
 #| msgid "notification sent to '%s'"
 msgid "notification sent to '%s' (%s: %s)"
@@ -30431,7 +30668,7 @@ msgstr "četvrt sata(i)"
 msgid "reached"
 msgstr "dosegnuto"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 msgid "reacted with a %s to message from %s '%s'"
 msgstr "reagira sa %s na poruku od %s '%s'"
 
@@ -30470,7 +30707,7 @@ msgstr "ukloni"
 msgid "remove option"
 msgstr "ukloni opciju"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 msgid "removed reaction to message from %s '%s'"
 msgstr "uklonjena reakcija na poruku od %s '%s'"
 
@@ -30690,7 +30927,7 @@ msgstr ""
 msgid "then"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 msgid "this ticket was merged into ticket %s"
 msgstr "Ovaj je ticket spojen sa ticketom %s"
 
@@ -30699,7 +30936,7 @@ msgstr "Ovaj je ticket spojen sa ticketom %s"
 msgid "ticket"
 msgstr "ticket"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 msgid "ticket %s was merged into this ticket"
 msgstr "Ticket %s je spojen u ovaj ticket"
 
@@ -30739,15 +30976,15 @@ msgstr "praćeno u"
 msgid "translation,locale,localization"
 msgstr "prijevod, jezik, lokalizacija"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr "okidač '%s' je reagirao jer je dosegnut podsjetnik na čekanju"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr "okidač '%s' je reagirao jer je ticket eskalirao"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr "okidač '%s' je reagirao jer će ticket uskoro eskalirati"
 
@@ -30776,7 +31013,7 @@ msgstr "dvofaktorski, 2fa, sigurnosni ključ, autentifikacijska aplikacija"
 msgid "unassign user"
 msgstr "Ukloni postavljenog korisnika"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 msgid "unchecked checklist item '%s'"
 msgstr "neoznacena stavka popisa zadataka '%s'"
 
@@ -30939,6 +31176,18 @@ msgstr "... cijelog tekstnog polja"
 msgid "∅ Waiting time today"
 msgstr "∅ vrijeme čekanja danas"
 
+#~ msgid "Shared organization"
+#~ msgstr "Dijeljena organizacija"
+
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr ""
+#~ "Ako već ne koristite jQuery na svojoj web-stranici, možete ga dodati "
+#~ "ovako:"
+
+#~ msgid "Location of an external chat.css file."
+#~ msgstr "Lokacija eksterne chat.css datoteke."
+
 #~ msgid "Show notifications"
 #~ msgstr "Pokaži obavijesti"
 
@@ -31088,11 +31337,6 @@ msgstr "∅ vrijeme čekanja danas"
 #~| msgid "Answer"
 #~ msgid "KB Answer"
 #~ msgstr "Odgovor"
-
-#, fuzzy
-#~| msgid "Shared organization"
-#~ msgid "Shared with organizations"
-#~ msgstr "Dijeljena organizacija"
 
 #~ msgid "Invalid permissions, do not lock yourself out."
 #~ msgstr "Neispravne dozvole, budite pažljivi da se ne zaključate."

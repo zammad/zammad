@@ -549,7 +549,7 @@ msgstr "%s membuat tugas privasi data untuk menghapus ID pengguna |%s|"
 msgid "%s created group |%s|"
 msgstr "%s membuat grup |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:87
+#: app/assets/javascripts/app/models/organization.coffee:118
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:25
 msgid "%s created organization |%s|"
 msgstr "%s membuat organisasi |%s|"
@@ -824,7 +824,7 @@ msgstr "%s memperbarui tugas privasi data untuk menghapus ID pengguna |%s|"
 msgid "%s updated group |%s|"
 msgstr "%s memperbarui grup |%s|"
 
-#: app/assets/javascripts/app/models/organization.coffee:89
+#: app/assets/javascripts/app/models/organization.coffee:120
 #: app/frontend/shared/composables/activity-message/activityMessageBuilder/builders/organization.ts:27
 msgid "%s updated organization |%s|"
 msgstr "%s memperbarui organisasi |%s|"
@@ -1087,6 +1087,7 @@ msgstr "4 minggu"
 msgid "5 hours"
 msgstr "2 jam"
 
+#: app/frontend/apps/chat-widget/options.ts:49
 #: public/assets/chat/chat-no-jquery.coffee:167
 #: public/assets/chat/chat.coffee:165
 msgid "<strong>Chat</strong> with us!"
@@ -1125,7 +1126,7 @@ msgstr ""
 "Skema warna yang menggunakan elemen berwarna terang pada latar belakang "
 "gelap."
 
-#: db/seeds/object_manager_attributes.rb:2285
+#: db/seeds/object_manager_attributes.rb:2292
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1237,11 +1238,11 @@ msgid "AI"
 msgstr "AI"
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:6
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:42
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:108
+#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "Agen AI"
 
@@ -1322,7 +1323,7 @@ msgstr "Asisten Penulisan: %s"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:2
 #: app/assets/javascripts/app/views/widget/online_notification_item.jst.eco:3
-#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:10
+#: app/frontend/apps/desktop/components/AiAgent/AiAgentAvatar.vue:31
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:23
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:7
 #: app/frontend/apps/mobile/components/AiAgent/AiAgentAvatar.vue:34
@@ -1521,7 +1522,7 @@ msgid "Accept next"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonTicketLabel/CommonTicketLabel.vue:44
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabForbidden.vue:44
 msgid "Access denied"
 msgstr "Akses ditolak"
 
@@ -1660,7 +1661,7 @@ msgstr "Satuan waktu yang diperhitungkan"
 msgid "Accounts"
 msgstr "Akun"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:744
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:745
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:129
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:82
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:125
@@ -2070,7 +2071,7 @@ msgstr "Tambah judul"
 msgid "Add image"
 msgstr "Tambah gambar"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:15
 msgid "Add internal note"
 msgstr "Tambah catatan internal"
@@ -2080,6 +2081,12 @@ msgstr "Tambah catatan internal"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/link/LinkForm.vue:114
 msgid "Add link"
 msgstr "Tambah tautan"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:58
+#, fuzzy
+#| msgid "Add message"
+msgid "Add member"
+msgstr "Tambah pesan"
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/telegram.ts:47
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:188
@@ -2100,12 +2107,18 @@ msgstr "Tambah daftar bernomor"
 msgid "Add phone call"
 msgstr "Tambah panggilan telepon"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:82
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:84
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:36
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketDetailViewActions.vue:88
 #: app/frontend/shared/entities/ticket-article/action/plugins/web.ts:13
 msgid "Add reply"
 msgstr "Tambah balasan"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:39
+#, fuzzy
+#| msgid "Add note"
+msgid "Add role"
+msgstr "Tambah catatan"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerVisibilityScheduleFlyout.vue:77
 #, fuzzy
@@ -2134,12 +2147,12 @@ msgstr "Tambah subklausul"
 msgid "Add tag"
 msgstr "Tambah tag"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:86
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:85
 msgid "Add this class to a button on your page that should open the chat."
 msgstr ""
 "Tambahkan kelas ini ke tombol di halaman Anda yang harus membuka obrolan."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:169
+#: app/models/ai/agent/type/ticket_tagger.rb:168
 #, fuzzy
 #| msgid "Update existing records"
 msgid "Add to existing tags"
@@ -2376,7 +2389,7 @@ msgstr "Obrolan agen"
 msgid "Agent idle timeout"
 msgstr "Waktu tunggu idle agen"
 
-#: app/models/role.rb:195 app/models/user.rb:832
+#: app/models/role.rb:200 app/models/user.rb:837
 msgid "Agent limit exceeded, please check your account settings."
 msgstr "Batas agen terlampaui, harap periksa pengaturan akun Anda."
 
@@ -2479,6 +2492,7 @@ msgstr "Semua kategori akan dipertimbangkan untuk mengategorikan tiket."
 msgid "All chats have been answered."
 msgstr "%s objek telah dibuat."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:638
 #: public/assets/chat/views/waiting.eco:7
 msgid "All colleagues are busy."
 msgstr "Semua rekan sedang sibuk."
@@ -2569,7 +2583,7 @@ msgstr "Izinkan masa lalu"
 msgid "Allow past dates toggle value is required."
 msgstr "Nilai toggle izinkan tanggal masa lalu wajib diisi."
 
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2223
 msgid "Allow reopening of tickets within a certain time."
 msgstr "Izinkan pembukaan kembali tiket dalam waktu tertentu."
 
@@ -2677,7 +2691,7 @@ msgstr "Terjadi kesalahan"
 msgid "An error occurred during the operation."
 msgstr "Terjadi kesalahan selama operasi."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:253
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:258
 #, fuzzy
 #| msgid "An error occured during the operation."
 msgid "An error occurred while fetching the website preview."
@@ -2816,6 +2830,7 @@ msgid "Answer title"
 msgstr "Salin Rahasia"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/answers.coffee:3
+#: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:307
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:30
 msgid "Answers"
 msgstr "Jawaban"
@@ -3052,7 +3067,7 @@ msgid ""
 "matching objects."
 msgstr "Apakah Anda yakin ingin menghapus objek ini?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:719
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:720
 msgid "Are you sure you want to set \"%s\" as default?"
 msgstr "Apakah Anda yakin ingin menetapkan \"%s\" sebagai default?"
 
@@ -3062,7 +3077,7 @@ msgstr "Apakah Anda yakin ingin menetapkan \"%s\" sebagai default?"
 msgid "Are you sure you want to stop semantic search?"
 msgstr "Apakah Anda yakin ingin menetapkan \"%s\" sebagai default?"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:735
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:736
 msgid "Are you sure you want to unset \"%s\" as default?"
 msgstr "Apakah Anda yakin ingin membatalkan \"%s\" sebagai default?"
 
@@ -3223,12 +3238,12 @@ msgstr "Tindakan artikel"
 msgid "Articles"
 msgstr "Artikel"
 
-#: db/seeds/object_manager_attributes.rb:2239
+#: db/seeds/object_manager_attributes.rb:2246
 msgid "Assign Follow-Ups"
 msgstr "Tetapkan Tindak Lanjut"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2248
+#: db/seeds/object_manager_attributes.rb:2255
 msgid "Assign follow-up to latest agent again."
 msgstr "Tetapkan tindak lanjut ke agen terbaru lagi."
 
@@ -3247,7 +3262,7 @@ msgstr "Tetapkan peran pendaftaran"
 msgid "Assign tickets"
 msgstr "tugaskan tiket"
 
-#: db/seeds/object_manager_attributes.rb:1837
+#: db/seeds/object_manager_attributes.rb:1844
 msgid "Assign users based on user domain."
 msgstr "Tetapkan pengguna berdasarkan domain pengguna."
 
@@ -3264,7 +3279,7 @@ msgstr "Penerima tugas"
 msgid "Assignees"
 msgstr "Penerima tugas"
 
-#: db/seeds/object_manager_attributes.rb:2137
+#: db/seeds/object_manager_attributes.rb:2144
 msgid "Assignment Timeout"
 msgstr "Waktu Tunggu Penugasan"
 
@@ -3274,7 +3289,7 @@ msgid "Assignment timeout"
 msgstr "Waktu tunggu penugasan"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2142
+#: db/seeds/object_manager_attributes.rb:2149
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -3282,7 +3297,7 @@ msgstr ""
 "Waktu tunggu penugasan dalam menit jika agen yang ditugaskan tidak "
 "mengerjakannya. Tiket akan ditampilkan sebagai tidak ditetapkan."
 
-#: app/models/user.rb:734
+#: app/models/user.rb:739
 msgid ""
 "At least one identifier (firstname, lastname, phone, mobile or email) for "
 "user is required."
@@ -3306,7 +3321,7 @@ msgstr ""
 msgid "At least one object must be selected."
 msgstr "Setidaknya satu objek harus dipilih."
 
-#: app/models/role.rb:172 app/models/user.rb:811
+#: app/models/role.rb:177 app/models/user.rb:816
 msgid "At least one user needs to have admin permissions."
 msgstr "Setidaknya satu pengguna perlu memiliki izin admin."
 
@@ -3621,7 +3636,7 @@ msgstr ""
 "Secara otomatis memperkaya pelanggan dan organisasi Anda dengan informasi "
 "terbaru. Petakan data langsung ke bidang objek."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:98
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:97
 msgid ""
 "Automatically loads the chat.css file. If you want to use your own css, just "
 "set it to false."
@@ -3676,7 +3691,7 @@ msgstr ""
 msgid "Available packages"
 msgstr "Grup yang Tersedia"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:124
+#: app/models/ai/agent/type/ticket_tagger.rb:123
 msgid ""
 "Available tags are limited to existing in the manage tags section. AI agent "
 "won't be able to generate new ones. %l"
@@ -3857,6 +3872,7 @@ msgstr "Pengaturan Dasar"
 
 #: app/assets/javascripts/app/views/ai/ai_feedback_widget.jst.eco:2
 #: app/assets/javascripts/app/views/popover/ticket_overview.jst.eco:30
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:61
 #: app/frontend/apps/desktop/components/Ticket/TicketPopoverWithTrigger/TicketContentPopover.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:125
 #: app/services/service/knowledge_base/create_answer_from_ai_result.rb:56
@@ -3875,7 +3891,7 @@ msgid ""
 msgstr ""
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:836
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:100
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:104
 msgid "Before you mention a user, please select a group."
 msgstr "Sebelum Anda menyebut pengguna, harap pilih grup."
 
@@ -3970,7 +3986,9 @@ msgstr "Branding"
 msgid "Breadcrumb navigation"
 msgstr "Navigasi breadcrumb"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:10
 #: app/assets/javascripts/app/views/session.jst.eco:9
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:30
 msgid "Browser"
 msgstr "Browser"
 
@@ -4107,7 +4125,13 @@ msgstr "CMDB untuk mendokumentasikan relasi kompleks komponen jaringan Anda."
 msgid "CSRF token verification failed."
 msgstr "Verifikasi kunci keamanan gagal."
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:109
+msgid ""
+"CSS background of the chat header, the buttons and the visitor's messages, "
+"like #494d52. If left undefined, the color of the chat.css file is used."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:73
 msgid ""
 "CSS font-size with a unit like 12px, 1.5em. If left undefined it inherits "
 "the font-size of the website."
@@ -4388,6 +4412,7 @@ msgstr "Tangkap Dari Kamera"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/categories.coffee:3
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseContentTabs/KnowledgeBaseContentTabs.vue:29
+#: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:560
 msgid "Categories"
 msgstr "Kategori"
 
@@ -4502,7 +4527,7 @@ msgstr "Bahasa Target"
 msgid "Change order"
 msgstr "Ubah urutan"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:135
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:221
 #, fuzzy
 #| msgid "Change Password"
 msgid "Change password"
@@ -4637,6 +4662,7 @@ msgstr "Judul Obrolan"
 msgid "Chat availability"
 msgstr "Draf tersedia"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:782
 #: public/assets/chat/chat-no-jquery.coffee:203
 #: public/assets/chat/chat.coffee:201
 msgid "Chat closed by %s"
@@ -4671,7 +4697,7 @@ msgstr "Sesi Obrolan"
 msgid "Chat settings"
 msgstr "Pengaturan Panggilan"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:399
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:400
 msgid "Chats"
 msgstr "Obrolan"
 
@@ -4715,7 +4741,7 @@ msgstr "dicentang"
 msgid "Checklist"
 msgstr "Daftar Periksa"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:79
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:119
 msgid "Checklist Item"
 msgstr "Item Daftar Periksa"
 
@@ -4816,7 +4842,7 @@ msgstr "Pilih grup tempat pesan akan ditambahkan."
 msgid "Choose the group to which page posts will get added."
 msgstr "Pilih grup tempat posting halaman akan ditambahkan."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:173
+#: app/models/ai/agent/type/ticket_tagger.rb:172
 msgid ""
 "Choose whether the suggested tags are added to or replace the existing tags "
 "on the ticket."
@@ -5038,7 +5064,7 @@ msgstr "Klik di sini"
 msgid "Click here to set up a two-factor authentication method."
 msgstr "Klik di sini untuk menyiapkan metode autentikasi dua faktor."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:64
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:69
 msgid "Click to edit…"
 msgstr "Klik untuk mengedit…"
 
@@ -5244,7 +5270,7 @@ msgstr "Koma dan bintang tidak diperbolehkan dalam nama."
 msgid "Comment"
 msgstr "Komentar"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:47
+#: lib/excel_sheet/ai/analytics/with_usage.rb:50
 msgid "Comments"
 msgstr "Komentar"
 
@@ -5283,6 +5309,7 @@ msgstr "Terjemahan lengkap"
 msgid "Completed Tasks"
 msgstr "Tugas yang Selesai"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:437
 #: public/assets/chat/views/chat.eco:24
 msgid "Compose your message…"
 msgstr "Tulis pesan Anda…"
@@ -5356,7 +5383,7 @@ msgid ""
 "features."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:161
+#: app/models/ai/agent/type/ticket_tagger.rb:160
 msgid ""
 "Configure the way required number of resulting tags are added or replaced in "
 "the ticket tags list."
@@ -5389,7 +5416,7 @@ msgstr "Dialog konfirmasi"
 msgid "Confirm merge"
 msgstr "Konfirmasi penggabungan"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:75
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:83
 msgid "Confirm new password"
 msgstr "Konfirmasi kata sandi baru"
 
@@ -5435,7 +5462,7 @@ msgstr "Dialog konfirmasi/kirim"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:6
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:46
-#: app/assets/javascripts/app/controllers/tag.coffee:149
+#: app/assets/javascripts/app/controllers/tag.coffee:155
 #: app/assets/javascripts/app/controllers/taskbar_widget.coffee:130
 #: app/assets/javascripts/app/controllers/user/manage_two_factor.coffee:112
 #: app/assets/javascripts/app/views/agent_ticket_view/bulk.jst.eco:4
@@ -5511,6 +5538,7 @@ msgstr "terhubung"
 msgid "Connected."
 msgstr "terhubung"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:51
 #: public/assets/chat/views/loader.eco:6
 msgid "Connecting"
 msgstr "Menghubungkan"
@@ -5526,11 +5554,13 @@ msgstr "Menghubungkan…"
 msgid "Connection failed."
 msgstr "Konfirmasi gagal."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:772
 #: public/assets/chat/chat-no-jquery.coffee:124
 #: public/assets/chat/chat.coffee:122
 msgid "Connection lost"
 msgstr "Koneksi terputus"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:759
 #: public/assets/chat/chat-no-jquery.coffee:207
 #: public/assets/chat/chat.coffee:205
 msgid "Connection re-established"
@@ -5553,7 +5583,7 @@ msgstr "Hubungi administrator jika Anda mengalami masalah saat login."
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:36
+#: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr "Konten"
 
@@ -5608,7 +5638,7 @@ msgstr "Isi"
 #: app/assets/javascripts/app/models/core_workflow.coffee:8
 #: app/assets/javascripts/app/models/public_link.coffee:9
 #: lib/excel_sheet/ai/analytics/errors.rb:38
-#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#: lib/excel_sheet/ai/analytics/with_usage.rb:41
 msgid "Context"
 msgstr "Konteks"
 
@@ -5665,6 +5695,7 @@ msgstr "Berkontribusi dalam Terjemahan"
 msgid "Conversation Summary"
 msgstr "Ringkasan Percakapan"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:57
 #: app/services/service/chat/session/transfer.rb:30
 #: lib/sessions/event/chat_transfer.rb:30
 msgid "Conversation is transferred into another chat. Please stay tuned."
@@ -5712,7 +5743,7 @@ msgstr "Salin permalink artikel"
 msgid "Copy category title"
 msgstr "Salin Rahasia"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:119
 #, fuzzy
 #| msgid "Copy Codes"
 msgid "Copy codes"
@@ -5867,7 +5898,7 @@ msgid "Could not remove the two-factor authentication method for this user."
 msgstr ""
 "Tidak dapat menghapus metode autentikasi dua faktor untuk pengguna ini."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:198
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:288
 msgid "Could not remove two-factor authentication method"
 msgstr "Tidak dapat menghapus metode autentikasi dua faktor"
 
@@ -5883,7 +5914,7 @@ msgstr ""
 "Tidak dapat mengirim email verifikasi pengguna karena pengaturan import_mode "
 "aktif."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:228
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:318
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:89
 msgid "Could not set two-factor authentication method as default"
 msgstr "Tidak dapat menetapkan metode autentikasi dua faktor sebagai default"
@@ -6148,7 +6179,7 @@ msgstr "Artikel yang Dibuat"
 #: app/assets/javascripts/app/views/time_accounting/by_activity.jst.eco:18
 #: app/assets/javascripts/app/views/time_accounting/by_ticket.jst.eco:16
 #: lib/excel_sheet/ai/analytics/errors.rb:40
-#: lib/excel_sheet/ai/analytics/with_usage.rb:40 lib/excel_sheet/ticket.rb:56
+#: lib/excel_sheet/ai/analytics/with_usage.rb:43 lib/excel_sheet/ticket.rb:56
 msgid "Created At"
 msgstr "Dibuat Pada"
 
@@ -6167,7 +6198,7 @@ msgstr "Artikel Internal yang Dibuat"
 #: app/assets/javascripts/app/models/checklist_template.coffee:10
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:6
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:7
-#: app/assets/javascripts/app/models/organization.coffee:9
+#: app/assets/javascripts/app/models/organization.coffee:11
 #: app/assets/javascripts/app/models/ticket.coffee:28
 #: app/assets/javascripts/app/models/user.coffee:24
 #: app/assets/javascripts/app/views/integration/pgp_list.jst.eco:17
@@ -6196,7 +6227,7 @@ msgstr "Dibuat pada:"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:8
 #: app/assets/javascripts/app/models/job.coffee:22
 #: app/assets/javascripts/app/models/ldap_source.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:8
+#: app/assets/javascripts/app/models/organization.coffee:10
 #: app/assets/javascripts/app/models/overview.coffee:68
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:17
 #: app/assets/javascripts/app/models/role.coffee:12
@@ -6278,7 +6309,7 @@ msgstr "Pengguna Saat Ini"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:75
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationPasswordCheck.vue:24
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:53
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:61
 msgid "Current password"
 msgstr "Kata sandi saat ini"
 
@@ -6457,11 +6488,6 @@ msgid ""
 msgstr ""
 "Tiket pelanggan dari pengguna akan dihapus saat eksekusi tugas. Tidak ada "
 "kemungkinan rollback."
-
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1790
-msgid "Customers in the organization can view each other's items."
-msgstr "Pelanggan dalam organisasi dapat melihat item satu sama lain."
 
 #: app/assets/javascripts/app/models/job.coffee:12
 #: app/assets/javascripts/app/models/trigger.coffee:11
@@ -6671,7 +6697,7 @@ msgstr "Konfigurasi"
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:32
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:231
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:32
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:229
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:187
 #: app/assets/javascripts/app/views/generic/multi_locales.jst.eco:5
 #: app/assets/javascripts/app/views/generic/table_row.jst.eco:82
 #: app/assets/javascripts/app/views/object_manager/attribute/boolean.jst.eco:8
@@ -6817,7 +6843,7 @@ msgstr ""
 "dan petakan agen Anda ke sana. Dengan ini, Zammad dapat mendukung agen Anda "
 "dengan menampilkan hanya entri panggilan dan notifikasi yang relevan."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:120
+#: app/models/ai/agent/type/ticket_tagger.rb:119
 msgid "Define rules for adding tags in the system."
 msgstr ""
 
@@ -7929,7 +7955,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:128
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm_delete.coffee:4
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:4
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:700
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:701
 #: app/assets/javascripts/app/controllers/_manage/knowledge_base.coffee:130
 #: app/assets/javascripts/app/controllers/data_privacy.coffee:188
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:118
@@ -8190,7 +8216,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/translation.coffee:183
 #: app/assets/javascripts/app/views/calendar/holiday_selector.jst.eco:6
 #: app/assets/javascripts/app/views/calendar/index.jst.eco:8
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:231
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:189
 #: app/assets/javascripts/app/views/data_privacy/index.jst.eco:7
 #: app/assets/javascripts/app/views/generic/admin/index.jst.eco:12
 #: app/assets/javascripts/app/views/generic/object_attribute_options_context.jst.eco:23
@@ -8470,7 +8496,7 @@ msgstr "putuskan"
 msgid "Disconnected"
 msgstr "terhubung"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:44
+#: lib/excel_sheet/ai/analytics/with_usage.rb:47
 msgid "Dislikes count"
 msgstr "Jumlah tidak suka"
 
@@ -8551,7 +8577,7 @@ msgid "Do you really want to delete this draft?"
 msgstr "Apakah Anda benar-benar ingin menghapus draf ini?"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_destroy_confirm.coffee:10
-#: app/assets/javascripts/app/controllers/tag.coffee:153
+#: app/assets/javascripts/app/controllers/tag.coffee:159
 msgid "Do you really want to delete this object?"
 msgstr "Apakah Anda benar-benar ingin menghapus objek ini?"
 
@@ -8579,6 +8605,11 @@ msgstr "Apakah Anda ingin melanjutkan?"
 msgid "Do you want to handle them before closing this ticket?"
 msgstr "Apakah Anda ingin menanganinya sebelum menutup tiket ini?"
 
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:2
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:71
+msgid "Do you want to sign out everywhere else as well?"
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
@@ -8596,7 +8627,7 @@ msgstr "tidak ada"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain"
 msgstr "Domain"
 
@@ -8605,7 +8636,7 @@ msgstr "Domain"
 msgid "Domain Alias"
 msgstr "Alias Domain"
 
-#: db/seeds/object_manager_attributes.rb:1832
+#: db/seeds/object_manager_attributes.rb:1839
 msgid "Domain based assignment"
 msgstr "Penugasan berbasis domain"
 
@@ -8621,7 +8652,7 @@ msgid "Don't synchronize"
 msgstr "Jangan sinkronkan"
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:296
-#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:141
+#: app/frontend/apps/mobile/components/CommonDialog/CommonDialog.vue:144
 #: app/frontend/apps/mobile/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInputDialog.vue:244
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:370
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
@@ -8950,7 +8981,7 @@ msgstr "Menyisipkan jawaban basis pengetahuan"
 msgid "Edit mask"
 msgstr "Masker edit"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:55
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:109
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:39
 #: app/frontend/apps/mobile/pages/ticket/views/TicketInformation/TicketInformationOrganization.vue:78
 #, fuzzy
@@ -9053,7 +9084,7 @@ msgstr "Elasticsearch perlu dikonfigurasi!"
 msgid "Elasticsearch version"
 msgstr "Versi Elasticsearch"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:77
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:59
@@ -9146,7 +9177,7 @@ msgstr "Akun Email"
 msgid "Email address"
 msgstr "Alamat email"
 
-#: app/models/user.rb:744
+#: app/models/user.rb:749
 msgid "Email address '%{email}' is already used for another user."
 msgstr "Alamat email '%{email}' sudah digunakan untuk pengguna lain."
 
@@ -9559,7 +9590,7 @@ msgid ""
 "Zammad reads the user login from; all other sources are ignored."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:62
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:61
 msgid "Enables console logging."
 msgstr "Aktifkan logging console."
 
@@ -9891,7 +9922,7 @@ msgid "Enter your Zendesk API token gained from your admin interface."
 msgstr "Masukkan token API Zendesk Anda yang didapat dari antarmuka admin."
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:9
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:122
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:208
 msgid "Enter your current password, insert a new one and confirm it."
 msgstr "Masukkan kata sandi saat ini, masukkan yang baru dan konfirmasi."
 
@@ -10130,6 +10161,10 @@ msgstr ""
 "tiket untuk perubahan tertentu, dan kemudian kebakaran setiap kali perubahan "
 "itu terjadi."
 
+#: db/seeds/object_manager_attributes.rb:1785
+msgid "Everyone"
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:28
 msgid "Example CSV file for download."
 msgstr "Contoh file CSV untuk diunduh."
@@ -10271,6 +10306,11 @@ msgstr "Kedaluwarsa"
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:14
 msgid "Expires at"
 msgstr "Kedaluwarsa pada"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:42
+msgid "Explain"
+msgstr ""
 
 #: app/assets/javascripts/app/controllers/search.coffee:80
 msgid "Extended Search"
@@ -10670,12 +10710,12 @@ msgid "Follow up to all"
 msgstr "Tindak lanjut dimungkinkan"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2181
+#: db/seeds/object_manager_attributes.rb:2188
 msgid "Follow-up for closed ticket possible or not."
 msgstr "Tindak lanjut untuk tiket tertutup dimungkinkan atau tidak."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2171
+#: db/seeds/object_manager_attributes.rb:2178
 msgid "Follow-up possible"
 msgstr "Tindak lanjut dimungkinkan"
 
@@ -10761,7 +10801,7 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingLinkedAccounts.vue:39
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:32
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:41
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:39
 #: app/frontend/apps/desktop/pages/ticket/views/TicketCreate.vue:23
@@ -10995,7 +11035,7 @@ msgstr "Gateway"
 msgid "General communication error, maybe internet is not available!"
 msgstr "Error komunikasi umum, mungkin internet tidak tersedia!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:131
+#: app/models/ai/agent/type/ticket_tagger.rb:130
 msgid "General tagging principles"
 msgstr ""
 
@@ -11021,7 +11061,7 @@ msgstr "Buat Token"
 msgid "Generate knowledge base answer from this ticket"
 msgstr "Menyisipkan jawaban basis pengetahuan"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:241
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:331
 #: app/assets/javascripts/app/views/profile/password.jst.eco:113
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:253
 msgid "Generate recovery codes"
@@ -11037,7 +11077,7 @@ msgstr "Buat Kode Pemulihan: %s"
 msgid "Generate user-based stats."
 msgstr "Buat statistik berbasis pengguna."
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:118
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:124
 msgid "Generating recovery codes…"
 msgstr "Membuat kode pemulihan…"
 
@@ -11771,7 +11811,7 @@ msgstr "Petunjuk untuk menambahkan artikel ke tiket yang ada."
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:28
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:122
 #: app/assets/javascripts/app/controllers/user_profile/action_row.coffee:63
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:71
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/CommonHistoryFlyout.vue:74
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/history.ts:13
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarInformation/TicketSidebarInformationContent.vue:57
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/history.ts:13
@@ -11956,7 +11996,7 @@ msgstr ""
 msgid "Identifier"
 msgstr "Identifier"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:37
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:36
 msgid "Identifier of the chat topic."
 msgstr "Identifier topik obrolan."
 
@@ -11976,16 +12016,6 @@ msgid ""
 msgstr ""
 "Jika pengguna ditemukan di dua (atau lebih) sumber LDAP yang dikonfigurasi, "
 "sinkronisasi terakhir yang akan menang."
-
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:55
-msgid ""
-"If left empty, the host gets auto-detected - in this case %s. The auto-"
-"detection reads out the host from the <script> tag. If you don't include it "
-"via a <script> tag you need to specify the host."
-msgstr ""
-"Jika dibiarkan kosong, host akan terdeteksi otomatis - dalam hal ini %s. "
-"Deteksi otomatis membaca host dari tag <script>. Jika Anda tidak "
-"menyertakannya melalui tag <script>, Anda perlu menentukan host."
 
 #: app/assets/javascripts/app/controllers/_integration/check_mk.coffee:7
 #: app/assets/javascripts/app/controllers/_integration/icinga.coffee:7
@@ -12010,13 +12040,6 @@ msgstr ""
 msgid "If this regex matches, no notification will be sent to the sender."
 msgstr ""
 "Jika regex ini cocok, tidak ada notifikasi yang akan dikirim oleh pengirim."
-
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:179
-msgid ""
-"If you don't already use jQuery on your website, you can add it like this:"
-msgstr ""
-"Jika Anda belum menggunakan jQuery di situs web Anda, Anda dapat "
-"menambahkannya seperti ini:"
 
 #: app/assets/javascripts/app/views/admin_password_auth/request_sent.jst.eco:5
 #: app/assets/javascripts/app/views/password/reset_sent.jst.eco:5
@@ -12071,7 +12094,7 @@ msgstr ""
 "Jika Anda ingin memindahkan lampiran yang sudah disimpan dari satu backend "
 "ke backend lain, Anda perlu menjalankan tugas rails/rake berikut."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:163
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:154
 msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
@@ -12431,11 +12454,9 @@ msgid "Info: %s"
 msgstr "Info: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -12737,15 +12758,15 @@ msgstr "File wizard otomatis tidak valid."
 msgid "Invalid bot information from Telegram."
 msgstr ""
 
-#: app/controllers/long_polling_controller.rb:91
+#: app/controllers/long_polling_controller.rb:102
 msgid "Invalid client_id in receive loop!"
 msgstr "client_id tidak valid dalam loop penerimaan!"
 
-#: app/controllers/long_polling_controller.rb:52
+#: app/controllers/long_polling_controller.rb:56
 msgid "Invalid client_id received!"
 msgstr "client_id yang diterima tidak valid!"
 
-#: app/models/user.rb:683
+#: app/models/user.rb:688
 msgid "Invalid email '%{email}'"
 msgstr "Email tidak valid '%{email}'"
 
@@ -13222,7 +13243,7 @@ msgstr ""
 "Pengguna dengan ID yang ditentukan tidak ditemukan. Coba periksa URL untuk "
 "kesalahan."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:151
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:161
 #, fuzzy
 #| msgid "Knowledge Base active"
 msgid "Knowledge base articles"
@@ -13535,7 +13556,7 @@ msgstr "Terjemahan"
 msgid "Light"
 msgstr "Terang"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:43
+#: lib/excel_sheet/ai/analytics/with_usage.rb:46
 msgid "Likes count"
 msgstr "Jumlah suka"
 
@@ -13842,15 +13863,19 @@ msgstr "Lokalisasi perubahan eksekusi"
 
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:11
 #: app/assets/javascripts/app/views/session.jst.eco:10
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:23
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:35
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:71
 msgid "Location"
 msgstr "Lokasi"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:104
-msgid "Location of an external chat.css file."
-msgstr "Lokasi file chat.css eksternal."
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:103
+msgid ""
+"Location of an external chat.css file. If left undefined, the chat.css file "
+"of Zammad is loaded."
+msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:4
 msgid "Log in to %s"
@@ -13945,7 +13970,7 @@ msgid "Machine-translated, some formatting may be lost."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/macro.coffee:3
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:8
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:9
 msgid "Macro"
 msgstr "Makro"
 
@@ -14344,7 +14369,7 @@ msgstr "Kelola pengaturan notifikasi Anda"
 msgid "Management"
 msgstr "Manajemen"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:162
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:153
 msgid "Manually open chat"
 msgstr "Buka obrolan secara manual"
 
@@ -14545,6 +14570,7 @@ msgstr "Unduhan media berhasil."
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailViewContent.vue:147
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarOrganization/TicketSidebarOrganizationContent.vue:71
 #: app/frontend/apps/mobile/components/Organization/OrganizationMembersList.vue:36
+#: app/frontend/shared/entities/organization/attributes.ts:59
 msgid "Members"
 msgstr "Anggota"
 
@@ -14876,7 +14902,7 @@ msgstr "Suasana Hati"
 msgid "More information can be found here."
 msgstr "Informasi lebih lanjut dapat ditemukan di sini."
 
-#: app/models/user.rb:763
+#: app/models/user.rb:768
 msgid "More than 250 secondary organizations are not allowed."
 msgstr "Lebih dari 250 organisasi sekunder tidak diizinkan."
 
@@ -14885,6 +14911,8 @@ msgid "More ticket overviews"
 msgstr "Ikhtisar tiket lainnya"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:14
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:12
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:40
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:76
 msgid "Most recent activity"
 msgstr "Aktivitas terbaru"
@@ -15120,7 +15148,7 @@ msgstr "Perlu bantuan? Periksa Dokumentasi Zammad untuk panduan terperinci."
 msgid "Need session_id."
 msgstr "Perlu session_id."
 
-#: app/controllers/tickets_controller.rb:422
+#: app/controllers/tickets_controller.rb:426
 msgid "Need user_id or organization_id as param"
 msgstr "Perlu user_id atau organization_id sebagai parameter"
 
@@ -15364,7 +15392,7 @@ msgid "New organizations are shared."
 msgstr "Organisasi baru dibagikan."
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:76
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:64
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:72
 msgid "New password"
 msgstr "Kata sandi baru"
 
@@ -15379,7 +15407,7 @@ msgstr "Token Akses Pribadi Baru"
 msgid "New tab"
 msgstr "Tab baru"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:150
+#: app/models/ai/agent/type/ticket_tagger.rb:149
 #, fuzzy
 #| msgid "New Category"
 msgid "New tags strategy"
@@ -15389,7 +15417,7 @@ msgstr "Kategori Baru"
 msgid "New text module"
 msgstr "Modul teks baru"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:52
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:81
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:9
 #: app/frontend/apps/desktop/components/Form/fields/FieldNotifications/FieldNotificationsInput.vue:74
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AddMenu/plugins/ticket-create.ts:11
@@ -15842,6 +15870,12 @@ msgstr "Tidak tersedia dalam bahasa yang dipilih"
 msgid "No macros available."
 msgstr "Tidak ada makro yang tersedia."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
+#, fuzzy
+#| msgid "No tags added yet."
+msgid "No members added yet."
+msgstr "Belum ada tag yang ditambahkan."
+
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
 msgstr "Tidak ada anggota yang ditemukan"
@@ -15873,6 +15907,13 @@ msgstr ""
 #| msgid "Reporting"
 msgid "No rating"
 msgstr "Pelaporan"
+
+#: app/assets/javascripts/app/views/generic/history.jst.eco:45
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/HistoryAIAgentExecution.vue:56
+#, fuzzy
+#| msgid "No translation for this locale available"
+msgid "No reason is available for this change."
+msgstr "Tidak ada terjemahan untuk lokal ini"
 
 #: app/frontend/apps/mobile/pages/search/views/SearchOverview.vue:256
 msgid "No recent searches"
@@ -15916,6 +15957,12 @@ msgstr "Tidak ada hasil yang ditemukan"
 msgid "No results were found."
 msgstr "Tidak ada hasil yang ditemukan."
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:38
+#, fuzzy
+#| msgid "No links added yet."
+msgid "No roles added yet."
+msgstr "Belum ada tautan yang ditambahkan."
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:131
 #: app/frontend/apps/desktop/pages/search/components/SearchEmptyMessage.vue:27
 msgid "No search results for this query."
@@ -15947,8 +15994,8 @@ msgstr "Belum ada draft bersama"
 #: app/controllers/organizations_controller.rb:107
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
-#: app/controllers/tickets_controller.rb:465
-#: app/controllers/users_controller.rb:561
+#: app/controllers/tickets_controller.rb:469
+#: app/controllers/users_controller.rb:581
 msgid "No source data submitted!"
 msgstr "Tidak ada data sumber yang dikirimkan!"
 
@@ -16074,7 +16121,8 @@ msgstr "Tidak, terima kasih"
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
-#: app/graphql/gql/types/ticket_type.rb:105 db/seeds/settings.rb:2078
+#: app/graphql/gql/types/ticket_type.rb:105
+#: db/seeds/object_manager_attributes.rb:1782 db/seeds/settings.rb:2078
 msgid "None"
 msgstr "Tidak Ada"
 
@@ -16152,7 +16200,7 @@ msgstr "Tidak tersedia dalam bahasa yang dipilih"
 msgid "Not configured"
 msgstr "Tidak dikonfigurasi"
 
-#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:36
+#: app/frontend/apps/desktop/components/UserTaskbarTabs/UserTaskbarTabNotFound.vue:44
 #: app/frontend/apps/desktop/components/layout/LayoutTaskbarTabContent.vue:70
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseAnswer.ts:91
 #: app/frontend/apps/desktop/pages/knowledge-base/composables/useKnowledgeBaseCategorySubcategories.ts:60
@@ -16351,13 +16399,13 @@ msgid ""
 "model whose limit is known."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:180
+#: app/models/ai/agent/type/ticket_tagger.rb:179
 #, fuzzy
 #| msgid "Number"
 msgid "Number of tags"
 msgstr "Nomor"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:184
+#: app/models/ai/agent/type/ticket_tagger.rb:183
 msgid "Number of tags the AI agent may assign."
 msgstr ""
 
@@ -16391,6 +16439,7 @@ msgstr "Token OAuth2 sudah kedaluwarsa!"
 msgid "OCR Model"
 msgstr "Model"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
 #: app/frontend/apps/desktop/components/CommonDialog/CommonDialogActionFooter.vue:19
 #: app/frontend/apps/desktop/entities/knowledge-base/composables/useKnowledgeBaseCategoryDelete.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowDetails.vue:109
@@ -16491,6 +16540,7 @@ msgstr "Okt"
 msgid "October"
 msgstr "Oktober"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:49
 #: public/assets/chat/chat.coffee:206
 msgid "Offline"
 msgstr "Offline"
@@ -16509,12 +16559,12 @@ msgid "On %s, %s wrote:"
 msgstr "Pada %s, %s menulis:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2470
+#: db/seeds/object_manager_attributes.rb:2477
 msgid "On ticket detail opening"
 msgstr "Saat pembukaan detail tiket"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2474
+#: db/seeds/object_manager_attributes.rb:2481
 msgid "On ticket summary sidebar activation"
 msgstr "Saat aktivasi sidebar ringkasan tiket"
 
@@ -16546,8 +16596,9 @@ msgid ""
 "names."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:59
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:88
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:50
+#: app/frontend/apps/chat-widget/ZammadChat.ts:50
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:17
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:84
 #: public/assets/chat/chat.coffee:207
@@ -16593,6 +16644,12 @@ msgstr "Hanya Enkripsi"
 msgid "Only Signing"
 msgstr "Hanya Penandatanganan"
 
+#: app/models/organization/sharing.rb:106
+msgid ""
+"Only active roles with customer permission can be selected for ticket "
+"sharing."
+msgstr ""
+
 #: app/assets/javascripts/app/views/ai/knowledge_base_features.jst.eco:44
 msgid ""
 "Only answers reaching this relevance score are included in the list of "
@@ -16610,6 +16667,12 @@ msgstr ""
 msgid "Only available for users with shared organizations"
 msgstr "Hanya tersedia untuk pengguna dengan organisasi bersama"
 
+#: app/models/organization/sharing.rb:114
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid "Only members of the organization can be selected for ticket sharing."
+msgstr "Pelanggan dalam organisasi dapat melihat item satu sama lain."
+
 #: app/assets/javascripts/app/views/package.jst.eco:17
 msgid ""
 "Only packages from known, trusted, and verified sources should be installed."
@@ -16617,7 +16680,7 @@ msgstr ""
 "Hanya paket dari sumber yang dikenal, terpercaya, dan terverifikasi yang "
 "harus diinstal."
 
-#: app/controllers/long_polling_controller.rb:100
+#: app/controllers/long_polling_controller.rb:111
 #, fuzzy
 #| msgid "Enables user authentication via %s."
 msgid "Only session based authentication is supported!"
@@ -16820,7 +16883,7 @@ msgid "Operating system"
 msgstr "Sistem operasi"
 
 #: app/assets/javascripts/app/views/agent_ticket_view/content.jst.eco:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:223
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:181
 #: app/assets/javascripts/app/views/channel/form.jst.eco:142
 #: app/assets/javascripts/app/views/object_manager/screens.jst.eco:7
 #: app/assets/javascripts/app/views/profile/calendar_subscriptions.jst.eco:42
@@ -16931,8 +16994,8 @@ msgstr "Nama Organisasi"
 msgid "Organization Support"
 msgstr "Dukungan Organisasi"
 
-#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:63
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:73
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
 msgid "Organization could not be updated."
 msgstr "Organisasi tidak dapat diperbarui."
 
@@ -17023,6 +17086,13 @@ msgstr "Terjemahan Asli"
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:103
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:95
 msgid "Other Settings"
+msgstr "Pengaturan Lainnya"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:5
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:76
+#, fuzzy
+#| msgid "Other Settings"
+msgid "Other sessions"
 msgstr "Pengaturan Lainnya"
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
@@ -17294,7 +17364,7 @@ msgstr "Induk"
 msgid "Parent category"
 msgstr "Edit Kategori"
 
-#: db/seeds/object_manager_attributes.rb:2103
+#: db/seeds/object_manager_attributes.rb:2110
 msgid "Parent group"
 msgstr "Grup induk"
 
@@ -17337,19 +17407,26 @@ msgstr "Akses Kata Sandi"
 msgid "Password Login"
 msgstr "Login Kata Sandi"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:33
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:41
 msgid "Password change has been disabled by the administrator."
 msgstr "Perubahan kata sandi telah dinonaktifkan oleh administrator."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:125
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:58
+#, fuzzy
+#| msgid "has changed"
+msgid "Password changed"
+msgstr "telah berubah"
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:125
 msgid "Password changed successfully!"
 msgstr "Kata sandi berhasil diubah!"
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:194
 msgid "Password changed successfully."
 msgstr "Kata sandi berhasil diubah."
 
-#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:94
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:102
 msgid "Password could not be changed."
 msgstr "Kata sandi tidak dapat diubah."
 
@@ -17421,7 +17498,7 @@ msgid "Paste key"
 msgstr "Tempel kunci"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:37
-#: lib/excel_sheet/ai/analytics/with_usage.rb:37
+#: lib/excel_sheet/ai/analytics/with_usage.rb:40
 msgid "Payload"
 msgstr "Payload"
 
@@ -17454,6 +17531,16 @@ msgstr "Tertunda hingga"
 #: db/seeds/roles.rb:24
 msgid "People who create Tickets ask for help."
 msgstr "Orang yang membuat Tiket meminta bantuan."
+
+#: db/seeds/object_manager_attributes.rb:1784
+#, fuzzy
+#| msgid "Remember me"
+msgid "Per member"
+msgstr "Ingat saya"
+
+#: db/seeds/object_manager_attributes.rb:1783
+msgid "Per role"
+msgstr ""
 
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:13
 msgid "Perform actions"
@@ -17842,7 +17929,7 @@ msgstr "Umpan Balik Positif"
 msgid "PostgresSQL server version"
 msgstr "Versi server PostgresSQL"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:40
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:69
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:31
 msgid "Postmaster Filter"
 msgstr "Filter Postmaster"
@@ -18006,7 +18093,7 @@ msgstr "Tiket yang sebelumnya dimiliki (%s total):"
 msgid "Print"
 msgstr "Cetak"
 
-#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:107
+#: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationRecoveryCodes.vue:113
 #, fuzzy
 #| msgid "Print Codes"
 msgid "Print codes"
@@ -18039,7 +18126,7 @@ msgstr "Ikon Prioritas"
 msgid "Priority rules"
 msgstr "Prioritas"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:140
+#: app/models/ai/agent/type/ticket_tagger.rb:139
 #, fuzzy
 #| msgid "Priority"
 msgid "Priority tagging rules"
@@ -18375,7 +18462,7 @@ msgstr "Batas kecepatan terlampaui - harap tunggu sebentar"
 msgid "Rating can only be set once"
 msgstr "Rating hanya dapat diatur sekali"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:46
+#: lib/excel_sheet/ai/analytics/with_usage.rb:49
 #, fuzzy
 #| msgid "Waiting"
 msgid "Ratings"
@@ -18597,7 +18684,7 @@ msgid "Regenerate recovery codes"
 msgstr "Regenerasi kode pemulihan"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:34
-#: lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: lib/excel_sheet/ai/analytics/with_usage.rb:36
 msgid "Regeneration Of ID"
 msgstr "Regenerasi ID"
 
@@ -18831,6 +18918,12 @@ msgstr "Hapus item"
 msgid "Remove link"
 msgstr "Hapus Tautan"
 
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:59
+#, fuzzy
+#| msgid "Remove item"
+msgid "Remove member"
+msgstr "Hapus item"
+
 #: app/assets/javascripts/app/views/user/manage_two_factor.jst.eco:5
 msgid "Remove method"
 msgstr "Hapus metode"
@@ -18840,6 +18933,12 @@ msgstr "Hapus metode"
 #| msgid "Remove Notification"
 msgid "Remove notification"
 msgstr "Hapus Notifikasi"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:40
+#, fuzzy
+#| msgid "Remove all"
+msgid "Remove role"
+msgstr "Hapus semua"
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswer/KnowledgeBaseAnswerSidebar/KnowledgeBaseAnswerScheduledVisibility.vue:69
 msgid "Remove scheduled visibility change"
@@ -18863,7 +18962,7 @@ msgstr ""
 msgid "Remove this tag"
 msgstr "Hapus tag ini"
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:176
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:266
 msgid "Remove two-factor authentication"
 msgstr "Hapus autentikasi dua faktor"
 
@@ -18899,7 +18998,7 @@ msgstr "Menghapus hyperlink apa pun"
 msgid "Removes the formatting"
 msgstr "Menghapus format"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:80
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:79
 msgid "Removes the shadows for a flat look."
 msgstr "Menghapus bayangan untuk tampilan datar."
 
@@ -18939,7 +19038,7 @@ msgid "Reopening rate"
 msgstr "Tingkat pembukaan kembali"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2209
+#: db/seeds/object_manager_attributes.rb:2216
 msgid "Reopening time in days"
 msgstr "Waktu pembukaan kembali dalam hari"
 
@@ -18955,7 +19054,7 @@ msgstr "Susun ulang"
 msgid "Replace element"
 msgstr "Pengganti"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:171
+#: app/models/ai/agent/type/ticket_tagger.rb:170
 #, fuzzy
 #| msgid "Replacement agent"
 msgid "Replace existing tags with"
@@ -19062,7 +19161,6 @@ msgstr "Parameter yang diperlukan 'downloadBackendSelected' tidak ada."
 msgid "Required parameter 'profile' is missing."
 msgstr "Parameter yang diperlukan 'profile' tidak ada."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:178
 #: app/assets/javascripts/app/views/channel/form.jst.eco:229
 msgid "Requirements"
 msgstr "Persyaratan"
@@ -19375,7 +19473,9 @@ msgid "Role description"
 msgstr "Deskripsi peran"
 
 #: app/assets/javascripts/app/controllers/role.coffee:3
+#: app/assets/javascripts/app/models/organization.coffee:8
 #: app/assets/javascripts/app/views/integration/ldap_wizard.jst.eco:193
+#: app/frontend/shared/entities/organization/attributes.ts:47
 #: db/seeds/object_manager_attributes.rb:1614 db/seeds/permissions.rb:23
 msgid "Roles"
 msgstr "Peran"
@@ -19746,7 +19846,7 @@ msgstr "Tag tiket berhasil dihapus."
 msgid "Scheduled visibility: %s"
 msgstr "Visibilitas Terbatas"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:41
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:70
 #: app/assets/javascripts/app/controllers/job.coffee:3
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventIssuerNames.ts:4
 #: app/models/audit_log/object_type_labels.rb:9 db/seeds/permissions.rb:95
@@ -19799,6 +19899,7 @@ msgid "Scroll down to see %s new replies"
 msgstr "Gulir ke bawah untuk melihat %s balasan baru"
 
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:21
+#: app/frontend/apps/chat-widget/options.ts:50
 #: public/assets/chat/chat-no-jquery.coffee:168
 #: public/assets/chat/chat.coffee:166
 msgid "Scroll down to see new messages"
@@ -19818,7 +19919,7 @@ msgstr "Gulir ke bawah"
 msgid "Scroll to start"
 msgstr "Gulir ke bawah"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:75
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:77
 #, fuzzy
 #| msgid "Scroll down"
 msgid "Scroll to unread article"
@@ -20117,7 +20218,7 @@ msgstr "Cari…"
 msgid "Secondary organizations"
 msgstr "Organisasi sekunder"
 
-#: app/models/user.rb:751
+#: app/models/user.rb:756
 msgid ""
 "Secondary organizations are only allowed when the primary organization is "
 "given."
@@ -20125,11 +20226,11 @@ msgstr ""
 "Organisasi sekunder hanya diperbolehkan jika organisasi primer diberikan."
 
 #: app/models/concerns/checks_secondary_organizations_on_commit.rb:21
-#: app/models/user.rb:757
+#: app/models/user.rb:762
 msgid "Secondary organizations cannot include the primary organization."
 msgstr "Organisasi sekunder tidak dapat menyertakan organisasi primer."
 
-#: app/models/organization.rb:128 app/models/user.rb:991
+#: app/models/organization.rb:156 app/models/user.rb:996
 #, fuzzy
 #| msgid "Secondary organizations cannot include the primary organization."
 msgid "Secondary organizations cannot include the same organization twice."
@@ -20347,6 +20448,12 @@ msgstr "Pilih item"
 msgid "Select locale…"
 msgstr "Pilih lokal…"
 
+#: app/assets/javascripts/app/models/organization.coffee:9
+#, fuzzy
+#| msgid "At least one user needs to have admin permissions."
+msgid "Select members for shared permissions"
+msgstr "Setidaknya satu pengguna perlu memiliki izin admin."
+
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:969
 #, fuzzy
 #| msgid "Unseen notifications count"
@@ -20480,6 +20587,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
+#: app/frontend/apps/chat-widget/ZammadChat.ts:438
 #: app/frontend/apps/desktop/pages/chat/components/ChatComposer.vue:218
 #: public/assets/chat/views/chat.eco:25
 msgid "Send"
@@ -20590,7 +20698,7 @@ msgstr "Pengirim berdasarkan header Reply-To"
 msgid "Sender of last article"
 msgstr "Pengirim artikel terakhir"
 
-#: db/seeds/object_manager_attributes.rb:2276
+#: db/seeds/object_manager_attributes.rb:2283
 msgid "Sending Email Address"
 msgstr "Alamat Email Pengirim"
 
@@ -20699,7 +20807,7 @@ msgid "Set as Default"
 msgstr "Tetapkan sebagai Default"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:80
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:713
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:714
 #: app/assets/javascripts/app/views/profile/password.jst.eco:62
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:170
 msgid "Set as default"
@@ -20869,7 +20977,7 @@ msgstr "Dibagikan"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2347
+#: db/seeds/object_manager_attributes.rb:2354
 msgid "Shared Drafts"
 msgstr "Draf Bersama"
 
@@ -20925,17 +21033,26 @@ msgstr "Draf Bersama"
 msgid "Shared mailbox"
 msgstr "Kotak surat bersama"
 
-#: app/assets/javascripts/app/models/organization.coffee:7
-#: db/seeds/object_manager_attributes.rb:1785
-msgid "Shared organization"
-msgstr "Organisasi bersama"
-
 #: app/assets/javascripts/app/controllers/organization.coffee:21
 #: app/assets/javascripts/app/controllers/overview.coffee:22
 #: app/assets/javascripts/app/controllers/search.coffee:35
 #, fuzzy
 #| msgid "Shared organization"
 msgid "Shared organizations"
+msgstr "Organisasi bersama"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with members"
+msgstr "Organisasi bersama"
+
+#: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
+#, fuzzy
+#| msgid "Shared organization"
+msgid "Shared with roles"
 msgstr "Organisasi bersama"
 
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:28
@@ -21004,7 +21121,7 @@ msgstr "Tampilkan rahasia aplikasi autentikator"
 msgid "Show calendar weeks in the picker of date/datetime fields"
 msgstr "Tampilkan minggu kalender di pemilih bidang tanggal/datetime"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 msgid "Show chat automatically"
 msgstr "Tampilkan obrolan secara otomatis"
 
@@ -21081,7 +21198,7 @@ msgstr ""
 "Memiliki tombol BETA untuk beralih antara UI lama dan baru yang selalu "
 "tersedia di navigasi utama"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:43
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:42
 msgid "Show the chat when ready."
 msgstr "Tampilkan obrolan saat siap."
 
@@ -21216,6 +21333,11 @@ msgstr ""
 msgid "Sign out"
 msgstr "Keluar"
 
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:183
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:62
+msgid "Sign out everywhere else"
+msgstr ""
+
 #: app/assets/javascripts/app/views/integration/pgp.jst.eco:16
 #: app/assets/javascripts/app/views/integration/smime.jst.eco:17
 #, fuzzy
@@ -21239,7 +21361,7 @@ msgstr "Tanda tangan:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2312
+#: db/seeds/object_manager_attributes.rb:2319
 msgid "Signature"
 msgstr "Tanda tangan"
 
@@ -21268,6 +21390,11 @@ msgstr "Ditandatangani"
 #: db/seeds/settings.rb:2073
 msgid "Signing & Encrypting"
 msgstr "Penandatanganan & Enkripsi"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:214
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:108
+msgid "Signing out everywhere else failed."
+msgstr ""
 
 #: app/assets/javascripts/app/models/public_link.coffee:9
 msgid "Signup Screen"
@@ -21313,12 +21440,14 @@ msgstr "Sina Weibo"
 msgid "Sina Weibo Open Portal"
 msgstr "Portal Terbuka Sina Weibo"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:837
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
 msgstr ""
 "Karena Anda tidak membalas dalam %s menit terakhir, percakapan Anda ditutup."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:844
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
@@ -21617,6 +21746,7 @@ msgstr "Mulai dialog modal untuk formulir."
 msgid "Start new"
 msgstr "Mulai baru"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:823
 #: public/assets/chat/views/customer_timeout.eco:8
 #: public/assets/chat/views/waiting_list_timeout.eco:4
 msgid "Start new conversation"
@@ -21642,12 +21772,12 @@ msgstr "Mulai mengetik untuk mendapatkan hasil pencarian."
 msgid "Start typing to find the ticket to merge into."
 msgstr "Mulai mengetik untuk menemukan tiket yang akan digabungkan."
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:73
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:77
 msgid "Start typing to search for text modules…"
 msgstr "Mulai mengetik untuk mencari modul teks…"
 
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:793
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:60
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:64
 msgid "Start typing to search for users…"
 msgstr "Mulai mengetik untuk mencari pengguna…"
 
@@ -21655,7 +21785,7 @@ msgstr "Mulai mengetik untuk mencari pengguna…"
 msgid "Start typing to search in Knowledge Base…"
 msgstr "Mulai mengetik untuk mencari di Knowledge Base…"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:152
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/KnowledgeBaseSuggestion.ts:162
 #, fuzzy
 #| msgid "Start typing to search in Knowledge Base…"
 msgid "Start typing to search in knowledge base…"
@@ -21734,6 +21864,12 @@ msgstr "Status"
 msgid "State icon"
 msgstr "Ikon Status"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:38
+#, fuzzy
+#| msgid "State Icon"
+msgid "Stated Reason"
+msgstr "Ikon Status"
+
 #: db/seeds/settings.rb:5875
 msgid "Stats Backend"
 msgstr "Backend Statistik"
@@ -21773,6 +21909,13 @@ msgstr "Status:"
 #: db/seeds/settings.rb:3142
 msgid "Stay on tab"
 msgstr "Tetap di tab"
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:185
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:63
+#, fuzzy
+#| msgid "Not Assigned"
+msgid "Stay signed in"
+msgstr "Tidak Ditugaskan"
 
 #: app/frontend/apps/mobile/components/CommonStepper/CommonStepperStep.vue:49
 msgid "Step %s is completed"
@@ -22008,7 +22151,7 @@ msgid "Summarize section to about half its current size"
 msgstr "Ringkas bagian menjadi sekitar setengah ukuran saat ini"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2460
+#: db/seeds/object_manager_attributes.rb:2467
 msgid "Summary Generation"
 msgstr "Pembuatan Ringkasan"
 
@@ -22096,8 +22239,8 @@ msgstr "Sinkronkan dengan komputer"
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:3
 #: app/assets/javascripts/app/controllers/_manage/ticket_duplicate_detection.coffee:37
 #: app/assets/javascripts/app/controllers/manage.coffee:53
-#: app/assets/javascripts/app/views/generic/history.jst.eco:15
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:28
+#: app/assets/javascripts/app/views/generic/history.jst.eco:26
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209 db/seeds/ticket_article_senders.rb:5
 msgid "System"
@@ -22205,7 +22348,7 @@ msgstr "Tag \"%s\" sudah ada."
 msgid "Tag added successfully."
 msgstr "Tag tiket berhasil ditambahkan."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:165
+#: app/models/ai/agent/type/ticket_tagger.rb:164
 #, fuzzy
 #| msgid "Assignment Timeout"
 msgid "Tag assignment mode"
@@ -22404,7 +22547,7 @@ msgstr "Teks tidak ada"
 msgid "Text module"
 msgstr "Modul teks"
 
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:72
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
 msgstr "Modul teks"
 
@@ -22460,7 +22603,7 @@ msgstr "Terima kasih telah bergabung. Email dikirim ke \"%s\"."
 msgid "Thanks for the feedback. Please explain what went wrong?"
 msgstr "Terima kasih atas umpan baliknya. Mohon jelaskan apa yang salah?"
 
-#: lib/validations/verify_perform_rules_validator.rb:108
+#: lib/validations/verify_perform_rules_validator.rb:104
 msgid ""
 "The \"Pending till\" attribute is required for the selected state action."
 msgstr ""
@@ -22510,7 +22653,7 @@ msgstr ""
 "Konfigurasi penyedia tidak ada. Harap siapkan penyedia sebelum melanjutkan "
 "di |AI > Penyedia."
 
-#: app/controllers/user_access_token_controller.rb:41
+#: app/controllers/user_access_token_controller.rb:49
 msgid "The API token could not be found."
 msgstr "Token API tidak dapat ditemukan."
 
@@ -22672,6 +22815,21 @@ msgstr "Token akses tidak dapat dibuat."
 msgid "The account link was successfully removed!"
 msgstr "Link akun berhasil dihapus!"
 
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:54
+#, fuzzy
+#| msgid ""
+#| "If left empty, the host gets auto-detected - in this case %s. The auto-"
+#| "detection reads out the host from the <script> tag. If you don't include "
+#| "it via a <script> tag you need to specify the host."
+msgid ""
+"The address of Zammad. If left empty, it gets auto-detected - in this case "
+"%s. The auto-detection reads out the address from the <script> tag. If you "
+"don't include it via a <script> tag you need to specify it."
+msgstr ""
+"Jika dibiarkan kosong, host akan terdeteksi otomatis - dalam hal ini %s. "
+"Deteksi otomatis membaca host dari tag <script>. Jika Anda tidak "
+"menyertakannya melalui tag <script>, Anda perlu menentukan host."
+
 #: app/assets/javascripts/app/views/channel_account/admin_consent.jst.eco:2
 #: app/assets/javascripts/app/views/exchange/admin_consent.jst.eco:2
 msgid "The admin consent request was sent to your administrator."
@@ -22805,7 +22963,7 @@ msgstr "Avatar tidak dapat dipilih."
 msgid "The avatar could not be uploaded."
 msgstr "Avatar tidak dapat diunggah."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:213
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:171
 msgid ""
 "The browser is outdated. It does not support WebSocket - the technology we "
 "use for the chat."
@@ -22961,7 +23119,7 @@ msgstr "Tag tiket tidak dapat dihapus."
 msgid "The chat could not be transferred."
 msgstr "Perubahan tidak dapat disimpan."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:215
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:173
 msgid "The chat is turned off."
 msgstr "Obrolan dimatikan."
 
@@ -22971,7 +23129,7 @@ msgstr "Obrolan dimatikan."
 msgid "The chat settings could not be loaded."
 msgstr "Pengaturan tidak dapat diperbarui."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:151
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:142
 msgid ""
 "The chat will show up once the connection to the server got established and "
 "if there is an operator online to chat with."
@@ -23171,7 +23329,7 @@ msgid "The divider between TicketHook and ticket number. E. g. ': '."
 msgstr "Pembatas antara TicketHook dan nomor tiket. Misalnya ': '."
 
 #: app/assets/javascripts/app/lib/app_post/ai_analytics_download.coffee:26
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1742
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1754
 msgid "The download could not be started. Please try again later."
 msgstr "Download tidak dapat dimulai. Harap coba lagi nanti."
 
@@ -23490,6 +23648,7 @@ msgid "The login is not possible."
 msgstr "Login tidak memungkinkan."
 
 #: app/services/service/chat/session/message_add.rb:15
+#: app/services/service/chat/visitor/message_add.rb:13
 #, fuzzy
 #| msgid "The issue could not be saved."
 msgid "The message must not be empty."
@@ -23587,7 +23746,7 @@ msgstr ""
 msgid "The parent denies this role access."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:135
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
 msgstr "Password tidak dapat diatur. Harap hubungi administrator Anda."
@@ -23619,7 +23778,7 @@ msgid ""
 "The preview cannot be generated. The format is corrupted or not supported."
 msgstr "Preview tidak dapat dibuat. Format rusak atau tidak didukung."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:144
+#: app/models/ai/agent/type/ticket_tagger.rb:143
 msgid ""
 "The priority rules instruct the AI agent on how to add tags for incoming "
 "tickets."
@@ -23797,7 +23956,7 @@ msgstr "Batas permintaan untuk operasi ini telah terlampaui."
 msgid "The requested %s could not be found."
 msgstr "%s yang diminta tidak dapat ditemukan."
 
-#: lib/validations/verify_perform_rules_validator.rb:137
+#: lib/validations/verify_perform_rules_validator.rb:133
 msgid "The required '%{attribute}' value for %{key}, %{inner} is missing!"
 msgstr "Nilai '%{attribute}' yang diperlukan untuk %{key}, %{inner} tidak ada!"
 
@@ -23805,7 +23964,7 @@ msgstr "Nilai '%{attribute}' yang diperlukan untuk %{key}, %{inner} tidak ada!"
 msgid "The required PGP passphrase is missing."
 msgstr "Frasa sandi PGP yang diperlukan tidak ada."
 
-#: app/controllers/users_controller.rb:662
+#: app/controllers/users_controller.rb:682
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr "Atribut yang diperlukan 'email' tidak ada."
@@ -23877,7 +24036,7 @@ msgstr "Parameter yang diperlukan 'group_id' tidak valid."
 msgid "The required parameter 'group_id' is missing."
 msgstr "Parameter yang diperlukan 'group_id' tidak ada."
 
-#: app/controllers/users_controller.rb:502
+#: app/controllers/users_controller.rb:522
 msgid "The required parameter 'id' is missing."
 msgstr "Parameter yang diperlukan 'id' tidak ada."
 
@@ -23897,7 +24056,7 @@ msgstr "Parameter yang diperlukan 'locale' tidak ada."
 msgid "The required parameter 'logout_token' is missing."
 msgstr "Parameter yang diperlukan 'logout_token' tidak ada."
 
-#: app/controllers/user_access_token_controller.rb:25
+#: app/controllers/user_access_token_controller.rb:33
 msgid "The required parameter 'name' is missing."
 msgstr "Parameter yang diperlukan 'name' tidak ada."
 
@@ -23909,7 +24068,7 @@ msgstr "Parameter yang diperlukan 'options.adapter' tidak ada."
 msgid "The required parameter 'params' is missing."
 msgstr "Parameter yang diperlukan 'params' tidak ada."
 
-#: app/controllers/users_controller.rb:397
+#: app/controllers/users_controller.rb:417
 msgid "The required parameter 'password' is missing."
 msgstr "Parameter yang diperlukan 'password' tidak ada."
 
@@ -23925,7 +24084,7 @@ msgstr "Parameter yang diperlukan 'payload->screen' tidak ada."
 msgid "The required parameter 'permission' is missing."
 msgstr "Parameter yang diperlukan 'permission' tidak ada."
 
-#: app/controllers/users_controller.rb:655
+#: app/controllers/users_controller.rb:675
 msgid "The required parameter 'signup' is missing."
 msgstr "Parameter yang diperlukan 'signup' tidak ada."
 
@@ -23976,7 +24135,7 @@ msgstr "Download lampiran yang dicoba ulang gagal."
 msgid "The retried security process failed!"
 msgstr "Proses keamanan yang dicoba ulang gagal!"
 
-#: app/models/ai/agent/type/ticket_tagger.rb:135
+#: app/models/ai/agent/type/ticket_tagger.rb:134
 msgid "The rules instruct the AI agent on how tags are used in the system."
 msgstr ""
 
@@ -23994,7 +24153,7 @@ msgid ""
 "additional instructions necessary."
 msgstr ""
 
-#: app/models/ai/agent/type/ticket_tagger.rb:154
+#: app/models/ai/agent/type/ticket_tagger.rb:153
 msgid ""
 "The rules instruct the AI agent on when to generate new tags and when to "
 "prefer tags from existing tags list."
@@ -24120,7 +24279,7 @@ msgstr ""
 msgid "The sorting mode you save here will apply to categories added later."
 msgstr ""
 
-#: app/controllers/tickets_controller.rb:376
+#: app/controllers/tickets_controller.rb:380
 msgid "The source ticket could not be found."
 msgstr "Tiket sumber tidak dapat ditemukan."
 
@@ -24229,7 +24388,19 @@ msgstr "Tag tiket tidak dapat ditambahkan."
 msgid "The tag could not be removed."
 msgstr "Tag tiket tidak dapat dihapus."
 
-#: app/controllers/tickets_controller.rb:367
+#: app/models/tag/item.rb:175
+msgid ""
+"The tag could not be renamed because an object that uses it could not be "
+"saved: %s"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/tag.coffee:147
+#, fuzzy
+#| msgid "Ticket tag could not be removed."
+msgid "The tag could not be renamed."
+msgstr "Tag tiket tidak dapat dihapus."
+
+#: app/controllers/tickets_controller.rb:371
 msgid "The target ticket number could not be found."
 msgstr "Nomor tiket target tidak dapat ditemukan."
 
@@ -24509,11 +24680,11 @@ msgstr "Tidak ada penyedia autentikasi pihak ketiga yang diaktifkan."
 msgid "There are no enabled two-factor authentication methods."
 msgstr "Tidak ada metode autentikasi dua faktor yang diaktifkan."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:211
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:169
 msgid "There are several possible reasons why the chat won't show up:"
 msgstr "Ada beberapa alasan mengapa obrolan tidak muncul:"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:216
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:174
 msgid "There are too many people in the chat queue."
 msgstr "Terlalu banyak orang dalam antrian obrolan."
 
@@ -24547,7 +24718,7 @@ msgstr "Ada konten yang ada. Apakah Anda ingin menimpanya?"
 msgid "There is no Google app configured."
 msgstr "Tidak ada aplikasi Google yang dikonfigurasi."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:214
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:172
 msgid "There is no agent online."
 msgstr "Tidak ada agen online."
 
@@ -24753,7 +24924,7 @@ msgstr "Kategori ini termasuk umpan sub-kategori:"
 msgid "This category is empty"
 msgstr "Kategori ini kosong"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:92
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:91
 msgid ""
 "This class gets added to the button on initialization and will be removed "
 "once the chat connection is established."
@@ -24978,7 +25149,7 @@ msgid "This field was configured incorrectly and can't be submitted."
 msgstr "Bidang ini dikonfigurasi dengan salah dan tidak dapat dikirim."
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldImageUpload/FieldImageUploadInput.vue:115
-#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:220
+#: app/frontend/shared/components/Form/fields/FieldEditor/FieldEditorInput.vue:227
 msgid "This file cannot be added. You can add images in these formats: %s."
 msgstr ""
 
@@ -25560,6 +25731,12 @@ msgstr "Posisi Kait Tiket"
 msgid "Ticket Last Contact Behaviour"
 msgstr "Perilaku Kontak Terakhir Tiket"
 
+#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#, fuzzy
+#| msgid "Ticket Owner"
+msgid "Ticket Number"
+msgstr "Pemilik Tiket"
+
 #: db/seeds/settings.rb:2549
 msgid "Ticket Number Format"
 msgstr "Format Nomor Tiket"
@@ -25690,7 +25867,7 @@ msgstr "Total Artikel Perlindungan Loop Pemicu Tiket"
 msgid "Ticket Trigger Loop Protection Articles per Ticket"
 msgstr "Artikel Perlindungan Loop Pemicu per Tiket"
 
-#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:70
+#: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/FloatingToolbar.vue:72
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketActionsDialog.vue:96
 msgid "Ticket actions"
 msgstr "Tindakan tiket"
@@ -25714,7 +25891,7 @@ msgstr "Pembuatan tiket"
 msgid "Ticket customer updated successfully."
 msgstr "Pelanggan tiket berhasil diperbarui."
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:55
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:84
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:71
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:13
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:12
@@ -25722,7 +25899,7 @@ msgstr "Pelanggan tiket berhasil diperbarui."
 msgid "Ticket escalation"
 msgstr "Eskalasi tiket"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:56
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:85
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:13
 #, fuzzy
 #| msgid "Ticket escalation"
@@ -25795,7 +25972,7 @@ msgstr "Pengaturan Ikhtisar Tiket telah disimpan."
 msgid "Ticket overviews"
 msgstr "Ikhtisar Tiket"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:54
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:83
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:69
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:11
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/event-actions/notified.ts:11
@@ -25862,6 +26039,19 @@ msgstr ""
 "Pemilih tiket berisi kondisi ahli. Jika Anda menonaktifkan mode ahli, itu "
 "dapat menyebabkan kehilangan data dalam atribut kondisi."
 
+#: db/seeds/object_manager_attributes.rb:1792
+#, fuzzy
+#| msgid "Ticket info"
+msgid "Ticket sharing"
+msgstr "Info tiket"
+
+#: app/services/service/organization/sharing_changes.rb:20
+#: app/services/service/organization/update.rb:31
+msgid ""
+"Ticket sharing can only be changed by users with the admin.organization "
+"permission."
+msgstr ""
+
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketTags.vue:35
 msgid "Ticket tags could not be updated."
 msgstr "Tag tiket tidak dapat diperbarui."
@@ -25874,7 +26064,7 @@ msgstr "Tag tiket berhasil diperbarui."
 msgid "Ticket title"
 msgstr "Judul tiket"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:53
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:82
 #: app/assets/javascripts/app/controllers/_profile/notification.coffee:67
 #: app/assets/javascripts/app/controllers/_ui_element/notification_matrix.coffee:9
 #: app/assets/javascripts/app/controllers/_ui_element/postmaster_set.coffee:11
@@ -26020,7 +26210,7 @@ msgid "Tickets bulk edit"
 msgstr "Edit Massal Tiket"
 
 #: app/controllers/ticket_articles_controller.rb:233
-#: app/controllers/tickets_controller.rb:458
+#: app/controllers/tickets_controller.rb:462
 msgid "Tickets can only be imported if system is in import mode."
 msgstr "Tiket hanya dapat diimpor jika sistem dalam mode impor."
 
@@ -26302,6 +26492,7 @@ msgstr ""
 msgid "To work on Tickets."
 msgstr "Untuk mengerjakan Tiket."
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:450
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDatePanel.vue:308
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:379
 #: public/assets/chat/chat-no-jquery.coffee:215
@@ -26422,7 +26613,7 @@ msgstr "Total Waktu yang Dihitung"
 msgid "Total display of the number of objects in a grouping."
 msgstr "Tampilan total jumlah objek dalam pengelompokan."
 
-#: app/models/ai/agent/type/ticket_tagger.rb:170
+#: app/models/ai/agent/type/ticket_tagger.rb:169
 #, fuzzy
 #| msgid "Ticket could not be created."
 msgid "Total shouldn't exceed"
@@ -26484,7 +26675,7 @@ msgstr "Terjemahkan konten bidang"
 msgid "Translated by AI, some formatting may be lost."
 msgstr ""
 
-#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:62
+#: app/frontend/apps/desktop/pages/ticket/composables/useArticleActionPerform.ts:65
 msgid "Translated text cannot be quoted. Show the original to quote it."
 msgstr ""
 
@@ -26557,12 +26748,12 @@ msgid "Trigger"
 msgstr "Pemicu"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:32
-#: lib/excel_sheet/ai/analytics/with_usage.rb:32
+#: lib/excel_sheet/ai/analytics/with_usage.rb:33
 msgid "Triggered By ID"
 msgstr "Dipicu Oleh ID"
 
 #: lib/excel_sheet/ai/analytics/errors.rb:31
-#: lib/excel_sheet/ai/analytics/with_usage.rb:31
+#: lib/excel_sheet/ai/analytics/with_usage.rb:32
 msgid "Triggered By Type"
 msgstr "Dipicu Oleh Tipe"
 
@@ -26755,13 +26946,13 @@ msgstr ""
 msgid "Two-factor authentication method could not be initiated."
 msgstr "Metode autentikasi dua faktor tidak dapat dimulai."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:191
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:281
 #: app/frontend/apps/desktop/components/TwoFactor/TwoFactorConfiguration/TwoFactorConfigurationSecurityKeys.vue:174
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:133
 msgid "Two-factor authentication method was removed."
 msgstr "Metode autentikasi dua faktor telah dihapus."
 
-#: app/assets/javascripts/app/controllers/_profile/password.coffee:221
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:311
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:109
 msgid "Two-factor authentication method was set as default."
 msgstr "Metode autentikasi dua faktor telah diatur sebagai default."
@@ -26789,7 +26980,7 @@ msgstr "Metode dua faktor telah berhasil dikonfigurasi."
 #: app/assets/javascripts/app/models/ai_provider_connection.coffee:9
 #: app/assets/javascripts/app/models/ticket_article.coffee:12
 #: app/assets/javascripts/app/models/ticket_state.coffee:7
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:230
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:188
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:5
 #: app/assets/javascripts/app/views/integration/check_mk.jst.eco:11
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:11
@@ -26888,8 +27079,9 @@ msgid "Unit"
 msgstr "Unit"
 
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:22
-#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:39
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:46
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/eventHelpers.ts:11
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingDevices.vue:99
 #: app/models/user_device/notification_presenter.rb:11
 msgid "Unknown"
@@ -27002,7 +27194,7 @@ msgstr "Jumlah notifikasi yang belum dilihat"
 msgid "Unselect option"
 msgstr "Batalkan Pilihan Opsi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:729
+#: app/assets/javascripts/app/controllers/_application_controller/table.coffee:730
 msgid "Unset default"
 msgstr "Batalkan default"
 
@@ -27218,7 +27410,7 @@ msgstr "Diperbarui Pada"
 #: app/assets/javascripts/app/models/checklist_template.coffee:11
 #: app/assets/javascripts/app/models/checklist_template_item.coffee:7
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:8
-#: app/assets/javascripts/app/models/organization.coffee:11
+#: app/assets/javascripts/app/models/organization.coffee:13
 #: app/assets/javascripts/app/models/ticket.coffee:30
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
@@ -27236,7 +27428,7 @@ msgstr "Diperbarui pada"
 #: app/assets/javascripts/app/models/data_privacy_task.coffee:10
 #: app/assets/javascripts/app/models/job.coffee:24
 #: app/assets/javascripts/app/models/ldap_source.coffee:10
-#: app/assets/javascripts/app/models/organization.coffee:10
+#: app/assets/javascripts/app/models/organization.coffee:12
 #: app/assets/javascripts/app/models/overview.coffee:70
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:19
 #: app/assets/javascripts/app/models/role.coffee:14
@@ -27481,7 +27673,7 @@ msgstr "Mengunggah…"
 msgid "Usage"
 msgstr "Penggunaan"
 
-#: lib/excel_sheet/ai/analytics/with_usage.rb:42
+#: lib/excel_sheet/ai/analytics/with_usage.rb:45
 msgid "Usages count"
 msgstr "Jumlah penggunaan"
 
@@ -27515,7 +27707,7 @@ msgstr "Tetapkan default untuk tiket baru"
 msgid "Use for semantic search"
 msgstr "Tetapkan default untuk tiket baru"
 
-#: db/seeds/object_manager_attributes.rb:2466
+#: db/seeds/object_manager_attributes.rb:2473
 msgid "Use global default"
 msgstr "Gunakan default global"
 
@@ -27858,7 +28050,7 @@ msgstr "Nama pengguna untuk koneksi proksi."
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/otrs.ts:17
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:17
 #: app/frontend/apps/mobile/pages/search/plugins/user.ts:9
-#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:59
+#: app/frontend/shared/components/Form/fields/FieldEditor/extensions/UserMention.ts:63
 #: db/seeds/groups.rb:5 db/seeds/permissions.rb:11
 msgid "Users"
 msgstr "Pengguna"
@@ -27879,6 +28071,16 @@ msgid "Users:"
 msgstr "Pengguna:"
 
 #: app/assets/javascripts/app/models/organization.coffee
+#, fuzzy
+#| msgid ""
+#| "Using **organizations** you can **group** customers. This has two main "
+#| "benefits:\n"
+#| "\n"
+#| "1. As an **agent** you don't just have an overview of the open tickets "
+#| "for one person but an **overview over their whole organization**.\n"
+#| "2. As a **customer** you can also check the **tickets which your "
+#| "colleagues created** and modify their tickets (if your organization is "
+#| "set to \"shared\", which can be defined per organization)."
 msgid ""
 "Using **organizations** you can **group** customers. This has two main "
 "benefits:\n"
@@ -27886,8 +28088,8 @@ msgid ""
 "1. As an **agent** you don't just have an overview of the open tickets for "
 "one person but an **overview over their whole organization**.\n"
 "2. As a **customer** you can also check the **tickets which your colleagues "
-"created** and modify their tickets (if your organization is set to "
-"\"shared\", which can be defined per organization)."
+"created** and modify their tickets (if the ticket sharing of the "
+"organization allows it, which can be defined per organization)."
 msgstr ""
 "Menggunakan **organisasi** Anda dapat **mengelompokkan** pelanggan. Ini "
 "memiliki dua manfaat utama:\n"
@@ -28085,7 +28287,6 @@ msgid "View public knowledge base"
 msgstr "Hapus Knowledge Base"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -28193,6 +28394,7 @@ msgstr "Pesan peringatan"
 msgid "Warning title"
 msgstr "Judul peringatan"
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:854
 #: public/assets/chat/views/waiting_list_timeout.eco:2
 msgid ""
 "We are sorry, it is taking longer than expected to get a slot. Please try "
@@ -28322,7 +28524,7 @@ msgstr "Weibo"
 msgid "Weibo App Credentials"
 msgstr "Kredensial Aplikasi Weibo"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:67
 msgid "Welcome Title shown on the closed chat. Can contain HTML."
 msgstr ""
 "Judul Selamat Datang ditampilkan pada obrolan tertutup. Dapat berisi HTML."
@@ -28410,7 +28612,7 @@ msgstr "Ketika kondisi cocok"
 msgid "When should the job run?"
 msgstr "Kapan pekerjaan harus dijalankan?"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:218
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:176
 #, fuzzy
 #| msgid ""
 #| "When you turn on debugging by setting the option §debug§ to §true§ the "
@@ -28426,11 +28628,19 @@ msgstr ""
 msgid "Where"
 msgstr "Di mana"
 
-#: app/assets/javascripts/app/controllers/_channel/chat.coffee:49
+#: app/assets/javascripts/app/controllers/_channel/chat.coffee:48
 msgid "Where to append the chat to."
 msgstr "Di mana harus menambahkan obrolan."
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:209
+#: db/seeds/object_manager_attributes.rb:1801
+#, fuzzy
+#| msgid "Customers in the organization can view each other's items."
+msgid ""
+"Which users of the organization can see and update the tickets of its other "
+"members."
+msgstr "Pelanggan dalam organisasi dapat melihat item satu sama lain."
+
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:167
 msgid "Why doesn't the chat show up?"
 msgstr "Mengapa obrolan tidak muncul?"
 
@@ -28617,7 +28827,7 @@ msgstr "Kuning"
 #: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_confirm.coffee:4
 #: app/assets/javascripts/app/controllers/_manage/ticket_notification.coffee:47
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:631
-#: app/assets/javascripts/app/controllers/tag.coffee:147
+#: app/assets/javascripts/app/controllers/tag.coffee:153
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:121
 #: app/assets/javascripts/app/views/channel/email_notification_internal_only.jst.eco:3
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:100
@@ -28651,6 +28861,7 @@ msgstr "Anda tidak berwenang membuka %s ini."
 msgid "You are not running this chat session."
 msgstr ""
 
+#: app/frontend/apps/chat-widget/ZammadChat.ts:640
 #: public/assets/chat/views/waiting.eco:8
 msgid "You are on waiting list position <strong>%s</strong>."
 msgstr "Anda berada di posisi daftar tunggu <strong>%s</strong>."
@@ -28679,6 +28890,11 @@ msgstr "Anda menerima ini karena Anda adalah pemilik tiket ini."
 #: app/models/transaction/notification.rb:95
 msgid "You are receiving this because you were mentioned in this ticket."
 msgstr "Anda menerima ini karena Anda disebutkan dalam tiket ini."
+
+#: app/assets/javascripts/app/controllers/_profile/password.coffee:206
+#: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingPassword.vue:154
+msgid "You are signed out everywhere else."
+msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingNewBetaUi.vue:38
 msgid "You can always re-join later."
@@ -29301,7 +29517,7 @@ msgid ""
 "succeeded."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:53
+#: app/assets/javascripts/app/controllers/_ai/ai_feedback_widget.coffee:54
 msgid "Your feedback could not be recorded, please try again later."
 msgstr "Feedback Anda tidak dapat dicatat, silakan coba lagi nanti."
 
@@ -29310,6 +29526,26 @@ msgstr "Feedback Anda tidak dapat dicatat, silakan coba lagi nanti."
 #| msgid "Your Personal Access Token"
 msgid "Your personal access token"
 msgstr "Akses Token Personal Anda"
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:29
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:91
+#, fuzzy
+#| msgid ""
+#| "Your user role is not allowed to create new tickets. Please contact your "
+#| "administrator."
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, contact your administrator."
+msgstr ""
+"Peran pengguna Anda tidak diizinkan membuat tiket baru. Harap hubungi "
+"administrator Anda."
+
+#: app/assets/javascripts/app/views/profile/password_change_confirm.jst.eco:27
+#: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingPasswordChangeDialog.vue:86
+msgid ""
+"Your personal access tokens are not affected. If you are in doubt about "
+"them, delete them under Token access."
+msgstr ""
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:50
 msgid "Your rating of the new BETA UI"
@@ -29595,7 +29831,7 @@ msgstr "pada"
 msgid "at least one letter is required"
 msgstr "setidaknya satu huruf diperlukan"
 
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1096
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1108
 #: app/frontend/shared/composables/form/useCheckBodyAttachmentReference.ts:10
 msgid "attachment,attached,enclosed,enclosure"
 msgstr "lampiran,terlampir,terlampir,lampiran"
@@ -29667,7 +29903,7 @@ msgstr "tidak dapat menjadi subkategori dari kategori induk"
 msgid "chat"
 msgstr "obrolan"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:149
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:197
 msgid "checked checklist item '%s'"
 msgstr "mencentang item daftar periksa '%s'"
 
@@ -29830,7 +30066,7 @@ msgstr "hari"
 msgid "deactivated"
 msgstr "dinonaktifkan"
 
-#: app/assets/javascripts/app/views/channel/chat.jst.eco:150
+#: app/assets/javascripts/app/views/channel/chat.jst.eco:141
 #: db/seeds/signatures.rb:5
 msgid "default"
 msgstr "default"
@@ -29877,12 +30113,12 @@ msgid "disconnect"
 msgstr "putuskan"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "jangan buka ulang tiket setelah waktu tertentu tapi buat tiket baru"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2177
+#: db/seeds/object_manager_attributes.rb:2184
 msgid "do not reopen ticket but create new ticket"
 msgstr "jangan buka ulang tiket tapi buat tiket baru"
 
@@ -29923,7 +30159,7 @@ msgstr "draf"
 msgid "drag here to cancel"
 msgstr "seret ke sini untuk membatalkan"
 
-#: app/assets/javascripts/app/index.coffee:215
+#: app/assets/javascripts/app/index.coffee:220
 msgid "due"
 msgstr "jatuh tempo"
 
@@ -29964,7 +30200,7 @@ msgstr "diedit %s oleh saya"
 msgid "email"
 msgstr "email"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:122
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:170
 msgid "email sent to '%s'"
 msgstr "email dikirim ke '%s'"
 
@@ -30052,7 +30288,7 @@ msgstr "untuk agen merespons"
 msgid "forward"
 msgstr "teruskan"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:222
 msgid "from"
 msgstr "dari"
 
@@ -30230,7 +30466,7 @@ msgid "in range"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/active.coffee:5
-#: app/assets/javascripts/app/lib/app_post/utils.coffee:1500
+#: app/assets/javascripts/app/lib/app_post/utils.coffee:1512
 #: app/assets/javascripts/app/models/checklist_template.coffee:27
 #: app/assets/javascripts/app/models/webhook.coffee:44
 #: app/assets/javascripts/app/views/generic/object_search/item_object.jst.eco:16
@@ -30392,7 +30628,7 @@ msgstr "panjangnya salah (seharusnya %{count} karakter)"
 msgid "is the wrong length (should be 1 character)"
 msgstr "panjangnya salah (seharusnya 1 karakter)"
 
-#: app/models/user.rb:950
+#: app/models/user.rb:955
 msgid "is too long"
 msgstr "terlalu panjang"
 
@@ -30709,11 +30945,11 @@ msgstr "tidak diatur (tidak ditentukan)"
 msgid "note"
 msgstr "catatan"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:48
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:77
 msgid "notification sent to '%s'"
 msgstr "notifikasi dikirim ke '%s'"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:61
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:90
 #, fuzzy
 #| msgid "notification sent to '%s'"
 msgid "notification sent to '%s' (%s: %s)"
@@ -30807,7 +31043,7 @@ msgstr "seperempat jam"
 msgid "reached"
 msgstr "tercapai"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:156
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:204
 msgid "reacted with a %s to message from %s '%s'"
 msgstr "reaksi dengan %s ke pesan dari %s '%s'"
 
@@ -30847,7 +31083,7 @@ msgstr "hapus"
 msgid "remove option"
 msgstr "hapus opsi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:159
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:207
 msgid "removed reaction to message from %s '%s'"
 msgstr "menghapus reaksi pada pesan dari %s '%s'"
 
@@ -31069,7 +31305,7 @@ msgstr "tema, warna, gaya, mode gelap, mode malam, mode terang"
 msgid "then"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:146
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:194
 msgid "this ticket was merged into ticket %s"
 msgstr "tiket ini digabungkan ke tiket %s"
 
@@ -31078,7 +31314,7 @@ msgstr "tiket ini digabungkan ke tiket %s"
 msgid "ticket"
 msgstr "tiket"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:139
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:187
 msgid "ticket %s was merged into this ticket"
 msgstr "tiket %s digabungkan ke tiket ini"
 
@@ -31118,15 +31354,15 @@ msgstr "dilacak di"
 msgid "translation,locale,localization"
 msgstr "terjemahan,lokasi,lokalisasi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:126
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:174
 msgid "trigger '%s' was performed because pending reminder was reached"
 msgstr "pemicu '%s' dilakukan karena pengingat tertunda tercapai"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:128
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:176
 msgid "trigger '%s' was performed because ticket was escalated"
 msgstr "pemicu '%s' dilakukan karena tiket dieskalasi"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:130
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:178
 msgid "trigger '%s' was performed because ticket will escalate soon"
 msgstr "pemicu '%s' dilakukan karena tiket akan segera dieskalasi"
 
@@ -31157,7 +31393,7 @@ msgstr "twofactor,2fa,kunci keamanan,passkey,app autentikator"
 msgid "unassign user"
 msgstr "batalkan penugasan pengguna"
 
-#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:151
+#: app/assets/javascripts/app/controllers/_application_controller/_modal_generic_history.coffee:199
 msgid "unchecked checklist item '%s'"
 msgstr "menghapus centang item daftar periksa '%s'"
 
@@ -31320,6 +31556,18 @@ msgstr "…dari seluruh area teks"
 msgid "∅ Waiting time today"
 msgstr "∅ Waktu tunggu hari ini"
 
+#~ msgid "Shared organization"
+#~ msgstr "Organisasi bersama"
+
+#~ msgid ""
+#~ "If you don't already use jQuery on your website, you can add it like this:"
+#~ msgstr ""
+#~ "Jika Anda belum menggunakan jQuery di situs web Anda, Anda dapat "
+#~ "menambahkannya seperti ini:"
+
+#~ msgid "Location of an external chat.css file."
+#~ msgstr "Lokasi file chat.css eksternal."
+
 #~ msgid "Show notifications"
 #~ msgstr "Tampilkan notifikasi"
 
@@ -31480,11 +31728,6 @@ msgstr "∅ Waktu tunggu hari ini"
 #~| msgid "Answer"
 #~ msgid "KB Answer"
 #~ msgstr "Jawaban"
-
-#, fuzzy
-#~| msgid "Shared organization"
-#~ msgid "Shared with organizations"
-#~ msgstr "Organisasi bersama"
 
 #~ msgid "Invalid permissions, do not lock yourself out."
 #~ msgstr "Izin tidak valid, jangan mengunci diri Anda sendiri."
