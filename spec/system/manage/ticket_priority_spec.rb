@@ -5,7 +5,8 @@ require 'system/examples/pagination_examples'
 
 RSpec.describe 'Manage > Ticket Priorities', type: :system do
   describe 'ajax pagination' do
-    include_examples 'pagination', model: :ticket_priority, klass: Ticket::Priority, path: 'manage/ticket_priorities'
+    # This table pages on the client with 150 rows per page, not 50 like the ajax tables, and has no search bar.
+    include_examples 'pagination', model: :ticket_priority, klass: Ticket::Priority, path: 'manage/ticket_priorities', page_size: 150, search_bar: false
   end
 
   describe 'default create attribute' do
