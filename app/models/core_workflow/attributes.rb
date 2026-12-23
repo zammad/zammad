@@ -294,8 +294,9 @@ class CoreWorkflow::Attributes
       values |= Array(saved_value).map(&:to_s)
     end
 
+    # A new array: the values can belong to the attribute record, which is shared within the request.
     if screen_value(attribute, 'nulloption') && values.exclude?('')
-      values.unshift('')
+      values = [''] + values
     end
 
     values

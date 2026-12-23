@@ -384,4 +384,50 @@ RSpec.describe ObjectManager::Object do
       end
     end
   end
+
+  describe 'attribute records' do
+    let!(:user) { create(:agent) }
+
+    def attribute_query_count(&)
+      count   = 0
+      counter = ->(*, payload) { count += 1 if payload[:sql].include?('FROM "object_manager_attributes"') }
+
+      ActiveSupport::Notifications.subscribed(counter, 'sql.active_record', &)
+
+      count
+    end
+
+    before do
+      Auth::RequestCache.clear
+    end
+
+    it 'loads them once per request for all records of a list' do
+      tickets = create_list(:ticket, 3)
+      Auth::RequestCache.clear
+
+      count = attribute_query_count do
+        tickets.each { |ticket| described_class.new('Ticket').attributes(user, ticket) }
+      end
+
+      expect(count).to eq(1)
+    end
+
+    it 'loads them again after an attribute was changed' do
+      described_class.new('Ticket').attributes(user)
+
+      ObjectManager::Attribute.get(object: 'Ticket', name: 'title').update!(display: 'Changed title')
+
+      title = described_class.new('Ticket').attributes(user).find { |attribute| attribute[:name] == 'title' }
+
+      expect(title[:display]).to eq('Changed title')
+    end
+
+    it 'keeps them unchanged for a later caller after a core workflow run' do
+      CoreWorkflow.perform(payload: { 'event' => 'core_workflow', 'request_id' => 'default', 'class_name' => 'Ticket', 'screen' => 'create_middle', 'params' => {} }, user: user)
+
+      state = described_class.new('Ticket').attributes(user).find { |attribute| attribute[:name] == 'state_id' }
+
+      expect(state[:screen]['create_middle']['filter']).not_to include('')
+    end
+  end
 end

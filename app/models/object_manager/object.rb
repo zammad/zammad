@@ -49,14 +49,16 @@ returns:
 
   private
 
+  # Cached per request: a list asks for the attributes of every record it shows. Any model commit
+  #   clears the cache (ApplicationModel::HasRequestCache), changed attributes included.
   def attribute_records
-    @attribute_records ||= begin
+    @attribute_records ||= Auth::RequestCache.fetch_value("ObjectManager::Object/attribute_records/#{object_name}") do
       ObjectManager::Attribute.where(
         object_lookup_id: object,
         active:           true,
         to_create:        false,
         to_delete:        false,
-      ).reorder('position ASC, name ASC')
+      ).reorder('position ASC, name ASC').to_a
     end
   end
 

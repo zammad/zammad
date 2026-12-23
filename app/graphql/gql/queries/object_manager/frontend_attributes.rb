@@ -53,22 +53,22 @@ module Gql::Queries
       def frontend_attribute_fields(element)
         attribute = element.attribute
 
-        add_belongs_to_for_relation_attributes(attribute)
-
         {
           name:        attribute[:name],
           display:     attribute[:display],
           data_type:   attribute[:data_type],
-          data_option: attribute.public_data_option,
+          data_option: frontend_data_option(attribute),
           screens:     element.screens,
           is_internal: attribute[:internal],
         }
       end
 
-      def add_belongs_to_for_relation_attributes(attribute)
-        return if attribute[:data_option][:relation].blank? || attribute[:data_option][:belongs_to].present?
+      # A new hash: the attribute records are shared within the request.
+      def frontend_data_option(attribute)
+        data_option = attribute.public_data_option
+        return data_option if data_option[:relation].blank? || data_option[:belongs_to].present?
 
-        attribute[:data_option][:belongs_to] = attribute[:name].humanize(capitalize: false)
+        data_option.merge(belongs_to: attribute[:name].humanize(capitalize: false))
       end
 
       def prepare_attribute_frontend_screens(frontend_screens, screens, name)

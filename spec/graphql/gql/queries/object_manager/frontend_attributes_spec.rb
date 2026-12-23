@@ -699,5 +699,18 @@ RSpec.describe Gql::Queries::ObjectManager::FrontendAttributes, type: :graphql d
         )
       end
     end
+
+    context 'when another caller reads the attributes later in the same request', authenticated_as: :agent do
+      let(:agent)  { create(:agent) }
+      let(:object) { 'Ticket' }
+
+      it 'leaves the attribute records unchanged' do
+        gql.execute(query, variables: variables)
+
+        group = ObjectManager::Object.new('Ticket').attributes(agent).find { |attribute| attribute[:name] == 'group_id' }
+
+        expect(group).not_to include(:belongs_to)
+      end
+    end
   end
 end
