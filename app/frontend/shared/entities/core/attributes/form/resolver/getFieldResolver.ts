@@ -1,6 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import type { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
 
 import type { FieldResolverClass, FieldResolverModule } from '../../types/resolver.ts'
 import type { EntityAttribute } from '../../types/store.ts'
@@ -22,7 +22,7 @@ Object.entries(fieldResolverModules).forEach(([, resolverModule]) => {
 })
 
 const getFieldResolver = (
-  object: EnumObjectManagerObjects,
+  object: EntityName | undefined,
   attribute: EntityAttribute,
 ): FieldResolver => {
   if (!fieldResolverClasses[attribute.dataType]) {

@@ -1,7 +1,8 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import type { FormSchemaField } from '#shared/components/Form/types.ts'
-import type { EnumObjectManagerObjects, PolicyDefault } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
+import type { PolicyDefault } from '#shared/graphql/types.ts'
 
 import { transformResolvedFieldForScreen } from '../form/getFieldFromAttribute.ts'
 import {
@@ -17,11 +18,11 @@ export const useEntityAttributeFormFields = <TPolicy = PolicyDefault>(
 ) => {
   const { getEntityAttributes } = useEntityAttributesStore()
 
-  const getScreensForObject = (object: EnumObjectManagerObjects) => {
+  const getScreensForObject = (object: EntityName) => {
     return getEntityAttributes(object).screens as unknown as Record<string, string[]>
   }
 
-  const resolveScreenName = (screen: string, object: EnumObjectManagerObjects) => {
+  const resolveScreenName = (screen: string, object: EntityName) => {
     if (!policy) return screen
 
     const mappers = policyBasedAttributeScreenMappersByEntity[object]
@@ -34,7 +35,7 @@ export const useEntityAttributeFormFields = <TPolicy = PolicyDefault>(
     return screens[mappedScreen] ? mappedScreen : screen
   }
 
-  const getFormFieldSchema = (name: string, object: EnumObjectManagerObjects, screen?: string) => {
+  const getFormFieldSchema = (name: string, object: EntityName, screen?: string) => {
     const entityAttributesState = getEntityAttributes(object)
 
     const resolvedField = (
@@ -60,7 +61,7 @@ export const useEntityAttributeFormFields = <TPolicy = PolicyDefault>(
     return resolvedField
   }
 
-  const getFormFieldsFromScreen = (screen: string, object: EnumObjectManagerObjects) => {
+  const getFormFieldsFromScreen = (screen: string, object: EntityName) => {
     const resolvedScreen = resolveScreenName(screen, object)
     const screens = getScreensForObject(object)
 

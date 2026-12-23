@@ -2,7 +2,8 @@
 
 import type { Props as CommonLinkProps } from '#shared/components/CommonLink/CommonLink.vue'
 import type { EntityAttribute } from '#shared/entities/core/attributes/types/store.ts'
-import type { EnumObjectManagerObjects, EnumOrderDirection } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
+import type { EnumOrderDirection } from '#shared/graphql/types.ts'
 
 import type { MenuItem } from '#desktop/components/CommonPopoverMenu/types.ts'
 
@@ -113,7 +114,7 @@ export interface AdvancedTableProps extends BaseTableProps {
    * reference (e.g. `customer_id`) and not by the displayed value.
    */
   disableRelationSorting?: boolean
-  entity?: EnumObjectManagerObjects
+  entity?: EntityName
   /**
    * Used to set a default selected row
    * Is not used for checkbox
@@ -132,6 +133,12 @@ export interface AdvancedTableProps extends BaseTableProps {
   maxItems?: number
 
   onClickRow?: (tableItem: TableAdvancedItem) => void
+
+  /**
+   * Highlights the row that has the focus, or an element in it, for lists browsed by keyboard like overviews and
+   * search results. Off elsewhere, as the focus of e.g. an action menu would highlight its row.
+   */
+  highlightCurrentRow?: boolean
 
   /**
    * Additional classes for a row, e.g. to highlight or dim it depending on the item

@@ -1,7 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import type { FormFieldValue, FormSchemaField } from '#shared/components/Form/types.ts'
-import type { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
 import { capitalize } from '#shared/utils/formatter.ts'
 
 import type { EntityAttribute, OperatorFilterProps } from '../../types/store.ts'
@@ -24,7 +24,8 @@ const AUTOCOMPLETE_FILTER_FIELDS: Record<string, string> = {
 export abstract class FieldResolver {
   protected name: string
 
-  protected object: EnumObjectManagerObjects
+  // Unset for form fields which are no object manager attributes, e.g. the ones of a setting.
+  protected object: EntityName | undefined
 
   protected label: string
 
@@ -43,7 +44,7 @@ export abstract class FieldResolver {
    */
   protected filterAutocompleteType: string | undefined
 
-  constructor(object: EnumObjectManagerObjects, objectAttribute: EntityAttribute) {
+  constructor(object: EntityName | undefined, objectAttribute: EntityAttribute) {
     this.object = object
     this.name = objectAttribute.name
     this.label = objectAttribute.display
@@ -65,6 +66,14 @@ export abstract class FieldResolver {
 
     const relation = this.attributeConfig.relation as string | undefined
     return relation ? AUTOCOMPLETE_FILTER_FIELDS[relation] : undefined
+  }
+
+  /**
+   * A choice is complete as soon as it is made, so forms which save each field on its own can
+   *   save it on change. Typed values wait for an explicit save.
+   */
+  public get commitsOnChange(): boolean {
+    return false
   }
 
   public getFieldType(): string {

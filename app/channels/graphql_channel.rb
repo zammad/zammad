@@ -56,6 +56,12 @@ class GraphqlChannel < ApplicationCable::Channel
 
   private
 
+  def action_signature(action, data)
+    logged = data.dup
+    Gql::OperationLogFilter.filter!(logged)
+    super(action, logged)
+  end
+
   def ensure_hash(ambiguous_param)
     case ambiguous_param
     when String

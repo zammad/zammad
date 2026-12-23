@@ -1,13 +1,14 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 class FormUpdater::Relation
-  attr_reader :context, :current_user, :data, :filter_ids
+  attr_reader :context, :current_user, :data, :filter_ids, :relation_scope
 
-  def initialize(context:, current_user:, data: {}, filter_ids: nil)
+  def initialize(context:, current_user:, data: {}, filter_ids: nil, relation_scope: :default)
     @context = context
     @current_user = current_user
     @data = data
     @filter_ids = filter_ids
+    @relation_scope = relation_scope
   end
 
   def options
@@ -48,11 +49,14 @@ class FormUpdater::Relation
   # current user is allowed to see (e.g. via policy scope or a permission-
   # restricted association). Used by the advanced search filter form updater
   # so each filter field is pre-populated with everything the user could pick.
-  #
-  # TODO: a separate admin-context scope (unrestricted by current_user) will
-  # be needed for the future admin interface — out of scope for now.
   def default_scope
     relation_type.none
+  end
+
+  # Scope of the admin forms (`relation_scope :admin` in the updater): the records an admin may choose from,
+  #   independent of what the admin could use as an agent. Still narrowed down by #allowed_scope.
+  def admin_scope
+    relation_type.column_names.include?('active') ? relation_type.where(active: true) : relation_type.all
   end
 
   # Items the current user may see at all. The filter ids come from the request or from core
@@ -63,7 +67,14 @@ class FormUpdater::Relation
 
   def items
     @items ||= begin
-      scope = filter_ids.nil? ? default_scope : relation_type.where(id: filter_ids)
+      scope = if !filter_ids.nil?
+                relation_type.where(id: filter_ids)
+              elsif relation_scope == :admin
+                admin_scope
+              else
+                default_scope
+              end
+
       scope.and(allowed_scope).reorder(order)
     end
   end

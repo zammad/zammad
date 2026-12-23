@@ -35,7 +35,7 @@ module Gql::Mutations
 
     def group_internal_ids(group_ids)
       group_ids.map do |gid|
-        Gql::ZammadSchema.authorized_object_from_id(gid, type: Group, user: context.current_user).id
+        Gql::ZammadSchema.authorized_object_from_id(gid, type: ::Group, user: context.current_user).id
       end
     end
   end

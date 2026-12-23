@@ -84,6 +84,7 @@ const tableAttributes: TableAttribute[] = [
 
     <div v-else-if="items.length">
       <CommonAdvancedTable
+        highlight-current-row
         :caption="caption"
         :headers="headers"
         :order-by="orderBy === 'id' ? NUMBER_COLUMN : orderBy"

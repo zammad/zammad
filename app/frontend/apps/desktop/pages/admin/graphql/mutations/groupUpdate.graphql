@@ -1,0 +1,10 @@
+mutation groupUpdate($id: ID!, $input: GroupInput!) {
+  groupUpdate(id: $id, input: $input) {
+    group {
+      ...adminGroupAttributes
+    }
+    errors {
+      ...errors
+    }
+  }
+}

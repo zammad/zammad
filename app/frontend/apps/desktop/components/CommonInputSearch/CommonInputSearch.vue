@@ -8,6 +8,10 @@ interface CommonInputSearchProps {
   modelValue?: string
   wrapperClass?: string
   placeholder?: string
+  /**
+   * Accessible name, to tell a search of a list apart from the global search.
+   */
+  label?: string
   suggestion?: string
   alternativeBackground?: boolean
 }
@@ -22,6 +26,7 @@ defineOptions({
 
 const props = withDefaults(defineProps<CommonInputSearchProps>(), {
   placeholder: __('Search…'),
+  label: __('Search…'),
 })
 
 const emit = defineEmits<{
@@ -82,7 +87,7 @@ const onKeydown = (event: KeyboardEvent) => emit('keydown', event)
           v-model="filter"
           v-bind="$attrs"
           :placeholder="$t(placeholder)"
-          :aria-label="$t('Search…')"
+          :aria-label="$t(label)"
           class="w-full text-contrast outline-hidden"
           :class="{
             'bg-blue-200 dark:bg-gray-700': !alternativeBackground,

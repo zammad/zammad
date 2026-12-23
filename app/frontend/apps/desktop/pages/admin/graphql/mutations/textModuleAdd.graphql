@@ -1,0 +1,10 @@
+mutation textModuleAdd($input: TextModuleInput!) {
+  textModuleAdd(input: $input) {
+    textModule {
+      ...adminTextModuleAttributes
+    }
+    errors {
+      ...errors
+    }
+  }
+}

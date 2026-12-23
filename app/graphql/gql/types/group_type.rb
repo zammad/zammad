@@ -6,13 +6,20 @@ module Gql::Types
     include Gql::Types::Concerns::HasInternalNoteField
     include Gql::Types::Concerns::HasPunditAuthorization
 
-    description 'Groups'
+    implements Gql::Types::ObjectAttributeValuesInterface
 
-    # field :signature_id, Integer
-    # field :email_address_id, Integer
+    description 'Groups'
 
     field :name, String
     field :active, Boolean, null: false
+
+    internal_fields do
+      field :name_last, String, description: 'Name without the names of the parent groups'
+      field :parent_id, Integer, description: 'Internal ID of the parent group'
+      field :email_address_id, Integer, description: 'Internal ID of the sending email address'
+      field :signature_id, Integer, description: 'Internal ID of the signature'
+      field :reopen_time_in_days, Integer
+    end
 
     scoped_fields do
       field :email_address, Gql::Types::EmailAddressParsedType

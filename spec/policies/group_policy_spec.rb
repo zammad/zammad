@@ -10,12 +10,14 @@ describe GroupPolicy do
   context 'when user is admin' do
     let(:user) { create(:admin) }
 
-    it { is_expected.to permit_actions(:show) }
+    it { is_expected.to permit_actions(:show, :create, :update) }
     it { is_expected.to forbid_actions(:create_tickets) }
   end
 
   context 'when user is agent' do
     let(:user) { create(:agent) }
+
+    it { is_expected.to forbid_actions(:create, :update) }
 
     context 'when user has access to group' do
       before do

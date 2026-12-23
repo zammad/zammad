@@ -252,9 +252,14 @@ const { currentRowId } = useTableRowNavigation(tableBody, (itemId) => {
   return true
 })
 
-// Rows nothing can be done with have no current row of their own.
-const currentSelectedRowId = computed(
+// Rows nothing can be done with have no current row of their own. The keyboard focus returns to the
+//   current row also in a table that does not highlight it.
+const currentNavigationRowId = computed(
   () => ((props.onClickRow || props.hasBulkAction) && currentRowId.value) || props.selectedRowId,
+)
+
+const currentSelectedRowId = computed(() =>
+  props.highlightCurrentRow ? currentNavigationRowId.value : props.selectedRowId,
 )
 
 // Another list in the same table, e.g. another overview, starts at its first row.
@@ -583,7 +588,7 @@ watch(
           :item="item"
           :class="rowClass?.(item)"
           :is-row-selected="!hasBulkAction && item.id === currentSelectedRowId"
-          v-bind="{ [CURRENT_ROW_ATTRIBUTE]: item.id === currentSelectedRowId || undefined }"
+          v-bind="{ [CURRENT_ROW_ATTRIBUTE]: item.id === currentNavigationRowId || undefined }"
           tabindex="-1"
           :has-checkbox="hasBulkAction"
           :no-auto-striping="!!groupByAttribute"
@@ -671,11 +676,14 @@ watch(
                 <slot :name="`item-suffix-${tableAttribute.name}`" :item="item" />
               </div>
             </td>
+            <!-- The menu acts on the row, so its clicks and Enter must not open the row; arrow keys still move between rows. -->
             <td
               v-if="actions"
               headers="actions-header"
               :class="{ 'h-10': !dynamicRowHeight }"
               class="px-2.5 py-1 text-center"
+              @click.stop
+              @keydown.enter.stop
             >
               <slot name="actions" v-bind="{ actions, item }">
                 <CommonActionMenu

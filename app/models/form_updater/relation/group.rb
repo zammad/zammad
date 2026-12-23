@@ -22,14 +22,15 @@ class FormUpdater::Relation::Group < FormUpdater::Relation
   end
 
   def default_scope
-    # Non-agent / admin handling is intentionally deferred — see the
-    # FormUpdater::Relation#default_scope TODO.
     return super if !current_user.permissions?('ticket.agent')
 
     current_user.groups_access('read')
   end
 
+  # An admin limits records to groups, e.g. text modules, without needing access to the groups as an agent or customer.
   def allowed_scope
+    return relation_type.all if relation_scope == :admin
+
     Pundit.policy_scope!(current_user, relation_type)
   end
 end

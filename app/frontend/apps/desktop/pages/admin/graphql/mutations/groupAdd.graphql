@@ -1,0 +1,10 @@
+mutation groupAdd($input: GroupInput!) {
+  groupAdd(input: $input) {
+    group {
+      ...adminGroupAttributes
+    }
+    errors {
+      ...errors
+    }
+  }
+}

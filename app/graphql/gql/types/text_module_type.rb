@@ -11,6 +11,9 @@ module Gql::Types
     description 'Text modules'
 
     field :name, String, null: false
+
+    field :group_names, [String], description: 'Names of the groups the text module is limited to, for text module admins only'
+
     field :keywords, String
     field :active, Boolean, null: false
     field :content, String
@@ -20,6 +23,17 @@ module Gql::Types
     end
 
     field :groups, Gql::Types::GroupType.connection_type
+
+    internal_fields do
+      field :group_ids, [Integer], description: 'Internal IDs of the groups the text module is limited to'
+    end
+
+    # Text module admins need the names in their list, also of groups they have no access to themselves.
+    def group_names
+      return if !context.current_user.permissions?('admin.text_module')
+
+      @object.groups.map(&:name)
+    end
 
     def rendered_content(template_render_context:)
       NotificationFactory::Renderer.new(

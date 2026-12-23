@@ -6,7 +6,7 @@ import type {
   EntityAttributeSelectOptions,
 } from '#shared/entities/core/attributes/types/resolver.ts'
 import type { EntityAttribute } from '#shared/entities/core/attributes/types/store.ts'
-import type { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
 import { camelize } from '#shared/utils/formatter.ts'
 
 import { FieldResolver } from '../FieldResolver.ts'
@@ -42,7 +42,7 @@ export class FieldResolverSelect extends FieldResolver {
   // back to label sorting.
   protected staticOptionsOrder: boolean
 
-  constructor(object: EnumObjectManagerObjects, objectAttribute: EntityAttribute) {
+  constructor(object: EntityName | undefined, objectAttribute: EntityAttribute) {
     super(object, objectAttribute)
 
     const { relation, options } = this.attributeConfig
@@ -94,6 +94,10 @@ export class FieldResolverSelect extends FieldResolver {
       label: options[key],
       value: key,
     }))
+  }
+
+  public override get commitsOnChange() {
+    return this.attributeType !== this.multiFieldAttributeType
   }
 
   public override getFieldFilterOperators() {

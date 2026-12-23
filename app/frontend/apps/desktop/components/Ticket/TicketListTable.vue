@@ -119,6 +119,7 @@ const skeletonColumns = computed(() => columnWidths.value.length)
 
     <div v-else-if="items.length">
       <CommonAdvancedTable
+        highlight-current-row
         v-model:checked-item-ids="checkedTicketIds"
         v-model:select-all-active="selectAllActive"
         :has-bulk-action="bulkEditActive"

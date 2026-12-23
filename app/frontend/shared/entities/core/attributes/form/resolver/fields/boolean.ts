@@ -7,6 +7,10 @@ import { FieldResolver } from '../FieldResolver.ts'
 export class FieldResolverBoolean extends FieldResolver {
   fieldType = 'toggle'
 
+  public override get commitsOnChange() {
+    return true
+  }
+
   private variants() {
     return this.attributeConfig.options as Record<string, string>
   }

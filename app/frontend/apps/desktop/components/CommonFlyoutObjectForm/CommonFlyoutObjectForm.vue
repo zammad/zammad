@@ -14,8 +14,10 @@ import type {
 import { useForm } from '#shared/components/Form/useForm.ts'
 import { useEntityAttributeFormData } from '#shared/entities/core/attributes/composables/useEntityAttributeFormData.ts'
 import { useEntityAttributes } from '#shared/entities/core/attributes/composables/useEntityAttributes.ts'
+import { isObjectManagerEntity } from '#shared/entities/core/attributes/stores/entityAttributes.ts'
 import { flattenObjectAttributeValues } from '#shared/entities/core/attributes/utils.ts'
-import type { EnumFormUpdaterId, EnumObjectManagerObjects } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
+import type { EnumFormUpdaterId } from '#shared/graphql/types.ts'
 import { MutationHandler } from '#shared/server/apollo/handler/index.ts'
 import type { OperationMutationFunction } from '#shared/types/server/apollo/handler.ts'
 import type { ObjectLike } from '#shared/types/utils.ts'
@@ -27,7 +29,7 @@ import type { ActionFooterOptions } from '../CommonFlyout/types'
 
 export interface Props {
   name: string
-  type: EnumObjectManagerObjects
+  type: EntityName
   errorNotificationMessage?: string
   mutation: OperationMutationFunction
   schema: FormSchemaNode[]
@@ -93,7 +95,9 @@ const saveObject = async (formData: FormSubmitData) => {
     ...(props.object?.id && { id: props.object.id }),
     input: {
       ...internalObjectAttributeValues,
-      objectAttributeValues: additionalObjectAttributeValues,
+      ...(isObjectManagerEntity(props.type) && {
+        objectAttributeValues: additionalObjectAttributeValues,
+      }),
     },
   })
 

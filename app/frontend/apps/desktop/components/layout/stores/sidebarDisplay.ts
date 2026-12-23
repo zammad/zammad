@@ -14,6 +14,7 @@ const defaultCollapsedState = () => ({
   [SidebarName.TicketContent]: false,
   [SidebarName.TicketOverviews]: false,
   [SidebarName.PersonalSetting]: false,
+  [SidebarName.Admin]: false,
   [SidebarName.KnowledgeBaseAnswer]: false,
   [SidebarName.KnowledgeBaseAnswerCreate]: false,
   [SidebarName.KnowledgeBaseAnswerEdit]: false,

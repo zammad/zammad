@@ -1,7 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import type { FormSchemaField, FormFieldValue } from '#shared/components/Form/types.ts'
-import type { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
 
 import getFieldResolver from './resolver/getFieldResolver.ts'
 
@@ -25,7 +25,7 @@ export const transformResolvedFieldForScreen = (
 }
 
 const getFieldFromAttribute = (
-  object: EnumObjectManagerObjects,
+  object: EntityName | undefined,
   attribute: EntityAttribute,
 ): FormSchemaField => {
   const fieldResolver = getFieldResolver(object, attribute)

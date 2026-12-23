@@ -1,6 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import type { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
 
 import type { FieldResolver } from '../form/resolver/FieldResolver.ts'
 import type { EntityAttribute } from './store.ts'
@@ -12,7 +12,7 @@ export interface ScreenConfig {
 }
 
 export type FieldResolverClass = new (
-  object: EnumObjectManagerObjects,
+  object: EntityName | undefined,
   attribute: EntityAttribute,
 ) => FieldResolver
 

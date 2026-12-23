@@ -14,6 +14,8 @@ import { useEntityAttributes } from '../useEntityAttributes.ts'
 
 import objectFrontendAttributes from './mocks/objectFrontendAttributes.json'
 
+import type { EntityAttribute } from '../../types/store.ts'
+
 const mockOrganizationObjectManagerAttributes = () => {
   mockGraphQLApi(ObjectManagerFrontendAttributesDocument).willResolve({
     objectManagerFrontendAttributes: objectFrontendAttributes,
@@ -104,6 +106,32 @@ describe('useEntityAttributeFormFields', () => {
         sharingRoleIds: [],
         sharingMemberIds: [],
       })
+    })
+  })
+
+  it('turns relation IDs into global IDs of the relation class', () => {
+    const relationAttribute = (name: string, relation: string): EntityAttribute => ({
+      name,
+      display: name,
+      dataType: 'select',
+      dataOption: { relation },
+      isInternal: true,
+    })
+
+    const lookup = new Map([
+      ['email_address_id', relationAttribute('email_address_id', 'EmailAddress')],
+      ['state_id', relationAttribute('state_id', 'TicketState')],
+    ])
+
+    const { internalObjectAttributeValues } = useEntityAttributeFormData(
+      EnumObjectManagerObjects.Group,
+      lookup,
+      { email_address_id: 3, state_id: 2 },
+    )
+
+    expect(internalObjectAttributeValues).toEqual({
+      emailAddressId: 'gid://zammad/EmailAddress/3',
+      stateId: 'gid://zammad/Ticket::State/2',
     })
   })
 })

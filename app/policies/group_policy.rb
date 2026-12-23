@@ -17,6 +17,15 @@ class GroupPolicy < ApplicationPolicy
     show? && user.group_access?(record.id, :create)
   end
 
+  # Groups are deactivated, not deleted, so there is no destroy?.
+  def create?
+    admin?
+  end
+
+  def update?
+    admin?
+  end
+
   private
 
   def admin?

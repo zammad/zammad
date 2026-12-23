@@ -1,0 +1,11 @@
+fragment adminTextModuleAttributes on TextModule {
+  id
+  name
+  keywords
+  content
+  note
+  active
+  groupIds
+  groupNames
+  updatedAt
+}

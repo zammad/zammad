@@ -2,13 +2,13 @@
 
 import { computed, type ComputedRef } from 'vue'
 
-import type { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
 
 import { useEntityAttributes } from './useEntityAttributes.ts'
 
 import type { EntityAttribute } from '../types/store.ts'
 
-export const useEntityAttributesScreen = (object: EnumObjectManagerObjects, screen: string) => {
+export const useEntityAttributesScreen = (object: EntityName, screen: string) => {
   const entityAttributes = useEntityAttributes(object)
 
   const getScreenAttributes = (

@@ -161,4 +161,51 @@ RSpec.describe FormUpdater::Relation do
       expect(keys.uniq.size).to eq(5)
     end
   end
+
+  describe 'admin scope' do
+    subject(:option_values) do
+      FormUpdater::Relation::EmailAddress
+        .new(context: { current_user: }, current_user:, filter_ids:, relation_scope:)
+        .options.pluck(:value)
+    end
+
+    let(:current_user)   { admin }
+    let(:filter_ids)     { nil }
+    let(:relation_scope) { :default }
+
+    let!(:active_address)   { create(:email_address) }
+    # An address without a channel is inactive.
+    let!(:inactive_address) { create(:email_address, channel: nil) }
+
+    context 'with the default scope' do
+      it 'offers nothing without explicit ids' do
+        expect(option_values).to be_empty
+      end
+    end
+
+    context 'with the admin scope' do
+      let(:relation_scope) { :admin }
+
+      it 'offers the active records' do
+        expect(option_values).to include(active_address.id).and(not_include(inactive_address.id))
+      end
+
+      context 'with a user who may not see them' do
+        let(:current_user) { customer }
+
+        it 'offers nothing' do
+          expect(option_values).to be_empty
+        end
+      end
+    end
+
+    context 'with explicit ids' do
+      let(:relation_scope) { :admin }
+      let(:filter_ids)     { [inactive_address.id] }
+
+      it 'offers exactly those, whatever the scope' do
+        expect(option_values).to eq([inactive_address.id])
+      end
+    end
+  end
 end

@@ -1,7 +1,8 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import type { FormFieldValue, FormSubmitData, FormValues } from '#shared/components/Form/types.ts'
-import { EnumObjectManagerObjects, type ObjectAttributeValueInput } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
+import { type ObjectAttributeValueInput } from '#shared/graphql/types.ts'
 import { convertToGraphQLId, isGraphQLId } from '#shared/graphql/utils.ts'
 import { camelize, toClassName } from '#shared/utils/formatter.ts'
 
@@ -10,8 +11,11 @@ import getFieldResolver from '../form/resolver/getFieldResolver.ts'
 import type { EntityAttribute } from '../types/store.ts'
 import type { Primitive } from 'type-fest'
 
+// Relation names are class names without their namespace separator, apart from these classes.
+const unnamespacedRelations = new Set(['EmailAddress'])
+
 export const useEntityAttributeFormData = <T = FormValues>(
-  object: EnumObjectManagerObjects,
+  object: EntityName,
   entityAttributes: Map<string, EntityAttribute>,
   values: FormSubmitData<T>,
 ) => {
@@ -19,7 +23,9 @@ export const useEntityAttributeFormData = <T = FormValues>(
   const additionalObjectAttributeValues: ObjectAttributeValueInput[] = []
 
   const fullRelationId = (relation: string, value: number | string) => {
-    return convertToGraphQLId(toClassName(relation), value)
+    const className = unnamespacedRelations.has(relation) ? relation : toClassName(relation)
+
+    return convertToGraphQLId(className, value)
   }
 
   const ensureRelationId = (attribute: EntityAttribute, value: FormFieldValue) => {

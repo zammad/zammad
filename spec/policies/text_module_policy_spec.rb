@@ -13,7 +13,7 @@ describe TextModulePolicy do
     context 'when record has no limits' do
       let(:record) { create(:text_module) }
 
-      it { is_expected.to permit_action(:show) }
+      it { is_expected.to permit_actions(:show, :create, :update, :destroy) }
     end
 
     context 'when record has group limits and user is listed' do
@@ -37,6 +37,7 @@ describe TextModulePolicy do
       let(:record) { create(:text_module) }
 
       it { is_expected.to permit_action(:show) }
+      it { is_expected.to forbid_actions(:create, :update, :destroy) }
     end
 
     context 'when record has group limits and user is listed' do

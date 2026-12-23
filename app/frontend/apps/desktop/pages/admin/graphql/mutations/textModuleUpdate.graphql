@@ -1,0 +1,10 @@
+mutation textModuleUpdate($id: ID!, $input: TextModuleInput!) {
+  textModuleUpdate(id: $id, input: $input) {
+    textModule {
+      ...adminTextModuleAttributes
+    }
+    errors {
+      ...errors
+    }
+  }
+}

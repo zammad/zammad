@@ -265,6 +265,9 @@ RSpec.describe Setting, type: :model do
 
         # ensure cache is not re-warmed by the audit log search indexing reading settings
         allow_any_instance_of(AuditLog).to receive(:search_index_update)
+
+        # ensure cache is not re-warmed by the subscription trigger reading the import mode
+        allow_any_instance_of(described_class).to receive(:trigger_subscriptions)
       end
 
       it 'cache is valid' do

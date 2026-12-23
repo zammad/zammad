@@ -2,15 +2,13 @@
 
 import { computed } from 'vue'
 
-import type { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
 
 import { useEntityAttributes } from './useEntityAttributes.ts'
 
-export const useEntityAttributeLoadFormFields = (
-  entityAttributeEntities: EnumObjectManagerObjects[],
-) => {
+export const useEntityAttributeLoadFormFields = (entityAttributeEntities: EntityName[]) => {
   const entityAttributesByEntity: Partial<
-    Record<EnumObjectManagerObjects, ReturnType<typeof useEntityAttributes>>
+    Record<EntityName, ReturnType<typeof useEntityAttributes>>
   > = {}
 
   entityAttributeEntities.forEach((object) => {
@@ -20,9 +18,9 @@ export const useEntityAttributeLoadFormFields = (
   const entityAttributesLoading = computed(() => {
     let loading = false
 
-    const usedObjects = Object.keys(entityAttributesByEntity) as EnumObjectManagerObjects[]
+    const usedObjects = Object.keys(entityAttributesByEntity) as EntityName[]
 
-    usedObjects.forEach((object: EnumObjectManagerObjects) => {
+    usedObjects.forEach((object: EntityName) => {
       if (
         (entityAttributesByEntity[object] as ReturnType<typeof useEntityAttributes>)
           .formFieldAttributesLookup.value.size === 0

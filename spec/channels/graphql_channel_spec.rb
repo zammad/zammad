@@ -103,6 +103,20 @@ RSpec.describe GraphqlChannel, type: :channel do
     end
   end
 
+  it 'omits the setting document and variables from the action log', :aggregate_failures do
+    stub_connection sid: '123_456', current_user: create(:admin), still_authorized?: true, **own_origin
+    subscribe
+    allow(connection.logger).to receive(:debug)
+
+    query = 'mutation Rename($title: JSON!) { settingUpdate(name: "product_name", value: $title) { setting { name } } }'
+    perform :execute, operationName: 'Rename', query:, variables: { title: 'Oak Helpdesk' }
+
+    expect(Setting.get('product_name')).to eq('Oak Helpdesk')
+    expect(connection.logger).to have_received(:debug).with(%r{GraphqlChannel#execute}) do |message|
+      expect(message).to include('Rename', '[FILTERED]').and not_include('Oak Helpdesk', 'product_name')
+    end
+  end
+
   describe 'originating browser tab' do
     let(:captured) { {} }
 

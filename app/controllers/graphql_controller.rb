@@ -31,6 +31,14 @@ class GraphqlController < ApplicationController
 
   private
 
+  # Rails logs the filtered copy before controller callbacks run.
+  def process_action(*)
+    logged = request.filtered_parameters
+    Array.wrap(logged['_json'] || logged).each { |operation| Gql::OperationLogFilter.filter!(operation) }
+
+    super
+  end
+
   def multiplex
     queries = params[:_json].map do |param|
       {

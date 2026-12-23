@@ -1,6 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-import type { EnumObjectManagerObjects, FormUpdaterQuery } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
+import type { FormUpdaterQuery } from '#shared/graphql/types.ts'
 import type { EntityObject } from '#shared/types/entity.ts'
 import type { FormUpdaterOptions } from '#shared/types/form.ts'
 import type { ObjectLike } from '#shared/types/utils.ts'
@@ -129,12 +130,12 @@ export interface FormSchemaDOMElement extends FormSchemaLayoutBase {
 
 export interface FormSchemaFieldsForEntityAttributeScreen {
   screen: string
-  entity: EnumObjectManagerObjects
+  entity: EntityName
 }
 
 export type FormSchemaFieldEntityAttribute = SetRequired<Partial<FormSchemaField>, 'name'> & {
   screen?: string
-  entity: EnumObjectManagerObjects
+  entity: EntityName
 }
 
 export type FormSchemaLayout = FormSchemaComponent | FormSchemaDOMElement

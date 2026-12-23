@@ -381,11 +381,11 @@ msgstr ""
 msgid "%s required!"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:408
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:422
 msgid "%s result(s) selected"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:408
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:422
 msgid "%s result(s) selected, selection limit reached"
 msgstr ""
 
@@ -738,6 +738,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:30
 #: app/assets/javascripts/app/controllers/manage.coffee:52
 #: app/assets/javascripts/app/lib/app_post/content_translation_service/ai.coffee:5
+#: app/frontend/apps/desktop/pages/admin/categories.ts:9
 msgid "AI"
 msgstr ""
 
@@ -1171,7 +1172,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/integration/smime_list.jst.eco:15
 #: app/assets/javascripts/app/views/ssl_certificates_list.jst.eco:16
 #: app/frontend/apps/desktop/components/CommonTable/CommonSimpleTable.vue:101
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:399
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:413
 msgid "Actions"
 msgstr ""
 
@@ -1219,6 +1220,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/profile/password.jst.eco:29
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingOutOfOffice.vue:70
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:211
+#: app/frontend/shared/entities/text-module/attributes.ts:45
 #: db/seeds/object_manager_attributes.rb:1704
 msgid "Active"
 msgstr ""
@@ -1660,6 +1662,8 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_default_navbar.coffee:13
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/MenuContainer/AdminMenu/plugins/admin.ts:9
+#: app/frontend/apps/desktop/pages/admin/routes.ts:14
+#: app/frontend/apps/desktop/pages/admin/views/AdminLanding.vue:13
 msgid "Administration"
 msgstr ""
 
@@ -1769,7 +1773,7 @@ msgstr ""
 msgid "Alarm"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:409
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:423
 msgid "All %s result(s) selected"
 msgstr ""
 
@@ -1987,6 +1991,14 @@ msgstr ""
 #: app/assets/javascripts/app/views/integration/exchange_last_import.jst.eco:5
 #: app/assets/javascripts/app/views/integration/ldap_last_import.jst.eco:5
 msgid "An error occurred: %s"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:57
+msgid "An inactive group can no longer be selected for tickets, and agents no longer get access to its tickets through it."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:72
+msgid "An inactive text module is no longer offered to agents."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/ticket_link_add.coffee:79
@@ -3097,6 +3109,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/branding.coffee:3
 #: app/controllers/first_steps_controller.rb:50
+#: app/frontend/apps/desktop/pages/admin/views/Admin/plugins/branding.ts:8
 #: db/seeds/permissions.rb:197
 msgid "Branding"
 msgstr ""
@@ -3677,6 +3690,7 @@ msgid "Channel Distribution"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/manage.coffee:50
+#: app/frontend/apps/desktop/pages/admin/categories.ts:7
 msgid "Channels"
 msgstr ""
 
@@ -3986,14 +4000,14 @@ msgstr ""
 msgid "Clear recently closed"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonInputSearch/CommonInputSearch.vue:115
+#: app/frontend/apps/desktop/components/CommonInputSearch/CommonInputSearch.vue:120
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseSearch/KnowledgeBaseSearchResults.vue:134
 #: app/frontend/apps/mobile/components/CommonInputSearch/CommonInputSearch.vue:73
 msgid "Clear search"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonTable/CellContent/BulkCheckbox.vue:61
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:432
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:446
 #: app/frontend/apps/desktop/components/Form/fields/FieldAutoComplete/FieldAutoCompleteInput.vue:664
 #: app/frontend/apps/desktop/components/Form/fields/FieldSelect/FieldSelectInput.vue:267
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInput.vue:340
@@ -4054,10 +4068,13 @@ msgid "Clients"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_application_controller/table.coffee:671
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/AdminListPage.vue:75
 msgid "Clone"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_application_controller/table.coffee:681
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:50
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:66
 msgid "Clone: %s"
 msgstr ""
 
@@ -4070,6 +4087,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/widget/error_modal.coffee:4
 #: app/assets/javascripts/app/controllers/widget/import_result.coffee:4
 #: app/assets/javascripts/app/views/generic/ticket_duplicate_detection/warning.jst.eco:1
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/AdminListDescriptionFlyout.vue:20
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindowHeader.vue:72
 #: app/frontend/shared/form/i18n/locales.ts:102
 msgid "Close"
@@ -4480,6 +4498,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
 #: app/assets/javascripts/app/views/integration/placetel.jst.eco:34
+#: app/frontend/shared/entities/text-module/attributes.ts:24
 #: lib/excel_sheet/ai/analytics/with_usage.rb:39
 msgid "Content"
 msgstr ""
@@ -4810,6 +4829,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/widget/shared_draft.jst.eco:4
 #: app/frontend/apps/desktop/components/Form/fields/FieldGroupPermissions/FieldGroupPermissionsInput.vue:42
 #: app/frontend/apps/desktop/entities/user/composables/useUserCreate.ts:73
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/useAdminObjectFlyout.ts:43
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerCreate/KnowledgeBaseAnswerCreateContent.vue:252
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseCategoryFlyout/KnowledgeBaseCategoryFlyout.vue:192
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingNewAccessTokenFlyout.vue:114
@@ -4846,6 +4866,10 @@ msgstr ""
 msgid "Create a Test Ticket"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:69
+msgid "Create a group to get started."
+msgstr ""
+
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarChecklist/TicketSidebarChecklistContent/ChecklistItems.vue:210
 msgid "Create a new checklist item"
 msgstr ""
@@ -4862,6 +4886,10 @@ msgstr ""
 #: app/assets/javascripts/app/views/widget/shared_draft.jst.eco:4
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSharedDraftStart/TicketSidebarSharedDraftStartContent.vue:162
 msgid "Create a shared draft"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:83
+msgid "Create a text module to answer faster with prepared texts."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/knowledge_base/reader_controller.coffee:205
@@ -5138,7 +5166,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:145
 #: app/frontend/apps/desktop/components/AiAgent/AiAgentPopoverWithTrigger.vue:27
-#: app/frontend/apps/desktop/components/Ticket/TicketListTable.vue:293
+#: app/frontend/apps/desktop/components/Ticket/TicketListTable.vue:294
 #: app/frontend/apps/mobile/components/Ticket/TicketItem.vue:35
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/TicketViewersDialog.vue:41
 msgid "Currently processing this ticket…"
@@ -6346,6 +6374,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/telegram/index.jst.eco:38
 #: app/assets/javascripts/app/views/whatsapp/index.jst.eco:45
 #: app/assets/javascripts/app/views/widget/text_module.jst.eco:13
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/AdminListPage.vue:86
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSharedDraftFlyout.vue:226
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/delete.ts:11
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:151
@@ -6488,6 +6517,10 @@ msgstr ""
 msgid "Delete table"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:57
+msgid "Delete text module"
+msgstr ""
+
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTokenAccess.vue:118
 msgid "Delete this access token"
 msgstr ""
@@ -6567,6 +6600,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/sla/index.jst.eco:8
 #: app/assets/javascripts/app/views/translation/index.jst.eco:9
 #: app/frontend/apps/desktop/components/CommonCalendarPreviewFlyout/CommonCalendarPreviewFlyoutEvent.vue:56
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/AdminListPage.vue:116
 msgid "Description"
 msgstr ""
 
@@ -6863,6 +6897,10 @@ msgstr ""
 msgid "Do you really want to delete \"%s\"?"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:59
+msgid "Do you really want to delete the text module \"%s\"? Agents can no longer insert it into replies. Replies which already contain its text stay as they are."
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:127
 msgid "Do you really want to delete this draft?"
 msgstr ""
@@ -7134,6 +7172,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/telegram/index.jst.eco:44
 #: app/assets/javascripts/app/views/whatsapp/index.jst.eco:51
 #: app/assets/javascripts/app/views/widget/text_module.jst.eco:11
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/AdminListPage.vue:67
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/edit.ts:13
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:160
 #: app/frontend/apps/desktop/pages/user/components/UserDetailTopBar/actions/edit.ts:10
@@ -7197,6 +7236,10 @@ msgstr ""
 msgid "Edit customer"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:65
+msgid "Edit group"
+msgstr ""
+
 #: app/assets/javascripts/app/views/ticket_zoom/sidebar_checklist/show_row.jst.eco:32
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarChecklist/TicketSidebarChecklistContent/ChecklistItem.vue:67
 msgid "Edit item"
@@ -7228,6 +7271,10 @@ msgstr ""
 
 #: app/frontend/apps/desktop/entities/two-factor-configuration/plugins/security-keys.ts:20
 msgid "Edit security keys"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:79
+msgid "Edit text module"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/components/TopBarHeaderCompact.vue:115
@@ -9245,6 +9292,14 @@ msgstr ""
 msgid "Group Filter"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:66
+msgid "Group could not be created."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:67
+msgid "Group could not be updated."
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/_integration/ldap.coffee:560
 msgid "Group information could not be retrieved, please check your bind user permissions."
 msgstr ""
@@ -9289,15 +9344,22 @@ msgstr ""
 #: app/assets/javascripts/app/views/import/freshdesk.jst.eco:67
 #: app/assets/javascripts/app/views/import/kayako.jst.eco:71
 #: app/assets/javascripts/app/views/import/zendesk.jst.eco:69
+#: app/frontend/apps/desktop/pages/admin/views/Admin/plugins/groups.ts:8
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:21
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/freshdesk.ts:15
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/kayako.ts:15
 #: app/frontend/apps/desktop/pages/guided-setup/components/GuidedSetupImport/GuidedSetupImportSource/plugins/zendesk.ts:15
+#: app/frontend/shared/entities/text-module/attributes.ts:31
 #: db/seeds/permissions.rb:17
 msgid "Groups"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/group.coffee:30
 msgid "Groups are …"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:54
+msgid "Groups sort tickets and decide which agents can see and work on them. Every ticket belongs to exactly one group."
 msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/content_translation_service/deepl.coffee:17
@@ -10013,6 +10075,7 @@ msgstr ""
 msgid "In the trigger context, the last article will always be the one that activated the trigger."
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/AdminListTable.vue:104
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingOutOfOffice.vue:74
 msgid "Inactive"
 msgstr ""
@@ -10703,6 +10766,7 @@ msgid "Keyboard shortcuts"
 msgstr ""
 
 #: app/assets/javascripts/app/models/text_module.coffee:7
+#: app/frontend/shared/entities/text-module/attributes.ts:17
 msgid "Keywords"
 msgstr ""
 
@@ -11307,6 +11371,7 @@ msgstr ""
 msgid "Loading content"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/components/AdminSettingsPage/useAdminSettings.ts:48
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingCalendar.vue:158
 #: app/views/init/spinner-loading.html.erb:264
 msgid "Loading failed, please try again later."
@@ -11507,6 +11572,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/manage.coffee:20
 #: app/assets/javascripts/app/views/object_manager/index.jst.eco:85
+#: app/frontend/apps/desktop/pages/admin/categories.ts:6
 msgid "Manage"
 msgstr ""
 
@@ -12503,6 +12569,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSharedDraftFlyout.vue:180
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoit/IdoitFlyout/IdoitObjectList.vue:20
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSharedDraftStart/TicketSidebarSharedDraftStartContent.vue:163
+#: app/frontend/shared/entities/text-module/attributes.ts:10
 #: db/seeds/object_manager_attributes.rb:1744
 #: public/assets/form/form.js:24
 msgid "Name"
@@ -12772,6 +12839,10 @@ msgstr ""
 msgid "New desktop BETA UI"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:63
+msgid "New group"
+msgstr ""
+
 #: app/frontend/apps/desktop/components/UserTaskbarTabs/KnowledgeBase/KnowledgeBaseAnswerCreate.vue:30
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerCreate/KnowledgeBaseAnswerCreateContent.vue:93
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerCreate/KnowledgeBaseAnswerCreateHeader.vue:107
@@ -12806,6 +12877,7 @@ msgid "New tags strategy"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/text_module.coffee:40
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:77
 msgid "New text module"
 msgstr ""
 
@@ -13081,7 +13153,7 @@ msgstr ""
 msgid "No editable knowledge base categories available."
 msgstr ""
 
-#: app/controllers/users_controller.rb:273
+#: app/controllers/users_controller.rb:275
 msgid "No email!"
 msgstr ""
 
@@ -13122,6 +13194,10 @@ msgstr ""
 msgid "No folders were found for the given user credentials."
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:68
+msgid "No groups yet"
+msgstr ""
+
 #: app/services/service/system/import/check_status.rb:39
 msgid "No import in progress."
 msgstr ""
@@ -13154,6 +13230,10 @@ msgstr ""
 
 #: app/assets/javascripts/app/views/ticket_overview/batch_overlay_macro.jst.eco:4
 msgid "No macros available."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/AdminListPage.vue:170
+msgid "No matching entries"
 msgstr ""
 
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:57
@@ -13267,7 +13347,7 @@ msgstr ""
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
 #: app/controllers/tickets_controller.rb:469
-#: app/controllers/users_controller.rb:581
+#: app/controllers/users_controller.rb:583
 msgid "No source data submitted!"
 msgstr ""
 
@@ -13299,11 +13379,15 @@ msgstr ""
 msgid "No template created yet."
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:82
+msgid "No text modules yet"
+msgstr ""
+
 #: app/frontend/apps/desktop/pages/ticket-overviews/components/TicketList.vue:433
 msgid "No tickets in this state."
 msgstr ""
 
-#: app/controllers/users_controller.rb:258
+#: app/controllers/users_controller.rb:260
 msgid "No token!"
 msgstr ""
 
@@ -13429,7 +13513,7 @@ msgstr ""
 msgid "Not authorized"
 msgstr ""
 
-#: app/controllers/settings_controller.rb:18
+#: app/controllers/settings_controller.rb:20
 msgid "Not authorized (feature not possible)"
 msgstr ""
 
@@ -13440,6 +13524,10 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/knowledge_base/reader_controller.coffee:203
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/KnowledgeBaseAnswerTopBarHeader.vue:108
 msgid "Not available in selected language"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminLanding.vue:16
+msgid "Not available in the new interface yet"
 msgstr ""
 
 #: app/assets/javascripts/app/views/cti/not_configured.jst.eco:3
@@ -13493,6 +13581,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/integration/sipgate.jst.eco:47
 #: app/frontend/apps/desktop/components/Ticket/TicketBulkEditFlyout/TicketBulkEditFlyout.vue:104
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/article-type/plugins/note.ts:7
+#: app/frontend/shared/entities/text-module/attributes.ts:38
 #: app/frontend/shared/entities/ticket-article/action/plugins/note.ts:14
 #: db/seeds/object_manager_attributes.rb:1568
 msgid "Note"
@@ -13877,7 +13966,7 @@ msgstr ""
 msgid "Only the 20 most recent records are displayed. Download to view the full list."
 msgstr ""
 
-#: app/controllers/settings_controller.rb:32
+#: app/controllers/settings_controller.rb:34
 msgid "Only the product logo can be updated with an image."
 msgstr ""
 
@@ -13933,6 +14022,10 @@ msgstr ""
 msgid "Open Tickets"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminLanding.vue:24
+msgid "Open administration"
+msgstr ""
+
 #: app/models/system_report/plugin/entities/ticket.rb:4
 msgid "Open and closed tickets ratio (ticket counts based on state)"
 msgstr ""
@@ -13958,6 +14051,10 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/knowledge_base/agent_controller.coffee:265
 msgid "Open in primary locale"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/components/AdminSettingsPage/AdminSettingItem.vue:200
+msgid "Open in the classic interface"
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonInlineEdit/CommonInlineEdit.vue:73
@@ -14897,13 +14994,13 @@ msgstr ""
 msgid "Please provide a recipient in \"TO\" or \"CC\"."
 msgstr ""
 
-#: app/controllers/users_controller.rb:369
+#: app/controllers/users_controller.rb:371
 msgid "Please provide your current password."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:105
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:87
-#: app/controllers/users_controller.rb:374
+#: app/controllers/users_controller.rb:376
 msgid "Please provide your new password."
 msgstr ""
 
@@ -15147,7 +15244,7 @@ msgstr ""
 msgid "Priority"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Ticket/TicketListTable.vue:138
+#: app/frontend/apps/desktop/components/Ticket/TicketListTable.vue:139
 msgid "Priority icon"
 msgstr ""
 
@@ -16511,6 +16608,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/time_accounting/settings.jst.eco:38
 #: app/assets/javascripts/app/views/time_accounting/types.jst.eco:9
 #: app/assets/javascripts/app/views/widget/text_module.jst.eco:22
+#: app/frontend/apps/desktop/pages/admin/components/AdminSettingsPage/AdminSettingItem.vue:194
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseSortingBar.vue:86
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingAvatarCameraFlyout.vue:117
 #: app/frontend/apps/desktop/pages/personal-setting/components/PersonalSettingAvatarCropImageFlyout.vue:44
@@ -16824,6 +16922,10 @@ msgstr ""
 msgid "Search for…"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminGroups.vue:62
+msgid "Search groups…"
+msgstr ""
+
 #: app/frontend/shared/components/Form/fields/FieldRecipient/features/setAutoCompleteBehavior.ts:35
 msgid "Search or enter email address…"
 msgstr ""
@@ -16892,6 +16994,10 @@ msgstr ""
 msgid "Search result value key \"%s\" was not found."
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:76
+msgid "Search text modules…"
+msgstr ""
+
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseTopBarHeader/TopBarHeaderRow.vue:79
 msgid "Search the knowledge base"
 msgstr ""
@@ -16919,7 +17025,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/widget/link/kb_answer.coffee:419
 #: app/assets/javascripts/app/views/generic/icon_picker.jst.eco:9
 #: app/assets/javascripts/app/views/translation/form.jst.eco:7
-#: app/frontend/apps/desktop/components/CommonInputSearch/CommonInputSearch.vue:24
+#: app/frontend/apps/desktop/components/CommonInputSearch/CommonInputSearch.vue:28
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoit/IdoitFlyout.vue:122
 #: app/frontend/apps/mobile/components/CommonInputSearch/CommonInputSearch.vue:27
 #: app/frontend/apps/mobile/pages/home/views/Home.vue:63
@@ -17076,11 +17182,11 @@ msgstr ""
 msgid "Seems like you haven't turned on any of the chat topics yet?"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:311
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:325
 msgid "Select"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:422
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:436
 msgid "Select %s result(s)"
 msgstr ""
 
@@ -17101,7 +17207,7 @@ msgstr ""
 msgid "Select Template"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:423
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:437
 msgid "Select all %s results"
 msgstr ""
 
@@ -17569,6 +17675,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/integration/idoit.jst.eco:2
 #: app/assets/javascripts/app/views/telegram/bot_add.jst.eco:15
 #: app/assets/javascripts/app/views/telegram/bot_edit.jst.eco:12
+#: app/frontend/apps/desktop/pages/admin/categories.ts:8
 #: app/frontend/apps/desktop/pages/chat/components/ChatNoTopics.vue:38
 #: app/frontend/apps/desktop/pages/chat/views/Chat.vue:74
 msgid "Settings"
@@ -18119,11 +18226,11 @@ msgstr ""
 msgid "Sort alphabetically"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:280
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:294
 msgid "Sort by %s ascending"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:284
+#: app/frontend/apps/desktop/components/CommonTable/TableHeader.vue:298
 msgid "Sort by %s descending"
 msgstr ""
 
@@ -18350,7 +18457,7 @@ msgstr ""
 msgid "State"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/Ticket/TicketListTable.vue:154
+#: app/frontend/apps/desktop/components/Ticket/TicketListTable.vue:155
 msgid "State icon"
 msgstr ""
 
@@ -18690,6 +18797,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/manage.coffee:53
 #: app/assets/javascripts/app/views/generic/history.jst.eco:26
 #: app/frontend/apps/desktop/components/CommonHistoryFlyout/useHistoryEvents.ts:35
+#: app/frontend/apps/desktop/pages/admin/categories.ts:10
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:165
 #: db/seeds/permissions.rb:209
 #: db/seeds/ticket_article_senders.rb:5
@@ -18943,8 +19051,30 @@ msgstr ""
 msgid "Text module"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:80
+msgid "Text module could not be created."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:62
+msgid "Text module could not be deleted."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:81
+msgid "Text module could not be updated."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:61
+msgid "Text module has been deleted."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/Admin/plugins/textModules.ts:8
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:70
 #: app/frontend/shared/components/Form/fields/FieldEditor/extensions/TextModuleSuggestion.ts:76
 msgid "Text modules"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/AdminTextModules.vue:70
+msgid "Text modules are prepared texts that agents insert into a reply by typing :: and a keyword. They can contain variables, like the name of the customer."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/text_module.coffee:36
@@ -19463,7 +19593,7 @@ msgid "The conversation could not be loaded."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/password_check.coffee:45
-#: app/controllers/users_controller.rb:389
+#: app/controllers/users_controller.rb:391
 #: app/graphql/gql/mutations/user/current/change_password.rb:29
 msgid "The current password you provided is incorrect."
 msgstr ""
@@ -19874,6 +20004,10 @@ msgstr ""
 msgid "The parent denies this role access."
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/AdminLanding.vue:19
+msgid "The parts of the administration you have access to are still in the classic interface."
+msgstr ""
+
 #: app/assets/javascripts/app/controllers/_profile/password.coffee:225
 #: app/assets/javascripts/app/controllers/password_reset_verify.coffee:135
 msgid "The password could not be set. Please contact your administrator."
@@ -20052,7 +20186,7 @@ msgstr ""
 msgid "The required PGP passphrase is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:682
+#: app/controllers/users_controller.rb:684
 #: app/services/service/user/add_first_admin.rb:16
 msgid "The required attribute 'email' is missing."
 msgstr ""
@@ -20127,7 +20261,7 @@ msgstr ""
 msgid "The required parameter 'group_id' is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:522
+#: app/controllers/users_controller.rb:524
 msgid "The required parameter 'id' is missing."
 msgstr ""
 
@@ -20159,7 +20293,7 @@ msgstr ""
 msgid "The required parameter 'params' is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:417
+#: app/controllers/users_controller.rb:419
 msgid "The required parameter 'password' is missing."
 msgstr ""
 
@@ -20175,7 +20309,7 @@ msgstr ""
 msgid "The required parameter 'permission' is missing."
 msgstr ""
 
-#: app/controllers/users_controller.rb:675
+#: app/controllers/users_controller.rb:677
 msgid "The required parameter 'signup' is missing."
 msgstr ""
 
@@ -20281,6 +20415,18 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/login.coffee:31
 #: app/frontend/apps/mobile/pages/authentication/views/Login.vue:40
 msgid "The session is no longer valid. Please log in again."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/components/AdminSettingsPage/AdminSettingItem.vue:84
+msgid "The setting \"%s\" could not be saved."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/components/AdminSettingsPage/AdminSettingItem.vue:104
+msgid "The setting \"%s\" could not be saved: %s"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/components/AdminSettingsPage/AdminSettingItem.vue:118
+msgid "The setting \"%s\" has been saved."
 msgstr ""
 
 #: app/models/store/file.rb:20
@@ -20428,6 +20574,10 @@ msgstr ""
 msgid "The text defines the instruction for the AI agent. It is used to guide it and tell it what to do."
 msgstr ""
 
+#: app/graphql/gql/types/input/text_module_input_type.rb:23
+msgid "The text module can only be limited to groups."
+msgstr ""
+
 #: app/controllers/ai_assistance_controller.rb:12
 msgid "The text tool with the given ID could not be found."
 msgstr ""
@@ -20515,12 +20665,12 @@ msgstr ""
 msgid "The type of the private key is wrong."
 msgstr ""
 
-#: app/controllers/settings_controller.rb:50
+#: app/controllers/settings_controller.rb:52
 #: app/services/service/system/set_system_information.rb:60
 msgid "The uploaded file is not a supported image or its dimensions are too large."
 msgstr ""
 
-#: app/controllers/settings_controller.rb:48
+#: app/controllers/settings_controller.rb:50
 msgid "The uploaded image could not be processed. Need data:image in logo or logo_resize param."
 msgstr ""
 
@@ -21234,6 +21384,14 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_integration/placetel.coffee:6
 #: app/assets/javascripts/app/controllers/_integration/sipgate_io.coffee:6
 msgid "This service shows you contacts of incoming calls and a caller list in realtime."
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/components/AdminSettingsPage/AdminSettingItem.vue:198
+msgid "This setting can only be changed in the classic interface for now."
+msgstr ""
+
+#: app/services/service/setting/update.rb:19
+msgid "This setting cannot be changed in this system."
 msgstr ""
 
 #: db/seeds/settings.rb:7128
@@ -22274,6 +22432,10 @@ msgstr ""
 msgid "Try New BETA UI"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/AdminListPage.vue:174
+msgid "Try a different search term."
+msgstr ""
+
 #: app/frontend/apps/desktop/pages/authentication/views/PasswordReset.vue:131
 #: app/frontend/apps/desktop/pages/chat/components/ChatSettingsFlyout.vue:265
 #: app/frontend/apps/desktop/pages/chat/components/ChatWindow.vue:317
@@ -22685,6 +22847,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/ticket_zoom/attribute_bar.jst.eco:66
 #: app/assets/javascripts/app/views/widget/shared_draft.jst.eco:9
 #: app/frontend/apps/desktop/components/CommonFlyout/CommonFlyoutActionFooter.vue:9
+#: app/frontend/apps/desktop/pages/admin/components/AdminListPage/useAdminObjectFlyout.ts:43
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseAnswerEdit/KnowledgeBaseAnswerEditContent.vue:702
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseCategoryFlyout/KnowledgeBaseCategoryFlyout.vue:192
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseEditFlyout/KnowledgeBaseEditFlyout.vue:131
@@ -22828,6 +22991,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/user.coffee:26
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswerTable.vue:51
 #: app/frontend/shared/entities/organization/attributes.ts:38
+#: app/frontend/shared/entities/text-module/attributes.ts:52
 #: app/frontend/shared/entities/ticket/attributes.ts:120
 #: app/frontend/shared/entities/user/attributes.ts:41
 #: app/graphql/gql/types/overview_type.rb:111
@@ -24163,7 +24327,7 @@ msgstr ""
 msgid "You do not have permission to update"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/CommonAdvancedTable.vue:465
+#: app/frontend/apps/desktop/components/CommonTable/CommonAdvancedTable.vue:469
 msgid "You don't have more items to load."
 msgstr ""
 
@@ -24300,7 +24464,7 @@ msgstr ""
 msgid "You need to subscribe to at least one topic in the settings to enable chat availability."
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonTable/CommonAdvancedTable.vue:461
+#: app/frontend/apps/desktop/components/CommonTable/CommonAdvancedTable.vue:465
 msgid "You reached the table limit of %s items (%s remaining)."
 msgstr ""
 
@@ -24679,6 +24843,10 @@ msgstr ""
 #: app/assets/javascripts/app/views/generic/sla_times.jst.eco:41
 #: app/assets/javascripts/app/views/sla/index.jst.eco:45
 msgid "between agent updates"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/Admin/plugins/branding.ts:11
+msgid "branding,product name,organization,logo,locale,timezone,date format"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/cti.coffee:163
@@ -25095,6 +25263,10 @@ msgstr ""
 
 #: app/controllers/integration/pgp_controller.rb:48
 msgid "gpg (GnuPG) 2.2.0 or newer is required"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/Admin/plugins/groups.ts:11
+msgid "groups,group,email address,signature,follow-up"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/pretty_date.coffee:98
@@ -25887,6 +26059,7 @@ msgstr ""
 msgid "run macro"
 msgstr ""
 
+#: app/frontend/apps/desktop/pages/admin/views/Admin.vue:32
 #: app/frontend/apps/desktop/pages/ticket-overviews/views/TicketOverviews.vue:160
 msgid "second level navigation sidebar"
 msgstr ""
@@ -26045,6 +26218,10 @@ msgstr ""
 
 #: db/seeds/ticket_article_types.rb:15
 msgid "telegram personal-message"
+msgstr ""
+
+#: app/frontend/apps/desktop/pages/admin/views/Admin/plugins/textModules.ts:11
+msgid "text modules,text module,snippets,templates,placeholders"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/appearance.ts:25

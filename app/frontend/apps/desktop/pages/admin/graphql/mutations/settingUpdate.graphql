@@ -1,0 +1,11 @@
+mutation settingUpdate($name: String!, $value: JSON!) {
+  settingUpdate(name: $name, value: $value) {
+    setting {
+      id
+      value
+    }
+    errors {
+      ...errors
+    }
+  }
+}

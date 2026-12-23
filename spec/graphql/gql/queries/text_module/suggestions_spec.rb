@@ -143,6 +143,29 @@ RSpec.describe Gql::Queries::TextModule::Suggestions, authenticated_as: :agent, 
     it_behaves_like 'graphql responds with error if unauthenticated'
   end
 
+  context 'when an agent asks for the group names' do
+    let(:group) { create(:group) }
+    let(:agent) { create(:agent, groups: [group]) }
+    let(:query) do
+      <<~QUERY
+        query textModuleSuggestions($query: String!) {
+          textModuleSuggestions(query: $query) {
+            groupNames
+          }
+        }
+      QUERY
+    end
+
+    before do
+      create(:text_module, name: 'GroupProbe', keywords: 'GroupProbe', groups: [group, create(:group)])
+      gql.execute(query, variables: { query: 'GroupProbe' })
+    end
+
+    it 'leaves them out' do
+      expect(gql.result.data).to eq([{ 'groupNames' => nil }])
+    end
+  end
+
   context 'when a text module uses a setting that is not sent to the frontend' do
     let(:group) { create(:group) }
     let(:agent) { create(:agent, groups: [group]) }

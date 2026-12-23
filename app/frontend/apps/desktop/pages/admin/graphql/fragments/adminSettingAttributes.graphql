@@ -1,0 +1,16 @@
+fragment adminSettingAttributes on Setting {
+  id
+  name
+  area
+  title
+  description
+  value
+  attributes {
+    name
+    display
+    dataType
+    dataOption
+    isInternal
+    screens
+  }
+}

@@ -1,0 +1,27 @@
+query textModuleList(
+  $search: String
+  $orderBy: String
+  $orderDirection: EnumOrderDirection
+  $cursor: String
+  $pageSize: Int = 30
+) {
+  textModuleList(
+    search: $search
+    orderBy: $orderBy
+    orderDirection: $orderDirection
+    after: $cursor
+    first: $pageSize
+  ) {
+    totalCount
+    edges {
+      node {
+        ...adminTextModuleAttributes
+      }
+      cursor
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+  }
+}

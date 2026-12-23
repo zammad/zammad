@@ -40,6 +40,7 @@ const { goToItem, goToItemLinkColumn, loadMore, resort, storageKeyId } = useList
 
     <div v-else-if="items.length">
       <CommonAdvancedTable
+        highlight-current-row
         :caption="caption"
         :entity="EnumObjectManagerObjects.Organization"
         :headers="headers"

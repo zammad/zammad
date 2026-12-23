@@ -1,0 +1,5 @@
+query settings($area: String) {
+  settings(area: $area) {
+    ...adminSettingAttributes
+  }
+}

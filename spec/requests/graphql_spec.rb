@@ -51,6 +51,39 @@ RSpec.describe 'GraphQL', type: :request do
     end
   end
 
+  describe 'logging setting updates', :aggregate_failures do
+    before do
+      authenticated_as(create(:admin, :with_valid_password), via: :browser)
+      allow(Rails.logger).to receive(:info)
+    end
+
+    it 'keeps the operation name and hides the setting value regardless of the variable name' do
+      query = <<~GRAPHQL
+        mutation Rename($title: JSON!) {
+          settingUpdate(name: "product_name", value: $title) { setting { name } }
+        }
+      GRAPHQL
+
+      post '/graphql', params: { operationName: 'Rename', query:, variables: { title: 'Acorn Helpdesk' } }, as: :json
+
+      expect(Setting.get('product_name')).to eq('Acorn Helpdesk')
+      expect(Rails.logger).to have_received(:info).with(%r{Parameters:}) do |message|
+        expect(message).to include('Rename', '[FILTERED]').and not_include('Acorn Helpdesk')
+      end
+    end
+
+    it 'hides inline values without hiding other operations in the batch' do
+      update = 'mutation { settingUpdate(name: "product_name", value: "Maple Helpdesk") { setting { name } } }'
+
+      post '/graphql', params: [{ query: '{ __typename }' }, { query: update }], as: :json
+
+      expect(Setting.get('product_name')).to eq('Maple Helpdesk')
+      expect(Rails.logger).to have_received(:info).with(%r{Parameters:}) do |message|
+        expect(message).to include('__typename', '[FILTERED]').and not_include('Maple Helpdesk')
+      end
+    end
+  end
+
   describe 'originating browser tab' do
     let(:headers) { { 'X-Zammad-Browser-Tab-Id' => 'tab-a', 'X-Zammad-Skip-Subscriptions' => 'ticketUpdates,userCurrentTaskbarItemStateUpdates' } }
 

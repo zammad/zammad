@@ -26,10 +26,10 @@ import { useNotifications } from '#shared/components/CommonNotifications/useNoti
 import { useEntityAttributeFormFields } from '#shared/entities/core/attributes/composables/useEntityAttributeFormFields.ts'
 import { useEntityAttributeLoadFormFields } from '#shared/entities/core/attributes/composables/useEntityAttributeLoadFormFields.ts'
 import { flattenObjectAttributeValues } from '#shared/entities/core/attributes/utils.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
 import UserError from '#shared/errors/UserError.ts'
 import { extractEntityIds } from '#shared/form/utils/entity.ts'
 import type {
-  EnumObjectManagerObjects,
   EnumFormUpdaterId,
   FormUpdaterRelationField,
   FormUpdaterQuery,
@@ -1518,9 +1518,9 @@ if (props.schema) {
       fixedAndSkippedFields.push(...props.entityAttributeSkippedFields)
     }
 
-    const entityAttributeEntities: EnumObjectManagerObjects[] = []
+    const entityAttributeEntities: EntityName[] = []
 
-    const addEntityAttributeEntity = (entity: EnumObjectManagerObjects) => {
+    const addEntityAttributeEntity = (entity: EntityName) => {
       if (entityAttributeEntities.includes(entity)) return
 
       entityAttributeEntities.push(entity)

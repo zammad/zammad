@@ -500,6 +500,11 @@ Zammad/EnsuresTimeZoneAtSpecTopLevel:
   Include:
     - "spec/system/**/*.rb"
 
+Zammad/QualifyShadowedModel:
+  Enabled: true
+  Include:
+    - "app/**/*.rb"
+
 Zammad/GraphqlAuthorizeAllowPublicAccess:
   Enabled: true
   Include:

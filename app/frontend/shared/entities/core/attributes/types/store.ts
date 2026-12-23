@@ -1,6 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import type { FormSchemaField } from '#shared/components/Form/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
 import type {
   EnumObjectManagerObjects,
   ObjectManagerFrontendAttribute,
@@ -27,7 +28,7 @@ export interface EntityAttribute extends ObjectManagerFrontendAttribute {
 }
 
 export interface EntityClientAttributes {
-  name: EnumObjectManagerObjects
+  name: EntityName
   attributes: EntityAttribute[]
 }
 

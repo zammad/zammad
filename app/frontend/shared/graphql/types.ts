@@ -955,6 +955,91 @@ export type UserHistoryQuery = { userHistory: Array<{ __typename: 'HistoryGroup'
           | { __typename: 'User', id: string, fullname: string | null | undefined }
          }> }> }> };
 
+export type AdminGroupAttributesFragment = { __typename: 'Group', id: string, name: string | null | undefined, nameLast: string | null | undefined, parentId: number | null | undefined, active: boolean, note: string | null | undefined, assignmentTimeout: number | null | undefined, followUpPossible: string | null | undefined, followUpAssignment: boolean | null | undefined, reopenTimeInDays: number | null | undefined, emailAddressId: number | null | undefined, signatureId: number | null | undefined, sharedDrafts: boolean | null | undefined, summaryGeneration: Types.EnumTicketSummaryGeneration | null | undefined, updatedAt: string, objectAttributeValues: Array<{ __typename: 'ObjectAttributeValue', value: any, renderedLink: string | null | undefined, attribute: { __typename: 'ObjectManagerFrontendAttribute', name: string, display: string } }> | null | undefined };
+
+export type AdminSettingAttributesFragment = { __typename: 'Setting', id: string, name: string, area: string, title: string, description: string | null | undefined, value: any, attributes: Array<{ __typename: 'ObjectManagerFrontendAttribute', name: string, display: string, dataType: string, dataOption: any, isInternal: boolean, screens: any }> | null | undefined };
+
+export type AdminTextModuleAttributesFragment = { __typename: 'TextModule', id: string, name: string, keywords: string | null | undefined, content: string | null | undefined, note: string | null | undefined, active: boolean, groupIds: Array<number> | null | undefined, groupNames: Array<string> | null | undefined, updatedAt: string };
+
+export type GroupAddMutationVariables = Exact<{
+  input: Types.GroupInput;
+}>;
+
+
+export type GroupAddMutation = { groupAdd: { __typename: 'GroupAddPayload', group: { __typename: 'Group', id: string, name: string | null | undefined, nameLast: string | null | undefined, parentId: number | null | undefined, active: boolean, note: string | null | undefined, assignmentTimeout: number | null | undefined, followUpPossible: string | null | undefined, followUpAssignment: boolean | null | undefined, reopenTimeInDays: number | null | undefined, emailAddressId: number | null | undefined, signatureId: number | null | undefined, sharedDrafts: boolean | null | undefined, summaryGeneration: Types.EnumTicketSummaryGeneration | null | undefined, updatedAt: string, objectAttributeValues: Array<{ __typename: 'ObjectAttributeValue', value: any, renderedLink: string | null | undefined, attribute: { __typename: 'ObjectManagerFrontendAttribute', name: string, display: string } }> | null | undefined } | null | undefined, errors: Array<{ __typename: 'UserError', message: string, messagePlaceholder: Array<string> | null | undefined, field: string | null | undefined, exception: Types.EnumUserErrorException | null | undefined }> | null | undefined } | null | undefined };
+
+export type GroupUpdateMutationVariables = Exact<{
+  id: string | number;
+  input: Types.GroupInput;
+}>;
+
+
+export type GroupUpdateMutation = { groupUpdate: { __typename: 'GroupUpdatePayload', group: { __typename: 'Group', id: string, name: string | null | undefined, nameLast: string | null | undefined, parentId: number | null | undefined, active: boolean, note: string | null | undefined, assignmentTimeout: number | null | undefined, followUpPossible: string | null | undefined, followUpAssignment: boolean | null | undefined, reopenTimeInDays: number | null | undefined, emailAddressId: number | null | undefined, signatureId: number | null | undefined, sharedDrafts: boolean | null | undefined, summaryGeneration: Types.EnumTicketSummaryGeneration | null | undefined, updatedAt: string, objectAttributeValues: Array<{ __typename: 'ObjectAttributeValue', value: any, renderedLink: string | null | undefined, attribute: { __typename: 'ObjectManagerFrontendAttribute', name: string, display: string } }> | null | undefined } | null | undefined, errors: Array<{ __typename: 'UserError', message: string, messagePlaceholder: Array<string> | null | undefined, field: string | null | undefined, exception: Types.EnumUserErrorException | null | undefined }> | null | undefined } | null | undefined };
+
+export type SettingUpdateMutationVariables = Exact<{
+  name: string;
+  value: any;
+}>;
+
+
+export type SettingUpdateMutation = { settingUpdate: { __typename: 'SettingUpdatePayload', setting: { __typename: 'Setting', id: string, value: any } | null | undefined, errors: Array<{ __typename: 'UserError', message: string, messagePlaceholder: Array<string> | null | undefined, field: string | null | undefined, exception: Types.EnumUserErrorException | null | undefined }> | null | undefined } | null | undefined };
+
+export type TextModuleAddMutationVariables = Exact<{
+  input: Types.TextModuleInput;
+}>;
+
+
+export type TextModuleAddMutation = { textModuleAdd: { __typename: 'TextModuleAddPayload', textModule: { __typename: 'TextModule', id: string, name: string, keywords: string | null | undefined, content: string | null | undefined, note: string | null | undefined, active: boolean, groupIds: Array<number> | null | undefined, groupNames: Array<string> | null | undefined, updatedAt: string } | null | undefined, errors: Array<{ __typename: 'UserError', message: string, messagePlaceholder: Array<string> | null | undefined, field: string | null | undefined, exception: Types.EnumUserErrorException | null | undefined }> | null | undefined } | null | undefined };
+
+export type TextModuleDeleteMutationVariables = Exact<{
+  id: string | number;
+}>;
+
+
+export type TextModuleDeleteMutation = { textModuleDelete: { __typename: 'TextModuleDeletePayload', success: boolean | null | undefined, errors: Array<{ __typename: 'UserError', message: string, messagePlaceholder: Array<string> | null | undefined, field: string | null | undefined, exception: Types.EnumUserErrorException | null | undefined }> | null | undefined } | null | undefined };
+
+export type TextModuleUpdateMutationVariables = Exact<{
+  id: string | number;
+  input: Types.TextModuleInput;
+}>;
+
+
+export type TextModuleUpdateMutation = { textModuleUpdate: { __typename: 'TextModuleUpdatePayload', textModule: { __typename: 'TextModule', id: string, name: string, keywords: string | null | undefined, content: string | null | undefined, note: string | null | undefined, active: boolean, groupIds: Array<number> | null | undefined, groupNames: Array<string> | null | undefined, updatedAt: string } | null | undefined, errors: Array<{ __typename: 'UserError', message: string, messagePlaceholder: Array<string> | null | undefined, field: string | null | undefined, exception: Types.EnumUserErrorException | null | undefined }> | null | undefined } | null | undefined };
+
+export type GroupListQueryVariables = Exact<{
+  search?: string | null | undefined;
+  orderBy?: string | null | undefined;
+  orderDirection?: Types.EnumOrderDirection | null | undefined;
+  cursor?: string | null | undefined;
+  pageSize?: number | null | undefined;
+}>;
+
+
+export type GroupListQuery = { groupList: { __typename: 'GroupConnection', totalCount: number, edges: Array<{ __typename: 'GroupEdge', cursor: string, node: { __typename: 'Group', id: string, name: string | null | undefined, nameLast: string | null | undefined, parentId: number | null | undefined, active: boolean, note: string | null | undefined, assignmentTimeout: number | null | undefined, followUpPossible: string | null | undefined, followUpAssignment: boolean | null | undefined, reopenTimeInDays: number | null | undefined, emailAddressId: number | null | undefined, signatureId: number | null | undefined, sharedDrafts: boolean | null | undefined, summaryGeneration: Types.EnumTicketSummaryGeneration | null | undefined, updatedAt: string, objectAttributeValues: Array<{ __typename: 'ObjectAttributeValue', value: any, renderedLink: string | null | undefined, attribute: { __typename: 'ObjectManagerFrontendAttribute', name: string, display: string } }> | null | undefined } }>, pageInfo: { __typename: 'PageInfo', endCursor: string | null | undefined, hasNextPage: boolean } } };
+
+export type SettingsQueryVariables = Exact<{
+  area?: string | null | undefined;
+}>;
+
+
+export type SettingsQuery = { settings: Array<{ __typename: 'Setting', id: string, name: string, area: string, title: string, description: string | null | undefined, value: any, attributes: Array<{ __typename: 'ObjectManagerFrontendAttribute', name: string, display: string, dataType: string, dataOption: any, isInternal: boolean, screens: any }> | null | undefined }> };
+
+export type TextModuleListQueryVariables = Exact<{
+  search?: string | null | undefined;
+  orderBy?: string | null | undefined;
+  orderDirection?: Types.EnumOrderDirection | null | undefined;
+  cursor?: string | null | undefined;
+  pageSize?: number | null | undefined;
+}>;
+
+
+export type TextModuleListQuery = { textModuleList: { __typename: 'TextModuleConnection', totalCount: number, edges: Array<{ __typename: 'TextModuleEdge', cursor: string, node: { __typename: 'TextModule', id: string, name: string, keywords: string | null | undefined, content: string | null | undefined, note: string | null | undefined, active: boolean, groupIds: Array<number> | null | undefined, groupNames: Array<string> | null | undefined, updatedAt: string } }>, pageInfo: { __typename: 'PageInfo', endCursor: string | null | undefined, hasNextPage: boolean } } };
+
+export type SettingUpdatesSubscriptionVariables = Exact<{ [key: string]: never; }>;
+
+
+export type SettingUpdatesSubscription = { settingUpdates: { __typename: 'SettingUpdatesPayload', setting: { __typename: 'Setting', id: string, name: string, area: string, title: string, description: string | null | undefined, value: any, attributes: Array<{ __typename: 'ObjectManagerFrontendAttribute', name: string, display: string, dataType: string, dataOption: any, isInternal: boolean, screens: any }> | null | undefined } | null | undefined } };
+
 export type AdminPasswordAuthSendMutationVariables = Exact<{
   login: string;
 }>;

@@ -1092,6 +1092,7 @@ describe('CommonAdvancedTable keyboard navigation', () => {
       totalItemsCount: items.length,
       caption: 'Table caption',
       onClickRow: vi.fn(),
+      highlightCurrentRow: true,
       ...props,
     })
 
@@ -1118,6 +1119,28 @@ describe('CommonAdvancedTable keyboard navigation', () => {
 
     await wrapper.events.keyboard('{ArrowUp}')
     expect(rows[0]).toHaveFocus()
+  })
+
+  describe('from the action button of a row', () => {
+    it('moves the focus to the next row with the arrow keys', async () => {
+      const wrapper = await renderNavigableTable({ actions: tableActions })
+      const rows = getRows(wrapper)
+
+      wrapper.getAllByLabelText('Action menu button')[0].focus()
+
+      await wrapper.events.keyboard('{ArrowDown}')
+      expect(rows[1]).toHaveFocus()
+    })
+
+    it('does not open the row with Enter', async () => {
+      const onClickRow = vi.fn()
+      const wrapper = await renderNavigableTable({ actions: tableActions, onClickRow })
+
+      wrapper.getAllByLabelText('Action menu button')[0].focus()
+
+      await wrapper.events.keyboard('{Enter}')
+      expect(onClickRow).not.toHaveBeenCalled()
+    })
   })
 
   it('makes the focused row the current one', async () => {
@@ -1238,6 +1261,20 @@ describe('CommonAdvancedTable keyboard navigation', () => {
     await wrapper.events.keyboard('{ArrowDown}{Enter}')
 
     expect(onClickRow).toHaveBeenCalledWith(expect.objectContaining({ id: items[1].id }))
+  })
+
+  describe('in a table that does not highlight the current row', () => {
+    it('still lets the page focus the current row again', async () => {
+      const wrapper = await renderNavigableTable({ highlightCurrentRow: false })
+      const rows = getRows(wrapper)
+
+      rows[0].focus()
+      await wrapper.events.keyboard('{ArrowDown}{ArrowDown}')
+      rows[2].blur()
+
+      focusTableRow(wrapper.container as HTMLElement)
+      expect(rows[2]).toHaveFocus()
+    })
   })
 
   it('has no current row in a table whose rows cannot be acted on', async () => {

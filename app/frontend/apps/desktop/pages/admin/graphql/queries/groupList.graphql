@@ -1,0 +1,27 @@
+query groupList(
+  $search: String
+  $orderBy: String
+  $orderDirection: EnumOrderDirection
+  $cursor: String
+  $pageSize: Int = 30
+) {
+  groupList(
+    search: $search
+    orderBy: $orderBy
+    orderDirection: $orderDirection
+    after: $cursor
+    first: $pageSize
+  ) {
+    totalCount
+    edges {
+      node {
+        ...adminGroupAttributes
+      }
+      cursor
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+  }
+}

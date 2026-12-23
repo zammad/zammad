@@ -119,4 +119,25 @@ describe('Object Manager Frontend Attributes Store', () => {
       expect(filterNames).not.toContain('organization.sharing_member_ids')
     })
   })
+
+  it('serves an entity without object manager attributes from its own definition, without screens', async () => {
+    await scope.run(async () => {
+      const mock = mockGraphQLApi(ObjectManagerFrontendAttributesDocument).willResolve({
+        objectManagerFrontendAttributes: objectFrontendAttributes,
+      })
+
+      const meta = useEntityAttributes('TextModule')
+      await waitForTimeout()
+
+      expect(mock.calls.resolve).toBe(0)
+      expect(meta.loading.value).toBe(false)
+      expect(meta.screens.value).toEqual({})
+      expect(meta.formFieldAttributesLookup.value.has('updated_at')).toBe(false)
+      expect(meta.formFieldAttributesLookup.value.get('group_ids')).toMatchObject({
+        type: 'treeselect',
+        relation: { type: 'Group' },
+        props: { multiple: true },
+      })
+    })
+  })
 })

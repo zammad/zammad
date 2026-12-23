@@ -52,6 +52,7 @@ export type PossibleTypesResultData = {
       "Ticket"
     ],
     "ObjectAttributeValuesInterface": [
+      "Group",
       "Organization",
       "Ticket",
       "User"
@@ -129,6 +130,7 @@ const result: PossibleTypesResultData = {
       "Ticket"
     ],
     "ObjectAttributeValuesInterface": [
+      "Group",
       "Organization",
       "Ticket",
       "User"

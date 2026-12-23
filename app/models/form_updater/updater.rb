@@ -1,6 +1,25 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 class FormUpdater::Updater
+  # Admin forms set `relation_scope :admin`, so relation fields offer what an admin may choose from
+  #   (FormUpdater::Relation#admin_scope) instead of what the user could use as an agent.
+  # Defined before the sub paths are loaded: the updaters call it in their class body.
+  def self.relation_scope(scope = nil)
+    @relation_scope = scope if scope
+
+    @relation_scope || :default
+  end
+
+  # Relation fields the model's foreign keys do not show, e.g. the `group_ids` of a has_and_belongs_to_many
+  #   association. Defined before the sub paths are loaded, like relation_scope.
+  def self.relation_field(name, relation:)
+    declared_relation_fields[name.to_s] = { name: name.to_s, relation: relation }.freeze
+  end
+
+  def self.declared_relation_fields
+    @declared_relation_fields ||= {}
+  end
+
   include Mixin::RequiredSubPaths
 
   # Context from GraphQL or possibly other environments.
@@ -102,13 +121,14 @@ class FormUpdater::Updater
   # The relation fields the updater lists, by name, each a hash of `:name`, `:relation` and optionally `:filter_ids`.
   #   Records a request picks would give a list for every subset of what the user may see, so none comes from it.
   #
-  # The foreign keys of the updater's model that a relation class lists, e.g. `owner_id` of a ticket or `calendar_id`
-  #   of an SLA, and the custom attributes of the model with such a relation. An updater without a model defines its own.
+  # The relation fields the updater declares, the foreign keys of its model that a relation class lists, e.g. `owner_id`
+  #   of a ticket or `calendar_id` of an SLA, and the custom attributes of the model with such a relation.
   def defined_relation_fields
-    return {} if method(:object_type).owner == FormUpdater::Updater || object_type.nil?
-
     # Core Workflow narrows a field down in its hash.
-    fields = self.class.model_relation_fields(object_type).slice(*requested_relation_field_names).deep_dup
+    fields = self.class.declared_relation_fields.slice(*requested_relation_field_names).deep_dup
+    return fields if method(:object_type).owner == FormUpdater::Updater || object_type.nil?
+
+    fields.merge!(self.class.model_relation_fields(object_type).slice(*(requested_relation_field_names - fields.keys)).deep_dup)
 
     fields.merge(attribute_relation_fields(requested_relation_field_names - fields.keys))
   end
@@ -283,10 +303,11 @@ class FormUpdater::Updater
     raise "Cannot resolve relation type #{relation_field[:relation]} (#{relation_field[:name]})." if relation_class.nil?
 
     relation_class.new(
-      context:      context,
-      current_user: current_user,
-      data:         data,
-      filter_ids:   relation_field[:filter_ids],
+      context:        context,
+      current_user:   current_user,
+      data:           data,
+      filter_ids:     relation_field[:filter_ids],
+      relation_scope: self.class.relation_scope,
     )
   end
 

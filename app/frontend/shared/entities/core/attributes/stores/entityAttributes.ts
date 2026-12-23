@@ -4,7 +4,8 @@ import { defineStore } from 'pinia'
 import { computed, getCurrentScope, ref } from 'vue'
 
 import type { FormSchemaField } from '#shared/components/Form/types.ts'
-import type { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
+import type { EntityName } from '#shared/entities/useEntity.ts'
+import { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
 import { QueryHandler } from '#shared/server/apollo/handler/index.ts'
 import log from '#shared/utils/log.ts'
 
@@ -35,13 +36,17 @@ const attributesModuleExports = Object.values(attributesModules)
 const clientAttributesByEntity = attributesModuleExports
   .map((module) => module.clientAttributes)
   .filter((item): item is EntityClientAttributes => item !== undefined)
-  .reduce<Record<EnumObjectManagerObjects, EntityAttribute[]>>(
-    (result, entityItem) => {
-      result[entityItem.name] = entityItem.attributes
-      return result
-    },
-    {} as Record<EnumObjectManagerObjects, EntityAttribute[]>,
-  )
+  .reduce<Record<EntityName, EntityAttribute[]>>((result, entityItem) => {
+    result[entityItem.name] = entityItem.attributes
+    return result
+  }, {})
+
+const objectManagerObjects = new Set<EntityName>(Object.values(EnumObjectManagerObjects))
+
+/**
+ * Only object manager entities have custom attributes, the others take no `objectAttributeValues`.
+ */
+export const isObjectManagerEntity = (entity: EntityName) => objectManagerObjects.has(entity)
 
 const entitiesPolicyBasedAttributeScreenMappers = attributesModuleExports
   .map((module) => module.policyBasedAttributeScreenMapper)
@@ -49,14 +54,11 @@ const entitiesPolicyBasedAttributeScreenMappers = attributesModuleExports
 
 export const policyBasedAttributeScreenMappersByEntity =
   entitiesPolicyBasedAttributeScreenMappers.reduce<
-    Record<EnumObjectManagerObjects, EntityPolicyBasedAttributeScreenMapper['mappings']>
-  >(
-    (result, entityItem) => {
-      result[entityItem.name] = entityItem.mappings
-      return result
-    },
-    {} as Record<EnumObjectManagerObjects, EntityPolicyBasedAttributeScreenMapper['mappings']>,
-  )
+    Record<EntityName, EntityPolicyBasedAttributeScreenMapper['mappings']>
+  >((result, entityItem) => {
+    result[entityItem.name] = entityItem.mappings
+    return result
+  }, {})
 
 export const useEntityAttributesStore = defineStore('entityAttributes', () => {
   const entityAttributesStateLookup = ref<Record<string, EntityAttributesState>>({})
@@ -71,7 +73,7 @@ export const useEntityAttributesStore = defineStore('entityAttributes', () => {
     throw new Error('entityAttributes store must be created inside a setup scope')
   }
 
-  const getEntityAttributes = (object: EnumObjectManagerObjects) => {
+  const getEntityAttributes = (object: EntityName) => {
     const entityAttributesState = entityAttributesStateLookup.value[object]
 
     if (!entityAttributesState) {
@@ -83,32 +85,35 @@ export const useEntityAttributesStore = defineStore('entityAttributes', () => {
     return entityAttributesState
   }
 
-  const setEntityAttributes = (object: EnumObjectManagerObjects, data: EntityAttributesState) => {
+  const setEntityAttributes = (object: EntityName, data: EntityAttributesState) => {
     entityAttributesStateLookup.value[object] = data
   }
 
-  const loadEntityAttributes = (object: EnumObjectManagerObjects) => {
+  const loadEntityAttributes = (object: EntityName) => {
     if (entityAttributesStateLookup.value[object]) return
 
     storeScope.run(() => {
-      const handler = new QueryHandler(
-        useObjectManagerFrontendAttributesQuery({
-          variables: { object },
-        }),
-      )
-      const attributesRaw = handler.result()
-      const attributesLoading = handler.loadingWithoutCachedResult()
+      // Entities without object manager attributes consist of their client attributes only.
+      const handler = objectManagerObjects.has(object)
+        ? new QueryHandler(
+            useObjectManagerFrontendAttributesQuery({
+              variables: { object: object as EnumObjectManagerObjects },
+            }),
+          )
+        : undefined
+      const attributesRaw = handler?.result()
+      const attributesLoading = handler?.loadingWithoutCachedResult() ?? ref(false)
 
       const attributes = computed<EntityAttribute[]>(() => {
         return [
-          ...(attributesRaw.value?.objectManagerFrontendAttributes?.attributes || []),
+          ...(attributesRaw?.value?.objectManagerFrontendAttributes?.attributes || []),
           ...(clientAttributesByEntity[object] || []),
         ]
       })
 
       const screens = computed(() => {
         return (
-          attributesRaw.value?.objectManagerFrontendAttributes?.screens.reduce(
+          attributesRaw?.value?.objectManagerFrontendAttributes?.screens.reduce(
             (screens: Record<string, string[]>, screen) => {
               screens[screen.name] = screen.attributes
               return screens

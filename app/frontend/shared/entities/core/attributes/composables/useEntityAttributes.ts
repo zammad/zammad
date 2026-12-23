@@ -2,11 +2,12 @@
 
 import { toRefs } from 'vue'
 
+import type { EntityName } from '#shared/entities/useEntity.ts'
 import { EnumObjectManagerObjects } from '#shared/graphql/types.ts'
 
 import { useEntityAttributesStore } from '../stores/entityAttributes.ts'
 
-export const useEntityAttributes = (object: EnumObjectManagerObjects) => {
+export const useEntityAttributes = (object: EntityName) => {
   const entityAttributes = useEntityAttributesStore()
 
   entityAttributes.loadEntityAttributes(object)

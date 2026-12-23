@@ -3,6 +3,7 @@
 module Gql::Queries
   module ObjectManager
     class FrontendAttributes < BaseQueryWithPayload
+      include Gql::Concerns::BuildsFrontendAttributes
 
       description 'Fetch meta information about object manager attributes for usage in frontend.'
 
@@ -53,22 +54,14 @@ module Gql::Queries
       def frontend_attribute_fields(element)
         attribute = element.attribute
 
-        {
+        frontend_attribute(
           name:        attribute[:name],
           display:     attribute[:display],
           data_type:   attribute[:data_type],
-          data_option: frontend_data_option(attribute),
+          data_option: attribute.public_data_option,
           screens:     element.screens,
-          is_internal: attribute[:internal],
-        }
-      end
-
-      # A new hash: the attribute records are shared within the request.
-      def frontend_data_option(attribute)
-        data_option = attribute.public_data_option
-        return data_option if data_option[:relation].blank? || data_option[:belongs_to].present?
-
-        data_option.merge(belongs_to: attribute[:name].humanize(capitalize: false))
+          internal:    attribute[:internal],
+        )
       end
 
       def prepare_attribute_frontend_screens(frontend_screens, screens, name)

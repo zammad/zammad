@@ -91,6 +91,19 @@ const tableElement = useParentElement(theadElement)
 // FIXME: Temporary initialization to avoid empty reference.
 let headerWidthsRelativeStorage: Ref<Record<string, number>> = ref({})
 
+// The stored widths are relative to the space the fixed columns leave, so they still fit when the
+//   table is narrower than at the time they were stored.
+const getFixedColumnsWidth = () =>
+  props.tableAttributes.reduce(
+    (width, tableAttribute) => width + (tableAttribute.headerPreferences?.displayWidth ?? 0),
+    0,
+  ) +
+  ['select-header', 'actions-header'].reduce(
+    (width, id) =>
+      width + (tableElement.value?.querySelector<HTMLElement>(`[id="${id}"]`)?.offsetWidth ?? 0),
+    0,
+  )
+
 const setHeaderWidths = (reset?: boolean) => {
   if (!tableElement.value || !tableElement.value.parentElement) return
 
@@ -124,7 +137,7 @@ const setHeaderWidths = (reset?: boolean) => {
 
     const headerWidth =
       tableAttribute.headerPreferences?.displayWidth ??
-      Math.max(minimumWidth, headerWidthRelative * tableWidth)
+      Math.max(minimumWidth, headerWidthRelative * (tableWidth - getFixedColumnsWidth()))
 
     header.style.width = `${headerWidth}px`
   })
@@ -134,7 +147,8 @@ const storeHeaderWidths = (headerWidths: Record<string, number>) => {
   headerWidthsRelativeStorage.value = Object.keys(headerWidths).reduce(
     (headerWidthsRelative, headerName) => {
       if (!tableElement.value) return headerWidthsRelative
-      headerWidthsRelative[headerName] = headerWidths[headerName] / tableElement.value.clientWidth
+      headerWidthsRelative[headerName] =
+        headerWidths[headerName] / (tableElement.value.clientWidth - getFixedColumnsWidth())
       return headerWidthsRelative
     },
     {} as Record<string, number>,

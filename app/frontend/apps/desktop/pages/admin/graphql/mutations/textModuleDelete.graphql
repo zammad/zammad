@@ -1,0 +1,8 @@
+mutation textModuleDelete($id: ID!) {
+  textModuleDelete(id: $id) {
+    success
+    errors {
+      ...errors
+    }
+  }
+}

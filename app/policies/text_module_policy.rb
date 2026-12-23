@@ -3,7 +3,7 @@
 class TextModulePolicy < ApplicationPolicy
 
   def show?
-    return true if user.permissions?('admin.text_module')
+    return true if admin?
     return false if !user.permissions?('ticket.agent')
 
     if record.group_ids.any?
@@ -13,4 +13,21 @@ class TextModulePolicy < ApplicationPolicy
     true
   end
 
+  def create?
+    admin?
+  end
+
+  def update?
+    admin?
+  end
+
+  def destroy?
+    admin?
+  end
+
+  private
+
+  def admin?
+    user.permissions?('admin.text_module')
+  end
 end
