@@ -19,11 +19,11 @@ The audit does not depend on anyone remembering it:
   (`.dev/hooks/fallow-gate.sh`) runs the same audit and blocks the command.
 - **In the MR pipeline**, `lint: fallow audit` runs it as an advisory job.
 
-The audit compares the branch with `origin/develop` (`FALLOW_AUDIT_BASE`
-overrides the base, e.g. for a stable branch) and lists only the findings the
-branch introduces. Inherited findings in touched files carry
-`introduced: false` and never block. Error-severity findings make the verdict
-`fail`: unused files, exports, enum and class members and import cycles.
+The audit compares the branch with the commit where it left `origin/develop`,
+like the pipeline job (`FALLOW_AUDIT_BASE` overrides the base, e.g. for a stable
+branch), and lists only the findings the branch introduces. Inherited findings
+in touched files carry `introduced: false` and never block. Error-severity
+findings make the verdict `fail`: unused files, exports, enum and class members and import cycles.
 Functions above the complexity thresholds, duplication and unused
 devDependencies only `warn` while fallow is evaluated; unused store members
 `warn` by fallow's default, because a store's members can be reached dynamically.

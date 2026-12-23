@@ -14,9 +14,16 @@ cd "$(git rev-parse --show-toplevel)" || exit 2
 # Merge requests target develop (or a stable branch), so that is the base.
 #   fallow's own fallback is the branch's upstream, which on a pushed branch
 #   is the branch itself.
-BASE="${FALLOW_AUDIT_BASE:-origin/develop}"
-if ! git rev-parse --verify --quiet "${BASE}^{commit}" >/dev/null; then
-  echo "fallow audit skipped: base ref '$BASE' not found, set FALLOW_AUDIT_BASE." >&2
+BASE_REF="${FALLOW_AUDIT_BASE:-origin/develop}"
+if ! git rev-parse --verify --quiet "${BASE_REF}^{commit}" >/dev/null; then
+  echo "fallow audit skipped: base ref '$BASE_REF' not found, set FALLOW_AUDIT_BASE." >&2
+  exit 0
+fi
+
+# Audit from where the branch left the base: against the base's tip, a branch
+#   behind it would be charged with the base's newer changes, reverted.
+if ! BASE=$(git merge-base HEAD "$BASE_REF"); then
+  echo "fallow audit skipped: '$BASE_REF' shares no history with the branch." >&2
   exit 0
 fi
 
@@ -29,7 +36,7 @@ STATUS=$?
 case $STATUS in
   0)
     if FINDINGS=$(node "$HOOKS_DIR/fallow-findings.mjs" "$REPORT" 2>/dev/null); then
-      echo "fallow audit: the branch introduces warnings compared to $BASE; they do not block:"
+      echo "fallow audit: the branch introduces warnings compared to $BASE_REF; they do not block:"
       echo "$FINDINGS"
       echo "Address them while the code is open where the change allows it, see"
       echo "  .dev/agent_docs/code_analysis.md."
@@ -41,7 +48,7 @@ case $STATUS in
     #   report with the `fail` verdict blocks.
     if FINDINGS=$(node "$HOOKS_DIR/fallow-findings.mjs" "$REPORT" 2>/dev/null); then
       {
-        echo "fallow audit: the branch introduces findings compared to $BASE that block it:"
+        echo "fallow audit: the branch introduces findings compared to $BASE_REF that block it:"
         echo "$FINDINGS"
         echo "Fix them. A finding that is wrong for a reason fallow cannot see is configured or"
         echo "  suppressed with the reason, see .dev/agent_docs/code_analysis.md. Work that is"

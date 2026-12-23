@@ -36,7 +36,7 @@
     "codegraph:uninit": "pnpm exec codegraph uninit",
     "codegraph:uninstall": "pnpm exec codegraph uninstall",
     "analyse:fallow": "fallow",
-    "analyse:fallow:audit": "fallow audit --base ${FALLOW_AUDIT_BASE:-origin/develop}",
+    "analyse:fallow:audit": "fallow audit --base $(git merge-base HEAD ${FALLOW_AUDIT_BASE:-origin/develop})",
     "analyse:fallow:dupes": "fallow dupes --skip-local",
     "analyse:fallow:health": "fallow health --hotspots --targets"
   },

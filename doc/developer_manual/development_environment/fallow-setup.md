@@ -10,7 +10,7 @@ commands work in every checkout after `pnpm install` without further setup:
 
 ```sh
 pnpm analyse:fallow          # Full report: dead code, duplication, complexity.
-pnpm analyse:fallow:audit    # Only the findings the branch introduces compared to origin/develop or $FALLOW_AUDIT_BASE.
+pnpm analyse:fallow:audit    # Only the findings the branch adds since it left origin/develop or $FALLOW_AUDIT_BASE.
 pnpm analyse:fallow:dupes    # Cross-directory clone groups.
 pnpm analyse:fallow:health   # Complexity hotspots and ranked refactoring targets.
 pnpm exec fallow dead-code --trace <file>:<export>   # Why fallow considers an export unused.
@@ -39,12 +39,12 @@ Both pass the introduced findings of a `warn` verdict on without blocking: `fall
 for the agent, `after-edit.sh` as `Stop` hook feedback in Claude Code — once per change of the findings, since it
 continues the turn — and as a warning to the user in Codex, whose `Stop` hook cannot reach the model.
 
-Both call `fallow-audit.sh`, which compares the branch with `origin/develop` and reports only the findings the
-branch introduces, formatted by `fallow-findings.mjs`. Export `FALLOW_AUDIT_BASE` (e.g. `origin/stable/7.2`)
-before starting the agent when the merge request targets another branch. A runtime error, such as a missing base
-ref, never blocks: the hook prints one line and skips. Human commits are not gated locally; the pipeline job
-covers them. The agent-facing guidance on reading a blocked audit and on when to run fallow by hand is in
-`.dev/agent_docs/code_analysis.md`.
+Both call `fallow-audit.sh`, which compares the branch with the commit where it left `origin/develop` and reports
+only the findings the branch introduces, formatted by `fallow-findings.mjs`. Export `FALLOW_AUDIT_BASE` (e.g.
+`origin/stable/7.2`) before starting the agent when the merge request targets another branch. A runtime error, such
+as a missing base ref, never blocks: the hook prints one line and skips. Human commits are not gated locally; the
+pipeline job covers them. The agent-facing guidance on reading a blocked audit and on when to run fallow by hand is
+in `.dev/agent_docs/code_analysis.md`.
 
 ## Agent Permissions
 
