@@ -11,6 +11,12 @@ RSpec.configure do |config|
   config.after(:context, configured_context_hooks: true) do
     Tag::Item.find_by(name: 'shared-setup-configured-context')&.destroy!
   end
+
+  # Runs around the transaction of the example, as a request that ends only after its rollback.
+  config.around(:each, :late_work) do |example|
+    example.run
+    Tag::Item.create!(name: 'shared-setup-late-work')
+  end
 end
 
 # The setup shared by browser examples (spec/support/playwright/shared_setup.rb). The groups run
@@ -21,7 +27,7 @@ RSpec.describe 'Playwright support > Shared setup', app: :desktop_view, authenti
   end
 
   def shared?
-    PlaywrightNative::SharedSetup.open? && ActiveRecord::Base.lease_connection.open_transactions == 2
+    PlaywrightNative::SharedSetup.open? && ActiveRecord::Base.lease_connection.open_transactions == 3
   end
 
   def transaction_id
@@ -42,6 +48,18 @@ RSpec.describe 'Playwright support > Shared setup', app: :desktop_view, authenti
       expect([set_up?, shared?]).to eq([true, true])
       expect(transaction_id).to eq(shared_transaction_id ||= transaction_id)
       expect(Tag::Item.exists?(name: 'shared-setup-example')).to be false
+    end
+  end
+
+  context 'with work of the app after the rollback of an example' do
+    it 'shares the setup', :late_work do
+      expect([shared?, Tag::Item.exists?(name: 'shared-setup-late-work')]).to eq([true, false])
+      expect(transaction_id).to eq(shared_transaction_id ||= transaction_id)
+    end
+
+    it 'does not keep the late work of the example before' do
+      expect([shared?, Tag::Item.exists?(name: 'shared-setup-late-work')]).to eq([true, false])
+      expect(transaction_id).to eq(shared_transaction_id ||= transaction_id)
     end
   end
 

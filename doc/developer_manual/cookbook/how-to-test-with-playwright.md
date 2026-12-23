@@ -72,8 +72,9 @@ this setup with the native ones, so the rules below apply to them as well:
   `performs_jobs: true`, and browser groups inside a group of another kind or a
   `set_up: false` group. Job examples end the shared setup before the job helpers clear the
   jobs and their locks.
-- A failed example ends it as well, so work of the app that finishes only after the example
-  was rolled back cannot stay for the following examples.
+- Work of the app that finishes only after its example was rolled back, e.g. a request the page
+  sent at the very end, can reach the next example at most, never the ones after it.
+- A failed example ends the setup as well, as a precaution: the next example gets a new one.
 - If the transaction ends outside of Rails, e.g. through a raw `COMMIT`, the setup may
   remain in the database. The next example of any kind, or the end of the run, then fails
   instead of carrying on.

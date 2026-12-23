@@ -4,19 +4,21 @@ module PlaywrightNative
   # The auto wizard sets the system up once for the browser examples that follow, not in every
   #   one. It runs inside a transaction that stays open on the pinned connection; the transaction
   #   of each example nests in it as a savepoint (the pool counts its pins), so an example's
-  #   rollback keeps the setup, and nothing is ever committed.
+  #   rollback keeps the setup, and nothing is ever committed. Another savepoint in between
+  #   catches what the app writes after that rollback.
   module SharedSetup
     TYPES = %i[playwright system].freeze
 
     class << self
       def open
         close if open? && !intact?
-        return if open?
+        return discard_late_work if open?
 
         pool.pin_connection!(true)
         @open = true
 
         set_up
+        begin_savepoint(pool.lease_connection)
       rescue
         close(check: false)
         raise
@@ -29,7 +31,7 @@ module PlaywrightNative
           transaction_status if check
         ensure
           @open = false
-          pool.unpin_connection!
+          unpin
         end
       end
 
@@ -62,8 +64,37 @@ module PlaywrightNative
         TransactionDispatcher.reset
       end
 
-      # A reconnect ends the transaction and the setup with it, a failed statement outside of a
-      #   savepoint aborts it.
+      # A request of the page that Rails gets to only after the rollback of its example would
+      #   otherwise change the setup of all examples that follow.
+      def discard_late_work
+        connection = pool.lease_connection
+
+        connection.lock.synchronize do
+          roll_back_to_set_up(connection)
+          begin_savepoint(connection)
+        end
+      end
+
+      def begin_savepoint(connection)
+        connection.begin_transaction(joinable: false, _lazy: false)
+      end
+
+      def roll_back_to_set_up(connection)
+        connection.rollback_transaction while connection.open_transactions > 1
+      end
+
+      def unpin
+        connection = pool.lease_connection
+
+        # Without a transaction in the database there is no savepoint to roll back to.
+        connection.reset! if database_transaction_status(connection) == PG::PQTRANS_IDLE
+        roll_back_to_set_up(connection)
+      ensure
+        pool.unpin_connection!
+      end
+
+      # A reconnect ends the transaction and the setup with it, a failed statement after the
+      #   rollback of an example leaves it aborted.
       def intact?
         transaction_status == PG::PQTRANS_INTRANS
       end
@@ -130,8 +161,8 @@ RSpec.configure do |config|
 
     example.run
 
-    # Work of the app that ends after the example's rollback lands in the shared transaction.
-    #   A pending example keeps its failure apart from the exception.
+    # As a precaution, the example after a failed one gets a new setup. A pending example keeps
+    #   its failure apart from the exception.
     PlaywrightNative::SharedSetup.close if example.exception || example.execution_result.pending_exception
   end
 

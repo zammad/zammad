@@ -77,7 +77,8 @@ To prove a flaky system spec stable, loop it in CI with the push option
 The system is set up once per process, for Playwright and Capybara specs
 alike, in a transaction that stays open; each example is a savepoint inside it
 (sequences are not rolled back), `db_strategy: :reset` examples included:
-their schema changes roll back with the savepoint. A group or example with
+their schema changes roll back with the savepoint. What the app writes after
+that rollback reaches the next example at most. A group or example with
 `set_up: false` or of another type ends it, and so do a failed example and
 every run of context hooks (also of the configuration and of gems); the next
 browser example sets up again. `performs_jobs: true` examples and browser groups inside a group of
