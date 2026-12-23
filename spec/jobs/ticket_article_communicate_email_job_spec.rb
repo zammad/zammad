@@ -106,6 +106,37 @@ RSpec.describe TicketArticleCommunicateEmailJob, type: :job do
     end
   end
 
+  # https://github.com/zammad/zammad/issues/6544
+  describe 'failing storage of the raw copy', :aggregate_failures, performs_jobs: true do
+    let(:article) { create(:ticket_article, :outbound_email) }
+
+    before do
+      article
+      clear_jobs
+      ActionMailer::Base.deliveries.clear
+
+      allow(Rails.logger).to receive(:error)
+      allow(Store::File).to receive(:add).and_raise(Store::Provider::S3::Error, 'storage failed')
+
+      described_class.perform_later(article.id)
+    end
+
+    it 'does not send the email again' do
+      expect { perform_enqueued_jobs }.to change(ActionMailer::Base.deliveries, :size).by(1)
+
+      expect(described_class).not_to have_been_enqueued
+      expect(article.reload.preferences).to include(delivery_retry: 1, delivery_status: 'success')
+      expect(article.as_raw).to be_nil
+      expect(Rails.logger).to have_received(:error).with("Unable to store raw copy of article #{article.id}: storage failed")
+    end
+
+    it 'adds the history entry' do
+      perform_enqueued_jobs
+
+      expect(History.list('Ticket::Article', article.id)).to include(include('type' => 'email', 'value_to' => article.to))
+    end
+  end
+
   describe 'delivery status with changing channel options', :aggregate_failures, integration: true, required_envs: %w[MAIL_SERVER MAIL_ADDRESS MAIL_PASS] do
     let(:server_host)     { ENV['MAIL_SERVER'] }
     let(:server_login)    { ENV['MAIL_ADDRESS'] }
