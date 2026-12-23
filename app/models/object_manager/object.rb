@@ -3,8 +3,13 @@
 class ObjectManager::Object
   attr_reader :object_name
 
-  def initialize(object_name)
-    @object_name = object_name
+  def initialize(object_name, skip_internal: false)
+    @object_name   = object_name
+    @skip_internal = skip_internal
+  end
+
+  def skip_internal?
+    @skip_internal
   end
 
 =begin
@@ -26,24 +31,23 @@ returns:
 
   def attributes(user, record = nil, data_only: true, skip_permission: false, act_as_customer: false)
     @attributes ||= begin
-      attribute_records.each_with_object([]) do |attribute_record, result|
+      elements = visible_elements(user, record, skip_permission:, act_as_customer:)
 
-        element = element_class.new(
-          user:            user,
-          attribute:       attribute_record,
-          record:          record,
-          skip_permission: skip_permission,
-          act_as_customer: act_as_customer,
-        )
+      data_only ? elements.map(&:data) : elements
+    end
+  end
 
-        next if !element.visible?
+  def visible_elements(user, record = nil, skip_permission: false, act_as_customer: false)
+    attribute_records.filter_map do |attribute_record|
+      element = element_class.new(
+        user:            user,
+        attribute:       attribute_record,
+        record:          record,
+        skip_permission: skip_permission,
+        act_as_customer: act_as_customer,
+      )
 
-        if data_only
-          result.push element.data
-        else
-          result.push element
-        end
-      end
+      element if element.visible?
     end
   end
 
@@ -51,12 +55,15 @@ returns:
 
   def attribute_records
     @attribute_records ||= begin
-      ObjectManager::Attribute.where(
+      scope = ObjectManager::Attribute.where(
         object_lookup_id: object,
         active:           true,
         to_create:        false,
         to_delete:        false,
-      ).reorder('position ASC, name ASC')
+      )
+      scope = scope.where(internal: false) if skip_internal?
+
+      scope.reorder('position ASC, name ASC').to_a
     end
   end
 

@@ -4,6 +4,27 @@ require 'rails_helper'
 
 RSpec.describe ObjectManager::Object do
 
+  describe 'skip_internal', db_strategy: :reset do
+    let(:user) { create(:agent) }
+
+    before do
+      create(:object_manager_attribute_text, name: 'custom_value')
+      ObjectManager::Attribute.migration_execute
+    end
+
+    def attribute_names(skip_internal:)
+      described_class.new('Ticket', skip_internal:).visible_elements(user).map { |element| element.attribute.name }
+    end
+
+    it 'includes internal attributes by default' do
+      expect(attribute_names(skip_internal: false)).to include('custom_value', 'title')
+    end
+
+    it 'leaves out internal attributes when skipped' do
+      expect(attribute_names(skip_internal: true)).to eq(['custom_value'])
+    end
+  end
+
   describe 'attribute permissions', db_strategy: :reset do
     let(:user)            { create(:user, roles: [role_attribute_permissions]) }
     let(:skip_permission) { false }
