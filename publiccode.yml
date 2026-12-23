@@ -33,6 +33,7 @@ localisation:
   localisationReady: true
   availableLanguages:
     - "ar"
+    - "az"
     - "bg"
     - "bn"
     - "ca"

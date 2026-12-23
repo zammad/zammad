@@ -11,6 +11,8 @@ export const importDateFnsLocale = async (localeKey: string) => {
   switch (localeKey.toLowerCase()) {
     case 'ar':
       return await import('date-fns/locale/ar')
+    case 'az':
+      return await import('date-fns/locale/az')
     case 'bg':
       return await import('date-fns/locale/bg')
     case 'bn':

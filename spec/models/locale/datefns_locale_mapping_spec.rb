@@ -4,6 +4,7 @@ require 'rails_helper'
 
 SUPPORTED_LOCALES = %w[
   ar
+  az
   bg
   bn
   ca

@@ -23,7 +23,7 @@ class Zammad::TranslationCatalog::Writer::VerifyLocaleEntries < Zammad::Translat
       next if Locale.exists?(locale: l)
 
       strings = Translation.cached_strings_for_locale(l).values
-      completeness = ((strings.count { |s| s.translation.present? } / strings.count) * 100).to_i
+      completeness = strings.count { |s| s.translation.present? } * 100 / strings.count
 
       next if completeness < COMPLETENESS_THRESHOLD_PERCENT
 

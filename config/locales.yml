@@ -14,6 +14,11 @@
   name: العربية - Arabic
   active: true
   dir: rtl
+- locale: az
+  alias: ''
+  name: Azərbaycan - Azerbaijani
+  active: true
+  dir: ltr
 - locale: bg
   alias: ''
   name: Български - Bulgarian

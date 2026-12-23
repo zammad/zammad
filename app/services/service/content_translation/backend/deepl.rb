@@ -5,6 +5,7 @@ class Service::ContentTranslation::Backend::DeepL < Service::ContentTranslation:
 
   LANGUAGE_CODES = {
     'ar'    => 'AR',
+    'az'    => 'AZ',
     'bg'    => 'BG',
     'bn'    => 'BN',
     'ca'    => 'CA',
