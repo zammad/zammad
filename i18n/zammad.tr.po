@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-16 22:13+0000\n"
-"Last-Translator: Martin Edenhofer <me@edenhofer.de>\n"
+"PO-Revision-Date: 2026-12-21 22:12+0000\n"
+"Last-Translator: Murat Duman <mduman@metu.edu.tr>\n"
 "Language-Team: Turkish <https://translations.zammad.org/projects/zammad/"
 "zammad-stable/tr/>\n"
 "Language: tr\n"
@@ -1115,7 +1115,6 @@ msgid "AI Knowledge Base Answer Suggestions"
 msgstr "Yapay Zeka Bilgi Bankası Cevap Önerileri"
 
 #: db/seeds/settings.rb:6901
-#, fuzzy
 msgid "AI Knowledge Base Answer Suggestions Relevance Score"
 msgstr "Yapay Zeka Bilgi Bankası Cevap Önerileri Alaka Düzeyi Puanı"
 
@@ -7875,11 +7874,11 @@ msgstr "Hiçbir destek talebini güncellemeyin."
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:121
 msgid "Do not use for image text recognition"
-msgstr "Görüntüdeki metin tanıma amacıyla kullanmayınız"
+msgstr "Görsel metin tanıma (OCR) için kullanma"
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:95
 msgid "Do not use for semantic search"
-msgstr "Anlamsal arama için kullanmayın"
+msgstr "Anlamsal arama için kullanma"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/delete_action.coffee:24
 #: app/assets/javascripts/app/controllers/knowledge_base/sidebar/attachments.coffee:123
@@ -15640,7 +15639,7 @@ msgstr "Destek talepleri genel bakışlarının sırası"
 #: db/seeds/object_manager_attributes.rb:98 db/seeds/settings.rb:153
 #: lib/excel_sheet/ticket.rb:30
 msgid "Organization"
-msgstr "Kuruluş"
+msgstr "Organizasyon"
 
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:379
 msgid "Organization & Department Name"
@@ -18036,7 +18035,7 @@ msgstr "SLA Times"
 #: app/assets/javascripts/app/controllers/sla.coffee:3
 #: db/seeds/permissions.rb:71
 msgid "SLAs"
-msgstr "SLAs"
+msgstr "SLA'lar"
 
 #: app/assets/javascripts/app/controllers/_channel/sms.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:78

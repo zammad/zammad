@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-16 22:13+0000\n"
-"Last-Translator: Martin Edenhofer <me@edenhofer.de>\n"
+"PO-Revision-Date: 2026-12-18 22:12+0000\n"
+"Last-Translator: Silke Jänichen <silke.jaenichen@posteo.de>\n"
 "Language-Team: Chinese (Simplified Han script) <https://"
 "translations.zammad.org/projects/zammad/zammad-stable/zh_Hans/>\n"
 "Language: zh-cn\n"
@@ -20873,13 +20873,13 @@ msgstr "西娜微博开放门户网站"
 #: public/assets/chat/views/customer_timeout.eco:5
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation was closed."
-msgstr "\"由于您超过 %s 分钟没有任何回复"
+msgstr "由于您超过 %s 分钟没有任何回复，您的对话已关闭。"
 
 #: public/assets/chat/views/customer_timeout.eco:3
 msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
 "<strong>%s</strong> was closed."
-msgstr "由于您超过 <strong>%s</strong> 分钟没有回复。"
+msgstr "由于您超过 %s 分钟没有回复，您与 <strong>%s</strong> 的对话已关闭。"
 
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:57
 msgid "Single selection field"

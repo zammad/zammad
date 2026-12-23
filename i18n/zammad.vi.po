@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-16 22:13+0000\n"
-"Last-Translator: Martin Edenhofer <me@edenhofer.de>\n"
+"PO-Revision-Date: 2026-12-23 08:29+0000\n"
+"Last-Translator: kaykhoa <kay.khoa@itllogistics.vn>\n"
 "Language-Team: Vietnamese <https://translations.zammad.org/projects/zammad/"
 "zammad-stable/vi/>\n"
 "Language: vi\n"
@@ -1909,7 +1909,7 @@ msgstr "Mở Vé"
 
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:115
 msgid "Agents"
-msgstr "Agents"
+msgstr "Điều phối viên"
 
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:525
 msgid "Agents with \"%s\" permission"
@@ -7405,7 +7405,7 @@ msgstr ""
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:166
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleReplyDialog.vue:139
 msgid "Done"
-msgstr ""
+msgstr "Hoàn thành"
 
 #: app/assets/javascripts/app/controllers/ticket_zoom/article_image_view.coffee:4
 #: app/assets/javascripts/app/views/system_report.jst.eco:20
@@ -12011,7 +12011,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/widget/payload_example.coffee:34
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:61
 msgid "Loading failed."
-msgstr "Đang tải"
+msgstr "Tải bị lỗi."
 
 #: app/assets/javascripts/app/lib/app_post/task_manager/singleton.coffee:55
 #: app/assets/javascripts/app/lib/base/jquery.textmodule.js:655

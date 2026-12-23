@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-16 22:13+0000\n"
+"PO-Revision-Date: 2026-12-17 12:49+0000\n"
 "Last-Translator: Dusan Vuckovic <dv@zammad.com>\n"
 "Language-Team: Serbian (Cyrillic script) <https://translations.zammad.org/"
 "projects/zammad/zammad-stable/sr_Cyrl/>\n"
@@ -3406,7 +3406,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_manage/system.coffee:10
 #: app/assets/javascripts/app/controllers/_manage/ticket.coffee:9
 msgid "Base"
-msgstr "Основа"
+msgstr "Основно"
 
 #: app/assets/javascripts/app/controllers/_integration/ldap.coffee:513
 #: app/assets/javascripts/app/views/integration/ldap.jst.eco:35
@@ -3672,7 +3672,7 @@ msgstr ""
 
 #: lib/exceptions.rb:9
 msgid "CSRF token verification failed."
-msgstr "Провера CSRF токена није успела."
+msgstr "Провера CSRF кључа није успела."
 
 #: app/assets/javascripts/app/controllers/_channel/chat.coffee:74
 msgid ""
@@ -3769,7 +3769,7 @@ msgstr "ID позиваоца за блокирање"
 
 #: app/assets/javascripts/app/views/integration/cti.jst.eco:106
 msgid "Caller Log Filter"
-msgstr "Филтер евиденције позива"
+msgstr "Филтер дневника позива"
 
 #: app/assets/javascripts/app/views/cti/index.jst.eco:2
 #: app/frontend/apps/desktop/pages/cti/routes.ts:15
@@ -4400,7 +4400,7 @@ msgstr "Чисти евиденцију ревизија."
 
 #: db/seeds/schedulers.rb:187
 msgid "Clean up 'Cti::Log'."
-msgstr "Чисти телефонске логове."
+msgstr "Чисти дневник позива."
 
 #: db/seeds/schedulers.rb:196
 msgid "Clean up 'DataPrivacyTask'."
@@ -7277,7 +7277,7 @@ msgstr "Избриши датотеку"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/delete.coffee:40
 msgid "Delete Knowledge Base"
-msgstr "Избриши чланак базе знања"
+msgstr "Избриши базу знања"
 
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:9
 msgid "Delete Ticket"
@@ -8609,7 +8609,7 @@ msgid ""
 "Enable the MCP server, so that AI clients can use Zammad with personal "
 "access tokens."
 msgstr ""
-"Укључује MCP сервис, тако да AI клијенти могу да користе Zammad преко личних "
+"Укључује MCP сервер, тако да AI клијенти могу да користе Zammad преко личних "
 "приступних кључева."
 
 #: db/seeds/settings.rb:6604
@@ -12712,7 +12712,7 @@ msgstr "MAC адреса (јединствени индикатор извешт
 #: app/assets/javascripts/app/views/api/access.jst.eco:42
 #: db/seeds/settings.rb:6929
 msgid "MCP server"
-msgstr "MCP сервис"
+msgstr "MCP сервер"
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleBody.vue:113
 msgid "Machine-translated, some formatting may be lost."
@@ -15943,7 +15943,7 @@ msgstr "Изврши радње"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/delete.coffee:49
 msgid "Permanently Delete Knowledge Base"
-msgstr "Трајно обриши базу знања"
+msgstr "Трајно избриши базу знања"
 
 #: app/models/audit_log/object_type_labels.rb:13
 msgid "Permission"
@@ -17104,11 +17104,11 @@ msgstr "Удаљено"
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:178
 #: app/frontend/shared/form/i18n/locales.ts:29
 msgid "Remove"
-msgstr "Обриши"
+msgstr "Уклони"
 
 #: app/frontend/apps/mobile/components/CommonFilePreview/CommonFilePreview.vue:152
 msgid "Remove %s"
-msgstr "Обриши %s"
+msgstr "Уклони %s"
 
 #: app/assets/javascripts/app/controllers/knowledge_base/base_form.coffee:122
 msgid "Remove Language"
@@ -20503,11 +20503,11 @@ msgstr "Није било могуће генерисати Elasticsearch инд
 
 #: app/assets/javascripts/app/controllers/knowledge_base/new_controller.coffee:61
 msgid "The Knowledge Base could not be created."
-msgstr "Није било могуће додати чланак базе знања."
+msgstr "Није било могуће додати базу знања."
 
 #: app/assets/javascripts/app/views/api/access.jst.eco:45
 msgid "The MCP server works only while token access is enabled."
-msgstr "MCP сервис је доступан само кад је укључен приступ путем кључа."
+msgstr "MCP сервер је доступан само кад је укључен приступ путем кључа."
 
 #: app/services/service/avatar/image_validate.rb:20
 msgid "The MIME type of the image is invalid."
@@ -20834,12 +20834,12 @@ msgstr "Није било могуће освежити позив."
 
 #: app/services/service/cti/log/done_update.rb:15
 msgid "The call is not in your caller log."
-msgstr "Позив није у твојој евиденцији позива."
+msgstr "Позив није у твом дневнику позива."
 
 #: app/frontend/apps/desktop/pages/cti/views/CallerLog.vue:55
 msgid "The caller log could not be loaded. Please try again later."
 msgstr ""
-"Није било могуће учитати евиденцију позива. Молимо покушајте поново касније."
+"Није било могуће учитати дневник позива. Молимо покушајте поново касније."
 
 #: app/frontend/apps/desktop/entities/cti/composables/useCallerNotificationToggle.ts:20
 msgid "The caller notification could not be updated."
@@ -22436,7 +22436,7 @@ msgstr "Догодила се неочекивана PGP грешка."
 
 #: app/assets/javascripts/app/controllers/knowledge_base/agent_controller.coffee:185
 msgid "There was no Knowledge Base created."
-msgstr "Чланак базе знања није додат."
+msgstr "База знања није додата."
 
 #: lib/secure_mailing/pgp/security_options.rb:12
 msgid "There was no PGP key found."
@@ -26735,7 +26735,7 @@ msgstr "Твој аватар је обрисан."
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingAvatar.vue:173
 msgid "Your avatar has been uploaded."
-msgstr "Није било могуће отпремити твој аватар."
+msgstr "Твој аватар је отпремљен."
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingCalendar.vue:265
 msgid "Your calendar subscription settings were updated."
@@ -27104,7 +27104,7 @@ msgstr "подређени"
 
 #: app/assets/javascripts/app/controllers/_ui_element/basedate.coffee:166
 msgid "clear"
-msgstr "обриши"
+msgstr "уклони"
 
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/LeftSidebarHeader/OnlineNotification/NotificationPopover/NotificationFooter.vue:43
 msgid "clear all"

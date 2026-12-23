@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zammad\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-16 22:13+0000\n"
-"Last-Translator: Martin Edenhofer <me@edenhofer.de>\n"
+"PO-Revision-Date: 2026-12-21 22:12+0000\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translations.zammad.org/projects/zammad/"
 "zammad-stable/sv/>\n"
 "Language: sv-se\n"
@@ -19540,10 +19540,8 @@ msgid "Skip"
 msgstr "Skippa"
 
 #: db/seeds/settings.rb:1399
-#, fuzzy
-#| msgid "No user creation on logon"
 msgid "Skip user creation on logon"
-msgstr "Användare skapas inte vid inloggning"
+msgstr "Hoppa över användarskapande vid inloggning"
 
 #: db/seeds/settings.rb:1402
 #, fuzzy
