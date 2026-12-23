@@ -1035,7 +1035,7 @@ msgstr "Spalvų schema naudojanti tamsius elementus šviesiame fone."
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "Spalvų schema naudojanti šviesius elementus tamsiame fone."
 
-#: db/seeds/object_manager_attributes.rb:2292
+#: db/seeds/object_manager_attributes.rb:2289
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1092,7 +1092,7 @@ msgid ""
 "A test ticket has been created, you can find it in your overview \"%s\" %l."
 msgstr "Sukurta bandomoji triktis. J1 galite rasto „%s“ apžvalgoje %l."
 
-#: app/models/ticket.rb:303
+#: app/models/ticket.rb:302
 msgid "A ticket cannot be merged into itself."
 msgstr "Triktis negali būti prijungta prie savęs."
 
@@ -1144,7 +1144,7 @@ msgstr "DI"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: app/models/ai/agent.rb:111 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "DI agentas"
 
@@ -2404,7 +2404,7 @@ msgstr "Leisti praeityje"
 msgid "Allow past dates toggle value is required."
 msgstr "Pasirinkimas ar leisti datas praeityje yra privalomas."
 
-#: db/seeds/object_manager_attributes.rb:2223
+#: db/seeds/object_manager_attributes.rb:2220
 msgid "Allow reopening of tickets within a certain time."
 msgstr "Leisti per tam tikrą laiką iš naujo atidaryti triktis."
 
@@ -2766,7 +2766,7 @@ msgstr "Pritaikyti numatytuosius nustatymus visiems agentams"
 msgid "Apply draft"
 msgstr "Naudoti juodraštį"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:195
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:198
 msgid "Apply filter…"
 msgstr "Taikyti filtrą…"
 
@@ -3044,12 +3044,12 @@ msgstr "Įrašai analizavimui"
 msgid "Articles"
 msgstr "Įrašas"
 
-#: db/seeds/object_manager_attributes.rb:2246
+#: db/seeds/object_manager_attributes.rb:2243
 msgid "Assign Follow-Ups"
 msgstr "Priskirte tęsinius"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2255
+#: db/seeds/object_manager_attributes.rb:2252
 msgid "Assign follow-up to latest agent again."
 msgstr "Priskirti tęsinį paskiausiam agentui."
 
@@ -3066,7 +3066,7 @@ msgstr "Priskirti roles užsiregistravus"
 msgid "Assign tickets"
 msgstr "Priskirti triktis"
 
-#: db/seeds/object_manager_attributes.rb:1844
+#: db/seeds/object_manager_attributes.rb:1841
 msgid "Assign users based on user domain."
 msgstr "Priskirti naudotojus pagal naudotojo domeną."
 
@@ -3083,7 +3083,7 @@ msgstr "Priskirtasis"
 msgid "Assignees"
 msgstr "Priskirtieji"
 
-#: db/seeds/object_manager_attributes.rb:2144
+#: db/seeds/object_manager_attributes.rb:2141
 msgid "Assignment Timeout"
 msgstr "Priskyrimo laiko limitas"
 
@@ -3093,7 +3093,7 @@ msgid "Assignment timeout"
 msgstr "Laikas automatiniam priskyrimui"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2149
+#: db/seeds/object_manager_attributes.rb:2146
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -4773,7 +4773,7 @@ msgstr "Išvalyti filtrą"
 msgid "Clear all notifications"
 msgstr "Neperskaityti pranešimai"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:203
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:206
 msgid "Clear filter"
 msgstr "Išvalyti filtrą"
 
@@ -8230,7 +8230,7 @@ msgstr "Neegzistuoja"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain"
 msgstr "Domenas"
 
@@ -8239,7 +8239,7 @@ msgstr "Domenas"
 msgid "Domain Alias"
 msgstr "Alternatyvus domenas"
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain based assignment"
 msgstr "Priskyrimas pagal domeną"
 
@@ -10056,7 +10056,7 @@ msgstr "Failų sistema"
 msgid "Filter"
 msgstr "Filtras"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:204
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:212
 #, fuzzy
 #| msgid "Deselect all entries"
 msgid "Filter selected entries"
@@ -10220,12 +10220,12 @@ msgid "Follow up to all"
 msgstr "Galima tęsti"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2188
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "Follow-up for closed ticket possible or not."
 msgstr "Ar galima tęsti uždarytą triktį."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2175
 msgid "Follow-up possible"
 msgstr "Galima tęsti"
 
@@ -12467,7 +12467,7 @@ msgstr "Sisteminio naudotojo ištrinti neįmanoma."
 msgid "It is not possible to delete your current account."
 msgstr "Dabartinės paskyros ištrinti neįmanoma."
 
-#: app/models/ticket.rb:301
+#: app/models/ticket.rb:310
 msgid "It is not possible to merge into an already merged ticket."
 msgstr "Negalima prijungti prie trikties, kuri pati jau prijungta."
 
@@ -15346,7 +15346,7 @@ msgstr "Šios užklausos rezultatų nėra."
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/ticket.ts:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldEditor/FieldEditorSuggestionList.vue:59
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBaseCategoryIcon/FieldKnowledgeBaseCategoryIconWrapper.vue:56
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:245
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:483
 #: app/frontend/apps/desktop/components/NavigationMenu/NavigationMenu.vue:97
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/components/ArticleTranslationTargetMenu.vue:161
@@ -15395,7 +15395,7 @@ msgstr "Nustatymų „Dashboard::Stats“ srityje nėra"
 msgid "No shared drafts yet"
 msgstr "Bendrintų juodraščių kol kas nėra"
 
-#: app/controllers/organizations_controller.rb:107
+#: app/controllers/organizations_controller.rb:110
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
 #: app/controllers/tickets_controller.rb:469
@@ -15467,7 +15467,7 @@ msgstr "Vertimo į šią kalbą nėra"
 msgid "No translation service is configured."
 msgstr "Filtras nebuvo sukonfigūruotas."
 
-#: app/models/ticket.rb:438
+#: app/models/ticket.rb:443
 msgid "No triggers active"
 msgstr "Aktyvių paleistukų nėra"
 
@@ -15956,12 +15956,12 @@ msgid "On %s, %s wrote:"
 msgstr "%s, %s rašė:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2477
+#: db/seeds/object_manager_attributes.rb:2474
 msgid "On ticket detail opening"
 msgstr "Atidarant triktį"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2481
+#: db/seeds/object_manager_attributes.rb:2478
 msgid "On ticket summary sidebar activation"
 msgstr "Atidarant trikties santrauką"
 
@@ -16038,7 +16038,7 @@ msgstr "Tik šifruoti"
 msgid "Only Signing"
 msgstr "Tik pasirašyti"
 
-#: app/models/organization/sharing.rb:106
+#: app/models/organization/sharing_candidates.rb:38
 msgid ""
 "Only active roles with customer permission can be selected for ticket "
 "sharing."
@@ -16059,7 +16059,7 @@ msgstr "Tik naudotojams, kurie pavaduoja kitus naudotojus."
 msgid "Only available for users with shared organizations"
 msgstr "Galima tik naudotojams su bendrinančiomis organizacijomis"
 
-#: app/models/organization/sharing.rb:114
+#: app/models/organization/sharing_candidates.rb:46
 #, fuzzy
 #| msgid "Customers in the organization can view each other's items."
 msgid "Only members of the organization can be selected for ticket sharing."
@@ -16380,7 +16380,7 @@ msgid "Organization Support"
 msgstr "UAB klientų aptarnavimo skyrius"
 
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:117
 msgid "Organization could not be updated."
 msgstr "Nepavyko atnaujinti organizacijos."
 
@@ -16722,7 +16722,7 @@ msgstr "Tėvas"
 msgid "Parent category"
 msgstr "Redaguoti kategoriją"
 
-#: db/seeds/object_manager_attributes.rb:2110
+#: db/seeds/object_manager_attributes.rb:2107
 msgid "Parent group"
 msgstr "Tėvinė grupė"
 
@@ -18336,7 +18336,7 @@ msgid "Reopening rate"
 msgstr "Iš naujo atidarytų"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2213
 msgid "Reopening time in days"
 msgstr "Atidarymo iš naujo laikas dienomis"
 
@@ -19761,7 +19761,7 @@ msgstr "Pasirinkti šį avatarą"
 msgid "Select this entry"
 msgstr "Pasirinkti šį įrašą"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:211
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:218
 #, fuzzy
 #| msgid "Select"
 msgid "Selected"
@@ -19950,11 +19950,11 @@ msgstr "Siuntėjas pagal „Reply-To“ antraštę"
 msgid "Sender of last article"
 msgstr "Paskutinio įrašo siuntėjas"
 
-#: db/seeds/object_manager_attributes.rb:2283
+#: db/seeds/object_manager_attributes.rb:2280
 msgid "Sending Email Address"
 msgstr "Siuntimui naudojamas el. pašto adresas"
 
-#: app/models/ticket/article.rb:354
+#: app/models/ticket/article.rb:364
 msgid "Sending an email without a valid recipient is not possible."
 msgstr "Negalima siųsti el. laiško be gavėjo."
 
@@ -20221,7 +20221,7 @@ msgstr "Bendrinta"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2354
+#: db/seeds/object_manager_attributes.rb:2351
 msgid "Shared Drafts"
 msgstr "Bendrinti juodraščiai"
 
@@ -20281,6 +20281,8 @@ msgstr "Bendrinta paštadėžė"
 msgid "Shared organizations"
 msgstr "Bendrinanti organizacija"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:12
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
 #, fuzzy
@@ -20288,6 +20290,8 @@ msgstr "Bendrinanti organizacija"
 msgid "Shared with members"
 msgstr "Bendrinanti organizacija"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:11
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
 #, fuzzy
@@ -20592,7 +20596,7 @@ msgstr "Pasirašymas:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2319
+#: db/seeds/object_manager_attributes.rb:2316
 msgid "Signature"
 msgstr "Parašas"
 
@@ -21348,7 +21352,7 @@ msgid "Summarize section to about half its current size"
 msgstr "Sutraukia sekciją iki maždaug pusės esamo dydžio"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2467
+#: db/seeds/object_manager_attributes.rb:2464
 msgid "Summary Generation"
 msgstr "Santraukos generavimas"
 
@@ -23560,7 +23564,7 @@ msgstr "Nepavyko pridėti žymos prie trikties."
 msgid "The tag could not be removed."
 msgstr "Nepavyko panaikinti trikties žymos."
 
-#: app/models/tag/item.rb:175
+#: app/models/tag/item.rb:176
 msgid ""
 "The tag could not be renamed because an object that uses it could not be "
 "saved: %s"
@@ -23663,7 +23667,7 @@ msgstr "Nurodytas DI tiekėjas nepalaikomas"
 msgid "The translation service does not support the requested target language."
 msgstr "Nurodytas DI tiekėjas nepalaikomas"
 
-#: app/services/service/content_translation/backend/deepl.rb:105
+#: app/services/service/content_translation/backend/deepl.rb:106
 #: app/services/service/content_translation/backend/libre_translate.rb:88
 #, fuzzy
 #| msgid "AI provider is not supported"
@@ -26826,7 +26830,7 @@ msgstr "Pasirinkti numatytąjį naujoms triktims"
 msgid "Use for semantic search"
 msgstr "Pasirinkti numatytąjį naujoms triktims"
 
-#: db/seeds/object_manager_attributes.rb:2473
+#: db/seeds/object_manager_attributes.rb:2470
 msgid "Use global default"
 msgstr "Naudoti visuotinius nustatymus"
 
@@ -28877,7 +28881,7 @@ msgstr ""
 msgid "anonymized tracked usage time of the new UI"
 msgstr "anonimizuotas naujosios sąsajos naudojimo laikas"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:214
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:217
 msgid "apply filter"
 msgstr "pritaikyti filtrą"
 
@@ -29177,12 +29181,12 @@ msgid "disconnect"
 msgstr "atsijungti"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2185
+#: db/seeds/object_manager_attributes.rb:2182
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "po tam tikro laiko nebeatidaryti trikties iš naujo, bet kurti naują"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2184
+#: db/seeds/object_manager_attributes.rb:2181
 msgid "do not reopen ticket but create new ticket"
 msgstr "nebeatidaryti trikties iš naujo, bet kurti naują"
 

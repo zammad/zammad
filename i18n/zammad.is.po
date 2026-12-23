@@ -1024,7 +1024,7 @@ msgstr "Litaspjald sem notar dökka liti á ljósan bakgrunn."
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "Litaspjald sem notar ljósa liti á dökkan bakgrunn."
 
-#: db/seeds/object_manager_attributes.rb:2292
+#: db/seeds/object_manager_attributes.rb:2289
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1083,7 +1083,7 @@ msgid ""
 msgstr ""
 "Prufubeiðni hefur verið stofnuð, þú getur fundið hana í yfirliti \"%s\" %l."
 
-#: app/models/ticket.rb:303
+#: app/models/ticket.rb:302
 msgid "A ticket cannot be merged into itself."
 msgstr "Ekki er hægt að sameina beiðni sjálfri sér."
 
@@ -1138,7 +1138,7 @@ msgstr "Gervigreind"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: app/models/ai/agent.rb:111 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "Gervigreindarfulltrúi"
 
@@ -2429,7 +2429,7 @@ msgstr "Leyfa fortíð"
 msgid "Allow past dates toggle value is required."
 msgstr "Nauðsynlegt er að leyfa fortíðardagsetningar."
 
-#: db/seeds/object_manager_attributes.rb:2223
+#: db/seeds/object_manager_attributes.rb:2220
 msgid "Allow reopening of tickets within a certain time."
 msgstr "Leyfa enduropnun beiðna innan tiltekins frests."
 
@@ -2777,7 +2777,7 @@ msgstr "Afrita sjálfgefin gildi á alla þjónustufulltrúa"
 msgid "Apply draft"
 msgstr "Vista drög"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:195
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:198
 msgid "Apply filter…"
 msgstr "Virkja síu…"
 
@@ -3049,12 +3049,12 @@ msgstr "Efnisgrein(ar) til að greina"
 msgid "Articles"
 msgstr "Efnisgrein"
 
-#: db/seeds/object_manager_attributes.rb:2246
+#: db/seeds/object_manager_attributes.rb:2243
 msgid "Assign Follow-Ups"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2255
+#: db/seeds/object_manager_attributes.rb:2252
 msgid "Assign follow-up to latest agent again."
 msgstr ""
 
@@ -3071,7 +3071,7 @@ msgstr ""
 msgid "Assign tickets"
 msgstr "Úthluta beiðni"
 
-#: db/seeds/object_manager_attributes.rb:1844
+#: db/seeds/object_manager_attributes.rb:1841
 msgid "Assign users based on user domain."
 msgstr "Úthluta notendum út frá léni notanda."
 
@@ -3088,7 +3088,7 @@ msgstr "Úthluta á"
 msgid "Assignees"
 msgstr "Úthlutunaraðilar"
 
-#: db/seeds/object_manager_attributes.rb:2144
+#: db/seeds/object_manager_attributes.rb:2141
 msgid "Assignment Timeout"
 msgstr "Tímamörk verkefnis"
 
@@ -3098,7 +3098,7 @@ msgid "Assignment timeout"
 msgstr "Tímamörk úthlutunar"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2149
+#: db/seeds/object_manager_attributes.rb:2146
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -4809,7 +4809,7 @@ msgstr "Clearbit"
 msgid "Clear all notifications"
 msgstr "Loka fyrir tilkynningar"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:203
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:206
 #, fuzzy
 #| msgid "Clearbit"
 msgid "Clear filter"
@@ -8324,7 +8324,7 @@ msgstr ""
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain"
 msgstr "Lén"
 
@@ -8335,7 +8335,7 @@ msgstr "Lén"
 msgid "Domain Alias"
 msgstr "Lén"
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain based assignment"
 msgstr ""
 
@@ -10209,7 +10209,7 @@ msgstr "Skráakerfi"
 msgid "Filter"
 msgstr "Sía"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:204
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:212
 #, fuzzy
 #| msgid "reply"
 msgid "Filter selected entries"
@@ -10393,12 +10393,12 @@ msgid "Follow up to all"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2188
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "Follow-up for closed ticket possible or not."
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2175
 msgid "Follow-up possible"
 msgstr ""
 
@@ -12731,7 +12731,7 @@ msgstr ""
 msgid "It is not possible to delete your current account."
 msgstr "Það er ekki hægt að eyða núverandi reikningi þínum."
 
-#: app/models/ticket.rb:301
+#: app/models/ticket.rb:310
 msgid "It is not possible to merge into an already merged ticket."
 msgstr ""
 
@@ -15735,7 +15735,7 @@ msgstr "Engar niðurstöður fundust."
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/ticket.ts:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldEditor/FieldEditorSuggestionList.vue:59
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBaseCategoryIcon/FieldKnowledgeBaseCategoryIconWrapper.vue:56
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:245
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:483
 #: app/frontend/apps/desktop/components/NavigationMenu/NavigationMenu.vue:97
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/components/ArticleTranslationTargetMenu.vue:161
@@ -15788,7 +15788,7 @@ msgstr ""
 msgid "No shared drafts yet"
 msgstr "Samnýtt"
 
-#: app/controllers/organizations_controller.rb:107
+#: app/controllers/organizations_controller.rb:110
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
 #: app/controllers/tickets_controller.rb:469
@@ -15852,7 +15852,7 @@ msgstr ""
 msgid "No translation service is configured."
 msgstr "Engin sía uppsett."
 
-#: app/models/ticket.rb:438
+#: app/models/ticket.rb:443
 msgid "No triggers active"
 msgstr ""
 
@@ -16356,12 +16356,12 @@ msgid "On %s, %s wrote:"
 msgstr "Þann %s, %s skrifaði:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2477
+#: db/seeds/object_manager_attributes.rb:2474
 msgid "On ticket detail opening"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2481
+#: db/seeds/object_manager_attributes.rb:2478
 msgid "On ticket summary sidebar activation"
 msgstr ""
 
@@ -16445,7 +16445,7 @@ msgstr "Dulkóða"
 msgid "Only Signing"
 msgstr "Skrá inn"
 
-#: app/models/organization/sharing.rb:106
+#: app/models/organization/sharing_candidates.rb:38
 msgid ""
 "Only active roles with customer permission can be selected for ticket "
 "sharing."
@@ -16466,7 +16466,7 @@ msgstr ""
 msgid "Only available for users with shared organizations"
 msgstr ""
 
-#: app/models/organization/sharing.rb:114
+#: app/models/organization/sharing_candidates.rb:46
 msgid "Only members of the organization can be selected for ticket sharing."
 msgstr ""
 
@@ -16828,7 +16828,7 @@ msgid "Organization Support"
 msgstr "Þjónustudeild Fyrirtækissins"
 
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:117
 msgid "Organization could not be updated."
 msgstr "Ekki tókst að uppfæra fyrirtæki."
 
@@ -17209,7 +17209,7 @@ msgstr "Foreldri"
 msgid "Parent category"
 msgstr "Flokkur"
 
-#: db/seeds/object_manager_attributes.rb:2110
+#: db/seeds/object_manager_attributes.rb:2107
 #, fuzzy
 #| msgid "Parent"
 msgid "Parent group"
@@ -18966,7 +18966,7 @@ msgid "Reopening rate"
 msgstr "Enduropnunartíðni"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2213
 #, fuzzy
 #| msgid "Reopening rate"
 msgid "Reopening time in days"
@@ -20468,7 +20468,7 @@ msgstr "Eyða notanda"
 msgid "Select this entry"
 msgstr "Eyða notanda"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:211
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:218
 #, fuzzy
 #| msgid "Select"
 msgid "Selected"
@@ -20677,13 +20677,13 @@ msgstr ""
 msgid "Sender of last article"
 msgstr "Sendandi síðustu efnisgreinar"
 
-#: db/seeds/object_manager_attributes.rb:2283
+#: db/seeds/object_manager_attributes.rb:2280
 #, fuzzy
 #| msgid "Email Address"
 msgid "Sending Email Address"
 msgstr "Netfang"
 
-#: app/models/ticket/article.rb:354
+#: app/models/ticket/article.rb:364
 msgid "Sending an email without a valid recipient is not possible."
 msgstr ""
 
@@ -20980,7 +20980,7 @@ msgstr "Samnýtt"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2354
+#: db/seeds/object_manager_attributes.rb:2351
 #, fuzzy
 #| msgid "Shared"
 msgid "Shared Drafts"
@@ -21054,6 +21054,8 @@ msgstr "Senda tölvupóst"
 msgid "Shared organizations"
 msgstr "Samnýtt stofnun"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:12
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
 #, fuzzy
@@ -21061,6 +21063,8 @@ msgstr "Samnýtt stofnun"
 msgid "Shared with members"
 msgstr "Samnýtt stofnun"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:11
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
 #, fuzzy
@@ -21396,7 +21400,7 @@ msgstr "Undirrita:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2319
+#: db/seeds/object_manager_attributes.rb:2316
 msgid "Signature"
 msgstr "Undirskrift"
 
@@ -22190,7 +22194,7 @@ msgid "Summarize section to about half its current size"
 msgstr ""
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2467
+#: db/seeds/object_manager_attributes.rb:2464
 #, fuzzy
 #| msgid "Block Notifications"
 msgid "Summary Generation"
@@ -24370,7 +24374,7 @@ msgstr "Ekki tókst að uppfæra merkispjöld beiðna."
 msgid "The tag could not be removed."
 msgstr "Ekki tókst að stofna beiðni."
 
-#: app/models/tag/item.rb:175
+#: app/models/tag/item.rb:176
 msgid ""
 "The tag could not be renamed because an object that uses it could not be "
 "saved: %s"
@@ -24471,7 +24475,7 @@ msgstr "Ekki náðist í þessa tölvu."
 msgid "The translation service does not support the requested target language."
 msgstr ""
 
-#: app/services/service/content_translation/backend/deepl.rb:105
+#: app/services/service/content_translation/backend/deepl.rb:106
 #: app/services/service/content_translation/backend/libre_translate.rb:88
 msgid "The translation service does not support the target language %s."
 msgstr "Þýðingaþjónustan styður ekki marktungumálið %s."
@@ -27565,7 +27569,7 @@ msgstr "Stofna þinn fyrsta miða"
 msgid "Use for semantic search"
 msgstr "Stofna þinn fyrsta miða"
 
-#: db/seeds/object_manager_attributes.rb:2473
+#: db/seeds/object_manager_attributes.rb:2470
 #, fuzzy
 #| msgid "Restore Defaults"
 msgid "Use global default"
@@ -29595,7 +29599,7 @@ msgstr ""
 msgid "anonymized tracked usage time of the new UI"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:214
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:217
 #, fuzzy
 #| msgid "Clearbit"
 msgid "apply filter"
@@ -29921,12 +29925,12 @@ msgid "disconnect"
 msgstr "aftengjast"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2185
+#: db/seeds/object_manager_attributes.rb:2182
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2184
+#: db/seeds/object_manager_attributes.rb:2181
 msgid "do not reopen ticket but create new ticket"
 msgstr ""
 

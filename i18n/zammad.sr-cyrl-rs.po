@@ -1017,7 +1017,7 @@ msgstr "Изглед који користи елементе тамне бој�
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "Изглед који користи елементе светле боје на тамној позадини."
 
-#: db/seeds/object_manager_attributes.rb:2292
+#: db/seeds/object_manager_attributes.rb:2289
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1073,7 +1073,7 @@ msgid ""
 "A test ticket has been created, you can find it in your overview \"%s\" %l."
 msgstr "Отворен је пробни тикет, можеш га пронаћи у свом „%s” прегледу %l."
 
-#: app/models/ticket.rb:303
+#: app/models/ticket.rb:302
 msgid "A ticket cannot be merged into itself."
 msgstr "Није могуће спојити тикет са самим собом."
 
@@ -1127,7 +1127,7 @@ msgstr "AI"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: app/models/ai/agent.rb:111 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "AI агент"
 
@@ -2370,7 +2370,7 @@ msgstr "Дозволи у прошлости"
 msgid "Allow past dates toggle value is required."
 msgstr "Дозвола датума у прошлости захтева вредност."
 
-#: db/seeds/object_manager_attributes.rb:2223
+#: db/seeds/object_manager_attributes.rb:2220
 msgid "Allow reopening of tickets within a certain time."
 msgstr "Дозволи поновно отварање тикета унутар одређеног времена."
 
@@ -2721,7 +2721,7 @@ msgstr "Примени подешавања свим оператерима"
 msgid "Apply draft"
 msgstr "Примени нацрт"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:195
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:198
 msgid "Apply filter…"
 msgstr "Примени филтер…"
 
@@ -2998,12 +2998,12 @@ msgstr "Чланак/ци за анализу"
 msgid "Articles"
 msgstr "Чланци"
 
-#: db/seeds/object_manager_attributes.rb:2246
+#: db/seeds/object_manager_attributes.rb:2243
 msgid "Assign Follow-Ups"
 msgstr "Додели наставке"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2255
+#: db/seeds/object_manager_attributes.rb:2252
 msgid "Assign follow-up to latest agent again."
 msgstr "Додели поново наставак на последњег оператера."
 
@@ -3020,7 +3020,7 @@ msgstr "Додели улоге приликом регистрације"
 msgid "Assign tickets"
 msgstr "Додели тикете"
 
-#: db/seeds/object_manager_attributes.rb:1844
+#: db/seeds/object_manager_attributes.rb:1841
 msgid "Assign users based on user domain."
 msgstr "Додели кориснике на основу корисничког домена."
 
@@ -3037,7 +3037,7 @@ msgstr "Одговорни"
 msgid "Assignees"
 msgstr "Одговорни"
 
-#: db/seeds/object_manager_attributes.rb:2144
+#: db/seeds/object_manager_attributes.rb:2141
 msgid "Assignment Timeout"
 msgstr "Време истека доделе"
 
@@ -3047,7 +3047,7 @@ msgid "Assignment timeout"
 msgstr "Време истека доделе"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2149
+#: db/seeds/object_manager_attributes.rb:2146
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -4671,7 +4671,7 @@ msgstr "Уклони све филтере"
 msgid "Clear all notifications"
 msgstr "Уклони сва обавештења"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:203
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:206
 msgid "Clear filter"
 msgstr "Уклони филтер"
 
@@ -8104,7 +8104,7 @@ msgstr "Не постоји"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr "Да ли овај имејл сервер доставља поруке само интерним примаоцима?"
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain"
 msgstr "Домен"
 
@@ -8113,7 +8113,7 @@ msgstr "Домен"
 msgid "Domain Alias"
 msgstr "Алиас домена"
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain based assignment"
 msgstr "Додела на основу домена"
 
@@ -9902,7 +9902,7 @@ msgstr "Систем датотека"
 msgid "Filter"
 msgstr "Филтер"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:204
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:212
 msgid "Filter selected entries"
 msgstr "Филтрирај одабране уносе"
 
@@ -10060,12 +10060,12 @@ msgid "Follow up to all"
 msgstr "Настави свима"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2188
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "Follow-up for closed ticket possible or not."
 msgstr "Омогућавање наставка затворених тикета."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2175
 msgid "Follow-up possible"
 msgstr "Могућ наставак"
 
@@ -12262,7 +12262,7 @@ msgstr "Није могуће обрисати системског корисн
 msgid "It is not possible to delete your current account."
 msgstr "Није могуће обрисати твој тренутни налог."
 
-#: app/models/ticket.rb:301
+#: app/models/ticket.rb:310
 msgid "It is not possible to merge into an already merged ticket."
 msgstr "Није могуће спојити већ спојени тикет."
 
@@ -15023,7 +15023,7 @@ msgstr "Нема резултата за овај упит."
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/ticket.ts:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldEditor/FieldEditorSuggestionList.vue:59
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBaseCategoryIcon/FieldKnowledgeBaseCategoryIconWrapper.vue:56
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:245
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:483
 #: app/frontend/apps/desktop/components/NavigationMenu/NavigationMenu.vue:97
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/components/ArticleTranslationTargetMenu.vue:161
@@ -15072,7 +15072,7 @@ msgstr "Нема подешавања за ’Dashboard::Stats’ површин
 msgid "No shared drafts yet"
 msgstr "Без заједничких нацрта"
 
-#: app/controllers/organizations_controller.rb:107
+#: app/controllers/organizations_controller.rb:110
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
 #: app/controllers/tickets_controller.rb:469
@@ -15133,7 +15133,7 @@ msgstr "Без превода за овај језик"
 msgid "No translation service is configured."
 msgstr "Није подешен сервис превода."
 
-#: app/models/ticket.rb:438
+#: app/models/ticket.rb:443
 msgid "No triggers active"
 msgstr "Нема активних окидача"
 
@@ -15605,12 +15605,12 @@ msgid "On %s, %s wrote:"
 msgstr "У %s, %s је написао/ла:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2477
+#: db/seeds/object_manager_attributes.rb:2474
 msgid "On ticket detail opening"
 msgstr "По учитавању детаљног приказа тикета"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2481
+#: db/seeds/object_manager_attributes.rb:2478
 msgid "On ticket summary sidebar activation"
 msgstr "По активацији бочне траке сажетог описа тикета"
 
@@ -15688,7 +15688,7 @@ msgstr "Само шифровање"
 msgid "Only Signing"
 msgstr "Само потписивање"
 
-#: app/models/organization/sharing.rb:106
+#: app/models/organization/sharing_candidates.rb:38
 msgid ""
 "Only active roles with customer permission can be selected for ticket "
 "sharing."
@@ -15711,7 +15711,7 @@ msgstr "Доступно само корисницима који су заме�
 msgid "Only available for users with shared organizations"
 msgstr "Доступно само корисницима заједничких организација"
 
-#: app/models/organization/sharing.rb:114
+#: app/models/organization/sharing_candidates.rb:46
 #, fuzzy
 #| msgid "Customers in the organization can view each other's items."
 msgid "Only members of the organization can be selected for ticket sharing."
@@ -16022,7 +16022,7 @@ msgid "Organization Support"
 msgstr "Подршка организације"
 
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:117
 msgid "Organization could not be updated."
 msgstr "Није било могуће освежити организацију."
 
@@ -16353,7 +16353,7 @@ msgstr "Надређени"
 msgid "Parent category"
 msgstr "Надређена категорија"
 
-#: db/seeds/object_manager_attributes.rb:2110
+#: db/seeds/object_manager_attributes.rb:2107
 msgid "Parent group"
 msgstr "Надређена група"
 
@@ -17925,7 +17925,7 @@ msgid "Reopening rate"
 msgstr "Стопа поново отворених"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2213
 msgid "Reopening time in days"
 msgstr "Време поновног отварања у данима"
 
@@ -19296,7 +19296,7 @@ msgstr "Изабери овај аватар"
 msgid "Select this entry"
 msgstr "Означи овај унос"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:211
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:218
 msgid "Selected"
 msgstr "Одабрано"
 
@@ -19482,11 +19482,11 @@ msgstr "Пошиљалац на основу Reply-To заглавља"
 msgid "Sender of last article"
 msgstr "Пошиљалац последњег чланка"
 
-#: db/seeds/object_manager_attributes.rb:2283
+#: db/seeds/object_manager_attributes.rb:2280
 msgid "Sending Email Address"
 msgstr "Имејл адреса за слање"
 
-#: app/models/ticket/article.rb:354
+#: app/models/ticket/article.rb:364
 msgid "Sending an email without a valid recipient is not possible."
 msgstr "Слање имејл поруке без исправног примаоца није могуће."
 
@@ -19746,7 +19746,7 @@ msgstr "Заједнички"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2354
+#: db/seeds/object_manager_attributes.rb:2351
 msgid "Shared Drafts"
 msgstr "Заједнички нацрти"
 
@@ -19802,6 +19802,8 @@ msgstr "Заједничко поштанско сандуче"
 msgid "Shared organizations"
 msgstr "Заједничке организације"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:12
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
 #, fuzzy
@@ -19809,6 +19811,8 @@ msgstr "Заједничке организације"
 msgid "Shared with members"
 msgstr "Подељено са организацијама"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:11
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
 #, fuzzy
@@ -20106,7 +20110,7 @@ msgstr "Потпис:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2319
+#: db/seeds/object_manager_attributes.rb:2316
 msgid "Signature"
 msgstr "Потпис"
 
@@ -20815,7 +20819,7 @@ msgid "Summarize section to about half its current size"
 msgstr "Сажми одељак на отприлике половину његове тренутне величине"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2467
+#: db/seeds/object_manager_attributes.rb:2464
 msgid "Summary Generation"
 msgstr "Генерисање сажетог описа"
 
@@ -22981,7 +22985,7 @@ msgstr "Није било могуће додати ознаку."
 msgid "The tag could not be removed."
 msgstr "Није било могуће уклонити ознаку."
 
-#: app/models/tag/item.rb:175
+#: app/models/tag/item.rb:176
 msgid ""
 "The tag could not be renamed because an object that uses it could not be "
 "saved: %s"
@@ -23077,7 +23081,7 @@ msgstr "Сервис превода није доступан."
 msgid "The translation service does not support the requested target language."
 msgstr "Сервис превода не подржава дати циљни језик."
 
-#: app/services/service/content_translation/backend/deepl.rb:105
+#: app/services/service/content_translation/backend/deepl.rb:106
 #: app/services/service/content_translation/backend/libre_translate.rb:88
 msgid "The translation service does not support the target language %s."
 msgstr "Сервис превода не подржава циљни језик %s."
@@ -26119,7 +26123,7 @@ msgstr "Користи за препознавање текста на слик�
 msgid "Use for semantic search"
 msgstr "Користи за семантичку претрагу"
 
-#: db/seeds/object_manager_attributes.rb:2473
+#: db/seeds/object_manager_attributes.rb:2470
 msgid "Use global default"
 msgstr "Користи глобално понашање"
 
@@ -28145,7 +28149,7 @@ msgstr ""
 msgid "anonymized tracked usage time of the new UI"
 msgstr "анонимно време употребе новог интерфејса"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:214
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:217
 msgid "apply filter"
 msgstr "примени филтер"
 
@@ -28440,12 +28444,12 @@ msgid "disconnect"
 msgstr "искључи"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2185
+#: db/seeds/object_manager_attributes.rb:2182
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "уместо поновног отварања након извесног времена отвори нови тикет"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2184
+#: db/seeds/object_manager_attributes.rb:2181
 msgid "do not reopen ticket but create new ticket"
 msgstr "уместо поновног отварања отвори нови тикет"
 

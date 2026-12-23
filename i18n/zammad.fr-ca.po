@@ -993,7 +993,7 @@ msgstr ""
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:2292
+#: db/seeds/object_manager_attributes.rb:2289
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1051,7 +1051,7 @@ msgstr ""
 "Un billet de test a été créé, vous pouvez le trouver dans votre aperçu "
 "\"%s\" %l."
 
-#: app/models/ticket.rb:303
+#: app/models/ticket.rb:302
 #, fuzzy
 #| msgid "The tickets could not be merged."
 msgid "A ticket cannot be merged into itself."
@@ -1105,7 +1105,7 @@ msgstr "API"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: app/models/ai/agent.rb:111 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "Agent IA"
 
@@ -2538,7 +2538,7 @@ msgstr ""
 msgid "Allow past dates toggle value is required."
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:2223
+#: db/seeds/object_manager_attributes.rb:2220
 msgid "Allow reopening of tickets within a certain time."
 msgstr ""
 
@@ -2899,7 +2899,7 @@ msgstr ""
 msgid "Apply draft"
 msgstr "Appliquer"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:195
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:198
 #, fuzzy
 #| msgid "Apply"
 msgid "Apply filter…"
@@ -3201,12 +3201,12 @@ msgstr "Nombre d'articles"
 msgid "Articles"
 msgstr "Article"
 
-#: db/seeds/object_manager_attributes.rb:2246
+#: db/seeds/object_manager_attributes.rb:2243
 msgid "Assign Follow-Ups"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2255
+#: db/seeds/object_manager_attributes.rb:2252
 msgid "Assign follow-up to latest agent again."
 msgstr ""
 
@@ -3225,7 +3225,7 @@ msgstr ""
 msgid "Assign tickets"
 msgstr "attribuer des billets"
 
-#: db/seeds/object_manager_attributes.rb:1844
+#: db/seeds/object_manager_attributes.rb:1841
 msgid "Assign users based on user domain."
 msgstr "Attribuer des utilisateurs en fonction de leur domaine."
 
@@ -3244,7 +3244,7 @@ msgstr ""
 msgid "Assignees"
 msgstr "Assigné"
 
-#: db/seeds/object_manager_attributes.rb:2144
+#: db/seeds/object_manager_attributes.rb:2141
 msgid "Assignment Timeout"
 msgstr "Délai d'affectation"
 
@@ -3256,7 +3256,7 @@ msgid "Assignment timeout"
 msgstr "Délai d'affectation"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2149
+#: db/seeds/object_manager_attributes.rb:2146
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -5060,7 +5060,7 @@ msgstr "Journal des appelants"
 msgid "Clear all notifications"
 msgstr "Bloquer les notifications"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:203
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:206
 #, fuzzy
 #| msgid "Caller log"
 msgid "Clear filter"
@@ -8687,7 +8687,7 @@ msgstr "n'existe pas"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain"
 msgstr "Domaine"
 
@@ -8698,7 +8698,7 @@ msgstr "Domaine"
 msgid "Domain Alias"
 msgstr "Domaine"
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain based assignment"
 msgstr "Affectation basée sur le domaine"
 
@@ -10686,7 +10686,7 @@ msgstr ""
 msgid "Filter"
 msgstr "Filtre"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:204
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:212
 #, fuzzy
 #| msgid "reply"
 msgid "Filter selected entries"
@@ -10870,12 +10870,12 @@ msgid "Follow up to all"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2188
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "Follow-up for closed ticket possible or not."
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2175
 msgid "Follow-up possible"
 msgstr ""
 
@@ -13294,7 +13294,7 @@ msgstr ""
 msgid "It is not possible to delete your current account."
 msgstr "Voulez-vous vraiment supprimer cet objet?"
 
-#: app/models/ticket.rb:301
+#: app/models/ticket.rb:310
 msgid "It is not possible to merge into an already merged ticket."
 msgstr ""
 
@@ -16496,7 +16496,7 @@ msgstr "Aucun resultat n'a été trouvé."
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/ticket.ts:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldEditor/FieldEditorSuggestionList.vue:59
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBaseCategoryIcon/FieldKnowledgeBaseCategoryIconWrapper.vue:56
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:245
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:483
 #: app/frontend/apps/desktop/components/NavigationMenu/NavigationMenu.vue:97
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/components/ArticleTranslationTargetMenu.vue:161
@@ -16551,7 +16551,7 @@ msgstr ""
 msgid "No shared drafts yet"
 msgstr "Partagée"
 
-#: app/controllers/organizations_controller.rb:107
+#: app/controllers/organizations_controller.rb:110
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
 #: app/controllers/tickets_controller.rb:469
@@ -16625,7 +16625,7 @@ msgstr "Aucune traduction disponible pour ce paramètre régional"
 msgid "No translation service is configured."
 msgstr "Aucun filtre n'a été configuré."
 
-#: app/models/ticket.rb:438
+#: app/models/ticket.rb:443
 msgid "No triggers active"
 msgstr ""
 
@@ -17161,12 +17161,12 @@ msgid "On %s, %s wrote:"
 msgstr "Sur %s, %s a écrit:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2477
+#: db/seeds/object_manager_attributes.rb:2474
 msgid "On ticket detail opening"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2481
+#: db/seeds/object_manager_attributes.rb:2478
 msgid "On ticket summary sidebar activation"
 msgstr ""
 
@@ -17250,7 +17250,7 @@ msgstr "Description"
 msgid "Only Signing"
 msgstr "Se connecter"
 
-#: app/models/organization/sharing.rb:106
+#: app/models/organization/sharing_candidates.rb:38
 msgid ""
 "Only active roles with customer permission can be selected for ticket "
 "sharing."
@@ -17278,7 +17278,7 @@ msgid "Only available for users with shared organizations"
 msgstr ""
 "Disponible uniquement pour les utilisateurs avec une organisation partagée"
 
-#: app/models/organization/sharing.rb:114
+#: app/models/organization/sharing_candidates.rb:46
 #, fuzzy
 #| msgid "Customers in the organization can view each other items."
 msgid "Only members of the organization can be selected for ticket sharing."
@@ -17645,7 +17645,7 @@ msgid "Organization Support"
 msgstr "Assistance pour l'organisation"
 
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:117
 #, fuzzy
 #| msgid "%s Object(s) are updated."
 msgid "Organization could not be updated."
@@ -18041,7 +18041,7 @@ msgstr "Parent"
 msgid "Parent category"
 msgstr "Catégories"
 
-#: db/seeds/object_manager_attributes.rb:2110
+#: db/seeds/object_manager_attributes.rb:2107
 #, fuzzy
 #| msgid "Parent"
 msgid "Parent group"
@@ -19836,7 +19836,7 @@ msgid "Reopening rate"
 msgstr "Taux de réouverture"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2213
 #, fuzzy
 #| msgid "Reopening rate"
 msgid "Reopening time in days"
@@ -21376,7 +21376,7 @@ msgstr "Supprimer"
 msgid "Select this entry"
 msgstr "Supprimer"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:211
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:218
 #, fuzzy
 #| msgid "Selector"
 msgid "Selected"
@@ -21592,13 +21592,13 @@ msgstr "Expéditeur basé sur l'en-tête \"Répondre à\""
 msgid "Sender of last article"
 msgstr "Répondre au dernier article"
 
-#: db/seeds/object_manager_attributes.rb:2283
+#: db/seeds/object_manager_attributes.rb:2280
 #, fuzzy
 #| msgid "Email Address"
 msgid "Sending Email Address"
 msgstr "Adresse Courriel"
 
-#: app/models/ticket/article.rb:354
+#: app/models/ticket/article.rb:364
 msgid "Sending an email without a valid recipient is not possible."
 msgstr ""
 
@@ -21904,7 +21904,7 @@ msgstr "Partagée"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2354
+#: db/seeds/object_manager_attributes.rb:2351
 #, fuzzy
 #| msgid "Shared"
 msgid "Shared Drafts"
@@ -21980,6 +21980,8 @@ msgstr "Courriel"
 msgid "Shared organizations"
 msgstr "Organisation partagée"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:12
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
 #, fuzzy
@@ -21987,6 +21989,8 @@ msgstr "Organisation partagée"
 msgid "Shared with members"
 msgstr "Organisation partagée"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:11
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
 #, fuzzy
@@ -22324,7 +22328,7 @@ msgstr "Se connecter"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2319
+#: db/seeds/object_manager_attributes.rb:2316
 msgid "Signature"
 msgstr "Signature"
 
@@ -23131,7 +23135,7 @@ msgid "Summarize section to about half its current size"
 msgstr ""
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2467
+#: db/seeds/object_manager_attributes.rb:2464
 #, fuzzy
 #| msgid "Block Notifications"
 msgid "Summary Generation"
@@ -25450,7 +25454,7 @@ msgstr "L'utilisateur n'a pas pu être créé."
 msgid "The tag could not be removed."
 msgstr "L'utilisateur n'a pas pu être créé."
 
-#: app/models/tag/item.rb:175
+#: app/models/tag/item.rb:176
 msgid ""
 "The tag could not be renamed because an object that uses it could not be "
 "saved: %s"
@@ -25558,7 +25562,7 @@ msgstr "L'objet n'a pas pu être créé."
 msgid "The translation service does not support the requested target language."
 msgstr ""
 
-#: app/services/service/content_translation/backend/deepl.rb:105
+#: app/services/service/content_translation/backend/deepl.rb:106
 #: app/services/service/content_translation/backend/libre_translate.rb:88
 #, fuzzy
 #| msgid "No filter was configured."
@@ -28795,7 +28799,7 @@ msgstr "Créez votre premier billet"
 msgid "Use for semantic search"
 msgstr "Créez votre premier billet"
 
-#: db/seeds/object_manager_attributes.rb:2473
+#: db/seeds/object_manager_attributes.rb:2470
 #, fuzzy
 #| msgid "Restore Defaults"
 msgid "Use global default"
@@ -30916,7 +30920,7 @@ msgstr ""
 msgid "anonymized tracked usage time of the new UI"
 msgstr ""
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:214
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:217
 #, fuzzy
 #| msgid "Caller log"
 msgid "apply filter"
@@ -31244,12 +31248,12 @@ msgid "disconnect"
 msgstr "déconnecter"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2185
+#: db/seeds/object_manager_attributes.rb:2182
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr ""
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2184
+#: db/seeds/object_manager_attributes.rb:2181
 msgid "do not reopen ticket but create new ticket"
 msgstr ""
 

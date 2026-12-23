@@ -1029,7 +1029,7 @@ msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr ""
 "Колірна схема, де використовуються елементи світлих тонів на темному тлі."
 
-#: db/seeds/object_manager_attributes.rb:2292
+#: db/seeds/object_manager_attributes.rb:2289
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1091,7 +1091,7 @@ msgid ""
 msgstr ""
 "Створена тестова заявка, Ви можете знайти її у своєму огляді \"%s\" %l."
 
-#: app/models/ticket.rb:303
+#: app/models/ticket.rb:302
 msgid "A ticket cannot be merged into itself."
 msgstr "Заявка не може бути об'єднана сама з собою."
 
@@ -1145,7 +1145,7 @@ msgstr "ШІ"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: app/models/ai/agent.rb:111 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "ШІ-агент"
 
@@ -2397,7 +2397,7 @@ msgstr "Дозволити в минулому"
 msgid "Allow past dates toggle value is required."
 msgstr "Потрібне значення ознаки \"Дозволити минулі дати\"."
 
-#: db/seeds/object_manager_attributes.rb:2223
+#: db/seeds/object_manager_attributes.rb:2220
 msgid "Allow reopening of tickets within a certain time."
 msgstr "Дозволити повторне відкриття заявок протягом певного часу."
 
@@ -2753,7 +2753,7 @@ msgstr "Застосувати поточні стандартні значен�
 msgid "Apply draft"
 msgstr "Застосувати чернетку"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:195
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:198
 msgid "Apply filter…"
 msgstr "Застосувати фільтр…"
 
@@ -3020,12 +3020,12 @@ msgstr "Повідомлення для аналізу"
 msgid "Articles"
 msgstr "Статті"
 
-#: db/seeds/object_manager_attributes.rb:2246
+#: db/seeds/object_manager_attributes.rb:2243
 msgid "Assign Follow-Ups"
 msgstr "Призначення на вимогу"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2255
+#: db/seeds/object_manager_attributes.rb:2252
 msgid "Assign follow-up to latest agent again."
 msgstr "Знову призначте заявку за останнім агентом."
 
@@ -3042,7 +3042,7 @@ msgstr "Призначення ролей під час реєстрації"
 msgid "Assign tickets"
 msgstr "Призначити заявки"
 
-#: db/seeds/object_manager_attributes.rb:1844
+#: db/seeds/object_manager_attributes.rb:1841
 msgid "Assign users based on user domain."
 msgstr "Призначати користувачів на основі домену користувачів."
 
@@ -3059,7 +3059,7 @@ msgstr "Представник"
 msgid "Assignees"
 msgstr "Відповідальні"
 
-#: db/seeds/object_manager_attributes.rb:2144
+#: db/seeds/object_manager_attributes.rb:2141
 msgid "Assignment Timeout"
 msgstr "Час очікування призначення"
 
@@ -3069,7 +3069,7 @@ msgid "Assignment timeout"
 msgstr "Час очікування призначення"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2149
+#: db/seeds/object_manager_attributes.rb:2146
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -4710,7 +4710,7 @@ msgstr "Очистити всі фільтри"
 msgid "Clear all notifications"
 msgstr "Очистити всі сповіщення"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:203
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:206
 msgid "Clear filter"
 msgstr "Очистити фільтр"
 
@@ -8193,7 +8193,7 @@ msgstr "Не існує"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr "Чи цей поштовий сервер доставляє листи лише внутрішнім адресатам?"
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain"
 msgstr "Домен"
 
@@ -8202,7 +8202,7 @@ msgstr "Домен"
 msgid "Domain Alias"
 msgstr "Псевдонім домену"
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain based assignment"
 msgstr "Призначення на основі домену"
 
@@ -10024,7 +10024,7 @@ msgstr "Файлова система"
 msgid "Filter"
 msgstr "Фільтр"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:204
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:212
 msgid "Filter selected entries"
 msgstr "Відфільтрувати вибрані записи"
 
@@ -10182,12 +10182,12 @@ msgid "Follow up to all"
 msgstr "Слідкувати за всіма"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2188
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "Follow-up for closed ticket possible or not."
 msgstr "Можливе чи ні відстеження закритих заявок."
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2175
 msgid "Follow-up possible"
 msgstr "Чи можливо перевідкрити заявку"
 
@@ -12435,7 +12435,7 @@ msgstr "Видалити користувача системи неможлив�
 msgid "It is not possible to delete your current account."
 msgstr "Видалити поточний обліковий запис неможливо."
 
-#: app/models/ticket.rb:301
+#: app/models/ticket.rb:310
 msgid "It is not possible to merge into an already merged ticket."
 msgstr "Об'єднання у вже об'єднану заявку неможливе."
 
@@ -15218,7 +15218,7 @@ msgstr "За цим запитом немає результатів."
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/ticket.ts:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldEditor/FieldEditorSuggestionList.vue:59
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBaseCategoryIcon/FieldKnowledgeBaseCategoryIconWrapper.vue:56
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:245
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:483
 #: app/frontend/apps/desktop/components/NavigationMenu/NavigationMenu.vue:97
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/components/ArticleTranslationTargetMenu.vue:161
@@ -15269,7 +15269,7 @@ msgstr "Не визначено параметри з областю 'Показ
 msgid "No shared drafts yet"
 msgstr "Ще немає спільних чернеток"
 
-#: app/controllers/organizations_controller.rb:107
+#: app/controllers/organizations_controller.rb:110
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
 #: app/controllers/tickets_controller.rb:469
@@ -15331,7 +15331,7 @@ msgstr "Переклад для цієї мови недоступний"
 msgid "No translation service is configured."
 msgstr "Служба перекладу не налаштована."
 
-#: app/models/ticket.rb:438
+#: app/models/ticket.rb:443
 msgid "No triggers active"
 msgstr "Немає активних тригерів"
 
@@ -15806,12 +15806,12 @@ msgid "On %s, %s wrote:"
 msgstr "На %s, %s писав:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2477
+#: db/seeds/object_manager_attributes.rb:2474
 msgid "On ticket detail opening"
 msgstr "Відкриття деталей заявки"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2481
+#: db/seeds/object_manager_attributes.rb:2478
 msgid "On ticket summary sidebar activation"
 msgstr "При активації бічної панелі заявки"
 
@@ -15894,7 +15894,7 @@ msgstr "Тільки шифрування"
 msgid "Only Signing"
 msgstr "Тільки підписання"
 
-#: app/models/organization/sharing.rb:106
+#: app/models/organization/sharing_candidates.rb:38
 msgid ""
 "Only active roles with customer permission can be selected for ticket "
 "sharing."
@@ -15918,7 +15918,7 @@ msgstr ""
 msgid "Only available for users with shared organizations"
 msgstr "Доступно лише користувачам зі спільною організацією"
 
-#: app/models/organization/sharing.rb:114
+#: app/models/organization/sharing_candidates.rb:46
 #, fuzzy
 #| msgid "Customers in the organization can view each other items."
 msgid "Only members of the organization can be selected for ticket sharing."
@@ -16232,7 +16232,7 @@ msgid "Organization Support"
 msgstr "Підтримка організації"
 
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:117
 msgid "Organization could not be updated."
 msgstr "Організацію не вдалося оновити."
 
@@ -16564,7 +16564,7 @@ msgstr "Джерело"
 msgid "Parent category"
 msgstr "Батьківська категорія"
 
-#: db/seeds/object_manager_attributes.rb:2110
+#: db/seeds/object_manager_attributes.rb:2107
 msgid "Parent group"
 msgstr "Батьківська група"
 
@@ -18143,7 +18143,7 @@ msgid "Reopening rate"
 msgstr "Періодичність повторного відкриття"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2213
 msgid "Reopening time in days"
 msgstr "Час відновлення роботи в днях"
 
@@ -19520,7 +19520,7 @@ msgstr "Виберіть цей аватар"
 msgid "Select this entry"
 msgstr "Виберіть цей запис"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:211
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:218
 msgid "Selected"
 msgstr "Вибрано"
 
@@ -19708,11 +19708,11 @@ msgstr "Відправник на основі заголовка «Reply-To»"
 msgid "Sender of last article"
 msgstr "Відправник останнього повідомлення"
 
-#: db/seeds/object_manager_attributes.rb:2283
+#: db/seeds/object_manager_attributes.rb:2280
 msgid "Sending Email Address"
 msgstr "Адреса вихідної електронної пошти"
 
-#: app/models/ticket/article.rb:354
+#: app/models/ticket/article.rb:364
 msgid "Sending an email without a valid recipient is not possible."
 msgstr "Відправлення листа без дійсного одержувача неможливе."
 
@@ -19976,7 +19976,7 @@ msgstr "Спільний"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2354
+#: db/seeds/object_manager_attributes.rb:2351
 msgid "Shared Drafts"
 msgstr "Спільні чернетки"
 
@@ -20032,6 +20032,8 @@ msgstr "Спільна поштова скринька"
 msgid "Shared organizations"
 msgstr "Спільні організації"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:12
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
 #, fuzzy
@@ -20039,6 +20041,8 @@ msgstr "Спільні організації"
 msgid "Shared with members"
 msgstr "Спільне з організаціями"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:11
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
 #, fuzzy
@@ -20335,7 +20339,7 @@ msgstr "Увійти:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2319
+#: db/seeds/object_manager_attributes.rb:2316
 msgid "Signature"
 msgstr "Підпис"
 
@@ -21053,7 +21057,7 @@ msgid "Summarize section to about half its current size"
 msgstr "Скоротіть розділ приблизно до половини його поточного розміру"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2467
+#: db/seeds/object_manager_attributes.rb:2464
 msgid "Summary Generation"
 msgstr "Генерація підсумків"
 
@@ -23262,7 +23266,7 @@ msgstr "Тег не вдалося додати."
 msgid "The tag could not be removed."
 msgstr "Тег не вдалося видалити."
 
-#: app/models/tag/item.rb:175
+#: app/models/tag/item.rb:176
 msgid ""
 "The tag could not be renamed because an object that uses it could not be "
 "saved: %s"
@@ -23359,7 +23363,7 @@ msgstr "Не вдається зв’язатися зі службою пере
 msgid "The translation service does not support the requested target language."
 msgstr "Служба перекладу не підтримує вказану мову перекладу."
 
-#: app/services/service/content_translation/backend/deepl.rb:105
+#: app/services/service/content_translation/backend/deepl.rb:106
 #: app/services/service/content_translation/backend/libre_translate.rb:88
 msgid "The translation service does not support the target language %s."
 msgstr "Служба перекладу не підтримує мову перекладу %s."
@@ -26438,7 +26442,7 @@ msgstr "Використовувати для розпізнавання тек�
 msgid "Use for semantic search"
 msgstr "Використовувати для семантичного пошуку"
 
-#: db/seeds/object_manager_attributes.rb:2473
+#: db/seeds/object_manager_attributes.rb:2470
 msgid "Use global default"
 msgstr "Використовувати глобальне налаштування за замовчуванням"
 
@@ -28493,7 +28497,7 @@ msgstr ""
 msgid "anonymized tracked usage time of the new UI"
 msgstr "анонімне відстеження часу використання нового інтерфейсу"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:214
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:217
 msgid "apply filter"
 msgstr "застосувати фільтр"
 
@@ -28788,12 +28792,12 @@ msgid "disconnect"
 msgstr "відключити"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2185
+#: db/seeds/object_manager_attributes.rb:2182
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "не відкривати заявку через певний час, а створювати нову заявку"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2184
+#: db/seeds/object_manager_attributes.rb:2181
 msgid "do not reopen ticket but create new ticket"
 msgstr "не відкривати заявку повторно, а створити нову заявку"
 

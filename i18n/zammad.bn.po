@@ -1035,7 +1035,7 @@ msgstr "একটি কালার স্কিম যা হালকা ব�
 msgid "A color scheme that uses light-colored elements on a dark background."
 msgstr "একটি কালার স্কিম যা গাঢ় ব্যাকগ্রাউন্ডে হালকা রঙের এলিমেন্ট ব্যবহার করে।"
 
-#: db/seeds/object_manager_attributes.rb:2292
+#: db/seeds/object_manager_attributes.rb:2289
 msgid ""
 "A group's email address determines which address should be used for outgoing "
 "mails, e.g. when an agent is composing an email or a trigger is sending an "
@@ -1092,7 +1092,7 @@ msgid ""
 msgstr ""
 "একটি টেস্ট টিকিট তৈরি করা হয়েছে, আপনি এটি আপনার \"%s\" %l ওভারভিউতে খুঁজে পাবেন।"
 
-#: app/models/ticket.rb:303
+#: app/models/ticket.rb:302
 msgid "A ticket cannot be merged into itself."
 msgstr "একটি টিকিট নিজের সাথে মার্জ করা যায় না।"
 
@@ -1147,7 +1147,7 @@ msgstr "AI"
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:83
 #: app/assets/javascripts/app/controllers/_ui_element/object_perform_action.coffee:65
 #: app/assets/javascripts/app/controllers/ticket_zoom/attribute_bar.coffee:144
-#: app/models/ai/agent.rb:110 lib/excel_sheet/ai/analytics/with_usage.rb:34
+#: app/models/ai/agent.rb:111 lib/excel_sheet/ai/analytics/with_usage.rb:34
 msgid "AI Agent"
 msgstr "AI এজেন্ট"
 
@@ -2411,7 +2411,7 @@ msgstr "অতীত তারিখ অনুমোদিত"
 msgid "Allow past dates toggle value is required."
 msgstr "অতীত তারিখ অনুমোদনের টগল মান আবশ্যক।"
 
-#: db/seeds/object_manager_attributes.rb:2223
+#: db/seeds/object_manager_attributes.rb:2220
 msgid "Allow reopening of tickets within a certain time."
 msgstr "নির্দিষ্ট সময়ের মধ্যে টিকিট পুনরায় খোলার অনুমতি দিন।"
 
@@ -2768,7 +2768,7 @@ msgstr "সব এজেন্টের জন্য বর্তমান ড�
 msgid "Apply draft"
 msgstr "খসড়া প্রয়োগ করুন"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:195
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:198
 msgid "Apply filter…"
 msgstr "ফিল্টার প্রয়োগ করুন…"
 
@@ -3038,12 +3038,12 @@ msgstr "বিশ্লেষণ করার জন্য আর্টিকে
 msgid "Articles"
 msgstr "আর্টিকেল"
 
-#: db/seeds/object_manager_attributes.rb:2246
+#: db/seeds/object_manager_attributes.rb:2243
 msgid "Assign Follow-Ups"
 msgstr "ফলো-আপ নির্ধারণ করুন"
 
 #: app/assets/javascripts/app/models/group.coffee:11
-#: db/seeds/object_manager_attributes.rb:2255
+#: db/seeds/object_manager_attributes.rb:2252
 msgid "Assign follow-up to latest agent again."
 msgstr "ফলো-আপ আবার সর্বশেষ এজেন্টের জন্য নির্ধারণ করুন।"
 
@@ -3060,7 +3060,7 @@ msgstr "সাইনআপ রোল নির্ধারণ করুন"
 msgid "Assign tickets"
 msgstr "টিকিট নির্ধারণ করুন"
 
-#: db/seeds/object_manager_attributes.rb:1844
+#: db/seeds/object_manager_attributes.rb:1841
 msgid "Assign users based on user domain."
 msgstr "ব্যবহারকারীর ডোমেইনের ওপর ভিত্তি করে ব্যবহারকারীদের নির্ধারণ করুন।"
 
@@ -3077,7 +3077,7 @@ msgstr "দায়িত্বপ্রাপ্ত ব্যক্তি"
 msgid "Assignees"
 msgstr "দায়িত্বপ্রাপ্ত ব্যক্তিগণ"
 
-#: db/seeds/object_manager_attributes.rb:2144
+#: db/seeds/object_manager_attributes.rb:2141
 msgid "Assignment Timeout"
 msgstr "অ্যাসাইনমেন্টের সময়সীমা শেষ"
 
@@ -3087,7 +3087,7 @@ msgid "Assignment timeout"
 msgstr "অ্যাসাইনমেন্টের সময়সীমা শেষ"
 
 #: app/assets/javascripts/app/models/group.coffee:8
-#: db/seeds/object_manager_attributes.rb:2149
+#: db/seeds/object_manager_attributes.rb:2146
 msgid ""
 "Assignment timeout in minutes if assigned agent is not working on it. Ticket "
 "will be shown as unassigend."
@@ -4727,7 +4727,7 @@ msgstr "সব ফিল্টার পরিষ্কার করুন"
 msgid "Clear all notifications"
 msgstr "সব নোটিফিকেশন পরিষ্কার করুন"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:203
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:206
 msgid "Clear filter"
 msgstr "ফিল্টার পরিষ্কার করুন"
 
@@ -8163,7 +8163,7 @@ msgstr "বিদ্যমান নেই"
 msgid "Does this email server only deliver to internal recipients?"
 msgstr ""
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain"
 msgstr "ডোমেইন"
 
@@ -8172,7 +8172,7 @@ msgstr "ডোমেইন"
 msgid "Domain Alias"
 msgstr "ডোমেইন অ্যালিয়াস"
 
-#: db/seeds/object_manager_attributes.rb:1839
+#: db/seeds/object_manager_attributes.rb:1836
 msgid "Domain based assignment"
 msgstr "ডোমেইন ভিত্তিক নির্ধারণ"
 
@@ -9986,7 +9986,7 @@ msgstr "ফাইলসিস্টেম"
 msgid "Filter"
 msgstr "ফিল্টার"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:204
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:212
 #, fuzzy
 #| msgid "Deselect all entries"
 msgid "Filter selected entries"
@@ -10148,12 +10148,12 @@ msgid "Follow up to all"
 msgstr "সবাইকে ফলো-আপ করুন"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2188
+#: db/seeds/object_manager_attributes.rb:2185
 msgid "Follow-up for closed ticket possible or not."
 msgstr "বন্ধ টিকিটের জন্য ফলো-আপ সম্ভব কিনা।"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2178
+#: db/seeds/object_manager_attributes.rb:2175
 msgid "Follow-up possible"
 msgstr "ফলো-আপ সম্ভব"
 
@@ -12353,7 +12353,7 @@ msgstr "সিস্টেম ব্যবহারকারীকে মুছ�
 msgid "It is not possible to delete your current account."
 msgstr "আপনার বর্তমান অ্যাকাউন্ট মুছে ফেলা সম্ভব নয়।"
 
-#: app/models/ticket.rb:301
+#: app/models/ticket.rb:310
 msgid "It is not possible to merge into an already merged ticket."
 msgstr "ইতিমধ্যে মিশিয়ে ফেলা টিকিটের মধ্যে অন্য টিকিট মিশিয়ে ফেলা সম্ভব নয়।"
 
@@ -15157,7 +15157,7 @@ msgstr "এই কোয়েরির জন্য কোনো ফলাফ�
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/ticket.ts:8
 #: app/frontend/apps/desktop/components/Form/fields/FieldEditor/FieldEditorSuggestionList.vue:59
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBaseCategoryIcon/FieldKnowledgeBaseCategoryIconWrapper.vue:56
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:238
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:245
 #: app/frontend/apps/desktop/components/Form/fields/FieldTreeSelect/FieldTreeSelectInputDropdown.vue:483
 #: app/frontend/apps/desktop/components/NavigationMenu/NavigationMenu.vue:97
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/TicketDetailTopBar/components/ArticleTranslationTargetMenu.vue:161
@@ -15206,7 +15206,7 @@ msgstr "'Dashboard::Stats' ক্ষেত্র সহ কোনো সেট�
 msgid "No shared drafts yet"
 msgstr "এখনো কোনো শেয়ার করা খসড়া নেই"
 
-#: app/controllers/organizations_controller.rb:107
+#: app/controllers/organizations_controller.rb:110
 #: app/controllers/text_modules_controller.rb:79
 #: app/controllers/ticket_articles_controller.rb:240
 #: app/controllers/tickets_controller.rb:469
@@ -15272,7 +15272,7 @@ msgstr "এই লোকেলের জন্য কোনো অনুবা�
 msgid "No translation service is configured."
 msgstr "কোনো অনুবাদ সার্ভিস কনফিগার করা হয়নি।"
 
-#: app/models/ticket.rb:438
+#: app/models/ticket.rb:443
 msgid "No triggers active"
 msgstr "কোনো ট্রিগার সক্রিয় নেই"
 
@@ -15754,12 +15754,12 @@ msgid "On %s, %s wrote:"
 msgstr "%s তারিখে, %s লিখেছেন:"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:53
-#: db/seeds/object_manager_attributes.rb:2477
+#: db/seeds/object_manager_attributes.rb:2474
 msgid "On ticket detail opening"
 msgstr "টিকিটের বিস্তারিত খোলার সময়"
 
 #: app/assets/javascripts/app/controllers/_ai/ticket_summary.coffee:57
-#: db/seeds/object_manager_attributes.rb:2481
+#: db/seeds/object_manager_attributes.rb:2478
 msgid "On ticket summary sidebar activation"
 msgstr "টিকিট সারাংশ সাইডবার সক্রিয় হওয়ার সময়"
 
@@ -15837,7 +15837,7 @@ msgstr "শুধুমাত্র এনক্রিপশন"
 msgid "Only Signing"
 msgstr "শুধুমাত্র স্বাক্ষরকরণ"
 
-#: app/models/organization/sharing.rb:106
+#: app/models/organization/sharing_candidates.rb:38
 msgid ""
 "Only active roles with customer permission can be selected for ticket "
 "sharing."
@@ -15860,7 +15860,7 @@ msgstr ""
 msgid "Only available for users with shared organizations"
 msgstr "শুধুমাত্র শেয়ার্ড প্রতিষ্ঠান আছে এমন ব্যবহারকারীদের জন্য উপলব্ধ"
 
-#: app/models/organization/sharing.rb:114
+#: app/models/organization/sharing_candidates.rb:46
 #, fuzzy
 #| msgid "Customers in the organization can view each other's items."
 msgid "Only members of the organization can be selected for ticket sharing."
@@ -16177,7 +16177,7 @@ msgid "Organization Support"
 msgstr "প্রতিষ্ঠান সহায়তা"
 
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:117
-#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:116
+#: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:117
 msgid "Organization could not be updated."
 msgstr "প্রতিষ্ঠান আপডেট করা যায়নি।"
 
@@ -16512,7 +16512,7 @@ msgstr "মূল"
 msgid "Parent category"
 msgstr "মূল ক্যাটাগরি"
 
-#: db/seeds/object_manager_attributes.rb:2110
+#: db/seeds/object_manager_attributes.rb:2107
 msgid "Parent group"
 msgstr "মূল গ্রুপ"
 
@@ -18091,7 +18091,7 @@ msgid "Reopening rate"
 msgstr "পুনরায় খোলার হার"
 
 #: app/assets/javascripts/app/models/group.coffee:10
-#: db/seeds/object_manager_attributes.rb:2216
+#: db/seeds/object_manager_attributes.rb:2213
 msgid "Reopening time in days"
 msgstr "পুনরায় খোলার সময়কাল (দিনে)"
 
@@ -19476,7 +19476,7 @@ msgstr "এই অ্যাভাটার নির্বাচন করুন
 msgid "Select this entry"
 msgstr "এই এন্ট্রি নির্বাচন করুন"
 
-#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:211
+#: app/frontend/apps/desktop/components/Form/fields/FieldSelectionList/FieldSelectionListInput.vue:218
 #, fuzzy
 #| msgid "Select"
 msgid "Selected"
@@ -19662,11 +19662,11 @@ msgstr "Reply-To হেডারের ভিত্তিতে প্রের�
 msgid "Sender of last article"
 msgstr "সর্বশেষ আর্টিকেলের প্রেরক"
 
-#: db/seeds/object_manager_attributes.rb:2283
+#: db/seeds/object_manager_attributes.rb:2280
 msgid "Sending Email Address"
 msgstr "প্রেরক ইমেল ঠিকানা"
 
-#: app/models/ticket/article.rb:354
+#: app/models/ticket/article.rb:364
 msgid "Sending an email without a valid recipient is not possible."
 msgstr "বৈধ প্রাপক ছাড়া ইমেল পাঠানো সম্ভব নয়।"
 
@@ -19927,7 +19927,7 @@ msgstr "শেয়ার করা"
 
 #: app/assets/javascripts/app/controllers/agent_ticket_create/sidebar_shared_draft.coffee:12
 #: app/assets/javascripts/app/models/group.coffee:17
-#: db/seeds/object_manager_attributes.rb:2354
+#: db/seeds/object_manager_attributes.rb:2351
 msgid "Shared Drafts"
 msgstr "শেয়ার করা খসড়াসমূহ"
 
@@ -19983,6 +19983,8 @@ msgstr "শেয়ার করা মেইলবক্স"
 msgid "Shared organizations"
 msgstr "শেয়ার করা প্রতিষ্ঠানসমূহ"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:12
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:52
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:54
 #, fuzzy
@@ -19990,6 +19992,8 @@ msgstr "শেয়ার করা প্রতিষ্ঠানসমূহ"
 msgid "Shared with members"
 msgstr "শেয়ার করা খসড়া সক্রিয় করা হয়েছে"
 
+#: app/assets/javascripts/app/controllers/organization_history.coffee:4
+#: app/frontend/apps/desktop/components/CommonHistoryFlyout/utils/historyEventAttributeNames.ts:11
 #: app/frontend/apps/desktop/entities/organization/composables/useOrganizationEdit.ts:36
 #: app/frontend/apps/mobile/entities/organization/composables/useOrganizationEdit.ts:37
 #, fuzzy
@@ -20289,7 +20293,7 @@ msgstr "সাইন:"
 #: app/assets/javascripts/app/controllers/ticket_shared_draft_modal.coffee:174
 #: app/assets/javascripts/app/models/group.coffee:13
 #: app/controllers/integration/smime_controller.rb:123
-#: db/seeds/object_manager_attributes.rb:2319
+#: db/seeds/object_manager_attributes.rb:2316
 msgid "Signature"
 msgstr "স্বাক্ষর"
 
@@ -21013,7 +21017,7 @@ msgid "Summarize section to about half its current size"
 msgstr "সেকশনটি সংক্ষিপ্ত করে বর্তমান আকারের প্রায় অর্ধেক করুন"
 
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:53
-#: db/seeds/object_manager_attributes.rb:2467
+#: db/seeds/object_manager_attributes.rb:2464
 msgid "Summary Generation"
 msgstr "সারসংক্ষেপ তৈরি"
 
@@ -23241,7 +23245,7 @@ msgstr "ট্যাগ যোগ করা যায়নি।"
 msgid "The tag could not be removed."
 msgstr "ট্যাগ সরানো যায়নি।"
 
-#: app/models/tag/item.rb:175
+#: app/models/tag/item.rb:176
 msgid ""
 "The tag could not be renamed because an object that uses it could not be "
 "saved: %s"
@@ -23343,7 +23347,7 @@ msgstr "অনুবাদ সার্ভিস সমর্থিত নয়
 msgid "The translation service does not support the requested target language."
 msgstr "অনুবাদ সার্ভিস সমর্থিত নয়"
 
-#: app/services/service/content_translation/backend/deepl.rb:105
+#: app/services/service/content_translation/backend/deepl.rb:106
 #: app/services/service/content_translation/backend/libre_translate.rb:88
 #, fuzzy
 #| msgid "Translation service is not supported"
@@ -26432,7 +26436,7 @@ msgstr "ছবির টেক্সট শনাক্তকরণের জন
 msgid "Use for semantic search"
 msgstr "সিমান্টিক সার্চের জন্য ব্যবহার করুন"
 
-#: db/seeds/object_manager_attributes.rb:2473
+#: db/seeds/object_manager_attributes.rb:2470
 msgid "Use global default"
 msgstr "গ্লোবাল ডিফল্ট ব্যবহার করুন"
 
@@ -28461,7 +28465,7 @@ msgstr ""
 msgid "anonymized tracked usage time of the new UI"
 msgstr "নতুন UI-এর বেনামী ট্র্যাক করা ব্যবহারের সময়"
 
-#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:214
+#: app/frontend/apps/desktop/components/CommonFilter/CommonFilter.vue:217
 msgid "apply filter"
 msgstr "ফিল্টার প্রয়োগ করুন"
 
@@ -28756,12 +28760,12 @@ msgid "disconnect"
 msgstr "সংযোগ বিচ্ছিন্ন করুন"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2185
+#: db/seeds/object_manager_attributes.rb:2182
 msgid "do not reopen ticket after certain time but create new ticket"
 msgstr "নির্দিষ্ট সময় পরে টিকিট পুনরায় খুলবেন না, বরং নতুন টিকিট তৈরি করুন"
 
 #: app/assets/javascripts/app/models/group.coffee:9
-#: db/seeds/object_manager_attributes.rb:2184
+#: db/seeds/object_manager_attributes.rb:2181
 msgid "do not reopen ticket but create new ticket"
 msgstr "টিকিট পুনরায় খুলবেন না, বরং নতুন টিকিট তৈরি করুন"
 
