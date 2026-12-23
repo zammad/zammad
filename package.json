@@ -91,7 +91,7 @@
     "eslint-plugin-vue": "^10.13.0",
     "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "eslint-plugin-zammad": "file:.eslint-plugin-zammad",
-    "fallow": "3.59.0",
+    "fallow": "3.59.1",
     "jsdom": "^31.3.0",
     "markdownlint-cli2": "^0.25.0",
     "mock-apollo-client": "^2.0.0",
