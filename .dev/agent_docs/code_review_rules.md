@@ -452,6 +452,11 @@ practice from memory. Beyond them, the recurring concerns worth checking:
 
 - **Query shape** — new associations rendered in a loop without `includes`/`preload` (N+1), a column
   introduced for lookup or filtering without an index, queries inside view or serializer code.
+- **Work that grows with shared data** — a request path that newly reaches `find_each`, `.all.each`,
+  `.all.detect` or a per-row decode over a table the caller does not own. Ask who can call it (the
+  lowest permission that reaches it), how often, and what bounds it. A comment that accepts the cost
+  because the operation is "rare" is an assumption about honest use: check whether the caller
+  controls the frequency, and whether the change gives an existing expensive method a new caller.
 - **Authorization** — new controller actions, GraphQL fields or mutations that reach data without
   going through a Pundit policy. This is `[security] P0`, not `[backend]`, when data is exposed.
 - **Background jobs** — jobs that are not idempotent, that carry state across a retry, or that
