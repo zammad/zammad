@@ -11593,11 +11593,9 @@ msgid "Info: %s"
 msgstr "Info: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -25588,8 +25586,8 @@ msgstr ""
 "<div>\n"
 "<%= h @objects[:article].preferences.dig('whatsapp', 'reaction', 'author') "
 "%> reagierte mit <%= h @objects[:article].preferences.dig('whatsapp', "
-"'reaction', 'emoji') %> auf die Nachricht von #{article.created_by.fullname}"
-":\n"
+"'reaction', 'emoji') %> auf die Nachricht von "
+"#{article.created_by.fullname}:\n"
 "</div>\n"
 "<br>\n"
 "<% if @objects[:article] %>\n"
@@ -25601,8 +25599,9 @@ msgstr ""
 "<% end %>\n"
 "<br>\n"
 "<div>\n"
-"  <a href=\"#{config.http_type}://#{config.fqdn}/#ticket/zoom/#{ticket.id}/#"
-"{article.id}\" target=\"zammad_app\">In #{config.product_name} anzeigen</a>\n"
+"  <a href=\"#{config.http_type}://#{config.fqdn}/#ticket/zoom/#{ticket.id}/"
+"#{article.id}\" target=\"zammad_app\">In #{config.product_name} anzeigen</"
+"a>\n"
 "</div>\n"
 
 #: app/assets/javascripts/app/controllers/_application_controller/_generic_index.coffee:17
@@ -26254,7 +26253,6 @@ msgid "View public knowledge base"
 msgstr "Öffentliche Knowledge Base anzeigen"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28

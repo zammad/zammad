@@ -131,9 +131,9 @@ msgid ""
 "<% end %>\n"
 msgstr ""
 "# #{ticket.title}\n"
-"_<#{config.http_type}://#{config.fqdn}/#ticket/zoom/#{ticket.id}|#"
-"{config.ticket_hook}#{ticket.number}>: Последњи пут измењено у #"
-"{ticket.updated_at}_\n"
+"_<#{config.http_type}://#{config.fqdn}/#ticket/zoom/#{ticket.id}|"
+"#{config.ticket_hook}#{ticket.number}>: Последњи пут измењено у "
+"#{ticket.updated_at}_\n"
 "* Група: #{ticket.group.name}\n"
 "* Власник: #{ticket.owner.fullname}\n"
 "* Стање: #{t(ticket.state.name)}\n"
@@ -245,8 +245,8 @@ msgstr ""
 "\n"
 "<div>Здраво #{user.firstname},</div>\n"
 "<br>\n"
-"<div>Изгледа да је твој налог повезан <b>са апликацијом трећег лица</b> „#{t"
-"(provider)}”.</div>\n"
+"<div>Изгледа да је твој налог повезан <b>са апликацијом трећег лица</b> "
+"„#{t(provider)}”.</div>\n"
 "<br>\n"
 "<div>Ако не препознајеш ову активност, уклони повезани налог из твог профила "
 "и промени своју лозинку у апликацији трећег лица. Постоји могућност да је "
@@ -299,8 +299,8 @@ msgstr ""
 "<div>Држава је додата на твоју листу познатих уређаја, коју можеш прегледати "
 "овде:</div>\n"
 "<br>\n"
-"<div><a href=\"#{config.http_type}://#{config.fqdn}/#profile/devices\">#"
-"{config.http_type}://#{config.fqdn}/#profile/devices</a></div>\n"
+"<div><a href=\"#{config.http_type}://#{config.fqdn}/#profile/"
+"devices\">#{config.http_type}://#{config.fqdn}/#profile/devices</a></div>\n"
 "<br>\n"
 "<div>Ако не препознајеш ову активност, уклони уређај, промени своју лозинку "
 "и контактирај свог администратора. Постоји могућност да је неко неовлашћено "
@@ -353,8 +353,8 @@ msgstr ""
 "<div>Уређај је додат на листу познатих уређаја, коју можеш прегледати овде:</"
 "div>\n"
 "<br>\n"
-"<div><a href=\"#{config.http_type}://#{config.fqdn}/#profile/devices\">#"
-"{config.http_type}://#{config.fqdn}/#profile/devices</a></div>\n"
+"<div><a href=\"#{config.http_type}://#{config.fqdn}/#profile/"
+"devices\">#{config.http_type}://#{config.fqdn}/#profile/devices</a></div>\n"
 "<br>\n"
 "<div>Ако не препознајеш ову активност, уклони уређај, промени своју лозинку "
 "и контактирај свог администратора. Постоји могућност да је неко неовлашћено "
@@ -1975,11 +1975,11 @@ msgstr ""
 "\n"
 "<div>Здраво #{user.firstname},</div>\n"
 "<br>\n"
-"<div>Примили смо захтев за администраторску пријаву за твој #"
-"{config.product_name} налог <b>#{user.login}</b>.</div>\n"
+"<div>Примили смо захтев за администраторску пријаву за твој "
+"#{config.product_name} налог <b>#{user.login}</b>.</div>\n"
 "<br>\n"
-"<div>Кликни на линк испод (или ископирај URL у твој претраживач) за "
-"наставак:</div>\n"
+"<div>Кликни на линк испод (или ископирај URL у твој претраживач) за наставак:"
+"</div>\n"
 "<br>\n"
 "<div><a href=\"#{url}\">#{url}</a></div>\n"
 "<br>\n"
@@ -2422,8 +2422,8 @@ msgstr ""
 "<div>Здраво #{recipient.firstname},</div>\n"
 "<br>\n"
 "<div>\n"
-"Тикет је спојен са тикетом (#{ticket.title}) од стране „<b>#"
-"{current_user.longname}</b>”.\n"
+"Тикет је спојен са тикетом (#{ticket.title}) од стране "
+"„<b>#{current_user.longname}</b>”.\n"
 "</div>\n"
 "<br>\n"
 "<div>\n"
@@ -5009,7 +5009,8 @@ msgstr "Неуспешно повезивање са Elasticsearch вектор�
 #: app/frontend/apps/desktop/pages/authentication/views/Login.vue:307
 #: app/frontend/apps/mobile/pages/authentication/views/Login.vue:168
 msgid "Contact the administrator if you have any problems logging in."
-msgstr "Контактирај администратора уколико имаш проблема приликом пријављивања."
+msgstr ""
+"Контактирај администратора уколико имаш проблема приликом пријављивања."
 
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:71
 #: app/assets/javascripts/app/models/text_module.coffee:8
@@ -5430,8 +5431,8 @@ msgstr ""
 "\n"
 "Доступни објекти:\n"
 "* ticket (нпр. ticket.state, ticket.group)\n"
-"* ticket.customer (нпр. ticket.customer.firstname, ticket.customer.lastname)"
-"\n"
+"* ticket.customer (нпр. ticket.customer.firstname, "
+"ticket.customer.lastname)\n"
 "* ticket.owner (нпр. ticket.owner.firstname, ticket.owner.lastname)\n"
 "* ticket.organization (нпр. ticket.organization.name)\n"
 "* user (нпр. user.firstname, user.email)\n"
@@ -6968,8 +6969,8 @@ msgid ""
 "as a variable, #{setting.fqdn} which is found in all forms of messaging used "
 "by the application, to build links to the tickets within your system."
 msgstr ""
-"Одређује FQDN система. Ово подешавање се користи као променљива, #"
-"{setting.fqdn} коју је могуће пронаћи у свим типовима комуникације у "
+"Одређује FQDN система. Ово подешавање се користи као променљива, "
+"#{setting.fqdn} коју је могуће пронаћи у свим типовима комуникације у "
 "апликацији, ради конструкције линкова на тикете твог система."
 
 #: db/seeds/settings.rb:5109
@@ -10594,8 +10595,8 @@ msgid ""
 "quotation marks|| for searching phrases: §\"some phrase\"§."
 msgstr ""
 "Овде можеш претраживати тикете, клијенте и организације. Користи звездицу "
-"§*§ да пронађеш било шта, нпр. §Петро*§ или §Вуч*ић§. Можеш користити и "
-"||наводнике|| за претрагу фраза: §\"нека фраза\"§."
+"§*§ да пронађеш било шта, нпр. §Петро*§ или §Вуч*ић§. Можеш користити и ||"
+"наводнике|| за претрагу фраза: §\"нека фраза\"§."
 
 #: app/assets/javascripts/app/views/profile/password.jst.eco:23
 msgid ""
@@ -11018,8 +11019,8 @@ msgid ""
 "If you want to open the chat by clicking a button, set the option §show§ to "
 "§false§ and add the class §open-zammad-chat§ to the button."
 msgstr ""
-"Уколико желиш да отвориш ћаскање кликом на дугме, подеси опцију §show§ на §"
-"false§ и додај класу §open-zammad-chat§ дугмету."
+"Уколико желиш да отвориш ћаскање кликом на дугме, подеси опцију §show§ на "
+"§false§ и додај класу §open-zammad-chat§ дугмету."
 
 #: app/assets/javascripts/app/views/getting_started/email_pre_configured.jst.eco:13
 #: app/frontend/apps/desktop/pages/guided-setup/views/GuidedSetupManual/GuidedSetupManualChannelEmailPreConfigured.vue:69
@@ -11350,11 +11351,9 @@ msgid "Info: %s"
 msgstr "Информације: %s"
 
 #: app/views/mailer/ticket_create/fr.html.erb:15
-#: app/views/mailer/ticket_create/it.html.erb:15
 #: app/views/mailer/ticket_create/zh-cn.html.erb:15
 #: app/views/mailer/ticket_escalation/de.html.erb:9
 #: app/views/mailer/ticket_escalation/fr.html.erb:9
-#: app/views/mailer/ticket_escalation/it.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/fr.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:9
 #: app/views/mailer/ticket_escalation_warning/zh-tw.html.erb:9
@@ -14230,7 +14229,8 @@ msgstr ""
 #: app/assets/javascripts/app/views/ticket_zoom/sidebar_ticket_summary.jst.eco:17
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarSummary/TicketSidebarSummaryContent.vue:74
 msgid "No AI provider is currently set up. Please contact your administrator."
-msgstr "Тренутно нема подешеног AI провајдера. Контактирај свог администратора."
+msgstr ""
+"Тренутно нема подешеног AI провајдера. Контактирај свог администратора."
 
 #: app/models/setting/validation/vectordb.rb:12
 msgid "No AI provider with a valid embedding model is configured."
@@ -14645,8 +14645,8 @@ msgid ""
 "No webhook available, please create a new one or activate an existing one at "
 "\"Manage > Webhook\""
 msgstr ""
-"Нема доступних повратних позива, додај нови или активирај постојећи у „"
-"Управљање > Повратни позив”"
+"Нема доступних повратних позива, додај нови или активирај постојећи у "
+"„Управљање > Повратни позив”"
 
 #: app/models/channel/email_parser.rb:148
 msgid "No x-zammad-session-user-id, no sender set!"
@@ -18292,7 +18292,8 @@ msgstr "Листа резултата претраге"
 #: lib/external_data_source/errors.rb:82
 msgid ""
 "Search result list is not an array. Please provide search result list key."
-msgstr "Листа резултата претраге није низ. Унеси кључ листе резултата претраге."
+msgstr ""
+"Листа резултата претраге није низ. Унеси кључ листе резултата претраге."
 
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:825
 msgid "Search result list key"
@@ -19458,8 +19459,8 @@ msgid ""
 "Since you didn't respond in the last %s minutes your conversation with "
 "<strong>%s</strong> was closed."
 msgstr ""
-"Пошто у последњих %s минут(а) није стигао твој одговор, разговор са <strong>"
-"%s</strong> је завршен."
+"Пошто у последњих %s минут(а) није стигао твој одговор, разговор са "
+"<strong>%s</strong> је завршен."
 
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:57
 msgid "Single selection field"
@@ -20788,8 +20789,8 @@ msgstr ""
 "\n"
 "**Догађаји сесије**:\n"
 "\n"
-"- Преузимање сесије другог корисника путем „Погледај из перспективе корисника"
-"” и повратак\n"
+"- Преузимање сесије другог корисника путем „Погледај из перспективе "
+"корисника” и повратак\n"
 "\n"
 "Стрелица у колони „Освежено у” (нпр. „John Doe → Jane Doe”) индикује да је "
 "радња извршена преко функције „прелазак на корисника”.\n"
@@ -21073,9 +21074,9 @@ msgid ""
 "process."
 msgstr ""
 "Подразумевани URL твоје базе знања је нпр. example.com или example.com/help. "
-"Да подесиш прилагођену URL путању, унеси је испод (нпр. „/support”, „"
-"example.com”, или „example.com/support”). Затим прати упутство под „"
-"Подешавање веб сервера” како би комплетирали процес."
+"Да подесиш прилагођену URL путању, унеси је испод (нпр. „/support”, "
+"„example.com”, или „example.com/support”). Затим прати упутство под "
+"„Подешавање веб сервера” како би комплетирали процес."
 
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:119
 msgid "The default font size is 12px."
@@ -21996,7 +21997,8 @@ msgstr "Потпис је успешно потврђен."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/components/KnowledgeBaseBrowse/KnowledgeBaseAnswerList.vue:361
 msgid "The sorting mode you save here will apply to answers added later."
-msgstr "Режим редоследа који снимиш ће се примењивати на касније додате чланке."
+msgstr ""
+"Режим редоследа који снимиш ће се примењивати на касније додате чланке."
 
 #: app/frontend/apps/desktop/pages/knowledge-base/views/KnowledgeBaseBrowse.vue:588
 msgid "The sorting mode you save here will apply to categories added later."
@@ -22136,7 +22138,8 @@ msgstr "Није пронађена текстуална алатка под д�
 #: app/frontend/shared/components/Form/fields/FieldEditor/extensions/AiAssistantTextTools.ts:144
 msgid ""
 "The text was modified. Your request has been aborted to prevent overwriting."
-msgstr "Текст је измењен. Твој захтев је поништен да би спречио губитак текста."
+msgstr ""
+"Текст је измењен. Твој захтев је поништен да би спречио губитак текста."
 
 #: app/services/service/ticket/update/validator/checklist_completed.rb:17
 msgid "The ticket checklist is incomplete."
@@ -23602,8 +23605,8 @@ msgstr ""
 "\n"
 "<div>Здраво #{recipient.firstname},</div>\n"
 "<br>\n"
-"<div>Тикет тражи твоју пажњу: достигнуто време чекања тикета за (#"
-"{ticket.title}) са клијентом „<b>#{ticket.customer.longname}</b>”.</div>\n"
+"<div>Тикет тражи твоју пажњу: достигнуто време чекања тикета за "
+"(#{ticket.title}) са клијентом „<b>#{ticket.customer.longname}</b>”.</div>\n"
 "<br>\n"
 "<% if @objects[:article] %>\n"
 "  <div>\n"
@@ -25485,8 +25488,8 @@ msgstr ""
 "1. Као **оператер** нећеш имати само преглед отворених тикета једне особе "
 "већ **преглед њихове целе организације**.\n"
 "2. Као **клијент** такође можеш проверити **тикете које су отворили твоје "
-"колеге** и освежити њихове тикете (уколико је организација постављена на „"
-"заједничку”, што је могуће одредити по свакој организацији)."
+"колеге** и освежити њихове тикете (уколико је организација постављена на "
+"„заједничку”, што је могуће одредити по свакој организацији)."
 
 #: app/frontend/shared/components/CommonUserAvatar/CommonUserAvatar.vue:117
 #: db/seeds/object_manager_attributes.rb:1525
@@ -25641,7 +25644,8 @@ msgstr "Видео датотека"
 #: app/frontend/shared/components/Form/fields/FieldEditor/features/video-embed/VideoEmbedForm.vue:125
 msgid ""
 "Video server not allowed. Please add to the list of allowed video servers."
-msgstr "Видео сервер није дозвољен. Додај га на листу дозвољених видео сервера."
+msgstr ""
+"Видео сервер није дозвољен. Додај га на листу дозвољених видео сервера."
 
 #: app/assets/javascripts/app/controllers/api.coffee:68
 msgid "View"
@@ -25661,7 +25665,6 @@ msgid "View public knowledge base"
 msgstr "Погледај јавну базу знања"
 
 #: app/views/mailer/ticket_create/zh-cn.html.erb:23
-#: app/views/mailer/ticket_escalation/it.html.erb:17
 #: app/views/mailer/ticket_escalation_warning/zh-cn.html.erb:17
 #: app/views/mailer/ticket_reminder_reached/zh-cn.html.erb:17
 #: app/views/mailer/ticket_update/zh-cn.html.erb:28
@@ -26714,7 +26717,8 @@ msgstr "Твој Zammad има следећу имејл адресу:"
 msgid ""
 "Your account has not been verified. Please click on the link in the "
 "verification email."
-msgstr "Твој налог није верификован. Кликни на линк у имејл поруци са потврдом."
+msgstr ""
+"Твој налог није верификован. Кликни на линк у имејл поруци са потврдом."
 
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/FeedbackDialog.vue:60
 #: app/frontend/apps/desktop/components/BetaUi/FeedbackDialog/SwitchBackFeedbackDialog.vue:40
@@ -26918,8 +26922,8 @@ msgstr ""
 "Нажалост, није било могуће испоручити твоју имејл поруку „#{mail.subject}” "
 "једном или више примаоца.\n"
 "\n"
-"Твоја порука има #{mail.msg_size} MB али ми прихватамо само поруке до #"
-"{config.postmaster_max_size} MB.\n"
+"Твоја порука има #{mail.msg_size} MB али ми прихватамо само поруке до "
+"#{config.postmaster_max_size} MB.\n"
 "\n"
 "Смањи величину поруке и покушај поново. Хвала ти на разумевању.\n"
 "\n"
