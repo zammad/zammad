@@ -31,6 +31,31 @@ RSpec.describe Whatsapp::Outgoing::Message::Text do
       it 'returns sent message id' do
         expect(instance.deliver(body:)).to eq(response)
       end
+
+      context 'when checking the recipient' do
+        let(:messages_api) { instance_double(WhatsappSdk::Api::Messages, send_text: internal_response) }
+
+        before do
+          allow(WhatsappSdk::Api::Messages).to receive(:new).and_return(messages_api)
+
+          instance.deliver(body:)
+        end
+
+        it 'sends to the phone number' do
+          expect(messages_api).to have_received(:send_text)
+            .with(sender_id: params[:phone_number_id].to_i, recipient_number: params[:recipient_number].to_i, recipient: nil, message: body)
+        end
+
+        context 'with a BSUID recipient' do
+          let(:bsuid)  { "MY.#{Faker::Number.unique.number(digits: 15)}" }
+          let(:params) { super().except(:recipient_number).merge(recipient: bsuid) }
+
+          it 'sends to the BSUID without a phone number' do
+            expect(messages_api).to have_received(:send_text)
+              .with(sender_id: params[:phone_number_id].to_i, recipient_number: nil, recipient: bsuid, message: body)
+          end
+        end
+      end
     end
 
     context 'with unsuccessful response' do
