@@ -205,7 +205,7 @@ export const useTicketEditForm = (
     name: 'internal',
     label: __('Visibility'),
     labelSrOnly: true,
-    hidden: isTicketCustomer,
+    hidden: computed(() => isTicketCustomer.value || (application.config.ui_ticket_hide_article_actions || []).includes("InternalNew")),
   }
 
   const internalField = isMobileApp
