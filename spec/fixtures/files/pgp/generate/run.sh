@@ -19,7 +19,7 @@ echo "Zammad PGP test key generation"
 
 # Don't use dashes (-) in email addresses unless you know what you're doing!
 # shellcheck disable=SC2043
-for PGP_UID in zammad@localhost pgp1@example.com pgp2@example.com pgp2@example.com-other pgp3@example.com 'Nicole Braun <nicole.braun@zammad.org>' noexpirepgp1@example.com expiredpgp1@example.com ocbpgp1@example.com
+for PGP_UID in zammad@localhost pgp1@example.com pgp2@example.com pgp2@example.com-other pgp3@example.com 'Nicole Braun <nicole.braun@zammad.org>' noexpirepgp1@example.com expiredpgp1@example.com ocbpgp1@example.com 'Jörg Müller <umlautpgp1@example.com>'
 do
   echo "Processing key: $PGP_UID"
 

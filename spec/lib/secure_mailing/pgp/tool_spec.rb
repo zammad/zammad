@@ -137,6 +137,30 @@ RSpec.describe SecureMailing::PGP::Tool, :aggregate_failures do
         expect(info).to have_attributes(fingerprint: fingerprint, uids: ['zammad@localhost'], created_at: created_at, expires_at: expires_at, secret: false)
       end
     end
+
+    context 'with a key including non-ASCII characters in the uid' do
+      let(:key)         { FIXTURES_FILES_PATH.join('umlautpgp1@example.com.pub.asc').read }
+      let(:fingerprint) { FIXTURES_FILES_PATH.join('umlautpgp1@example.com.fingerprint').read }
+      let(:created_at)  { DateTime.parse(FIXTURES_FILES_PATH.join('umlautpgp1@example.com.created_at').read) }
+      let(:expires_at)  { DateTime.parse(FIXTURES_FILES_PATH.join('umlautpgp1@example.com.expires_at').read) }
+
+      it 'returns the uid as UTF-8 string' do
+        expect(info).to have_attributes(fingerprint: fingerprint, uids: ['Jörg Müller <umlautpgp1@example.com>'], created_at: created_at, expires_at: expires_at, secret: false)
+      end
+    end
+
+    context 'with a key including a uid that is not UTF-8 encoded' do
+      let(:key)         { FIXTURES_FILES_PATH.join('latin1pgp1@example.com.pub.asc').read }
+      let(:fingerprint) { FIXTURES_FILES_PATH.join('latin1pgp1@example.com.fingerprint').read }
+      let(:created_at)  { DateTime.parse(FIXTURES_FILES_PATH.join('latin1pgp1@example.com.created_at').read) }
+      let(:expires_at)  { DateTime.parse(FIXTURES_FILES_PATH.join('latin1pgp1@example.com.expires_at').read) }
+
+      it 'returns the uid as valid UTF-8 string' do
+        expect(info).to have_attributes(fingerprint: fingerprint, created_at: created_at, expires_at: expires_at, secret: false)
+        expect(info.uids).to contain_exactly(end_with(' <latin1pgp1@example.com>'))
+        expect(info.uids.first).to have_attributes(encoding: Encoding::UTF_8, valid_encoding?: true)
+      end
+    end
   end
 
   describe '#export' do
