@@ -254,7 +254,7 @@ RSpec.describe AI::VectorDB, :aggregate_failures do
 
       expect(instance.client).to have_received(:search).with(
         index: instance.index_name,
-        body:  { query: { knn: hash_excluding(:filter) } }
+        body:  { size: 3, query: { knn: hash_excluding(:filter) } }
       )
     end
 
@@ -263,7 +263,7 @@ RSpec.describe AI::VectorDB, :aggregate_failures do
 
       expect(instance.client).to have_received(:search).with(
         index: instance.index_name,
-        body:  { query: { knn: hash_including(filter: { term: { object_name: 'Ticket' } }) } }
+        body:  { size: 3, query: { knn: hash_including(filter: { term: { object_name: 'Ticket' } }) } }
       )
     end
 
@@ -272,12 +272,12 @@ RSpec.describe AI::VectorDB, :aggregate_failures do
 
       expect(instance.client).to have_received(:search).with(
         index: instance.index_name,
-        body:  { query: { knn: hash_including(filter: {
-                                                bool: { filter: [
-                                                  { term:  { object_name: 'KnowledgeBase::Answer::Translation' } },
-                                                  { terms: { object_id: [1, 2] } }
-                                                ] }
-                                              }) } }
+        body:  { size: 3, query: { knn: hash_including(filter: {
+                                                         bool: { filter: [
+                                                           { term:  { object_name: 'KnowledgeBase::Answer::Translation' } },
+                                                           { terms: { object_id: [1, 2] } }
+                                                         ] }
+                                                       }) } }
       )
     end
 
@@ -305,6 +305,23 @@ RSpec.describe AI::VectorDB, :aggregate_failures do
       it_behaves_like 'reporting a generic error', Elastic::Transport::Transport::Errors::BadRequest
       it_behaves_like 'reporting a generic error', Elastic::Transport::Transport::Error
       it_behaves_like 'reporting a generic error', Faraday::TimeoutError
+    end
+  end
+
+  describe '#knn with Elasticsearch', searchindex: true do
+    before do
+      instance.drop
+      instance.migrate(dimensions: 2)
+      instance.bulk(upserts: Array.new(12) do |index|
+        { object_id: index.to_s, object_name: 'Ticket', content: "chunk #{index}", embedding: [1, index * 0.1] }
+      end)
+      instance.client.indices.refresh(index: instance.index_name)
+    end
+
+    after { instance.drop }
+
+    it 'returns k documents, also where that is more than a search returns by default' do
+      expect(instance.knn(embedding: [1, 0], k: 11).dig('hits', 'hits').size).to eq(11)
     end
   end
 
