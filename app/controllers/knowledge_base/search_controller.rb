@@ -8,7 +8,7 @@ class KnowledgeBase::SearchController < ApplicationController
   include CanPaginate
 
   # POST /api/v1/knowledge_bases/search
-  # knowledge_base_id, locale, flavor, index, page, per_page, limit, include_locale
+  # knowledge_base_id, locale, flavor, index, page, per_page, limit, include_locale, sort_by_relevance
   def search
     knowledge_base = KnowledgeBase
                      .active
@@ -31,7 +31,7 @@ class KnowledgeBase::SearchController < ApplicationController
       index:             params[:index],
       limit:             params[:limit],
       highlight_enabled: highlight_enabled?,
-      order_by:          { updated_at: :desc },
+      order_by:          search_order,
       user:              current_user
     )
 
@@ -65,6 +65,16 @@ class KnowledgeBase::SearchController < ApplicationController
   #   form-encoded request carries the flag as the string "false".
   def highlight_enabled?
     ActiveModel::Type::Boolean.new.cast(params[:highlight_enabled]) != false
+  end
+
+  # Most recently updated first by default, which the legacy agent widget relies on. A client that
+  #   asks for relevance gets SearchKnowledgeBaseBackend's ranking instead, with title and tag hits
+  #   weighed higher for the agent flavor. Without Elasticsearch there is no score, so the order
+  #   stays by update time either way.
+  def search_order
+    return if ActiveModel::Type::Boolean.new.cast(params[:sort_by_relevance])
+
+    { updated_at: :desc }
   end
 
   # The details are markup whether highlighting is on or not, while the index holds plain text: the
