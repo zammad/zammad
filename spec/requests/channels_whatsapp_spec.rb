@@ -98,5 +98,28 @@ RSpec.describe 'WhatsApp channel webhook endpoints', aggregate_failures: true, t
         expect(response).to have_http_status(:ok)
       end
     end
+
+    context 'when a non-message subscription has no phone number metadata' do
+      let(:json) do
+        {
+          object: 'whatsapp_business_account',
+          entry:  [{
+            id:      '222259550976437',
+            changes: [{
+              value: {
+                messaging_product: 'whatsapp'
+              },
+              field: 'account_update'
+            }]
+          }]
+        }.to_json
+      end
+
+      it 'returns 200 without raising a NoMethodError' do
+        post "/api/v1/channels_whatsapp_webhook/#{channel.options[:callback_url_uuid]}", headers: { 'X-Hub-Signature-256': "sha256=#{signature}" }, params: json
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
   end
 end
