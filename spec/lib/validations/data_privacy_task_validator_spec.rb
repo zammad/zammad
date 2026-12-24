@@ -45,6 +45,26 @@ RSpec.describe Validations::DataPrivacyTaskValidator do
         expect(record.errors.full_messages).to include('Data privacy task allows to delete a user or a ticket only.')
       end
     end
+
+    context 'when deletable is missing' do
+      let(:record) { build(:data_privacy_task, deletable: nil) }
+
+      it 'adds error' do
+        task.validate(record)
+
+        expect(record.errors.full_messages).to include('Data privacy task allows to delete a user or a ticket only.')
+      end
+    end
+
+    context 'when deletable type is missing' do
+      let(:record) { build(:data_privacy_task, deletable: nil).tap { it.deletable_id = deletable.id } }
+
+      it 'adds error' do
+        task.validate(record)
+
+        expect(record.errors.full_messages).to include('Data privacy task allows to delete a user or a ticket only.')
+      end
+    end
   end
 
   describe 'validating if a similar task exists' do
