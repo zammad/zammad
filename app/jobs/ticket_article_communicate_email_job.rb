@@ -108,7 +108,7 @@ class TicketArticleCommunicateEmailJob < ApplicationJob
     record.save!
 
     # store mail plain
-    record.save_as_raw(message.to_s)
+    store_raw_copy(record, message)
 
     # add history record
     recipient_list = ''
@@ -137,6 +137,13 @@ class TicketArticleCommunicateEmailJob < ApplicationJob
       value_to:               recipient_list,
       created_by_id:          record.created_by_id,
     )
+  end
+
+  # The mail is already sent, an error raised here would make the job send it again.
+  def store_raw_copy(record, message)
+    record.save_as_raw(message.to_s)
+  rescue => e
+    Rails.logger.error "Unable to store raw copy of article #{record.id}: #{e.message}"
   end
 
   def log_error(local_record, error_or_message, channel = nil)
