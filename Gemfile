@@ -121,7 +121,7 @@ gem 'mcp', '~> 1.8', '>= 1.8.1'
 
 # channels
 gem 'koala'
-gem 'telegram-bot-ruby'
+gem 'telegram-bot-ruby', require: false
 gem 'whatsapp_sdk'
 
 # channels - email additions
@@ -189,12 +189,15 @@ gem 'PoParser', require: false
 gem 'aws-sdk-s3', require: false
 
 # Debugging and profiling
-gem 'pry-rails'
-gem 'pry-remote'
-gem 'pry-rescue'
-gem 'pry-stack_explorer'
-gem 'pry-theme'
-gem 'readline' # undeclared dependency of pry-remote
+#   In production, only the Rails console loads this group, to save memory in all other processes.
+group :console do
+  gem 'pry-rails'
+  gem 'pry-remote'
+  gem 'pry-rescue'
+  gem 'pry-stack_explorer'
+  gem 'pry-theme'
+  gem 'readline' # undeclared dependency of pry-remote
+end
 
 # monitoring / system report
 gem 'macaddr'

@@ -11,6 +11,7 @@ Bundler.setup
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
+Bundler.require(:console) if defined?(Rails::Console) || !Rails.env.production?
 
 # Initializers for before the app gets set up.
 Pathname(__dir__).glob('pre_initializers/*.rb').each do |file|

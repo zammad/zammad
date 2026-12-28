@@ -7,6 +7,9 @@ pretty good experience with the following tools in such situations:
 - `pry-remote`
 - `pry-rescue`
 
+In production, only the Rails console loads them. To set a breakpoint elsewhere, add `require 'pry-remote'` before
+`binding.remote_pry`.
+
 ## `forego` + debuggers = 🤦
 
 If you're used to inserting debugging breakpoints into your code (_e.g.,_ with Pry), `forego` may throw you

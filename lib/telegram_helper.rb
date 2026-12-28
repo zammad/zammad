@@ -1,6 +1,7 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
-require 'telegram/bot'
+# Only load this gem when it is really used. Threads that use it at the same moment wait until it is loaded.
+autoload :Telegram, 'telegram/bot'
 
 class TelegramHelper
 
