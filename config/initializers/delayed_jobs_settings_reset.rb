@@ -9,12 +9,12 @@ class ResetSettingsPlugin < Delayed::Plugin
 
       Rails.logger.debug { 'Resetting Settings before Job execution' }
 
-      # reload all settings before starting a job
+      # reload the settings before starting a job if one was changed,
       # otherwise it might be that changed settings
       # from other processes (e.g. Rails server)
-      # are reflected and obsolete, cached values
+      # are not reflected and obsolete, cached values
       # are wrongfully used
-      Setting.reload
+      Setting.reload_if_changed
     end
   end
 end
