@@ -164,7 +164,7 @@ GEM
     biz (1.8.2)
       clavius (~> 1.0)
       tzinfo
-    bootsnap (1.26.2)
+    bootsnap (1.27.1)
       msgpack (~> 1.5)
     brakeman (8.1.1)
       racc
@@ -464,16 +464,16 @@ GEM
       net-protocol
     nio4r (2.7.5)
     nkf (0.3.0)
-    nokogiri (1.19.7)
+    nokogiri (1.19.8)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
-    nokogiri (1.19.7-aarch64-linux-gnu)
+    nokogiri (1.19.8-aarch64-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.7-arm64-darwin)
+    nokogiri (1.19.8-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-darwin)
+    nokogiri (1.19.8-x86_64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-linux-gnu)
+    nokogiri (1.19.8-x86_64-linux-gnu)
       racc (~> 1.4)
     nori (2.9.1)
       bigdecimal
@@ -680,7 +680,7 @@ GEM
       prism (>= 1.6.0)
       tsort
     rchardet (1.10.2)
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
