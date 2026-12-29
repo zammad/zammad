@@ -948,6 +948,7 @@ DEPENDENCIES
   activerecord-import
   activerecord-session_store
   acts_as_list
+  addressable
   argon2
   autodiscover!
   autoprefixer-rails

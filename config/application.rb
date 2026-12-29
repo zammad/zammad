@@ -45,7 +45,7 @@ module Zammad
     # Custom directories with classes and modules you want to be autoloadable.
     config.add_autoload_paths_to_load_path = false
 
-    config.autoload_lib(ignore: %w[tasks templates])
+    config.autoload_lib(ignore: %w[gem_autoload tasks templates])
 
     config.active_job.queue_adapter = :delayed_job
 

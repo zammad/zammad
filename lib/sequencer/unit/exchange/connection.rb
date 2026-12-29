@@ -8,6 +8,7 @@ class Sequencer::Unit::Exchange::Connection < Sequencer::Unit::Common::Provider:
   private
 
   def ews_connection
+    Object.const_get(:Addressable) # httpclient requires it as well, see lib/gem_autoload/koala.rb
     require 'viewpoint' # Only load this gem when it is really used.
 
     # Viewpoint sends a blank password or token as it is, only nil counts as not given.

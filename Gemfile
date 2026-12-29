@@ -120,7 +120,7 @@ gem 'rack-attack'
 gem 'mcp', '~> 1.8', '>= 1.8.1'
 
 # channels
-gem 'koala'
+gem 'koala', require: false
 gem 'telegram-bot-ruby', require: false
 gem 'whatsapp_sdk'
 
@@ -136,6 +136,9 @@ gem 'net-http', require: false
 gem 'net-imap', require: false
 gem 'net-pop',  require: false
 gem 'net-smtp', require: false
+
+# URI parsing and normalization
+gem 'addressable', require: false
 
 # convert from punycode ACE strings to unicode UTF-8 strings and visa versa
 gem 'simpleidn'

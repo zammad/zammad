@@ -85,6 +85,7 @@ class Integration::ExchangeController < ApplicationController
   end
 
   def autodiscover_basic_auth_check
+    Object.const_get(:Addressable) # httpclient requires it as well, see lib/gem_autoload/koala.rb
     require 'autodiscover' # Only load this gem when it is really used.
     client = Autodiscover::Client.new(
       email:    params[:user],
