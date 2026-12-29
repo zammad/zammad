@@ -48,7 +48,11 @@ export const useArticleToggleMore = () => {
 
     const signatureMarker = getSignatureMarker(bubbleElement.value)
 
-    const offsetTop = signatureMarker?.offsetTop || 0
+    // Not offsetTop: inside a table it is relative to the cell, not to the body.
+    const offsetTop = signatureMarker
+      ? signatureMarker.getBoundingClientRect().top -
+        bubbleElement.value.getBoundingClientRect().top
+      : 0
 
     if (offsetTop > 0 && offsetTop < MAX_HEIGHT) {
       heightHidden = offsetTop < MIN_HEIGHT ? MIN_HEIGHT : offsetTop
