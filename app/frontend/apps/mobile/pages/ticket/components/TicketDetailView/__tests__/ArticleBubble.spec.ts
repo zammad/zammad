@@ -207,10 +207,11 @@ describe('component for displaying text article', () => {
     Object.defineProperty(content, 'scrollHeight', {
       value: 200,
     })
-    Object.defineProperty(signature, 'offsetTop', {
-      value: 65,
-    })
 
+    vi.spyOn(signature, 'getBoundingClientRect').mockReturnValue({
+      top: 65,
+    } as DOMRect)
+      
     await waitForAnimationFrame()
 
     const seeMoreButton = view.getByText('See more')
