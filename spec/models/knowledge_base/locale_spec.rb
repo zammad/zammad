@@ -42,6 +42,22 @@ RSpec.describe KnowledgeBase::Locale, type: :model do
 
       expect(described_class.available_for(knowledge_base)).to contain_exactly(primary_locale, alternative_locale)
     end
+
+    # Databases migrated from MySQL/MariaDB can have bigint primary keys.
+    # https://github.com/zammad/zammad/issues/6637
+    context 'when the category ids are bigint', db_strategy: :reset do
+      before do
+        ActiveRecord::Base.connection.change_column :knowledge_base_categories, :id, :bigint
+        ActiveRecord::Base.connection.change_column :knowledge_base_categories, :parent_id, :bigint
+        KnowledgeBase::Category.reset_column_information
+      end
+
+      it 'lists the locales a category holds published content in' do
+        create(:knowledge_base_answer_translation, answer: published_answer_in_subcategory, kb_locale: alternative_locale)
+
+        expect(described_class.available_for(category)).to contain_exactly(primary_locale, alternative_locale)
+      end
+    end
   end
 
   describe 'audit log' do
