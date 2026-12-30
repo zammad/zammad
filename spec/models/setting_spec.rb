@@ -299,6 +299,93 @@ RSpec.describe Setting, type: :model do
     end
   end
 
+  describe '.reload_if_changed' do
+    let(:setting) { described_class.find_by(name: 'product_name') }
+
+    # Writes like another process would do: the cache of this process does not notice.
+    def write(name, value, updated_at: Time.current)
+      described_class.where(name:).update_all(state_current: { value: }, updated_at:)
+    end
+
+    def reloaded?
+      described_class.reload_if_changed
+    end
+
+    before { described_class.reload_if_changed }
+
+    it 'does not load again without a change' do
+      expect(reloaded?).to be(false)
+    end
+
+    it 'loads a changed setting' do
+      write('product_name', 'changed')
+
+      expect { described_class.reload_if_changed }.to change { described_class.get('product_name') }.to('changed')
+    end
+
+    it 'loads a created setting' do
+      described_class.insert({ title: 'New', name: 'new_setting', area: 'Test', description: '', state_current: { value: 'new' } })
+
+      expect { described_class.reload_if_changed }.to change { described_class.get('new_setting') }.to('new')
+    end
+
+    it 'loads again after a setting was deleted' do
+      setting.delete
+
+      expect([reloaded?, reloaded?]).to eq([true, false])
+    end
+
+    it 'loads a change that is older than the newest one, as a transaction may commit late' do
+      write('fqdn', 'newer.example.com')
+      described_class.reload_if_changed
+      write('product_name', 'late', updated_at: 1.minute.ago)
+
+      expect { described_class.reload_if_changed }.to change { described_class.get('product_name') }.to('late')
+    end
+
+    it 'loads a change made while the values were being read' do
+      write('product_name', 'first')
+
+      allow(described_class).to receive(:authenticated_names).and_wrap_original do |original, *args|
+        original.call(*args).tap { write('product_name', 'second', updated_at: 1.second.from_now) }
+      end
+      described_class.reload_if_changed
+
+      expect { described_class.reload_if_changed }.to change { described_class.get('product_name') }.from('first').to('second')
+    end
+
+    it 'drops a value that was read before its transaction was rolled back' do
+      original = described_class.get('product_name')
+
+      described_class.transaction(requires_new: true) do
+        described_class.set('product_name', 'rolled back')
+        described_class.get('product_name')
+        raise ActiveRecord::Rollback
+      end
+
+      expect { described_class.reload_if_changed }.to change { described_class.get('product_name') }.from('rolled back').to(original)
+    end
+
+    it 'keeps a value set in the same process with the clock stopped' do
+      freeze_time
+      described_class.set('product_name', 'first')
+      described_class.reload_if_changed
+      described_class.set('product_name', 'second')
+      described_class.reload_if_changed
+
+      expect(described_class.get('product_name')).to eq('second')
+    end
+
+    it 'loads a change before the next background job' do
+      stub_const('ProductNameJob', Class.new(ApplicationJob) { def perform = Rails.cache.write('seen', Setting.get('product_name')) })
+      ProductNameJob.perform_later
+      write('product_name', 'changed')
+      Delayed::Worker.new.work_off
+
+      expect(Rails.cache.read('seen')).to eq('changed')
+    end
+  end
+
   describe 'attributes' do
     describe '#state_initial' do
       subject(:setting) { build(:setting, state: 'foo') }

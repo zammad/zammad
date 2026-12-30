@@ -38,6 +38,8 @@ class Setting < ApplicationModel
   @@reach           = {}
   @@query_cache_key = nil
   @@last_changed_at = nil
+  @@loaded_versions = nil
+  @@write_lock      = Mutex.new
   @@lookup_at       = nil
   @@lookup_timeout  = if ENV['ZAMMAD_SETTING_TTL']
                         ENV['ZAMMAD_SETTING_TTL'].to_i.seconds
@@ -135,6 +137,15 @@ reload config settings
     load(true)
   end
 
+  # Like .reload, but only if a setting was changed, created or deleted since the last call.
+  # Compares every row: the newest updated_at alone would hide a change that was committed later than a newer one.
+  def self.reload_if_changed
+    versions = reorder(:id).pluck(:id, :updated_at)
+    return false if versions == @@loaded_versions
+
+    load(true, versions:)
+  end
+
   # check if cache is still valid
   def self.cache_valid?
     # Check if last last lookup was recent enough
@@ -174,8 +185,8 @@ reload config settings
 
   private
 
-  # load values and cache them
-  def self.load(force = false)
+  # load values and cache them, all of them if their versions are given
+  def self.load(force = false, versions: nil)
 
     # check if config is already generated
     return false if !force && @@current.present? && cache_valid?
@@ -185,7 +196,7 @@ reload config settings
 
     base_query = Setting.reorder(:id)
 
-    settings_query = if @@last_changed_at && @@current.present?
+    settings_query = if !versions && @@last_changed_at && @@current.present?
                        base_query.where(updated_at: @@last_changed_at..)
                      else
                        base_query
@@ -196,20 +207,16 @@ reload config settings
 
     @@last_changed_at = [Time.current, latest].min if latest
 
-    if settings.present?
+    @@write_lock.synchronize do
       settings.each do |name, state_current, frontend|
         @@raw[name]   = state_current['value']
         @@reach[name] = reach(name, frontend, authenticated.include?(name))
       end
 
-      @@raw.each do |key, value|
-        if key == 'notification_sender'
-          @@current[key] = sanitize_notification_sender value
-          next
-        end
+      interpolate_values if settings.present?
 
-        @@current[key] = interpolate_value key, value
-      end
+      # Any other load may have read values of a transaction that is rolled back later.
+      @@loaded_versions = versions
     end
 
     @@query_cache_key = base_query.cache_key_with_version
@@ -218,6 +225,18 @@ reload config settings
     true
   end
   private_class_method :load
+
+  def self.interpolate_values
+    @@raw.each do |key, value|
+      if key == 'notification_sender'
+        @@current[key] = sanitize_notification_sender value
+        next
+      end
+
+      @@current[key] = interpolate_value key, value
+    end
+  end
+  private_class_method :interpolate_values
 
   # Deserializing preferences is costly, and only frontend settings need them.
   def self.authenticated_names(settings_query)
