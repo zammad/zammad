@@ -286,6 +286,22 @@ RSpec.describe 'Ticket Create', time_zone: 'Europe/London', type: :system do
       expect(page).to have_text('mail001.box')
       expect(page).to have_no_text('mail002.box')
     end
+
+    # The form state is saved with a delay, the attachments right after the upload.
+    it 'does not lose attachments on rerender before the form state was saved' do
+      page.find('input#fileUpload_1[data-initialized="true"]', visible: :all).set(Rails.root.join('test/data/mail/mail001.box'))
+      await_empty_ajax_queue
+      wait.until { page.all('div.attachment-delete.js-delete', visible: :all).one? }
+      expect(page).to have_text('mail001.box')
+
+      # One call, so that no autosave can save the state between clearing it and the rerender.
+      page.execute_script(<<~JS)
+        App.TaskManager.all().forEach((task) => { task.state = {} })
+        App.Event.trigger('ui:rerender')
+      JS
+
+      expect(page).to have_text('mail001.box')
+    end
   end
 
   # https://github.com/zammad/zammad/issues/3825

@@ -423,6 +423,10 @@ class App.TicketCreate extends App.Controller
       if !_.isEmpty(params['form_id'])
         @formId = params['form_id']
 
+    # The form state is saved with a delay, the attachments right after the upload.
+    else if App.TaskManager.get(@taskKey) && !_.isEmpty(App.TaskManager.get(@taskKey).attachments)
+      params = _.extend({}, params, attachments: App.TaskManager.get(@taskKey).attachments)
+
     # Get template (and shared draft) params
     if template && !_.isEmpty(template.options)
       templateTags = null
