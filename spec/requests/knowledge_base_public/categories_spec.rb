@@ -386,6 +386,30 @@ RSpec.describe 'KnowledgeBase public categories', type: :request do
     end
   end
 
+  # Databases migrated from MySQL/MariaDB can have bigint primary keys.
+  # https://github.com/zammad/zammad/issues/6637
+  describe 'browsing with bigint category ids', db_strategy: :reset do
+    before do
+      ActiveRecord::Base.connection.change_column :knowledge_base_categories, :id, :bigint
+      ActiveRecord::Base.connection.change_column :knowledge_base_categories, :parent_id, :bigint
+      KnowledgeBase::Category.reset_column_information
+
+      published_answer
+    end
+
+    it 'serves the category page' do
+      get help_category_path(locale_name, category)
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'serves the answer page' do
+      get help_answer_path(locale_name, category, published_answer)
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   describe 'browsing a category without published answers' do
     let(:hidden_category) { create(:knowledge_base_category, :containing_internal, knowledge_base: knowledge_base, translations: [build(:knowledge_base_category_translation, title: 'SecretCanary', kb_locale: primary_locale)]) }
 

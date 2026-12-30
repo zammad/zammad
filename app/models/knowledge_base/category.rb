@@ -149,10 +149,14 @@ class KnowledgeBase::Category < ApplicationModel
   # SQL: the ids of the subtree below the category `root_sql` names (an id, or a column of an
   #   enclosing query), the root included — the walk .public_content_below_sql and KnowledgeBase::
   #   Locale.available_for share, guarded against a parent_id cycle like HasRecursiveCteQuery.
+  #   Starts from the row rather than from `root_sql` itself: a literal id is an integer to
+  #   PostgreSQL, which rejects the recursion where the primary key is a bigint.
   def self.subtree_ids_sql(root_sql)
     <<~SQL.squish
       WITH RECURSIVE subtree AS (
-        SELECT #{root_sql} AS id, ARRAY[#{root_sql}] AS path, 0 AS depth
+        SELECT root.id, ARRAY[root.id] AS path, 0 AS depth
+          FROM knowledge_base_categories root
+         WHERE root.id = #{root_sql}
         UNION ALL
         SELECT child.id, subtree.path || child.id, subtree.depth + 1
           FROM knowledge_base_categories child
