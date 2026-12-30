@@ -915,6 +915,57 @@ describe('ZammadChat, with a chat', () => {
       expect(modal()).toHaveTextContent("Since you didn't respond")
     })
 
+    it('no longer counts the inactive time while it waits for who closed the chat', async () => {
+      const onSessionClosed = vi.fn()
+
+      await load({ inactiveTimeout: 2, onSessionClosed })
+      await open()
+
+      accept()
+
+      await vi.advanceTimersByTimeAsync(118_000)
+
+      server.handlers?.disconnected?.()
+      server.sessionState = undefined
+
+      await subscribe(true)
+      await vi.advanceTimersByTimeAsync(2_000)
+
+      server.update({ closedBy: 'Anna Agent' })
+
+      expect(modal()).toBeEmptyDOMElement()
+      expect(find('.zammad-chat-body')).toHaveTextContent('Chat closed by Anna Agent')
+      expect(server.runs('chatVisitorEnd')).toEqual([])
+      expect(onSessionClosed).toHaveBeenCalledOnce()
+    })
+
+    it('counts no inactive time for a message of the agent that arrives while it waits for who closed the chat', async () => {
+      const onSessionClosed = vi.fn()
+
+      // Shorter than the wait, so that a restarted inactive time would end it first.
+      await load({ inactiveTimeout: 0.02, onSessionClosed })
+      await open()
+
+      accept()
+
+      server.handlers?.disconnected?.()
+      server.sessionState = undefined
+
+      await subscribe(true)
+
+      server.update({ message: agentMessage('Goodbye') })
+
+      await vi.advanceTimersByTimeAsync(2_000)
+
+      server.update({ closedBy: 'Anna Agent' })
+
+      expect(modal()).toBeEmptyDOMElement()
+      expect(find('.zammad-chat-body')).toHaveTextContent('Goodbye')
+      expect(find('.zammad-chat-body')).toHaveTextContent('Chat closed by Anna Agent')
+      expect(server.runs('chatVisitorEnd')).toEqual([])
+      expect(onSessionClosed).toHaveBeenCalledOnce()
+    })
+
     it('returns to the collapsed start when the widget is closed after the notice', async () => {
       await chatWithAgent()
 
@@ -1194,6 +1245,124 @@ describe('ZammadChat, with a chat', () => {
         expect(reload).toHaveBeenCalledOnce()
       },
     )
+
+    it('names who closed the chat when the state tells first that it is over', async () => {
+      const onSessionClosed = vi.fn()
+
+      await chatWithAgent({ onSessionClosed })
+
+      server.sessionState = undefined
+
+      await vi.advanceTimersByTimeAsync(1_000)
+
+      expect(input()).toHaveAttribute('contenteditable', 'false')
+      expect(badge()).toHaveTextContent('Offline')
+      expect(server.unsubscribe).not.toHaveBeenCalled()
+
+      await vi.advanceTimersByTimeAsync(2_000)
+
+      server.update({ closedBy: 'Anna Agent' })
+
+      expect(find('.zammad-chat-status')).toHaveTextContent('Chat closed by Anna Agent')
+      expect(window.sessionStorage.getItem(TOKEN_NAME)).toBeNull()
+      expect(server.unsubscribe).toHaveBeenCalledOnce()
+      expect(onSessionClosed).toHaveBeenCalledExactlyOnceWith({
+        session_id: 'visitor-token',
+        realname: 'Anna Agent',
+      })
+    })
+
+    it('ends a chat the state tells is over without a word when nobody names who closed it', async () => {
+      await chatWithAgent()
+
+      server.sessionState = undefined
+
+      await vi.advanceTimersByTimeAsync(1_000)
+
+      expect(window.sessionStorage.getItem(TOKEN_NAME)).toBe('visitor-token')
+
+      await vi.advanceTimersByTimeAsync(3_000)
+
+      expect(chat.el?.querySelector('.zammad-chat-status')).toBeNull()
+      expect(window.sessionStorage.getItem(TOKEN_NAME)).toBeNull()
+      expect(server.unsubscribe).toHaveBeenCalledOnce()
+      expect(chat.state).toBe('offline')
+    })
+
+    it('starts the next chat untouched by the wait for who closed the last one', async () => {
+      await chatWithAgent()
+
+      server.sessionState = undefined
+
+      await vi.advanceTimersByTimeAsync(1_000)
+
+      await closeWidget()
+
+      server.token = 'second-token'
+
+      await open()
+
+      accept()
+
+      await vi.advanceTimersByTimeAsync(3_000)
+
+      expect(input()).toHaveAttribute('contenteditable', 'true')
+      expect(window.sessionStorage.getItem(TOKEN_NAME)).toBe('second-token')
+      expect(badge()).toHaveTextContent('Online')
+    })
+
+    it('closes a chat it knows is over without asking Zammad to end it', async () => {
+      await chatWithAgent()
+
+      server.sessionState = undefined
+
+      await vi.advanceTimersByTimeAsync(1_000)
+      await closeWidget()
+
+      expect(server.runs('chatVisitorEnd')).toEqual([])
+      expect(server.unsubscribe).toHaveBeenCalledOnce()
+      expect(server.names().at(-1)).toBe('chatVisitorState')
+      expect(server.runs('chatVisitorState').at(-1)).toEqual({
+        topicId: 7,
+        sessionToken: undefined,
+      })
+      expect(window.sessionStorage.getItem(TOKEN_NAME)).toBeNull()
+    })
+
+    it('waits once for who closed the chat, however often it learns that it is over', async () => {
+      await chatWithAgent()
+
+      server.sessionState = undefined
+
+      await vi.advanceTimersByTimeAsync(1_000)
+
+      server.handlers?.disconnected?.()
+
+      await subscribe(true)
+      await closeWidget()
+      await vi.advanceTimersByTimeAsync(3_000)
+
+      expect(chat.state).toBe('online')
+      expect(server.names().at(-1)).toBe('chatVisitorState')
+    })
+
+    it('says nothing of a connection lost while it waits for who closed the chat', async () => {
+      await chatWithAgent()
+
+      server.sessionState = undefined
+
+      await vi.advanceTimersByTimeAsync(1_000)
+
+      server.handlers?.disconnected?.()
+
+      expect(badge()).toHaveTextContent('Offline')
+      expect(chat.el?.querySelector('.zammad-chat-status')).toBeNull()
+
+      await vi.advanceTimersByTimeAsync(3_000)
+
+      expect(chat.el?.querySelector('.zammad-chat-status')).toBeNull()
+      expect(server.unsubscribe).toHaveBeenCalledOnce()
+    })
 
     it('opens for another chat as soon as Zammad answered, when asked to while it still asks', async () => {
       await chatWithAgent()
@@ -1549,8 +1718,50 @@ describe('ZammadChat, with a chat', () => {
 
       expect(input()).toHaveAttribute('contenteditable', 'false')
       expect(badge()).toHaveTextContent('Offline')
+
+      await vi.advanceTimersByTimeAsync(3_000)
+
+      expect(chat.el?.querySelectorAll('.zammad-chat-status')).toHaveLength(1)
       expect(window.sessionStorage.getItem(TOKEN_NAME)).toBeNull()
       expect(server.unsubscribe).toHaveBeenCalledOnce()
+      expect(onConnectionReestablished).not.toHaveBeenCalled()
+    })
+
+    it('stays closed for messages when the state read before the end arrives after it', async () => {
+      const onConnectionReestablished = vi.fn()
+
+      await chatWithAgent({ onConnectionReestablished })
+
+      server.handlers?.disconnected?.()
+      server.sessionState = {
+        state: 'running',
+        agent: anna,
+        messages: [agentMessage('Are you still there?', '2026-01-05T09:00:30Z')],
+      }
+
+      const answerState = server.holdState()
+
+      await subscribe(true)
+
+      // The agent closes the chat meanwhile, and the heartbeat learns of it first.
+      server.handlers?.error?.(
+        Object.defineProperty(Object.create(GraphqlError.prototype), 'type', {
+          value: 'ActiveRecord::RecordNotFound',
+        }),
+      )
+
+      answerState()
+
+      await settle()
+
+      expect(find('.zammad-chat-message--agent')).toHaveTextContent('Are you still there?')
+      expect(input()).toHaveAttribute('contenteditable', 'false')
+      expect(badge()).toHaveTextContent('Offline')
+      expect(
+        [...find('.zammad-chat-body').querySelectorAll('.zammad-chat-status')].map((status) =>
+          status.textContent?.trim(),
+        ),
+      ).toEqual(['Connection lost'])
       expect(onConnectionReestablished).not.toHaveBeenCalled()
     })
 

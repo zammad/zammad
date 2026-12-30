@@ -67,6 +67,9 @@ const FORMAT_COMMANDS: Record<string, string> = {
 // A visitor who is accepted right away never gets to see a place on the waiting list.
 const INITIAL_QUEUE_DELAY = 10_000
 
+// How long a chat that turned out to be closed waits for the notice of who closed it.
+const CLOSED_NOTICE_WAIT = 3_000
+
 const FULLSCREEN = '(max-width: 768px)'
 
 export class ZammadChat {
@@ -120,6 +123,9 @@ export class ZammadChat {
   private inputDisabled = false
 
   private connectionLost = false
+
+  // Runs while a chat that turned out to be closed waits for the notice of who closed it.
+  private closedNoticeTimer?: ReturnType<typeof setTimeout>
 
   private queueDelay?: ReturnType<typeof setTimeout>
 
@@ -313,6 +319,7 @@ export class ZammadChat {
     this.inactiveTimeout.stop()
     this.waitingListTimeout.stop()
     this.clearQueueDelay()
+    this.clearClosedNoticeTimer()
 
     this.session?.stop()
     this.session = undefined
@@ -591,17 +598,22 @@ export class ZammadChat {
   // The chat ends for the agent as well.
   private endChat() {
     const { cable, session, starting } = this
+    // The server has closed it already, and would refuse the end.
+    const closed = Boolean(this.closedNoticeTimer)
 
     this.inactiveTimeout.stop()
     this.waitingListTimeout.stop()
     this.clearQueueDelay()
+    this.clearClosedNoticeTimer()
 
     forgetChat()
 
     this.session = undefined
     this.starting = undefined
 
-    if (session) {
+    if (session && closed) {
+      session.stop()
+    } else if (session) {
       this.endingSession = session
       this.ending = session.end().finally(() => {
         if (this.endingSession === session) this.endingSession = undefined
@@ -647,6 +659,11 @@ export class ZammadChat {
 
     this.queueShown = true
     this.waitingListTimeout.start()
+  }
+
+  private clearClosedNoticeTimer() {
+    clearTimeout(this.closedNoticeTimer)
+    this.closedNoticeTimer = undefined
   }
 
   private clearQueueDelay() {
@@ -702,7 +719,7 @@ export class ZammadChat {
       return
     }
 
-    this.inactiveTimeout.start()
+    if (!this.closedNoticeTimer) this.inactiveTimeout.start()
     this.conversation?.addAgentMessage(content)
   }
 
@@ -750,7 +767,7 @@ export class ZammadChat {
   }
 
   private onReconnected(reconnected: boolean) {
-    if (!reconnected || !this.connectionLost) return
+    if (!reconnected || !this.connectionLost || this.closedNoticeTimer) return
 
     this.connectionLost = false
 
@@ -762,7 +779,7 @@ export class ZammadChat {
   }
 
   private onConnectionLost() {
-    if (!this.agent || this.connectionLost) return
+    if (!this.agent || this.connectionLost || this.closedNoticeTimer) return
 
     this.connectionLost = true
 
@@ -793,10 +810,16 @@ export class ZammadChat {
 
   // The session ended and nobody said so, e.g. while the connection was lost.
   private onSessionGone() {
-    if (!this.session) return
+    if (!this.session || this.closedNoticeTimer) return
 
     if (this.agent) {
-      this.finishChat()
+      // The server closes the session before it tells who closed it: an answer in between tells of
+      // the end first. The notice still follows, unless it was sent while nothing listened.
+      this.inactiveTimeout.stop()
+      this.disableInput()
+      this.setOnlineState('offline')
+
+      this.closedNoticeTimer = setTimeout(() => this.finishChat(), CLOSED_NOTICE_WAIT)
     } else {
       this.showTimeout(this.waitingListReason())
     }
