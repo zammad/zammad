@@ -24,6 +24,10 @@ RSpec.describe 'Ticket zoom > Checklist', authenticated_as: :authenticate, curre
 
   before do
     visit "#ticket/zoom/#{ticket.id}"
+
+    # The examples change the database right after this and expect the push - it is dropped
+    #   until the websocket has logged in.
+    wait_for_authenticated_session
   end
 
   it 'does show the sidebar for the checklists' do
@@ -48,7 +52,6 @@ RSpec.describe 'Ticket zoom > Checklist', authenticated_as: :authenticate, curre
   end
 
   it 'does show handle subscriptions for badge when sidebar is not opened' do
-    ensure_websocket(check_if_pinged: false)
     create(:checklist, ticket: ticket)
     expect(page).to have_css(".tabsSidebar-tab[data-tab='checklist'] .js-tabCounter", text: ticket.checklist.items.count)
   end
