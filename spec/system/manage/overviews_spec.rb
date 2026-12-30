@@ -48,84 +48,36 @@ RSpec.describe 'Manage > Overviews', type: :system do
     include_examples 'pagination', model: :overview, klass: Overview, path: 'manage/overviews'
   end
 
-  shared_examples 'previewing the correct ticket for single selected object' do
+  # One example per condition, as building the condition and loading its preview take most of the time.
+  shared_examples 'previewing the tickets matching the condition' do |selected:|
+    let(:selected_tickets) { selected.map { |name| public_send(name) } }
+    let(:other_tickets)    { [ticket_one, ticket_two, ticket_three] - selected_tickets }
+
     before do
       wait.until { page.has_css?('.js-previewLoader.hide', visible: :all) }
       scroll_into_view('.ticket_selector')
     end
 
+    def expect_preview(shown:, hidden:)
+      within '.js-preview .js-tableBody' do
+        shown.each { |ticket| expect(page).to have_css('tr.item', text: ticket.title) }
+        hidden.each { |ticket| expect(page).to have_no_css('tr.item', text: ticket.title) }
+      end
+    end
+
     context "with 'is' operator" do
       let(:operator) { 'is' }
 
-      it 'shows selected customer ticket' do
-        within '.js-preview .js-tableBody' do
-          expect(page).to have_css('tr.item', text: ticket_one.title)
-        end
-      end
-
-      it 'does not show customer ticket that is not selected' do
-        within '.js-preview .js-tableBody' do
-          expect(page).to have_no_css('tr.item', text: ticket_two.title)
-          expect(page).to have_no_css('tr.item', text: ticket_three.title)
-        end
+      it 'shows the tickets of the selected objects only', :aggregate_failures do
+        expect_preview(shown: selected_tickets, hidden: other_tickets)
       end
     end
 
     context "with 'is not' operator" do
       let(:operator) { 'is not' }
 
-      it 'does not show selected customer ticket' do
-        within '.js-preview .js-tableBody' do
-          expect(page).to have_no_css('tr.item', text: ticket_one.title)
-        end
-      end
-
-      it 'does not show customer ticket that is not selected' do
-        within '.js-preview .js-tableBody' do
-          expect(page).to have_css('tr.item', text: ticket_two.title)
-          expect(page).to have_css('tr.item', text: ticket_three.title)
-        end
-      end
-    end
-  end
-
-  shared_examples 'previewing the correct ticket for multiple selected objects' do
-    before do
-      wait.until { page.has_css?('.js-previewLoader.hide', visible: :all) }
-      scroll_into_view('.ticket_selector')
-    end
-
-    context "with 'is' operator" do
-      let(:operator) { 'is' }
-
-      it 'shows selected customer ticket' do
-        within '.js-preview .js-tableBody' do
-          expect(page).to have_css('tr.item', text: ticket_one.title)
-          expect(page).to have_css('tr.item', text: ticket_two.title)
-        end
-      end
-
-      it 'does not show customer ticket that is not selected' do
-        within '.js-preview .js-tableBody' do
-          expect(page).to have_no_css('tr.item', text: ticket_three.title)
-        end
-      end
-    end
-
-    context "with 'is not' operator" do
-      let(:operator) { 'is not' }
-
-      it 'does not show selected customer ticket' do
-        within '.js-preview .js-tableBody' do
-          expect(page).to have_no_css('tr.item', text: ticket_one.title)
-          expect(page).to have_no_css('tr.item', text: ticket_two.title)
-        end
-      end
-
-      it 'does not show customer ticket that is not selected' do
-        within '.js-preview .js-tableBody' do
-          expect(page).to have_css('tr.item', text: ticket_three.title)
-        end
+      it 'shows the tickets of the other objects only', :aggregate_failures do
+        expect_preview(shown: other_tickets, hidden: selected_tickets)
       end
     end
   end
@@ -156,7 +108,7 @@ RSpec.describe 'Manage > Overviews', type: :system do
             end
           end
 
-          it_behaves_like 'previewing the correct ticket for single selected object'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one]
         end
 
         context 'when multiple customer is selected' do
@@ -170,7 +122,7 @@ RSpec.describe 'Manage > Overviews', type: :system do
             end
           end
 
-          it_behaves_like 'previewing the correct ticket for multiple selected objects'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one ticket_two]
         end
       end
 
@@ -196,13 +148,13 @@ RSpec.describe 'Manage > Overviews', type: :system do
         context 'when single customer exists' do
           let(:condition_value) { customer_one.id }
 
-          it_behaves_like 'previewing the correct ticket for single selected object'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one]
         end
 
         context 'when multiple customer exists' do
           let(:condition_value) { [customer_one.id, customer_two.id] }
 
-          it_behaves_like 'previewing the correct ticket for multiple selected objects'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one ticket_two]
         end
       end
     end
@@ -232,7 +184,7 @@ RSpec.describe 'Manage > Overviews', type: :system do
             end
           end
 
-          it_behaves_like 'previewing the correct ticket for single selected object'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one]
         end
 
         context 'when multiple owner is selected' do
@@ -246,7 +198,7 @@ RSpec.describe 'Manage > Overviews', type: :system do
             end
           end
 
-          it_behaves_like 'previewing the correct ticket for multiple selected objects'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one ticket_two]
         end
       end
 
@@ -272,13 +224,13 @@ RSpec.describe 'Manage > Overviews', type: :system do
         context 'when single owner exists' do
           let(:condition_value) { owner_one.id }
 
-          it_behaves_like 'previewing the correct ticket for single selected object'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one]
         end
 
         context 'when multiple owner exists' do
           let(:condition_value) { [owner_one.id, owner_two.id] }
 
-          it_behaves_like 'previewing the correct ticket for multiple selected objects'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one ticket_two]
         end
       end
     end
@@ -308,7 +260,7 @@ RSpec.describe 'Manage > Overviews', type: :system do
             end
           end
 
-          it_behaves_like 'previewing the correct ticket for single selected object'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one]
         end
 
         context 'when multiple organization is selected' do
@@ -322,7 +274,7 @@ RSpec.describe 'Manage > Overviews', type: :system do
             end
           end
 
-          it_behaves_like 'previewing the correct ticket for multiple selected objects'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one ticket_two]
         end
       end
 
@@ -348,13 +300,13 @@ RSpec.describe 'Manage > Overviews', type: :system do
         context 'when single organization exists' do
           let(:condition_value) { organization_one.id }
 
-          it_behaves_like 'previewing the correct ticket for single selected object'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one]
         end
 
         context 'when multiple organization exists' do
           let(:condition_value) { [organization_one.id, organization_two.id] }
 
-          it_behaves_like 'previewing the correct ticket for multiple selected objects'
+          it_behaves_like 'previewing the tickets matching the condition', selected: %i[ticket_one ticket_two]
         end
       end
     end

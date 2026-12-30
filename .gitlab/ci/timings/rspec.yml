@@ -1955,7 +1955,7 @@ spec/system/manage/jobs_spec.rb: 40.8
 spec/system/manage/macros_spec.rb: 32.8
 spec/system/manage/organizations_spec.rb: 24.3
 spec/system/manage/overviews_expert_conditions_spec.rb: 103.2
-spec/system/manage/overviews_spec.rb: 249.6
+spec/system/manage/overviews_spec.rb: 140.8
 spec/system/manage/public_links_spec.rb: 28.1
 spec/system/manage/report_profiles_spec.rb: 26.6
 spec/system/manage/roles_spec.rb: 48.4
