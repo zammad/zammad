@@ -22,8 +22,9 @@ module Store::Provider::S3::Config
 
       begin
         config = settings.deep_dup
-        credentials = Aws::Credentials.new(config[:access_key_id], config[:secret_access_key])
-        config[:credentials] = credentials
+        if config[:access_key_id] || config[:secret_access_key]
+          config[:credentials] = Aws::Credentials.new(config[:access_key_id], config[:secret_access_key])
+        end
 
         %i[access_key_id secret_access_key bucket max_chunk_size].each do |key|
           config.delete(key)
