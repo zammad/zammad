@@ -106,6 +106,69 @@ RSpec.describe Channel::Filter::IdentifySessionUser, type: :channel_filter do
       end
     end
 
+    # https://github.com/zammad/zammad/issues/6513
+    context 'when the FROM address contains a quote' do
+      let(:from_email) { "a'bug@example.com" }
+
+      shared_examples 'using the existing user' do
+        before { user }
+
+        it 'uses the existing user', :aggregate_failures do
+          expect { filter(mail_hash) }.not_to change(User, :count)
+
+          expect(mail_hash[:'x-zammad-session-user-id']).to eq(user.id)
+        end
+      end
+
+      context 'when a user with the address as login and email exists' do
+        let(:user) { create(:customer, login: from_email, email: from_email) }
+
+        include_examples 'using the existing user'
+
+        context 'when a user with the address without the quote exists' do
+          before { create(:customer, email: 'abug@example.com') }
+
+          include_examples 'using the existing user'
+        end
+
+        context 'when the address is written in another case' do
+          let(:mail_hash) { { from_email: "A'Bug@Example.com", from_display_name: from_name } }
+
+          include_examples 'using the existing user'
+        end
+      end
+
+      context 'when a user with the address and another login exists' do
+        let(:user) { create(:customer, login: 'abug', email: from_email) }
+
+        include_examples 'using the existing user'
+      end
+
+      context 'when a user was stored with the address as login and an email without the quote' do
+        let(:user) { create(:customer, login: from_email, email: 'abug@example.com') }
+
+        include_examples 'using the existing user'
+      end
+
+      context 'when only a user with the address without the quote exists' do
+        before { create(:customer, email: 'abug@example.com') }
+
+        it 'creates a new customer with the unchanged address', :aggregate_failures do
+          expect { filter(mail_hash) }.to change(User, :count).by(1)
+
+          expect(User.find(mail_hash[:'x-zammad-session-user-id'])).to have_attributes(login: from_email, email: from_email)
+        end
+      end
+
+      context 'when no such user exists' do
+        it 'creates a single customer with the unchanged address', :aggregate_failures do
+          expect { 2.times { filter(mail_hash.dup) } }.to change(User, :count).by(1)
+
+          expect(User.last).to have_attributes(login: from_email, email: from_email)
+        end
+      end
+    end
+
     context 'when the mail has no FROM' do
       let(:mail_hash) { Channel::EmailParser.new.parse(<<~RAW.chomp, allow_missing_attribute_exceptions: false) }
         To: #{to_email}
