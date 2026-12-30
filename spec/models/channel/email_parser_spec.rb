@@ -1532,6 +1532,26 @@ RSpec.describe Channel::EmailParser, type: :model do
             .and include('mail_delivery_failed_data' => a_kind_of(ActiveSupport::TimeWithZone))
         end
       end
+
+      # see https://github.com/zammad/zammad/issues/6513
+      context 'when sender address contains a quote (#6513)' do
+        let!(:customer) { create(:customer, login: 'abug', email: "a'bug@example.com") }
+        let(:raw_mail)  { <<~RAW.chomp }
+          From: a'bug@example.com
+          To: support@example.com
+          Subject: Some subject
+
+          Some text
+        RAW
+
+        it 'creates a regular ticket for the existing user', :aggregate_failures do
+          expect { described_class.new.process({}, raw_mail) }
+            .to change(Ticket, :count).by(1)
+            .and not_change(FailedEmail, :count)
+
+          expect(Ticket.last).to have_attributes(title: 'Some subject', customer: customer)
+        end
+      end
     end
 
     describe 'handling senders that are no valid email address' do

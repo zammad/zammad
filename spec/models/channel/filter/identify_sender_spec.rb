@@ -385,5 +385,44 @@ RSpec.describe Channel::Filter::IdentifySender, type: :channel_filter do
       expect { described_class.create_recipients(mail_hash) }
         .to change(User, :count).by(1)
     end
+
+    # https://github.com/zammad/zammad/issues/6513
+    context 'when a recipient address contains a quote' do
+      let(:to_email)  { "a'bug@example.com" }
+      let(:cc1_email) { "'donald@example.com'" }
+
+      it 'removes only quotes that wrap the address' do
+        described_class.create_recipients(mail_hash)
+
+        expect(User.where(email: ["a'bug@example.com", 'donald@example.com']).count).to eq(2)
+      end
+
+      it 'skips a system email address' do
+        create(:email_address, email: to_email)
+
+        expect { described_class.create_recipients(mail_hash) }
+          .to change(User, :count).by(2)
+      end
+    end
+  end
+
+  describe '.sanitize_email' do
+    {
+      "a'bug@example.com"      => "a'bug@example.com",
+      "'a'bug@example.com'"    => "a'bug@example.com",
+      "'donald@example.com'"   => 'donald@example.com',
+      "''donald@example.com''" => 'donald@example.com',
+      "' donald@example.com '" => 'donald@example.com',
+      "'donald@example.com'."  => 'donald@example.com',
+      "'donald@example.com.'"  => 'donald@example.com',
+      "donald@example.com'"    => 'donald@example.com',
+      "'donald@example.com"    => "'donald@example.com",
+      "donald'@example.com"    => "donald'@example.com",
+      "'donald'"               => 'donald@local',
+    }.each do |address, expected|
+      it "turns #{address} into #{expected}" do
+        expect(described_class.sanitize_email(address)).to eq(expected)
+      end
+    end
   end
 end

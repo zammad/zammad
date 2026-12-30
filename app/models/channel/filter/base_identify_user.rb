@@ -97,18 +97,24 @@ class Channel::Filter::BaseIdentifyUser
   end
 
   def self.sanitize_email(string)
-    string += '@local' if string.exclude?('@')
+    string = "#{string.delete("'")}@local" if string.exclude?('@')
 
     string = string.downcase
           .strip
           .delete('"')
-          .delete("'")
           .delete(' ') # see https://github.com/zammad/zammad/issues/2254
           .sub(%r{^<|>$}, '')        # see https://github.com/zammad/zammad/issues/2254
-          .sub(%r{\A'(.*)'\z}, '\1') # see https://github.com/zammad/zammad/issues/2154
           .gsub(%r{\s}, '')          # see https://github.com/zammad/zammad/issues/2198
-          .delete_suffix('.')
 
-    EmailHelper::Idn.to_unicode(string)
+    EmailHelper::Idn.to_unicode(remove_wrapping_quotes(string).delete_suffix('.'))
+  end
+
+  # A quote is a regular character of the local part, but never of the domain: one there
+  #   comes from a mail client that wraps the address, see https://github.com/zammad/zammad/issues/2154.
+  def self.remove_wrapping_quotes(address)
+    local, _, domain = address.rpartition('@')
+    return address if domain.exclude?("'")
+
+    "#{local.sub(%r{\A'+}, '')}@#{domain.delete("'")}"
   end
 end
