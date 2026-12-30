@@ -7,11 +7,16 @@ class Channel::Filter::BaseIdentifyUser
     return User.find(1) if email.blank?
 
     user_create(
-      login:     mail[:'x-zammad-customer-login'] || email,
+      login:     mail[:'x-zammad-customer-login'].presence || login_from_address(email),
       firstname: mail[:'x-zammad-customer-firstname'] || mail[:from_display_name],
       lastname:  mail[:'x-zammad-customer-lastname'],
       email:     email,
     )
+  end
+
+  # A bare name gets the placeholder domain of #sanitize_email, so that a login taken from a mail is always an address.
+  def self.login_from_address(address)
+    address.include?('@') ? address : sanitize_email(address)
   end
 
   def self.user_create(attrs, role_ids = nil)

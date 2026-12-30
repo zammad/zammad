@@ -217,6 +217,19 @@ RSpec.describe Channel::Filter::IdentifySender, type: :channel_filter do
         end
       end
 
+      context 'when the TO is a bare name' do
+        let(:sender)    { 'Agent' }
+        let(:mail_hash) { Channel::EmailParser.new.parse("From: #{from_email}\nTo: jdoe\nx-zammad-ticket-create-article-sender: Agent\n\nSome nice text!") }
+
+        before { create(:agent, login: 'jdoe', email: 'john.doe@example.com') }
+
+        it 'creates a customer of its own' do
+          filter(mail_hash)
+
+          expect(User.find(mail_hash[:'x-zammad-ticket-customer_id'])).to have_attributes(login: 'jdoe@local', email: 'jdoe@local')
+        end
+      end
+
       context 'when x-zammad-ticket-create-article-sender present is not agent' do
         let(:sender) { 'Customer' }
 
@@ -290,6 +303,18 @@ RSpec.describe Channel::Filter::IdentifySender, type: :channel_filter do
 
           expect(mail_hash[:'x-zammad-ticket-customer_id']).to eq(user.id)
         end
+      end
+    end
+
+    context 'when the FROM is a bare name' do
+      let(:mail_hash) { { from_email: 'jdoe', from_display_name: 'jdoe' } }
+
+      before { create(:agent, login: 'jdoe', email: 'john.doe@example.com') }
+
+      it 'creates a customer of its own' do
+        filter(mail_hash)
+
+        expect(User.find(mail_hash[:'x-zammad-ticket-customer_id'])).to have_attributes(login: 'jdoe@local', email: 'jdoe@local')
       end
     end
 
@@ -376,6 +401,15 @@ RSpec.describe Channel::Filter::IdentifySender, type: :channel_filter do
 
       expect { described_class.create_recipients(mail_hash) }
         .to change(User, :count).by(2)
+    end
+
+    it 'creates one new user for a bare name that is the login of an existing user' do
+      create(:agent, login: 'jdoe', email: 'john.doe@example.com')
+      mail_hash = Channel::EmailParser.new.parse("From: foo@example.com\nTo: jdoe\nCc: JDOE\n\nSome nice text!")
+
+      expect { described_class.create_recipients(mail_hash) }
+        .to change { User.where(login: 'jdoe@local', email: 'jdoe@local').count }.by(1)
+        .and change(User, :count).by(1)
     end
 
     it 'skips existing users' do

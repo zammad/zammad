@@ -204,6 +204,58 @@ RSpec.describe Channel::Filter::IdentifySessionUser, type: :channel_filter do
       end
     end
 
+    context 'when the FROM is a bare name' do
+      let(:mail_hash) { Channel::EmailParser.new.parse("From: #{from_name}\nTo: #{to_email}\nSubject: Foo\n\nSome nice text!") }
+      let(:from_name) { 'jdoe' }
+
+      before { create(:agent, login: 'jdoe', email: 'john.doe@example.com') }
+
+      %w[jdoe JDOE].each do |name|
+        context "with #{name}" do
+          let(:from_name) { name }
+
+          it 'creates a customer of its own', :aggregate_failures do
+            expect { filter(mail_hash) }.to change(User, :count).by(1)
+
+            expect(User.find(mail_hash[:'x-zammad-session-user-id'])).to have_attributes(login: 'jdoe@local', email: 'jdoe@local')
+          end
+        end
+      end
+
+      it 'uses the same customer for a later mail' do
+        later_mail_hash = mail_hash.dup
+
+        filter(mail_hash)
+        filter(later_mail_hash)
+
+        expect(later_mail_hash[:'x-zammad-session-user-id']).to eq(mail_hash[:'x-zammad-session-user-id'])
+      end
+
+      context 'when it does not result in a valid address' do
+        let(:from_name) { 'domain\\jdoe' }
+
+        before { create(:agent, login: 'domain\\jdoe', email: 'jane.doe@example.com') }
+
+        it 'creates a customer of its own without email', :aggregate_failures do
+          expect { filter(mail_hash) }.to change(User, :count).by(1)
+
+          expect(User.find(mail_hash[:'x-zammad-session-user-id'])).to have_attributes(login: 'domain\\jdoe@local', email: '')
+        end
+      end
+
+      context 'when x-zammad-customer-login names an existing user' do
+        let!(:customer) { create(:customer) }
+
+        it 'uses that user' do
+          mail_hash[:'x-zammad-customer-login'] = customer.login
+
+          filter(mail_hash)
+
+          expect(mail_hash[:'x-zammad-session-user-id']).to eq(customer.id)
+        end
+      end
+    end
+
     context 'when the mail has no FROM' do
       let(:mail_hash) { Channel::EmailParser.new.parse(<<~RAW.chomp, allow_missing_attribute_exceptions: false) }
         To: #{to_email}

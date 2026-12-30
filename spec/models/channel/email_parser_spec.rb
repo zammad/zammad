@@ -1631,10 +1631,10 @@ RSpec.describe Channel::EmailParser, type: :model do
 
         include_examples 'creating a ticket without a failed email'
 
-        it 'creates a customer with the word as login and no email' do
+        it 'creates a customer with the word at a placeholder domain as login and no email' do
           ticket, = described_class.new.process({}, raw_mail)
 
-          expect(ticket.customer).to have_attributes(login: 'domain\\jdoe', email: '')
+          expect(ticket.customer).to have_attributes(login: 'domain\\jdoe@local', email: '')
         end
       end
 
@@ -2278,8 +2278,16 @@ RSpec.describe Channel::EmailParser, type: :model do
         context 'when the sender is no address' do
           let(:from) { 'Undisclosed' }
 
-          it 'creates a customer with the value as login and first name' do
-            expect(ticket.customer).to have_attributes(firstname: 'Undisclosed', login: 'undisclosed', email: '')
+          it 'creates a customer with the value at a placeholder domain as login and the value as first name' do
+            expect(ticket.customer).to have_attributes(firstname: 'Undisclosed', login: 'undisclosed@local', email: '')
+          end
+
+          context 'when a user with the value as login exists' do
+            before { create(:agent, login: 'undisclosed', email: 'jane.doe@example.com') }
+
+            it 'creates a customer of its own' do
+              expect(ticket.customer).to have_attributes(login: 'undisclosed@local', email: '')
+            end
           end
         end
 

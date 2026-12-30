@@ -36,7 +36,7 @@ class Channel::Filter::IdentifySender < Channel::Filter::BaseIdentifyUser
             next if EmailAddress.exists?(email: item.address.downcase)
 
             customer_user = user_create(
-              login:     item.address,
+              login:     login_from_address(item.address),
               firstname: item.display_name,
               email:     item.address,
             )

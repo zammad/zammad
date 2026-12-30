@@ -56,7 +56,7 @@ class Channel::EmailParser::ErrorTicket
     # A statement failing in here would abort the surrounding transaction, and the fallback below with it.
     ActiveRecord::Base.transaction(requires_new: true) do
       Channel::Filter::BaseIdentifyUser.user_create_without_email(
-        login:     sender[:from_email],
+        login:     Channel::Filter::BaseIdentifyUser.login_from_address(sender[:from_email]),
         firstname: sender[:from_display_name].presence || sender[:from_email],
         email:     sender[:from_email],
       )
