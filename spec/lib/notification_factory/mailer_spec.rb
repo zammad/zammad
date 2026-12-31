@@ -30,6 +30,90 @@ RSpec.describe NotificationFactory::Mailer do
       end
     end
 
+    context 'with the footer of the application template' do
+      let(:footer)       { Nokogiri::HTML(result[:body]).at_css('.footer')&.text&.squish }
+      let(:organization) { 'Example Org' }
+      let(:objects)      { { recipient: recipient } }
+      let(:standalone)   { false }
+      let(:result) do
+        described_class.template(template: 'test_ticket', locale: 'en', objects: objects, standalone: standalone)
+      end
+
+      before { Setting.set('organization', organization) }
+
+      context 'with an agent as recipient' do
+        let(:recipient) { create(:agent) }
+
+        it 'links to the notification settings' do
+          expect(footer).to eq('Manage your notification settings | Example Org')
+        end
+
+        context 'with a reason' do
+          let(:objects) { { recipient: recipient, reason: 'Some reason' } }
+
+          it 'shows the reason first' do
+            expect(footer).to eq('Some reason | Manage your notification settings | Example Org')
+          end
+        end
+
+        context 'when standalone' do
+          let(:standalone) { true }
+
+          it 'has no footer' do
+            expect(footer).to be_nil
+          end
+        end
+      end
+
+      context 'with a customer as recipient' do
+        let(:recipient) { create(:customer) }
+
+        it 'shows the organization only' do
+          expect(footer).to eq('Example Org')
+        end
+
+        context 'with a reason' do
+          let(:objects) { { recipient: recipient, reason: 'Some reason' } }
+
+          it 'separates reason and organization' do
+            expect(footer).to eq('Some reason | Example Org')
+          end
+
+          context 'without an organization' do
+            let(:organization) { '' }
+
+            it 'shows the reason only' do
+              expect(footer).to eq('Some reason')
+            end
+          end
+        end
+
+        context 'without an organization' do
+          let(:organization) { '' }
+
+          it 'has no footer' do
+            expect(footer).to be_nil
+          end
+        end
+
+        context 'with permission for notification settings only' do
+          before { recipient.roles << create(:role, permission_names: 'user_preferences.notifications') }
+
+          it 'does not link to the notification settings' do
+            expect(footer).to eq('Example Org')
+          end
+        end
+      end
+
+      context 'without a known recipient' do
+        let(:objects) { {} }
+
+        it 'links to the notification settings' do
+          expect(footer).to eq('Manage your notification settings | Example Org')
+        end
+      end
+    end
+
     context 'for postmaster oversized mail' do
       let(:raw_incoming_mail) { Rails.root.join('test/data/mail/mail010.box').read }
 
@@ -1140,6 +1224,34 @@ RSpec.describe NotificationFactory::Mailer do
         expect(result).to be_nil
 
         travel_back
+      end
+    end
+  end
+
+  describe '#notification' do
+    before do
+      allow(described_class).to receive(:deliver)
+
+      described_class.notification(
+        template: 'user_device_new',
+        user:     user,
+        objects:  { user: user, user_device: create(:user_device, user_id: user.id) },
+      )
+    end
+
+    context 'when sent to an agent' do
+      let(:user) { create(:agent) }
+
+      it 'links to the notification settings' do
+        expect(described_class).to have_received(:deliver).with(include(body: include('#profile/notifications')))
+      end
+    end
+
+    context 'when sent to a customer' do
+      let(:user) { create(:customer) }
+
+      it 'does not link to the notification settings' do
+        expect(described_class).to have_received(:deliver).with(include(body: not_include('#profile/notifications')))
       end
     end
   end

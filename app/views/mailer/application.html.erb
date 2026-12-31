@@ -39,12 +39,16 @@
 
 <%= d 'message', false %>
 
-<% if @objects[:standalone] != true %>
+<% settings_link = @objects[:notification_settings_link] %>
+<% organization = c('organization').presence %>
+<% if @objects[:standalone] != true && (@objects[:reason] || settings_link || organization) %>
 <div class="footer">
   <% if @objects[:reason] %>
-    <%= t @objects[:reason] %> |
+    <%= t @objects[:reason] %> <% if settings_link || organization %>|<% end %>
   <% end %>
-  <a href="<%= c 'http_type' %>://<%= c 'fqdn' %>/#profile/notifications"><%= t 'Manage your notification settings' %></a>
-  <% if c('organization').present? %>| <%= c 'organization' %><% end %>
+  <% if settings_link %>
+    <a href="<%= c 'http_type' %>://<%= c 'fqdn' %>/#profile/notifications"><%= t 'Manage your notification settings' %></a> <% if organization %>|<% end %>
+  <% end %>
+  <%= organization %>
 </div>
 <% end %>

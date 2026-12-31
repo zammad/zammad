@@ -279,7 +279,7 @@ returns
     result = NotificationFactory::Mailer.template(
       template:   data[:template],
       locale:     data[:user][:preferences][:locale],
-      objects:    data[:objects],
+      objects:    { recipient: data[:user] }.merge(data[:objects]),
       standalone: data[:standalone],
     )
 
@@ -407,6 +407,7 @@ returns
       )
       data[:objects][:message] = message_body
       data[:objects][:standalone] = data[:standalone]
+      data[:objects][:notification_settings_link] = notification_settings_link?(data[:objects][:recipient])
       message_body = NotificationFactory.render_file_template(application_template, data)
     end
     {
@@ -414,5 +415,13 @@ returns
       body:    message_body,
     }
   end
+
+  def self.notification_settings_link?(recipient)
+    return true if !recipient
+
+    # Unlike User#permissions?, this ignores the token of the current request.
+    Auth::Permissions.authorized?(recipient, 'user_preferences.notifications+ticket.agent')
+  end
+  private_class_method :notification_settings_link?
 
 end
