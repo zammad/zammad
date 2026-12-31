@@ -194,10 +194,11 @@ export class ChatSession {
     // Between the messages: the answer holds those sent before. Those sent while it is asked wait
     // for it, see unanswered.
     this.outbox = this.outbox
-      .then(() => this.currentState())
+      // Stopped meanwhile, the question would connect the closed cable anew.
+      .then(() => (this.listening ? this.currentState() : undefined))
       .then(
         (state) => {
-          if (!this.listening) return
+          if (!state || !this.listening) return
 
           this.handlers.state(state, reconnected)
         },

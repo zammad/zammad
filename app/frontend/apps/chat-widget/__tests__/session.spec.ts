@@ -265,6 +265,28 @@ describe('ChatSession', () => {
       expect(handlers.error).not.toHaveBeenCalled()
     })
 
+    it('asks for no state that it was told to catch up on before it was stopped', async () => {
+      let answer = () => {}
+
+      answers.chatVisitorState = () =>
+        new Promise((resolve) => {
+          answer = () => resolve({ chatVisitorState: state })
+        })
+
+      session.catchUp()
+      session.catchUp()
+
+      await vi.advanceTimersByTimeAsync(0)
+
+      session.stop()
+      answer()
+
+      await vi.advanceTimersByTimeAsync(0)
+
+      expect(names(executed)).toEqual(['chatVisitorState'])
+      expect(handlers.state).not.toHaveBeenCalled()
+    })
+
     it('hands on the position, the agent who accepts, typing and messages of the agent', () => {
       update({ position: 3 })
       update({ agent: { name: 'Anna', avatar: null } })

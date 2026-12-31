@@ -631,7 +631,7 @@ export class ZammadChat {
   private onPosition(position: number, { moved = true } = {}) {
     this.queuePosition = position
 
-    if (this.agent) return
+    if (this.agent || this.closedNoticeTimer) return
 
     if (this.queueShown) {
       this.showQueue(position)
@@ -672,7 +672,8 @@ export class ZammadChat {
   }
 
   private onAccepted(agent: Agent) {
-    if (!this.el || !this.session) return
+    // An accept that arrives after the end of the waiting chat would let the visitor write to nobody.
+    if (!this.el || !this.session || this.closedNoticeTimer) return
 
     this.clearQueueDelay()
 
@@ -812,17 +813,19 @@ export class ZammadChat {
   private onSessionGone() {
     if (!this.session || this.closedNoticeTimer) return
 
-    if (this.agent) {
-      // The server closes the session before it tells who closed it: an answer in between tells of
-      // the end first. The notice still follows, unless it was sent while nothing listened.
-      this.inactiveTimeout.stop()
-      this.disableInput()
-      this.setOnlineState('offline')
+    // The server closes the session before it tells who closed it: an answer in between tells of
+    // the end first. The notice still follows, unless it was sent while nothing listened.
+    this.inactiveTimeout.stop()
+    this.idleTimeout.stop()
+    this.waitingListTimeout.stop()
+    this.clearQueueDelay()
+    this.disableInput()
+    this.setOnlineState('offline')
 
-      this.closedNoticeTimer = setTimeout(() => this.finishChat(), CLOSED_NOTICE_WAIT)
-    } else {
-      this.showTimeout(this.waitingListReason())
-    }
+    this.closedNoticeTimer = setTimeout(() => {
+      if (this.agent) this.finishChat()
+      else this.showTimeout(this.waitingListReason())
+    }, CLOSED_NOTICE_WAIT)
   }
 
   // The chat is over and stays to be read.

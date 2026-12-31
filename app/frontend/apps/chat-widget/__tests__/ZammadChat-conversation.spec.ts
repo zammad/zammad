@@ -84,6 +84,14 @@ describe('ZammadChat, with a chat', () => {
 
   const accept = () => server.update({ agent: anna })
 
+  // A heartbeat, for example, finds the session closed. The cable is mocked, and its error class with it.
+  const sessionNotFound = () =>
+    server.handlers?.error?.(
+      Object.defineProperty(Object.create(GraphqlError.prototype), 'type', {
+        value: 'ActiveRecord::RecordNotFound',
+      }),
+    )
+
   const write = (html: string) => {
     input().innerHTML = html
     input().dispatchEvent(new Event('input'))
@@ -1364,6 +1372,189 @@ describe('ZammadChat, with a chat', () => {
       expect(server.unsubscribe).toHaveBeenCalledOnce()
     })
 
+    describe('of a visitor who still waits', () => {
+      let onSessionClosed: Mock
+
+      beforeEach(() => {
+        onSessionClosed = vi.fn()
+      })
+
+      const expectClosedBySystem = () => {
+        expect(modal()).toHaveTextContent('We are sorry, it is taking longer than expected')
+        expect(window.sessionStorage.getItem(TOKEN_NAME)).toBeNull()
+        expect(server.unsubscribe).toHaveBeenCalledOnce()
+        expect(server.runs('chatVisitorEnd')).toEqual([])
+        expect(onSessionClosed).toHaveBeenCalledExactlyOnceWith({
+          session_id: 'visitor-token',
+          realname: 'System',
+        })
+      }
+
+      it('tells the website who closed the chat when the state tells first that it is over', async () => {
+        await load({ onSessionClosed })
+        await open()
+
+        await vi.advanceTimersByTimeAsync(10_000)
+
+        server.handlers?.disconnected?.()
+        server.sessionState = undefined
+
+        await subscribe(true)
+
+        expect(modal()).toHaveTextContent('You are on waiting list position 2.')
+        expect(window.sessionStorage.getItem(TOKEN_NAME)).toBe('visitor-token')
+
+        await vi.advanceTimersByTimeAsync(2_000)
+
+        server.update({ closedBy: 'System' })
+
+        expectClosedBySystem()
+      })
+
+      it('no longer counts the waiting list time while it waits for who closed the chat', async () => {
+        await load({ waitingListTimeout: 2, onSessionClosed })
+        await open()
+
+        await vi.advanceTimersByTimeAsync(10_000 + 119_000)
+
+        sessionNotFound()
+
+        await vi.advanceTimersByTimeAsync(2_000)
+
+        server.update({ closedBy: 'System' })
+
+        expectClosedBySystem()
+      })
+
+      it('counts no waiting list time anew for a place that arrives while it waits for who closed the chat', async () => {
+        // Shorter than the wait, so that a restarted waiting list time would end it first.
+        await load({ waitingListTimeout: 0.02, onSessionClosed })
+        await open()
+
+        await vi.advanceTimersByTimeAsync(10_000)
+
+        sessionNotFound()
+        server.update({ position: 1 })
+
+        await vi.advanceTimersByTimeAsync(2_000)
+
+        expect(modal()).toHaveTextContent('You are on waiting list position 2.')
+
+        server.update({ closedBy: 'System' })
+
+        expectClosedBySystem()
+      })
+
+      it('shows no waiting list that is due while it waits for who closed the chat', async () => {
+        await load({ waitingListTimeout: 0.02, onSessionClosed })
+        await open()
+
+        await vi.advanceTimersByTimeAsync(9_000)
+
+        sessionNotFound()
+
+        await vi.advanceTimersByTimeAsync(2_500)
+
+        expect(modal()).toHaveTextContent('Connecting')
+
+        server.update({ closedBy: 'System' })
+
+        expectClosedBySystem()
+      })
+
+      it('lets nobody write when the accept arrives after the end of the chat', async () => {
+        const onConnectionEstablished = vi.fn()
+
+        await load({ onSessionClosed, onConnectionEstablished })
+        await open()
+
+        sessionNotFound()
+        accept()
+
+        expect(input()).toHaveAttribute('contenteditable', 'false')
+        expect(find('.zammad-chat-agent')).not.toHaveTextContent('Anna Agent')
+        expect(onConnectionEstablished).not.toHaveBeenCalled()
+
+        server.update({ closedBy: 'Anna Agent' })
+
+        expect(modal()).toHaveTextContent('We are sorry, it is taking longer than expected')
+        expect(onSessionClosed).toHaveBeenCalledExactlyOnceWith({
+          session_id: 'visitor-token',
+          realname: 'Anna Agent',
+        })
+      })
+
+      it('stays on the page when the idle time is over while it waits for who closed the chat', async () => {
+        const style = document.createElement('style')
+
+        // The widget still slides open when the end is learned.
+        style.textContent = '.zammad-chat { transition-duration: 0.5s }'
+        document.head.append(style)
+        onTestFinished(() => style.remove())
+
+        await load({ idleTimeout: 1, onSessionClosed })
+
+        await vi.advanceTimersByTimeAsync(59_700)
+
+        find('.js-chat-open').click()
+
+        await settle()
+
+        server.confirmSubscription()
+
+        await vi.advanceTimersByTimeAsync(200)
+
+        sessionNotFound()
+
+        await vi.advanceTimersByTimeAsync(150)
+
+        server.update({ closedBy: 'System' })
+
+        expect(chat.el).toBeInTheDocument()
+        expectClosedBySystem()
+      })
+
+      it('asks no more for the state once it knows who closed the chat', async () => {
+        await load({ onSessionClosed })
+        await open()
+
+        await vi.advanceTimersByTimeAsync(10_000)
+
+        sessionNotFound()
+
+        const answerState = server.holdState()
+
+        // Each asks for the state, since the visitor has no agent yet.
+        server.update({ typing: true })
+        server.update({ message: agentMessage('Hello') })
+
+        await settle()
+
+        const asked = server.runs('chatVisitorState').length
+
+        server.update({ closedBy: 'System' })
+        answerState()
+
+        await settle()
+
+        expect(server.runs('chatVisitorState')).toHaveLength(asked)
+        expectClosedBySystem()
+      })
+
+      it('closes a chat it knows is over without asking Zammad to end it', async () => {
+        await load({ onSessionClosed })
+        await open()
+
+        sessionNotFound()
+
+        await closeWidget()
+
+        expect(server.runs('chatVisitorEnd')).toEqual([])
+        expect(server.unsubscribe).toHaveBeenCalledOnce()
+        expect(window.sessionStorage.getItem(TOKEN_NAME)).toBeNull()
+      })
+    })
+
     it('opens for another chat as soon as Zammad answered, when asked to while it still asks', async () => {
       await chatWithAgent()
 
@@ -1744,11 +1935,7 @@ describe('ZammadChat, with a chat', () => {
       await subscribe(true)
 
       // The agent closes the chat meanwhile, and the heartbeat learns of it first.
-      server.handlers?.error?.(
-        Object.defineProperty(Object.create(GraphqlError.prototype), 'type', {
-          value: 'ActiveRecord::RecordNotFound',
-        }),
-      )
+      sessionNotFound()
 
       answerState()
 
@@ -1913,7 +2100,7 @@ describe('ZammadChat, with a chat', () => {
       expect(server.runs('chatVisitorEnd')).toEqual([])
     })
 
-    it('apologizes to a waiting visitor whose session ended meanwhile', async () => {
+    it('apologizes to a waiting visitor whose session ended meanwhile, once nobody said who closed it', async () => {
       await load()
       await open()
 
@@ -1922,8 +2109,15 @@ describe('ZammadChat, with a chat', () => {
 
       await subscribe(true)
 
+      expect(modal()).not.toHaveTextContent('We are sorry')
+      expect(window.sessionStorage.getItem(TOKEN_NAME)).toBe('visitor-token')
+
+      await vi.advanceTimersByTimeAsync(3_000)
+
       expect(modal()).toHaveTextContent('We are sorry')
       expect(window.sessionStorage.getItem(TOKEN_NAME)).toBeNull()
+      expect(server.unsubscribe).toHaveBeenCalledOnce()
+      expect(server.runs('chatVisitorEnd')).toEqual([])
     })
   })
 
