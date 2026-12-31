@@ -10,25 +10,13 @@ require 'capybara/playwright'
 # The patches below reach into gem internals, so they are written against this
 #   exact version. On an upgrade: check whether they were fixed upstream, drop
 #   what is obsolete, then bump the pin here.
-if Gem.loaded_specs['capybara-playwright-driver'].version != Gem::Version.new('0.5.15')
+if Gem.loaded_specs['capybara-playwright-driver'].version != Gem::Version.new('0.5.16')
   raise 'capybara-playwright-driver was updated - re-evaluate the patches in ' \
         "#{__FILE__} against the new version, then adjust the version pin."
 end
 
-# Messages the browser reports when the element or its document went away
-#   mid-operation. The gem translates most of them into StaleReferenceError,
-#   which is one of the driver's invalid_element_errors and therefore makes
-#   Capybara reload the node and retry - but it misses three cases:
-#
-#   - its Firefox pattern expects the channel name `content::page`, while the
-#     browser actually reports `content::85/124/3` and the like, so the error
-#     falls through untranslated;
-#   - page-level finds run through the gem's #assert_page_alive, which retries a
-#     few of them but raises the raw error once its retries are used up, so a
-#     navigation during e.g. a `have_css?` wait can abort the wait instead of
-#     retrying it;
-#   - the read overrides below evaluate in the page without going through the
-#     translating wrapper at all.
+# Let Capybara retry page-level finds when navigation invalidates the document
+#   and the driver's own retries are exhausted.
 module ZammadCapybaraPlaywrightStaleErrors
   MESSAGES = Regexp.union(
     'Execution context was destroyed, most likely because of a navigation',
@@ -136,21 +124,6 @@ end
 
 module ZammadCapybaraPlaywrightNodePatches
   include ZammadCapybaraPlaywrightReadScripts
-
-  # Most node operations are wrapped in the gem's #assert_element_not_stale,
-  #   which translates raw Playwright errors for detached/navigated-away
-  #   elements into StaleReferenceError - a member of the driver's
-  #   invalid_element_errors, which Capybara's synchronize machinery rescues,
-  #   reloads the node for and retries. Its own patterns miss the Firefox message
-  #   (see above), so route what it re-raises through the broader translation.
-  #
-  # Still unguarded in the gem, but with no observed failures: the mutating
-  #   #set, #drop, #scroll_by, #trigger, #unselect_option and #shadow_root.
-  def assert_element_not_stale(&)
-    super
-  rescue ::Playwright::Error => e
-    ZammadCapybaraPlaywrightStaleErrors.translate(e)
-  end
 
   # Capybara reads - #text, #[], #visible? - run hundreds of times per example,
   #   and the gem spends 2-4 browser round trips on each one: #assert_element_
