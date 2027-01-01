@@ -79,6 +79,7 @@ class OmniAuth::Strategies::SamlDatabase < OmniAuth::Strategies::SAML
       signature_method:          XMLSecurity::Document::RSA_SHA256,
       authn_requests_signed:     true,
       logout_requests_signed:    true,
+      logout_responses_signed:   true,
       want_assertions_signed:    true,
       want_assertions_encrypted: true,
     }
@@ -89,8 +90,9 @@ class OmniAuth::Strategies::SamlDatabase < OmniAuth::Strategies::SAML
   def self.apply_encrypt_only_settings(settings, security)
     return if !security.eql?('encrypt')
 
-    settings[:security][:authn_requests_signed]  = false
-    settings[:security][:logout_requests_signed] = false
+    settings[:security][:authn_requests_signed]   = false
+    settings[:security][:logout_requests_signed]  = false
+    settings[:security][:logout_responses_signed] = false
     settings[:security][:want_assertions_signed] = false
 
     true
