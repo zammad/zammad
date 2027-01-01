@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Knowledge base answers are a searchable model of the generic search, but they are deliberately
 #   *not* served by Service::Search.

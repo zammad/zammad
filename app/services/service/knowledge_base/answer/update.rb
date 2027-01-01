@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Updates a knowledge base answer: its title and body in one locale, its category, its publication
 #   state and its attachments. Every one of them is optional — what is not submitted stays as it is,

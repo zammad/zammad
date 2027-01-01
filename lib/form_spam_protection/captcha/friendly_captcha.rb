@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Friendly Captcha provider — a proof-of-work widget that is GDPR-friendly and
 # EU-hosted. Currently integrates the `friendly-challenge` widget; the newer

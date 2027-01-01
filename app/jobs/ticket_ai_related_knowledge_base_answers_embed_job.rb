@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Produces the ticket embedding the (synchronous) related-knowledge-base search needs and caches it,
 # then pings the clients so they can run the search. The embedding_source tells the job what to embed:

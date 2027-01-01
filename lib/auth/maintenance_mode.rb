@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Maintenance mode locks out everybody without maintenance permissions. It is applied when a
 #   user is authenticated over HTTP, when their session is restored on one of the real-time

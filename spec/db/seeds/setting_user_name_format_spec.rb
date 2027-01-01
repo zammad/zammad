@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 RSpec.describe 'Setting user_name_format', type: :model do
   subject(:setting) { Setting.find_by(name: 'user_name_format') }

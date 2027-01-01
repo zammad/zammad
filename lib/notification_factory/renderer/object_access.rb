@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Gate for every chain step of a template written in the admin interface, so a placeholder cannot
 # step from a record to its class, into a model holding credentials, or from a string to a constant.

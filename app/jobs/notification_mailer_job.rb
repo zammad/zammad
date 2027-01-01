@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Delivers a NotificationFactory::Mailer notification for a token based mail in the background
 # instead of inside the request that triggered it. Rendering the mail and handing it over to the

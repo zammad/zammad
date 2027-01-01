@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Names the admin-written templates, and the setting values, that refer to a setting templates no
 # longer resolve, so an admin can replace the placeholder before a recipient sees it rendered as a

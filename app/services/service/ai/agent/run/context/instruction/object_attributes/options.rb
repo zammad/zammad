@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Service::AI::Agent::Run::Context::Instruction::ObjectAttributes::Options < Service::AI::Agent::Run::Context::Instruction::ObjectAttributes
   def self.applicable?(object_attribute)

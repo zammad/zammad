@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Rejects submissions where the invisible honeypot field was filled in. Real
 # users never see the field; automated clients that complete every field do.

@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // Build-time custom skin: eagerly bundle (for their side effects) every .css file
 // dropped in this folder. main.ts imports this right after the app's own styles,

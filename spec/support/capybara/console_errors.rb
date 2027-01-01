@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Register the driven_by hooks first: their window resize creates the Playwright
 #   page, so the subscription hook below never has to create one itself.

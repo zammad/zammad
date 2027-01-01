@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Returns the browsable content of a single node in the knowledge base tree:
 #   the breadcrumb path, the visible child categories, and their per-category

@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // How much of an add card has to be on screen before the floating toolbar drops its own shortcut
 //   for it. Without a threshold `useElementVisibility` flips as soon as a single pixel intersects,

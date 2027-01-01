@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Google reCAPTCHA Enterprise provider. Shares the invisible, score-based
 # frontend with reCAPTCHA v3, but verifies via the Enterprise Assessment API

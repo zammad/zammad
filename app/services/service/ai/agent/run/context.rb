@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Service::AI::Agent::Run::Context
   attr_reader :entity_object, :instruction_context, :entity_context, :entity_article, :placeholder_object_attributes, :type_enrichment_data

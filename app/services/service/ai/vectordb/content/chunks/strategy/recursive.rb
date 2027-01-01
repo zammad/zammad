@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Deterministic, boundary-aware chunking. Splits on the largest natural
 # boundary that fits (paragraph -> sentence -> word -> grapheme) and packs the pieces into

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Re-runs the vector indexing decision for every answer below a category, after a move changed
 # whether that subtree is excluded from the index. The per-record path does the actual work: each

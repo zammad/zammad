@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Removes default and bundled gems of the Ruby installation that are superseded by newer,
 #   Bundler-managed versions from Gemfile.lock. These stale copies can never be loaded at

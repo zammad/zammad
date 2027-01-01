@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class DropSlack < ActiveRecord::Migration[7.2]
   DROP_SETTINGS = %w[slack_integration slack_config 6000_slack_webhook].freeze

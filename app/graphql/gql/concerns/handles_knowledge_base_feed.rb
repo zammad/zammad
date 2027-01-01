@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Shared by the knowledge base feed query and the token renewal: both answer with
 #   the feed paths of the browsed node, and only the token behind them differs.

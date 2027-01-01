@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 ---
 # Measured runtime per spec file in seconds under the Playwright driver, used by
 #   spec/rspec_extensions.rb (via CI_TEST_TIMINGS_FILE, see .variables_playwright)

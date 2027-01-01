@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How one list of knowledge base content is ordered: by hand, by title, or most recently updated
 #   first, as the sorting mode stored for that list says (`category_sorting_mode` /

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Schedules a visibility change of a knowledge base answer: the answer reaches the given publication
 #   state at the given point in time, and stays as it is until then.

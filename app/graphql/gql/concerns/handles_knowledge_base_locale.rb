@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Shared helpers for the knowledge base browsing queries: resolve the single
 #   active knowledge base and the locale to render titles in. The resolved

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # THROWAWAY PILOT: targeted compensations for capybara-playwright-driver gaps,
 #   each aligning the Playwright driver with the Selenium drivers' behavior so

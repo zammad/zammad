@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The plumbing behind the `policy` field of an object type: answer Pundit questions about the
 #   object the field was resolved on, for the current user.

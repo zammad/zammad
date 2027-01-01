@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class App.AIProviderConnection extends App.Model
   @configure 'AIProviderConnection', 'name', 'provider', 'config'

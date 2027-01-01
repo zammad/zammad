@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Registers a virtual U2F security key in the given browser session, so specs can
 #   mock WebAuthn credentials. Selenium supports this natively, Playwright needs

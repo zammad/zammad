@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // Shared styling for the items rendered inside a CommonScrollList (CommonTab buttons
 // and CommonNavigationTabs links), so both stay visually in sync.

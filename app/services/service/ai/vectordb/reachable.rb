@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module Service::AI::VectorDB
   # Whether Elasticsearch can be reached and speaks a version the vector database supports - which is

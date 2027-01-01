@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Every action this controller answers has its own predicate below, so nothing here relies on a
 #   `default_permit!`. `resources :categories, except: %i[new edit]` also routes `index`, which

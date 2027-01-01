@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 RSpec.shared_examples 'mobile app: reply article' do |type_label, note, internal: false, attachments: false, form_updater_gql_number: 2, no_form_updater: false|
   let(:attributes) do

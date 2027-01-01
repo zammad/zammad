@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Covers a screen embedding App.HttpLog: the entry is listed, and its detail modal renders the
 # request and response as lines. The backends record headers and body as one multi-line string, so

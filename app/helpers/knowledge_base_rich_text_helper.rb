@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The view side of the answer body rendering: the actual rewriting lives in KnowledgeBaseRichText,
 #   this only supplies the public help path as the link target, which needs the route helpers and

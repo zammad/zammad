@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class AI::Analytics::Usage < ApplicationModel
   belongs_to :ai_analytics_run, class_name: 'AI::Analytics::Run', inverse_of: :usages

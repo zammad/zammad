@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Creates a knowledge base answer, with its title and body in one locale, its attachments and its
 #   tags. What each of those means is Service::KnowledgeBase::Answer::Base's business, which

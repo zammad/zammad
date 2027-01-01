@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class FormUpdater::Relation::Group < FormUpdater::Relation
   attr_accessor :lookup_parent_child_groups, :root_groups

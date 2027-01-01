@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Runs the spam-protection checks for a single form submission. The checks are
 # split into stateless request checks (honeypot) and the single-use CAPTCHA

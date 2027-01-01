@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Durable, content-addressed embedding cache: one AI::StoredResult row per indexed record holds a
 # `{ digest => vector }` map. It lives in Postgres, so it survives an index rebuild, and is cleaned

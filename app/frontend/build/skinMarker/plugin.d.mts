@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 /** The auto-stamped, customer-facing CSS contract attribute. */
 export const MARKER_ATTRIBUTE: string
