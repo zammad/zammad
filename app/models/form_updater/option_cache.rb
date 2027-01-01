@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The option lists of a form's fields, kept between requests. An entry is found by what its list is built from, so that
 #   a change to any of it leads to another entry: none is updated or removed, one that is not asked for anymore expires.

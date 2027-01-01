@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.

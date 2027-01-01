@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The widget's counterpart of the legacy chat_session_close event, which always closes the session,
 #   see Service::Chat::Session::End. A visitor can also give up waiting.

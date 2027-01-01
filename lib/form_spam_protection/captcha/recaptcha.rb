@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Google reCAPTCHA v3 provider. Invisible and score-based: the widget runs no
 # challenge, a token is fetched on submit, and the siteverify response is

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A system outside Zammad a ticket can reference — GitHub, GitLab, i-doit —, one class per system in this directory:
 #   its name in the tool's arguments, the integration that switches it on, how a value the caller gives is found there

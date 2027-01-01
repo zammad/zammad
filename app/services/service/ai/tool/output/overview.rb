@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # An overview in a tool's result: one of the saved ticket lists the user works from, as the overview list shows it — its
 #   name in the user's language and the count of its tickets.

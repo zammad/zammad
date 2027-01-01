@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 RSpec.shared_examples 'routing settings page tabs' do |page_name, tabs|
   let(:first_tab)  { tabs[0] }

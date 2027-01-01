@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Ensures that all precompiled gems in Gemfile.lock are available for every platform
 #   Zammad is built for (packager.io, Docker, CI, development machines), so that none of them

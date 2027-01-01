@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Channel::Driver::Smtp < Channel::Driver::BaseEmailOutbound
   # We're using the same timeouts like in Net::SMTP gem

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Service::GeoIp::Zammad
   # A lookup within a caller's time gives up on an answer that the default timeouts would still

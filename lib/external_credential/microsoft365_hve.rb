@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # HVE accounts have no mailbox and send over SMTP only; the Microsoft 365 app requests their token (client credentials).
 class ExternalCredential::Microsoft365HVE

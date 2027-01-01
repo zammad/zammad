@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Creates a record of the model named with `creates` if the current user may (`create?` of its policy); the service may
 #   prepare the data in `prepare`.

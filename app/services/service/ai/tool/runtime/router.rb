@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Knows the tools and which of them the harness and the MCP server offer. Concrete subclasses of Service::AI::Tool
 # are discovered without a registry; Service::AI::Tool::Runtime::PerformCall and the tools offered to the model or the

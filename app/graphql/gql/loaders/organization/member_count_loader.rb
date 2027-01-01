@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Counts the members of the listed organizations in one query, the same ones as
 #   Organization#all_members, so a list of organizations does not count them one by one.

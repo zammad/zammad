@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Targeted compensations for capybara-playwright-driver gaps, each aligning the
 #   driver with the WebDriver behavior the Capybara specs were written against.

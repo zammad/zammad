@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Form updater for editing an existing knowledge base category.
 class FormUpdater::Updater::KnowledgeBase::Category::Edit < FormUpdater::Updater

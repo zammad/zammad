@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The browser tab a GraphQL operation came from, together with the subscriptions it does not need
 #   to receive for the changes it makes itself (e.g. because its result already holds them).

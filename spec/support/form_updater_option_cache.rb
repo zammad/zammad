@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Every option list the cache answers is built again and compared, so that an example which changes something a list is
 #   built from fails where the list's key does not know of it.

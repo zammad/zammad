@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Lets GitLab list all examples in the test reports of pipelines and merge requests.
 if ENV['CI_JUNIT_REPORT_DIR'].present?

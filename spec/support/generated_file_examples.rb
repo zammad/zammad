@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Expects `generated_file` to generate the file and return it.
 #   Compares the entries of the temporary directory instead of counting them,

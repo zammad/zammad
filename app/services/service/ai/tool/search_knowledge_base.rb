@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Searches the knowledge base answers the user may read, published internally or publicly, in one of two modes. The
 #   default "semantic" searches by meaning, with a verdict on how well the answers fit, where the vector index holds the

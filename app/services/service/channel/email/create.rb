@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Service::Channel::Email::Create < Service::Base
   attr_reader :inbound_configuration, :outbound_configuration, :group, :email_address, :email_realname, :group_email_address

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Finds the user a caller names by its ID or by its email — the ID where both come.
 class Service::AI::Tool::Locator::User < Service::AI::Tool::Locator

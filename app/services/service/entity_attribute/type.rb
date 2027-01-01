@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How a field of a record is read and set, by the field's data type: one class per type in this directory, found by
 #   its file, so that an addon adds a type with a file of its own. A field whose type has no

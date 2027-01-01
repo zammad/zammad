@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Adds and removes tags of a ticket as the REST API does, as the user: the tags it names, never the whole list, so that
 #   a tag a colleague or a trigger added since the client read the ticket stays. Tags are a vocabulary the team keeps:

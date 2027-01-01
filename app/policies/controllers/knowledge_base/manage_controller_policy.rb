@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Administering the knowledge base itself: creating it, editing every one of its attributes,
 #   switching it on and off, its server snippets and its public menus. All of it is

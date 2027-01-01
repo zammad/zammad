@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Loads the records of models into the search index, newest first and in turns: every model hands out a batch of
 # records per turn, so the newest records of all models are searchable early.

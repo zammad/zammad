@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A chat session with the legacy client of its agent, for what a visitor does to it.
 RSpec.shared_context 'with a chat session of a visitor' do

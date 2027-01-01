@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Argon2 is slow on purpose (about 100 ms per hash), and specs create many users with the same
 #   password. Each distinct password is hashed only once per process. Specs of PasswordHash, and

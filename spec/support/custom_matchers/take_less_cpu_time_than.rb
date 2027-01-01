@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Measures the CPU time of the current thread instead of the wall-clock time, so that
 #   a busy CI runner does not make the block look slow. The wall-clock timeout only

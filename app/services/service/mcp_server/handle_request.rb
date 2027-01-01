@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Zammad's own MCP server, for one request a personal access token authenticated: the official gem speaks the
 # protocol, the tool layer runs the tools. Built per request, as the gem expects when the tools differ per user, so

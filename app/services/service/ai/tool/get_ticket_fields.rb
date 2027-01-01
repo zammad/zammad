@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Lists what update_ticket can set on one ticket: the fields of the edit screen as Service::EntityAttribute::Metadata gives them
 #   for the user, each with its value, whether it is required and the values it allows — for the ticket as it is, or in

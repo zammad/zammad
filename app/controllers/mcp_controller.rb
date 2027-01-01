@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Zammad's own MCP server, over Streamable HTTP, for AI clients that authenticate with a personal access token. The
 # controller decides whether a request gets in; Service::MCPServer::HandleRequest answers it.

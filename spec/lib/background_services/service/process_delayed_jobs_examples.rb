@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 RSpec.shared_examples 'BackgroundServices::Service delayed jobs pre_run' do |queue:, cleans_up_import_jobs:|
   describe '.pre_run' do

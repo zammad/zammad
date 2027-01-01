@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Controllers::KnowledgeBasesControllerPolicy < Controllers::ApplicationControllerPolicy
   # The agent app's reads of the knowledge base itself. Each is named rather than covered by a

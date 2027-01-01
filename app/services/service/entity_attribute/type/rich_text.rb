@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Formatted text, stored as HTML and given as plain text either way.
 class Service::EntityAttribute::Type::RichText < Service::EntityAttribute::Type

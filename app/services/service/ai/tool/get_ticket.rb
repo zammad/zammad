@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads the conversation's ticket in two layers, named as Anthropic's guide for agent tools names them: "detailed" with
 #   what the ticket is linked to, the first message and the latest ones; "concise" with the counts of the links and the

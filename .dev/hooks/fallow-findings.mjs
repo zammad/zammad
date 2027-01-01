@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 // Hook helper: list the findings a `fallow audit --format json` report attributes
 //   to the branch, one per line. Inherited findings in touched files are left out:
 //   they do not affect the verdict and are not the author's to fix.

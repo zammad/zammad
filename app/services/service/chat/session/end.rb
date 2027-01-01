@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What the legacy chat_session_close event effectively does. Its participant count reads a misspelled key
 #   nothing writes, so it always closes the session and never takes the branch of leaving it.

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class AddMissingForeignKeyIndexes < ActiveRecord::Migration[8.0]
   # Foreign key columns that had a constraint but no backing index. Without an

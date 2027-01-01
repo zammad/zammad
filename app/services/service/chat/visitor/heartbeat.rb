@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Keeps the visitor of a chat session counted as present, see ::Chat::Session#recipients_active?. The
 #   widget has no legacy client whose connection would tell.

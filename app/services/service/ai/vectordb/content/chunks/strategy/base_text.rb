@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Shared text-splitting helpers used by both Strategy::Sentence and Strategy::Recursive.
 # All methods accept an explicit +limit+ (in tokens) so each strategy can drive them with its

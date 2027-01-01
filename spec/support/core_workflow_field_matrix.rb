@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The Core Workflow actions checked for every attribute type, with one field per
 #   action. spec/system/examples/core_workflow_examples.rb checks them in the

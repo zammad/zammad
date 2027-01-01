@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import type { RequiredPermission } from '#shared/types/permission.ts'
 import type { ConfigList } from '#shared/types/store.ts'

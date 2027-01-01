@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Form updater for editing a knowledge base answer: the values its tab opens with, and the auto-save
 #   that keeps what is typed into them.

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads the text of a ticket message's attachment, one class per family of file types in this directory, each naming
 #   the types it takes. A file of a type no reader takes is not read; an addon adds a reader the same way, without a

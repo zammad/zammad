@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Searches the knowledge base for the desktop view: the answers *or* the categories of one
 # knowledge base, optionally narrowed to a category subtree, each with a preview of where the term

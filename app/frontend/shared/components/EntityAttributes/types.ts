@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import type { OperationMutationFunction } from '#shared/types/server/apollo/handler.ts'
 import type { ObjectLike } from '#shared/types/utils.ts'

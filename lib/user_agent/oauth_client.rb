@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The OAuth requests every integration makes, without knowing a provider: endpoints, parameters and UserAgent's options,
 # the address guard included, are the caller's, so a refusal by the guard is not caught.

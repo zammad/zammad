@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How every tool shows what it returns, so that the model meets each kind of object in one form whichever tool
 #   returned it: a row — one line of facts, and the object's title below it — and texts, each marked with its source

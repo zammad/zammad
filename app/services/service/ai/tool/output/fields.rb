@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The custom fields of a record as GraphQL lists them for the user — a ticket's, a customer's or an organization's —,
 #   by their technical names, each value by its label (Service::EntityAttribute::Label). A caller reads the

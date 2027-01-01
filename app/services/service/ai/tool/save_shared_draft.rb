@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Saves a reply as the ticket's shared draft, which an agent opens, checks and sends later from Zammad, as the REST
 #   API saves one for the user. A ticket has one shared draft: one that is there is replaced only once the user says

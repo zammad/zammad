@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // Images are sent at most twice as wide as they are shown, for screens of a high density.
 const SHOWN_WIDTH = 460

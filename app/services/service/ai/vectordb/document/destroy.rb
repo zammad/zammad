@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module Service::AI::VectorDB::Document
   # Removes one document's chunk vectors. The embedding cache is left in place (cleaned only on

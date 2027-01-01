@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The active provider has to name a backend whose own config carries what it needs, so switching
 # to it never activates a provider without credentials. Those were proven when its config was stored.

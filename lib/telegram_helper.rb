@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Only load this gem when it is really used. Threads that use it at the same moment wait until it is loaded.
 autoload :Telegram, 'telegram/bot'

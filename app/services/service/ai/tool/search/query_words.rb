@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Whether a query holds a word to look for at all, whether it names a field, and its words without Elasticsearch's
 #   query syntax, for a search that does not take the syntax. A quote, a bracket or a slash makes the whole search fail; a wildcard, a field name

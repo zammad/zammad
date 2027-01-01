@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Which shared draft a tool reads or sends: the ticket's, as the interface shows it, and what it would change besides
 #   the message.

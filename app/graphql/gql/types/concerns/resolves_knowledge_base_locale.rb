@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Resolves the `locale` argument of a knowledge base type's localized field. Every such field is
 #   optional, so a caller asking for none shares the locale the query resolved

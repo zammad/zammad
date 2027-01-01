@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A word as the tools search for it in a text: whole, in any case. A name joined by hyphens, dots or underscores, also
 #   several in a row, is one word, so that "ERR-4032" is not found in "ERR-40321", "ERR-4032-10", "MAIL-ERR-4032" or

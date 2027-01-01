@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The link back to an object's own page in Zammad's user interface, for the people who read a tool's result — in the
 #   chat, or in an MCP client, which cannot fetch the links, as a page needs a login, so they are data, not resource

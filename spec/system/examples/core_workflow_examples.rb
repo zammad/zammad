@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Every action gets a field of its own (see CoreWorkflowFieldMatrix), so one page
 #   load checks all actions of an attribute type.

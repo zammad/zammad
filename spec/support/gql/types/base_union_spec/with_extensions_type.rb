@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Loaded via a plain 'require' (not Zeitwerk), so - unlike production - the extension files
 #   are not reachable via autoload. Require them explicitly and install them under

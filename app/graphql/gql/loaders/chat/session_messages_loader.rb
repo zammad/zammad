@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Loads the messages of the listed sessions in one query, oldest first.
 class Gql::Loaders::Chat::SessionMessagesLoader < GraphQL::Batch::Loader

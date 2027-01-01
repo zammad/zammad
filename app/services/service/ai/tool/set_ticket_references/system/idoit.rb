@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # i-doit objects, which a ticket stores by their IDs. The caller names one by its ID, as i-doit shows it: finding an
 #   object is i-doit's job, through its own interface or an MCP server of its own.

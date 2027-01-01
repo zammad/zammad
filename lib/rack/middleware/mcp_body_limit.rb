@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module Rack::Middleware
   # Keeps a body the MCP server refuses anyway out of memory: Rails reads and parses a JSON body before any controller

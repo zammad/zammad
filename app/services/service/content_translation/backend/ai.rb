@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Translation through the AI provider. Everything the LLM path needs - prompts, stored results,
 # analytics - lives in the AI feature; this class only maps it onto backend-neutral data.

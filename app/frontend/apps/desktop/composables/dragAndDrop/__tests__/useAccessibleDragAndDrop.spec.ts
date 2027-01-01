@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import { parents, updateConfig } from '@formkit/drag-and-drop'
 import { defineComponent, h, nextTick, ref, shallowRef } from 'vue'

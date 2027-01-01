@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Leaves out the browser tab which caused an update and said it does not need it, see Gql::SubscriptionOrigin.
 #   The stock implementation broadcasts the bare object only, so the tab to skip is wrapped around it.

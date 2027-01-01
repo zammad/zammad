@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What the visitor of a website does in a chat, through the widget and without a user. The session
 #   is named by its token, the visitor's only credential.

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads a translated section: bold, italic, strikethrough and underline Markdown, reference links,
 # markers, line breaks and text. Only `**`, `*`, `~~`, `<u>…</u>` and `[…][1]` are formatting,

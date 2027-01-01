@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Shows the clues on the page agents land on after login: the dashboard,
 #   or the overviews while the dashboard is turned off.

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Lists the AI agent runs that wrote history entries of an object, as far as the current user may see
 #   them, with the reason the AI agent gave and whether the user gave feedback on them already.

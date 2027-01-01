@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # `path:` accepts a lambda, evaluated in the example, so records are not looked up at file load.
 RSpec.shared_examples 'macros' do |path:|

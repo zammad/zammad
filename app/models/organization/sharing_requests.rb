@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How the REST API and the CSV import take the ticket sharing, the `shared` flag of older clients included.
 module Organization::SharingRequests

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The hostname and the port of this run are resolved there - recomputing them
 #   here would let the two files disagree (e.g. for CAPYBARA_HOSTNAME setups

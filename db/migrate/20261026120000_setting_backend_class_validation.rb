@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class SettingBackendClassValidation < ActiveRecord::Migration[8.0]
   # The settings of these areas register one particular backend each.

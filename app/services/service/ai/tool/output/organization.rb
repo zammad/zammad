@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # An organization in a tool's result, such as a ticket's customer's: a reference to the organization's own page, not
 #   its whole record.

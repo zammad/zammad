@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads the messages of the conversation's ticket beyond what get_ticket shows: an index of them,
 #   page by page, with the start of each text, the messages that hold words searched for, each with the passage around

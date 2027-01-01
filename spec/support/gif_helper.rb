@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module GIFHelper
   # A GIF that declares its sizes and holds no pixel data: a canvas, then frames of [left, top, width, height], each

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # imlib2 can decode the entire animation even when reading dimensions. Give it a GIF ending after the first image.
 class GIFFirstFrame

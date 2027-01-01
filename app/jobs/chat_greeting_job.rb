@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Greets the customer for the agent who accepted the chat, unless the conversation went on without it.
 class ChatGreetingJob < ApplicationJob

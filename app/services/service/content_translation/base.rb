@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Translates the content of one object into a target locale. Everything that does not depend on
 # the object lives here; a subclass only says which object it is and where its content comes from.

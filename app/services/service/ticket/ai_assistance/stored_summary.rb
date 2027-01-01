@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Returns the stored, current summary of a ticket and never triggers a generation,
 #   so it is safe to call wherever a summary is only nice to have (e.g. popovers).

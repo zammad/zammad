@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The new UI's counterpart of the legacy chat_session_message event, stricter in that only the agent
 #   who runs the session can write to it.

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The widget's counterpart of the legacy chat_session_notice event: the visitor went on to another
 #   page, or came back to the chat on one. Nothing is stored.

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The states of an internal-only email server, shared by the notification sender dialog and the
 #   notification step of the setup wizard: the usual check, the question after the server refused

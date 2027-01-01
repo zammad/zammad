@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # AI as the translation provider. It shares the switch and the article settings with the provider
 # integrations; its feedback and logs are those of every AI feature, under AI > Feedback & Logs.

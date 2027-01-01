@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What Chat.agent_state tells the old UI, as records instead of attribute hashes and legacy assets.
 class Service::Chat::AgentState < Service::Base

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class CalendarSubscriptionsController < ApplicationController
   prepend_before_action { authentication_check(basic_auth_prompt: true) && authorize! }

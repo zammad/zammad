@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Links a knowledge base answer to a ticket as both views do: linked, from the answer's text to the ticket, which gets
 #   the link and needs change access. The answer is named as get_knowledge_base_answer names it and read at the caller's

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The messages of a ticket as the tools read and number them: those GraphQL lists for the user, without system
 #   notifications, in order. Every tool that names a message by its position counts the same messages.

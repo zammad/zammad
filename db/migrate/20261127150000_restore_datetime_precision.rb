@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class RestoreDatetimePrecision < ActiveRecord::Migration[8.1]
   # A fresh system has these at a precision of 3. Updated systems can have them

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The widget's counterpart of the legacy chat_session_leave_temporary event, sent when the page of the
 #   visitor unloads. A visitor who is back by the time the job runs, e.g. after a reload, keeps the chat.

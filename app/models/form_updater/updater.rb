@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class FormUpdater::Updater
   # Admin forms set `relation_scope :admin`, so relation fields offer what an admin may choose from

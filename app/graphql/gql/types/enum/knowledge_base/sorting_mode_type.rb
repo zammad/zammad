@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module Gql::Types::Enum::KnowledgeBase
   # Built from KnowledgeBase::SORTING_MODES — the very constant both models validate against, so a

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A hung example, e.g. two threads waiting on the shared database connection, would otherwise
 #   keep the CI job busy until its timeout, without telling where it hangs.

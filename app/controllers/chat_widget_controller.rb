@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Answers the address that the snippets of websites name. Every page view of such a website asks,
 #   so it runs without the session, the cookie and the checks of ApplicationController.

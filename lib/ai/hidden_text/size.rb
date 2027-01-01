@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The font sizes of a message's inline styles in pixels, for the browser's default font of 16 pixels.
 module AI::HiddenText::Size

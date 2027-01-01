@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import { fetchState, type Agent, type Message, type VisitorState } from './availability.ts'
 import { GraphqlError, type CableSubscription, type GraphqlCable } from './cable.ts'

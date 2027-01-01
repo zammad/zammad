@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A ticket's owner: an active agent by name, email or login, "me", or "nobody".
 class Service::EntityAttribute::Type::Owner < Service::EntityAttribute::Type::Relation

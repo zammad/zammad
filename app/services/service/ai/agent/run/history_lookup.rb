@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Maps the history entries of an object to the AI agent runs that wrote them.
 class Service::AI::Agent::Run::HistoryLookup < Service::Base

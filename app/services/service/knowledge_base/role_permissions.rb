@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Per-role permission rows for the knowledge base category form: which access level a role
 #   currently has, what it inherits from the parent, and which levels may legally be picked.

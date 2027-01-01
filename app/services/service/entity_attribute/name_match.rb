@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Finds the one record a name stands for, as people and other systems name records: without regard to case and spaces,
 #   exactly first, then by a part that fits one record only. A name that fits several records or none raises

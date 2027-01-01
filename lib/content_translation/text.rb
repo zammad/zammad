@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Plain text content with other texts behind it, as an AI model translates them in one go: every
 # one a section behind a {s1} line, like the sections of ContentTranslation::Html. Content without

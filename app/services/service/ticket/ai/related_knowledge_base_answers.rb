@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Finds knowledge base answers related to a ticket via vector similarity search. The search itself is
 # synchronous, but the ticket embedding it needs is produced asynchronously by the embed job and

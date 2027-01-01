@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A backend calling a translation service of its own. It names the client's error family
 # (CLIENT_ERROR, mapped by ERRORS) and the error of refused markup (HTML_REFUSED_ERROR), and

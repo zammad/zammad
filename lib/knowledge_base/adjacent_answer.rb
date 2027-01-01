@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The previous/next links under an answer on the public help site: a walk through the whole tree,
 #   in the order the site renders it, so the links agree with the listing they were reached from.

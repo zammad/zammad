@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A ticket's shared draft in a tool's result: the reply an agent saved to send later. Its facts — type, recipients, who
 #   saved it — are short enough for every read of the ticket; its text comes only where it is asked for, marked as an

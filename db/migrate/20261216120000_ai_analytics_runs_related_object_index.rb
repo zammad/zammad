@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class AIAnalyticsRunsRelatedObjectIndex < ActiveRecord::Migration[8.1]
   # Installations set up from the base migrations never got the index that `t.references` adds implicitly.

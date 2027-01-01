@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A persisted record writes secondary organization join rows at once, before a save could validate
 #   them, and a caller may assign the user's primary organization only afterwards. The check therefore

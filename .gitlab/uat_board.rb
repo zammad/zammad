@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Puts the GitHub issues of merged MRs with the GitLab label "UAT" on a GitHub project
 #   board, with the Status "Ready for UAT", to hand finished work over to user acceptance

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Builds a short, plain-text excerpt of a longer text. Line breaks are allowed and
 # are treated as sentence boundaries.

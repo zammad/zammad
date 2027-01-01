@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Validates that a provider endpoint is reachable with the credentials that would be stored,
 # and detects whether the configured model accepts the temperature parameter.

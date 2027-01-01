@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A knowledge base answer in a tool's result, named by the answer's ID and the locale of its text, by which the
 #   desktop view opens it.

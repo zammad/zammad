@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // The key of an answer edit tab, as Taskbar.entity_key(answer, locale) writes it:
 //   'KnowledgeBase__Answer-42-de-de'. Only the id segment is free of '-', so everything past it is

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Remembers the one language the current user translates content into. It is a personal
 #   preference: whatever picks it - today the ticket view's switcher - changes it everywhere.

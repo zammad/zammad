@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // The longest delay a browser takes, longer ones would fire at once.
 const MAX_DELAY = 2 ** 31 - 1

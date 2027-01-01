@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Whether a user may have the articles of a whole ticket translated automatically. The admin
 # configures it as a toggle and a list of roles; individual-article translation is not affected by

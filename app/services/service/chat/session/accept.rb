@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The new UI's counterpart of the legacy chat_session_start event. The agent has no legacy client id,
 #   so unlike there nobody is added as recipient of the session.

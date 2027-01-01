@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Remembers whether the current user reads whole tickets in their target language. It is a personal
 #   preference: switching it in one ticket switches it everywhere, and every ticket opened

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Phone searches use caller-log normalization first so differently formatted numbers identify the same person.
 class Service::AI::Tool::SearchUsers < Service::AI::Tool

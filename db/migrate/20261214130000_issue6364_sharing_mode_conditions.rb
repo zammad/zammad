@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Issue6364SharingModeConditions < ActiveRecord::Migration[8.1]
   Rename = Struct.new(:old_name, :new_name, :value_mapping)

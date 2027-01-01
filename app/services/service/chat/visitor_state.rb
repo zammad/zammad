@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What the legacy event chat_status_customer tells the widget on a page load: whether a chat can be
 #   started for the topic, or the visitor's session to go on with. The session is named by its

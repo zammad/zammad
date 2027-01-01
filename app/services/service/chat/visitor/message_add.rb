@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The widget's counterpart of the legacy chat_session_message event. A waiting session takes
 #   messages too: a transferred conversation goes on while it waits for the next agent.

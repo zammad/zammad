@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Self-hosted ALTCHA proof-of-work CAPTCHA. Challenges are generated and verified
 # entirely within Zammad (HMAC-signed with the application secret), so no form data

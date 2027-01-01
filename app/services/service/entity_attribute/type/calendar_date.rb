@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A day, without a time.
 class Service::EntityAttribute::Type::CalendarDate < Service::EntityAttribute::Type

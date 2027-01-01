@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What a REST or CSV request changes of an organization's ticket sharing, see Organization.sharing_changes. Clients
 #   send back what they read, so without the permission an unchanged value is ignored instead of rejected; GraphQL

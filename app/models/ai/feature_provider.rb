@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Per-feature provider routing: maps an AI service `identifier` to the AI::ProviderConnection
 # (and options) that should serve it. Resolved at runtime via AI::ProviderConnection.for_chat.

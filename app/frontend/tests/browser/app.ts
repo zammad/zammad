@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import type { AppName } from '#shared/types/app.ts'
 import type { CacheInitializerModules } from '#shared/types/server/apollo/client.ts'

@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // Names of its own: a chat that the old widget started is held by its websocket connection, and
 // this widget could not go on with it on a website that changed its snippet.

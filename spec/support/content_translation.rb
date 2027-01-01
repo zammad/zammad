@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module ContentTranslationHelper
   CONFIG_SETTINGS = %w[content_translation_deepl_config content_translation_libre_translate_config].freeze

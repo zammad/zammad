@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How a tool of the tool layer is offered over MCP: its definition for tools/list, whose calls run only through
 # Service::MCPServer::CallTool.

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 # `$limit` clashes with the base's `$limit: Int` but declares a different
 # type — must fail loudly instead of silently dropping the extension's
 # definition.

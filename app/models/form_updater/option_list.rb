@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The field layer's options (Service::EntityAttribute::Option) as the form's fields take them.
 module FormUpdater::OptionList

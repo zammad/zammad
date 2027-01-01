@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 RSpec.shared_examples 'HasAuditLogs' do |update_attribute:, update_value:, name_attribute: 'name'|
   subject { create(described_class.name.underscore) }

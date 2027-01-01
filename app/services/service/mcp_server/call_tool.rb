@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A call of a tool over MCP: only through the permission check, as the token's user and with the token's limits.
 class Service::MCPServer::CallTool < Service::Base

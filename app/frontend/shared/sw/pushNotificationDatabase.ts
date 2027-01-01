@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // IndexedDB, not Cache Storage: on iOS a page only sees Cache Storage as it
 //   was when the page started, so it misses what the worker writes for a push

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Changes a ticket's title, state, priority, group, owner, pending time and custom fields as the REST API and GraphQL do: as the
 #   user, through the update service the UI uses, so that Core Workflow checks the change on save and the ticket's

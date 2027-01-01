@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Rebuilds the boolean structure of a query string as a bool query, so that its parts get conditions of their own.
 class SearchIndexBackend::QueryString

@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import type { FormFieldAdditionalProps } from '#shared/components/Form/types.ts'
 import type { FieldResolverModule } from '#shared/entities/core/attributes/types/resolver.ts'

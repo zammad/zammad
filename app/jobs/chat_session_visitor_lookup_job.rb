@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Looks up the location and the host name of a visitor for the agents. Each lookup can take
 #   seconds, which the start of a chat does not wait for.

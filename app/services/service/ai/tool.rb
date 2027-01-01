@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A tool of the shared tool layer, used by the agent harness and the MCP server alike. A tool declares what the model
 # and the permission check need to know, and implements #execute, which returns a Hash or a Service::AI::Tool::Runtime::Result.

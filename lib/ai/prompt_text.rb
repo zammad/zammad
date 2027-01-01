@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Escapes values that go into a prompt wrapped in an XML-like structure, so that the content cannot break or fake
 #   that structure. Shared by the AI features' prompt templates and the AI tools' texts. Characters that show nothing

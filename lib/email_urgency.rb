@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A present Importance header wins even with an unknown value ([MS-OXCMAIL] 2.2.3.2.5).
 # X-Priority and X-MSMail-Priority are vendor conventions without an RFC.

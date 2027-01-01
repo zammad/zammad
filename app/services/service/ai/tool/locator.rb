@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How a caller names an object as people know it — a ticket by its number, ID or link, a user by ID or email — and how
 #   the named one is found, one class per type in this directory: a tool that loads a named object gets the type's

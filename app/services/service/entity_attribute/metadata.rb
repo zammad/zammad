@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The fields of one record for one user, as Core Workflow computes them for a screen: each field's type, whether it is
 #   shown and required, and the stored values it allows — for the record as it is, or with changes, as the screen shows

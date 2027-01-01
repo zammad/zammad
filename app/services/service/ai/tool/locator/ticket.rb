@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Finds the ticket a caller names by its ID, a link to it or its number — the most exact one that can be used.
 class Service::AI::Tool::Locator::Ticket < Service::AI::Tool::Locator

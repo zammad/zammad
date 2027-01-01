@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Masks secret values in a model's JSON `config` column on asset serialization, following
 # Zammad's house pattern (Channel::SENSITIVE_FIELDS / ExternalCredential::SensitiveAttributes).

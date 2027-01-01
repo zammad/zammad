@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # One value of a field's list as a form shows it: stored as value, shown by its own label; in a tree with the values
 #   below it, where a parent the caller may not choose stays to hold them, disabled.

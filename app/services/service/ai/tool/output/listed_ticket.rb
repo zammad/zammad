@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A ticket in a list a tool returns, such as a search's hits or an overview's tickets: its row with its times, and the
 #   start of its first message below it, so that the model meets every list's tickets in one form.

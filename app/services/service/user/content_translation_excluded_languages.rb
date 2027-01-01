@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Remembers the languages the current user reads in the original: translating a whole ticket
 #   leaves articles in them untranslated. Each entry is a language as returned by

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Chat::SessionPolicy < ApplicationPolicy
   # Every chat agent may read every conversation, as in the old UI, where a session found through

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What an agent does in the chat of the old interface, for system specs of both chat widgets.
 RSpec.shared_context 'with an agent of the old interface in the chat' do

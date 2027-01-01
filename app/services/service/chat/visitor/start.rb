@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The widget's counterpart of the legacy chat_session_init event. Unlike the event, it asks
 #   Service::Chat::VisitorState again whether the topic is offered to the visitor: the answer the

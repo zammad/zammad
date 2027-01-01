@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A reusable, credentialed handle to an AI provider endpoint; features can share one
 # connection (see AI::FeatureProvider). Secrets in `config` are masked on serialization

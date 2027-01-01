@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Revokes what a deactivated or deleted account still holds, and on the user's request everything
 #   but the session they are using, which is offered after a password change:

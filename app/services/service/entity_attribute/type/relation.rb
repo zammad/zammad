@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A select whose values are records — a ticket's state, priority, group or owner —, given by a record's name and set as
 #   the record. Only records the user may choose are matched and listed.

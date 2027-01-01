@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How much of the knowledge base a caller may read at most: "editor" every answer, "reader" the internally and publicly
 #   published ones, "published" the published ones only, as the public help site shows them. Read from the caller's

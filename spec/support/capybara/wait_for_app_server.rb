@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Capybara waits for the HTTP requests of its server only. The GraphQL operations of the
 #   apps and the close of their websocket run in the ActionCable workers, which would otherwise

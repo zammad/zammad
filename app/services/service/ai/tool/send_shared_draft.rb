@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Sends a ticket's shared draft as it is saved, as an agent sends it from the interface: prepared, confirmed and written
 #   as create_article writes an article (CreateArticle::Writing), and the draft deleted with it, as the interface

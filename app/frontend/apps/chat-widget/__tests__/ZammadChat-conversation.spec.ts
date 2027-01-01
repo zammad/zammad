@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 /* eslint-disable no-restricted-syntax -- the widget tells its stylesheet and the website what it shows by class names, and jsdom loads no stylesheet */
 

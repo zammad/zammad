@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # audit logging for checklist templates, showing item texts instead of ids in the snapshots
 module ChecklistTemplate::HasAuditLogs

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 # A fragment-only base document (no operation), mirroring the shared taskbar
 # fragment `userCurrentTaskbarItemAttributes.graphql`: the union-typed
 # selection sits inside a fragment that operations import cross-file.

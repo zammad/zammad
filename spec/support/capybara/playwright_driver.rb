@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Registers the browser drivers :zammad_chromium and :zammad_firefox, each with
 #   a _mobile twin. Select one via TEST_BROWSER=chromium (default) or

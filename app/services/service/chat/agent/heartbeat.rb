@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The counterpart of the legacy chat_status_agent poll. Only the timestamp moves: a flag written back
 #   here, even one read a moment ago, would undo a toggle made in either UI in the meantime.

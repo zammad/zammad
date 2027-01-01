@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class SearchIndexBackend
   # Raised by a search that asks for it with :raise_on_failure, where Elasticsearch did not run it: a missing index, a

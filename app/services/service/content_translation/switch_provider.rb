@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Switches a translation provider on or off. At most one provider is active: its name is stored,
 # and the two flags the agent side reads follow it. All three change together or not at all, so

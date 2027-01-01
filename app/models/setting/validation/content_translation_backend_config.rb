@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The config of one translation backend. A blank config passes - it is how the credentials are
 # removed - but not while that backend is the active one, which would then run without them.

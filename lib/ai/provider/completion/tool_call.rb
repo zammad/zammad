@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A call of a tool that the model asked for: part of a result of AI::Provider#complete, and of the assistant message
 # that carries it back in the next call.

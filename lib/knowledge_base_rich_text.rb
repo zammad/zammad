@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Rendering steps for a knowledge base answer body that need no view context: resolving the
 #   editor's answer link markers and expanding the video widget markers (or linking them).
