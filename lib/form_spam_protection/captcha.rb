@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Base class and registry for the form channel's CAPTCHA providers. Concrete
 # providers live under form_spam_protection/captcha/ (loaded automatically via

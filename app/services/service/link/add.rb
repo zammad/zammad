@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Links two objects as the ticket view does, once per pair: the target gets the link, and its kind says what the source
 #   is to the target, as Service::Link::List names it from the target's side. A second link between the same two

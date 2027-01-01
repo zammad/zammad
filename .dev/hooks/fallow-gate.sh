@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 # Hook: block `git commit` and `git push` of a coding agent while the branch
 #   fails the fallow audit. Claude Code and Codex pass the tool call as JSON on
 #   stdin and treat exit 2 as a block; every other command passes through.

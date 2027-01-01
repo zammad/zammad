@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The addresses the MCP server answers under: Zammad's configured ones, as the WebSocket servers accept them, and the
 # loopback hosts. The transport specification asks for a foreign Origin to be refused, against DNS rebinding.

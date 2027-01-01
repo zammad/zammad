@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Routes an AI feature to a provider connection: the options an admin picks from, and the routing
 # row written behind the pick. Shared by the provider modal of the AI feature pages and the

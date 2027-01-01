@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # No installation has experimental.content_translation, so the page stays hidden until the feature
 # is released. Development and test systems create the permission by hand and grant it to a role.

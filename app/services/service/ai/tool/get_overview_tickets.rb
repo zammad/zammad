@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads the tickets of one of the user's overviews as Zammad shows them: the overview's conditions — many of which no
 #   search filter covers, such as a pending time reached or mentions —, its grouping and order, and its count. Each

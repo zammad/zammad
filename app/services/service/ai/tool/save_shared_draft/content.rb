@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A reply as an article would be prepared for it, but kept as a shared draft for an agent to send later from Zammad:
 #   checked by the same rules for type, recipients and text, and stored in the keys the desktop and the legacy

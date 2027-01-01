@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads one knowledge base answer the user may read, by its ID — one a search found or one linked to the ticket — in
 #   the locale asked for, else in the user's, falling back as GraphQL's answer type does: to the primary locale, then

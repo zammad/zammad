@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Kept flat and namespace-independent (not nested under WithModelExtensionsType::Extensions
 #   via 'class'/'module' keywords): under plain 'require' (spec/support has no Zeitwerk

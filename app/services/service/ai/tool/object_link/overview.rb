@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # An overview opens by its link, in both interfaces.
 class Service::AI::Tool::ObjectLink::Overview < Service::AI::Tool::ObjectLink

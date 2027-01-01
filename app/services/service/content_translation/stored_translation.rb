@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The store of translations: one row per object and target locale, in the shared ai_stored_results
 # table. It is the whole caching path of a backend without an AI feature behind it. That layer writes

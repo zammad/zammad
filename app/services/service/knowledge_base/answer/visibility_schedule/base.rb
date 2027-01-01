@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Shared plumbing of the two services that manage the visibility changes an answer is scheduled to
 #   make: which column a state lives in, and who may write it.

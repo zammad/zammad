@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Clears one visibility change a knowledge base answer is scheduled to make. The answer stays in the
 #   state it is in — the change simply never happens.

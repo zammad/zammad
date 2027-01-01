@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The field layer's type of each field of a form (Service::EntityAttribute::Type), for the user and the record the
 #   form is for, so that the form lists a field's options as the layer's other clients do.

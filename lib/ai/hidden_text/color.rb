@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The colours of a message's inline styles in the common notations — names, hex, rgb() and hsl() — and their contrast.
 #   Any other notation is not read, so that the check counts it as unknown.

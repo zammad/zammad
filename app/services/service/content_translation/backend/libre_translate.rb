@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Translation through a LibreTranslate instance. The first backend without an AI feature behind it,
 # so the HTML handling and the store are its own rather than the feature layer's; the instance

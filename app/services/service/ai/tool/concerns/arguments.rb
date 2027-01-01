@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The arguments of a tool: the JSON schema the model or the MCP client gets, and what is wrong with the arguments of a
 #   call before the tool runs.

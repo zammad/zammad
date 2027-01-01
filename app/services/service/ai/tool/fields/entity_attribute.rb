@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What the tools add to the field layer (Service::EntityAttribute) for the model: its errors as texts, the names that
 #   tell two records of the same name apart, and the form a client asks its user with.

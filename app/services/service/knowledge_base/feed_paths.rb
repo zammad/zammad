@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Builds the internal knowledge base feed paths offered to the current user, along
 #   with the persistent token authenticating them (created on first use, like the

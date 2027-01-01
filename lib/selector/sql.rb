@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Selector::Sql < Selector::Base
   VALID_BLOCK_OPERATORS = %w[AND OR NOT].freeze

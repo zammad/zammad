@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import { watchOnce } from '@vueuse/shared'
 import { computed, inject, provide, ref, watch, type InjectionKey, type Ref } from 'vue'

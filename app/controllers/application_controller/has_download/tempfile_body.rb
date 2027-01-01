@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Deliberately neither responds to #to_path nor #to_ary, so Rack::Sendfile and
 #   Rack::ETag pass it through instead of buffering the whole file.

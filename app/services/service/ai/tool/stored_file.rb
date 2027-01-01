@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What a stored file says of itself, as a mail part or an upload stored it: its type and its charset.
 class Service::AI::Tool::StoredFile

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Dumps and restores the database of the current RAILS_ENV, which allows the CI jobs to
 #   restore a prepared database instead of running the migrations and seeds again.

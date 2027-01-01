@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Only an entry of the current user's own caller log may be marked: the scope
 #   Service::Cti::Log::List reads from decides it, so the read and the write path agree.

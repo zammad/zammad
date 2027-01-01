@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # One option of a list, or several: given by the option's label or its key, stored by its key.
 class Service::EntityAttribute::Type::Select < Service::EntityAttribute::Type

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 # Hook helper: audit the frontend changes of the branch with fallow.
 # Exits 2 with the introduced findings on stderr when the verdict is `fail`.
 #   A `warn` verdict exits 0 and prints its introduced findings on stdout as

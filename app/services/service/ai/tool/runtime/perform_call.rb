@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The permission check: the only way a tool runs. Every refusal and every failure is a result the model can act on.
 class Service::AI::Tool::Runtime::PerformCall < Service::Base

@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // An entry of the expanded navigation is a link when it opens a page and a
 //   button when it opens a group menu, so the shared row styling lives here

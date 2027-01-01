@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Users who see the same tickets of an overview share its cached data. A partition captures the access of the current
 #   user once per request, keys the cache by it and fills the cache only with tickets inside that access, so that access

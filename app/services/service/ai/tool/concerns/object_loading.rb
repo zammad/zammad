@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The objects a tool works on, loaded and authorized as the current user before it runs: the object the caller named or
 #   the conversation's own, and the records its arguments point to.

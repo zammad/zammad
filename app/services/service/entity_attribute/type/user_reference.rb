@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A user, stored by ID and given by name, email or login: one the user may see. A record's own user, such as a ticket's
 #   customer, is set as the user itself under its name without "_id", as relations are; a custom field by its ID.

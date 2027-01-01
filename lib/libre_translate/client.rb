@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The HTTP side of a LibreTranslate instance: its endpoints, its API key, and what its refusals
 # mean. A caller gets a translation or one of the errors below, never a response to interpret.

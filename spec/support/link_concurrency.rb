@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Two calls that link the same two objects, the second one started while the first one waits after it looked for an
 #   existing link, as two requests could meet. Each call runs on a connection of its own, so the including group turns

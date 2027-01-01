@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How many searches a run has made, the current one included, and the line that says so from the third on: the budget
 #   of about three searches for one request stands where the model reads it, in the result. A lookup in a connected

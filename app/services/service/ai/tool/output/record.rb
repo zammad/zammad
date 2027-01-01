@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A customer's or an organization's record in a tool's result: its VIP flag and its custom fields as facts, its note and
 #   its free-text fields as marked texts of the record, whoever wrote them, as a ticket's own fields are the ticket's.

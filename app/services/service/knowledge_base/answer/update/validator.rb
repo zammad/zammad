@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Checks that would make a save destroy somebody else's work, in the "warn, then let the user
 #   proceed" shape Service::Ticket::Update::Validator established: each validator raises a

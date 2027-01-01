@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Lists the overviews the user works from — the saved ticket lists an admin set up for the team —, as the overview list
 #   of Zammad shows them: in the user's own order, each with the count of its tickets. A user has a handful, so the list

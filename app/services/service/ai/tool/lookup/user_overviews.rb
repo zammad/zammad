@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The overviews a user works from, as the overview list of the desktop view shows them — the overview scope decides by
 #   the user's roles and restrictions, the user's own order sorts —, and one of them found by its ID or by its name.

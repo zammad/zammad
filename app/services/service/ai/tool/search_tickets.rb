@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Searches the tickets the user may see by words — with Zammad's search syntax where Elasticsearch runs —, by filters
 #   given as names, or both, newest first unless the caller sorts otherwise, as the products' MCP servers search: one search narrows by its parameters,

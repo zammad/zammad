@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What a translation backend has to answer for the content translation services. A backend maps
 # one translation service onto backend-neutral data; which one is used comes from the service config.

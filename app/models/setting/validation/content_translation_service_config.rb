@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A blank config passes - it is how the service is removed. Anything else has to name a backend
 # and carry what that backend needs, so the flag never points at a config that cannot run.

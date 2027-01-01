@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The parameters of the tools that write a message, declared once: the format of its text, as the REST API takes an
 #   article, and the time the user spent on it, which the user may also skip, as in Zammad's own time accounting.

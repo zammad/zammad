@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Links two tickets as the ticket view does: the named ticket gets the link and needs change access, the other
 #   ticket needs read access, and the kind says what the other ticket is to the named one, in get_ticket's words, so

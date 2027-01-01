@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2012-2025 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Hook: lint all changed/new files with the appropriate tools.
 # Collects modified and untracked files from git, then runs the matching linters.

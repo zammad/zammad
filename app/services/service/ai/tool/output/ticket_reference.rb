@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A ticket a write tool names in its result: its ID, its number and its link, so that a client can open it.
 module Service::AI::Tool::Output::TicketReference

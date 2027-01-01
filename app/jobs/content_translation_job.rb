@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Runs a content translation in the background, because the translation service takes seconds and
 # no request should wait for it. It knows nothing about what is translated: the service that

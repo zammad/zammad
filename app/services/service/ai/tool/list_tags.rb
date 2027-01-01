@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Lists the tags of the installation, as the REST API's tag search does for an agent: by name only, the most used first,
 #   narrowed by a part of the name. set_ticket_tags matches names on its own, so a client needs it only to ask which tags

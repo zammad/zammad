@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module HostnameSafetyCheck
   # The AWS instance metadata service answers over IPv6 at fd00:ec2::254 - a unique local address,

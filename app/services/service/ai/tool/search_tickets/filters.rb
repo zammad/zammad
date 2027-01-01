@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The filters of a ticket search, given by name as people and other systems know them, resolved for the user at call
 #   time: only to records the user may see, and to an error that names the candidates or the valid values where a name

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Serializes ActiveRecord objects to GraphQL-compatible hash structures.
 # Converts field names to camelCase, adds __typename and global ID,

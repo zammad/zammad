@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Like Cti::Log.log_records, but without its view_limit: the GraphQL connection pages over it.
 class Service::Cti::Log::List < Service::Base

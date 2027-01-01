@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Translates given content into one target locale. Knows nothing about the object the content
 # belongs to - the caller passes it as `object`, so the translation is stored per object and

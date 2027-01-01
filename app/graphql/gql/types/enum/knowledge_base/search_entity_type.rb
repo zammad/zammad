@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module Gql::Types::Enum::KnowledgeBase
   # Which kind of content a knowledge base search looks for. One search returns one kind, because

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Client facing identifiers cannot contain a namespace separator: GraphQL enum
 #   values allow no ':', and taskbar keys end up as DOM ids of the legacy stack.

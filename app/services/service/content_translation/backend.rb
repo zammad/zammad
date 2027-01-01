@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module Service::ContentTranslation::Backend
   # Resolves the key stored in the service config to the backend that answers for it. Only

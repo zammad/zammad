@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Sets how the categories listed inside one node — the knowledge base root or a single category — are
 #   ordered, and stores their hand-made order while that mode is `manual`. The answers of a category

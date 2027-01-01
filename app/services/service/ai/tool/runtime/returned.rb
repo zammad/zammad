@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # What the tools of a conversation returned, read from the content of their finished calls: the knowledge base answers,
 #   tickets, users and organizations as rows, and the messages of one ticket by the position they were shown at. Every

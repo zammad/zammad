@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # One entry of a ticket's history in words, as the ticket view's history words it: a field by its label, its values as
 #   stored — a group, state or owner by its name at the time —, an option by its label and a time in the system's

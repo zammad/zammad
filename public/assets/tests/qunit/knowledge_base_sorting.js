@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // How the legacy interface orders one list of knowledge base content: the counterpart of
 //   spec/services/service/knowledge_base/answers_spec.rb and the ordering examples in

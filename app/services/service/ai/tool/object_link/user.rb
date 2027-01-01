@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Service::AI::Tool::ObjectLink::User < Service::AI::Tool::ObjectLink
   page 'User', 'user/profile/%{id}'

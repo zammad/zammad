@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // The responsive columns of a knowledge base category grid, shared by the browse listing, the
 //   category results of a search and the skeletons of both - so a category sits in the same

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The shared body of the answer create and edit form updaters: the category selection resolved
 #   through FormUpdater::Relation::KnowledgeBaseEditorCategory, plus the auto-save both tabs live

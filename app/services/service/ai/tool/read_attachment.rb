@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads a file only as one of a message the user may see, never by its ID alone, which would open any stored file.
 class Service::AI::Tool::ReadAttachment < Service::AI::Tool

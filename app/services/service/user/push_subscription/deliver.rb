@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Sends a message to one subscribed device. Raises TemporaryError only for
 #   failures a later attempt may not hit again; every other failure is

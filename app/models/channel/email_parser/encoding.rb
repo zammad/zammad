@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Channel::EmailParser::Encoding
   JAPANESE_ENCODINGS = %w[ISO-2022-JP ISO-2022-JP-KDDI SJIS].freeze

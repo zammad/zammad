@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # For a provider whose endpoint cannot enumerate its models (Azure AI's deployment based
 # endpoints, Zammad AI): the dialog keeps rendering the plain model text field for it, so it never

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Assigns the submitted title to a category, in one knowledge base locale.
 module Service::KnowledgeBase::Category::Concerns::AssignsTitle

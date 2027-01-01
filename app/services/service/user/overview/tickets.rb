@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The tickets of one of the current user's overviews, as the user may read them: in the overview's grouping and order,
 #   or in an order the user chose, with the ID breaking ties so that pages taken by offset neither repeat nor skip a

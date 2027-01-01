@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class OmniAuth::Strategies::WeiboDatabase < OmniAuth::Strategies::Weibo
   include OmniAuth::Strategies::DatabaseSettings

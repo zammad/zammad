@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A channel a message goes out over — SMS, Telegram, WhatsApp, Facebook —, one class per channel in this directory: the
 #   article type it takes, the channel area it needs, and what it asks of the ticket and the text before the message is

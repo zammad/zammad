@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A session an admin switched into another user from stays the admin's, but is served as the
 #   switched-to user: SessionsController#switch_to_user moves that user into the session's

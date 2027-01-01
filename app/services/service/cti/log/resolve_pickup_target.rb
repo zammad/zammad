@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The decision Cti::Driver::Base#push_open_ticket_screen makes for the old UI: which view an agent
 #   who picked up the call lands on.

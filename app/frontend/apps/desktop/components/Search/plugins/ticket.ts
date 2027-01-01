@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import { getTimeAccountingDisplayUnit } from '#shared/entities/ticket/composables/useTicketAccountedTime.ts'
 import { EnumObjectManagerObjects, EnumSearchableModels } from '#shared/graphql/types.ts'

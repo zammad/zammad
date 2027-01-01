@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How well the answers of a search by meaning fit its query, said to the model: `covered` when the best answer reaches
 #   the upper value and stands out by the margin, `weak` when answers were found but none clearly fits, `none` without

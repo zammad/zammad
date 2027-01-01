@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import type { FormFieldValue, FormSubmitData, FormValues } from '#shared/components/Form/types.ts'
 import { EnumObjectManagerObjects, type ObjectAttributeValueInput } from '#shared/graphql/types.ts'

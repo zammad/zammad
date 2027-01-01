@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The label of a field's stored value, as a person reads it: an option by its label, a record by its name, a time in
 #   the system's time zone; nil for an empty value and for a record the user may not see.

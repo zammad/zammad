@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Behaviour shared by every CAPTCHA provider that verifies a response token via a
 # server-side "siteverify" HTTP call. Guarantees each provider rejects missing

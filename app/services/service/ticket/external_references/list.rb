@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The ticket's references into other systems as the ticket stores them, each only while its integration is on. Asks none
 #   of these systems; their details come from the issue tracker services.

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Adds and removes a ticket's references to GitHub and GitLab issues and i-doit objects, as the ticket view does: the
 #   references it names, never the whole list, so that one a colleague added since the client read the ticket stays.

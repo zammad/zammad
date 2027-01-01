@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Removes the text that a person cannot see in Zammad before a model reads it: a model reads text the screen does not
 #   show, so a message could carry an instruction the agent never sees. Only what is clearly invisible goes; where the

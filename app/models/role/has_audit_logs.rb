@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # audit logging for roles, adding the selected permissions and group permissions
 # to the create and destroy snapshots and merging all changes of an update into a single entry

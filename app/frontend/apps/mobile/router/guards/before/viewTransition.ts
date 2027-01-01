@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import { ViewTransitions } from '#mobile/components/transition/TransitionViewNavigation/types.ts'
 import { useViewTransition } from '#mobile/components/transition/TransitionViewNavigation/useViewTransition.ts'

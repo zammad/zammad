@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Applies the granular role permissions that ride inside the input of a knowledge base write
 #   service, in the same transaction as the write itself. Shared by the knowledge base and its

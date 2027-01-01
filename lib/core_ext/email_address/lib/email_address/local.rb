@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # EmailAddress gem reports email addresses starting with + as invalid.
 # However, email addresses starting with + are quite common.

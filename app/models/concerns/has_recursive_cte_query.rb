@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Building block for self-referencing tree lookups (ancestors/descendants/depth), letting callers
 # focus on where a tree walk starts instead of repeating the CTE plumbing that walks it.

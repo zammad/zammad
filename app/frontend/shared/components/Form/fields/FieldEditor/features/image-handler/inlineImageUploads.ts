@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import { Plugin, PluginKey, type EditorState } from '@tiptap/pm/state'
 import { nextTick, ref } from 'vue'

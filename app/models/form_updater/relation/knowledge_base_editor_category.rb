@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The categories of a knowledge base the current user has editor access to, as a tree — the
 #   parent a category may be created under, and equally the category an answer may be filed in

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Service::MCPServer::Confirmation < Service::Base
   # How long the user has to answer; the request state the client echoes back expires with it.

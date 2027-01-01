@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Emit a ping on the knowledgeBaseContentUpdates subscription whenever a browse-
 #   relevant record changes (create/update/destroy, incl. translation touches),

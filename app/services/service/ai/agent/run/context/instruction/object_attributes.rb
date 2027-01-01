@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How a field's values read in an AI agent's instructions: one class per kind of field in this directory, found by its
 #   file; a field no class takes is left out.

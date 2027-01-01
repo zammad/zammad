@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Service::AI::Tool::CreateArticle::Preparation::Channel::WhatsApp < Service::AI::Tool::CreateArticle::Preparation::Channel
   delivers 'whatsapp message', area: 'WhatsApp::Business', label: 'WhatsApp', text_limit: 4096

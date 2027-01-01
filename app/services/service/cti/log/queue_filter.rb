@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The queues cti_config[:notify_map] limits the current user's caller log to, as
 #   Cti::Log.log_records applies it. nil is no limit: without a notify map every agent sees every call.

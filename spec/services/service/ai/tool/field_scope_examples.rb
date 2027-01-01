@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Finds the fields of a tool result that the reader's field scope denies. Every object row of the result — a hash with
 #   `type` and `id`, as Service::AI::Tool::Output builds them — is checked against its record's policy, as GraphQL's

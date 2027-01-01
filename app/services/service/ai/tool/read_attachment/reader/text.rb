@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Plain text, logs, CSV, JSON, XML and HTML, read as they are: the markup of an HTML file can be what a customer asks
 #   about, and its source shows the model what hides a part, where a text made of it would not.

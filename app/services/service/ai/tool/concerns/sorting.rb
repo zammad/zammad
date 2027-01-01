@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The order a list comes in where the caller chooses it, named as the REST API names it: sort_by, one of a short list of
 #   fields, and order_by, its direction, which alone turns the list's own field around. The ID sorts after the field, so

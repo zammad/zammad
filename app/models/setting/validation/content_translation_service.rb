@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The flag may only say that a translation service is configured while the config names one that
 # resolves; otherwise the agent side would offer a translation that cannot run.

@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 import { getApolloClient } from '#shared/server/apollo/client.ts'
 import MutationHandler from '#shared/server/apollo/handler/MutationHandler.ts'

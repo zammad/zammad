@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The cursor of a list's next page, as MCP servers hand them out: an opaque string, so that no caller counts on its
 #   form. It holds the position and a fingerprint of the list it belongs to, so that a cursor passed with other

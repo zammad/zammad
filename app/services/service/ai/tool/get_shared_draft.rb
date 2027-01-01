@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads a ticket's shared draft in full, as the interface shows it to an agent who may change the ticket: its facts,
 #   which get_ticket names as well, and its text, marked as an agent's (Service::AI::Tool::Output::SharedDraft).

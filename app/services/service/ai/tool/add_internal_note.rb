@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Adds an internal note to a ticket: an article as create_article writes one, with its type, its visibility and no
 #   confirmation preset. The note never reaches the customer: it is internal whatever the caller sends.

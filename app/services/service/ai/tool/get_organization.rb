@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads one organization in detail, named by the ID another tool's row gives: its domain, whether its members see each
 #   other's tickets, what its record notes — the VIP flag, the note and the custom fields, as get_ticket gives them

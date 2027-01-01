@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module HostnameResolutionHelper
   # Pins what the hostname of a URL resolves to. A request whose address is validated before it is

@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A value a field cannot take, with what a client needs to say why in its own words: the candidates a name fits, the
 #   values the field allows, or the kind of value it takes. Only values the user may use are among them.

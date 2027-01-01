@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # A user in a tool's result, such as a ticket's customer or owner: a reference to the user's own page, not the user's
 #   whole record.

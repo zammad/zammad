@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Cloudflare Turnstile CAPTCHA provider.
 class FormSpamProtection::Captcha::Turnstile < FormSpamProtection::Captcha

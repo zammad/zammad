@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 module TestFlags
   def wait_for_test_flag(flag, skip_clearing: false, timeout: Capybara.default_max_wait_time)

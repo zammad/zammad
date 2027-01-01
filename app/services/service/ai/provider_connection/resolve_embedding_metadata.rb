@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Resolves the embedding metadata of one model - the dimensions of its vectors and its input
 # token limit - so the connection dialog can fill both fields without the admin having to

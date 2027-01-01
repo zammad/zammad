@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The reconciler for the vector index: brings it in line with the embedding configuration currently
 # in effect, whichever way it drifted out of sync - a config change, a switch flipped while it was

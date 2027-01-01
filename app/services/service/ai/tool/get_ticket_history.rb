@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Reads what happened to one ticket, as the ticket view's history shows it: each change with who made it — a
 #   person, or the trigger, scheduler, postmaster filter, macro or AI agent it came from —, when, and the field's old and

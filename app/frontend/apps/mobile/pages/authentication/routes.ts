@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+// Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 // The app shell loads this store on start, so a dynamic import could not split it off.
 import { usePushNotificationsStore } from '#mobile/entities/user/current/stores/pushNotifications.ts'

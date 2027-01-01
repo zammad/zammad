@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # Returns the answers directly below a category that are visible to the current
 #   user, in the category's `answer_sorting_mode` (or in the `sorting_mode` a caller

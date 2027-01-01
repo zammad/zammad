@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 class Issue6237ImportModeSettingDescription < ActiveRecord::Migration[8.1]
   PREVIOUS_DESCRIPTION = 'Puts Zammad into import mode (disables some triggers).'.freeze

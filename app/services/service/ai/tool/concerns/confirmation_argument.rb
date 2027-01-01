@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # The yes to a question Zammad asks before a change, for a client that cannot show its form: the user gives it in the
 #   conversation, and the model calls again with an argument the client's own tool approval shows. MCP is never stricter

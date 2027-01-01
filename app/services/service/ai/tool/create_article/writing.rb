@@ -1,4 +1,4 @@
-# Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
+# Copyright (C) 2012-2027 Zammad Foundation, https://zammad-foundation.org/
 
 # How a tool writes an article: on the locked ticket, as the user may change it, prepared and confirmed where the
 #   article asks for it — for create_article, and for a tool that presets its arguments, such as a note.
