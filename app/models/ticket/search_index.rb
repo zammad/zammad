@@ -32,7 +32,7 @@ module Ticket::SearchIndex
     # current payload size
     total_size_current = attributes.to_json.bytesize
 
-    Ticket::Article.where(ticket_id: id).limit(1000).find_each(batch_size: 50).each do |article|
+    search_index_articles_with_attachments do |article, attachments|
 
       # lookup attributes of ref. objects (normally name and note)
       article_attributes = search_index_article_attributes(article)
@@ -45,7 +45,7 @@ module Ticket::SearchIndex
       total_size_current += article_attributes_payload_size
 
       # lookup attachments
-      article_attributes['attachment'] = article.search_index_attachments_lookup(total_size_current)
+      article_attributes['attachment'] = article.search_index_attachments_lookup(total_size_current, attachments:)
 
       total_size_current += article_attributes['attachment'].map { it['_size'] }.sum
 
@@ -56,6 +56,19 @@ module Ticket::SearchIndex
   end
 
   private
+
+  def search_index_articles_with_attachments
+    Ticket::Article.where(ticket_id: id).limit(1000).find_in_batches(batch_size: 50) do |articles|
+      attachments = Store
+        .list(object: 'Ticket::Article', o_id: articles.map(&:id))
+        .reorder(:created_at, :id)
+        .includes(:store_file)
+        .group_by(&:o_id)
+
+      # Attachments memoize their content, so they are released with their article.
+      articles.each { |article| yield article, attachments.delete(article.id.to_s) || [] }
+    end
+  end
 
   def search_index_article_attributes(article)
 

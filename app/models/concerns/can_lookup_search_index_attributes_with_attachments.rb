@@ -3,7 +3,7 @@
 module CanLookupSearchIndexAttributesWithAttachments
   extend ActiveSupport::Concern
 
-  def search_index_attachments_lookup(current_size)
+  def search_index_attachments_lookup(current_size, attachments: self.attachments)
     attachments.filter_map do |attachment|
 
       next if !search_index_attachment_indexable?(attachment, current_size)
