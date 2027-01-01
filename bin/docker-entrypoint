@@ -6,7 +6,6 @@ set -o errexit
 #
 # The following variables are only used by the docker entrypoint script.
 : "${AUTOWIZARD_JSON:=''}"
-: "${AUTOWIZARD_RELATIVE_PATH:='tmp/auto_wizard.json'}"
 : "${ELASTICSEARCH_ENABLED:=true}"
 : "${ELASTICSEARCH_HOST:=zammad-elasticsearch}"
 : "${ELASTICSEARCH_PORT:=9200}"
@@ -96,9 +95,11 @@ if [ "$1" = 'zammad-init' ]; then
     fi
 
     # create autowizard.json on first install
-    if base64 -d <<< "${AUTOWIZARD_JSON}" &>> /dev/null; then
+    if [ -z "${AUTOWIZARD_RELATIVE_PATH}" ] && [ -f auto_wizard.json ]; then
+      echo "Keeping existing auto_wizard.json..."
+    elif base64 -d <<< "${AUTOWIZARD_JSON}" &>> /dev/null; then
       echo "Saving autowizard json payload..."
-      base64 -d <<< "${AUTOWIZARD_JSON}" > "${AUTOWIZARD_RELATIVE_PATH}"
+      base64 -d <<< "${AUTOWIZARD_JSON}" > "${AUTOWIZARD_RELATIVE_PATH:-auto_wizard.json}"
     fi
   else
     echo Clearing cache...

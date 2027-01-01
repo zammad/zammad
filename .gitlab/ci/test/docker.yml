@@ -63,7 +63,12 @@ docker addon management:
     - docker build --build-arg COMMIT_SHA=${CI_COMMIT_SHORT_SHA} --pull -t $ZAMMAD_IMAGE .
     - cd zammad-docker-compose
     - echo "ELASTICSEARCH_ENABLED=false" >> .env
-    - docker compose run --rm zammad-init
+    - |
+      docker compose run --rm -e AUTOWIZARD_JSON="$(printf '{}' | base64)" zammad-init sh -ec '
+        unset AUTOWIZARD_RELATIVE_PATH
+        bin/docker-entrypoint zammad-init
+        test "$(cat auto_wizard.json)" = "{}"
+      '
     - |
       docker compose run --rm zammad-railsserver bundle exec rails r "Setting.where(name: ['zammad_test_a_addon_up', 'zammad_test_b_addon_up']).count == 2 || raise('Setting not found')"
     - cd ..
