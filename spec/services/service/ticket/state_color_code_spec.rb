@@ -35,4 +35,30 @@ RSpec.describe Service::Ticket::StateColorCode do
 
     expect(described_class.execute(ticket:)).to eq('escalating')
   end
+
+  it 'colors a ticket built with an unsaved state by that state' do
+    state  = build(:ticket_state, state_type: Ticket::StateType.find_by(name: 'closed'))
+    ticket = build(:ticket, state:)
+
+    expect(described_class.execute(ticket:)).to eq('closed')
+  end
+
+  it 'loads each state and state type only once for many tickets' do
+    ids = [
+      create_list(:ticket, 3, state: Ticket::State.find_by(name: 'open')),
+      create_list(:ticket, 3, state: Ticket::State.find_by(name: 'closed')),
+    ].flatten.map(&:id)
+    tickets = Ticket.where(id: ids).to_a
+
+    queries = []
+    callback = lambda do |*, payload|
+      queries << payload[:sql] if payload[:sql].match?(%r{FROM "ticket_state(s|_types)"})
+    end
+
+    ActiveSupport::Notifications.subscribed(callback, 'sql.active_record') do
+      tickets.each { |ticket| described_class.execute(ticket:) }
+    end
+
+    expect(queries.size).to eq(4)
+  end
 end
