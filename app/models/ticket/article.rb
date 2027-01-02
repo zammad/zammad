@@ -248,7 +248,14 @@ get body as text with quote sign "> " at the beginning of each line
   # Not has_excerpt :body — that would always run html2text, while the body's
   #   content_type decides whether it is HTML at all.
   def body_excerpt(**)
-    excerpt_text(body_as_text(link_style: :plain), **)
+    excerpt = excerpt_text(body_as_text(link_style: :plain), **)
+    return excerpt if excerpt.present?
+    return '' if !%r{html}i.match?(content_type)
+
+    fragment = Nokogiri::HTML.fragment(body)
+    return '' if !fragment.at_css('img')
+
+    'picture'
   end
 
 =begin
