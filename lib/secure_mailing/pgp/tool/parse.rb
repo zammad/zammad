@@ -18,7 +18,8 @@ module SecureMailing::PGP::Tool::Parse
     def info(key)
       result = gpg('show-key', options: %w[--with-colons], stdin: key)
 
-      parse_info(result.stdout)
+      # The output of gpg is read in binary mode, but it contains the user IDs as text (usually UTF-8).
+      parse_info(TextEncoding.utf8_encode(result.stdout, fallback: :read_as_sanitized_binary))
     end
 
     private
