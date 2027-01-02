@@ -219,6 +219,70 @@ RSpec.describe 'Knowledge Base search with details', searchindex: true, type: :r
     end
   end
 
+  context 'when sorting by relevance' do
+    let(:search_phrase) { 'xylophone' }
+
+    let(:title_match) do
+      create(:knowledge_base_answer, :published, category: category, translation_attributes: { title: 'Xylophone maintenance' })
+    end
+
+    let(:body_match) do
+      create(:knowledge_base_answer, :published, category: category, translation_attributes: { title: 'Percussion upkeep' }).tap do |elem|
+        elem.translations.first.content.update!(body: 'Dust the xylophone after every concert.')
+      end
+    end
+
+    before do |example|
+      title_match
+      travel(3.hours) { body_match }
+
+      next if !example.metadata[:searchindex]
+
+      searchindex_model_reload([KnowledgeBase::Translation, KnowledgeBase::Category::Translation, KnowledgeBase::Answer::Translation])
+    end
+
+    context 'with elasticsearch' do
+      it 'ranks the title match first when asked for relevance' do
+        post endpoint, params: { query: search_phrase, flavor: 'agent', sort_by_relevance: true }, as: :json
+
+        returned_ids = json_response['details'].pluck('id')
+        expected_ids = [title_match, body_match].map { |elem| elem.translations.first.id }
+
+        expect(returned_ids).to eq expected_ids
+      end
+
+      it 'keeps the most recently updated answer first otherwise' do
+        post endpoint, params: { query: search_phrase, flavor: 'agent' }, as: :json
+
+        returned_ids = json_response['details'].pluck('id')
+        expected_ids = [body_match, title_match].map { |elem| elem.translations.first.id }
+
+        expect(returned_ids).to eq expected_ids
+      end
+
+      # Form-encoded, the flag arrives as the string "false".
+      it 'keeps the most recently updated answer first when the flag is off in a form-encoded request' do
+        post endpoint, params: { query: search_phrase, flavor: 'agent', sort_by_relevance: false }
+
+        returned_ids = json_response['details'].pluck('id')
+        expected_ids = [body_match, title_match].map { |elem| elem.translations.first.id }
+
+        expect(returned_ids).to eq expected_ids
+      end
+    end
+
+    context 'with no elasticsearch', searchindex: false do
+      it 'keeps the most recently updated answer first, as there is no score to rank by' do
+        post endpoint, params: { query: search_phrase, flavor: 'agent', sort_by_relevance: true }, as: :json
+
+        returned_ids = json_response['details'].pluck('id')
+        expected_ids = [body_match, title_match].map { |elem| elem.translations.first.id }
+
+        expect(returned_ids).to eq expected_ids
+      end
+    end
+  end
+
   context 'when scoping' do
     let(:search_phrase) { 'scoping test' }
 

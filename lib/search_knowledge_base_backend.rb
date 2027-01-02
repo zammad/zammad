@@ -122,7 +122,7 @@ class SearchKnowledgeBaseBackend
   #   Good enough to interleave the two result kinds; do not read more into the order than that.
   #
   # An explicit :order_by is left alone: Elasticsearch already sorted by it, and the legacy REST
-  #   controller relies on that (it pins updated_at desc).
+  #   controller relies on that (it pins updated_at desc unless asked for relevance).
   def sort_by_relevance(results)
     return results if @params[:order_by].present?
 
@@ -378,10 +378,11 @@ class SearchKnowledgeBaseBackend
   #   exactly the case it exists for.
   #
   # Agent flavor only: the public help site keeps its current ranking, and the legacy agent widget
-  #   pins its own :order_by, so neither of them changes. The knowledge base suggestions in the
-  #   ticket article composer (Gql::Queries::KnowledgeBase::Answer::Suggestions) are agent flavor
-  #   without an :order_by, so they do pick the weighting up — intentionally, it is the same
-  #   "a title hit is a better hit" rule.
+  #   searches through the REST controller, which pins :order_by unless asked for relevance, so
+  #   neither of them changes. The knowledge base suggestions in the ticket article composer
+  #   (Gql::Queries::KnowledgeBase::Answer::Suggestions) are agent flavor without an :order_by, so
+  #   they do pick the weighting up — intentionally, it is the same "a title hit is a better hit"
+  #   rule.
   def options_apply_boost(hash, query)
     return if flavor != :agent
     return if query.blank?
