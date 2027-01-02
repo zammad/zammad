@@ -23,6 +23,28 @@ RSpec.describe Ticket::Article::AddsMetadataWhatsapp do
       expect(article.to).to eq("#{ticket_whatsapp_from[:display_name]} (+#{ticket_whatsapp_from[:phone_number]})")
     end
 
+    context 'when the customer has no phone number' do
+      let(:ticket) do
+        create(:whatsapp_article, :inbound, from_phone_number: nil, from_user_id: 'MY.644848465702660', from_username:).ticket
+      end
+
+      context 'with a username' do
+        let(:from_username) { 'jane.doe' }
+
+        it 'uses the username in to' do
+          expect(article.to).to eq("#{ticket_whatsapp_from[:display_name]} (jane.doe)")
+        end
+      end
+
+      context 'without a username' do
+        let(:from_username) { nil }
+
+        it 'uses the BSUID in to' do
+          expect(article.to).to eq("#{ticket_whatsapp_from[:display_name]} (MY.644848465702660)")
+        end
+      end
+    end
+
     context 'when agent is system user' do
       let(:agent) { User.lookup(id: 1) }
 

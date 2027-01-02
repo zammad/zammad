@@ -49,10 +49,18 @@ module Whatsapp::Webhook
         __("Apologies, we're unable to process this kind of message due to restrictions within WhatsApp Business.")
       )
 
+      value   = @data[:entry].first[:changes].first[:value]
+      message = value[:messages].first
+
+      # Customers without a phone number can only be reached via their BSUID.
+      recipient_number = message[:from].presence
+      recipient        = recipient_number ? nil : (message[:from_user_id] || value.dig(:contacts, 0, :user_id))
+
       Whatsapp::Outgoing::Message::Text.new(
         access_token:     @channel.options[:access_token],
         phone_number_id:  @channel.options[:phone_number_id],
-        recipient_number: @data[:entry].first[:changes].first[:value][:messages].first[:from]
+        recipient_number: recipient_number,
+        recipient:        recipient,
       ).deliver(body:)
     end
   end

@@ -31,6 +31,22 @@ RSpec.describe ScheduledWhatsappReminderJob, type: :job do
       )
     end
 
+    context 'when the customer has no phone number' do
+      let(:article) { create(:whatsapp_article, ticket: ticket, from_phone_number: nil, from_user_id: 'MY.644848465702660', from_name: 'Jane Doe') }
+
+      it 'uses the BSUID in to' do
+        expect(job.perform(ticket, locale)).to have_attributes(to: 'Jane Doe (MY.644848465702660)')
+      end
+
+      context 'with a username' do
+        let(:article) { create(:whatsapp_article, ticket: ticket, from_phone_number: nil, from_user_id: 'MY.644848465702660', from_username: 'jane.doe', from_name: 'Jane Doe') }
+
+        it 'uses the username in to' do
+          expect(job.perform(ticket, locale)).to have_attributes(to: 'Jane Doe (jane.doe)')
+        end
+      end
+    end
+
     context 'with locale other than default' do
       let(:locale) { 'de-de' }
       let(:source) { 'Hello, the customer service window for this conversation is about to expire, please reply to keep it open.' }
