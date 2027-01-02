@@ -117,6 +117,10 @@ returns
     attribute_name = attribute_name[ 0, attribute_name.length - 3 ]
     return if !respond_to?(attribute_name)
 
+    # Does not load the record only to get its class.
+    association = self.class.reflect_on_association(attribute_name)
+    return association.klass if association && !association.polymorphic?
+
     send(attribute_name).class
   end
 
